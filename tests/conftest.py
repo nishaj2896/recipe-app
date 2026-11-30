@@ -8,6 +8,7 @@ from httpx import AsyncClient
 
 from recipe_app.api.app import DEFAULT_GUARDS, create_app
 from recipe_app.api.guards import Guards
+from recipe_app.api.readiness import stop_draining
 from recipe_app.domain.book import RecipeBook
 from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.domain.cursor import SigningKeys
@@ -24,6 +25,15 @@ from tests.databases import (
     sync_seed,
 )
 from tests.domain.factories import DATA_DIR
+
+
+@pytest.fixture(autouse=True)
+def not_draining() -> Iterator[None]:
+    """The draining flag belongs to the process (ADR-0014 rule 2), and the
+    tests share one: no test may leave it set for the next."""
+    stop_draining()
+    yield
+    stop_draining()
 
 
 @pytest.fixture(scope="session")

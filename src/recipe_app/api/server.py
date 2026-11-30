@@ -29,42 +29,52 @@ class DrainingServer(uvicorn.Server):
         super().__init__(config)
         self.drain_seconds = drain_seconds
         self._loop: asyncio.AbstractEventLoop | None = None
-        self._held: asyncio.TimerHandle | None = None
+        self._holding = False
 
     async def serve(self, sockets: list[socket.socket] | None = None) -> None:
         self._loop = asyncio.get_running_loop()
         await super().serve(sockets)
 
     def handle_exit(self, sig: int, frame: FrameType | None) -> None:
-        loop = self._loop_to_hold_on(sig)
-        if loop is not None:
+        """Runs as a signal handler: it may interrupt the event loop between
+        any two bytecodes, so it only sets plain attributes and hands the
+        rest to the loop by call_soon_threadsafe, the documented safe route.
+        """
+        loop = self._loop
+        if loop is not None and self._holds(sig):
+            self._holding = True
             begin_draining()
-            logger.info(
-                "SIGTERM: not ready; still serving for %ds before the drain",
-                self.drain_seconds,
-            )
-            # A signal handler runs on the loop's own thread, between two
-            # steps of the loop, so scheduling from here is safe. uvicorn
-            # checks should_exit every 0.1 s, so nothing needs waking.
-            self._held = loop.call_later(self.drain_seconds, self._release, sig, frame)
+            loop.call_soon_threadsafe(self._hold, sig, frame)
             return
-        # A second SIGTERM, or SIGINT (Ctrl+C), means now.
-        if self._held is not None:
-            self._held.cancel()
+        # A second SIGTERM, SIGINT (Ctrl+C), or any signal during startup
+        # means now. A pending release then finds should_exit set and does
+        # nothing.
         begin_draining()
         super().handle_exit(sig, frame)
 
-    def _loop_to_hold_on(self, sig: int) -> asyncio.AbstractEventLoop | None:
-        """The loop to schedule the release on, if this signal is held: only
-        the first SIGTERM, with a delay, while the server is running."""
-        first_sigterm = (
+    def _holds(self, sig: int) -> bool:
+        """Only the first SIGTERM, with a delay, once the server is serving.
+        During startup the port is still closed, so nothing is routed here
+        and holding would buy nothing."""
+        return (
             sig == signal.SIGTERM
             and self.drain_seconds > 0
-            and self._held is None
+            and self.started
+            and not self._holding
             and not self.should_exit
         )
-        return self._loop if first_sigterm else None
+
+    def _hold(self, sig: int, frame: FrameType | None) -> None:
+        if self.should_exit or self._loop is None:
+            return
+        logger.info(
+            "SIGTERM: not ready; still serving for %ds before the drain",
+            self.drain_seconds,
+        )
+        self._loop.call_later(self.drain_seconds, self._release, sig, frame)
 
     def _release(self, sig: int, frame: FrameType | None) -> None:
+        if self.should_exit:
+            return
         logger.info("draining in-flight requests")
         super().handle_exit(sig, frame)
