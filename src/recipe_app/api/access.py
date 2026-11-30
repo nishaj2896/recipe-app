@@ -18,6 +18,7 @@ from starlette.datastructures import MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from recipe_app.api.metrics import Metrics
+from recipe_app.api.tracing import ServerSpans, detach_span, finish_span, use_span
 from recipe_app.infra.logs import REQUEST_ID
 
 logger = logging.getLogger("recipe_app.access")
@@ -70,9 +71,15 @@ class RequestContext:
     the raw path or query string, so ids and junk URLs can't flood the log.
     """
 
-    def __init__(self, app: ASGIApp, metrics: Metrics | None = None) -> None:
+    def __init__(
+        self,
+        app: ASGIApp,
+        metrics: Metrics | None = None,
+        spans: ServerSpans | None = None,
+    ) -> None:
         self.app = app
         self.metrics = metrics
+        self.spans = spans
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
@@ -84,6 +91,12 @@ class RequestContext:
         request = _Request(scope, request_id, self.metrics)
         current = _CURRENT.set(request)
         _OPEN.add(request)
+        span = (
+            self.spans.start(scope, _method(scope), request_id)
+            if self.spans is not None
+            else None
+        )
+        span_token = use_span(span) if span is not None else None
 
         async def send_with_id(message: Message) -> None:
             if message["type"] == "http.response.start":
@@ -113,7 +126,20 @@ class RequestContext:
                 failed = type(error).__name__
                 raise
         finally:
+            # The access line is written while the span is current, so it
+            # carries the trace ID (ADR-0014 rule 5).
             request.finish(failed)
+            if span is not None:
+                finish_span(
+                    span,
+                    method=_method(scope),
+                    route=_route(scope),
+                    status=request.status,
+                    failed=failed,
+                    unavailable=request.unavailable,
+                )
+            if span_token is not None:
+                detach_span(span_token)
             _CURRENT.reset(current)
             REQUEST_ID.reset(token)
 

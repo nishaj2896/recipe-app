@@ -114,7 +114,9 @@ def test_build_app_logs_its_settings_without_secrets(
         "SHUTDOWN_GRACE_SECONDS=20, KEEP_ALIVE_TIMEOUT_SECONDS=75, "
         "READINESS_DRAIN_SECONDS=5, "
         "API_HOST=127.0.0.1, API_PORT=8000, METRICS_PORT=0, "
-        "LOG_LEVEL=INFO, LOG_FORMAT=json"
+        "LOG_LEVEL=INFO, LOG_FORMAT=json, "
+        "OTEL_EXPORTER_OTLP_ENDPOINT=(tracing off), OTEL_SERVICE_NAME=recipe-app-api, "
+        "OTEL_TRACES_SAMPLER_ARG=1, TRACE_TRUST_INCOMING=false"
     ) in stdout
     assert "hunter2" not in stdout
     assert KEY not in stdout
