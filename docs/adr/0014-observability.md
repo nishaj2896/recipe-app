@@ -24,13 +24,19 @@ On `main` as of b7c12c1 (after #136):
 | Endpoint | Question | 200 when | 503 when |
 | --- | --- | --- | --- |
 | `/healthz` | Should this process be restarted? | The event loop answers | Never by design: a hung process doesn't answer at all |
-| `/readyz` | Should this pod get new requests? | The lifespan has loaded the catalog and opened the pool, and shutdown has not begun | Starting, or draining (rule 2) |
+| `/readyz` | Should this pod get new requests? | Shutdown has not begun | Draining (rule 2) |
 
 Neither pings Postgres. If readiness did, one database blip would mark every pod unready at the same moment. The load balancer would then have no endpoints and answer its own bare 502 or 503, so clients would lose rule 1 of ADR-0013 (a problem body with `Retry-After`), and `/api/v1/ingredients` and `/api/v1/staples`, which are served from memory, would go dark for no reason. A database outage is reported by the `recipe_app_unavailable_total` metric (rule 4) and alerted on in Task 10, not by pulling pods out of service.
 
-Both endpoints skip the request deadline and the concurrency limit, as `/healthz` already does: a readiness probe that got shed with a 503 would pull a pod for being busy. Both are left out of tracing (rule 6) and counted in metrics like any route, so a dashboard can filter them. A ready pod answers `{"status": "ready"}`. A 503 from `/readyz` is a problem with type `/problems/not-ready`, whose detail says whether the pod is starting or draining, and no `Retry-After`, since no client but a probe calls it. uvicorn runs the lifespan before it binds its port, so under `recipe-app serve` a starting pod refuses the connection rather than answering 503; a probe treats both as not ready.
+Both endpoints skip the request deadline and the concurrency limit, as `/healthz` already does: a readiness probe that got shed with a 503 would pull a pod for being busy. Both are left out of tracing (rule 6) and counted in metrics like any route, so a dashboard can filter them. A ready pod answers `{"status": "ready"}`. A draining pod answers a problem with type `/problems/not-ready` and no `Retry-After`, since no client but a probe calls it.
 
-**2. On SIGTERM the pod first stops being ready, then drains.** Kubernetes sends SIGTERM and removes the pod from its Service at about the same time, not one after the other, so for a moment the load balancer still sends new requests to a pod that has stopped accepting them. `recipe-app serve` therefore holds the first SIGTERM for `READINESS_DRAIN_SECONDS` (default 5): `/readyz` answers 503 and every other request is still served. After the delay it hands the signal to uvicorn, and ADR-0013 rule 7's drain (`SHUTDOWN_GRACE_SECONDS`, default 20) runs as before. 5 + 20 = 25 s, inside Kubernetes' default 30 s before it kills the pod. A second SIGTERM, or a SIGINT, skips the delay. This lives in the app, not in a Kubernetes `preStop` hook, so it works the same under compose and is covered by the shutdown chaos test.
+**A starting pod answers nothing.** uvicorn runs the lifespan (load the catalog, open the pool) before it binds its port, so while a pod starts, every probe gets "connection refused", `/healthz` included. Readiness therefore has no "starting" answer: a closed port already means not ready. The consequence lands in Task 9: a liveness probe with a short initial delay would restart a pod that is still loading, so the Deployment needs a `startupProbe` on `/healthz` that allows the slowest start, and the liveness probe takes over only after it passes.
+
+**2. On SIGTERM the pod keeps serving for a moment, then drains.** Kubernetes sends SIGTERM and removes the pod from its Service's endpoints at about the same time, not one after the other, and the load balancers and kube-proxy on every node take a moment more to notice. During that moment new requests still arrive, and a pod that has already closed its port fails them. `recipe-app serve` therefore holds the first SIGTERM for `READINESS_DRAIN_SECONDS` (default 5) and keeps serving every request. After the delay it hands the signal to uvicorn, and ADR-0013 rule 7's drain (`SHUTDOWN_GRACE_SECONDS`, default 20) runs as before.
+
+**The delay is what covers the race, not the 503.** `/readyz` also answers 503 during the delay. That is harmless, and it helps a load balancer that only watches probes, but Kubernetes removes a terminating pod from the endpoints whatever its readiness says. So the delay must not be shortened on the theory that readiness takes care of it.
+
+The budget is 5 s delay + 20 s drain + 2 s trace flush (rule 8) = 27 s, inside Kubernetes' default 30 s before it kills the pod. A second SIGTERM, or a SIGINT, skips the delay. This lives in the app, not in a Kubernetes `preStop` hook, so it works the same under compose and is covered by the shutdown chaos test. uvicorn installs its own signal handlers when it starts serving, so holding the first SIGTERM means overriding `uvicorn.Server.handle_exit`, not installing a handler of our own.
 
 **3. Metrics use `prometheus-client`, served on their own port.** One small, mature library that produces exactly what Prometheus scrapes; tracing still uses OpenTelemetry (rule 5). `/metrics` is served by a second listener on `METRICS_PORT` (default 9000), never on the API port. Metrics name every route, error rate and pool size, which helps anyone sizing a load attack, so on its own port the public ingress can't route to it by mistake, and Task 8's NetworkPolicy lets only Prometheus in. The listener binds to `API_HOST`, like the API.
 
@@ -48,7 +54,21 @@ Both endpoints skip the request deadline and the concurrency limit, as `/healthz
 
 The histogram's buckets are 5, 10, 25, 50, 100, 200, 300 and 500 ms, then 1, 2, 4 and 8 s. There are edges at the search's 200 ms p95 budget (Task 3) and at the 8 s request deadline, so the dashboard can count exactly how many requests met the budget. The standard process and garbage-collector metrics of `prometheus-client` stay on.
 
-**Labels are a closed set.** `method` and `route` are the values the access line already logs: the method from a fixed list or `OTHER`, and the route template or `unmatched`, never a raw path. `status` is the numeric status, or `aborted` for a request cut after its response started. `cause` is one of `connect`, `connection_lost`, `statement_timeout`, `pool_timeout`, `refused`, `cancelled`, `deadline` or `shed`; the detailed cause, with its SQLSTATE or class name, stays in the log line. No label ever carries an id, a path, a query, a request ID or anything a client typed. Each new label value is a time series Prometheus keeps in memory, so a junk URL must never create one.
+**Labels are a closed set.** `method` and `route` are the values the access line already logs: the method from a fixed list or `OTHER`, and the route template or `unmatched`, never a raw path. `status` is the numeric status, or `aborted` for a request cut after its response started. `cause` is one of nine values, mapped from the cause the 503 already logs (ADR-0013 rule 1); the detailed text, with its SQLSTATE or class name, stays in the log line:
+
+| Logged cause | `cause` label | What to fix |
+| --- | --- | --- |
+| `connect timeout`, `connection failed (...)` | `connect` | The database or the network is down |
+| `connection lost (...)` | `connection_lost` | The database restarted or the network dropped mid-query |
+| `statement timeout` | `statement_timeout` | A slow query or a lock: Postgres cancelled it |
+| `statement timeout (client)` | `statement_timeout_client` | A frozen network: asyncpg gave up waiting |
+| `query cancelled (57014)` | `cancelled` | Someone cancelled the query by hand |
+| `database refused (...)` | `refused` | Postgres refused the work (too many connections, shutting down) |
+| `pool timeout` | `pool_timeout` | Too few connections for the load |
+| request deadline (ADR-0013 rule 7) | `deadline` | Something slow inside the request |
+| concurrency limit (ADR-0013 rule 7) | `shed` | The pod is full: add pods |
+
+A logged cause that matches none of these rows is a bug in the mapping; it is counted as `unknown` and a test keeps the table and the code in step. No label ever carries an id, a path, a query, a request ID or anything a client typed. Each new label value is a time series Prometheus keeps in memory, so a junk URL must never create one.
 
 **5. Traces use the OpenTelemetry SDK; we make the server span ourselves.**
 
@@ -61,7 +81,19 @@ The histogram's buckets are 5, 10, 25, 50, 100, 200, 300 and 500 ms, then 1, 2, 
 
 **7. Database spans carry the SQL text, never the values.** `db.statement` holds the parameterised SQL (`... WHERE id = $1`). It is our own code and holds no user data, and which query was slow is what the span is for. Bind parameters are never recorded: they are the pantry and the search terms. A test runs a search and checks that no pantry id appears in any span attribute. This differs from ADR-0013 rule 4, which keeps SQL text out of the logs: logs are read widely and kept long, while the trace store is a debugging tool with a short retention.
 
-**8. Tracing is off unless configured.** With no `OTEL_EXPORTER_OTLP_ENDPOINT`, no tracer provider is installed, so tests and a laptop without a collector pay nothing. When it is set, the app exports OTLP over HTTP (`opentelemetry-exporter-otlp-proto-http`), not gRPC, which keeps the large compiled `grpcio` package out of the image (Task 6 has a size budget). Sampling is parent-based on a ratio, `OTEL_TRACES_SAMPLER_ARG`, default 1.0: traffic is small, so every trace is kept for now, and the share can drop with a setting. The standard `OTEL_*` variable names are used so any OpenTelemetry guide applies; `OTEL_SERVICE_NAME` defaults to `recipe-app-api`. Spans are batched and exported off the request path; the exporter's queue is bounded, and a dead collector drops spans rather than slowing requests. Shutdown flushes for at most 2 s.
+**8. Tracing is off unless configured.** With no `OTEL_EXPORTER_OTLP_ENDPOINT`, no tracer provider is installed, so tests and a laptop without a collector pay nothing. When it is set, the app exports OTLP over HTTP (`opentelemetry-exporter-otlp-proto-http`), not gRPC, which keeps the large compiled `grpcio` package out of the image (Task 6 has a size budget). Sampling is parent-based on a ratio, `OTEL_TRACES_SAMPLER_ARG`, default 1.0: traffic is small, so every trace is kept for now, and the share can drop with a setting.
+
+**`ApiSettings` reads and validates the tracing variables, like every other setting** (ADR-0013 rule 8). They keep the standard `OTEL_*` names, so any OpenTelemetry guide applies, but the app builds the tracer provider from its own settings rather than leaving them to the SDK:
+
+| Variable | Default | Checked |
+| --- | --- | --- |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | unset (tracing off) | An `http` or `https` URL |
+| `OTEL_SERVICE_NAME` | `recipe-app-api` | Not empty |
+| `OTEL_TRACES_SAMPLER_ARG` | 1.0 | A number from 0 to 1 |
+| `OTEL_TRACES_SAMPLER` | unset | Unset or `parentbased_traceidratio`; anything else refuses to start |
+| `TRACE_TRUST_INCOMING` | false | `true` or `false` (rule 6) |
+
+A bad value stops the app before it binds its port, and the startup line lists them (the endpoint with any credentials hidden). `OTEL_TRACES_SAMPLER` is the one standard variable the app could silently ignore, since it always builds the parent-based ratio sampler; refusing any other value makes that visible instead of surprising. Spans are batched and exported off the request path; the exporter's queue is bounded, and a dead collector drops spans rather than slowing requests. Shutdown flushes for at most 2 s.
 
 **9. An unknown ingredient has its own problem type** (#47, second half). When every problem in a pantry error is an ingredient id the pod's catalog doesn't know, the answer is a 422 with type `/problems/unknown-ingredient`, title `Unknown ingredient`, and the same `errors` list as today, so existing clients keep working. A mix with other problems (a duplicate id, say) stays the generic invalid-request 422. Each such request adds one to `recipe_app_unknown_ingredient_total`. The deck shows "The recipe list is updating. Try again in a minute." for it.
 
@@ -71,7 +103,7 @@ The histogram's buckets are 5, 10, 25, 50, 100, 200, 300 and 500 ms, then 1, 2, 
 
 - **A trace spans API to DB:** a search runs against real Postgres with an in-memory span exporter. The test checks one server span with the route template, child spans for its SQL statements in the same trace, the access line carrying that `trace_id`, and no pantry value in any attribute.
 - **Rate, errors, duration:** a scrape after a scripted mix of requests (200s, a 422, a 503 from the chaos proxy) gives exact counts per status and cause, and 1,000 junk URLs add one `unmatched` series, not 1,000.
-- **Readiness:** 503 while starting, 200 when ready, 503 during the drain while other requests still get 200, and the process exits within 25 s. While the chaos proxy holds the database down, `/readyz` stays 200.
+- **Readiness:** 200 when ready; after SIGTERM, 503 for the delay while other requests still get 200; a second SIGTERM skips the delay; the process exits within the budget. While the chaos proxy holds the database down, `/readyz` stays 200.
 - **Drill:** the run guide walks through the compose profile, a traffic script, the dashboard, a trace found by its request ID, and `docker compose kill postgres` with the 503 panel rising by cause `connect` while readiness stays green. The PR that adds the stack carries screenshots of both.
 
 ## Consequences
