@@ -1,4 +1,4 @@
-"""SIGTERM against the real server process (ADR-0013 rule 7).
+"""SIGTERM against the real server process (ADR-0013 rule 7, ADR-0014 rule 2).
 
 Kubernetes sends SIGTERM, waits terminationGracePeriodSeconds (30 s by
 default), then SIGKILL. `recipe-app serve` must stop taking connections,
@@ -6,6 +6,10 @@ let in-flight requests finish within SHUTDOWN_GRACE_SECONDS, and exit.
 After a clean drain uvicorn re-raises the signal, so the process ends "by
 SIGTERM" (Kubernetes shows exit code 143, the normal code for a stopped pod).
 The proxy's latency keeps a real request in flight while the signal lands.
+
+Before that drain, the first SIGTERM is held for READINESS_DRAIN_SECONDS:
+every request is still served and /readyz answers 503. The drain tests
+skip the hold (0) so they measure the drain alone.
 """
 
 import asyncio
@@ -58,7 +62,7 @@ async def serve(proxy: ChaosProxy, seeded_database_url: str) -> AsyncIterator[ob
     """Start `recipe-app serve` with the given grace; yields a starter."""
     started: list[tuple[Server, asyncio.Task[None]]] = []
 
-    async def start(grace: int) -> Server:
+    async def start(grace: int, hold: int = 0) -> Server:
         port = free_port()
         env = {
             **os.environ,
@@ -67,6 +71,7 @@ async def serve(proxy: ChaosProxy, seeded_database_url: str) -> AsyncIterator[ob
             "CURSOR_ACTIVE_KID": "a",
             "API_PORT": str(port),
             "SHUTDOWN_GRACE_SECONDS": str(grace),
+            "READINESS_DRAIN_SECONDS": str(hold),
             "REQUEST_TIMEOUT_SECONDS": "60",
             "LOG_FORMAT": "json",
         }
@@ -142,3 +147,45 @@ async def test_a_request_past_the_grace_is_cut_and_still_logged(
     ]
     assert len(cut) == 1, server.messages()
     assert cut[0]["error"] == "cancelled"
+
+
+async def test_the_first_sigterm_is_held_while_the_pod_keeps_serving(
+    serve: object, seed: tuple[Recipe, ...]
+) -> None:
+    """ADR-0014 rule 2: the load balancer still sends requests for a moment
+    after SIGTERM, so the port stays open and every request is served, while
+    /readyz says no."""
+    server: Server = await serve(grace=5, hold=2)  # type: ignore[operator]
+    loop = asyncio.get_running_loop()
+    async with httpx.AsyncClient(base_url=server.base, timeout=10) as client:
+        before = await client.get("/readyz")
+        signalled = loop.time()
+        server.process.send_signal(signal.SIGTERM)
+        await asyncio.sleep(0.5)
+        held = await client.get("/readyz")
+        served = await client.get(f"/api/v1/recipes/{seed[0].id}")
+        code = await asyncio.wait_for(server.process.wait(), timeout=10)
+        took = loop.time() - signalled
+
+    assert before.json() == {"status": "ready"}
+    assert held.status_code == 503
+    assert held.json()["type"] == "/problems/not-ready"
+    assert "retry-after" not in held.headers
+    assert served.status_code == 200
+    assert code == STOPPED
+    # The hold, then an empty drain: about 2 s, never the 5 s grace on top.
+    assert 2 <= took < 4
+    assert any("still serving for 2s" in m for m in server.messages())
+
+
+async def test_a_second_sigterm_skips_the_hold(serve: object) -> None:
+    server: Server = await serve(grace=5, hold=30)  # type: ignore[operator]
+    loop = asyncio.get_running_loop()
+    server.process.send_signal(signal.SIGTERM)
+    await asyncio.sleep(0.3)
+    signalled = loop.time()
+    server.process.send_signal(signal.SIGTERM)
+    code = await asyncio.wait_for(server.process.wait(), timeout=10)
+
+    assert code == STOPPED
+    assert loop.time() - signalled < 2

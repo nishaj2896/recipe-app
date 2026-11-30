@@ -1,9 +1,8 @@
 import json
-from typing import Any
 
 import pytest
-import uvicorn
 
+from recipe_app.api.server import DrainingServer
 from recipe_app.cli import main
 from recipe_app.domain.recipe import Recipe
 from tests.domain.factories import DATA_DIR
@@ -44,37 +43,64 @@ def test_openapi_prints_the_document_the_web_app_is_built_from(
     assert "RecipeCard" in document["components"]["schemas"]
 
 
+@pytest.fixture
+def served(monkeypatch: pytest.MonkeyPatch) -> list[DrainingServer]:
+    """Every server `serve` runs, with run() replaced by a no-op that marks
+    it started."""
+    servers: list[DrainingServer] = []
+
+    def run(self: DrainingServer, sockets: object = None) -> None:
+        servers.append(self)
+        self.started = True
+
+    monkeypatch.setattr(DrainingServer, "run", run)
+    return servers
+
+
 @pytest.mark.usefixtures("bare_app_logger")
 def test_serve_runs_uvicorn_with_the_limits_from_the_settings(
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: pytest.MonkeyPatch, served: list[DrainingServer]
 ) -> None:
-    """ADR-0013 rule 7: one worker, our logging, the drain and keep-alive."""
-    seen: dict[str, Any] = {}
-    monkeypatch.setattr(uvicorn, "run", lambda app, **kw: seen.update(app=app, **kw))
+    """ADR-0013 rule 7: one worker, our logging, the drain and keep-alive;
+    ADR-0014 rule 2: the readiness hold before the drain."""
     monkeypatch.setenv("DATABASE_URL", "postgresql+asyncpg://u:p@db/app")
     monkeypatch.setenv("CURSOR_SIGNING_KEYS", KEYS)
     monkeypatch.setenv("CURSOR_ACTIVE_KID", "a")
     monkeypatch.setenv("SHUTDOWN_GRACE_SECONDS", "12")
+    monkeypatch.setenv("READINESS_DRAIN_SECONDS", "7")
     monkeypatch.setenv("API_PORT", "9001")
 
     assert main(["serve"]) == 0
-    assert seen == {
-        "app": "recipe_app.api.app:build_app",
-        "factory": True,
-        "host": "127.0.0.1",
-        "port": 9001,
-        "workers": 1,
-        "log_config": None,
-        "access_log": False,
-        "timeout_graceful_shutdown": 12,
-        "timeout_keep_alive": 75,
-    }
+    [server] = served
+    config = server.config
+    assert (config.app, config.factory) == ("recipe_app.api.app:build_app", True)
+    assert (config.host, config.port, config.workers) == ("127.0.0.1", 9001, 1)
+    assert (config.log_config, config.access_log) == (None, False)
+    assert config.timeout_graceful_shutdown == 12
+    assert config.timeout_keep_alive == 75
+    assert server.drain_seconds == 7
+
+
+@pytest.mark.usefixtures("bare_app_logger")
+def test_serve_exits_3_when_the_app_fails_to_start(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """As uvicorn.run does: a lifespan that fails stops the process with 3."""
+    monkeypatch.setattr(DrainingServer, "run", lambda self, sockets=None: None)
+    monkeypatch.setenv("DATABASE_URL", "postgresql+asyncpg://u:p@db/app")
+    monkeypatch.setenv("CURSOR_SIGNING_KEYS", KEYS)
+    monkeypatch.setenv("CURSOR_ACTIVE_KID", "a")
+
+    with pytest.raises(SystemExit) as stopped:
+        main(["serve"])
+
+    assert stopped.value.code == 3
 
 
 def test_serve_without_settings_exits_1_before_listening(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    monkeypatch.setattr(uvicorn, "run", pytest.fail)
+    monkeypatch.setattr(DrainingServer, "run", pytest.fail)
     monkeypatch.delenv("DATABASE_URL", raising=False)
 
     assert main([]) == 1

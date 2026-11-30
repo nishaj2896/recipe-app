@@ -2,8 +2,9 @@
 
 Both answer with the same 503 problem as an unavailable database (rule 1).
 Both are pure ASGI: BaseHTTPMiddleware runs the app in another task, which
-gets cancellation wrong. Liveness (/healthz) skips both, so a busy pod is
-never killed for being busy.
+gets cancellation wrong. The probes (/healthz, /readyz) skip both, so a busy
+pod is never killed or pulled from the load balancer for being busy
+(ADR-0014 rule 1).
 """
 
 import asyncio
@@ -19,7 +20,7 @@ from recipe_app.api.problems import DEFAULT_RETRY_AFTER_SECONDS, service_unavail
 
 logger = logging.getLogger(__name__)
 
-EXEMPT_PATHS = frozenset({"/healthz"})
+EXEMPT_PATHS = frozenset({"/healthz", "/readyz"})
 
 
 @dataclass(frozen=True, slots=True)

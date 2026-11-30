@@ -128,6 +128,12 @@ class ApiSettings(DatabaseSettings):
     keep_alive: int = Field(
         75, ge=1, le=3600, validation_alias="KEEP_ALIVE_TIMEOUT_SECONDS"
     )
+    # How long /readyz answers 503 after SIGTERM before the drain starts, so
+    # the load balancer stops sending new requests first (ADR-0014 rule 2).
+    # 0 skips it. Whole seconds, like the drain it comes before.
+    readiness_drain: int = Field(
+        5, ge=0, le=60, validation_alias="READINESS_DRAIN_SECONDS"
+    )
     host: str = Field("127.0.0.1", min_length=1, validation_alias="API_HOST")
     port: int = Field(8000, ge=1, le=65535, validation_alias="API_PORT")
     log_level: LogLevel = Field("INFO", validation_alias="LOG_LEVEL")
@@ -196,6 +202,7 @@ class ApiSettings(DatabaseSettings):
             "MAX_IN_FLIGHT_REQUESTS": str(self.max_in_flight),
             "SHUTDOWN_GRACE_SECONDS": str(self.shutdown_grace),
             "KEEP_ALIVE_TIMEOUT_SECONDS": str(self.keep_alive),
+            "READINESS_DRAIN_SECONDS": str(self.readiness_drain),
             "API_HOST": self.host,
             "API_PORT": str(self.port),
             "LOG_LEVEL": self.log_level,

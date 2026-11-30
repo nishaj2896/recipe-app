@@ -335,6 +335,10 @@ class Health(BaseModel):
     status: Literal["ok"]
 
 
+class Ready(BaseModel):
+    status: Literal["ready"]
+
+
 class FieldError(BaseModel):
     field: str
     message: str

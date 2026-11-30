@@ -101,12 +101,13 @@ async def test_the_apps_own_timeout_is_not_the_deadline() -> None:
         await call(RequestDeadline(raises_its_own_timeout, 5, retry_after=2))
 
 
-async def test_liveness_has_no_deadline() -> None:
+@pytest.mark.parametrize("probe", ["/healthz", "/readyz"])
+async def test_the_probes_have_no_deadline(probe: str) -> None:
     async def slowish(scope: Scope, receive: Receive, send: Send) -> None:
         await asyncio.sleep(0.1)
         await send({"type": "http.response.start", "status": 200, "headers": []})
 
-    sent = await call(RequestDeadline(slowish, 0.01, retry_after=2), "/healthz")
+    sent = await call(RequestDeadline(slowish, 0.01, retry_after=2), probe)
 
     assert sent[0]["status"] == 200
 
@@ -138,6 +139,7 @@ async def test_one_request_too_many_is_shed_at_once(
         await asyncio.sleep(0.05)
         shed = await asyncio.wait_for(client.get("/wait"), timeout=1)
         alive = await client.get("/healthz")
+        ready = await client.get("/readyz")
         release.set()
         finished = await asyncio.gather(*held)
         after = await client.get("/api/v1/ingredients")
@@ -151,7 +153,9 @@ async def test_one_request_too_many_is_shed_at_once(
         if r.name == "recipe_app.access" and r.__dict__["fields"]["status"] == 503
     ]
     assert [line["route"] for line in shed_lines] == ["/wait"]
+    # The probes are never shed: a busy pod stays alive and in the balancer.
     assert alive.status_code == 200
+    assert ready.status_code == 200
     assert [r.status_code for r in finished] == [200, 200]
     assert after.status_code == 200
     assert "2 requests already in flight; shedding" in caplog.text

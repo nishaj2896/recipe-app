@@ -113,9 +113,30 @@ export interface paths {
     };
     /**
      * Healthz
-     * @description Liveness only: the process is up. Readiness comes in Task 5.
+     * @description Liveness: the process answers. Never asks the database (ADR-0014 rule 1).
      */
     get: operations["healthz_healthz_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/readyz": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Readyz
+     * @description Readiness: send this instance new requests? 503 once it is shutting
+     *     down. Never asks the database (ADR-0014 rule 1).
+     */
+    get: operations["readyz_readyz_get"];
     put?: never;
     post?: never;
     delete?: never;
@@ -386,6 +407,14 @@ export interface components {
        * @default about:blank
        */
       type: string;
+    };
+    /** Ready */
+    Ready: {
+      /**
+       * Status
+       * @constant
+       */
+      status: "ready";
     };
     /** RecipeCard */
     RecipeCard: {
@@ -925,6 +954,44 @@ export interface operations {
       };
       /** @description Internal Server Error */
       500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  readyz_readyz_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Ready"];
+        };
+      };
+      /** @description Internal Server Error */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
         headers: {
           [name: string]: unknown;
         };
