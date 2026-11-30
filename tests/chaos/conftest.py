@@ -42,6 +42,7 @@ def api_env(
         "DATABASE_POOL_MAX_OVERFLOW": "0",
         "REQUEST_TIMEOUT_SECONDS": "6",
         "LOG_FORMAT": "json",
+        "METRICS_PORT": "0",
     }.items():
         monkeypatch.setenv(name, value)
     return monkeypatch

@@ -15,6 +15,7 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.exc import TimeoutError as PoolTimeoutError
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine, create_async_engine
+from sqlalchemy.pool import QueuePool
 
 from recipe_app.services.ports import StoreUnavailableError
 
@@ -72,6 +73,15 @@ def create_engine(url: str, limits: EngineLimits | None = None) -> AsyncEngine:
     )
     _apply_on_begin(engine, settings)
     return engine
+
+
+def pool_status(engine: AsyncEngine) -> tuple[int, int, int]:
+    """(in use, idle, overflow) connections, for the pool gauge (ADR-0014
+    rule 4). Read under no lock: a scrape may be one checkout behind."""
+    pool = engine.sync_engine.pool
+    if not isinstance(pool, QueuePool):
+        return (0, 0, 0)
+    return (pool.checkedout(), pool.checkedin(), max(pool.overflow(), 0))
 
 
 def _apply_on_begin(engine: AsyncEngine, settings: dict[str, str]) -> None:

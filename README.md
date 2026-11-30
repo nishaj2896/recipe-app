@@ -92,6 +92,7 @@ Then open <http://127.0.0.1:8000/docs> and try `POST /api/v1/recipes/search` wit
 | `RETRY_AFTER_SECONDS` | The `Retry-After` on a 503 (default 2) |
 | `REQUEST_TIMEOUT_SECONDS` | The whole request; past it the client gets a 503 (default 8) |
 | `MAX_IN_FLIGHT_REQUESTS` | Requests running at once per process; one more gets a 503 at once (default 64) |
+| `METRICS_PORT` | Port of `/metrics`, for Prometheus only; never routed by the ingress (default 9000; must differ from `API_PORT`) |
 | `READINESS_DRAIN_SECONDS` | After the first SIGTERM, how long the app keeps serving while `/readyz` answers 503, before the drain starts (whole seconds, default 5; 0 skips it). A second SIGTERM skips it |
 | `SHUTDOWN_GRACE_SECONDS` | After that, how long in-flight requests may finish (whole seconds, default 20). With the 5 s above, 25 s: under Kubernetes's 30 s |
 | `KEEP_ALIVE_TIMEOUT_SECONDS` | Idle keep-alive connections close after this; keep it above the load balancer's idle timeout (whole seconds, default 75) |
@@ -127,6 +128,7 @@ Open the deck at <http://localhost:5173> while the database is down to see its m
 | `GET /api/v1/ingredients` | The ingredient catalog for the picker (ETag, `304` when unchanged) |
 | `GET /api/v1/staples` | Staples grouped by kind and category (ETag, `304` when unchanged) |
 | `GET /healthz` | Liveness: the process answers. Never asks the database |
+| `GET :9000/metrics` | Prometheus metrics, on `METRICS_PORT`, not the API port (ADR-0014 rules 3 and 4) |
 | `GET /readyz` | Readiness: 200 `{"status": "ready"}`, or 503 `/problems/not-ready` once shutdown has begun. Never asks the database, so a database outage doesn't take every instance out of the load balancer (ADR-0014 rule 1) |
 
 Every error is an [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) `application/problem+json` body. A stale cursor returns `422` with type `/problems/cursor-expired`: search again without a cursor.

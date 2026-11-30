@@ -43,6 +43,8 @@ async def started(app: FastAPI) -> AsyncIterator[AsyncClient]:
 def settings(monkeypatch: pytest.MonkeyPatch) -> pytest.MonkeyPatch:
     monkeypatch.setenv("CURSOR_SIGNING_KEYS", json.dumps({"a": KEY}))
     monkeypatch.setenv("CURSOR_ACTIVE_KID", "a")
+    # Any free port: tests run side by side.
+    monkeypatch.setenv("METRICS_PORT", "0")
     return monkeypatch
 
 
@@ -111,7 +113,7 @@ def test_build_app_logs_its_settings_without_secrets(
         "REQUEST_TIMEOUT_SECONDS=8, MAX_IN_FLIGHT_REQUESTS=64, "
         "SHUTDOWN_GRACE_SECONDS=20, KEEP_ALIVE_TIMEOUT_SECONDS=75, "
         "READINESS_DRAIN_SECONDS=5, "
-        "API_HOST=127.0.0.1, API_PORT=8000, "
+        "API_HOST=127.0.0.1, API_PORT=8000, METRICS_PORT=0, "
         "LOG_LEVEL=INFO, LOG_FORMAT=json"
     ) in stdout
     assert "hunter2" not in stdout

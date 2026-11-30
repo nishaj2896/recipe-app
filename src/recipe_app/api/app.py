@@ -16,12 +16,13 @@ from recipe_app.api.access import RequestContext, log_unfinished_requests
 from recipe_app.api.guards import ConcurrencyLimit, Guards, RequestDeadline
 from recipe_app.api.headers import DOCS_PAGES, SecurityHeaders
 from recipe_app.api.limits import BodySizeLimit
+from recipe_app.api.metrics import Metrics, MetricsServer
 from recipe_app.api.problems import problem_media_types, register_problem_handlers
 from recipe_app.api.routes import CachedBody, health_router, router
 from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.infra.catalog_store import read_catalog
 from recipe_app.infra.config import ApiSettings
-from recipe_app.infra.database import create_engine
+from recipe_app.infra.database import create_engine, pool_status
 from recipe_app.infra.logs import configure_logging
 from recipe_app.infra.postgres import PostgresRecipeRepository
 from recipe_app.services.search import RecipeService
@@ -80,6 +81,7 @@ def _new_app(
         redoc_url="/redoc" if docs else None,
     )
     app.add_middleware(BodySizeLimit)
+    app.state.metrics = Metrics()
     app.state.retry_after = guards.retry_after
     _wrap_stack(app, docs=docs, guards=guards)
     register_problem_handlers(app)
@@ -107,7 +109,7 @@ def _wrap_stack(app: FastAPI, *, docs: bool, guards: Guards) -> None:
             timed, guards.max_in_flight, guards.retry_after, app.router.routes
         )
         secured = SecurityHeaders(limited, DOCS_PAGES if docs else frozenset())
-        return RequestContext(secured)
+        return RequestContext(secured, app.state.metrics)
 
     app.build_middleware_stack = build_middleware_stack  # type: ignore[method-assign]
 
@@ -115,6 +117,7 @@ def _wrap_stack(app: FastAPI, *, docs: bool, guards: Guards) -> None:
 def _serve(app: FastAPI, catalog: IngredientCatalog, service: RecipeService) -> None:
     """Hand the routes what they read from app.state."""
     app.state.service = service
+    app.state.metrics.serve_catalog(catalog.content_hash)
     app.state.ingredients_body = _cache(presenters.ingredients_response(catalog))
     app.state.staples_body = _cache(presenters.staples_response(catalog))
 
@@ -147,11 +150,19 @@ def build_app() -> FastAPI:
     keys = settings.signing_keys
     url = settings.url
     docs = settings.api_docs
+    metrics_port = settings.metrics_port
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        metrics: Metrics = app.state.metrics
+        # Bound before anything else: a taken port fails the start at once,
+        # and a slow start can be watched (ADR-0014 rule 3).
+        metrics_server = MetricsServer.start(metrics, settings.host, metrics_port)
+        app.state.metrics_server = metrics_server
+        logger.info("metrics on port %d", metrics_server.port)
         # One pool per process, opened and closed with the app.
         engine = create_engine(url, settings.engine_limits)
+        metrics.watch_pool(lambda: pool_status(engine))
         try:
             catalog = await read_catalog(engine)
             logger.info(
@@ -170,6 +181,7 @@ def build_app() -> FastAPI:
         finally:
             log_unfinished_requests()
             await engine.dispose()
+            metrics_server.stop()
 
     guards = Guards(
         request_timeout=settings.request_timeout,
