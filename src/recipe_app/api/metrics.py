@@ -147,8 +147,10 @@ class _PoolCollector(Collector):
         in_use, idle, overflow = self.status()
         family = GaugeMetricFamily(
             "recipe_app_db_pool_connections",
-            "Pooled database connections by state; the limit is pool size "
-            "plus overflow.",
+            "Pooled database connections. in_use plus idle is every open "
+            "connection, against the limit of pool size plus max overflow; "
+            "overflow is how many of those are past the pool size, already "
+            "counted in in_use or idle, so never sum all three.",
             labels=("state",),
         )
         family.add_metric(("in_use",), in_use)

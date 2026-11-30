@@ -137,7 +137,8 @@ class ApiSettings(DatabaseSettings):
     host: str = Field("127.0.0.1", min_length=1, validation_alias="API_HOST")
     port: int = Field(8000, ge=1, le=65535, validation_alias="API_PORT")
     # /metrics listens here, never on API_PORT, so the public ingress can't
-    # route to it (ADR-0014 rule 3). 0 picks a free port (tests).
+    # route to it (ADR-0014 rule 3). 0 picks a free port, which only tests
+    # want: Prometheus must know the port, and the startup line names it.
     metrics_port: int = Field(9000, ge=0, le=65535, validation_alias="METRICS_PORT")
     log_level: LogLevel = Field("INFO", validation_alias="LOG_LEVEL")
     log_format: LogFormat = Field("json", validation_alias="LOG_FORMAT")
