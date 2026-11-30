@@ -29,7 +29,8 @@ ENV PATH=/app/.venv/bin:$PATH \
     PYTHONUNBUFFERED=1 \
     API_HOST=0.0.0.0
 USER app
-EXPOSE 8000
+# 8000 is the API; 9000 is /metrics, for Prometheus only (ADR-0014 rule 3).
+EXPOSE 8000 9000
 # Every limit (deadline, shutdown grace, keep-alive) comes from the settings
 # (ADR-0013 rule 7). API_HOST is 0.0.0.0 here: the default, 127.0.0.1, is
 # unreachable from outside the container.

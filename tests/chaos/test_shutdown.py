@@ -70,6 +70,7 @@ async def serve(proxy: ChaosProxy, seeded_database_url: str) -> AsyncIterator[ob
             "CURSOR_SIGNING_KEYS": json.dumps({"a": KEY}),
             "CURSOR_ACTIVE_KID": "a",
             "API_PORT": str(port),
+            "METRICS_PORT": "0",
             "SHUTDOWN_GRACE_SECONDS": str(grace),
             "READINESS_DRAIN_SECONDS": str(hold),
             "REQUEST_TIMEOUT_SECONDS": "60",

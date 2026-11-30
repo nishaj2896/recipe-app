@@ -31,6 +31,7 @@ VARIABLES = (
     "READINESS_DRAIN_SECONDS",
     "API_HOST",
     "API_PORT",
+    "METRICS_PORT",
 )
 
 
@@ -332,6 +333,8 @@ def test_server_defaults(environ: pytest.MonkeyPatch) -> None:
     assert settings.readiness_drain == 5
     # Loopback unless told otherwise; the image sets API_HOST=0.0.0.0.
     assert (settings.host, settings.port) == ("127.0.0.1", 8000)
+    # Its own port, never the API's (ADR-0014 rule 3).
+    assert settings.metrics_port == 9000
 
 
 def test_server_settings_load(environ: pytest.MonkeyPatch) -> None:
@@ -343,6 +346,7 @@ def test_server_settings_load(environ: pytest.MonkeyPatch) -> None:
     environ.setenv("READINESS_DRAIN_SECONDS", "0")
     environ.setenv("API_HOST", "0.0.0.0")  # noqa: S104 (a test value)
     environ.setenv("API_PORT", "9000")
+    environ.setenv("METRICS_PORT", "9100")
 
     settings = ApiSettings.from_env()
 
@@ -352,6 +356,7 @@ def test_server_settings_load(environ: pytest.MonkeyPatch) -> None:
     assert settings.keep_alive == 90
     assert settings.readiness_drain == 0
     assert (settings.host, settings.port) == ("0.0.0.0", 9000)  # noqa: S104
+    assert settings.metrics_port == 9100
 
 
 @pytest.mark.parametrize(
@@ -371,6 +376,8 @@ def test_server_settings_load(environ: pytest.MonkeyPatch) -> None:
         ("READINESS_DRAIN_SECONDS", "2.5"),
         ("READINESS_DRAIN_SECONDS", "61"),
         ("API_PORT", "70000"),
+        ("METRICS_PORT", "70000"),
+        ("METRICS_PORT", "8000"),
     ],
 )
 def test_bad_server_settings_refuse_to_start(

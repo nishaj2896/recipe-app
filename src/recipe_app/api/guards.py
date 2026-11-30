@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from starlette.routing import BaseRoute, Match
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from recipe_app.api.access import ResponseCutError
+from recipe_app.api.access import ResponseCutError, note_unavailable
 from recipe_app.api.problems import DEFAULT_RETRY_AFTER_SECONDS, service_unavailable
 
 logger = logging.getLogger(__name__)
@@ -74,6 +74,7 @@ class RequestDeadline:
             if not deadline.expired():
                 raise
             logger.warning("request deadline of %gs exceeded", self.seconds)
+            note_unavailable("deadline")
             if started:
                 raise DeadlineExceededError from None
             await service_unavailable(self.retry_after)(scope, receive, send)
@@ -111,6 +112,7 @@ class ConcurrencyLimit:
 
         if self.in_flight >= self.limit:
             logger.warning("%d requests already in flight; shedding", self.in_flight)
+            note_unavailable("shed")
             route = next(
                 (r for r in self.routes if r.matches(scope)[0] is Match.FULL), None
             )

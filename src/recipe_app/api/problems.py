@@ -16,7 +16,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from recipe_app.api.access import current_request_id
+from recipe_app.api.access import current_request_id, note_unavailable
+from recipe_app.api.metrics import cause_label
 from recipe_app.api.schemas import FieldError, Problem
 from recipe_app.domain.cursor import ExpiredCursorError, InvalidCursorError
 from recipe_app.domain.matching import PantryError
@@ -188,6 +189,7 @@ async def _unavailable(request: Request, exc: StoreUnavailableError) -> JSONResp
     # One line per failure, at WARNING: a 503 is expected under failure, not
     # a bug. The cause is a kind and a class name, never the error's text.
     logger.warning("database unavailable: %s", exc.cause)
+    note_unavailable(cause_label(exc.cause))
     retry_after = getattr(request.app.state, "retry_after", DEFAULT_RETRY_AFTER_SECONDS)
     return service_unavailable(retry_after)
 

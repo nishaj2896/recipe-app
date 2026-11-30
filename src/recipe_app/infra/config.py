@@ -136,6 +136,9 @@ class ApiSettings(DatabaseSettings):
     )
     host: str = Field("127.0.0.1", min_length=1, validation_alias="API_HOST")
     port: int = Field(8000, ge=1, le=65535, validation_alias="API_PORT")
+    # /metrics listens here, never on API_PORT, so the public ingress can't
+    # route to it (ADR-0014 rule 3). 0 picks a free port (tests).
+    metrics_port: int = Field(9000, ge=0, le=65535, validation_alias="METRICS_PORT")
     log_level: LogLevel = Field("INFO", validation_alias="LOG_LEVEL")
     log_format: LogFormat = Field("json", validation_alias="LOG_FORMAT")
     _keys: SigningKeys = PrivateAttr()
@@ -169,6 +172,12 @@ class ApiSettings(DatabaseSettings):
         self._keys = _signing_keys(
             self.cursor_signing_keys.get_secret_value(), self.cursor_active_kid
         )
+        return self
+
+    @model_check(mode="after")
+    def _separate_metrics_port(self) -> Self:
+        if self.metrics_port == self.port:
+            raise ValueError("METRICS_PORT: must differ from API_PORT")
         return self
 
     @property
@@ -205,6 +214,7 @@ class ApiSettings(DatabaseSettings):
             "READINESS_DRAIN_SECONDS": str(self.readiness_drain),
             "API_HOST": self.host,
             "API_PORT": str(self.port),
+            "METRICS_PORT": str(self.metrics_port),
             "LOG_LEVEL": self.log_level,
             "LOG_FORMAT": self.log_format,
         }
