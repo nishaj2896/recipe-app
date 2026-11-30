@@ -1,7 +1,8 @@
 import pytest
 from httpx import AsyncClient
 
-from recipe_app.api.problems import PROBLEM_MEDIA_TYPE
+from recipe_app.api.problems import NOT_READY, PROBLEM_MEDIA_TYPE
+from recipe_app.api.readiness import begin_draining, stop_draining
 from tests.apps import AppFactory, client_for
 
 pytestmark = pytest.mark.anyio
@@ -261,6 +262,26 @@ async def test_healthz(client: AsyncClient) -> None:
     response = await client.get("/healthz")
 
     assert (response.status_code, response.json()) == (200, {"status": "ok"})
+
+
+async def test_readyz_is_ready_until_the_process_drains(client: AsyncClient) -> None:
+    ready = await client.get("/readyz")
+    begin_draining()
+    try:
+        draining = await client.get("/readyz")
+        served = await client.get("/api/v1/ingredients")
+    finally:
+        stop_draining()
+
+    assert (ready.status_code, ready.json()) == (200, {"status": "ready"})
+    assert draining.status_code == 503
+    assert draining.headers["content-type"] == PROBLEM_MEDIA_TYPE
+    assert "retry-after" not in draining.headers
+    body = draining.json()
+    assert body["type"] == NOT_READY
+    assert body["request_id"] == draining.headers["x-request-id"]
+    # Draining stops new traffic arriving; it never refuses what does arrive.
+    assert served.status_code == 200
 
 
 async def test_unknown_route_is_a_problem(client: AsyncClient) -> None:

@@ -28,6 +28,7 @@ PROBLEM_MEDIA_TYPE = "application/problem+json"
 INVALID_CURSOR = "/problems/invalid-cursor"
 CURSOR_EXPIRED = "/problems/cursor-expired"
 SERVICE_UNAVAILABLE = "/problems/service-unavailable"
+NOT_READY = "/problems/not-ready"
 # Advice, not a schedule: the web app never retries by itself (ADR-0013 rule 1).
 DEFAULT_RETRY_AFTER_SECONDS = 2
 _REQUEST_LOCATIONS = frozenset({"body", "path", "query", "header", "cookie"})
@@ -167,6 +168,20 @@ def service_unavailable(retry_after: int) -> JSONResponse:
     )
     response.headers["Retry-After"] = str(retry_after)
     return response
+
+
+def not_ready() -> JSONResponse:
+    """/readyz's 503 while draining (ADR-0014 rule 2). No Retry-After: only a
+    probe asks."""
+    return problem_response(
+        Problem(
+            type=NOT_READY,
+            title="Not Ready",
+            status=503,
+            detail="This instance is shutting down.",
+            request_id=current_request_id(),
+        )
+    )
 
 
 async def _unavailable(request: Request, exc: StoreUnavailableError) -> JSONResponse:

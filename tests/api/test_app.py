@@ -110,6 +110,7 @@ def test_build_app_logs_its_settings_without_secrets(
         "DATABASE_POOL_MAX_OVERFLOW=5, RETRY_AFTER_SECONDS=2, "
         "REQUEST_TIMEOUT_SECONDS=8, MAX_IN_FLIGHT_REQUESTS=64, "
         "SHUTDOWN_GRACE_SECONDS=20, KEEP_ALIVE_TIMEOUT_SECONDS=75, "
+        "READINESS_DRAIN_SECONDS=5, "
         "API_HOST=127.0.0.1, API_PORT=8000, "
         "LOG_LEVEL=INFO, LOG_FORMAT=json"
     ) in stdout

@@ -4,6 +4,7 @@
 
 import argparse
 import asyncio
+import contextlib
 import json
 import sys
 from collections.abc import Sequence
@@ -16,6 +17,9 @@ from recipe_app.infra.data import load_catalog, load_recipe_book
 from recipe_app.infra.database import create_engine
 from recipe_app.infra.logs import configure_logging
 from recipe_app.infra.sync import SyncError, sync
+
+# uvicorn's exit code when the app fails to start.
+STARTUP_FAILURE = 3
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -56,16 +60,19 @@ def _print_openapi() -> None:
 
 
 def _serve() -> None:
-    """uvicorn with every limit from ApiSettings (ADR-0013 rule 7).
+    """uvicorn with every limit from ApiSettings (ADR-0013 rule 7), holding
+    the first SIGTERM for the readiness delay (ADR-0014 rule 2).
 
     uvicorn's own logging config is skipped: configure_logging owns every
     handler, so the server's lines are JSON from its first one.
     """
     import uvicorn
 
+    from recipe_app.api.server import DrainingServer
+
     settings = ApiSettings.from_env()
     configure_logging(settings.log_level, settings.log_format)
-    uvicorn.run(
+    config = uvicorn.Config(
         "recipe_app.api.app:build_app",
         factory=True,
         host=settings.host,
@@ -73,8 +80,9 @@ def _serve() -> None:
         workers=1,
         log_config=None,
         access_log=False,
-        # After SIGTERM, in-flight requests get this long; then the server
-        # closes them and exits. Kubernetes kills at 30 s by default.
+        # After SIGTERM and the readiness delay, in-flight requests get this
+        # long; then the server closes them and exits. Kubernetes kills at
+        # 30 s by default (ADR-0014 rule 2 has the whole budget).
         timeout_graceful_shutdown=settings.shutdown_grace,
         # Longer than a load balancer's idle timeout (60 s on most), so the
         # balancer, not the app, closes an idle connection. The other way
@@ -82,6 +90,12 @@ def _serve() -> None:
         # answer the client 502.
         timeout_keep_alive=settings.keep_alive,
     )
+    server = DrainingServer(config, settings.readiness_drain)
+    with contextlib.suppress(KeyboardInterrupt):
+        server.run()
+    if not server.started:
+        # What uvicorn.run does: the app failed to start (ADR-0005 rule 7).
+        sys.exit(STARTUP_FAILURE)
 
 
 async def _sync() -> int:

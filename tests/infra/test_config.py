@@ -28,6 +28,7 @@ VARIABLES = (
     "MAX_IN_FLIGHT_REQUESTS",
     "SHUTDOWN_GRACE_SECONDS",
     "KEEP_ALIVE_TIMEOUT_SECONDS",
+    "READINESS_DRAIN_SECONDS",
     "API_HOST",
     "API_PORT",
 )
@@ -328,6 +329,7 @@ def test_server_defaults(environ: pytest.MonkeyPatch) -> None:
     assert settings.shutdown_grace == 20
     # Above a load balancer's 60 s idle timeout, so the balancer closes first.
     assert settings.keep_alive == 75
+    assert settings.readiness_drain == 5
     # Loopback unless told otherwise; the image sets API_HOST=0.0.0.0.
     assert (settings.host, settings.port) == ("127.0.0.1", 8000)
 
@@ -338,6 +340,7 @@ def test_server_settings_load(environ: pytest.MonkeyPatch) -> None:
     environ.setenv("MAX_IN_FLIGHT_REQUESTS", "10")
     environ.setenv("SHUTDOWN_GRACE_SECONDS", "5")
     environ.setenv("KEEP_ALIVE_TIMEOUT_SECONDS", "90")
+    environ.setenv("READINESS_DRAIN_SECONDS", "0")
     environ.setenv("API_HOST", "0.0.0.0")  # noqa: S104 (a test value)
     environ.setenv("API_PORT", "9000")
 
@@ -347,6 +350,7 @@ def test_server_settings_load(environ: pytest.MonkeyPatch) -> None:
     assert settings.max_in_flight == 10
     assert settings.shutdown_grace == 5
     assert settings.keep_alive == 90
+    assert settings.readiness_drain == 0
     assert (settings.host, settings.port) == ("0.0.0.0", 9000)  # noqa: S104
 
 
@@ -363,6 +367,9 @@ def test_server_settings_load(environ: pytest.MonkeyPatch) -> None:
         ("SHUTDOWN_GRACE_SECONDS", "0"),
         ("KEEP_ALIVE_TIMEOUT_SECONDS", "0"),
         ("KEEP_ALIVE_TIMEOUT_SECONDS", "1.5"),
+        ("READINESS_DRAIN_SECONDS", "-1"),
+        ("READINESS_DRAIN_SECONDS", "2.5"),
+        ("READINESS_DRAIN_SECONDS", "61"),
         ("API_PORT", "70000"),
     ],
 )

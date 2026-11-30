@@ -56,6 +56,7 @@ async def test_the_database_down_is_a_503_at_once_and_recovers(
 
     down, took = await timed(api, detail)
     catalog = await api.get("/api/v1/ingredients")
+    ready = await api.get("/readyz")
     await proxy.listen_again()
     back = await api.get(detail)
 
@@ -66,6 +67,9 @@ async def test_the_database_down_is_a_503_at_once_and_recovers(
     )
     # The catalog is served from memory: the deck still loads.
     assert catalog.status_code == 200
+    # Readiness never asks the database, so an outage can't pull every pod
+    # out of the load balancer at once (ADR-0014 rule 1).
+    assert ready.status_code == 200
     # No restart: the next request after the database returns just works.
     assert back.status_code == 200
 

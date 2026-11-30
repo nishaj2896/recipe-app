@@ -5,14 +5,21 @@ from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request, Response
+from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from recipe_app.api import presenters
-from recipe_app.api.problems import RecipeNotFoundError, problem_responses
+from recipe_app.api.problems import (
+    RecipeNotFoundError,
+    not_ready,
+    problem_responses,
+)
+from recipe_app.api.readiness import draining
 from recipe_app.api.schemas import (
     FoundRecipes,
     Health,
     IngredientsResponse,
+    Ready,
     RecipeDetail,
     SearchRequest,
     SearchResponse,
@@ -181,8 +188,22 @@ async def list_staples(
     "/healthz", tags=["ops"], response_model=Health, responses=problem_responses(500)
 )
 async def healthz() -> Health:
-    """Liveness only: the process is up. Readiness comes in Task 5."""
+    """Liveness: the process answers. Never asks the database (ADR-0014 rule 1)."""
     return Health(status="ok")
+
+
+@health_router.get(
+    "/readyz",
+    tags=["ops"],
+    response_model=Ready,
+    responses=problem_responses(500, 503),
+)
+async def readyz() -> Ready | JSONResponse:
+    """Readiness: send this instance new requests? 503 once it is shutting
+    down. Never asks the database (ADR-0014 rule 1)."""
+    if draining():
+        return not_ready()
+    return Ready(status="ready")
 
 
 def _cached_response(cached: CachedBody, if_none_match: str | None) -> Response:
