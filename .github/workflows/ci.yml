@@ -94,8 +94,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # Stamped with the commit and its time (ADR-0015 rule 5). On a pull
+      # request that's GitHub's merge commit, the code this job tests.
       - name: Build the API image
-        run: docker build --tag recipe-app-api:local .
+        run: scripts/image-build.sh recipe-app-api:local
       # ADR-0015 rules 1, 3, 4 and 7: under 150 MB unpacked; Trivy finds no
       # CRITICAL and no HIGH with a fix; migrate, sync and serve work with a
       # read-only root filesystem and no capabilities; SIGTERM exits 0.

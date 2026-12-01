@@ -119,8 +119,13 @@ curl -fsS -o /dev/null "http://127.0.0.1:$api_port/api/v1/recipes?q=dal" \
 curl -fsS -X POST -H 'content-type: application/json' -d '{"ingredient_ids": ["potato"]}' \
   -o /dev/null "http://127.0.0.1:$api_port/api/v1/recipes/search" \
   || { docker logs "$api"; fail "the pantry search did not answer 200"; }
-curl -fsS "http://127.0.0.1:$metrics_port/metrics" | grep -q '^recipe_app_build_info' \
+build_info="$(curl -fsS "http://127.0.0.1:$metrics_port/metrics" | grep '^recipe_app_build_info{')" \
   || fail "/metrics on the metrics port did not answer"
+# The commit in the image's label is the one the pod reports (rule 5).
+revision="$(docker inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image")"
+[[ "$build_info" == *"revision=\"$revision\""* ]] \
+  || fail "recipe_app_build_info ($build_info) does not carry the image's revision label '$revision'"
+echo "$build_info"
 echo "readyz, both searches and metrics answered"
 
 step "Smoke: SIGTERM exits 0"

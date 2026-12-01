@@ -90,3 +90,18 @@ EXPOSE 8000 9000
 # unreachable from outside the container.
 ENTRYPOINT ["/app/.venv/bin/recipe-app"]
 CMD ["serve"]
+
+# Which commit this is (ADR-0015 rule 5). Last, so a new commit rebuilds only
+# these layers. scripts/image-build.sh passes all three; a plain
+# `docker build` leaves them unknown. CREATED is the commit's time, not the
+# build's, so two builds of one commit carry the same labels.
+ARG GIT_SHA=unknown
+ARG APP_VERSION=unknown
+ARG CREATED=1970-01-01T00:00:00Z
+LABEL org.opencontainers.image.title="recipe-app-api" \
+      org.opencontainers.image.source="https://github.com/nishaj2896/recipe-app" \
+      org.opencontainers.image.revision="$GIT_SHA" \
+      org.opencontainers.image.version="$APP_VERSION" \
+      org.opencontainers.image.created="$CREATED"
+# Read by recipe_app_build_info's revision label.
+ENV RECIPE_APP_REVISION="$GIT_SHA"

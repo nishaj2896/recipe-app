@@ -13,6 +13,8 @@ cd "$(dirname "$0")/.."
 # Compose files can't switch a variable by profile, so the endpoint is set
 # here; plain `docker compose up` leaves it empty and tracing off.
 export RECIPE_APP_COMPOSE_TRACES_ENDPOINT=http://jaeger:4318
+# So the dashboard's Commit column names this checkout (ADR-0015 rule 5).
+export RECIPE_APP_GIT_SHA="${RECIPE_APP_GIT_SHA:-$(git rev-parse HEAD 2>/dev/null || echo unknown)}"
 
 docker compose --profile observability up --build -d --wait "$@"
 

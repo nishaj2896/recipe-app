@@ -191,6 +191,34 @@ async def test_the_catalog_and_the_build_are_labelled(
     assert series(app, "recipe_app_build_info")[0]["version"] != ""
 
 
+@pytest.mark.parametrize(
+    ("value", "revision"),
+    [
+        (
+            "0123456789abcdef0123456789abcdef01234567",
+            "0123456789abcdef0123456789abcdef01234567",
+        ),
+        ("abc1234", "abc1234"),
+        ("", "unknown"),
+        ("unknown", "unknown"),
+        ("main; rm -rf /", "unknown"),
+    ],
+)
+async def test_build_info_names_the_commit_from_the_image(
+    make_app: AppFactory,
+    monkeypatch: pytest.MonkeyPatch,
+    value: str,
+    revision: str,
+) -> None:
+    """ADR-0015 rule 5: the image's GIT_SHA reaches the dashboard; anything
+    but a commit sha is "unknown"."""
+    monkeypatch.setenv("RECIPE_APP_REVISION", value)
+    app = make_app()
+
+    [build] = series(app, "recipe_app_build_info")
+    assert build["revision"] == revision
+
+
 async def test_nothing_a_client_sends_reaches_a_label(make_app: AppFactory) -> None:
     app = make_app()
     async with client_for(app) as client:

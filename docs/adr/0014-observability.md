@@ -50,7 +50,7 @@ The budget is 5 s delay + 20 s drain + 2 s trace flush (rule 8) = 27 s, inside K
 | `recipe_app_unknown_ingredient_total` | counter | none | Requests that named an ingredient the pod's catalog doesn't know (rule 9) |
 | `recipe_app_db_pool_connections` | gauge | `state` (`in_use`, `idle`, `overflow`) | Pool headroom, against 5 + 5 |
 | `recipe_app_catalog_info` | gauge, always 1 | `content_hash` | Which catalog each pod serves |
-| `recipe_app_build_info` | gauge, always 1 | `version` | Which release each pod runs |
+| `recipe_app_build_info` | gauge, always 1 | `version`, `revision` (since ADR-0015 rule 5) | Which release, and which git commit, each pod runs |
 
 The histogram's buckets are 5, 10, 25, 50, 100, 200, 300 and 500 ms, then 1, 2, 4 and 8 s. There are edges at the search's 200 ms p95 budget (Task 3) and at the 8 s request deadline, so the dashboard can count exactly how many requests met the budget. The standard process and garbage-collector metrics of `prometheus-client` stay on.
 

@@ -45,7 +45,7 @@ There are two ways to run everything with one command. Both serve the web app on
 docker compose up --build    # Ctrl+C stops it; `docker compose down` removes the containers and keeps the data
 ```
 
-It starts the database, applies the migrations and loads the data files (the one-off `migrate` and `sync` services, in that order), then starts the API and the Vite dev server. Web changes reload live. After changing Python code, data files or migrations, run it again with `--build`.
+It starts the database, applies the migrations and loads the data files (the one-off `migrate` and `sync` services, in that order), then starts the API and the Vite dev server. Web changes reload live. After changing Python code, data files or migrations, run it again with `--build`; `RECIPE_APP_GIT_SHA=$(git rev-parse HEAD) docker compose up --build` also stamps the image with the commit, for the dashboard's Commit column.
 
 The API image is distroless and under the 150 MB limit of ADR-0015. It runs as uid 65532 with a read-only filesystem, and it has no shell, so `docker compose exec api sh` doesn't work. Its program is `recipe-app`, so `docker compose run --rm api db sync` runs a command in it. To look inside the running API, attach a throwaway container as the same user: `docker run --rm -it --user 65532:65532 --pid container:recipe-app-api-1 --network container:recipe-app-api-1 busybox`, then `ls /proc/1/root/app` (`docker compose ps` shows the container's name, if it isn't `recipe-app-api-1`).
 
@@ -177,7 +177,7 @@ Every error is an [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) `applicatio
 | Stop it (keeps the data) | `docker compose down` |
 | Wipe it | `docker compose down -v` |
 | Apply migrations | `uv run recipe-app db migrate` (needs `DATABASE_URL`; does what `uv run alembic upgrade head` does; compose and the image use it, since the image has no shell (ADR-0015 rule 6)) |
-| Check the API image as CI does: size under 150 MB, Trivy, a read-only smoke test | `docker compose build api && scripts/image-check.sh` (needs Docker; ADR-0015 rules 1, 3, 4 and 7) |
+| Check the API image as CI does: size under 150 MB, Trivy, a read-only smoke test | `scripts/image-build.sh && scripts/image-check.sh` (needs Docker; ADR-0015 rules 1, 3, 4, 5 and 7) |
 | Load the data files into the database | `uv run recipe-app db sync` (needs `DATABASE_URL`) |
 | New migration (a draft: read it before committing) | `uv run alembic revision --autogenerate -m "<what changed>"` |
 | Run the database tests | `TEST_DATABASE_URL=postgresql+asyncpg://recipe_app:recipe_app@localhost:5433/recipe_app uv run pytest` |
