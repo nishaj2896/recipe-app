@@ -43,7 +43,7 @@ services:
   migrate:
     build: .
     image: recipe-app-api:local
-    command: ["recipe-app", "db", "migrate"]
+    command: ["db", "migrate"]
     environment:
       DATABASE_URL: *database-url
     <<: *locked-down
@@ -55,7 +55,7 @@ services:
   sync:
     build: .
     image: recipe-app-api:local
-    command: ["recipe-app", "db", "sync"]
+    command: ["db", "sync"]
     environment:
       DATABASE_URL: *database-url
     <<: *locked-down
