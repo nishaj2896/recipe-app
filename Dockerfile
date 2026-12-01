@@ -55,6 +55,10 @@ RUN set -eux; \
         # scanners to flag. uuid works without its C helper (and libuuid):
         # uuid4 reads os.urandom either way.
         "$stdlib"/sqlite3 "$stdlib"/lib-dynload/_sqlite3.* "$stdlib"/lib-dynload/_uuid.*; \
+    # The official image ships no bytecode. Compiled here, so a read-only
+    # container doesn't recompile the stdlib from source on every start.
+    # unchecked-hash: valid whatever the files' timestamps after COPY.
+    python -m compileall -q -j0 --invalidation-mode unchecked-hash "$stdlib"; \
     # libz, libzstd, libssl and libcrypto come with the runtime base.
     for name in libbz2.so.1.0 libcrypt.so.1 libffi.so.8 liblzma.so.5; do \
         cp -aL "$lib/$name" "/out$lib/"; \
@@ -73,9 +77,9 @@ COPY data ./data
 ENV PATH=/app/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
     PYTHONUNBUFFERED=1 \
     API_HOST=0.0.0.0
-# Fails the build if a copied C module can't find a library it links, rather
-# than at the first request that imports it. No shell here, so Python runs it.
-RUN ["python", "-B", "-c", "import importlib, pathlib, sys; [importlib.import_module(p.name.split('.')[0]) for p in pathlib.Path(sys.base_prefix, 'lib', 'python3.12', 'lib-dynload').glob('*.so')]; import recipe_app.api.app"]
+# Fails the build if a copied C module can't find a library it links, or the
+# app or the migration path can't import, rather than at the first request. No shell here, so Python runs it.
+RUN ["python", "-B", "-c", "import importlib, pathlib, sys; [importlib.import_module(p.name.split('.')[0]) for p in pathlib.Path(sys.base_prefix, 'lib', 'python3.12', 'lib-dynload').glob('*.so')]; import recipe_app.api.app, recipe_app.cli, alembic.command, alembic.config"]
 # The distroless nonroot user, by number, so Kubernetes can check
 # runAsNonRoot without reading /etc/passwd (rule 8).
 USER 65532:65532

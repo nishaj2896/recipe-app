@@ -12,6 +12,14 @@ updates:
       prefix: "chore(docker)"
     # The three Python and distroless lines must move together (ADR-0015
     # rule 2), so one pull request carries every digest bump.
+    # Digests only. A tag change is a change of its own: Python 3.13 is a
+    # separate decision (ADR-0015), and uv moves with CI's four setup-uv pins.
+    # Python 3.12.x patch releases still arrive through the tag's digest.
+    ignore:
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "ghcr.io/astral-sh/uv"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
     groups:
       base-images:
         patterns: ["*"]
