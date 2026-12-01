@@ -1,10 +1,25 @@
 # syntax=docker/dockerfile:1
-# The API image. It holds the app, the migrations and the data files, so the
-# same image serves the API, applies migrations and runs `recipe-app db sync`.
+# The API image (ADR-0015). It holds the app, the migrations and the data
+# files, so the same image serves the API (`serve`, the default), applies
+# migrations (`db migrate`) and loads the data (`db sync`).
+#
+# The runtime is distroless: no shell, no package manager, only glibc,
+# OpenSSL and CA certificates, plus the Python 3.12 copied in below. Every
+# base is pinned by the digest of its multi-platform index, so the same lines
+# build on amd64 (CI) and arm64 (Apple Silicon); Dependabot proposes new
+# digests (rule 8).
+#
+# The Python stages MUST use the same Debian suite as the runtime: the
+# interpreter and its libraries are copied across, and only run on the glibc
+# and library ABI they were built against. trixie = cc-debian13. Moving to
+# Debian 14 changes all three FROM lines in one pull request (rule 2).
 
-FROM python:3.12-slim AS build
 # The same uv version CI pins.
-COPY --from=ghcr.io/astral-sh/uv:0.13.1 /uv /bin/uv
+FROM ghcr.io/astral-sh/uv:0.13.1@sha256:4a1f3666816dafadd20ceb71eac9a7d56d7ef30279f7d64048519ab901ada336 AS uv
+
+# Builds the virtualenv against exactly the Python the runtime gets.
+FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS build
+COPY --from=uv /uv /bin/uv
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
     UV_PYTHON_DOWNLOADS=never
@@ -18,20 +33,60 @@ COPY src ./src
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-dev --no-editable
 
-FROM python:3.12-slim
-RUN groupadd --system app && useradd --system --gid app --uid 10001 app
+# Collects, under /out, the interpreter, the standard library a server needs,
+# and the shared libraries its C modules load that the runtime base lacks,
+# with their dpkg records so Trivy still scans them (rule 2).
+FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS python
+RUN set -eux; \
+    lib="/usr/lib/$(uname -m)-linux-gnu"; \
+    mkdir -p /out/usr/local/bin /out/usr/local/lib "/out$lib" /out/var/lib/dpkg/status.d; \
+    cp -a /usr/local/bin/python3.12 /usr/local/bin/python3 /usr/local/bin/python /out/usr/local/bin/; \
+    cp -a /usr/local/lib/libpython3.12.so* /usr/local/lib/python3.12 /out/usr/local/lib/; \
+    stdlib=/out/usr/local/lib/python3.12; \
+    # What a server never imports: the installer, the GUI and terminal UIs,
+    # the dbm stores, 2to3, the docs data and CPython's own tests.
+    rm -rf "$stdlib"/ensurepip "$stdlib"/idlelib "$stdlib"/tkinter "$stdlib"/turtledemo \
+        "$stdlib"/turtle.py "$stdlib"/lib2to3 "$stdlib"/pydoc_data "$stdlib"/test \
+        "$stdlib"/site-packages/pip "$stdlib"/site-packages/pip-*.dist-info \
+        "$stdlib"/lib-dynload/_tkinter.* "$stdlib"/lib-dynload/_curses* \
+        "$stdlib"/lib-dynload/readline.* "$stdlib"/lib-dynload/_dbm.* \
+        "$stdlib"/lib-dynload/_gdbm.* \
+        # The app's database is Postgres: no SQLite, and no libsqlite3 for
+        # scanners to flag. uuid works without its C helper (and libuuid):
+        # uuid4 reads os.urandom either way.
+        "$stdlib"/sqlite3 "$stdlib"/lib-dynload/_sqlite3.* "$stdlib"/lib-dynload/_uuid.*; \
+    # The official image ships no bytecode. Compiled here, so a read-only
+    # container doesn't recompile the stdlib from source on every start.
+    # unchecked-hash: valid whatever the files' timestamps after COPY.
+    python -m compileall -q -j0 --invalidation-mode unchecked-hash "$stdlib"; \
+    # libz, libzstd, libssl and libcrypto come with the runtime base.
+    for name in libbz2.so.1.0 libcrypt.so.1 libffi.so.8 liblzma.so.5; do \
+        cp -aL "$lib/$name" "/out$lib/"; \
+        package="$(dpkg-query -S "$lib/$name" | cut -d: -f1)"; \
+        dpkg-query -s "$package" > "/out/var/lib/dpkg/status.d/$package"; \
+    done
+
+FROM gcr.io/distroless/cc-debian13:nonroot@sha256:29ee70762214fe8190cea04ef1c0a84a8365879e047ce8f911ae5a5ab2355fa2
+COPY --from=python /out/usr /usr
+COPY --from=python /out/var /var
 WORKDIR /app
 COPY --from=build /app/.venv ./.venv
 COPY alembic.ini ./
 COPY migrations ./migrations
 COPY data ./data
-ENV PATH=/app/.venv/bin:$PATH \
+ENV PATH=/app/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
     PYTHONUNBUFFERED=1 \
     API_HOST=0.0.0.0
-USER app
+# Fails the build if a copied C module can't find a library it links, or the
+# app or the migration path can't import, rather than at the first request. No shell here, so Python runs it.
+RUN ["python", "-B", "-c", "import importlib, pathlib, sys; [importlib.import_module(p.name.split('.')[0]) for p in pathlib.Path(sys.base_prefix, 'lib', 'python3.12', 'lib-dynload').glob('*.so')]; import recipe_app.api.app, recipe_app.cli, alembic.command, alembic.config"]
+# The distroless nonroot user, by number, so Kubernetes can check
+# runAsNonRoot without reading /etc/passwd (rule 8).
+USER 65532:65532
 # 8000 is the API; 9000 is /metrics, for Prometheus only (ADR-0014 rule 3).
 EXPOSE 8000 9000
 # Every limit (deadline, shutdown grace, keep-alive) comes from the settings
 # (ADR-0013 rule 7). API_HOST is 0.0.0.0 here: the default, 127.0.0.1, is
 # unreachable from outside the container.
-CMD ["recipe-app", "serve"]
+ENTRYPOINT ["/app/.venv/bin/recipe-app"]
+CMD ["serve"]

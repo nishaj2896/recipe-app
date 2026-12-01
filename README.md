@@ -47,6 +47,8 @@ docker compose up --build    # Ctrl+C stops it; `docker compose down` removes th
 
 It starts the database, applies the migrations and loads the data files (the one-off `migrate` and `sync` services, in that order), then starts the API and the Vite dev server. Web changes reload live. After changing Python code, data files or migrations, run it again with `--build`.
 
+The API image is distroless and under the 150 MB limit of ADR-0015. It runs as uid 65532 with a read-only filesystem, and it has no shell, so `docker compose exec api sh` doesn't work. Its program is `recipe-app`, so `docker compose run --rm api db sync` runs a command in it. To look inside the running API, attach a throwaway container as the same user: `docker run --rm -it --user 65532:65532 --pid container:recipe-app-api-1 --network container:recipe-app-api-1 busybox`, then `ls /proc/1/root/app` (`docker compose ps` shows the container's name, if it isn't `recipe-app-api-1`).
+
 **On your machine** (needs Docker Desktop for the database, plus uv and Node 22):
 
 ```bash
@@ -81,7 +83,7 @@ The API reads recipes and the ingredient catalog from PostgreSQL, so start the l
 ```bash
 docker compose up -d --wait postgres
 export DATABASE_URL=postgresql+asyncpg://recipe_app:recipe_app@localhost:5433/recipe_app
-uv run alembic upgrade head
+uv run recipe-app db migrate
 uv run recipe-app db sync
 ```
 

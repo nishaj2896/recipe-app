@@ -1,0 +1,25 @@
+# Version updates for the Dockerfile's base images only (ADR-0015 rule 8):
+# each FROM is pinned by digest, and this proposes the new digest when a
+# pinned tag gets one. pip and npm get no version updates from here; they
+# keep Dependabot's security updates, which need no config.
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(docker)"
+    # The three Python and distroless lines must move together (ADR-0015
+    # rule 2), so one pull request carries every digest bump.
+    # Digests only. A tag change is a change of its own: Python 3.13 is a
+    # separate decision (ADR-0015), and uv moves with CI's four setup-uv pins.
+    # Python 3.12.x patch releases still arrive through the tag's digest.
+    ignore:
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "ghcr.io/astral-sh/uv"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+    groups:
+      base-images:
+        patterns: ["*"]
