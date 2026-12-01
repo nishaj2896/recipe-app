@@ -148,3 +148,23 @@ def test_the_level_applies(capfd: pytest.CaptureFixture[str]) -> None:
     logging.getLogger("recipe_app.x").warning("loud")
 
     assert "quiet" not in capfd.readouterr().out
+
+
+@pytest.mark.usefixtures("fresh_loggers")
+def test_a_dead_trace_collector_is_a_warning_not_an_error(
+    capfd: pytest.CaptureFixture[str],
+) -> None:
+    """The exporter logs ERROR every batch while the collector is down; an
+    ERROR alert must not page for it (review of #141)."""
+    configure_logging()
+
+    logging.getLogger("opentelemetry.exporter.otlp.proto.http.trace_exporter").error(
+        "Failed to export span batch"
+    )
+    logging.getLogger("recipe_app.x").error("a real failure")
+
+    lines = [json.loads(line) for line in capfd.readouterr().out.splitlines()]
+    assert [(line["logger"].split(".")[0], line["level"]) for line in lines] == [
+        ("opentelemetry", "WARNING"),
+        ("recipe_app", "ERROR"),
+    ]

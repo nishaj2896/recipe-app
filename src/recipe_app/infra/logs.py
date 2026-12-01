@@ -69,6 +69,19 @@ class _AppHandler(logging.StreamHandler):  # type: ignore[type-arg]
     """Marks the handler this module installed, so a second call adds none."""
 
 
+def _demote_exporter_errors(record: logging.LogRecord) -> bool:
+    """A dead trace collector is not an app failure (ADR-0014 rule 8).
+
+    The OTLP exporter logs ERROR on every failed batch, about every 5 s while
+    the collector is down. Those lines stay visible as WARNING, so an alert on
+    ERROR lines never pages for a tracing outage that costs requests nothing.
+    """
+    if record.name.startswith("opentelemetry") and record.levelno > logging.WARNING:
+        record.levelno = logging.WARNING
+        record.levelname = "WARNING"
+    return True
+
+
 def configure_logging(level: LogLevel = "INFO", fmt: LogFormat = "json") -> None:
     """Idempotent: a second call adds no second handler.
 
@@ -82,6 +95,7 @@ def configure_logging(level: LogLevel = "INFO", fmt: LogFormat = "json") -> None
     if not any(isinstance(h, _AppHandler) for h in root.handlers):
         handler = _AppHandler(sys.stdout)
         handler.setFormatter(JsonFormatter() if fmt == "json" else TextFormatter())
+        handler.addFilter(_demote_exporter_errors)
         root.addHandler(handler)
     root.setLevel(logging.WARNING)
 

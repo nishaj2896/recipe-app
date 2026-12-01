@@ -97,6 +97,7 @@ Then open <http://127.0.0.1:8000/docs> and try `POST /api/v1/recipes/search` wit
 | `OTEL_SERVICE_NAME` | The service name on every span (default `recipe-app-api`) |
 | `OTEL_TRACES_SAMPLER_ARG` | Share of new traces kept, 0 to 1 (default 1.0). `OTEL_TRACES_SAMPLER` may only be unset or `parentbased_traceidratio` |
 | `TRACE_TRUST_INCOMING` | `true` continues a client's `traceparent`; `false` (default) starts a new trace for every request. Turn on only behind an ingress that strips outside trace headers (ADR-0014 rule 6) |
+| Other `OTEL_*` | Passed through to the exporter unchecked: `OTEL_EXPORTER_OTLP_HEADERS` (for a collector that needs a token), `OTEL_EXPORTER_OTLP_CERTIFICATE`, `OTEL_EXPORTER_OTLP_COMPRESSION`, `OTEL_RESOURCE_ATTRIBUTES`. While the collector is down, the exporter logs a WARNING about every 5 s and requests are unaffected |
 | `READINESS_DRAIN_SECONDS` | After the first SIGTERM, how long the app keeps serving while `/readyz` answers 503, before the drain starts (whole seconds, default 5; 0 skips it). A second SIGTERM skips it |
 | `SHUTDOWN_GRACE_SECONDS` | After that, how long in-flight requests may finish (whole seconds, default 20). With the 5 s above, 25 s: under Kubernetes's 30 s |
 | `KEEP_ALIVE_TIMEOUT_SECONDS` | Idle keep-alive connections close after this; keep it above the load balancer's idle timeout (whole seconds, default 75) |

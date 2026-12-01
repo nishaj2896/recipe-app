@@ -1,9 +1,13 @@
 """OpenTelemetry traces (ADR-0014 rules 5 to 8).
 
 Off unless an OTLP endpoint is set. When on, the provider is built here from
-our own validated settings, never from the SDK reading OTEL_* by itself, and
-it is passed to whoever makes spans rather than installed globally: a global
-provider would wake FastAPI's built-in telemetry (rule 5).
+our own validated settings (endpoint, service name, sampler) rather than the
+SDK reading those OTEL_* variables by itself. The exporter and the resource
+still read the standard variables we don't set (OTEL_EXPORTER_OTLP_HEADERS,
+_CERTIFICATE, _COMPRESSION, OTEL_RESOURCE_ATTRIBUTES), which pass through
+unchecked. The provider is passed to whoever makes spans rather than
+installed globally: a global provider would wake FastAPI's built-in
+telemetry (rule 5).
 """
 
 import asyncio
