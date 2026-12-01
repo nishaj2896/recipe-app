@@ -71,12 +71,22 @@ class AllStaplesMatch:
 
 
 class PantryError(ValueError):
-    """The request names ids the catalog never published; `problems` lists all."""
+    """The request names ids the catalog never published; `problems` lists all.
 
-    def __init__(self, problems: list[str]) -> None:
+    `unknown` counts the problems that are an id this catalog doesn't know.
+    When those are all of them, the pod's catalog may simply be behind the
+    client's (ADR-0014 rule 9): a reason to try again, not a client bug.
+    """
+
+    def __init__(self, problems: list[str], *, unknown: int = 0) -> None:
         self.problems = problems
+        self.unknown = unknown
         lines = "\n".join(f"- {problem}" for problem in problems)
         super().__init__(f"invalid search request:\n{lines}")
+
+    @property
+    def only_unknown(self) -> bool:
+        return bool(self.problems) and self.unknown == len(self.problems)
 
 
 def resolve_pantry(
@@ -90,11 +100,12 @@ def resolve_pantry(
     Collects every problem before raising, like build_recipe.
     """
     problems: list[str] = []
+    unknown: list[str] = []
     have: set[str] = set()
     out_of: set[str] = set()
     ignored: dict[str, Ignored] = {}
 
-    for found in _resolve("ingredient_ids", ingredient_ids, catalog, problems):
+    for found in _resolve("ingredient_ids", ingredient_ids, catalog, problems, unknown):
         if found.retired:
             ignored.setdefault(found.id, Ignored(found, IgnoredReason.RETIRED))
         elif found.ingredient_class is IngredientClass.STAPLE:
@@ -102,7 +113,9 @@ def resolve_pantry(
         else:
             have.add(found.id)
 
-    for found in _resolve("excluded_staples", excluded_staples, catalog, problems):
+    for found in _resolve(
+        "excluded_staples", excluded_staples, catalog, problems, unknown
+    ):
         if found.retired:
             ignored.setdefault(found.id, Ignored(found, IgnoredReason.RETIRED))
         elif found.ingredient_class is not IngredientClass.STAPLE:
@@ -111,7 +124,7 @@ def resolve_pantry(
             out_of.add(found.id)
 
     if problems:
-        raise PantryError(problems)
+        raise PantryError(problems, unknown=len(unknown))
 
     return Pantry(
         have=frozenset(have),
@@ -121,7 +134,11 @@ def resolve_pantry(
 
 
 def _resolve(
-    field: str, ids: Sequence[str], catalog: IngredientCatalog, problems: list[str]
+    field: str,
+    ids: Sequence[str],
+    catalog: IngredientCatalog,
+    problems: list[str],
+    unknown: list[str],
 ) -> list[Ingredient]:
     found: list[Ingredient] = []
     seen: set[str] = set()
@@ -133,6 +150,7 @@ def _resolve(
         ingredient = catalog.by_id.get(ingredient_id)
         if ingredient is None:
             problems.append(f"{field}: unknown ingredient {ingredient_id!r}")
+            unknown.append(ingredient_id)
         else:
             found.append(ingredient)
     return found

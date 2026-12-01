@@ -113,12 +113,20 @@ class RecipeService:
             if query.cursor is None
             else decode_cursor(query.cursor, scope, self._keys, now=now)
         )
-        pantry = resolve_pantry(
-            ingredient_ids=query.ingredient_ids,
-            excluded_staples=query.excluded_staples,
-            catalog=self._catalog,
-        )
-        self._check_avoided(query.avoid_ingredient_ids)
+        avoided = self._unknown_avoided(query.avoid_ingredient_ids)
+        try:
+            pantry = resolve_pantry(
+                ingredient_ids=query.ingredient_ids,
+                excluded_staples=query.excluded_staples,
+                catalog=self._catalog,
+            )
+        except PantryError as error:
+            # One answer lists every problem, the ids to avoid included.
+            raise PantryError(
+                error.problems + avoided, unknown=error.unknown + len(avoided)
+            ) from None
+        if avoided:
+            raise PantryError(avoided, unknown=len(avoided))
         filters = SearchFilters(
             diet=query.diet,
             max_total_minutes=query.max_total_minutes,
@@ -146,12 +154,12 @@ class RecipeService:
         )
         return SearchResult(deck=deck, ignored=pantry.ignored, next_cursor=next_cursor)
 
-    def _check_avoided(self, ingredient_ids: frozenset[str]) -> None:
-        """Every id to avoid was published once; a retired one is fine to avoid,
-        since no live recipe uses it.
+    def _unknown_avoided(self, ingredient_ids: frozenset[str]) -> list[str]:
+        """A problem for each id to avoid that was never published; a retired
+        one is fine to avoid, since no live recipe uses it.
         """
-        unknown = sorted(i for i in ingredient_ids if i not in self._catalog.by_id)
-        if unknown:
-            raise PantryError(
-                [f"avoid_ingredient_ids: unknown ingredient {i!r}" for i in unknown]
-            )
+        return [
+            f"avoid_ingredient_ids: unknown ingredient {i!r}"
+            for i in sorted(ingredient_ids)
+            if i not in self._catalog.by_id
+        ]

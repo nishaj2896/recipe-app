@@ -97,7 +97,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(rate(http_server_request_duration_seconds_count{job=\"recipe-app-api\", route!~\"/healthz|/readyz\", status=~\"5..\"}[$__rate_interval])) / sum(rate(http_server_request_duration_seconds_count{job=\"recipe-app-api\", route!~\"/healthz|/readyz\"}[$__rate_interval])) >= 0"
+          "expr": "(sum(rate(http_server_request_duration_seconds_count{job=\"recipe-app-api\", route!~\"/healthz|/readyz\", status=~\"5..\"}[$__rate_interval])) or vector(0)) / sum(rate(http_server_request_duration_seconds_count{job=\"recipe-app-api\", route!~\"/healthz|/readyz\"}[$__rate_interval])) >= 0"
         }
       ],
       "fieldConfig": {
@@ -229,7 +229,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(rate(http_server_request_duration_seconds_bucket{job=\"recipe-app-api\", route=\"/api/v1/recipes/search\", le=\"0.2\"}[$__rate_interval])) / sum(rate(http_server_request_duration_seconds_count{job=\"recipe-app-api\", route=\"/api/v1/recipes/search\"}[$__rate_interval])) >= 0"
+          "expr": "(sum(rate(http_server_request_duration_seconds_bucket{job=\"recipe-app-api\", route=\"/api/v1/recipes/search\", le=\"0.2\"}[$__rate_interval])) or vector(0)) / sum(rate(http_server_request_duration_seconds_count{job=\"recipe-app-api\", route=\"/api/v1/recipes/search\"}[$__rate_interval])) >= 0"
         }
       ],
       "fieldConfig": {
@@ -783,14 +783,82 @@
     },
     {
       "id": 12,
+      "type": "timeseries",
+      "title": "Unknown-ingredient 422s",
+      "description": "Searches answered 422 /problems/unknown-ingredient: every problem in the request is an ingredient id this pod's catalog lacks. Expect a short blip after a catalog sync while pods restart. It means pods serve different catalogs only when the hash per pod above disagrees too; on its own it can be a client sending junk ids.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 27,
+        "w": 12,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(recipe_app_unknown_ingredient_total{job=\"recipe-app-api\"}[$__rate_interval]))",
+          "legendFormat": "searches"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 13,
       "type": "text",
       "title": "Find a trace",
       "description": "",
       "gridPos": {
-        "x": 0,
+        "x": 12,
         "y": 27,
-        "w": 24,
-        "h": 4
+        "w": 12,
+        "h": 6
       },
       "options": {
         "mode": "markdown",

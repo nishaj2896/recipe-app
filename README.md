@@ -155,7 +155,7 @@ Open the deck at <http://localhost:5173> while the database is down to see its m
 | `GET :9000/metrics` | Prometheus metrics, on `METRICS_PORT`, not the API port (ADR-0014 rules 3 and 4) |
 | `GET /readyz` | Readiness: 200 `{"status": "ready"}`, or 503 `/problems/not-ready` once shutdown has begun. Never asks the database, so a database outage doesn't take every instance out of the load balancer (ADR-0014 rule 1) |
 
-Every error is an [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) `application/problem+json` body. A stale cursor returns `422` with type `/problems/cursor-expired`: search again without a cursor.
+Every error is an [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) `application/problem+json` body. A stale cursor returns `422` with type `/problems/cursor-expired`: search again without a cursor. A search whose only problem is ingredient ids the server's catalog doesn't know returns `422` with type `/problems/unknown-ingredient` and the same `errors` list: right after a catalog update a pod may lag behind the app, so try again in a minute (ADR-0014 rule 9).
 
 ## Development
 
