@@ -201,6 +201,23 @@ async def test_only_unknown_ids_is_its_own_problem_and_counted(
     assert unknown_ingredients(app) == 1
 
 
+async def test_unknown_ids_to_avoid_are_listed_with_the_pantry_ones(
+    client: AsyncClient,
+) -> None:
+    """One answer lists every unknown id, wherever the request put it."""
+    response = await client.post(
+        SEARCH,
+        json={"ingredient_ids": ["kryptonite"], "avoid_ingredient_ids": ["unicorn"]},
+    )
+
+    assert_problem(response, 422, UNKNOWN_INGREDIENT)
+    assert response.json()["errors"] == [
+        {"field": "ingredient_ids", "message": "unknown ingredient 'kryptonite'"},
+        {"field": "avoid_ingredient_ids", "message": "unknown ingredient 'unicorn'"},
+    ]
+    assert response.json()["detail"].startswith("2 ingredient ids are")
+
+
 async def test_unknown_mixed_with_other_problems_stays_generic(
     make_app: AppFactory,
 ) -> None:

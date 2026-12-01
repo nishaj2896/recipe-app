@@ -785,7 +785,7 @@
       "id": 12,
       "type": "timeseries",
       "title": "Unknown-ingredient 422s",
-      "description": "Searches answered 422 /problems/unknown-ingredient: every id the client sent is missing from this pod's catalog. Expect a short blip after a catalog sync while pods restart; a lasting rate means pods serve different catalogs (compare the hash per pod above).",
+      "description": "Searches answered 422 /problems/unknown-ingredient: every problem in the request is an ingredient id this pod's catalog lacks. Expect a short blip after a catalog sync while pods restart. It means pods serve different catalogs only when the hash per pod above disagrees too; on its own it can be a client sending junk ids.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
