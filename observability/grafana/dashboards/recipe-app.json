@@ -277,7 +277,7 @@
       "id": 5,
       "type": "table",
       "title": "Catalog and build per pod",
-      "description": "The catalog hash each pod serves, and its release. Pods that disagree on the hash are mid-rollout of a catalog change.",
+      "description": "The catalog hash each pod serves, and its release and git commit. Pods that disagree on the hash are mid-rollout of a catalog change.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -295,7 +295,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "recipe_app_catalog_info{job=\"recipe-app-api\"} * on (instance) group_left (version) recipe_app_build_info{job=\"recipe-app-api\"}",
+          "expr": "recipe_app_catalog_info{job=\"recipe-app-api\"} * on (instance) group_left (version, revision) recipe_app_build_info{job=\"recipe-app-api\"}",
           "format": "table",
           "instant": true
         }
@@ -313,7 +313,8 @@
             "renameByName": {
               "instance": "Pod",
               "content_hash": "Catalog hash",
-              "version": "Release"
+              "version": "Release",
+              "revision": "Commit"
             }
           }
         }

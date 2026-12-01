@@ -177,7 +177,7 @@ Every error is an [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) `applicatio
 | Stop it (keeps the data) | `docker compose down` |
 | Wipe it | `docker compose down -v` |
 | Apply migrations | `uv run recipe-app db migrate` (needs `DATABASE_URL`; does what `uv run alembic upgrade head` does; compose and the image use it, since the image has no shell (ADR-0015 rule 6)) |
-| Check the API image as CI does: size under 150 MB, Trivy, a read-only smoke test | `docker compose build api && scripts/image-check.sh` (needs Docker; ADR-0015 rules 1, 3, 4 and 7) |
+| Check the API image as CI does: size under 150 MB, Trivy, a read-only smoke test | `scripts/image-build.sh && scripts/image-check.sh` (needs Docker; ADR-0015 rules 1, 3, 4, 5 and 7) |
 | Load the data files into the database | `uv run recipe-app db sync` (needs `DATABASE_URL`) |
 | New migration (a draft: read it before committing) | `uv run alembic revision --autogenerate -m "<what changed>"` |
 | Run the database tests | `TEST_DATABASE_URL=postgresql+asyncpg://recipe_app:recipe_app@localhost:5433/recipe_app uv run pytest` |

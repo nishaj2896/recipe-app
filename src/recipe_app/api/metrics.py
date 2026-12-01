@@ -8,6 +8,8 @@ create a new time series.
 """
 
 import importlib.metadata
+import os
+import re
 import threading
 from collections.abc import Callable, Iterable
 from wsgiref.simple_server import WSGIServer
@@ -126,10 +128,10 @@ class Metrics:
         build = Gauge(
             "recipe_app_build_info",
             "The release this process runs; always 1.",
-            ("version",),
+            ("version", "revision"),
             registry=self.registry,
         )
-        build.labels(version=_version()).set(1)
+        build.labels(version=_version(), revision=_revision()).set(1)
 
     def serve_catalog(self, content_hash: str) -> None:
         self.catalog.clear()
@@ -191,6 +193,19 @@ class MetricsServer:
         self._server.shutdown()
         self._server.server_close()
         self._thread.join(timeout=2)
+
+
+# Set by the image from its GIT_SHA build argument (ADR-0015 rule 5), and by
+# scripts/dev.sh from the checkout.
+REVISION_VARIABLE = "RECIPE_APP_REVISION"
+_COMMIT = re.compile(r"[0-9a-f]{7,40}")
+
+
+def _revision() -> str:
+    """The git commit this process was built from, or "unknown". Anything but
+    a commit sha is "unknown", so a stray value can't become a label."""
+    value = os.environ.get(REVISION_VARIABLE, "")
+    return value if _COMMIT.fullmatch(value) else "unknown"
 
 
 def _version() -> str:

@@ -14,6 +14,14 @@ x-database-url: &database-url postgresql+asyncpg://recipe_app:recipe_app@postgre
 # How every container of our image runs, here as in production (ADR-0015
 # rule 7): nothing in it may write to the image's filesystem, it holds no
 # Linux capabilities, and nothing in it can gain privileges (no setuid).
+# Our image, stamped with the checkout's commit when RECIPE_APP_GIT_SHA is
+# set (ADR-0015 rule 5): RECIPE_APP_GIT_SHA=$(git rev-parse HEAD) docker
+# compose up --build. Unset, it reports "unknown".
+x-api-build: &api-build
+  context: .
+  args:
+    GIT_SHA: ${RECIPE_APP_GIT_SHA:-unknown}
+
 x-locked-down: &locked-down
   read_only: true
   cap_drop: [ALL]
@@ -41,7 +49,7 @@ services:
   # ADR-0005 has it. Plain commands, no shell: the image has none (ADR-0015
   # rule 6).
   migrate:
-    build: .
+    build: *api-build
     image: recipe-app-api:local
     command: ["db", "migrate"]
     environment:
@@ -53,7 +61,7 @@ services:
 
   # Loads the data files into the migrated database, then exits.
   sync:
-    build: .
+    build: *api-build
     image: recipe-app-api:local
     command: ["db", "sync"]
     environment:
@@ -64,7 +72,7 @@ services:
         condition: service_completed_successfully
 
   api:
-    build: .
+    build: *api-build
     image: recipe-app-api:local
     environment:
       DATABASE_URL: *database-url

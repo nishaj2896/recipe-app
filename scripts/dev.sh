@@ -37,6 +37,9 @@ source .env
 set +a
 # Swagger UI on :8000/docs, also for a .env made before API_DOCS existed.
 export API_DOCS="${API_DOCS:-true}"
+# The checkout's commit, for recipe_app_build_info (ADR-0015 rule 5).
+RECIPE_APP_REVISION="$(git rev-parse HEAD 2>/dev/null || echo unknown)"
+export RECIPE_APP_REVISION
 # Readable log lines in the terminal; production writes JSON (ADR-0013 rule 4).
 export LOG_FORMAT="${LOG_FORMAT:-text}"
 
