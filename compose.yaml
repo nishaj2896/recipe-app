@@ -11,9 +11,6 @@ name: recipe-app
 
 x-database-url: &database-url postgresql+asyncpg://recipe_app:recipe_app@postgres:5432/recipe_app
 
-# How every container of our image runs, here as in production (ADR-0015
-# rule 7): nothing in it may write to the image's filesystem, it holds no
-# Linux capabilities, and nothing in it can gain privileges (no setuid).
 # Our image, stamped with the checkout's commit when RECIPE_APP_GIT_SHA is
 # set (ADR-0015 rule 5): RECIPE_APP_GIT_SHA=$(git rev-parse HEAD) docker
 # compose up --build. Unset, it reports "unknown".
@@ -22,6 +19,9 @@ x-api-build: &api-build
   args:
     GIT_SHA: ${RECIPE_APP_GIT_SHA:-unknown}
 
+# How every container of our image runs, here as in production (ADR-0015
+# rule 7): nothing in it may write to the image's filesystem, it holds no
+# Linux capabilities, and nothing in it can gain privileges (no setuid).
 x-locked-down: &locked-down
   read_only: true
   cap_drop: [ALL]

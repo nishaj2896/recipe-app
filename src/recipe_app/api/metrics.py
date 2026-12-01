@@ -198,7 +198,8 @@ class MetricsServer:
 # Set by the image from its GIT_SHA build argument (ADR-0015 rule 5), and by
 # scripts/dev.sh from the checkout.
 REVISION_VARIABLE = "RECIPE_APP_REVISION"
-_COMMIT = re.compile(r"[0-9a-f]{7,40}")
+# Up to 64: a SHA-256 git repository's commit ids are 64 characters.
+_COMMIT = re.compile(r"[0-9a-f]{7,64}")
 
 
 def _revision() -> str:

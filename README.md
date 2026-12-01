@@ -45,7 +45,7 @@ There are two ways to run everything with one command. Both serve the web app on
 docker compose up --build    # Ctrl+C stops it; `docker compose down` removes the containers and keeps the data
 ```
 
-It starts the database, applies the migrations and loads the data files (the one-off `migrate` and `sync` services, in that order), then starts the API and the Vite dev server. Web changes reload live. After changing Python code, data files or migrations, run it again with `--build`.
+It starts the database, applies the migrations and loads the data files (the one-off `migrate` and `sync` services, in that order), then starts the API and the Vite dev server. Web changes reload live. After changing Python code, data files or migrations, run it again with `--build`; `RECIPE_APP_GIT_SHA=$(git rev-parse HEAD) docker compose up --build` also stamps the image with the commit, for the dashboard's Commit column.
 
 The API image is distroless and under the 150 MB limit of ADR-0015. It runs as uid 65532 with a read-only filesystem, and it has no shell, so `docker compose exec api sh` doesn't work. Its program is `recipe-app`, so `docker compose run --rm api db sync` runs a command in it. To look inside the running API, attach a throwaway container as the same user: `docker run --rm -it --user 65532:65532 --pid container:recipe-app-api-1 --network container:recipe-app-api-1 busybox`, then `ls /proc/1/root/app` (`docker compose ps` shows the container's name, if it isn't `recipe-app-api-1`).
 
