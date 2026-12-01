@@ -45,7 +45,7 @@ There are two ways to run everything with one command. Both serve the web app on
 docker compose up --build    # Ctrl+C stops it; `docker compose down` removes the containers and keeps the data
 ```
 
-It starts the database, applies the migrations and loads the data files (the one-off `migrate` service), then starts the API and the Vite dev server. Web changes reload live. After changing Python code, data files or migrations, run it again with `--build`.
+It starts the database, applies the migrations and loads the data files (the one-off `migrate` and `sync` services, in that order), then starts the API and the Vite dev server. Web changes reload live. After changing Python code, data files or migrations, run it again with `--build`.
 
 **On your machine** (needs Docker Desktop for the database, plus uv and Node 22):
 
@@ -174,7 +174,7 @@ Every error is an [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) `applicatio
 | Start the local database | `docker compose up -d --wait postgres` |
 | Stop it (keeps the data) | `docker compose down` |
 | Wipe it | `docker compose down -v` |
-| Apply migrations | `uv run alembic upgrade head` (needs `DATABASE_URL`) |
+| Apply migrations | `uv run recipe-app db migrate` (needs `DATABASE_URL`; does what `uv run alembic upgrade head` does; compose and the image use it, since the image has no shell (ADR-0015 rule 6)) |
 | Load the data files into the database | `uv run recipe-app db sync` (needs `DATABASE_URL`) |
 | New migration (a draft: read it before committing) | `uv run alembic revision --autogenerate -m "<what changed>"` |
 | Run the database tests | `TEST_DATABASE_URL=postgresql+asyncpg://recipe_app:recipe_app@localhost:5433/recipe_app uv run pytest` |
