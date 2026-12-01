@@ -349,6 +349,48 @@ test("a failed search can be retried", async () => {
   await nextCardIs("Matar Paneer");
 });
 
+test("an ingredient the server doesn't know yet says the list is updating (#47)", async () => {
+  let calls = 0;
+  stubApi(() => {
+    calls += 1;
+    return calls === 1
+      ? new Response(
+          JSON.stringify({
+            type: "/problems/unknown-ingredient",
+            title: "Unknown ingredient",
+            status: 422,
+            errors: [{ field: "ingredient_ids", message: "unknown ingredient 'x'" }],
+          }),
+          { status: 422, headers: { "content-type": "application/problem+json" } },
+        )
+      : { results: DECK, next_cursor: null, ignored_ingredients: [] };
+  });
+  const user = userEvent.setup();
+  render(<App />);
+
+  const alert = await screen.findByRole("alert");
+  expect(within(alert).getByText("The recipe list is updating.")).toBeVisible();
+  expect(within(alert).getByText("Try again in a minute.")).toBeVisible();
+  await user.click(within(alert).getByRole("button", { name: "Try again" }));
+  await nextCardIs("Matar Paneer");
+  expect(calls).toBe(2);
+});
+
+test("an error page that isn't a problem body still offers Try again", async () => {
+  stubApi(
+    () =>
+      new Response("<html>Bad Gateway</html>", {
+        status: 502,
+        headers: { "content-type": "text/html" },
+      }),
+  );
+  render(<App />);
+
+  const alert = await screen.findByRole("alert");
+  expect(within(alert).getByText("We couldn't find recipes just now.")).toBeVisible();
+  expect(within(alert).getByRole("button", { name: "Try again" })).toBeVisible();
+});
+
 test("a busy API makes the deck wait as long as Retry-After asks", async () => {
   let calls = 0;
   stubApi(() => {
