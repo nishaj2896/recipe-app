@@ -232,6 +232,7 @@ Decisions that would be expensive to reverse are recorded as ADRs in [`docs/adr/
 - [ADR-0012](docs/adr/0012-search-food-rules-and-mood.md): recipe search, food rules (diet, Jain, allergies), the mood screen and "Pairs well with"
 - [ADR-0013](docs/adr/0013-production-hardening.md): production hardening: 503s when the database fails, time budgets, JSON logs, request IDs, graceful shutdown and the chaos test
 - [ADR-0014](docs/adr/0014-observability.md): observability: `/healthz` vs `/readyz`, Prometheus metrics, OpenTelemetry traces and the local dashboard
+- [ADR-0015](docs/adr/0015-container-image.md): the container image: distroless base with Python 3.12, size and CVE gates in CI, read-only and non-root, no shell
 
 To change one of these decisions, add a new ADR that supersedes it rather than rewriting the old one.
 
