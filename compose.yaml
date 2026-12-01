@@ -51,8 +51,9 @@ services:
       API_DOCS: "true"
       CURSOR_SIGNING_KEYS: '{"local": "U38X7jknf4nxqUX790WM6LqAF_T96KlF6LpFsw0WxrU="}'
       # Empty is tracing off. scripts/observe.sh sets it to Jaeger, which only
-      # runs with the observability profile (ADR-0014 rules 8 and 10).
-      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      # runs with the observability profile (ADR-0014 rules 8 and 10). Its own
+      # name, so an OTEL_* variable in a developer's shell can't turn it on.
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${RECIPE_APP_COMPOSE_TRACES_ENDPOINT:-}
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:

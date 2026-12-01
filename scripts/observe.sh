@@ -12,7 +12,7 @@ cd "$(dirname "$0")/.."
 
 # Compose files can't switch a variable by profile, so the endpoint is set
 # here; plain `docker compose up` leaves it empty and tracing off.
-export OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4318
+export RECIPE_APP_COMPOSE_TRACES_ENDPOINT=http://jaeger:4318
 
 docker compose --profile observability up --build -d --wait "$@"
 

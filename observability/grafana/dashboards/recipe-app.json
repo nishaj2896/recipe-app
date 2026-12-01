@@ -57,6 +57,7 @@
           "color": {
             "mode": "thresholds"
           },
+          "noValue": "no traffic",
           "decimals": 1
         },
         "overrides": []
@@ -96,7 +97,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(rate(http_server_request_duration_seconds_count{job=\"recipe-app-api\", route!~\"/healthz|/readyz\", status=~\"5..\"}[$__rate_interval])) / sum(rate(http_server_request_duration_seconds_count{job=\"recipe-app-api\", route!~\"/healthz|/readyz\"}[$__rate_interval])) or vector(0)"
+          "expr": "sum(rate(http_server_request_duration_seconds_count{job=\"recipe-app-api\", route!~\"/healthz|/readyz\", status=~\"5..\"}[$__rate_interval])) / sum(rate(http_server_request_duration_seconds_count{job=\"recipe-app-api\", route!~\"/healthz|/readyz\"}[$__rate_interval])) >= 0"
         }
       ],
       "fieldConfig": {
@@ -122,6 +123,7 @@
           "color": {
             "mode": "thresholds"
           },
+          "noValue": "no traffic",
           "decimals": 2
         },
         "overrides": []
@@ -142,8 +144,8 @@
     {
       "id": 3,
       "type": "stat",
-      "title": "p95 latency",
-      "description": "95th percentile of API request time. The search budget is 200 ms (Task 3).",
+      "title": "Search p95",
+      "description": "95th percentile of POST /api/v1/recipes/search, the route the 200 ms budget is for (Task 3).",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -161,7 +163,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_request_duration_seconds_bucket{job=\"recipe-app-api\", route!~\"/healthz|/readyz\"}[$__rate_interval])))"
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_request_duration_seconds_bucket{job=\"recipe-app-api\", route=\"/api/v1/recipes/search\"}[$__rate_interval])))"
         }
       ],
       "fieldConfig": {
@@ -187,6 +189,7 @@
           "color": {
             "mode": "thresholds"
           },
+          "noValue": "no traffic",
           "decimals": 3
         },
         "overrides": []
@@ -207,8 +210,8 @@
     {
       "id": 4,
       "type": "stat",
-      "title": "Within 200 ms",
-      "description": "Share of API requests that met the 200 ms budget; read exactly from the histogram's 0.2 s bucket edge.",
+      "title": "Searches within 200 ms",
+      "description": "Share of searches that met the 200 ms budget; read exactly from the histogram's 0.2 s bucket edge.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -226,7 +229,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(rate(http_server_request_duration_seconds_bucket{job=\"recipe-app-api\", route!~\"/healthz|/readyz\", le=\"0.2\"}[$__rate_interval])) / sum(rate(http_server_request_duration_seconds_count{job=\"recipe-app-api\", route!~\"/healthz|/readyz\"}[$__rate_interval]))"
+          "expr": "sum(rate(http_server_request_duration_seconds_bucket{job=\"recipe-app-api\", route=\"/api/v1/recipes/search\", le=\"0.2\"}[$__rate_interval])) / sum(rate(http_server_request_duration_seconds_count{job=\"recipe-app-api\", route=\"/api/v1/recipes/search\"}[$__rate_interval])) >= 0"
         }
       ],
       "fieldConfig": {
@@ -252,6 +255,7 @@
           "color": {
             "mode": "thresholds"
           },
+          "noValue": "no traffic",
           "decimals": 1
         },
         "overrides": []
@@ -460,7 +464,7 @@
       "id": 8,
       "type": "timeseries",
       "title": "Latency p50 / p95 / p99",
-      "description": "API request time, probes left out. The red line is the 200 ms search budget.",
+      "description": "API request time over all routes, probes left out, and search p95 on its own. The red line is the 200 ms search budget.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -498,6 +502,15 @@
           },
           "expr": "histogram_quantile(0.99, sum by (le) (rate(http_server_request_duration_seconds_bucket{job=\"recipe-app-api\", route!~\"/healthz|/readyz\"}[$__rate_interval])))",
           "legendFormat": "p99"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_request_duration_seconds_bucket{job=\"recipe-app-api\", route=\"/api/v1/recipes/search\"}[$__rate_interval])))",
+          "legendFormat": "search p95"
         }
       ],
       "fieldConfig": {
