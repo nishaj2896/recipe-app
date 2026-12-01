@@ -53,6 +53,7 @@ services:
 
   # Loads the data files into the migrated database, then exits.
   sync:
+    build: .
     image: recipe-app-api:local
     command: ["recipe-app", "db", "sync"]
     environment:

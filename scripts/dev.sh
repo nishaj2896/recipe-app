@@ -51,7 +51,7 @@ step "Starting Postgres"
 docker compose up -d --wait postgres
 
 step "Applying migrations"
-uv run --quiet alembic upgrade head
+uv run --quiet recipe-app db migrate
 
 step "Syncing data files into the database"
 uv run --quiet recipe-app db sync
