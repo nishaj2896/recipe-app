@@ -12,6 +12,7 @@ from recipe_app.infra.config import (
     DatabaseSettings,
     SyncSettings,
 )
+from recipe_app.infra.tracing import TracingSettings
 
 KEY = base64.urlsafe_b64encode(b"k" * 32).decode().rstrip("=")
 PASSWORD = "p%40ssw0rd-hunter2"  # noqa: S105 (a test value, never a real one)
@@ -32,6 +33,11 @@ VARIABLES = (
     "API_HOST",
     "API_PORT",
     "METRICS_PORT",
+    "OTEL_EXPORTER_OTLP_ENDPOINT",
+    "OTEL_SERVICE_NAME",
+    "OTEL_TRACES_SAMPLER_ARG",
+    "OTEL_TRACES_SAMPLER",
+    "TRACE_TRUST_INCOMING",
 )
 
 
@@ -377,6 +383,14 @@ def test_server_settings_load(environ: pytest.MonkeyPatch) -> None:
         ("READINESS_DRAIN_SECONDS", "61"),
         ("API_PORT", "70000"),
         ("METRICS_PORT", "70000"),
+        ("OTEL_EXPORTER_OTLP_ENDPOINT", "collector:4318"),
+        ("OTEL_EXPORTER_OTLP_ENDPOINT", "grpc://collector:4317"),
+        ("OTEL_SERVICE_NAME", ""),
+        ("OTEL_TRACES_SAMPLER_ARG", "1.5"),
+        ("OTEL_TRACES_SAMPLER_ARG", "-0.1"),
+        ("OTEL_TRACES_SAMPLER_ARG", "half"),
+        ("OTEL_TRACES_SAMPLER", "always_on"),
+        ("TRACE_TRUST_INCOMING", "yes"),
         ("METRICS_PORT", "8000"),
     ],
 )
@@ -388,3 +402,42 @@ def test_bad_server_settings_refuse_to_start(
 
     with pytest.raises(ConfigError, match=f"^{name}: "):
         ApiSettings.from_env()
+
+
+def test_tracing_is_off_by_default(environ: pytest.MonkeyPatch) -> None:
+    set_api(environ)
+
+    tracing = ApiSettings.from_env().tracing
+
+    assert tracing == TracingSettings()
+    assert tracing.endpoint is None
+
+
+def test_tracing_settings_load(environ: pytest.MonkeyPatch) -> None:
+    """ADR-0014 rule 8: the standard OTEL_* names, checked like any setting."""
+    set_api(environ)
+    environ.setenv("OTEL_EXPORTER_OTLP_ENDPOINT", "http://otel:secret@jaeger:4318")
+    environ.setenv("OTEL_SERVICE_NAME", "recipe-api-eu")
+    environ.setenv("OTEL_TRACES_SAMPLER_ARG", "0.25")
+    environ.setenv("OTEL_TRACES_SAMPLER", "parentbased_traceidratio")
+    environ.setenv("TRACE_TRUST_INCOMING", "true")
+
+    settings = ApiSettings.from_env()
+
+    assert settings.tracing == TracingSettings(
+        endpoint="http://otel:secret@jaeger:4318",
+        service_name="recipe-api-eu",
+        sample_ratio=0.25,
+        trust_incoming=True,
+    )
+    summary = settings.summary()
+    assert summary["OTEL_EXPORTER_OTLP_ENDPOINT"] == "http://jaeger:4318"
+    assert "secret" not in str(summary)
+    assert summary["TRACE_TRUST_INCOMING"] == "true"
+
+
+def test_an_empty_endpoint_is_off(environ: pytest.MonkeyPatch) -> None:
+    set_api(environ)
+    environ.setenv("OTEL_EXPORTER_OTLP_ENDPOINT", " ")
+
+    assert ApiSettings.from_env().tracing.endpoint is None

@@ -12,6 +12,7 @@ import binascii
 import json
 from pathlib import Path
 from typing import Any, Self
+from urllib.parse import urlsplit
 
 from pydantic import (
     Field,
@@ -30,6 +31,7 @@ from sqlalchemy.exc import ArgumentError
 from recipe_app.domain.cursor import SigningKeys
 from recipe_app.infra.database import EngineLimits
 from recipe_app.infra.logs import LogFormat, LogLevel
+from recipe_app.infra.tracing import TracingSettings, redacted_endpoint
 
 KEYS_VARIABLE = "CURSOR_SIGNING_KEYS"
 ACTIVE_KID_VARIABLE = "CURSOR_ACTIVE_KID"
@@ -38,6 +40,9 @@ DEFAULT_DATA_DIR = Path("data")
 DATABASE_URL_VARIABLE = "DATABASE_URL"
 DATABASE_SCHEME = "postgresql+asyncpg"
 DOCS_VARIABLE = "API_DOCS"
+# The one sampler the app builds (ADR-0014 rule 8); any other is refused,
+# not silently ignored.
+SAMPLER = "parentbased_traceidratio"
 
 
 class ConfigError(ValueError):
@@ -142,20 +147,60 @@ class ApiSettings(DatabaseSettings):
     metrics_port: int = Field(9000, ge=0, le=65535, validation_alias="METRICS_PORT")
     log_level: LogLevel = Field("INFO", validation_alias="LOG_LEVEL")
     log_format: LogFormat = Field("json", validation_alias="LOG_FORMAT")
+    # Tracing (ADR-0014 rule 8): the standard OTEL_* names, read and checked
+    # here like every other setting, so a typo stops the start.
+    otlp_endpoint: str | None = Field(
+        None, validation_alias="OTEL_EXPORTER_OTLP_ENDPOINT"
+    )
+    service_name: str = Field(
+        "recipe-app-api", min_length=1, validation_alias="OTEL_SERVICE_NAME"
+    )
+    sample_ratio: float = Field(
+        1.0, ge=0, le=1, validation_alias="OTEL_TRACES_SAMPLER_ARG"
+    )
+    sampler: str | None = Field(None, validation_alias="OTEL_TRACES_SAMPLER")
+    trust_incoming: bool = Field(False, validation_alias="TRACE_TRUST_INCOMING")
     _keys: SigningKeys = PrivateAttr()
 
-    @field_validator("api_docs", mode="before")
+    @field_validator("api_docs", "trust_incoming", mode="before")
     @classmethod
-    def _check_docs(cls, value: Any) -> bool:
-        """Off unless set to true: the schema maps every route and error.
+    def _check_switch(cls, value: Any, info: ValidationInfo) -> bool:
+        """Off unless set to true: API_DOCS maps every route and error, and
+        TRACE_TRUST_INCOMING lets clients pick trace IDs (ADR-0014 rule 6).
 
         Anything but true or false is a typo, and the app refuses to start
         rather than guess, so pydantic's yes/on/1 are refused too.
         """
         raw = (value if isinstance(value, str) else str(value)).strip().lower()
         if raw not in ("", "true", "false"):
-            raise ValueError(f"{DOCS_VARIABLE} must be true or false")
+            if info.field_name == "api_docs":
+                raise ValueError(f"{DOCS_VARIABLE} must be true or false")
+            raise ValueError("must be true or false")
         return raw == "true"
+
+    @field_validator("otlp_endpoint", mode="before")
+    @classmethod
+    def _check_endpoint(cls, value: Any) -> str | None:
+        """Unset or empty is off; otherwise an http(s) URL with a host."""
+        if value is None or not str(value).strip():
+            return None
+        text = str(value).strip()
+        parts = urlsplit(text)
+        if parts.scheme not in ("http", "https") or not parts.hostname:
+            raise ValueError("must be an http or https URL")
+        return text
+
+    @field_validator("sampler", mode="before")
+    @classmethod
+    def _check_sampler(cls, value: Any) -> str | None:
+        if value is None or not str(value).strip():
+            return None
+        if str(value).strip() != SAMPLER:
+            raise ValueError(
+                f"only {SAMPLER} is supported; set the share with "
+                "OTEL_TRACES_SAMPLER_ARG"
+            )
+        return SAMPLER
 
     @field_validator("log_level", "log_format", mode="before")
     @classmethod
@@ -180,6 +225,15 @@ class ApiSettings(DatabaseSettings):
         if self.metrics_port == self.port:
             raise ValueError("METRICS_PORT: must differ from API_PORT")
         return self
+
+    @property
+    def tracing(self) -> TracingSettings:
+        return TracingSettings(
+            endpoint=self.otlp_endpoint,
+            service_name=self.service_name,
+            sample_ratio=self.sample_ratio,
+            trust_incoming=self.trust_incoming,
+        )
 
     @property
     def engine_limits(self) -> EngineLimits:
@@ -218,6 +272,14 @@ class ApiSettings(DatabaseSettings):
             "METRICS_PORT": str(self.metrics_port),
             "LOG_LEVEL": self.log_level,
             "LOG_FORMAT": self.log_format,
+            "OTEL_EXPORTER_OTLP_ENDPOINT": (
+                redacted_endpoint(self.otlp_endpoint)
+                if self.otlp_endpoint
+                else "(tracing off)"
+            ),
+            "OTEL_SERVICE_NAME": self.service_name,
+            "OTEL_TRACES_SAMPLER_ARG": f"{self.sample_ratio:g}",
+            "TRACE_TRUST_INCOMING": str(self.trust_incoming).lower(),
         }
 
 

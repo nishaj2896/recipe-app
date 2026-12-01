@@ -93,6 +93,11 @@ Then open <http://127.0.0.1:8000/docs> and try `POST /api/v1/recipes/search` wit
 | `REQUEST_TIMEOUT_SECONDS` | The whole request; past it the client gets a 503 (default 8) |
 | `MAX_IN_FLIGHT_REQUESTS` | Requests running at once per process; one more gets a 503 at once (default 64) |
 | `METRICS_PORT` | Port of `/metrics`, for Prometheus only; never routed by the ingress (default 9000; must differ from `API_PORT`) |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | Base URL of an OTLP/HTTP collector, such as `http://jaeger:4318`; the app posts to `/v1/traces` under it. Unset (default): tracing is off and costs nothing (ADR-0014 rule 8) |
+| `OTEL_SERVICE_NAME` | The service name on every span (default `recipe-app-api`) |
+| `OTEL_TRACES_SAMPLER_ARG` | Share of new traces kept, 0 to 1 (default 1.0). `OTEL_TRACES_SAMPLER` may only be unset or `parentbased_traceidratio` |
+| `TRACE_TRUST_INCOMING` | `true` continues a client's `traceparent`; `false` (default) starts a new trace for every request. Turn on only behind an ingress that strips outside trace headers (ADR-0014 rule 6) |
+| Other `OTEL_*` | Passed through to the exporter unchecked: `OTEL_EXPORTER_OTLP_HEADERS` (for a collector that needs a token), `OTEL_EXPORTER_OTLP_CERTIFICATE`, `OTEL_EXPORTER_OTLP_COMPRESSION`, `OTEL_RESOURCE_ATTRIBUTES`. While the collector is down, the exporter logs a WARNING about every 5 s and requests are unaffected |
 | `READINESS_DRAIN_SECONDS` | After the first SIGTERM, how long the app keeps serving while `/readyz` answers 503, before the drain starts (whole seconds, default 5; 0 skips it). A second SIGTERM skips it |
 | `SHUTDOWN_GRACE_SECONDS` | After that, how long in-flight requests may finish (whole seconds, default 20). With the 5 s above, 25 s: under Kubernetes's 30 s |
 | `KEEP_ALIVE_TIMEOUT_SECONDS` | Idle keep-alive connections close after this; keep it above the load balancer's idle timeout (whole seconds, default 75) |
@@ -101,7 +106,7 @@ Then open <http://127.0.0.1:8000/docs> and try `POST /api/v1/recipes/search` wit
 
 The app refuses to start if a key is missing or too short, if `API_DOCS` is anything but `true` or `false`, if `DATABASE_URL` is missing, or if the database has never been synced. A bad setting stops it with one message that names every variable at fault, never their values. Its first log line lists the settings it started with, the password and keys hidden (ADR-0013 rule 8). It loads the catalog once at startup, so after a sync, restart the app to pick up the new catalog. In production the keys come from the secret store, never from the repo or the logs.
 
-Every response carries an `X-Request-ID` header. A valid incoming one (8 to 64 letters, digits, `-` or `_`) is kept, so a proxy can set it; otherwise the app makes a new one. Every log line written during a request carries the same `request_id`, and so does the body of every 5xx error, so the ID from an error screen finds its log lines. Each request writes one access line with its method, route template (never the raw path or query), status and duration (ADR-0013 rules 4 and 5).
+Every response carries an `X-Request-ID` header. A valid incoming one (8 to 64 letters, digits, `-` or `_`) is kept, so a proxy can set it; otherwise the app makes a new one. Every log line written during a request carries the same `request_id`, and so does the body of every 5xx error, so the ID from an error screen finds its log lines. Each request writes one access line with its method, route template (never the raw path or query), status and duration (ADR-0013 rules 4 and 5). With tracing on, log lines written during a sampled request also carry `trace_id` and `span_id`, so a log line leads to its trace (ADR-0014 rule 5).
 
 When the database is down, too slow, or out of connections, the API answers `503` with the problem type `/problems/service-unavailable` and `Retry-After`, and logs one WARNING naming the cause (`statement timeout`, `pool timeout`, `connection lost (57P01)`, `query cancelled (57014)` when someone cancelled it by hand, ...). `/api/v1/ingredients` and `/api/v1/staples` keep answering from memory. Any other error is still a `500` (ADR-0013 rule 1).
 

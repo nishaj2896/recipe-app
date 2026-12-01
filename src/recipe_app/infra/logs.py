@@ -14,6 +14,8 @@ from contextvars import ContextVar
 from datetime import UTC, datetime
 from typing import Literal
 
+from opentelemetry import trace
+
 type LogFormat = Literal["json", "text"]
 type LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR"]
 
@@ -27,7 +29,8 @@ _SERVER_LOGGER = "uvicorn"
 
 
 class JsonFormatter(logging.Formatter):
-    """time, level, logger, message, request_id, then the record's fields."""
+    """time, level, logger, message, request_id, trace_id and span_id, then
+    the record's fields."""
 
     def format(self, record: logging.LogRecord) -> str:
         entry: dict[str, object] = {
@@ -39,6 +42,7 @@ class JsonFormatter(logging.Formatter):
         request_id = REQUEST_ID.get()
         if request_id is not None:
             entry["request_id"] = request_id
+        entry.update(_trace_ids())
         fields = getattr(record, "fields", None)
         if isinstance(fields, dict):
             for key, value in fields.items():
@@ -65,6 +69,19 @@ class _AppHandler(logging.StreamHandler):  # type: ignore[type-arg]
     """Marks the handler this module installed, so a second call adds none."""
 
 
+def _demote_exporter_errors(record: logging.LogRecord) -> bool:
+    """A dead trace collector is not an app failure (ADR-0014 rule 8).
+
+    The OTLP exporter logs ERROR on every failed batch, about every 5 s while
+    the collector is down. Those lines stay visible as WARNING, so an alert on
+    ERROR lines never pages for a tracing outage that costs requests nothing.
+    """
+    if record.name.startswith("opentelemetry") and record.levelno > logging.WARNING:
+        record.levelno = logging.WARNING
+        record.levelname = "WARNING"
+    return True
+
+
 def configure_logging(level: LogLevel = "INFO", fmt: LogFormat = "json") -> None:
     """Idempotent: a second call adds no second handler.
 
@@ -78,6 +95,7 @@ def configure_logging(level: LogLevel = "INFO", fmt: LogFormat = "json") -> None
     if not any(isinstance(h, _AppHandler) for h in root.handlers):
         handler = _AppHandler(sys.stdout)
         handler.setFormatter(JsonFormatter() if fmt == "json" else TextFormatter())
+        handler.addFilter(_demote_exporter_errors)
         root.addHandler(handler)
     root.setLevel(logging.WARNING)
 
@@ -87,6 +105,18 @@ def configure_logging(level: LogLevel = "INFO", fmt: LogFormat = "json") -> None
     server.propagate = True
     server.setLevel(level)
     logging.getLogger(f"{_SERVER_LOGGER}.access").disabled = True
+
+
+def _trace_ids() -> dict[str, str]:
+    """The current span's IDs, only if its trace is kept: a line pointing at
+    a trace the sampler dropped would lead nowhere (ADR-0014 rule 5)."""
+    context = trace.get_current_span().get_span_context()
+    if not (context.is_valid and context.trace_flags.sampled):
+        return {}
+    return {
+        "trace_id": trace.format_trace_id(context.trace_id),
+        "span_id": trace.format_span_id(context.span_id),
+    }
 
 
 def _utc(created: float) -> str:
