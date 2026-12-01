@@ -7,6 +7,13 @@ import type { SearchRequest } from "./searchRequest";
 /** Cursor problems the API answers with 422: the deck starts over. */
 const CURSOR_PROBLEMS = new Set(["/problems/cursor-expired", "/problems/invalid-cursor"]);
 
+/**
+ * Every id the app sent is missing from the catalog of the server that
+ * answered: after a catalog update, servers restart one by one, so one can
+ * lag behind the catalog the app loaded for a minute (ADR-0014 rule 9).
+ */
+const UNKNOWN_INGREDIENT = "/problems/unknown-ingredient";
+
 /** The longest a busy server can make the deck wait before "Try again". */
 const MAX_WAIT_SECONDS = 30;
 
@@ -14,10 +21,12 @@ export class SearchError extends Error {
   /**
    * `waitSeconds` is set when the API answered 503 (ADR-0013 rule 1): it is
    * up but can't search right now, and asks clients to wait that long.
+   * `catalogUpdating` is set when the server doesn't know an ingredient yet.
    */
   constructor(
     readonly cursorRefused: boolean,
     readonly waitSeconds: number | null = null,
+    readonly catalogUpdating = false,
   ) {
     super(cursorRefused ? "the next deck's cursor was refused" : "the search failed");
   }
@@ -59,7 +68,13 @@ export function useDeck(search: SearchRequest | null, round: number) {
           retryAfterSeconds(response.headers.get("retry-after")),
         );
       }
-      throw new SearchError(pageParam !== null && CURSOR_PROBLEMS.has(error.type));
+      // The types promise a problem body, but a proxy's non-JSON error page
+      // reaches us as no body at all, so read the type defensively.
+      const type = (error as { type?: string } | undefined)?.type;
+      if (type === UNKNOWN_INGREDIENT) throw new SearchError(false, null, true);
+      throw new SearchError(
+        pageParam !== null && type !== undefined && CURSOR_PROBLEMS.has(type),
+      );
     },
     getNextPageParam: (page) => page.next_cursor,
     // A deck is dealt once: refetching would reshuffle cards under the finger.

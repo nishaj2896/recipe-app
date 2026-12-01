@@ -391,6 +391,14 @@ export function DeckScreen() {
                 Deal a fresh deck
               </button>
             </>
+          ) : deck.error instanceof SearchError && deck.error.catalogUpdating ? (
+            <>
+              <p>The recipe list is updating.</p>
+              <p className={styles.muted}>Try again in a minute.</p>
+              <button type="button" className={styles.primary} onClick={retry}>
+                Try again
+              </button>
+            </>
           ) : deck.error instanceof SearchError && deck.error.waitSeconds !== null ? (
             <BusyRetry
               // A new 503 restarts the countdown.
