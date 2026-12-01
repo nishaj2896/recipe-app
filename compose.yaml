@@ -4,6 +4,8 @@
 #
 #   docker compose up --build        the whole app on http://localhost:5173
 #   docker compose up -d --wait postgres   only the database (scripts/dev.sh)
+#   scripts/observe.sh               the app plus Prometheus, Grafana and
+#                                    Jaeger (the observability profile)
 
 name: recipe-app
 
@@ -48,6 +50,9 @@ services:
       # Swagger UI on http://localhost:8000/docs. Off unless set (production).
       API_DOCS: "true"
       CURSOR_SIGNING_KEYS: '{"local": "U38X7jknf4nxqUX790WM6LqAF_T96KlF6LpFsw0WxrU="}'
+      # Empty is tracing off. scripts/observe.sh sets it to Jaeger, which only
+      # runs with the observability profile (ADR-0014 rules 8 and 10).
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -81,6 +86,57 @@ services:
     depends_on:
       api:
         condition: service_healthy
+
+  # The observability profile (ADR-0014 rule 10): off unless asked for.
+
+  prometheus:
+    profiles: [observability]
+    image: prom/prometheus:v3.16.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=2d
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  # All in one: takes OTLP over HTTP on 4318, keeps traces in memory, UI on 16686.
+  # Held at 2.20: from 2.21 Jaeger answers 404 on the /api/services and
+  # /api/traces endpoints that Grafana 13's Jaeger data source reads.
+  jaeger:
+    profiles: [observability]
+    image: jaegertracing/jaeger:2.20.0
+    ports:
+      - "127.0.0.1:16686:16686"
+
+  grafana:
+    profiles: [observability]
+    image: grafana/grafana:13.3.2
+    environment:
+      # Local only: no login, everyone is a viewer, the dashboard is code.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/recipe-app.json
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus
+      - jaeger
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
 
 volumes:
   pgdata:

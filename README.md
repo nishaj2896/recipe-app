@@ -55,6 +55,25 @@ scripts/dev.sh               # add --host to open it from a phone on the same Wi
 
 It does the same steps with your local tools, so the API runs from your checkout. Ctrl+C stops both servers; `docker compose down` stops the database. On its first run it writes a git-ignored `.env` from [`.env.example`](.env.example) with a new signing key, and other commands can read it too: `uv run --env-file .env recipe-app db sync`. The sections below do the same steps by hand.
 
+## Watching it: dashboard and traces
+
+```bash
+scripts/observe.sh           # the Docker app plus Prometheus, Grafana and Jaeger
+python3 scripts/traffic.py   # in another window: a steady mix of requests, Ctrl+C stops it
+```
+
+`scripts/observe.sh` runs `docker compose --profile observability up` with the API sending traces to Jaeger (ADR-0014 rule 10), then prints the links:
+
+| What | Where |
+|---|---|
+| Dashboard (Grafana, no login) | <http://localhost:3000>: rate, errors and latency by route, 503s by cause, requests in flight, the database pool, the catalog per pod |
+| Traces (Jaeger) | <http://localhost:16686>, service `recipe-app-api` |
+| Prometheus | <http://localhost:9090> |
+
+To follow one request: take its `X-Request-ID` (the traffic script prints the last search's), search Jaeger for the tag `request_id=<id>`, and the trace shows the request with each SQL statement under it. Its log line carries the same `trace_id`. The dashboard is [`observability/grafana/dashboards/recipe-app.json`](observability/grafana/dashboards/recipe-app.json): edits in Grafana aren't saved, so change the file.
+
+**The outage drill.** With traffic running, `docker compose kill postgres`. Within seconds the 503 panel rises with cause `connect`, while `curl -s localhost:8000/readyz` still answers 200: a database outage doesn't pull the pod out of the load balancer (ADR-0014 rule 1). `docker compose start postgres` brings it back, and the 503s stop on their own. `docker compose --profile observability down` stops everything.
+
 ## Running the API
 
 The API reads recipes and the ingredient catalog from PostgreSQL, so start the local database, create the tables and load the data files first:
@@ -189,6 +208,7 @@ src/recipe_app/
 tests/           # mirrors src/; tests/contract drives the API end to end over HTTP,
                  # tests/gate checks and times the search on 50,000 recipes
 docs/adr/        # architecture decision records
+observability/   # local Prometheus config, Grafana data sources and the dashboard JSON
 web/             # the web app (React); src/api/schema.d.ts is generated from web/openapi.json
 ```
 

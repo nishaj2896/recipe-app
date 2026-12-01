@@ -1,0 +1,11 @@
+# Local only (ADR-0014 rule 10). Task 8 replaces this with Kubernetes
+# service discovery; the job name and labels stay the same.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: recipe-app-api
+    static_configs:
+      # /metrics is on its own port, never the API's (ADR-0014 rule 3).
+      - targets: ["api:9000"]
