@@ -11,6 +11,14 @@ name: recipe-app
 
 x-database-url: &database-url postgresql+asyncpg://recipe_app:recipe_app@postgres:5432/recipe_app
 
+# How every container of our image runs, here as in production (ADR-0015
+# rule 7): nothing in it may write to the image's filesystem, it holds no
+# Linux capabilities, and nothing in it can gain privileges (no setuid).
+x-locked-down: &locked-down
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
 services:
   postgres:
     image: postgres:17
@@ -29,17 +37,30 @@ services:
       timeout: 3s
       retries: 15
 
-  # Applies the migrations and loads the data files, then exits. A separate
-  # step from serving, as ADR-0005 has it.
+  # Applies the migrations, then exits. A separate step from serving, as
+  # ADR-0005 has it. Plain commands, no shell: the image has none (ADR-0015
+  # rule 6).
   migrate:
     build: .
     image: recipe-app-api:local
-    command: ["sh", "-c", "alembic upgrade head && recipe-app db sync"]
+    command: ["recipe-app", "db", "migrate"]
     environment:
       DATABASE_URL: *database-url
+    <<: *locked-down
     depends_on:
       postgres:
         condition: service_healthy
+
+  # Loads the data files into the migrated database, then exits.
+  sync:
+    image: recipe-app-api:local
+    command: ["recipe-app", "db", "sync"]
+    environment:
+      DATABASE_URL: *database-url
+    <<: *locked-down
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
 
   api:
     build: .
@@ -54,10 +75,11 @@ services:
       # runs with the observability profile (ADR-0014 rules 8 and 10). Its own
       # name, so an OTEL_* variable in a developer's shell can't turn it on.
       OTEL_EXPORTER_OTLP_ENDPOINT: ${RECIPE_APP_COMPOSE_TRACES_ENDPOINT:-}
+    <<: *locked-down
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
-      migrate:
+      sync:
         condition: service_completed_successfully
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]

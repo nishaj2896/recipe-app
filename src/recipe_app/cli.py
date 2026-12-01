@@ -1,5 +1,6 @@
 """The `recipe-app` command: `serve` (or no arguments) serves the API;
-`db sync` loads data; `openapi` prints the API's OpenAPI document.
+`db migrate` applies the migrations; `db sync` loads data; `openapi` prints
+the API's OpenAPI document.
 """
 
 import argparse
@@ -9,10 +10,16 @@ import json
 import sys
 from collections.abc import Sequence
 from datetime import UTC, datetime
+from pathlib import Path
 
 from recipe_app.domain.catalog import CatalogError
 from recipe_app.domain.recipe import RecipeError
-from recipe_app.infra.config import ApiSettings, ConfigError, SyncSettings
+from recipe_app.infra.config import (
+    ApiSettings,
+    ConfigError,
+    DatabaseSettings,
+    SyncSettings,
+)
 from recipe_app.infra.data import load_catalog, load_recipe_book
 from recipe_app.infra.database import create_engine
 from recipe_app.infra.logs import configure_logging
@@ -20,6 +27,9 @@ from recipe_app.infra.sync import SyncError, sync
 
 # uvicorn's exit code when the app fails to start.
 STARTUP_FAILURE = 3
+# Looked up from the working directory, as the `alembic` command does: the
+# repo root in development, /app in the image.
+ALEMBIC_INI = Path("alembic.ini")
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -27,6 +37,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command")
     db = commands.add_parser("db", help="manage the database")
     db_commands = db.add_subparsers(dest="db_command", required=True)
+    db_commands.add_parser(
+        "migrate",
+        help="apply every migration not yet applied (needs DATABASE_URL)",
+    )
     db_commands.add_parser(
         "sync", help="load data/*.toml into the database (needs DATABASE_URL)"
     )
@@ -46,6 +60,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "openapi":
         _print_openapi()
         return 0
+    if args.db_command == "migrate":
+        try:
+            return _migrate()
+        except ConfigError as error:
+            print(error, file=sys.stderr)
+            return 1
     try:
         return asyncio.run(_sync())
     except (ConfigError, CatalogError, RecipeError, SyncError) as error:
@@ -96,6 +116,27 @@ def _serve() -> None:
     if not server.started:
         # What uvicorn.run does: the app failed to start (ADR-0005 rule 7).
         sys.exit(STARTUP_FAILURE)
+
+
+def _migrate() -> int:
+    """`alembic upgrade head` without the `alembic` script, so the image runs
+    it with no shell and no second entry point (ADR-0015 rule 6). Migrations
+    stay a separate step from serving (ADR-0005)."""
+    from alembic import command
+    from alembic.config import Config
+
+    settings = DatabaseSettings.from_env()
+    if not ALEMBIC_INI.is_file():
+        print(
+            f"{ALEMBIC_INI} not found; run from the directory that holds it",
+            file=sys.stderr,
+        )
+        return 1
+    config = Config(ALEMBIC_INI)
+    config.attributes["url"] = settings.url
+    command.upgrade(config, "head")
+    print("migrated to head")
+    return 0
 
 
 async def _sync() -> int:

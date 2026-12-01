@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 
@@ -7,6 +8,7 @@ from recipe_app.cli import main
 from recipe_app.domain.recipe import Recipe
 from tests.domain.factories import DATA_DIR
 
+REPO_ROOT = Path(__file__).parents[1]
 KEYS = json.dumps({"a": "a" * 43})
 
 
@@ -21,6 +23,47 @@ def test_db_sync_loads_the_data_files(
 
     assert main(["db", "sync"]) == 0
     assert f"{len(seed)} recipes" in capsys.readouterr().out
+
+
+@pytest.mark.usefixtures("bare_app_logger")
+def test_db_migrate_applies_every_migration_and_can_run_again(
+    empty_database_url: str,
+    seed: tuple[Recipe, ...],
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """ADR-0015 rule 6: the image migrates with no shell. A second run is a
+    no-op, so compose can run it on every start."""
+    monkeypatch.chdir(REPO_ROOT)
+    monkeypatch.setenv("DATABASE_URL", empty_database_url)
+    monkeypatch.setenv("RECIPE_APP_DATA_DIR", str(DATA_DIR))
+
+    assert main(["db", "migrate"]) == 0
+    assert main(["db", "migrate"]) == 0
+    assert main(["db", "sync"]) == 0
+    assert f"{len(seed)} recipes" in capsys.readouterr().out
+
+
+def test_db_migrate_without_a_database_url_exits_1(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.chdir(REPO_ROOT)
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+
+    assert main(["db", "migrate"]) == 1
+    assert "DATABASE_URL must be set" in capsys.readouterr().err
+
+
+def test_db_migrate_outside_the_app_directory_exits_1(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("DATABASE_URL", "postgresql+asyncpg://u:p@db/app")
+
+    assert main(["db", "migrate"]) == 1
+    assert "alembic.ini not found" in capsys.readouterr().err
 
 
 def test_db_sync_without_a_database_url_exits_1(
