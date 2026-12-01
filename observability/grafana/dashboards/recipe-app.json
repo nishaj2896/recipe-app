@@ -783,14 +783,82 @@
     },
     {
       "id": 12,
+      "type": "timeseries",
+      "title": "Unknown-ingredient 422s",
+      "description": "Searches answered 422 /problems/unknown-ingredient: every id the client sent is missing from this pod's catalog. Expect a short blip after a catalog sync while pods restart; a lasting rate means pods serve different catalogs (compare the hash per pod above).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 27,
+        "w": 12,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(recipe_app_unknown_ingredient_total{job=\"recipe-app-api\"}[$__rate_interval]))",
+          "legendFormat": "searches"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 13,
       "type": "text",
       "title": "Find a trace",
       "description": "",
       "gridPos": {
-        "x": 0,
+        "x": 12,
         "y": 27,
-        "w": 24,
-        "h": 4
+        "w": 12,
+        "h": 6
       },
       "options": {
         "mode": "markdown",

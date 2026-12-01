@@ -9,9 +9,11 @@ from recipe_app.api.problems import (
     INVALID_CURSOR,
     MAX_ERRORS,
     PROBLEM_MEDIA_TYPE,
+    UNKNOWN_INGREDIENT,
     field_path,
 )
 from recipe_app.domain.cursor import SigningKeys
+from recipe_app.domain.matching import PantryError
 from tests.apps import NOW, AppFactory, client_for
 
 pytestmark = pytest.mark.anyio
@@ -147,13 +149,80 @@ async def test_expired_cursor_problem_when_old_or_key_removed(
             assert_problem(await client.post(SEARCH, json=body), 422, CURSOR_EXPIRED)
 
 
+def unknown_ingredients(app: FastAPI) -> float:
+    value = app.state.metrics.registry.get_sample_value(
+        "recipe_app_unknown_ingredient_total"
+    )
+    return float(value or 0)
+
+
 async def test_unpublished_id_names_the_field(client: AsyncClient) -> None:
     response = await client.post(SEARCH, json={"ingredient_ids": ["unobtainium"]})
 
-    assert_problem(response, 422, "about:blank")
+    assert_problem(response, 422, UNKNOWN_INGREDIENT)
     assert response.json()["errors"] == [
         {"field": "ingredient_ids", "message": "unknown ingredient 'unobtainium'"}
     ]
+
+
+@pytest.mark.parametrize(
+    ("body", "detail"),
+    [
+        pytest.param(
+            {"ingredient_ids": ["potato", "unobtainium"]},
+            "1 ingredient id is not in this server's catalog.",
+            id="one",
+        ),
+        pytest.param(
+            {"ingredient_ids": ["kryptonite"], "excluded_staples": ["salt", "mithril"]},
+            "2 ingredient ids are not in this server's catalog.",
+            id="have-and-out-of",
+        ),
+        pytest.param(
+            {"ingredient_ids": ["potato"], "avoid_ingredient_ids": ["unicorn"]},
+            "1 ingredient id is not in this server's catalog.",
+            id="to-avoid",
+        ),
+    ],
+)
+async def test_only_unknown_ids_is_its_own_problem_and_counted(
+    make_app: AppFactory, body: dict[str, list[str]], detail: str
+) -> None:
+    """ADR-0014 rule 9 (#47): a pod's catalog may lag a client's after a sync."""
+    app = make_app()
+    async with client_for(app) as client:
+        response = await client.post(SEARCH, json=body)
+
+    assert_problem(response, 422, UNKNOWN_INGREDIENT)
+    problem = response.json()
+    assert problem["title"] == "Unknown ingredient"
+    assert problem["detail"].startswith(detail)
+    assert "try again in a minute" in problem["detail"]
+    assert unknown_ingredients(app) == 1
+
+
+async def test_unknown_mixed_with_other_problems_stays_generic(
+    make_app: AppFactory,
+) -> None:
+    """A duplicate id is the client's bug; waiting a minute won't fix it."""
+    app = make_app()
+    async with client_for(app) as client:
+        response = await client.post(
+            SEARCH, json={"ingredient_ids": ["potato", "unobtainium", "potato"]}
+        )
+
+    assert_problem(response, 422, "about:blank")
+    assert unknown_ingredients(app) == 0
+
+
+def test_only_unknown_needs_every_problem_to_be_unknown() -> None:
+    """The domain also reports duplicates it is handed directly."""
+    assert PantryError(["a: unknown ingredient 'x'"], unknown=1).only_unknown
+    mixed = PantryError(
+        ["a: unknown ingredient 'x'", "a: duplicate ingredient 'y'"], unknown=1
+    )
+    assert not mixed.only_unknown
+    assert not PantryError([], unknown=0).only_unknown
 
 
 async def test_unknown_recipe_problem(client: AsyncClient) -> None:

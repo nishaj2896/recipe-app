@@ -20,6 +20,7 @@ from recipe_app.api.problems import (
     CURSOR_EXPIRED,
     INVALID_CURSOR,
     PROBLEM_MEDIA_TYPE,
+    UNKNOWN_INGREDIENT,
 )
 from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.domain.content import RecipeWithContent
@@ -192,7 +193,7 @@ async def test_ids_not_text_never_published_id_is_rejected(gate: AsyncClient) ->
     """ADR-0001 replaced the free-text normalization check with id checks."""
     response = await search(gate, ingredient_ids=["potato", "tomatoes"])
 
-    assert_problem(response, 422, "about:blank")
+    assert_problem(response, 422, UNKNOWN_INGREDIENT)
     assert response.json()["errors"] == [
         {"field": "ingredient_ids", "message": "unknown ingredient 'tomatoes'"}
     ]
@@ -339,7 +340,7 @@ async def test_never_published_excluded_staple_is_422(gate: AsyncClient) -> None
         gate, ingredient_ids=["potato"], excluded_staples=["saffron-x"]
     )
 
-    assert_problem(response, 422, "about:blank")
+    assert_problem(response, 422, UNKNOWN_INGREDIENT)
     assert response.json()["errors"][0]["field"] == "excluded_staples"
 
 

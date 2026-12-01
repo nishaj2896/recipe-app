@@ -153,5 +153,6 @@ class RecipeService:
         unknown = sorted(i for i in ingredient_ids if i not in self._catalog.by_id)
         if unknown:
             raise PantryError(
-                [f"avoid_ingredient_ids: unknown ingredient {i!r}" for i in unknown]
+                [f"avoid_ingredient_ids: unknown ingredient {i!r}" for i in unknown],
+                unknown=len(unknown),
             )

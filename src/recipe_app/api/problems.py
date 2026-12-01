@@ -30,6 +30,7 @@ INVALID_CURSOR = "/problems/invalid-cursor"
 CURSOR_EXPIRED = "/problems/cursor-expired"
 SERVICE_UNAVAILABLE = "/problems/service-unavailable"
 NOT_READY = "/problems/not-ready"
+UNKNOWN_INGREDIENT = "/problems/unknown-ingredient"
 # Advice, not a schedule: the web app never retries by itself (ADR-0013 rule 1).
 DEFAULT_RETRY_AFTER_SECONDS = 2
 _REQUEST_LOCATIONS = frozenset({"body", "path", "query", "header", "cookie"})
@@ -120,13 +121,32 @@ def _field_error(error: Any) -> FieldError:
     return FieldError(field=field_path(error["loc"]), message=message)
 
 
-async def _pantry(_: Request, exc: PantryError) -> JSONResponse:
+async def _pantry(request: Request, exc: PantryError) -> JSONResponse:
     errors = []
     for text in exc.problems:
         # The domain writes "<field>: <message>"; the ids in it passed the slug check.
         field, _sep, message = text.partition(": ")
         errors.append(FieldError(field=field, message=message))
-    return problem_response(invalid_request(errors))
+    problem = invalid_request(errors)
+    if exc.only_unknown:
+        # Every problem is an id this pod's catalog lacks: after a catalog sync
+        # it may just be behind the client's (ADR-0014 rule 9). Same status and
+        # errors as before, so a client that ignores the type sees no change.
+        ids = "id is" if exc.unknown == 1 else "ids are"
+        problem = problem.model_copy(
+            update={
+                "type": UNKNOWN_INGREDIENT,
+                "title": "Unknown ingredient",
+                "detail": (
+                    f"{exc.unknown} ingredient {ids} not in this server's "
+                    "catalog. If the catalog was just updated, try again in a "
+                    "minute."
+                ),
+            }
+        )
+        request.app.state.metrics.unknown_ingredient.inc()
+        logger.info("unknown ingredient: %d ids not in catalog", exc.unknown)
+    return problem_response(problem)
 
 
 async def _invalid_cursor(_: Request, exc: InvalidCursorError) -> JSONResponse:

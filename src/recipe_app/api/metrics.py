@@ -109,6 +109,13 @@ class Metrics:
         # before the first failure.
         for cause in CAUSES:
             self.unavailable.labels(cause=cause)
+        self.unknown_ingredient = PromCounter(
+            "recipe_app_unknown_ingredient",
+            "Searches answered 422 /problems/unknown-ingredient: every id the "
+            "client sent that this pod's catalog lacks. A rise after a catalog "
+            "sync means pods are serving different catalogs (ADR-0014 rule 9).",
+            registry=self.registry,
+        )
         self.catalog = Gauge(
             "recipe_app_catalog_info",
             "The catalog this process serves; always 1.",
