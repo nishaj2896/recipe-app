@@ -86,6 +86,21 @@ jobs:
       # search is above twice the budget, so runner noise doesn't fail a PR.
       - name: Time every gate search
         run: uv run --frozen python -m tests.gate bench --check
+  image:
+    name: container image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the API image
+        run: docker build --tag recipe-app-api:local .
+      # ADR-0015 rules 1, 3, 4 and 7: under 150 MB unpacked; Trivy finds no
+      # CRITICAL and no HIGH with a fix; migrate, sync and serve work with a
+      # read-only root filesystem and no capabilities; SIGTERM exits 0.
+      - name: Size, Trivy and the read-only smoke test
+        run: scripts/image-check.sh recipe-app-api:local
   web:
     name: web app
     runs-on: ubuntu-latest
