@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
+import type { BlockedReason } from "./micHelp";
+
 /** The slice of the Web Speech API the app uses; TypeScript's DOM lib lacks it. */
 interface Recognition extends EventTarget {
   lang: string;
@@ -36,13 +38,26 @@ export function speechLanguage(language: string): string {
   return !language || language.toLowerCase().startsWith("en") ? "en-IN" : language;
 }
 
+/** Whether the site's mic permission is granted, where the browser can say. */
+async function micGranted(): Promise<boolean> {
+  try {
+    const status = await navigator.permissions.query({
+      name: "microphone",
+    });
+    return status.state === "granted";
+  } catch {
+    // No Permissions API, or it doesn't know "microphone".
+    return false;
+  }
+}
+
 /** How long a stopped mic may take to report "end" before it is aborted. */
 const STOP_GRACE_MS = 1000;
 
 export type Listening =
   | { state: "idle" }
   | { state: "listening"; heard: string }
-  | { state: "blocked" }
+  | { state: "blocked"; reason: BlockedReason }
   | { state: "failed" };
 
 /**
@@ -105,12 +120,26 @@ export function useSpeech(onSentence: (sentence: string) => void) {
       // Silence ends a turn quietly; anything else is worth saying.
       if (error === "no-speech" || error === "aborted") return;
       failed = true;
-      setListening({
-        state:
-          error === "not-allowed" || error === "service-not-allowed"
-            ? "blocked"
-            : "failed",
-      });
+      // "not-allowed": the site's mic permission is off. "service-not-allowed":
+      // speech itself is, as on an iPhone with Dictation off, or in an iPhone
+      // home-screen app. Neither shows a prompt, so each gets its own help.
+      if (error === "not-allowed") {
+        setListening({ state: "blocked", reason: "denied" });
+        // iPhones say "not-allowed" also when Dictation is off. If the site
+        // does have the mic, the permission isn't the problem.
+        void micGranted().then((granted) => {
+          if (granted && !left.current)
+            setListening((now) =>
+              now.state === "blocked" ? { state: "blocked", reason: "unavailable" } : now,
+            );
+        });
+      } else if (error === "service-not-allowed") {
+        setListening({ state: "blocked", reason: "unavailable" });
+      } else if (error === "audio-capture") {
+        setListening({ state: "blocked", reason: "no-mic" });
+      } else {
+        setListening({ state: "failed" });
+      }
     });
     recognition.addEventListener("end", finish);
 

@@ -133,10 +133,43 @@ test("a blocked microphone is explained, and nothing is added", async () => {
     recognition.fail("not-allowed");
   });
 
-  expect(
-    screen.getByText("The microphone is off for this site. You can type instead."),
-  ).toBeInTheDocument();
+  expect(screen.getByText(/The microphone is blocked for this site/)).toBeInTheDocument();
   expect(useDevice.getState().pantry).toEqual(["egg"]);
+});
+
+test("a mic the site may use, refused anyway, points to Dictation instead", async () => {
+  vi.stubGlobal("SpeechRecognition", FakeRecognition);
+  vi.spyOn(navigator, "userAgent", "get").mockReturnValue(
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Version/18.1 Mobile/15E148 Safari/604.1",
+  );
+  Object.defineProperty(navigator, "permissions", {
+    configurable: true,
+    value: { query: () => Promise.resolve({ state: "granted" }) },
+  });
+  const user = await openApp();
+  const recognition = await speak(user);
+
+  act(() => {
+    recognition.fail("not-allowed");
+  });
+
+  expect(await screen.findByText(/Voice input needs Dictation/)).toBeInTheDocument();
+  Reflect.deleteProperty(navigator, "permissions");
+});
+
+test("speech that's off on the phone gets its own help", async () => {
+  vi.stubGlobal("SpeechRecognition", FakeRecognition);
+  vi.spyOn(navigator, "userAgent", "get").mockReturnValue(
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Version/18.1 Mobile/15E148 Safari/604.1",
+  );
+  const user = await openApp();
+  const recognition = await speak(user);
+
+  act(() => {
+    recognition.fail("service-not-allowed");
+  });
+
+  expect(screen.getByText(/Voice input needs Dictation/)).toBeInTheDocument();
 });
 
 /** Like Safari at times: stop() is ignored and "end" never comes. */

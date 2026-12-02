@@ -17,6 +17,7 @@ import { PantrySheet } from "./PantrySheet";
 import { POPULAR } from "./presets";
 import { RecipeResults } from "../search/RecipeResults";
 import { searchIngredients } from "./search";
+import { micDevice, micHelp } from "./micHelp";
 import { type Listening, useSpeech } from "./speech";
 import { findSpoken } from "./spoken";
 import { StaplesStrip } from "./StaplesStrip";
@@ -428,7 +429,10 @@ function VoiceStatus({
   if (listening.state === "listening") {
     text = listening.heard ? `“${listening.heard}”` : "Listening… say what you have";
   } else if (listening.state === "blocked") {
-    text = "The microphone is off for this site. You can type instead.";
+    text = micHelp(
+      listening.reason,
+      micDevice(navigator.userAgent, navigator.maxTouchPoints, runningInstalled()),
+    );
   } else if (listening.state === "failed") {
     text = "We couldn't hear that. Try again, or type instead.";
   } else if (result) {
