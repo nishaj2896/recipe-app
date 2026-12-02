@@ -9,7 +9,7 @@ export interface CookTimer {
   step: number;
   /** What it was started for, such as "15 min". */
   label: string;
-  /** Its name, said when it ends: "Jollof rice · rice". */
+  /** Its name, said when it ends: "Jollof rice · step 4". */
   name: string;
   /** When it rings, in epoch milliseconds: right even after the tab slept. */
   endsAt: number;

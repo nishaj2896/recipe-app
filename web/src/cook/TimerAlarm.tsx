@@ -27,7 +27,13 @@ export function TimerAlarm() {
       if (ended.length + again.length === 0) return;
       soundAlarm();
       if (ended.length > 0)
-        speak(ended.map((timer) => `${timer.name} is done.`).join(" "));
+        // Read "Jollof rice · step 4" as "Jollof rice, step 4": some voices
+        // say the middle dot out loud.
+        speak(
+          ended
+            .map((timer) => `${timer.name.replaceAll(" · ", ", ")} is done.`)
+            .join(" "),
+        );
     };
     const every = setInterval(check, CHECK);
     const stop = () => {

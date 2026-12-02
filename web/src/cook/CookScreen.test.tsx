@@ -323,7 +323,7 @@ test("a rung timer says its name, then beeps again until dismissed", async () =>
   const start = Date.now();
   const clock = vi.spyOn(Date, "now").mockReturnValue(start + 10 * 60 * 1000);
   await screen.findByRole("alert");
-  expect(said).toContain(`${matar.name} · step 2 is done.`);
+  expect(said).toContain(`${matar.name}, step 2 is done.`);
   expect(vibrate).toHaveBeenCalledTimes(1);
 
   clock.mockReturnValue(start + 10 * 60 * 1000 + 5_000);
