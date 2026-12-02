@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { App } from "../app/App";
@@ -70,14 +70,18 @@ test("Not now hides the nudge for good", async () => {
   expect(useDevice.getState().installNudgeDismissed).toBe(true);
 });
 
-test("an iPhone never gets the tip: its home-screen app wouldn't have the saves (#55)", async () => {
+test("an iPhone gets the tip to back up first, then restore in the app (#55)", async () => {
   vi.spyOn(navigator, "userAgent", "get").mockReturnValue(
     "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1",
   );
   render(<App />);
 
   expect(await screen.findByText("Matar Paneer")).toBeInTheDocument();
-  expect(nudge()).toBeNull();
+  const tip = nudge() as HTMLElement;
+  expect(tip).toHaveTextContent("Back up here first: the home-screen app starts empty.");
+  expect(tip).toHaveTextContent("Add to Home Screen");
+  expect(within(tip).getByRole("button", { name: "Back up" })).toBeInTheDocument();
+  expect(within(tip).queryByRole("button", { name: "Install" })).not.toBeInTheDocument();
 });
 
 test("nothing is suggested before the first save, or once installed", async () => {

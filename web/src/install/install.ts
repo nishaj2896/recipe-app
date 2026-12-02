@@ -8,13 +8,14 @@ export interface InstallPromptEvent extends Event {
 
 /**
  * How this browser can add the app to the home screen: "prompt" when Chrome
- * or Edge offered its install dialog, else null.
+ * or Edge offered its install dialog, "ios" in Safari on an iPhone or iPad,
+ * else null.
  *
- * iPhone and iPad never get a tip: a home-screen app there starts with empty
- * storage, separate from Safari's, so installing would hide the user's saves
- * (issue #55; Nisha chose to hide it until accounts in v2).
+ * A home-screen app on iOS starts with storage of its own, separate from
+ * Safari's (issue #55), so the iOS tip says to back up first and restore in
+ * the app (ADR-0016 rule 8).
  */
-export type InstallWay = "prompt" | null;
+export type InstallWay = "prompt" | "ios" | null;
 
 let deferred: InstallPromptEvent | null = null;
 let installed = false;
@@ -42,7 +43,8 @@ export function watchInstall(scope: Window = window): void {
   });
 }
 
-function runningInstalled(): boolean {
+/** Whether the app is running from the home screen, not in a browser tab. */
+export function runningInstalled(): boolean {
   return (
     window.matchMedia("(display-mode: standalone)").matches ||
     (navigator as Navigator & { standalone?: boolean }).standalone === true
@@ -51,7 +53,16 @@ function runningInstalled(): boolean {
 
 function installWay(): InstallWay {
   if (installed || runningInstalled()) return null;
-  return deferred ? "prompt" : null;
+  if (deferred) return "prompt";
+  return isIos() ? "ios" : null;
+}
+
+/** iPhone, iPad, or an iPad that says it's a Mac but has a touch screen. */
+function isIos(): boolean {
+  return (
+    /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+  );
 }
 
 function subscribe(listener: () => void) {
