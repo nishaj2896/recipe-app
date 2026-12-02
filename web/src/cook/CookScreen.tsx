@@ -1,4 +1,11 @@
-import { type PointerEvent, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type MouseEvent,
+  type PointerEvent,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 
 import type { RecipeIngredient } from "../api/client";
@@ -9,6 +16,7 @@ import styles from "./CookScreen.module.css";
 import { findDurations, formatClock, formatSpan, timerLabel } from "./durations";
 import { handOffServings } from "./handoff";
 import { servingsParam } from "./servings";
+import { canSpeak, speak, stopSpeaking } from "./speak";
 import { stepIngredients } from "./stepIngredients";
 import { useTimers } from "./timers";
 import { useNow } from "./useNow";
@@ -16,6 +24,8 @@ import { useScreenWakeLock } from "./wakeLock";
 
 /** How far, in CSS pixels, a sideways swipe must travel to turn the card. */
 const SWIPE = 60;
+/** How far a pointer may move and still count as a tap. */
+const TAP_SLOP = 10;
 
 /**
  * Cook Mode (ADR-0016 rule 1): the recipe one card at a time, in large type,
@@ -35,13 +45,19 @@ export function CookScreen() {
   const catalog = useIngredients();
   const timers = useTimers((state) => state.timers);
   const { start: startTimer, remove: removeTimer } = useTimers.getState();
-  const mine = timers.filter((timer) => timer.recipeId === recipeId);
-  const now = useNow(mine.some((timer) => !timer.done));
+  const now = useNow(timers.some((timer) => !timer.done));
   const lock = useScreenWakeLock();
   const [card, setCard] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
   const swipeFrom = useRef<{ x: number; y: number } | null>(null);
+  // Whether the last press moved, so a drag or scroll is never a tap.
+  const moved = useRef(false);
   const turned = useRef(false);
+  // Ingredients ticked off as added, by `${card}:${id}`; in memory only.
+  const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set());
+
+  // Nothing keeps talking once Cook Mode closes.
+  useEffect(() => stopSpeaking, []);
 
   const detail = recipe.data ?? null;
   const last = detail ? detail.steps.length : 0;
@@ -122,6 +138,7 @@ export function CookScreen() {
   };
   const onPointerDown = (event: PointerEvent) => {
     swipeFrom.current = { x: event.clientX, y: event.clientY };
+    moved.current = false;
   };
   const onPointerUp = (event: PointerEvent) => {
     const from = swipeFrom.current;
@@ -129,14 +146,76 @@ export function CookScreen() {
     if (!from) return;
     const dx = event.clientX - from.x;
     const dy = event.clientY - from.y;
+    moved.current = Math.abs(dx) > TAP_SLOP || Math.abs(dy) > TAP_SLOP;
     // Mostly sideways only, so scrolling a long step never turns the card.
     if (Math.abs(dx) < SWIPE || Math.abs(dx) < 2 * Math.abs(dy)) return;
     go(dx < 0 ? card + 1 : card - 1);
   };
+  // A tap on the right half of the card, away from any button, goes on; on
+  // the left half, back. A knuckle is enough (ADR-0018 rule 4).
+  const onCardClick = (event: MouseEvent<HTMLElement>) => {
+    if (moved.current) return;
+    if ((event.target as Element).closest("button, a, input")) return;
+    const box = event.currentTarget.getBoundingClientRect();
+    go(event.clientX >= box.left + box.width / 2 ? card + 1 : card - 1);
+  };
+  const toggleTick = (key: string) => {
+    setTicked((before) => {
+      const after = new Set(before);
+      if (!after.delete(key)) after.add(key);
+      return after;
+    });
+  };
+  /** A card's ingredients, ticked ones last, each a tap target (rule 5). */
+  const ingredientRows = (items: readonly RecipeIngredient[]) =>
+    [...items]
+      .sort(
+        (a, b) =>
+          Number(ticked.has(`${String(card)}:${a.id}`)) -
+          Number(ticked.has(`${String(card)}:${b.id}`)),
+      )
+      .map((item) => {
+        const key = `${String(card)}:${item.id}`;
+        const amount = amountOf(item);
+        const done = ticked.has(key);
+        return (
+          <li key={item.id}>
+            <button
+              type="button"
+              className={styles.tick}
+              aria-pressed={done}
+              data-done={done || undefined}
+              onClick={() => {
+                toggleTick(key);
+              }}
+            >
+              <span>{item.name}</span>
+              {/* Read as "Paneer 200 g", not "Paneer200 g". */}{" "}
+              {amount !== null && <span className={styles.amount}>{amount}</span>}
+            </button>
+          </li>
+        );
+      });
 
   const steps = card === 0 ? [] : (perStep[card - 1] ?? []);
   const durations = card === 0 ? [] : findDurations(detail.steps[card - 1] ?? "");
   const title = card === 0 ? "Get ready" : `Step ${String(card)} of ${String(last)}`;
+  const listed = (items: readonly RecipeIngredient[]) =>
+    items
+      .map((item) => {
+        const amount = amountOf(item);
+        return amount === null ? item.name : `${item.name}, ${amount}`;
+      })
+      .join(". ");
+  // What the speaker button says (ADR-0018 rule 3).
+  const spoken =
+    card === 0
+      ? `Get ready${servings === null ? "" : `, for ${String(servings)}`}. ${listed(detail.ingredients)}.`
+      : `Step ${String(card)}. ${detail.steps[card - 1] ?? ""}${
+          steps.length > 0 ? ` You need: ${listed(steps)}.` : ""
+        }`;
+  // A timer is named for the recipe and what its step cooks (rule 6).
+  const timerName = `${detail.name} · ${steps[0]?.name.toLowerCase() ?? `step ${String(card)}`}`;
 
   return (
     <main className={styles.screen}>
@@ -157,12 +236,12 @@ export function CookScreen() {
       >
         <span style={{ width: `${String(last === 0 ? 100 : (card / last) * 100)}%` }} />
       </div>
-      {mine.length > 0 && (
+      {timers.length > 0 && (
         <ul className={styles.timers} aria-label="Timers">
-          {mine.map((timer) =>
+          {timers.map((timer) =>
             timer.done ? (
               <li key={timer.id} className={styles.timerDone} role="alert">
-                <span>Step {timer.step} timer is done</span>
+                <span>{timer.name} is done</span>
                 <button
                   type="button"
                   className={styles.timerButton}
@@ -176,7 +255,7 @@ export function CookScreen() {
             ) : (
               <li key={timer.id} className={styles.timer}>
                 <span>
-                  Step {timer.step} ·{" "}
+                  {timer.name} ·{" "}
                   <span className={styles.clock}>
                     {formatClock((timer.endsAt - now) / 1000)}
                   </span>
@@ -184,7 +263,7 @@ export function CookScreen() {
                 <button
                   type="button"
                   className={styles.timerButton}
-                  aria-label={`Stop the step ${String(timer.step)} timer`}
+                  aria-label={`Stop the ${timer.name} timer`}
                   onClick={() => {
                     removeTimer(timer.id);
                   }}
@@ -208,10 +287,34 @@ export function CookScreen() {
         onPointerCancel={() => {
           swipeFrom.current = null;
         }}
+        onClick={onCardClick}
       >
-        <h1 id="cook-card-title" ref={heading} tabIndex={-1} className={styles.title}>
-          {title}
-        </h1>
+        <div className={styles.cardTop}>
+          <h1 id="cook-card-title" ref={heading} tabIndex={-1} className={styles.title}>
+            {title}
+          </h1>
+          {canSpeak() && (
+            <button
+              type="button"
+              className={styles.speaker}
+              aria-label="Read aloud"
+              onClick={() => {
+                speak(spoken);
+              }}
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
+                <path
+                  d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
+          )}
+        </div>
         {card === 0 ? (
           <>
             {servings !== null && (
@@ -244,16 +347,8 @@ export function CookScreen() {
                 </button>
               </div>
             )}
-            <ul className={styles.ingredients}>
-              {detail.ingredients.map((item) => {
-                const amount = amountOf(item);
-                return (
-                  <li key={item.id}>
-                    <span>{item.name}</span>
-                    {amount !== null && <span className={styles.amount}>{amount}</span>}
-                  </li>
-                );
-              })}
+            <ul className={styles.ingredients} aria-label="Ingredients">
+              {ingredientRows(detail.ingredients)}
             </ul>
           </>
         ) : (
@@ -261,22 +356,14 @@ export function CookScreen() {
             <p className={styles.step}>{detail.steps[card - 1]}</p>
             {steps.length > 0 && (
               <ul className={styles.stepAmounts} aria-label="In this step">
-                {steps.map((item) => {
-                  const amount = amountOf(item);
-                  return (
-                    <li key={item.id}>
-                      <span>{item.name}</span>
-                      {amount !== null && <span className={styles.amount}>{amount}</span>}
-                    </li>
-                  );
-                })}
+                {ingredientRows(steps)}
               </ul>
             )}
             {durations.length > 0 && (
               <div className={styles.startTimers}>
                 {durations.map((duration, index) => {
                   const id = `${recipeId}:${String(card)}:${String(index)}`;
-                  const running = mine.some((timer) => timer.id === id);
+                  const running = timers.some((timer) => timer.id === id);
                   return (
                     <button
                       key={id}
@@ -292,6 +379,7 @@ export function CookScreen() {
                             recipeId,
                             step: card,
                             label: formatSpan(duration.seconds),
+                            name: timerName,
                           },
                           duration.seconds,
                         );
