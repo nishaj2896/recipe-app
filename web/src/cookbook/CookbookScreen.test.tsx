@@ -55,6 +55,37 @@ test("saved recipes are listed newest first, and a missing one is kept as unavai
   expect(useDevice.getState().saved).toEqual([matar.id, GONE, aloo.id]);
 });
 
+test("the cookbook loads every saved recipe in one request", async () => {
+  useDevice.setState({ saved: [matar.id, GONE, aloo.id] });
+  open("/saved");
+
+  await screen.findByText("Matar Paneer");
+  const calls = vi
+    .mocked(fetch)
+    .mock.calls.map(([request]) => new URL((request as Request).url));
+  const cardRequests = calls.filter((url) => url.pathname === "/api/v1/recipes/cards");
+  expect(cardRequests).toHaveLength(1);
+  expect(cardRequests[0]?.searchParams.getAll("ids")).toEqual([aloo.id, GONE, matar.id]);
+  expect(
+    calls.some((url) => /^\/api\/v1\/recipes\/[0-9a-f-]{36}$/.test(url.pathname)),
+  ).toBe(false);
+});
+
+test("a cookbook that can't load says so on each row", async () => {
+  stubApi();
+  const answer = vi.mocked(fetch).getMockImplementation();
+  if (!answer) throw new Error("stubApi sets fetch");
+  vi.mocked(fetch).mockImplementation(async (input, init) =>
+    new URL((input as Request).url).pathname === "/api/v1/recipes/cards"
+      ? new Response(null, { status: 503 })
+      : answer(input, init),
+  );
+  useDevice.setState({ saved: [matar.id] });
+  open("/saved");
+
+  expect(await screen.findByText("Couldn't load this recipe")).toBeInTheDocument();
+});
+
 test("a saved recipe shows its photo, and one without a photo the drawn bowl", async () => {
   stubApi(undefined, (card) => ({
     ...detailOf(card),

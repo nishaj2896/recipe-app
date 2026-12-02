@@ -134,6 +134,21 @@ export function detailOf(card: RecipeCard): RecipeDetail {
   };
 }
 
+/** A recipe as GET /recipes/cards returns it (ADR-0019). */
+export function summaryOf(detail: RecipeDetail): components["schemas"]["PairCard"] {
+  return {
+    id: detail.id,
+    name: detail.name,
+    total_minutes: detail.total_minutes,
+    courses: detail.courses,
+    diet: detail.diet,
+    jain: detail.jain,
+    allergens: detail.allergens.map((source) => source.allergen),
+    ingredient_ids: detail.ingredients.map((item) => item.id),
+    image: detail.image,
+  };
+}
+
 /** A deck card as the recipe search returns it. */
 export function foundOf(card: RecipeCard): components["schemas"]["FoundRecipe"] {
   return {
@@ -187,6 +202,14 @@ export function stubApi(
               { type: "/problems/not-found", title: "Not Found", status: 404 },
               { status: 404, headers: { "content-type": "application/problem+json" } },
             );
+      }
+      if (path === "/api/v1/recipes/cards") {
+        const ids = new URL(request.url).searchParams.getAll("ids");
+        const results = ids.flatMap((id) => {
+          const card = DECK.find((item) => item.id === id);
+          return card ? [summaryOf(detail(card))] : [];
+        });
+        return Response.json({ results });
       }
       if (path === "/api/v1/recipes") {
         const params = new URL(request.url).searchParams;
