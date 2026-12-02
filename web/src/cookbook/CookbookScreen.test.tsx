@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 
 import { App } from "../app/App";
 import { emptyDevice, useDevice } from "../store/device";
-import { DECK, stubApi } from "../test/api";
+import { DECK, detailOf, stubApi } from "../test/api";
 
 const [matar, aloo] = DECK as [(typeof DECK)[0], (typeof DECK)[0]];
 const GONE = "00000000-0000-4000-8000-00000000dead";
@@ -53,6 +53,30 @@ test("saved recipes are listed newest first, and a missing one is kept as unavai
     "Matar Paneer30 min · Vegetarian›×",
   ]);
   expect(useDevice.getState().saved).toEqual([matar.id, GONE, aloo.id]);
+});
+
+test("a saved recipe shows its photo, and one without a photo the drawn bowl", async () => {
+  stubApi(undefined, (card) => ({
+    ...detailOf(card),
+    image:
+      card.id === matar.id
+        ? { url: `/dishes/${card.id}.webp?v=0123456789ab`, alt: "Matar paneer in a bowl" }
+        : null,
+  }));
+  useDevice.setState({ saved: [matar.id, aloo.id] });
+  open("/saved");
+
+  await screen.findByText("Matar Paneer");
+  const [alooRow, matarRow] = screen.getAllByRole("listitem") as [
+    HTMLElement,
+    HTMLElement,
+  ];
+  // The name is beside it, so the photo is decoration: no alt text to read twice.
+  const photo = matarRow.querySelector("img");
+  expect(photo).toHaveAttribute("src", `/dishes/${matar.id}.webp?v=0123456789ab`);
+  expect(photo).toHaveAttribute("alt", "");
+  expect(alooRow.querySelector("img")).toBeNull();
+  expect(alooRow.querySelector("svg")).not.toBeNull();
 });
 
 test("a recipe can be removed from the cookbook, and the removal undone", async () => {
