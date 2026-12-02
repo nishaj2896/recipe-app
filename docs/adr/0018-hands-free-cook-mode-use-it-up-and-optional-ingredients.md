@@ -42,7 +42,7 @@ Anything else is ignored silently: no reply, no error, because the kitchen is no
 
 **5. Ingredients can be ticked off.** On a step card, tapping an ingredient row (or saying "added") marks it added: it is struck through and moves below the others. The Get ready card works as a mise en place list in the same way. Ticks last while Cook Mode is open and are not saved, like timers.
 
-**6. Timers have names and keep ringing.** A timer is named after the recipe and the first ingredient its step names, "Jollof rice · rice", or the step number when the step names none. The strip shows timers from every recipe, so dal and rice can run together. When one ends, the alarm beeps and the phone says its name ("Jollof rice, rice is done"), and repeats every 5 seconds for up to a minute, until it is dismissed or stopped. After a minute it stays on screen, silent.
+**6. Timers have names and keep ringing.** A timer is named after the recipe and its step number, "Jollof rice · step 4". (Amended 2 Dec 2026: naming it after the first ingredient the step names gave labels like "curry powder" for a rice timer, so Nisha chose the step number.) The strip shows timers from every recipe, so dal and rice can run together. When one ends, the alarm beeps and the phone says its name ("Jollof rice, step 4 is done"), and repeats every 5 seconds for up to a minute, until it is dismissed or stopped. After a minute it stays on screen, silent.
 
 ### Use-it-up
 

@@ -214,8 +214,8 @@ export function CookScreen() {
       : `Step ${String(card)}. ${detail.steps[card - 1] ?? ""}${
           steps.length > 0 ? ` You need: ${listed(steps)}.` : ""
         }`;
-  // A timer is named for the recipe and what its step cooks (rule 6).
-  const timerName = `${detail.name} · ${steps[0]?.name.toLowerCase() ?? `step ${String(card)}`}`;
+  // A timer is named for the recipe and its step (rule 6).
+  const timerName = `${detail.name} · step ${String(card)}`;
 
   return (
     <main className={styles.screen}>
