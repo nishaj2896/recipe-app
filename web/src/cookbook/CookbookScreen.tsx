@@ -4,6 +4,7 @@ import { Link } from "react-router";
 
 import { recipeQuery } from "../api/queries";
 import { SearchLink } from "../app/SearchLink";
+import { DishPhoto } from "../art/DishPhoto";
 import { DishArt } from "../art/IngredientArt";
 import { DIETS } from "../deck/diets";
 import { InstallNudge } from "../install/InstallNudge";
@@ -136,7 +137,18 @@ export function CookbookScreen() {
                 to={`/recipe/${id}`}
                 className={styles.row}
               >
-                <DishArt recipeId={id} size={64} />
+                {recipe?.image ? (
+                  // The name beside it says what it is, so the photo is decoration.
+                  <DishPhoto
+                    {...recipe.image}
+                    alt=""
+                    recipeId={id}
+                    className={styles.photo}
+                    artSize={64}
+                  />
+                ) : (
+                  <DishArt recipeId={id} size={64} />
+                )}
                 <span className={styles.text}>
                   {recipe ? (
                     <>

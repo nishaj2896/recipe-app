@@ -161,3 +161,12 @@
   color: var(--text-muted);
   font-size: 14px;
 }
+
+/* The dish photo, the size of the drawn bowl it replaces (ADR-0010). */
+.photo {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-s);
+  object-fit: cover;
+}
