@@ -3,6 +3,8 @@ import { Link, useNavigate } from "react-router";
 
 import type { CatalogIngredient } from "../api/client";
 import { useCatalog, useStaples } from "../api/queries";
+import { BackupPanel } from "../backup/BackupPanel";
+import { isIos, runningInstalled } from "../install/install";
 import { useFlight } from "../motion/flightContext";
 import { haptic } from "../motion/haptics";
 import { useDevice } from "../store/device";
@@ -230,6 +232,14 @@ export function PantryScreen() {
           What's for <span className={styles.meal}>{greeting.meal}</span>?
         </h1>
       </header>
+
+      {/* A home-screen app that opens empty may be new on iPhone, where it
+          doesn't share Safari's data: offer the backup (ADR-0016 rule 8). */}
+      {hydration === "ready" &&
+        pantry.length === 0 &&
+        saved.length === 0 &&
+        isIos() &&
+        runningInstalled() && <BackupPanel restoreOnly />}
 
       {hydration === "failed" && (
         <p className={styles.warning} role="alert">

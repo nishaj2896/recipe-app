@@ -6,6 +6,7 @@ import { recipeQuery } from "../api/queries";
 import { SearchLink } from "../app/SearchLink";
 import { DishPhoto } from "../art/DishPhoto";
 import { DishArt } from "../art/IngredientArt";
+import { BackupPanel } from "../backup/BackupPanel";
 import { DIETS } from "../deck/diets";
 import { InstallNudge } from "../install/InstallNudge";
 import { type SavedPlace, useDevice } from "../store/device";
@@ -183,6 +184,8 @@ export function CookbookScreen() {
           );
         })}
       </ul>
+
+      {hydration !== "pending" && <BackupPanel />}
     </main>
   );
 }

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { App } from "../app/App";
@@ -89,7 +89,7 @@ test("Start cooking opens Cook Mode at the chosen servings, one card at a time",
   expect(screen.getByText("Cube the paneer.")).toBeVisible();
   // The step names paneer, so its amount is under the step.
   expect(screen.getByRole("list", { name: "In this step" })).toHaveTextContent(
-    "Paneer400 g",
+    "Paneer 400 g",
   );
 
   await user.click(screen.getByRole("button", { name: "Next" }));
@@ -209,12 +209,15 @@ test("a time in a step starts a timer, which rings when it ends", async () => {
   await user.click(screen.getByRole("button", { name: "Start 10 min" }));
   expect(screen.getByRole("button", { name: "10 min timer on" })).toBeDisabled();
   const timers = screen.getByRole("list", { name: "Timers" });
-  expect(timers).toHaveTextContent(/Step 2 · (10:00|9:59)/);
+  expect(timers).toHaveTextContent(`${matar.name} · step 2 · `);
+  expect(timers).toHaveTextContent(/(10:00|9:59)/);
 
   // The page is told the time, not counted down: it's right after a sleep.
   const ended = Date.now() + 10 * 60 * 1000;
   vi.spyOn(Date, "now").mockReturnValue(ended);
-  expect(await screen.findByRole("alert")).toHaveTextContent("Step 2 timer is done");
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    `${matar.name} · step 2 is done`,
+  );
   expect(vibrate).toHaveBeenCalledTimes(1);
 
   await user.click(screen.getByRole("button", { name: "Dismiss" }));
@@ -228,6 +231,135 @@ test("a running timer can be stopped", async () => {
   await user.click(await screen.findByRole("button", { name: "Start" }));
   await user.click(screen.getByRole("button", { name: "Next" }));
   await user.click(screen.getByRole("button", { name: "Start 10 min" }));
-  await user.click(screen.getByRole("button", { name: "Stop the step 2 timer" }));
+  await user.click(
+    screen.getByRole("button", { name: `Stop the ${matar.name} · step 2 timer` }),
+  );
   expect(screen.queryByRole("list", { name: "Timers" })).not.toBeInTheDocument();
+});
+
+/** A fake `speechSynthesis` that records what was said. */
+function fakeVoice() {
+  const said: string[] = [];
+  vi.stubGlobal(
+    "SpeechSynthesisUtterance",
+    class {
+      lang = "";
+      constructor(public text: string) {}
+    },
+  );
+  Object.defineProperty(window, "speechSynthesis", {
+    configurable: true,
+    value: {
+      speak: (utterance: { text: string }) => said.push(utterance.text),
+      cancel: vi.fn(),
+    },
+  });
+  return said;
+}
+
+afterEach(() => {
+  Reflect.deleteProperty(window, "speechSynthesis");
+});
+
+test("the speaker reads the card aloud, with the step's amounts", async () => {
+  const said = fakeVoice();
+  const user = openAt(`/cook/${matar.id}`);
+  await user.click(await screen.findByRole("button", { name: "Read aloud" }));
+  expect(said.at(-1)).toBe("Get ready, for 2. Paneer, 200 g. Salt, to taste.");
+
+  await user.click(screen.getByRole("button", { name: "Start" }));
+  await user.click(screen.getByRole("button", { name: "Read aloud" }));
+  expect(said.at(-1)).toBe("Step 1. Cube the paneer. You need: Paneer, 200 g.");
+});
+
+test("a tap on the right half of the card goes on, and on the left half goes back", async () => {
+  const user = openAt(`/cook/${matar.id}`);
+  const card = (await screen.findByRole("heading", { name: "Get ready" })).closest(
+    "section",
+  ) as HTMLElement;
+  vi.spyOn(card, "getBoundingClientRect").mockReturnValue({
+    left: 0,
+    width: 400,
+  } as DOMRect);
+
+  fireEvent.click(card, { clientX: 300 });
+  expect(screen.getByRole("heading", { name: "Step 1 of 2" })).toBeVisible();
+  fireEvent.click(card, { clientX: 100 });
+  expect(screen.getByRole("heading", { name: "Get ready" })).toBeVisible();
+
+  // A tap on a button does only what the button does.
+  await user.click(screen.getByRole("button", { name: "More servings" }));
+  expect(screen.getByRole("heading", { name: "Get ready" })).toBeVisible();
+  // A drag is not a tap.
+  fireEvent.pointerDown(card, { clientX: 300, clientY: 100 });
+  fireEvent.pointerUp(card, { clientX: 300, clientY: 160 });
+  fireEvent.click(card, { clientX: 300 });
+  expect(screen.getByRole("heading", { name: "Get ready" })).toBeVisible();
+});
+
+test("an ingredient can be ticked off as added, and moves below the others", async () => {
+  const user = openAt(`/cook/${matar.id}`);
+  const list = await screen.findByRole("list", { name: "Ingredients" });
+  const paneer = within(list).getByRole("button", { name: "Paneer 200 g" });
+  await user.click(paneer);
+  expect(paneer).toHaveAttribute("aria-pressed", "true");
+  const rows = within(list).getAllByRole("button");
+  expect(rows.map((row) => row.textContent)).toEqual(["Salt to taste", "Paneer 200 g"]);
+  await user.click(paneer);
+  expect(paneer).toHaveAttribute("aria-pressed", "false");
+});
+
+test("a rung timer says its name, then beeps again until dismissed", async () => {
+  const said = fakeVoice();
+  const vibrate = vi.fn(() => true);
+  Object.defineProperty(navigator, "vibrate", { configurable: true, value: vibrate });
+  const user = openAt(`/cook/${matar.id}`);
+  await user.click(await screen.findByRole("button", { name: "Start" }));
+  await user.click(screen.getByRole("button", { name: "Next" }));
+  await user.click(screen.getByRole("button", { name: "Start 10 min" }));
+  // The tap speaks a silent, empty line, so iOS lets the name be said later.
+  expect(said).toEqual([""]);
+
+  const start = Date.now();
+  const clock = vi.spyOn(Date, "now").mockReturnValue(start + 10 * 60 * 1000);
+  await screen.findByRole("alert");
+  expect(said).toContain(`${matar.name}, step 2 is done.`);
+  expect(vibrate).toHaveBeenCalledTimes(1);
+
+  clock.mockReturnValue(start + 10 * 60 * 1000 + 5_000);
+  await vi.waitFor(() => {
+    expect(vibrate).toHaveBeenCalledTimes(2);
+  });
+  // The name is said once; the repeats only beep.
+  expect(said.filter((line) => line.endsWith("is done."))).toHaveLength(1);
+
+  // After a minute it stays on screen, silent, and the alarm stops checking.
+  const clearInterval = vi.spyOn(window, "clearInterval");
+  clock.mockReturnValue(start + 10 * 60 * 1000 + 61_000);
+  await vi.waitFor(() => {
+    expect(clearInterval).toHaveBeenCalled();
+  });
+  const checks = clock.mock.calls.length;
+  await new Promise((resolve) => setTimeout(resolve, 1_100));
+  expect(clock.mock.calls.length).toBe(checks);
+  expect(vibrate).toHaveBeenCalledTimes(2);
+  await user.click(screen.getByRole("button", { name: "Dismiss" }));
+  Reflect.deleteProperty(navigator, "vibrate");
+});
+
+test("timers from another recipe show in the strip too", async () => {
+  useTimers.getState().start(
+    {
+      id: "other:3:0",
+      recipeId: "other",
+      step: 3,
+      label: "20 min",
+      name: "Dal tadka · dal",
+    },
+    20 * 60,
+  );
+  openAt(`/cook/${matar.id}`);
+  expect(await screen.findByRole("list", { name: "Timers" })).toHaveTextContent(
+    "Dal tadka · dal",
+  );
 });

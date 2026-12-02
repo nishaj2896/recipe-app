@@ -156,7 +156,9 @@ test("tapping the mic again turns it off, even when the browser ignores stop", a
   vi.useFakeTimers({ shouldAdvanceTime: true });
   vi.stubGlobal("webkitSpeechRecognition", StubbornRecognition);
   const user = await openApp();
-  const recognition = (await speak(user)) as StubbornRecognition;
+  const recognition = await speak(user);
+  // A narrow, not a cast: typescript-eslint 8.74 refuses casts to a class.
+  if (!(recognition instanceof StubbornRecognition)) throw new Error("not stubborn");
   act(() => {
     recognition.hear("I have milk", false);
   });
