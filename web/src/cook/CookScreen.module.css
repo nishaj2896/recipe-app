@@ -164,3 +164,116 @@
   font-weight: 700;
   cursor: pointer;
 }
+
+.servings {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  margin: 0 0 var(--space-3);
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.stepper {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.stepper:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.servingsCount {
+  min-width: 2ch;
+  color: var(--text);
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.stepAmounts {
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.125rem;
+}
+
+.stepAmounts li {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--border);
+}
+
+.startTimers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.startTimer {
+  min-height: 56px;
+  padding: 0 var(--space-6);
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: none;
+  color: var(--accent);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.startTimer:disabled {
+  border-color: var(--border);
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.timers {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.timer,
+.timerDone {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  font-weight: 700;
+}
+
+.timerDone {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.clock {
+  font-variant-numeric: tabular-nums;
+}
+
+.timerButton {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid currentcolor;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}

@@ -1,11 +1,17 @@
-import { type PointerEvent, useEffect, useRef, useState } from "react";
+import { type PointerEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 
 import type { RecipeIngredient } from "../api/client";
-import { useRecipe } from "../api/queries";
-import { scaledAmount } from "../recipe/scale";
+import { useIngredients, useRecipe } from "../api/queries";
+import { MAX_SERVINGS, MIN_SERVINGS, scaledAmount } from "../recipe/scale";
+import { unlockAlarm } from "./alarm";
 import styles from "./CookScreen.module.css";
+import { findDurations, formatClock, formatSpan, timerLabel } from "./durations";
+import { handOffServings } from "./handoff";
 import { servingsParam } from "./servings";
+import { stepIngredients } from "./stepIngredients";
+import { useTimers } from "./timers";
+import { useNow } from "./useNow";
 import { useScreenWakeLock } from "./wakeLock";
 
 /** How far, in CSS pixels, a sideways swipe must travel to turn the card. */
@@ -19,10 +25,18 @@ const SWIPE = 60;
  */
 export function CookScreen() {
   const { recipeId = "" } = useParams();
-  const [search] = useSearchParams();
+  const [search, setSearch] = useSearchParams();
   const navigate = useNavigate();
   const location = useLocation();
+  // Opened straight from a link, with nothing in this tab to go back to.
+  // Read once: changing the servings replaces the URL, which changes the key.
+  const [fresh] = useState(() => location.key === "default");
   const recipe = useRecipe(recipeId);
+  const catalog = useIngredients();
+  const timers = useTimers((state) => state.timers);
+  const { start: startTimer, remove: removeTimer } = useTimers.getState();
+  const mine = timers.filter((timer) => timer.recipeId === recipeId);
+  const now = useNow(mine.some((timer) => !timer.done));
   const lock = useScreenWakeLock();
   const [card, setCard] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -32,10 +46,21 @@ export function CookScreen() {
   const detail = recipe.data ?? null;
   const last = detail ? detail.steps.length : 0;
   const servings = servingsParam(search) ?? detail?.serves ?? null;
+  const perStep = useMemo(
+    () => (detail ? stepIngredients(detail.steps, detail.ingredients, catalog.data) : []),
+    [detail, catalog.data],
+  );
+
+  const setServings = (to: number) => {
+    // In the URL, so a reload keeps them, and handed to the recipe screen,
+    // which Back can't change the URL of (ADR-0016 rule 1).
+    setSearch({ serves: String(to) }, { replace: true });
+    handOffServings(recipeId, to);
+  };
 
   const leave = () => {
     // Back to whatever opened Cook Mode, or to the recipe on a fresh tab.
-    if (location.key === "default") {
+    if (fresh) {
       const query = servings === null ? "" : `?serves=${String(servings)}`;
       void navigate(`/recipe/${recipeId}${query}`, { replace: true });
     } else {
@@ -109,6 +134,8 @@ export function CookScreen() {
     go(dx < 0 ? card + 1 : card - 1);
   };
 
+  const steps = card === 0 ? [] : (perStep[card - 1] ?? []);
+  const durations = card === 0 ? [] : findDurations(detail.steps[card - 1] ?? "");
   const title = card === 0 ? "Get ready" : `Step ${String(card)} of ${String(last)}`;
 
   return (
@@ -130,6 +157,45 @@ export function CookScreen() {
       >
         <span style={{ width: `${String(last === 0 ? 100 : (card / last) * 100)}%` }} />
       </div>
+      {mine.length > 0 && (
+        <ul className={styles.timers} aria-label="Timers">
+          {mine.map((timer) =>
+            timer.done ? (
+              <li key={timer.id} className={styles.timerDone} role="alert">
+                <span>Step {timer.step} timer is done</span>
+                <button
+                  type="button"
+                  className={styles.timerButton}
+                  onClick={() => {
+                    removeTimer(timer.id);
+                  }}
+                >
+                  Dismiss
+                </button>
+              </li>
+            ) : (
+              <li key={timer.id} className={styles.timer}>
+                <span>
+                  Step {timer.step} ·{" "}
+                  <span className={styles.clock}>
+                    {formatClock((timer.endsAt - now) / 1000)}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  className={styles.timerButton}
+                  aria-label={`Stop the step ${String(timer.step)} timer`}
+                  onClick={() => {
+                    removeTimer(timer.id);
+                  }}
+                >
+                  Stop
+                </button>
+              </li>
+            ),
+          )}
+        </ul>
+      )}
       {lock === "unavailable" && (
         <p className={styles.notice}>Your phone may lock the screen while you cook.</p>
       )}
@@ -148,7 +214,36 @@ export function CookScreen() {
         </h1>
         {card === 0 ? (
           <>
-            {servings !== null && <p className={styles.serves}>For {servings}</p>}
+            {servings !== null && (
+              <div className={styles.servings} role="group" aria-label="Servings">
+                <span>For</span>
+                <button
+                  type="button"
+                  className={styles.stepper}
+                  aria-label="Fewer servings"
+                  disabled={servings <= MIN_SERVINGS}
+                  onClick={() => {
+                    setServings(Math.max(MIN_SERVINGS, servings - 1));
+                  }}
+                >
+                  −
+                </button>
+                <output className={styles.servingsCount} aria-live="polite">
+                  {servings}
+                </output>
+                <button
+                  type="button"
+                  className={styles.stepper}
+                  aria-label="More servings"
+                  disabled={servings >= MAX_SERVINGS}
+                  onClick={() => {
+                    setServings(Math.min(MAX_SERVINGS, servings + 1));
+                  }}
+                >
+                  +
+                </button>
+              </div>
+            )}
             <ul className={styles.ingredients}>
               {detail.ingredients.map((item) => {
                 const amount = amountOf(item);
@@ -162,7 +257,55 @@ export function CookScreen() {
             </ul>
           </>
         ) : (
-          <p className={styles.step}>{detail.steps[card - 1]}</p>
+          <>
+            <p className={styles.step}>{detail.steps[card - 1]}</p>
+            {steps.length > 0 && (
+              <ul className={styles.stepAmounts} aria-label="In this step">
+                {steps.map((item) => {
+                  const amount = amountOf(item);
+                  return (
+                    <li key={item.id}>
+                      <span>{item.name}</span>
+                      {amount !== null && <span className={styles.amount}>{amount}</span>}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            {durations.length > 0 && (
+              <div className={styles.startTimers}>
+                {durations.map((duration, index) => {
+                  const id = `${recipeId}:${String(card)}:${String(index)}`;
+                  const running = mine.some((timer) => timer.id === id);
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      className={styles.startTimer}
+                      disabled={running}
+                      onClick={() => {
+                        // This tap is what lets the alarm make a sound later.
+                        unlockAlarm();
+                        startTimer(
+                          {
+                            id,
+                            recipeId,
+                            step: card,
+                            label: formatSpan(duration.seconds),
+                          },
+                          duration.seconds,
+                        );
+                      }}
+                    >
+                      {running
+                        ? `${formatSpan(duration.seconds)} timer on`
+                        : timerLabel(duration)}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </>
         )}
       </section>
 
