@@ -54,6 +54,9 @@ export function CookScreen() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      // Alt+← and Cmd+← are the browser's Back: leave those to it.
+      const modified = event.altKey || event.metaKey || event.ctrlKey || event.shiftKey;
+      if (modified || event.defaultPrevented) return;
       if (event.key === "ArrowRight") setCard((at) => Math.min(last, at + 1));
       else if (event.key === "ArrowLeft") setCard((at) => Math.max(0, at - 1));
       else return;

@@ -106,6 +106,10 @@ test("arrow keys and sideways swipes turn the card; a vertical drag doesn't", as
   expect(screen.getByRole("heading", { name: "Step 1 of 2" })).toBeVisible();
   fireEvent.keyDown(window, { key: "ArrowLeft" });
   expect(screen.getByRole("heading", { name: "Get ready" })).toBeVisible();
+  // Alt+→ and Cmd+→ belong to the browser.
+  fireEvent.keyDown(window, { key: "ArrowRight", altKey: true });
+  fireEvent.keyDown(window, { key: "ArrowRight", metaKey: true });
+  expect(screen.getByRole("heading", { name: "Get ready" })).toBeVisible();
 
   fireEvent.pointerDown(card, { clientX: 300, clientY: 200 });
   fireEvent.pointerUp(card, { clientX: 100, clientY: 210 });
