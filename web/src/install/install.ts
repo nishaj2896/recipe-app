@@ -58,7 +58,7 @@ function installWay(): InstallWay {
 }
 
 /** iPhone, iPad, or an iPad that says it's a Mac but has a touch screen. */
-function isIos(): boolean {
+export function isIos(): boolean {
   return (
     /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)

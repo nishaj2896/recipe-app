@@ -144,8 +144,11 @@ test("Cancel changes nothing, and a wrong file is refused plainly", async () => 
   ).toBeInTheDocument();
 });
 
-test("a home-screen app that opens empty offers to restore", async () => {
+test("an iPhone home-screen app that opens empty offers to restore", async () => {
   useDevice.setState({ pantry: [], saved: [] });
+  vi.spyOn(navigator, "userAgent", "get").mockReturnValue(
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1",
+  );
   vi.spyOn(window, "matchMedia").mockImplementation(
     (query: string) =>
       ({

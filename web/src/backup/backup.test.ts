@@ -126,7 +126,7 @@ test("restore merges: the device first, saved beats hidden, the stricter rules w
     pantry: ["potato", "paneer"],
     saved: ["r1", "r2", "r4"],
     // r2 was hidden here but saved in the backup: saved wins. r1 likewise.
-    hidden: ["r3", "r5"],
+    hidden: ["r5", "r3"],
     diet: "vegetarian",
     jain: true,
     avoidAllergens: ["peanuts", "sesame"],
@@ -146,6 +146,8 @@ test("hidden keeps its newest 200, and a restore that adds nothing says so", () 
   const more = Array.from({ length: 150 }, (_, i) => `k${String(i)}`);
   const merged = mergeBackup({ ...empty, hidden: many }, { ...empty, hidden: more });
   expect(merged.hidden).toHaveLength(200);
-  expect(merged.hidden.at(-1)).toBe("k149");
+  // The device's own skips are the newest, so they all survive the cap.
+  expect(merged.hidden.slice(-150)).toEqual(many);
+  expect(merged.hidden[0]).toBe("k100");
   expect(describeMerge(empty, mergeBackup(empty, empty))).toBeNull();
 });
