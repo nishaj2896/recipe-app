@@ -23,6 +23,7 @@ from recipe_app.domain.deck import (
 )
 from recipe_app.domain.matching import Ignored, PantryError, resolve_pantry
 from recipe_app.domain.ranking import SearchFilters
+from recipe_app.domain.recipe import Recipe
 from recipe_app.domain.recipe_search import Found, QueryResolver
 from recipe_app.domain.scoring import SCORING_VERSION
 from recipe_app.domain.tags import Allergen, Course, Mood, Weather
@@ -80,6 +81,10 @@ class RecipeService:
 
     async def get_detail(self, recipe_id: UUID) -> RecipeWithContent | None:
         return await self._repository.detail(recipe_id)
+
+    async def summaries(self, recipe_ids: Sequence[UUID]) -> tuple[Recipe, ...]:
+        """Saved recipes for the cookbook, in the order asked (ADR-0019)."""
+        return await self._repository.summaries(recipe_ids)
 
     async def find(self, text: str, *, limit: int, offset: int) -> Found:
         """Recipe search by name, alias, ingredient or cuisine (ADR-0012 rule

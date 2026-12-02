@@ -753,6 +753,9 @@ class BrokenRepository:
     async def detail(self, recipe_id: UUID) -> RecipeWithContent | None:
         raise RuntimeError("db password is hunter2")
 
+    async def summaries(self, *_: object) -> tuple[Recipe, ...]:
+        raise RuntimeError("db password is hunter2")
+
     async def ranked(self, *_: object) -> Ranking:
         raise RuntimeError("db password is hunter2")
 

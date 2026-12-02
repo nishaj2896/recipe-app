@@ -209,6 +209,17 @@ class PostgresRecipeRepository:
             pairs=tuple(found[pair] for pair in pair_ids if pair in found),
         )
 
+    async def summaries(self, recipe_ids: Sequence[UUID]) -> tuple[Recipe, ...]:
+        wanted = list(dict.fromkeys(recipe_ids))
+        if not wanted:
+            return ()
+        # One query, so a sync can't land between rows; recipes are built
+        # after, outside the boundary, as in detail.
+        async with self._connect() as connection:
+            rows = await _recipe_rows(connection, "wanted", wanted)
+        found = {recipe.id: recipe for recipe in self._to_recipes(rows)}
+        return tuple(found[i] for i in wanted if i in found)
+
     async def ranked(
         self, pantry: Pantry, filters: SearchFilters, after: Position, limit: int
     ) -> Ranking:

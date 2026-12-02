@@ -12,6 +12,7 @@ from recipe_app.api.limits import MAX_BODY_BYTES
 from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.domain.content import RecipeWithContent
 from recipe_app.domain.ranking import Ranking
+from recipe_app.domain.recipe import Recipe
 from recipe_app.domain.recipe_search import Found
 from recipe_app.services.ports import RecipeRepository
 from recipe_app.services.search import RecipeService
@@ -99,6 +100,9 @@ async def test_not_modified_is_secured(client: AsyncClient) -> None:
 
 class BrokenRepository:
     async def detail(self, recipe_id: UUID) -> RecipeWithContent | None:
+        raise RuntimeError("boom")
+
+    async def summaries(self, *_: object) -> tuple[Recipe, ...]:
         raise RuntimeError("boom")
 
     async def ranked(self, *_: object) -> Ranking:

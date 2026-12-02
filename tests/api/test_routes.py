@@ -9,6 +9,7 @@ pytestmark = pytest.mark.anyio
 
 SEARCH = "/api/v1/recipes/search"
 FIND = "/api/v1/recipes"
+CARDS = "/api/v1/recipes/cards"
 
 
 async def test_search_card_shape(client: AsyncClient) -> None:
@@ -209,6 +210,49 @@ async def test_recipe_detail_marks_to_taste_ingredients(client: AsyncClient) -> 
 
     salt = next(item for item in detail["ingredients"] if item["id"] == "salt")
     assert (salt["amount"], salt["unit"]) == (None, None)
+
+
+async def test_recipe_cards_in_the_order_asked(client: AsyncClient) -> None:
+    cards = (
+        await client.post(SEARCH, json={"ingredient_ids": ["potato", "paneer"]})
+    ).json()["results"][:3]
+    ids = [card["id"] for card in reversed(cards)]
+    unknown = "01938e5c-0000-7000-8000-000000000000"
+
+    response = await client.get(CARDS, params={"ids": [ids[0], unknown, *ids[1:]]})
+
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "public, max-age=300"
+    results = response.json()["results"]
+    assert [r["id"] for r in results] == ids
+    assert set(results[0]) == {
+        "id",
+        "name",
+        "total_minutes",
+        "courses",
+        "diet",
+        "jain",
+        "allergens",
+        "ingredient_ids",
+        "image",
+    }
+    assert results[0]["name"] == cards[-1]["name"]
+
+
+@pytest.mark.parametrize(
+    "params",
+    [
+        {},
+        {"ids": "not-a-uuid"},
+        {"ids": [f"01938e5c-0000-7000-8000-{n:012d}" for n in range(51)]},
+    ],
+)
+async def test_recipe_cards_rejects_bad_ids(
+    client: AsyncClient, params: dict[str, str | list[str]]
+) -> None:
+    response = await client.get(CARDS, params=params)
+
+    assert response.status_code == 422
 
 
 @pytest.mark.parametrize("path", ["/api/v1/ingredients", "/api/v1/staples"])

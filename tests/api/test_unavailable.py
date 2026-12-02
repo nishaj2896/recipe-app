@@ -12,6 +12,7 @@ from recipe_app.api.problems import PROBLEM_MEDIA_TYPE, SERVICE_UNAVAILABLE
 from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.domain.content import RecipeWithContent
 from recipe_app.domain.ranking import Ranking
+from recipe_app.domain.recipe import Recipe
 from recipe_app.domain.recipe_search import Found
 from recipe_app.services.ports import RecipeRepository, StoreUnavailableError
 from recipe_app.services.search import RecipeService
@@ -24,6 +25,9 @@ class DownRepository:
     async def detail(self, recipe_id: UUID) -> RecipeWithContent | None:
         raise StoreUnavailableError("statement timeout")
 
+    async def summaries(self, *_: object) -> tuple[Recipe, ...]:
+        raise StoreUnavailableError("statement timeout")
+
     async def ranked(self, *_: object) -> Ranking:
         raise StoreUnavailableError("connection lost (57P01)")
 
@@ -34,6 +38,7 @@ class DownRepository:
 REQUESTS = [
     ("POST", "/api/v1/recipes/search", {"ingredient_ids": ["potato"]}),
     ("GET", "/api/v1/recipes/01938e5c-0000-7000-8000-000000000000", None),
+    ("GET", "/api/v1/recipes/cards?ids=01938e5c-0000-7000-8000-000000000000", None),
 ]
 
 
