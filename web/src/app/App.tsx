@@ -5,6 +5,7 @@ import { BrowserRouter, Route, Routes } from "react-router";
 
 import { shouldRetry } from "../api/client";
 import { ArtSprite } from "../art/IngredientArt";
+import { TimerAlarm } from "../cook/TimerAlarm";
 import { FlightProvider } from "../motion/flight";
 import { PantryScreen } from "../pantry/PantryScreen";
 import { ScreenError } from "./ScreenError";
@@ -46,6 +47,8 @@ export function App() {
             first screen, which keeps the main bundle small (issue #52). */}
         <LazyMotion features={loadMotionFeatures} strict>
           <ArtSprite />
+          {/* Cook Mode timers ring on any screen (ADR-0016 rule 4). */}
+          <TimerAlarm />
           <FlightProvider>
             <BrowserRouter>
               {/* A screen's code is almost always preloaded by the time it's

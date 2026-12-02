@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { App } from "../app/App";
 import { emptyDevice, useDevice } from "../store/device";
 import { DECK, detailOf, stubApi } from "../test/api";
+import { useTimers } from "./timers";
 
 const matar = DECK[0] as (typeof DECK)[0];
 
@@ -39,6 +40,7 @@ function setVisibility(state: DocumentVisibilityState) {
 }
 
 beforeEach(() => {
+  useTimers.setState({ timers: [] });
   useDevice.setState({
     ...emptyDevice,
     foodRulesSeen: true,
@@ -58,6 +60,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
   // Back to jsdom's own: no Wake Lock, page visible.
   Reflect.deleteProperty(navigator, "wakeLock");
   setVisibility("visible");
@@ -76,7 +79,7 @@ test("Start cooking opens Cook Mode at the chosen servings, one card at a time",
   await user.click(screen.getByRole("button", { name: "Start cooking" }));
 
   expect(await screen.findByRole("heading", { name: "Get ready" })).toBeVisible();
-  expect(screen.getByText("For 4")).toBeVisible();
+  expect(screen.getByRole("group", { name: "Servings" })).toHaveTextContent("For−4+");
   expect(screen.getByText("400 g")).toBeVisible();
   expect(screen.getByText("to taste")).toBeVisible();
   expect(screen.getByRole("button", { name: "Back" })).toBeDisabled();
@@ -84,6 +87,10 @@ test("Start cooking opens Cook Mode at the chosen servings, one card at a time",
   await user.click(screen.getByRole("button", { name: "Start" }));
   expect(screen.getByRole("heading", { name: "Step 1 of 2" })).toHaveFocus();
   expect(screen.getByText("Cube the paneer.")).toBeVisible();
+  // The step names paneer, so its amount is under the step.
+  expect(screen.getByRole("list", { name: "In this step" })).toHaveTextContent(
+    "Paneer400 g",
+  );
 
   await user.click(screen.getByRole("button", { name: "Next" }));
   expect(screen.getByText("Simmer for 10 minutes.")).toBeVisible();
@@ -126,7 +133,7 @@ test("arrow keys and sideways swipes turn the card; a vertical drag doesn't", as
 
 test("a link with no servings shows the written size, and a bad one is ignored", async () => {
   openAt(`/cook/${matar.id}?serves=99`);
-  expect(await screen.findByText("For 2")).toBeVisible();
+  expect(await screen.findByRole("group", { name: "Servings" })).toHaveTextContent("2");
   expect(screen.getByText("200 g")).toBeVisible();
 });
 
@@ -168,4 +175,59 @@ test("a refused Wake Lock says the same", async () => {
   fakeWakeLock(true);
   openAt(`/cook/${matar.id}`);
   expect(await screen.findByText(/may lock the screen/)).toBeVisible();
+});
+
+test("servings change in Cook Mode, and Back takes them to the recipe screen", async () => {
+  const user = openAt(`/recipe/${matar.id}`);
+  await user.click(await screen.findByRole("button", { name: "Start cooking" }));
+  await screen.findByRole("heading", { name: "Get ready" });
+  expect(screen.getByText("200 g")).toBeVisible();
+
+  await user.click(screen.getByRole("button", { name: "More servings" }));
+  expect(screen.getByText("300 g")).toBeVisible();
+  expect(window.location.search).toBe("?serves=3");
+  await user.click(screen.getByRole("button", { name: "Start" }));
+  expect(screen.getByRole("list", { name: "In this step" })).toHaveTextContent("300 g");
+
+  // Close is the browser's Back here, which can't change the recipe's URL.
+  await user.click(screen.getByRole("button", { name: "Close" }));
+  expect(await screen.findByRole("heading", { name: matar.name })).toBeVisible();
+  expect(screen.getByRole("group", { name: "Servings" })).toHaveTextContent("3");
+  expect(screen.getByText("300 g")).toBeVisible();
+  expect(window.location.search).toBe("?serves=3");
+});
+
+test("a time in a step starts a timer, which rings when it ends", async () => {
+  const vibrate = vi.fn(() => true);
+  Object.defineProperty(navigator, "vibrate", { configurable: true, value: vibrate });
+  const user = openAt(`/cook/${matar.id}`);
+  await user.click(await screen.findByRole("button", { name: "Start" }));
+  // "Cube the paneer." has no time in it.
+  expect(screen.queryByRole("button", { name: /^Start \d/ })).not.toBeInTheDocument();
+
+  await user.click(screen.getByRole("button", { name: "Next" }));
+  await user.click(screen.getByRole("button", { name: "Start 10 min" }));
+  expect(screen.getByRole("button", { name: "10 min timer on" })).toBeDisabled();
+  const timers = screen.getByRole("list", { name: "Timers" });
+  expect(timers).toHaveTextContent(/Step 2 · (10:00|9:59)/);
+
+  // The page is told the time, not counted down: it's right after a sleep.
+  const ended = Date.now() + 10 * 60 * 1000;
+  vi.spyOn(Date, "now").mockReturnValue(ended);
+  expect(await screen.findByRole("alert")).toHaveTextContent("Step 2 timer is done");
+  expect(vibrate).toHaveBeenCalledTimes(1);
+
+  await user.click(screen.getByRole("button", { name: "Dismiss" }));
+  expect(screen.queryByRole("list", { name: "Timers" })).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Start 10 min" })).toBeEnabled();
+  Reflect.deleteProperty(navigator, "vibrate");
+});
+
+test("a running timer can be stopped", async () => {
+  const user = openAt(`/cook/${matar.id}`);
+  await user.click(await screen.findByRole("button", { name: "Start" }));
+  await user.click(screen.getByRole("button", { name: "Next" }));
+  await user.click(screen.getByRole("button", { name: "Start 10 min" }));
+  await user.click(screen.getByRole("button", { name: "Stop the step 2 timer" }));
+  expect(screen.queryByRole("list", { name: "Timers" })).not.toBeInTheDocument();
 });
