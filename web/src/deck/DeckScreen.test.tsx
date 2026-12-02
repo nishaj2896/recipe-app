@@ -140,6 +140,16 @@ test("tapping the card opens the recipe too", async () => {
   ).toBeInTheDocument();
 });
 
+test("the recipe sheet has no Start cooking: leaving would lose the deck's place", async () => {
+  const { user } = await openDeck();
+
+  await user.click(screen.getByRole("button", { name: "About Matar Paneer" }));
+  const sheet = await screen.findByRole("dialog", { name: "About this recipe" });
+  await within(sheet).findByRole("heading", { level: 3, name: "Matar Paneer" });
+  // Cook Mode starts from the recipe screen only (ADR-0016 rule 1, Nisha 2 Dec).
+  expect(within(sheet).queryByRole("button", { name: "Start cooking" })).toBeNull();
+});
+
 test("the info button opens the recipe, and saving there swipes the card", async () => {
   const { user } = await openDeck();
 

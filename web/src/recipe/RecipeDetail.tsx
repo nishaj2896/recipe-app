@@ -267,22 +267,26 @@ export function RecipeDetail({
       {detail.steps.length > 0 && (
         <section className={styles.group} aria-label="Method">
           <GroupTitle className={styles.groupTitle}>Method</GroupTitle>
-          <button
-            type="button"
-            className={styles.cook}
-            onClick={() => {
-              const query =
-                shownServings === null ? "" : `?serves=${String(shownServings)}`;
-              // On the recipe screen, remember the servings in its own URL
-              // first, so coming back from Cook Mode keeps them.
-              if (location.pathname === `/recipe/${detail.id}`) {
-                void navigate(`/recipe/${detail.id}${query}`, { replace: true });
-              }
-              void navigate(`/cook/${detail.id}${query}`);
-            }}
-          >
-            Start cooking
-          </button>
+          {/* Only on the recipe screen (ADR-0016 rule 1): leaving the deck
+              would unmount it and lose its place and the open sheet. */}
+          {!nested && (
+            <button
+              type="button"
+              className={styles.cook}
+              onClick={() => {
+                const query =
+                  shownServings === null ? "" : `?serves=${String(shownServings)}`;
+                // On the recipe screen, remember the servings in its own URL
+                // first, so coming back from Cook Mode keeps them.
+                if (location.pathname === `/recipe/${detail.id}`) {
+                  void navigate(`/recipe/${detail.id}${query}`, { replace: true });
+                }
+                void navigate(`/cook/${detail.id}${query}`);
+              }}
+            >
+              Start cooking
+            </button>
+          )}
           <ol className={styles.method}>
             {detail.steps.map((step, index) => (
               <li key={index} className={styles.step}>
