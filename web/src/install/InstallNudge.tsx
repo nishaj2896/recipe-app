@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { saveBackup } from "../backup/share";
 import { useDevice } from "../store/device";
 import { promptInstall, useInstallWay } from "./install";
@@ -14,6 +16,7 @@ export function InstallNudge() {
   const saved = useDevice((state) => state.saved.length);
   const dismissed = useDevice((state) => state.installNudgeDismissed);
   const dismiss = useDevice((state) => state.dismissInstallNudge);
+  const [backedUp, setBackedUp] = useState(false);
 
   if (!way || saved === 0 || dismissed) return null;
 
@@ -49,7 +52,7 @@ export function InstallNudge() {
               type="button"
               className={styles.install}
               onClick={() => {
-                void saveBackup(useDevice.getState());
+                void saveBackup(useDevice.getState()).then(setBackedUp);
               }}
             >
               Back up
@@ -69,6 +72,9 @@ export function InstallNudge() {
             Not now
           </button>
         </div>
+        <p className={styles.body} aria-live="polite">
+          {backedUp && "Backup saved. Now add the app to your home screen."}
+        </p>
       </div>
     </aside>
   );

@@ -92,10 +92,6 @@
 }
 
 .ingredients li {
-  display: flex;
-  gap: var(--space-3);
-  justify-content: space-between;
-  padding: var(--space-2) 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -206,10 +202,6 @@
 }
 
 .stepAmounts li {
-  display: flex;
-  gap: var(--space-3);
-  justify-content: space-between;
-  padding: var(--space-2) 0;
   border-top: 1px solid var(--border);
 }
 
@@ -275,5 +267,50 @@
   background: none;
   color: inherit;
   font-weight: 700;
+  cursor: pointer;
+}
+
+/* An ingredient row is one big tap target that ticks it off (ADR-0018 rule 5). */
+.tick {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-2) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tick[data-done] {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.tick[data-done] .amount {
+  color: var(--text-muted);
+}
+
+.cardTop {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.speaker {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
   cursor: pointer;
 }

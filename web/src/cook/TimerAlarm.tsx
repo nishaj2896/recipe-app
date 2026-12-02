@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 
 import { soundAlarm } from "./alarm";
-import { useTimers } from "./timers";
+import { speak } from "./speak";
+import { timersNeedChecking, useTimers } from "./timers";
 
 /** How often, in milliseconds, to check whether a timer has ended. */
 const CHECK = 500;
@@ -9,22 +10,33 @@ const CHECK = 500;
 /**
  * Rings timers that have ended, wherever the cook is in the app. It checks
  * the clock against each end time, so a timer that ended while the screen
- * was locked rings as soon as the page runs again (ADR-0016 rule 4).
+ * was locked rings as soon as the page runs again (ADR-0016 rule 4). A timer
+ * says its name when it ends and beeps again every 5 seconds for a minute,
+ * until it's dismissed (ADR-0018 rule 6).
  */
 export function TimerAlarm() {
-  const running = useTimers((state) => state.timers.some((timer) => !timer.done));
+  // Runs again whenever the timers change (start, ring, dismiss), and stops
+  // checking by itself once no timer is running or still repeating.
+  const timers = useTimers((state) => state.timers);
   useEffect(() => {
-    if (!running) return;
+    if (!timersNeedChecking(timers, Date.now())) return;
     const check = () => {
-      if (useTimers.getState().ring(Date.now()) > 0) soundAlarm();
+      const now = Date.now();
+      const { ended, again } = useTimers.getState().ring(now);
+      if (!timersNeedChecking(useTimers.getState().timers, now)) stop();
+      if (ended.length + again.length === 0) return;
+      soundAlarm();
+      if (ended.length > 0)
+        speak(ended.map((timer) => `${timer.name} is done.`).join(" "));
     };
-    check();
     const every = setInterval(check, CHECK);
-    document.addEventListener("visibilitychange", check);
-    return () => {
+    const stop = () => {
       clearInterval(every);
       document.removeEventListener("visibilitychange", check);
     };
-  }, [running]);
+    document.addEventListener("visibilitychange", check);
+    check();
+    return stop;
+  }, [timers]);
   return null;
 }
