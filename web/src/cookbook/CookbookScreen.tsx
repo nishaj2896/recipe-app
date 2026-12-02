@@ -1,7 +1,8 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 
-import { useSavedSummaries } from "../api/savedSummaries";
+import { forgetUnavailable, useSavedSummaries } from "../api/savedSummaries";
 import { SearchLink } from "../app/SearchLink";
 import { DishPhoto } from "../art/DishPhoto";
 import { DishArt } from "../art/IngredientArt";
@@ -19,6 +20,11 @@ export function CookbookScreen() {
   const { unsaveRecipe, clearSaved, restoreSaved } = useDevice.getState();
   const newestFirst = [...saved].reverse();
   // One request per 50 saved recipes, newest first (ADR-0019).
+  const queryClient = useQueryClient();
+  // Before the first read: a recipe unavailable last time may be back.
+  useState(() => {
+    forgetUnavailable(queryClient);
+  });
   const summaries = useSavedSummaries(newestFirst);
   // The last removal, so it can be undone: what it said, and where each
   // recipe was. Undo puts back only those, so saves made since are kept.

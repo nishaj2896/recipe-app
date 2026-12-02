@@ -22,6 +22,25 @@ export function pagesOf<T>(ids: readonly T[], size: number): T[][] {
 }
 
 /**
+ * Keeps saved recipes' summaries for the whole visit: a recipe never
+ * changes within one. Call once, where the query client is made.
+ */
+export function keepSummaries(client: QueryClient): void {
+  client.setQueryDefaults(["recipe-card"], { gcTime: Infinity, staleTime: Infinity });
+}
+
+/**
+ * Forgets the recipes the API had no answer for, so the next render asks
+ * again: one can be back after a sync. Call when the cookbook opens.
+ */
+export function forgetUnavailable(client: QueryClient): void {
+  client.removeQueries({
+    queryKey: ["recipe-card"],
+    predicate: (query) => query.state.data === null,
+  });
+}
+
+/**
  * Keeps each recipe of an answered page under its own id, so the next
  * render needs no request for it: saving or removing a recipe then fetches
  * only what isn't known yet. An id the answer left out is kept as null.
@@ -31,8 +50,6 @@ export function storePage(
   page: readonly string[],
   results: readonly PairCard[],
 ): void {
-  // Kept for the visit: a recipe never changes within one.
-  client.setQueryDefaults(["recipe-card"], { gcTime: Infinity, staleTime: Infinity });
   const found = new Map(results.map((summary) => [summary.id, summary]));
   for (const id of page) client.setQueryData(summaryKey(id), found.get(id) ?? null);
 }

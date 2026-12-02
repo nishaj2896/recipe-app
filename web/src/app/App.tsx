@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { keepSummaries } from "../api/savedSummaries";
 import { LazyMotion, MotionConfig } from "motion/react";
 import { Suspense, useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router";
@@ -35,9 +36,13 @@ const loadMotionFeatures = () =>
 export function App() {
   // One client per mount, so tests never share a cache. No query retries a
   // 503 by itself (ADR-0013 rule 1); see shouldRetry.
-  const [queryClient] = useState(
-    () => new QueryClient({ defaultOptions: { queries: { retry: shouldRetry } } }),
-  );
+  const [queryClient] = useState(() => {
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: shouldRetry } },
+    });
+    keepSummaries(client);
+    return client;
+  });
   useEffect(preloadScreens, []);
   return (
     <QueryClientProvider client={queryClient}>

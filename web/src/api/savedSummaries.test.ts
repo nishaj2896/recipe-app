@@ -1,6 +1,12 @@
 import { QueryClient } from "@tanstack/react-query";
 
-import { pagesOf, readSummaries, storePage } from "./savedSummaries";
+import {
+  forgetUnavailable,
+  keepSummaries,
+  pagesOf,
+  readSummaries,
+  storePage,
+} from "./savedSummaries";
 
 test("splits ids into pages, in order", () => {
   expect(pagesOf([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]]);
@@ -47,9 +53,19 @@ describe("the per-recipe cache", () => {
 
   test("keeps what it learned for the whole visit", () => {
     const client = new QueryClient();
+    keepSummaries(client);
     storePage(client, ["a"], [summary("a")]);
     expect(client.getQueryCache().find({ queryKey: ["recipe-card", "a"] })?.gcTime).toBe(
       Infinity,
     );
+  });
+
+  test("asks again for a recipe that was unavailable, once forgotten", () => {
+    const client = new QueryClient();
+    storePage(client, ["a", "b"], [summary("a")]);
+
+    forgetUnavailable(client);
+
+    expect(readSummaries(client, ["a", "b"]).missing).toEqual(["b"]);
   });
 });
