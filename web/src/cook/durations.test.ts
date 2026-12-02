@@ -63,3 +63,23 @@ test("a timer button names its time, and a range says where it starts", () => {
     "Start 1 hr to 1 hr 30 min, starts at 1 hr",
   );
 });
+
+test("an ordinal 'a second' is not a time, and hours with minutes are one timer", () => {
+  expect(seconds("Cover with a second toast and press for a minute.")).toEqual([
+    [60, null],
+  ]);
+  expect(findDurations("Simmer very gently for 1 hour 30 minutes.")).toEqual([
+    { text: "1 hour 30 minutes", seconds: 5400, maxSeconds: null },
+  ]);
+  expect(seconds("Bake for 1 hour and 15 minutes.")).toEqual([[4500, null]]);
+  // Two separate times stay two timers.
+  expect(seconds("Rest for 1 hour, then fry for 5 minutes.")).toEqual([
+    [3600, null],
+    [300, null],
+  ]);
+});
+
+test("a seconds range reads like a minutes range", () => {
+  const [range] = findDurations("Blend for 20 to 30 seconds.");
+  expect(timerLabel(range as StepDuration)).toBe("Start 20 to 30 sec, starts at 20");
+});

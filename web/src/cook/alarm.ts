@@ -19,6 +19,8 @@ export function soundAlarm(): void {
   // iOS has no vibrate, though TypeScript's types say every browser does.
   if ("vibrate" in navigator) navigator.vibrate([300, 150, 300, 150, 300]);
   if (!audio) return;
+  // iOS suspends the audio while the screen is locked; wake it if it can.
+  if (audio.state !== "running") void audio.resume();
   const start = audio.currentTime;
   for (let beep = 0; beep < 3; beep += 1) {
     const at = start + beep * 0.4;

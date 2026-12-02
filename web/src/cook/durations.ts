@@ -51,13 +51,34 @@ function unitSeconds(unit: string): number {
  */
 export function findDurations(step: string): StepDuration[] {
   const found: StepDuration[] = [];
+  // Where the last hour ended, to join "1 hour 30 minutes" into one timer.
+  let hourEnd = -1;
   for (const match of step.matchAll(DURATION)) {
     const [text, low, high, article, unit = ""] = match;
     const each = unitSeconds(unit);
+    // "a second toast" is an ordinal, not a time: only "a minute" and
+    // "an hour" take the article form.
+    if (article && each === 1) continue;
     const start = article ? 1 : amount(low ?? "");
     const end = high ? amount(high) : null;
     const seconds = Math.round(start * each);
     if (seconds <= 0) continue;
+    const previous = found.at(-1);
+    const joins = /^\s*(?:and\s+)?$/.test(step.slice(hourEnd, match.index));
+    if (
+      previous &&
+      each === 60 &&
+      !high &&
+      hourEnd >= 0 &&
+      joins &&
+      previous.maxSeconds === null
+    ) {
+      previous.text += step.slice(hourEnd, match.index) + text;
+      previous.seconds += seconds;
+      hourEnd = -1;
+      continue;
+    }
+    hourEnd = each === 3600 && !high ? match.index + text.length : -1;
     found.push({
       text,
       seconds,
@@ -93,7 +114,10 @@ export function timerLabel({ seconds, maxSeconds }: StepDuration): string {
   if (maxSeconds === null) return `Start ${formatSpan(seconds)}`;
   const low = formatSpan(seconds);
   const high = formatSpan(maxSeconds);
-  const sameUnit = /^\d+ min$/.test(low) && /^\d+ min$/.test(high);
-  const lowNumber = sameUnit ? low.slice(0, -4) : low;
+  // "15 to 20 min" when both ends are a number of the same unit.
+  const lowUnit = /^\d+ (sec|min|hr)$/.exec(low)?.[1];
+  const sameUnit =
+    lowUnit !== undefined && high.endsWith(` ${lowUnit}`) && /^\d+ \w+$/.test(high);
+  const lowNumber = sameUnit ? low.split(" ")[0] : low;
   return `Start ${lowNumber} to ${high}, starts at ${lowNumber}`;
 }
