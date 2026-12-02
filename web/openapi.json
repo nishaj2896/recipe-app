@@ -839,6 +839,22 @@
         "title": "RecipeIngredient",
         "type": "object"
       },
+      "RecipeSummaries": {
+        "description": "Saved recipes for the cookbook (ADR-0019): the same fields as a\npairing, enough to list each one and check it against food rules.",
+        "properties": {
+          "results": {
+            "description": "In the order asked. An id with no recipe is left out: keep it saved, it may be back after the next sync.",
+            "items": {
+              "$ref": "#/components/schemas/PairCard"
+            },
+            "title": "Results",
+            "type": "array"
+          }
+        },
+        "required": ["results"],
+        "title": "RecipeSummaries",
+        "type": "object"
+      },
       "SearchRequest": {
         "additionalProperties": false,
         "properties": {
@@ -1273,6 +1289,73 @@
           }
         },
         "summary": "Find Recipes",
+        "tags": ["recipes"]
+      }
+    },
+    "/api/v1/recipes/cards": {
+      "get": {
+        "description": "Saved recipes by id, for the cookbook (ADR-0019). Repeat `ids` for each\none, up to 50 a request. Ids with no recipe are left out of `results`.",
+        "operationId": "recipe_cards_api_v1_recipes_cards_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "ids",
+            "required": true,
+            "schema": {
+              "items": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "maxItems": 50,
+              "minItems": 1,
+              "title": "Ids",
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecipeSummaries"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Recipe Cards",
         "tags": ["recipes"]
       }
     },

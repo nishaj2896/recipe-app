@@ -68,6 +68,18 @@ def test_detail_of_unknown_id_is_none(repository: RecipeRepository) -> None:
     assert asyncio.run(repository.detail(UUID(int=0))) is None
 
 
+def test_summaries_keep_the_order_asked_and_skip_unknown_and_repeats(
+    repository: RecipeRepository,
+) -> None:
+    first, second, third = SEED[5], SEED[0], SEED[42]
+    asked = [first.id, UUID(int=0), second.id, first.id, third.id]
+    assert asyncio.run(repository.summaries(asked)) == (first, second, third)
+
+
+def test_summaries_of_nothing_is_empty(repository: RecipeRepository) -> None:
+    assert asyncio.run(repository.summaries([])) == ()
+
+
 @settings(max_examples=200, deadline=None)
 @given(
     # Staple ids too: a request of only staples leaves pantry.have empty, and

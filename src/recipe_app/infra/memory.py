@@ -60,6 +60,10 @@ class InMemoryRecipeRepository:
             ),
         )
 
+    async def summaries(self, recipe_ids: Sequence[UUID]) -> tuple[Recipe, ...]:
+        wanted = dict.fromkeys(recipe_ids)
+        return tuple(self._by_id[i] for i in wanted if i in self._by_id)
+
     async def ranked(
         self, pantry: Pantry, filters: SearchFilters, after: Position, limit: int
     ) -> Ranking:

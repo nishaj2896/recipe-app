@@ -1,5 +1,7 @@
 """Domain objects to wire schemas, in one place."""
 
+from collections.abc import Sequence
+
 from recipe_app.api.schemas import (
     AllergenSource,
     CatalogIngredient,
@@ -15,6 +17,7 @@ from recipe_app.api.schemas import (
     RecipeDetail,
     RecipeImage,
     RecipeIngredient,
+    RecipeSummaries,
     SearchResponse,
     StapleCategory,
     StapleKindGroup,
@@ -107,6 +110,10 @@ def found_recipes(found: Found) -> FoundRecipes:
         ],
         total=found.total,
     )
+
+
+def recipe_summaries(recipes: Sequence[Recipe]) -> RecipeSummaries:
+    return RecipeSummaries(results=[_pair(recipe) for recipe in recipes])
 
 
 def _pair(recipe: Recipe) -> PairCard:

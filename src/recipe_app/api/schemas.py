@@ -290,6 +290,16 @@ class FoundRecipe(BaseModel):
     )
 
 
+class RecipeSummaries(BaseModel):
+    """Saved recipes for the cookbook (ADR-0019): the same fields as a
+    pairing, enough to list each one and check it against food rules."""
+
+    results: list[PairCard] = Field(
+        description="In the order asked. An id with no recipe is left out: "
+        "keep it saved, it may be back after the next sync."
+    )
+
+
 class FoundRecipes(BaseModel):
     results: list[FoundRecipe]
     total: int = Field(description='Every match, for "See all 41 recipes".')

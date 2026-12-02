@@ -47,6 +47,27 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/recipes/cards": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Recipe Cards
+     * @description Saved recipes by id, for the cookbook (ADR-0019). Repeat `ids` for each
+     *     one, up to 50 a request. Ids with no recipe are left out of `results`.
+     */
+    get: operations["recipe_cards_api_v1_recipes_cards_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/recipes/search": {
     parameters: {
       query?: never;
@@ -537,6 +558,18 @@ export interface components {
       name: string;
       unit: components["schemas"]["Unit"] | null;
     };
+    /**
+     * RecipeSummaries
+     * @description Saved recipes for the cookbook (ADR-0019): the same fields as a
+     *     pairing, enough to list each one and check it against food rules.
+     */
+    RecipeSummaries: {
+      /**
+       * Results
+       * @description In the order asked. An id with no recipe is left out: keep it saved, it may be back after the next sync.
+       */
+      results: components["schemas"]["PairCard"][];
+    };
     /** SearchRequest */
     SearchRequest: {
       /**
@@ -746,6 +779,55 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["FoundRecipes"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Internal Server Error */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  recipe_cards_api_v1_recipes_cards_get: {
+    parameters: {
+      query: {
+        ids: string[];
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RecipeSummaries"];
         };
       };
       /** @description Unprocessable Entity */

@@ -21,6 +21,7 @@ from recipe_app.api.schemas import (
     IngredientsResponse,
     Ready,
     RecipeDetail,
+    RecipeSummaries,
     SearchRequest,
     SearchResponse,
     StaplesResponse,
@@ -37,6 +38,8 @@ from recipe_app.services.search import RecipeService, SearchQuery
 JSON = "application/json"
 # Recipe search results change only with a sync (ADR-0012 rule 10).
 FIND_CACHE_CONTROL = "public, max-age=300"
+# Saved recipes asked for in one request (ADR-0019 rule 2).
+MAX_SUMMARY_IDS = 50
 # Store it, but ask before reusing it: a changed catalog is seen on the next load.
 CATALOG_CACHE_CONTROL = "public, no-cache"
 IF_NONE_MATCH_DOC = {
@@ -131,6 +134,25 @@ async def find_recipes(
     found = await service.find(q, limit=limit, offset=offset)
     response.headers["Cache-Control"] = FIND_CACHE_CONTROL
     return presenters.found_recipes(found)
+
+
+@router.get(
+    "/recipes/cards",
+    tags=["recipes"],
+    response_model=RecipeSummaries,
+    responses=problem_responses(422, 500, 503),
+)
+async def recipe_cards(
+    service: Service,
+    response: Response,
+    ids: Annotated[list[UUID], Query(min_length=1, max_length=MAX_SUMMARY_IDS)],
+) -> RecipeSummaries:
+    """Saved recipes by id, for the cookbook (ADR-0019). Repeat `ids` for each
+    one, up to 50 a request. Ids with no recipe are left out of `results`."""
+    summaries = await service.summaries(ids)
+    # Changes only with a sync, like recipe search.
+    response.headers["Cache-Control"] = FIND_CACHE_CONTROL
+    return presenters.recipe_summaries(summaries)
 
 
 @router.api_route(

@@ -4,6 +4,7 @@ The adapters are recipe_app.infra.memory (Task 1) and recipe_app.infra.postgres
 (Task 2). Both must pass tests/services/test_repository_contract.py.
 """
 
+from collections.abc import Sequence
 from typing import Protocol
 from uuid import UUID
 
@@ -11,6 +12,7 @@ from recipe_app.domain.content import RecipeWithContent
 from recipe_app.domain.cursor import Position
 from recipe_app.domain.matching import Pantry
 from recipe_app.domain.ranking import Ranking, SearchFilters
+from recipe_app.domain.recipe import Recipe
 from recipe_app.domain.recipe_search import Found, RecipeQuery
 
 
@@ -32,6 +34,12 @@ class RecipeRepository(Protocol):
 
         Both come from one version of the recipe: its amounts pair with its
         ingredients by position, so a mix of two versions would pair them wrong.
+        """
+        ...
+
+    async def summaries(self, recipe_ids: Sequence[UUID]) -> tuple[Recipe, ...]:
+        """The recipes with these ids, in the order asked, for the cookbook
+        (ADR-0019). An id with no recipe is left out, and so is a repeat.
         """
         ...
 
