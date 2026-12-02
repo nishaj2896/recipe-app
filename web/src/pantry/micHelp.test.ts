@@ -19,14 +19,18 @@ test("tells the kind of device apart", () => {
 });
 
 test("a denied mic on an iPhone points to Safari's Website Settings", () => {
-  expect(micHelp("denied", "ios-safari")).toMatch(/aA .*Website Settings.*Allow/);
+  expect(micHelp("denied", "ios-safari")).toMatch(
+    /menu button .*\(aA on older iPhones\).*Website Settings.*Allow/,
+  );
   // iPhones also say "not-allowed" when Dictation is off.
   expect(micHelp("denied", "ios-safari")).toMatch(/Dictation/);
 });
 
 test("speech that's off on an iPhone points to Dictation, or to Safari from the home screen", () => {
   expect(micHelp("unavailable", "ios-safari")).toMatch(/Enable Dictation/);
-  expect(micHelp("unavailable", "ios-home")).toMatch(/Open the app in Safari/);
+  expect(micHelp("unavailable", "ios-home")).toMatch(
+    /speak in Safari .*keeps its own pantry/,
+  );
 });
 
 test("a missing or busy mic says so", () => {
@@ -35,7 +39,7 @@ test("a missing or busy mic says so", () => {
 
 test("Android and other browsers get their own steps, and every message offers typing", () => {
   expect(micHelp("denied", "android")).toMatch(/Permissions/);
-  expect(micHelp("denied", "android-home")).toMatch(/App info/);
+  expect(micHelp("denied", "android-home")).toMatch(/Chrome.*Site settings/);
   for (const device of [
     "ios-safari",
     "ios-home",
