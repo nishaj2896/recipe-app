@@ -381,7 +381,11 @@ export function CookScreen() {
                             recipeId,
                             step: card,
                             label: formatSpan(duration.seconds),
-                            name: timerName,
+                            // Two timers in one step need telling apart.
+                            name:
+                              durations.length > 1
+                                ? `${timerName} · ${formatSpan(duration.seconds)}`
+                                : timerName,
                           },
                           duration.seconds,
                         );
