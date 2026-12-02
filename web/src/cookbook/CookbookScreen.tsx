@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 
-import { useSavedSummaries } from "../api/queries";
+import { useSavedSummaries } from "../api/savedSummaries";
 import { SearchLink } from "../app/SearchLink";
 import { DishPhoto } from "../art/DishPhoto";
 import { DishArt } from "../art/IngredientArt";

@@ -86,6 +86,29 @@ test("a cookbook that can't load says so on each row", async () => {
   expect(await screen.findByText("Couldn't load this recipe")).toBeInTheDocument();
 });
 
+test("removing a recipe and undoing it asks the API for nothing more", async () => {
+  useDevice.setState({ saved: [matar.id, aloo.id] });
+  const user = open("/saved");
+  await screen.findByText("Matar Paneer");
+  const cardRequests = () =>
+    vi
+      .mocked(fetch)
+      .mock.calls.filter(
+        ([request]) =>
+          new URL((request as Request).url).pathname === "/api/v1/recipes/cards",
+      ).length;
+  expect(cardRequests()).toBe(1);
+
+  await user.click(
+    screen.getByRole("button", { name: "Remove Aloo Gobi from your cookbook" }),
+  );
+  await user.click(screen.getByRole("button", { name: "Undo" }));
+
+  expect(await screen.findByText("Aloo Gobi")).toBeInTheDocument();
+  expect(screen.queryByText("Loading…")).toBeNull();
+  expect(cardRequests()).toBe(1);
+});
+
 test("a saved recipe shows its photo, and one without a photo the drawn bowl", async () => {
   stubApi(undefined, (card) => ({
     ...detailOf(card),
