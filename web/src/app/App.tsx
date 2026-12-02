@@ -10,6 +10,7 @@ import { PantryScreen } from "../pantry/PantryScreen";
 import { ScreenError } from "./ScreenError";
 import {
   CookbookScreen,
+  CookScreen,
   DeckScreen,
   FoodRulesScreen,
   MoodScreen,
@@ -60,6 +61,7 @@ export function App() {
                     <Route path="/deck" element={<DeckScreen />} />
                     <Route path="/saved" element={<CookbookScreen />} />
                     <Route path="/recipe/:recipeId" element={<RecipeScreen />} />
+                    <Route path="/cook/:recipeId" element={<CookScreen />} />
                   </Routes>
                 </Suspense>
               </ScreenError>

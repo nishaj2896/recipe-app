@@ -1,5 +1,5 @@
 import { type ReactNode, useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 
 import type { PairCard, RecipeIngredient } from "../api/client";
 import { useCatalog, useRecipe, useStaples } from "../api/queries";
@@ -19,13 +19,22 @@ interface Props {
   actions?: ReactNode;
   /** Inside a sheet, which has its own h2 title, the headings start one level down. */
   nested?: boolean;
+  /** Servings to open at instead of the written size, as after Cook Mode. */
+  initialServings?: number | null;
 }
 
 /**
  * A recipe's photo, ingredients sorted into what you have and what you'd
  * need, with amounts for the servings chosen, and its method (ADR-0008 rule 8).
  */
-export function RecipeDetail({ recipeId, actions, nested = false }: Props) {
+export function RecipeDetail({
+  recipeId,
+  actions,
+  nested = false,
+  initialServings = null,
+}: Props) {
+  const navigate = useNavigate();
+  const location = useLocation();
   const Name = nested ? "h3" : "h1";
   const GroupTitle = nested ? "h4" : "h2";
   const recipe = useRecipe(recipeId);
@@ -125,7 +134,12 @@ export function RecipeDetail({ recipeId, actions, nested = false }: Props) {
   const pairs = detail.pairs_with.filter((pair) => keepsRules(pair, rules));
   const isSaved = saved.includes(detail.id);
   const serves = detail.serves;
-  const shownServings = chosen?.recipeId === detail.id ? chosen.servings : serves;
+  const shownServings =
+    chosen?.recipeId === detail.id
+      ? chosen.servings
+      : serves === null
+        ? null
+        : (initialServings ?? serves);
   const setServings = (servings: number) => {
     setChosen({ recipeId: detail.id, servings });
   };
@@ -253,6 +267,22 @@ export function RecipeDetail({ recipeId, actions, nested = false }: Props) {
       {detail.steps.length > 0 && (
         <section className={styles.group} aria-label="Method">
           <GroupTitle className={styles.groupTitle}>Method</GroupTitle>
+          <button
+            type="button"
+            className={styles.cook}
+            onClick={() => {
+              const query =
+                shownServings === null ? "" : `?serves=${String(shownServings)}`;
+              // On the recipe screen, remember the servings in its own URL
+              // first, so coming back from Cook Mode keeps them.
+              if (location.pathname === `/recipe/${detail.id}`) {
+                void navigate(`/recipe/${detail.id}${query}`, { replace: true });
+              }
+              void navigate(`/cook/${detail.id}${query}`);
+            }}
+          >
+            Start cooking
+          </button>
           <ol className={styles.method}>
             {detail.steps.map((step, index) => (
               <li key={index} className={styles.step}>
