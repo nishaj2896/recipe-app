@@ -1,8 +1,7 @@
-import { useQueries } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 
-import { recipeQuery } from "../api/queries";
+import { useSavedSummaries } from "../api/queries";
 import { SearchLink } from "../app/SearchLink";
 import { DishPhoto } from "../art/DishPhoto";
 import { DishArt } from "../art/IngredientArt";
@@ -19,7 +18,8 @@ export function CookbookScreen() {
   const hydration = useDevice((state) => state.hydration);
   const { unsaveRecipe, clearSaved, restoreSaved } = useDevice.getState();
   const newestFirst = [...saved].reverse();
-  const recipes = useQueries({ queries: newestFirst.map((id) => recipeQuery(id)) });
+  // One request per 50 saved recipes, newest first (ADR-0019).
+  const summaries = useSavedSummaries(newestFirst);
   // The last removal, so it can be undone: what it said, and where each
   // recipe was. Undo puts back only those, so saves made since are kept.
   const [removal, setRemoval] = useState<{
@@ -125,9 +125,8 @@ export function CookbookScreen() {
       )}
 
       <ul className={styles.list}>
-        {newestFirst.map((id, index) => {
-          const query = recipes[index];
-          const recipe = query?.data;
+        {newestFirst.map((id) => {
+          const recipe = summaries.byId.get(id);
           return (
             <li key={id} className={styles.item}>
               <Link
@@ -160,7 +159,7 @@ export function CookbookScreen() {
                     </>
                   ) : recipe === null ? (
                     <span className={styles.meta}>Unavailable right now</span>
-                  ) : query?.isError ? (
+                  ) : summaries.failed.has(id) ? (
                     <span className={styles.meta}>Couldn't load this recipe</span>
                   ) : (
                     <span className={styles.meta}>Loading…</span>

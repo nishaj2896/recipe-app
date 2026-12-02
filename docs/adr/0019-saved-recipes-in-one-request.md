@@ -19,7 +19,10 @@ The cookbook lists every saved recipe with its photo, name and time. Today it se
 
 ## Consequences
 
-- The web cookbook and the phone app's cookbook switch to it in their own pull requests, in pages of 50.
+- The web cookbook and the phone app's cookbook switch to it in their own pull requests, in pages of 50, newest first, so the top of the list loads first.
+- One malformed id fails its whole page with a 422. A client sends only ids it saved, which are UUIDs, so this means a bug, not a missing recipe.
+- Repeated ids count toward the 50, so a client removes repeats before it pages.
+- The cookbook no longer loads each full recipe, so opening one from the list now fetches its detail then. That is one request, when the cook asks for it.
 - The repository gains `summaries(ids)`, which both adapters implement and the repository contract tests check.
 - `cards` is now a reserved word under `/recipes/`: no recipe id can be `cards`, which UUIDs never are.
 - Offline: a cookbook can cache the last answer on the device, so it opens without the network. That is left for a later change.

@@ -1,6 +1,11 @@
-import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useInfiniteQuery,
+  useQueries,
+  useQuery,
+} from "@tanstack/react-query";
 
-import { ApiError, api } from "./client";
+import { ApiError, api, type PairCard } from "./client";
 
 // The catalog changes only when the data is synced, and the browser
 // revalidates with the ETag the API sends, so one fetch per visit is enough.
@@ -71,6 +76,61 @@ export function recipeQuery(id: string) {
 
 export function useRecipe(id: string) {
   return useQuery(recipeQuery(id));
+}
+
+/** The most ids one `GET /recipes/cards` takes (ADR-0019 rule 2). */
+export const CARDS_PAGE = 50;
+
+/** `ids` in pages of `size`, in order. */
+export function pagesOf<T>(ids: readonly T[], size: number): T[][] {
+  const pages: T[][] = [];
+  for (let at = 0; at < ids.length; at += size) pages.push(ids.slice(at, at + size));
+  return pages;
+}
+
+/**
+ * Saved recipes for the cookbook list, in pages of 50 (ADR-0019), so the
+ * top of the list loads first. Each id maps to its summary, to null when the
+ * API has no recipe for it right now (it stays saved, ADR-0006 rule 5), or
+ * is absent while its page loads; `failed` holds ids whose page failed.
+ */
+export function useSavedSummaries(ids: readonly string[]) {
+  // Repeats would count toward the 50 (ADR-0019 rule 2).
+  const unique = [...new Set(ids)];
+  return useQueries({
+    queries: pagesOf(unique, CARDS_PAGE).map((page) => ({
+      queryKey: ["recipe-cards", page],
+      queryFn: async () => {
+        const { data, error, response } = await api.GET("/api/v1/recipes/cards", {
+          params: { query: { ids: page } },
+        });
+        if (!response.ok || error)
+          throw new ApiError("could not load the saved recipes", response.status);
+        return data.results;
+      },
+      // A recipe never changes within a visit.
+      staleTime: Infinity,
+      // Removing or saving one changes a page's ids: keep the rows on screen
+      // while the new page loads, instead of flashing "Loading…".
+      placeholderData: keepPreviousData,
+    })),
+    combine: (results) => {
+      const byId = new Map<string, PairCard | null>();
+      const failed = new Set<string>();
+      pagesOf(unique, CARDS_PAGE).forEach((page, index) => {
+        const result = results[index];
+        if (result?.data) {
+          for (const summary of result.data) byId.set(summary.id, summary);
+          // Only when the answer is for this page, not the one before it.
+          if (!result.isPlaceholderData)
+            for (const id of page) if (!byId.has(id)) byId.set(id, null);
+        } else if (result?.isError) {
+          for (const id of page) failed.add(id);
+        }
+      });
+      return { byId, failed };
+    },
+  });
 }
 
 /** The most results one search page holds, and the deepest "See all" goes. */
