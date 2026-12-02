@@ -15,23 +15,28 @@ const CHECK = 500;
  * until it's dismissed (ADR-0018 rule 6).
  */
 export function TimerAlarm() {
-  const active = useTimers((state) => timersNeedChecking(state.timers, Date.now()));
+  // Runs again whenever the timers change (start, ring, dismiss), and stops
+  // checking by itself once no timer is running or still repeating.
+  const timers = useTimers((state) => state.timers);
   useEffect(() => {
-    if (!active) return;
+    if (!timersNeedChecking(timers, Date.now())) return;
     const check = () => {
-      const { ended, again } = useTimers.getState().ring(Date.now());
+      const now = Date.now();
+      const { ended, again } = useTimers.getState().ring(now);
+      if (!timersNeedChecking(useTimers.getState().timers, now)) stop();
       if (ended.length + again.length === 0) return;
       soundAlarm();
       if (ended.length > 0)
         speak(ended.map((timer) => `${timer.name} is done.`).join(" "));
     };
-    check();
     const every = setInterval(check, CHECK);
-    document.addEventListener("visibilitychange", check);
-    return () => {
+    const stop = () => {
       clearInterval(every);
       document.removeEventListener("visibilitychange", check);
     };
-  }, [active]);
+    document.addEventListener("visibilitychange", check);
+    check();
+    return stop;
+  }, [timers]);
   return null;
 }

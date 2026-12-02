@@ -317,6 +317,8 @@ test("a rung timer says its name, then beeps again until dismissed", async () =>
   await user.click(await screen.findByRole("button", { name: "Start" }));
   await user.click(screen.getByRole("button", { name: "Next" }));
   await user.click(screen.getByRole("button", { name: "Start 10 min" }));
+  // The tap speaks a silent, empty line, so iOS lets the name be said later.
+  expect(said).toEqual([""]);
 
   const start = Date.now();
   const clock = vi.spyOn(Date, "now").mockReturnValue(start + 10 * 60 * 1000);
@@ -331,9 +333,15 @@ test("a rung timer says its name, then beeps again until dismissed", async () =>
   // The name is said once; the repeats only beep.
   expect(said.filter((line) => line.endsWith("is done."))).toHaveLength(1);
 
-  // After a minute it stays on screen, silent.
+  // After a minute it stays on screen, silent, and the alarm stops checking.
+  const clearInterval = vi.spyOn(window, "clearInterval");
   clock.mockReturnValue(start + 10 * 60 * 1000 + 61_000);
-  await new Promise((resolve) => setTimeout(resolve, 600));
+  await vi.waitFor(() => {
+    expect(clearInterval).toHaveBeenCalled();
+  });
+  const checks = clock.mock.calls.length;
+  await new Promise((resolve) => setTimeout(resolve, 1_100));
+  expect(clock.mock.calls.length).toBe(checks);
   expect(vibrate).toHaveBeenCalledTimes(2);
   await user.click(screen.getByRole("button", { name: "Dismiss" }));
   Reflect.deleteProperty(navigator, "vibrate");

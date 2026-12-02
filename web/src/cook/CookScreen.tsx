@@ -16,7 +16,7 @@ import styles from "./CookScreen.module.css";
 import { findDurations, formatClock, formatSpan, timerLabel } from "./durations";
 import { handOffServings } from "./handoff";
 import { servingsParam } from "./servings";
-import { canSpeak, speak, stopSpeaking } from "./speak";
+import { canSpeak, primeSpeech, speak, stopSpeaking } from "./speak";
 import { stepIngredients } from "./stepIngredients";
 import { useTimers } from "./timers";
 import { useNow } from "./useNow";
@@ -371,8 +371,10 @@ export function CookScreen() {
                       className={styles.startTimer}
                       disabled={running}
                       onClick={() => {
-                        // This tap is what lets the alarm make a sound later.
+                        // This tap is what lets the alarm, and the timer's
+                        // spoken name, make a sound later (iOS needs a tap).
                         unlockAlarm();
+                        primeSpeech();
                         startTimer(
                           {
                             id,

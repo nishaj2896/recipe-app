@@ -16,6 +16,18 @@ export function speak(text: string): void {
   window.speechSynthesis.speak(utterance);
 }
 
+/**
+ * Lets speech play later from a timer. iOS Safari stays silent unless the
+ * page has spoken once inside a tap, so a tap that starts a timer calls this:
+ * a silent, empty utterance that doesn't cut off anything being read aloud.
+ */
+export function primeSpeech(): void {
+  if (!canSpeak()) return;
+  const utterance = new SpeechSynthesisUtterance("");
+  utterance.volume = 0;
+  window.speechSynthesis.speak(utterance);
+}
+
 /** Stops speaking, as when Cook Mode closes. */
 export function stopSpeaking(): void {
   if (canSpeak()) window.speechSynthesis.cancel();
