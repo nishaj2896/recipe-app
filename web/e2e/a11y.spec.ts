@@ -137,6 +137,13 @@ for (const colorScheme of ["dark", "light"] as const) {
       await page.getByRole("list").getByRole("link").first().click();
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await expectAccessible(page, "recipe page");
+
+      await page.getByRole("button", { name: "Start cooking" }).click();
+      await expect(page.getByRole("heading", { name: "Get ready" })).toBeVisible();
+      await expectAccessible(page, "cook mode, get ready");
+      await page.getByRole("button", { name: "Start" }).click();
+      await expect(page.getByRole("heading", { name: /^Step 1 of \d+$/ })).toBeVisible();
+      await expectAccessible(page, "cook mode, step");
     });
   });
 }

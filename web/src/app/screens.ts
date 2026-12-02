@@ -9,6 +9,7 @@ const loadRecipe = () => import("../recipe/RecipeScreen");
 const loadFoodRules = () => import("../rules/FoodRulesScreen");
 const loadMood = () => import("../rules/MoodScreen");
 const loadSearch = () => import("../search/SearchScreen");
+const loadCook = () => import("../cook/CookScreen");
 
 export const DeckScreen = lazy(() =>
   loadDeck().then((module) => ({ default: module.DeckScreen })),
@@ -25,6 +26,9 @@ export const FoodRulesScreen = lazy(() =>
 export const MoodScreen = lazy(() =>
   loadMood().then((module) => ({ default: module.MoodScreen })),
 );
+export const CookScreen = lazy(() =>
+  loadCook().then((module) => ({ default: module.CookScreen })),
+);
 export const SearchScreen = lazy(() =>
   loadSearch().then((module) => ({ default: module.SearchScreen })),
 );
@@ -40,6 +44,7 @@ export function preloadScreens(): void {
       loadFoodRules(),
       loadMood(),
       loadSearch(),
+      loadCook(),
     ]).catch(() => undefined);
   };
   if ("requestIdleCallback" in window) requestIdleCallback(preload, { timeout: 2000 });

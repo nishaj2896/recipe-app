@@ -258,3 +258,17 @@
   color: var(--text-muted);
   font-size: 12px;
 }
+
+/* Opens Cook Mode (ADR-0016 rule 1). */
+.cook {
+  width: 100%;
+  min-height: 52px;
+  margin-bottom: var(--space-4);
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  cursor: pointer;
+}
