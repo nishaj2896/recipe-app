@@ -1,7 +1,11 @@
 import { ALLERGENS } from "../rules/labels";
 import { type Allergen, type DeviceData, type Diet, MAX_HIDDEN } from "../store/device";
 
-/** What a backup file holds (ADR-0016 rule 6): what would hurt to lose. */
+/**
+ * What a backup file holds (ADR-0016 rule 6): what would hurt to lose.
+ * ADR-0018 rule 7 adds an optional `useSoon` list to version 1 with the
+ * use-it-up stars; files without it stay valid.
+ */
 export type BackupData = Pick<
   DeviceData,
   | "pantry"
@@ -156,7 +160,9 @@ export function mergeBackup(device: BackupData, backup: BackupData): BackupData 
     pantry: combine(device.pantry, backup.pantry),
     outOfStaples: combine(device.outOfStaples, backup.outOfStaples),
     saved,
-    hidden: combine(device.hidden, backup.hidden)
+    // Oldest first, so the backup's skips go first and the device's own,
+    // the most recent, survive the cap.
+    hidden: combine(backup.hidden, device.hidden)
       .filter((id) => !savedSet.has(id))
       .slice(-MAX_HIDDEN),
     diet: stricter(device.diet, backup.diet),
