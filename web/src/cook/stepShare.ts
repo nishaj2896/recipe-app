@@ -1,0 +1,148 @@
+import type { CatalogIngredient, RecipeIngredient } from "../api/client";
+import { findSpokenAt } from "../pantry/spoken";
+
+/**
+ * How much of an ingredient a step uses, read from the words just before
+ * its name (ADR-0016 rule 3): "one of the onions" is 1, "half
+ * the rice" is a half, "the rest of the onions" is some part, and a plain
+ * "the onions" is all of it. Steps never state amounts, so this is how a
+ * step card avoids showing 2 onions for a step that uses one.
+ */
+export type Share =
+  | { kind: "all" }
+  | { kind: "count"; count: number }
+  | { kind: "fraction"; fraction: number; words: string }
+  | { kind: "part" };
+
+const ALL: Share = { kind: "all" };
+const PART: Share = { kind: "part" };
+
+/** Phrases that end right before the name (or before a word or two describing it). */
+const BEFORE: readonly [string, Share][] = [
+  ["one of the", { kind: "count", count: 1 }],
+  ["two of the", { kind: "count", count: 2 }],
+  ["three of the", { kind: "count", count: 3 }],
+  ["half the", { kind: "fraction", fraction: 1 / 2, words: "half of" }],
+  ["half of the", { kind: "fraction", fraction: 1 / 2, words: "half of" }],
+  ["a third of the", { kind: "fraction", fraction: 1 / 3, words: "a third of" }],
+  ["two thirds of the", { kind: "fraction", fraction: 2 / 3, words: "two thirds of" }],
+  ["a quarter of the", { kind: "fraction", fraction: 1 / 4, words: "a quarter of" }],
+  [
+    "three quarters of the",
+    { kind: "fraction", fraction: 3 / 4, words: "three quarters of" },
+  ],
+  ["the rest of the", PART],
+  ["rest of the", PART],
+  ["the last of the", PART],
+  ["the remaining", PART],
+  ["remaining", PART],
+  ["the other", PART],
+  ["another", PART],
+  ["some of the", PART],
+  ["a little of the", PART],
+  ["a little more of the", PART],
+  ["more of the", PART],
+];
+
+/** Words that end a description, so "half the rice and onions" isn't half the onions. */
+const BREAKS = new Set([
+  "and",
+  "or",
+  "with",
+  "then",
+  "to",
+  "into",
+  "in",
+  "on",
+  "over",
+  "from",
+]);
+
+/** Up to two describing words may sit between the phrase and the name ("half the chopped onions"). */
+const MAX_GAP = 2;
+
+function shareAt(
+  words: readonly string[],
+  start: number,
+  taken: ReadonlySet<number>,
+): Share {
+  for (let gap = 0; gap <= MAX_GAP; gap++) {
+    const end = start - gap; // the phrase ends just before `end`
+    const between = words.slice(end, start);
+    if (between.some((word, i) => BREAKS.has(word) || taken.has(end + i))) return ALL;
+    for (const [phrase, share] of BEFORE) {
+      const parts = phrase.split(" ");
+      const from = end - parts.length;
+      if (from >= 0 && words.slice(from, end).join(" ") === phrase) return share;
+    }
+  }
+  return ALL;
+}
+
+/**
+ * For each step, the share of each ingredient it names, by the first place
+ * the step names it. Uses the same matcher as `stepIngredients`.
+ */
+export function stepShares(
+  steps: readonly string[],
+  ingredients: readonly RecipeIngredient[],
+  catalog: readonly Pick<CatalogIngredient, "id" | "search_terms">[] = [],
+): Map<RecipeIngredient, Share>[] {
+  const otherNames = new Map(catalog.map((item) => [item.id, item.search_terms]));
+  return steps.map((step) => {
+    const { words, matches } = findSpokenAt(
+      ingredients,
+      step,
+      (item) => otherNames.get(item.id) ?? [],
+    );
+    // Words that name some ingredient: never a describing word.
+    const taken = new Set(
+      matches.flatMap((m) => Array.from({ length: m.length }, (_, i) => m.start + i)),
+    );
+    const shares = new Map<RecipeIngredient, Share>();
+    for (const match of matches) {
+      if (!shares.has(match.item))
+        shares.set(match.item, shareAt(words, match.start, taken));
+    }
+    return shares;
+  });
+}
+
+/** Units counted in whole things, where "1 of 2 medium" makes sense. */
+const COUNTED = new Set([
+  "small",
+  "medium",
+  "large",
+  "small-head",
+  "bunch",
+  "piece",
+  "clove",
+  "sprig",
+  "slice",
+  "leaf",
+  "can",
+]);
+
+/**
+ * The amount a step card shows (product decision, 2026-12-03): "1 of 2
+ * medium" or "half of 2 cups" when the step says how much, "2 medium in
+ * all" when it uses only some ("the rest of the onions"), and the plain
+ * total otherwise. `total` is the scaled amount for the chosen servings.
+ */
+export function shareAmount(share: Share, total: string, unit: string | null): string {
+  switch (share.kind) {
+    case "all":
+      return total;
+    case "fraction":
+      return `${share.words} ${total}`;
+    case "part":
+      return `${total} in all`;
+    case "count": {
+      const whole = /^(\d+)\s/.exec(total);
+      const amount = whole ? Number(whole[1]) : Number.NaN;
+      return unit !== null && COUNTED.has(unit) && amount > share.count
+        ? `${String(share.count)} of ${total}`
+        : `${total} in all`;
+    }
+  }
+}

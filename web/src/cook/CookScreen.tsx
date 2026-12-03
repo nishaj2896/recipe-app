@@ -17,6 +17,7 @@ import { findDurations, formatClock, formatSpan, timerLabel } from "./durations"
 import { handOffServings } from "./handoff";
 import { servingsParam } from "./servings";
 import { canSpeak, primeSpeech, speak, stopSpeaking } from "./speak";
+import { shareAmount, stepShares } from "./stepShare";
 import { stepIngredients } from "./stepIngredients";
 import { useTimers } from "./timers";
 import { useNow } from "./useNow";
@@ -64,6 +65,10 @@ export function CookScreen() {
   const servings = servingsParam(search) ?? detail?.serves ?? null;
   const perStep = useMemo(
     () => (detail ? stepIngredients(detail.steps, detail.ingredients, catalog.data) : []),
+    [detail, catalog.data],
+  );
+  const sharesPerStep = useMemo(
+    () => (detail ? stepShares(detail.steps, detail.ingredients, catalog.data) : []),
     [detail, catalog.data],
   );
 
@@ -136,6 +141,14 @@ export function CookScreen() {
     if (item.amount === null || item.unit === null) return "to taste";
     return scaledAmount(item.amount, item.unit, detail.serves, servings);
   };
+  // On a step card, how much this step uses ("1 of 2 medium" when the
+  // step says "one of the onions"); the Get ready card shows totals.
+  const cardAmountOf = (item: RecipeIngredient): string | null => {
+    const total = amountOf(item);
+    const share = card === 0 ? undefined : sharesPerStep[card - 1]?.get(item);
+    if (total === null || total === "to taste" || share === undefined) return total;
+    return shareAmount(share, total, item.unit);
+  };
   const onPointerDown = (event: PointerEvent) => {
     swipeFrom.current = { x: event.clientX, y: event.clientY };
     moved.current = false;
@@ -176,7 +189,7 @@ export function CookScreen() {
       )
       .map((item) => {
         const key = `${String(card)}:${item.id}`;
-        const amount = amountOf(item);
+        const amount = cardAmountOf(item);
         const done = ticked.has(key);
         return (
           <li key={item.id}>
@@ -203,7 +216,7 @@ export function CookScreen() {
   const listed = (items: readonly RecipeIngredient[]) =>
     items
       .map((item) => {
-        const amount = amountOf(item);
+        const amount = cardAmountOf(item);
         return amount === null ? item.name : `${item.name}, ${amount}`;
       })
       .join(". ");
