@@ -1,0 +1,1893 @@
+# Classic world and weeknight mains (data/recipes, ADR-0008 rules 2 and 3).
+#
+# Recipe ids are published: never change or reuse one. Prep and cook time count
+# hands-on work only; waiting such as soaking, fermenting, marinating, resting,
+# chilling or freezing is left out (ADR-0003 rule 10). Steps never state an
+# amount; the screen scales the ingredient amounts and the steps don't.
+
+[[recipe]]
+id = "01a23c1e-3acb-75ce-b2ef-019fbb699cdf"
+name = "Spaghetti and Meatballs"
+serves = 4
+prep_minutes = 30
+cook_minutes = 45
+cuisine = "italian"
+courses = ["mains"]
+moods = ["savoury", "comforting", "hearty"]
+pairs_with = ["01a23b82-9840-7f73-b29d-60d253b4b40a", "01a18c1e-2c45-70d5-872a-680de59f4bec"]  # Garlic Bread, Caesar Salad
+ingredients = [
+  { id = "beef-mince", amount = 500, unit = "g" },
+  { id = "breadcrumbs", amount = 50, unit = "g" },
+  { id = "milk", amount = 60, unit = "ml" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "parmesan", amount = 60, unit = "g" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "olive-oil", amount = 3, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "canned-tomatoes", amount = 800, unit = "g" },
+  { id = "basil", amount = 10, unit = "leaf" },
+  { id = "pasta", amount = 400, unit = "g" },
+  { id = "water", amount = 4, unit = "l" },
+]
+steps = [
+  "Soak the breadcrumbs in the milk for 5 minutes, until soft.",
+  "Finely grate the parmesan, chop the parsley and crush the garlic. Finely chop the onion.",
+  "Mix the beef mince, soaked breadcrumbs, egg, half the parmesan, the parsley, half the garlic, half the salt and the black pepper with your hands until just combined.",
+  "Roll the mixture into balls about 4 cm wide.",
+  "Heat the olive oil in a wide, deep pan over medium-high heat. Brown the meatballs in batches for 5 to 6 minutes, turning, until browned all over. Set aside on a plate.",
+  "Lower the heat to medium, add the onion and cook for 5 minutes, until soft.",
+  "Add the rest of the garlic and cook for 1 minute, until fragrant.",
+  "Add the canned tomatoes, crushing them by hand, and half the basil. Simmer for 5 minutes.",
+  "Return the meatballs to the sauce, cover and simmer gently for 25 minutes, until the sauce has thickened and the meatballs are cooked through with no pink in the centre.",
+  "Meanwhile, bring the water to the boil with the rest of the salt and cook the pasta until al dente, following the packet time. Keep back some of the cooking water, then drain.",
+  "Toss the pasta with some of the sauce, loosening it with a splash of the cooking water. Taste the sauce for salt.",
+  "Serve topped with the meatballs, the rest of the sauce, the rest of the parmesan and the rest of the basil, torn.",
+]
+
+[[recipe]]
+id = "01a23c1e-3acc-72ea-9f15-b3743ed1ed6c"
+name = "Chicken Cacciatore"
+serves = 4
+prep_minutes = 20
+cook_minutes = 50
+cuisine = "italian"
+courses = ["mains"]
+moods = ["savoury", "hearty", "comforting"]
+also_known_as = ["pollo alla cacciatora"]
+pairs_with = ["01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a23c2f-3b25-761e-a1fe-10054e6f6a4c"]  # Focaccia, Caprese Salad, Ciabatta
+ingredients = [
+  { id = "chicken", amount = 1, unit = "kg" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "olive-oil", amount = 3, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "large" },
+  { id = "bell-pepper", amount = 2, unit = "medium" },
+  { id = "mushroom", amount = 200, unit = "g" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "red-wine", amount = 150, unit = "ml" },
+  { id = "canned-tomatoes", amount = 400, unit = "g" },
+  { id = "rosemary", amount = 2, unit = "sprig" },
+  { id = "olives", amount = 60, unit = "g" },
+  { id = "capers", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Pat the chicken pieces dry and season them with the salt and black pepper.",
+  "Slice the onion, cut the bell peppers into strips, quarter the mushrooms and slice the garlic.",
+  "Heat the olive oil in a large, deep frying pan over medium-high heat. Brown the chicken skin side down for 6 minutes, until golden, then turn and brown the other side for 3 minutes. Set aside.",
+  "Pour off all but a thin film of fat. Add the onion, bell peppers and mushrooms and cook over medium heat for 8 minutes, until soft and lightly browned.",
+  "Add the garlic and cook for 1 minute, until fragrant.",
+  "Pour in the red wine and simmer for 2 minutes, scraping up the browned bits.",
+  "Add the canned tomatoes and rosemary.",
+  "Return the chicken to the pan skin side up. Cover and simmer gently for 30 to 35 minutes, until the chicken is tender and the juices run clear at the bone.",
+  "Stir in the olives and capers and simmer uncovered for 5 minutes, until the sauce coats a spoon.",
+  "Remove the rosemary stems, taste for salt and serve hot.",
+]
+
+[[recipe]]
+id = "01a23c1e-3acd-77c9-9e0f-1b97449d3ca4"
+name = "Pasta All'Amatriciana"
+serves = 4
+prep_minutes = 10
+cook_minutes = 25
+cuisine = "italian"
+courses = ["mains"]
+moods = ["savoury", "spicy"]
+also_known_as = ["bucatini all'amatriciana"]
+pairs_with = ["01a18bbd-3d0b-7ac3-b229-7b08b4010644", "01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4"]  # Panzanella, Caprese Salad
+ingredients = [
+  { id = "bacon", amount = 150, unit = "g" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
+  { id = "white-wine", amount = 60, unit = "ml" },
+  { id = "canned-tomatoes", amount = 400, unit = "g" },
+  { id = "pasta", amount = 400, unit = "g" },
+  { id = "pecorino", amount = 60, unit = "g" },
+  { id = "salt", amount = 1, unit = "tbsp" },
+  { id = "water", amount = 4, unit = "l" },
+]
+steps = [
+  "Cut the bacon into strips about 1 cm wide. Finely grate the pecorino.",
+  "Cook the bacon with the olive oil in a large frying pan over medium-low heat for 8 to 10 minutes, until the fat has melted out and the edges are crisp.",
+  "Add the chilli flakes and stir for 30 seconds.",
+  "Pour in the white wine and let it bubble for 1 minute.",
+  "Add the canned tomatoes, crushing them with a spoon, and simmer for 12 to 15 minutes, until thick.",
+  "Meanwhile, bring the water to the boil with the salt and cook the pasta for 1 minute less than the packet time. Keep back some of the cooking water, then drain.",
+  "Add the pasta to the sauce and toss over the heat for 1 minute, adding splashes of the cooking water until the sauce clings to each strand.",
+  "Take off the heat and toss with most of the pecorino. Taste, and serve with the rest of the pecorino sprinkled over.",
+]
+
+[[recipe]]
+id = "01a23c1e-3ace-7a92-b56a-fd97b533b52b"
+name = "Veal Milanese"
+serves = 4
+prep_minutes = 20
+cook_minutes = 12
+cuisine = "italian"
+courses = ["mains"]
+moods = ["crispy", "savoury"]
+also_known_as = ["cotoletta alla milanese"]
+pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a23c29-6171-7a2a-bd16-3af3f7f2a201"]  # Caprese Salad, Roast Potatoes
+ingredients = [
+  { id = "veal", amount = 600, unit = "g" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "egg", amount = 2, unit = "large" },
+  { id = "breadcrumbs", amount = 150, unit = "g" },
+  { id = "butter", amount = 6, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "rocket", amount = 60, unit = "g" },
+]
+steps = [
+  "Cut the veal into cutlets. Lay each between two sheets of baking parchment and pound with a rolling pin to an even 6 mm thickness.",
+  "Season the veal with the salt and black pepper.",
+  "Beat the eggs in a shallow dish and spread the breadcrumbs on a plate.",
+  "Dip each cutlet in the egg, let the excess drip off, then press it firmly into the breadcrumbs on both sides.",
+  "Heat half the butter with half the oil in a large frying pan over medium heat until the butter foams.",
+  "Fry half the cutlets for 2 to 3 minutes a side, until deep golden and crisp. Drain on a rack and keep warm.",
+  "Wipe the pan and fry the rest of the cutlets in the rest of the butter and oil.",
+  "Cut the lemon into wedges and serve straight away with the rocket on the side.",
+]
+
+[[recipe]]
+id = "01a23c1e-3acf-7dca-94f4-269b2a3161bb"
+name = "Gnocchi alla Sorrentina"
+serves = 4
+prep_minutes = 15
+cook_minutes = 30
+cuisine = "italian"
+courses = ["mains"]
+moods = ["comforting", "creamy"]
+pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a18bbd-3d0b-7ac3-b229-7b08b4010644", "01a18bbd-3cfb-7ae2-8e94-3abb35af35c9"]  # Caprese Salad, Panzanella, Minestrone
+ingredients = [
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "canned-tomatoes", amount = 800, unit = "g" },
+  { id = "basil", amount = 12, unit = "leaf" },
+  { id = "salt", amount = 1, unit = "tbsp" },
+  { id = "water", amount = 3, unit = "l" },
+  { id = "gnocchi", amount = 800, unit = "g" },
+  { id = "mozzarella", amount = 250, unit = "g" },
+  { id = "parmesan", amount = 40, unit = "g" },
+]
+steps = [
+  "Heat the oven to 220°C.",
+  "Slice the garlic and tear the mozzarella into pieces. Grate the parmesan.",
+  "Warm the olive oil in a pan over medium heat and cook the garlic for 1 minute, until fragrant but not brown.",
+  "Add the canned tomatoes, crushing them by hand, and a little of the salt. Simmer for 15 minutes, until thick.",
+  "Tear in half the basil and taste the sauce for salt.",
+  "Bring the water to the boil with the rest of the salt. Cook the gnocchi for about 2 minutes, until they float, then lift them out with a slotted spoon.",
+  "Fold the gnocchi into the sauce.",
+  "Spoon half into a baking dish and scatter over half the mozzarella. Add the rest of the gnocchi and mozzarella.",
+  "Sprinkle with the parmesan and bake for 12 to 15 minutes, until the cheese is melted, bubbling and browned in spots.",
+  "Scatter over the rest of the basil and rest for 5 minutes before serving.",
+]
+
+[[recipe]]
+id = "01a23c1e-3ad0-7367-bd3c-23b4ba8156de"
+name = "Pasta al Limone"
+serves = 4
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "italian"
+courses = ["mains"]
+moods = ["tangy", "creamy", "light"]
+also_known_as = ["lemon pasta"]
+pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a18bbd-3cf6-7749-91f2-7e78cdf3ef7e"]  # Caprese Salad, Bruschetta
+ingredients = [
+  { id = "pasta", amount = 400, unit = "g" },
+  { id = "salt", amount = 1, unit = "tbsp" },
+  { id = "water", amount = 4, unit = "l" },
+  { id = "lemon", amount = 2, unit = "medium" },
+  { id = "butter", amount = 4, unit = "tbsp" },
+  { id = "parmesan", amount = 80, unit = "g" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "basil", amount = 8, unit = "leaf" },
+]
+steps = [
+  "Bring the water to the boil with the salt.",
+  "Finely grate the zest of the lemons and squeeze their juice. Finely grate the parmesan.",
+  "Cook the pasta for 1 minute less than the packet time.",
+  "Meanwhile, melt the butter in a large frying pan over low heat and add the lemon zest.",
+  "Lift the pasta into the pan with tongs, bringing some cooking water with it. Add a ladle of the cooking water and the lemon juice and toss over medium heat for 1 minute.",
+  "Take off the heat. Add the parmesan a handful at a time, tossing constantly, until it melts into a glossy sauce that coats the pasta. Add more cooking water if it looks thick or clumpy.",
+  "Season with the black pepper, taste and adjust, then tear over the basil and serve straight away.",
+]
+
+[[recipe]]
+id = "01a23c1e-3ad1-7048-b7a6-4a72cef987f5"
+name = "Stuffed Shells"
+serves = 6
+prep_minutes = 30
+cook_minutes = 45
+cuisine = "italian"
+courses = ["mains"]
+moods = ["comforting", "creamy"]
+also_known_as = ["baked stuffed shells"]
+pairs_with = ["01a23b82-9840-7f73-b29d-60d253b4b40a", "01a18c1e-2c45-70d5-872a-680de59f4bec", "01a18bbd-3d0b-7ac3-b229-7b08b4010644"]  # Garlic Bread, Caesar Salad, Panzanella
+ingredients = [
+  { id = "pasta", amount = 300, unit = "g" },
+  { id = "salt", amount = 1, unit = "tbsp" },
+  { id = "water", amount = 4, unit = "l" },
+  { id = "spinach", amount = 200, unit = "g" },
+  { id = "ricotta", amount = 450, unit = "g" },
+  { id = "mozzarella", amount = 200, unit = "g" },
+  { id = "parmesan", amount = 50, unit = "g" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "nutmeg", amount = 0.25, unit = "tsp" },
+  { id = "passata", amount = 700, unit = "ml" },
+  { id = "dried-oregano", amount = 1, unit = "tsp" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Heat the oven to 190°C.",
+  "Bring the water to the boil with the salt and cook the pasta for 2 minutes less than the packet time. Drain and spread on a tray brushed with a little of the olive oil so they don't stick.",
+  "Wilt the spinach in a dry pan for 2 minutes. Cool, squeeze out as much liquid as you can and chop it.",
+  "Grate the mozzarella and parmesan and crush the garlic.",
+  "Mix the ricotta, spinach, egg, garlic, nutmeg, half the mozzarella and half the parmesan until smooth.",
+  "Stir the dried oregano and the rest of the olive oil into the passata. Spread half over the base of a 23 by 33 cm baking dish.",
+  "Fill each shell with a heaped spoonful of the ricotta mixture and set them in the dish, open side up.",
+  "Spoon over the rest of the passata and scatter with the rest of both cheeses.",
+  "Cover with foil and bake for 25 minutes, then uncover and bake for 15 minutes more, until bubbling and golden.",
+  "Rest for 10 minutes before serving.",
+]
+
+[[recipe]]
+id = "01a23c1e-3ad2-7d53-b0f9-4229f6d4a322"
+name = "Steak au Poivre"
+serves = 2
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "french"
+courses = ["mains"]
+moods = ["savoury", "creamy", "spicy"]
+also_known_as = ["pepper steak"]
+pairs_with = ["01a18c1a-e260-7bc3-98fd-78f93a8e5b91", "01a23c28-3e9a-794e-addb-1b357f6cc4a1", "01a23c29-6171-7a2a-bd16-3af3f7f2a201"]  # Gratin Dauphinois, Celeriac Remoulade, Roast Potatoes
+ingredients = [
+  { id = "beef", amount = 500, unit = "g" },
+  { id = "black-pepper", amount = 1, unit = "tbsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "butter", amount = 2, unit = "tbsp" },
+  { id = "shallot", amount = 1, unit = "medium" },
+  { id = "brandy", amount = 60, unit = "ml" },
+  { id = "whipping-cream", amount = 120, unit = "ml" },
+]
+steps = [
+  "Take the beef steaks out of the fridge 30 minutes before cooking.",
+  "Crush the black pepper coarsely in a mortar or under a heavy pan. Finely chop the shallot.",
+  "Pat the steaks dry, season with the salt and press the pepper firmly into both sides.",
+  "Heat the oil in a heavy frying pan over high heat until shimmering.",
+  "Cook the steaks for 3 to 4 minutes a side for medium, adding half the butter for the last minute, until they feel springy when pressed. Rest on a warm plate for 5 minutes.",
+  "Lower the heat to medium, add the rest of the butter and the shallot and cook for 1 minute, until soft.",
+  "Take the pan off the heat and pour in the brandy. Return it to the heat and let it bubble for 30 seconds, scraping up the browned bits. Keep your face away; it can flare.",
+  "Stir in the whipping cream and any resting juices and simmer for 2 minutes, until it coats the back of a spoon.",
+  "Taste the sauce for salt, pour it over the steaks and serve.",
+]
+
+[[recipe]]
+id = "01a23c1e-3ad3-7e7e-b13b-f19c85ab806c"
+name = "Duck a L'Orange"
+serves = 4
+prep_minutes = 20
+cook_minutes = 100
+cuisine = "french"
+courses = ["mains"]
+moods = ["sweet-sour", "savoury"]
+also_known_as = ["canard a l'orange"]
+pairs_with = ["01a18c1a-e260-7bc3-98fd-78f93a8e5b91", "01a18c1a-e245-7f15-8b1f-0aedd856d372"]  # Gratin Dauphinois, Ratatouille
+ingredients = [
+  { id = "duck", amount = 4, unit = "piece" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "orange", amount = 3, unit = "medium" },
+  { id = "sugar", amount = 3, unit = "tbsp" },
+  { id = "white-wine-vinegar", amount = 3, unit = "tbsp" },
+  { id = "chicken-stock", amount = 300, unit = "ml" },
+  { id = "cornflour", amount = 1, unit = "tsp" },
+  { id = "butter", amount = 1, unit = "tbsp" },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "Heat the oven to 160°C.",
+  "Prick the skin of the duck legs all over without piercing the meat, then rub them with the salt and black pepper.",
+  "Set the legs skin side up on a rack in a roasting tin. Roast for 80 to 90 minutes, pouring off the fat halfway, until the skin is deep golden and crisp and the meat is tender.",
+  "Meanwhile, pare the zest of one orange into thin strips. Blanch them in a little boiling water from the measured amount for 1 minute and drain.",
+  "Squeeze the juice from all the oranges.",
+  "Heat the sugar in a small pan over medium heat, without stirring, until it melts into a light amber caramel.",
+  "Carefully add the white wine vinegar; it will spit. Stir until the caramel dissolves.",
+  "Add the orange juice and chicken stock and simmer for 10 to 12 minutes, until reduced by about half.",
+  "Stir the cornflour into a spoonful of the cold water, whisk it into the sauce and simmer for 1 minute, until glossy.",
+  "Take off the heat and whisk in the butter and the blanched zest. Taste for salt.",
+  "Spoon the sauce over the duck legs and serve.",
+]
+
+[[recipe]]
+id = "01a23c1e-3ad4-7771-acf7-a0ba724f8255"
+name = "Chicken Chasseur"
+serves = 4
+prep_minutes = 15
+cook_minutes = 45
+cuisine = "french"
+courses = ["mains"]
+moods = ["savoury", "comforting"]
+also_known_as = ["hunter's chicken"]
+pairs_with = ["01a18c1a-e260-7bc3-98fd-78f93a8e5b91", "01a23b82-984b-72a6-80ef-9381954bc6d3", "01a23c28-3e99-7e7e-8f2a-02b4310a5ada"]  # Gratin Dauphinois, Mashed Potatoes, Carottes Rapees
+ingredients = [
+  { id = "chicken", amount = 1, unit = "kg" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "butter", amount = 2, unit = "tbsp" },
+  { id = "shallot", amount = 3, unit = "medium" },
+  { id = "mushroom", amount = 250, unit = "g" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "tomato-paste", amount = 1, unit = "tbsp" },
+  { id = "white-wine", amount = 150, unit = "ml" },
+  { id = "chicken-stock", amount = 250, unit = "ml" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "tarragon", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Pat the chicken dry and season with the salt and black pepper.",
+  "Slice the shallots and mushrooms, crush the garlic, and peel and chop the tomatoes. Chop the tarragon.",
+  "Heat the oil and half the butter in a deep frying pan over medium-high heat. Brown the chicken skin side down for 6 minutes, turn and cook for 3 minutes more. Set aside.",
+  "Pour off all but a thin layer of fat. Add the rest of the butter, the shallots and mushrooms and cook over medium heat for 6 minutes, until golden.",
+  "Add the garlic and tomato paste and stir for 1 minute.",
+  "Pour in the white wine and boil for 2 minutes, scraping the pan. Add the chicken stock and the tomatoes.",
+  "Return the chicken skin side up, cover and simmer for 25 to 30 minutes, until the juices run clear at the bone.",
+  "Lift out the chicken and boil the sauce for 3 to 4 minutes, until slightly thickened.",
+  "Stir in the tarragon, taste for salt and spoon the sauce over the chicken.",
+]
+
+[[recipe]]
+id = "01a23c1e-3ad5-79cc-b0a9-5d0f05f34d6d"
+name = "Poulet a La Moutarde"
+serves = 4
+prep_minutes = 10
+cook_minutes = 40
+cuisine = "french"
+courses = ["mains"]
+moods = ["creamy", "tangy", "savoury"]
+also_known_as = ["french mustard chicken"]
+pairs_with = ["01a18c1a-e260-7bc3-98fd-78f93a8e5b91", "01a23b82-984b-72a6-80ef-9381954bc6d3", "01a23c28-3e99-7e7e-8f2a-02b4310a5ada"]  # Gratin Dauphinois, Mashed Potatoes, Carottes Rapees
+ingredients = [
+  { id = "chicken", amount = 1, unit = "kg" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "dijon-mustard", amount = 3, unit = "tbsp" },
+  { id = "wholegrain-mustard", amount = 1, unit = "tbsp" },
+  { id = "butter", amount = 2, unit = "tbsp" },
+  { id = "shallot", amount = 2, unit = "medium" },
+  { id = "white-wine", amount = 150, unit = "ml" },
+  { id = "thyme", amount = 3, unit = "sprig" },
+  { id = "whipping-cream", amount = 200, unit = "ml" },
+]
+steps = [
+  "Finely chop the shallots.",
+  "Season the chicken with the salt and black pepper and brush the flesh side with a third of the dijon mustard.",
+  "Melt the butter in a large, deep frying pan over medium-high heat. Brown the chicken skin side down for 6 minutes, until golden, then turn and cook for 2 minutes. Set aside.",
+  "Lower the heat, add the shallots and cook for 3 minutes, until soft.",
+  "Pour in the white wine and simmer for 2 minutes, scraping up the browned bits.",
+  "Return the chicken skin side up, add the thyme, cover and simmer for 20 to 25 minutes, until the juices run clear at the bone.",
+  "Lift out the chicken. Whisk the whipping cream, the rest of the dijon mustard and the wholegrain mustard into the pan and simmer for 3 minutes, until it coats a spoon.",
+  "Taste the sauce for salt, return the chicken, spoon the sauce over and serve.",
+]
+
+[[recipe]]
+id = "01a23c1e-3ad6-739b-bdba-6146521d37d6"
+name = "Blanquette de Veau"
+serves = 6
+prep_minutes = 25
+cook_minutes = 110
+cuisine = "french"
+courses = ["mains"]
+moods = ["creamy", "comforting"]
+pairs_with = ["01a23b82-984b-72a6-80ef-9381954bc6d3", "01a23c28-3e99-7e7e-8f2a-02b4310a5ada"]  # Mashed Potatoes, Carottes Rapees
+ingredients = [
+  { id = "veal", amount = 1.2, unit = "kg" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "cloves", amount = 2, unit = "piece" },
+  { id = "carrot", amount = 2, unit = "medium" },
+  { id = "bay-leaves", amount = 2, unit = "leaf" },
+  { id = "thyme", amount = 3, unit = "sprig" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "mushroom", amount = 250, unit = "g" },
+  { id = "butter", amount = 4, unit = "tbsp" },
+  { id = "all-purpose-flour", amount = 4, unit = "tbsp" },
+  { id = "whipping-cream", amount = 150, unit = "ml" },
+  { id = "egg", amount = 2, unit = "large" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "white-pepper", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Cut the veal into 4 cm pieces. Peel the onion and stud it with the cloves. Cut the carrots into chunks and quarter the mushrooms.",
+  "Put the veal in a large pot, cover with the water and bring to the boil. Skim off all the grey foam for 3 to 4 minutes.",
+  "Add the onion, carrots, bay leaves, thyme and salt. Cover and simmer very gently for 90 minutes, until the veal is very tender.",
+  "Meanwhile, cook the mushrooms in a little of the butter over medium heat for 5 minutes, until tender. Set aside.",
+  "Strain the cooking liquid and keep it. Keep the veal and carrots warm and discard the onion and herbs.",
+  "Melt the rest of the butter in the pot, stir in the all-purpose flour and cook for 2 minutes without browning.",
+  "Whisk in about a litre of the cooking liquid, a little at a time, and simmer for 10 minutes, until the sauce coats a spoon.",
+  "Separate the eggs, keeping the whites for another use.",
+  "Whisk the yolks with the whipping cream, then whisk in a ladle of the warm sauce.",
+  "Pour the yolk mixture back into the pot over low heat and stir for 2 minutes, until thickened. Don't let it boil.",
+  "Add the veal, carrots and mushrooms and warm through gently.",
+  "Season with the juice of the lemon and the white pepper, taste for salt and serve.",
+]
+
+[[recipe]]
+id = "01a23c1e-3ad7-7fed-9944-93ea7ddecf56"
+name = "Hachis Parmentier"
+serves = 6
+prep_minutes = 30
+cook_minutes = 60
+cuisine = "french"
+courses = ["mains"]
+moods = ["comforting", "hearty"]
+pairs_with = ["01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a23c28-3e9a-794e-addb-1b357f6cc4a1"]  # Carottes Rapees, Celeriac Remoulade
+ingredients = [
+  { id = "potato", amount = 1.2, unit = "kg" },
+  { id = "water", amount = 2, unit = "l" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "butter", amount = 6, unit = "tbsp" },
+  { id = "milk", amount = 200, unit = "ml" },
+  { id = "nutmeg", amount = 0.25, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "large" },
+  { id = "carrot", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "beef-mince", amount = 700, unit = "g" },
+  { id = "tomato-paste", amount = 2, unit = "tbsp" },
+  { id = "thyme", amount = 3, unit = "sprig" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "gruyere", amount = 80, unit = "g" },
+]
+steps = [
+  "Peel the potatoes and cut them into even chunks.",
+  "Simmer the potatoes in the water with half the salt for 18 to 20 minutes, until a knife slides in easily.",
+  "Warm the milk. Drain the potatoes and mash them with most of the butter, the warm milk and the nutmeg until smooth.",
+  "Heat the oven to 200°C.",
+  "Chop the onion, finely dice the carrot and crush the garlic. Grate the gruyere.",
+  "Heat the oil in a large pan over medium heat and cook the onion and carrot for 8 minutes, until soft.",
+  "Add the garlic and cook for 1 minute, until fragrant.",
+  "Add the beef mince and cook for 8 to 10 minutes, breaking it up, until browned with no pink left.",
+  "Stir in the tomato paste, thyme leaves, the rest of the salt and the black pepper and cook for 2 minutes. Taste and adjust.",
+  "Spread the meat in a 23 by 33 cm baking dish and spoon the mash over it, smoothing it to the edges.",
+  "Scatter with the gruyere and dot with the rest of the butter.",
+  "Bake for 25 to 30 minutes, until golden on top and bubbling at the edges. Rest for 10 minutes before serving.",
+]
+
+[[recipe]]
+id = "01a23c1e-3ad8-7bb0-a66b-71a63ae2f80a"
+name = "Salmon En Papillote"
+serves = 4
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "french"
+courses = ["mains"]
+moods = ["light", "fresh-herby"]
+pairs_with = ["01a18c1a-e260-7bc3-98fd-78f93a8e5b91", "01a18c1a-e262-7e5c-b443-f2989481b98a", "01a18c1a-e264-78a6-a891-1b252c51c87a"]  # Gratin Dauphinois, Potato Leek Soup, Nicoise Salad
+ingredients = [
+  { id = "salmon", amount = 600, unit = "g" },
+  { id = "zucchini", amount = 1, unit = "medium" },
+  { id = "cherry-tomatoes", amount = 200, unit = "g" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "dill", amount = 4, unit = "sprig" },
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "white-wine", amount = 4, unit = "tbsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Heat the oven to 200°C. Cut four 35 cm squares of baking parchment.",
+  "Slice the zucchini into thin rounds and halve the cherry tomatoes. Thinly slice the lemon.",
+  "Divide the zucchini and cherry tomatoes between the centres of the parchment squares and season with half the salt.",
+  "Cut the salmon into four portions and set one on each pile of vegetables. Season with the rest of the salt and the black pepper.",
+  "Top each with lemon slices and dill sprigs, then drizzle with the olive oil and white wine.",
+  "Bring the long edges of the parchment together over the fish and fold down tightly, then twist the ends to seal each parcel.",
+  "Set the parcels on a baking tray and bake for 12 to 15 minutes, until the salmon is opaque and flakes easily in the thickest part.",
+  "Serve the parcels on plates and open them at the table, keeping clear of the steam.",
+]
+
+[[recipe]]
+id = "01a23c1e-3ad9-785b-8fe0-82d53c22013a"
+name = "Pollo al Chilindron"
+serves = 4
+prep_minutes = 20
+cook_minutes = 50
+cuisine = "spanish-portuguese"
+courses = ["mains"]
+moods = ["savoury", "smoky", "hearty"]
+pairs_with = ["01a18c1a-e240-7717-ba70-99578e6fe513", "01a18c1a-e23e-7160-97b9-408aa2d7c024"]  # Patatas Bravas, Gazpacho
+ingredients = [
+  { id = "chicken", amount = 1, unit = "kg" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "olive-oil", amount = 3, unit = "tbsp" },
+  { id = "ham", amount = 80, unit = "g" },
+  { id = "onion", amount = 1, unit = "large" },
+  { id = "bell-pepper", amount = 3, unit = "medium" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "smoked-paprika", amount = 2, unit = "tsp" },
+  { id = "white-wine", amount = 150, unit = "ml" },
+  { id = "canned-tomatoes", amount = 400, unit = "g" },
+  { id = "bay-leaves", amount = 1, unit = "leaf" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Season the chicken pieces with the salt.",
+  "Dice the ham, slice the onion and garlic, and cut the bell peppers into strips. Chop the parsley.",
+  "Heat the olive oil in a wide casserole over medium-high heat. Brown the chicken for 8 minutes, turning, until golden. Set aside.",
+  "Add the ham and cook for 2 minutes.",
+  "Add the onion and bell peppers and cook over medium heat for 12 minutes, until very soft and sweet.",
+  "Add the garlic and cook for 1 minute, until fragrant.",
+  "Stir in the smoked paprika for 20 seconds, then pour in the white wine and bubble for 2 minutes.",
+  "Add the canned tomatoes and bay leaf and return the chicken. Cover and simmer for 30 minutes, until tender and the juices run clear at the bone.",
+  "If the sauce is thin, simmer uncovered for 5 minutes, until thick and brick red. Taste for salt.",
+  "Scatter with the parsley and serve hot.",
+]
+
+[[recipe]]
+id = "01a23c1e-3ada-7dbc-bfdd-ca8d344135c3"
+name = "Fabada Asturiana"
+serves = 6
+prep_minutes = 15
+cook_minutes = 150
+plan_ahead = { wait_minutes = 720, note = "soak the beans overnight" }
+cuisine = "spanish-portuguese"
+courses = ["mains", "soups"]
+moods = ["hearty", "smoky", "comforting"]
+pairs_with = ["01a18c1a-e237-7e9e-8a9e-8419d18ce300", "01a18c1a-e23e-7160-97b9-408aa2d7c024"]  # Spanish Tortilla, Gazpacho
+ingredients = [
+  { id = "butter-beans", amount = 500, unit = "g" },
+  { id = "water", amount = 2, unit = "l" },
+  { id = "chorizo", amount = 200, unit = "g" },
+  { id = "pork-belly", amount = 250, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "saffron", amount = 0.25, unit = "tsp" },
+  { id = "paprika", amount = 1, unit = "tsp" },
+  { id = "bay-leaves", amount = 1, unit = "leaf" },
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Soak the butter beans in plenty of cold water for 12 hours, then drain.",
+  "Peel and halve the onion and peel the garlic, leaving it whole.",
+  "Put the beans in a large pot with the water, the whole chorizo and pork belly, the onion, garlic, bay leaf and olive oil.",
+  "Bring slowly to the boil and skim off any foam.",
+  "Lower the heat so the liquid barely trembles. Crumble in the saffron and add the paprika.",
+  "Simmer uncovered for 2 to 2.5 hours, until the beans are creamy all the way through and the meats are tender. Don't stir; shake the pot gently now and then and add a splash of cold water if the beans peek above the liquid.",
+  "Lift out the meats. Slice the chorizo and cut the pork belly into chunks. Remove the onion and bay leaf.",
+  "Season with the salt, tasting as you go; the meats are salty.",
+  "Return the meats to the pot and rest for 15 minutes off the heat so the broth thickens. Serve in deep bowls.",
+]
+
+[[recipe]]
+id = "01a23c1e-3adb-77b6-ad3c-a36fbdd82d67"
+name = "Pisto Manchego"
+serves = 4
+prep_minutes = 20
+cook_minutes = 50
+cuisine = "spanish-portuguese"
+courses = ["mains", "sides"]
+moods = ["savoury", "comforting"]
+also_known_as = ["pisto"]
+pairs_with = ["01a18c1a-e237-7e9e-8a9e-8419d18ce300", "01a18c1a-e240-7717-ba70-99578e6fe513", "01a18c1a-e23e-7160-97b9-408aa2d7c024"]  # Spanish Tortilla, Patatas Bravas, Gazpacho
+ingredients = [
+  { id = "olive-oil", amount = 5, unit = "tbsp" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "bell-pepper", amount = 2, unit = "medium" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "zucchini", amount = 2, unit = "medium" },
+  { id = "canned-tomatoes", amount = 800, unit = "g" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "egg", amount = 4, unit = "large" },
+]
+steps = [
+  "Dice the onions, bell peppers and zucchini into 1 cm pieces. Slice the garlic.",
+  "Heat most of the olive oil in a wide pan over medium-low heat. Cook the onions for 10 minutes, until soft.",
+  "Add the bell peppers and cook for 10 minutes more, until soft.",
+  "Add the zucchini and garlic and cook for 8 minutes, until the zucchini is tender.",
+  "Add the canned tomatoes, sugar and salt. Simmer gently, stirring now and then, for 20 to 25 minutes, until thick and jammy with no watery liquid left.",
+  "Taste and adjust the salt.",
+  "Fry the eggs in the rest of the olive oil in a separate pan until the whites are fully set and the yolks are as runny as you like.",
+  "Serve the pisto topped with the eggs.",
+]
+
+[[recipe]]
+id = "01a23c1f-a635-7f0b-aac6-4dfcc7a65c80"
+name = "Pastitsio"
+serves = 8
+prep_minutes = 40
+cook_minutes = 75
+cuisine = "mediterranean"
+courses = ["mains"]
+moods = ["comforting", "hearty", "creamy"]
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18c1a-e227-7ec3-9d05-d16f1fce345b"]  # Greek Salad, Tzatziki
+ingredients = [
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "large" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "beef-mince", amount = 750, unit = "g" },
+  { id = "tomato-paste", amount = 2, unit = "tbsp" },
+  { id = "red-wine", amount = 120, unit = "ml" },
+  { id = "canned-tomatoes", amount = 400, unit = "g" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "allspice", amount = 0.25, unit = "tsp" },
+  { id = "salt", amount = 2.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "pasta", amount = 500, unit = "g" },
+  { id = "water", amount = 4, unit = "l" },
+  { id = "butter", amount = 8, unit = "tbsp" },
+  { id = "all-purpose-flour", amount = 80, unit = "g" },
+  { id = "milk", amount = 1, unit = "l" },
+  { id = "nutmeg", amount = 0.25, unit = "tsp" },
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "parmesan", amount = 100, unit = "g" },
+]
+steps = [
+  "Chop the onion, crush the garlic and grate the parmesan.",
+  "Heat the olive oil in a large pan over medium heat and cook the onion for 6 minutes, until soft. Add the garlic for 1 minute.",
+  "Add the beef mince and cook for 8 to 10 minutes, breaking it up, until browned with no pink left.",
+  "Stir in the tomato paste for 1 minute, then pour in the red wine and bubble for 2 minutes.",
+  "Add the canned tomatoes, cinnamon stick, allspice, half the salt and the black pepper. Simmer uncovered for 25 minutes, until thick with very little liquid. Remove the cinnamon stick.",
+  "Heat the oven to 180°C.",
+  "Boil the pasta in the water with half the rest of the salt for 2 minutes less than the packet time. Drain and toss with a little of the butter.",
+  "For the white sauce, melt most of the rest of the butter in a pan, whisk in the all-purpose flour and cook for 2 minutes without browning.",
+  "Whisk in the milk a little at a time and simmer, stirring, for 6 to 8 minutes, until thick.",
+  "Take off the heat. Add the nutmeg and the last of the salt, then whisk in the beaten eggs and half the parmesan.",
+  "Butter a 23 by 33 cm baking dish with the last of the butter. Lay in half the pasta and sprinkle with a little parmesan.",
+  "Spread over the meat sauce, add the rest of the pasta and pour the white sauce over the top. Scatter with the rest of the parmesan.",
+  "Bake for 45 to 50 minutes, until deep golden and set. Rest for at least 30 minutes before cutting into squares.",
+]
+
+[[recipe]]
+id = "01a23c1f-a636-7d8c-8863-279e4342cf09"
+name = "Beef Stifado"
+serves = 6
+prep_minutes = 25
+cook_minutes = 150
+cuisine = "mediterranean"
+courses = ["mains"]
+moods = ["savoury", "sweet", "hearty"]
+also_known_as = ["stifado"]
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18c16-b226-7f9a-b520-d9efd665bed4"]  # Greek Salad, Lebanese Garlic Potatoes
+ingredients = [
+  { id = "beef", amount = 1.2, unit = "kg" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "olive-oil", amount = 4, unit = "tbsp" },
+  { id = "shallot", amount = 700, unit = "g" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "tomato-paste", amount = 2, unit = "tbsp" },
+  { id = "red-wine", amount = 250, unit = "ml" },
+  { id = "red-wine-vinegar", amount = 3, unit = "tbsp" },
+  { id = "canned-tomatoes", amount = 400, unit = "g" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "cloves", amount = 4, unit = "piece" },
+  { id = "allspice", amount = 0.5, unit = "tsp" },
+  { id = "bay-leaves", amount = 2, unit = "leaf" },
+  { id = "water", amount = 250, unit = "ml" },
+]
+steps = [
+  "Cover the shallots with hot water for 5 minutes to loosen the skins, then peel them, leaving them whole.",
+  "Cut the beef into 4 cm pieces and season with the salt and black pepper. Crush the garlic.",
+  "Heat half the olive oil in a heavy casserole over medium-high heat. Brown the beef in batches for 6 to 8 minutes, until well browned on all sides. Set aside.",
+  "Add the rest of the olive oil and the shallots and cook over medium heat for 8 minutes, shaking the pot, until golden in patches. Lift them out.",
+  "Add the garlic and tomato paste and stir for 1 minute.",
+  "Pour in the red wine and red wine vinegar and boil for 2 minutes, scraping up the browned bits.",
+  "Return the beef with the canned tomatoes, cinnamon stick, cloves, allspice, bay leaves and the water. Cover and simmer very gently for 90 minutes.",
+  "Add the shallots, cover again and simmer for 45 to 60 minutes more, until the beef is fork-tender and the shallots are soft but whole. Simmer uncovered for the last 10 minutes if the sauce is thin.",
+  "Remove the cinnamon stick and bay leaves, taste for salt and serve hot.",
+]
+
+[[recipe]]
+id = "01a23c1f-a637-7c45-a112-160897320c44"
+name = "Lamb Kleftiko"
+serves = 6
+prep_minutes = 25
+cook_minutes = 240
+plan_ahead = { wait_minutes = 240, note = "marinate the lamb" }
+cuisine = "mediterranean"
+courses = ["mains"]
+moods = ["savoury", "hearty", "tangy"]
+also_known_as = ["kleftiko"]
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18c1a-e227-7ec3-9d05-d16f1fce345b"]  # Greek Salad, Tzatziki
+ingredients = [
+  { id = "lamb", amount = 1.8, unit = "kg" },
+  { id = "garlic", amount = 6, unit = "clove" },
+  { id = "lemon", amount = 2, unit = "medium" },
+  { id = "olive-oil", amount = 5, unit = "tbsp" },
+  { id = "dried-oregano", amount = 1, unit = "tbsp" },
+  { id = "salt", amount = 2.5, unit = "tsp" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "potato", amount = 1, unit = "kg" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "feta", amount = 150, unit = "g" },
+  { id = "white-wine", amount = 150, unit = "ml" },
+]
+steps = [
+  "Cut the lamb into large chunks on the bone. Crush the garlic and squeeze the juice of one lemon.",
+  "Rub the lamb with the garlic, lemon juice, half the olive oil, the dried oregano, two thirds of the salt and the black pepper.",
+  "Cover and chill for at least 4 hours.",
+  "Heat the oven to 160°C. Lay a double layer of baking parchment over a deep roasting tin with foil on top, leaving plenty overhanging.",
+  "Peel the potatoes and cut them into large wedges. Slice the onions and tomatoes.",
+  "Toss the vegetables with the rest of the olive oil and salt and pile them in the centre of the tin.",
+  "Set the lamb on top, crumble over the feta, squeeze over the second lemon and pour the white wine around.",
+  "Bring the parchment and foil up and fold them tightly together to seal into a parcel.",
+  "Bake for 3.5 hours without opening, until the lamb gives easily when pressed through the foil.",
+  "Open the parcel, raise the oven to 200°C and bake for 20 minutes more, until the lamb and potatoes are browned.",
+  "Taste the juices for salt and serve them spooned over.",
+]
+
+[[recipe]]
+id = "01a23c1f-a638-772e-b5cb-f8afb147130a"
+name = "Youvetsi"
+serves = 6
+prep_minutes = 20
+cook_minutes = 120
+cuisine = "mediterranean"
+courses = ["mains"]
+moods = ["comforting", "hearty"]
+also_known_as = ["giouvetsi"]
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18c1a-e227-7ec3-9d05-d16f1fce345b"]  # Greek Salad, Tzatziki
+ingredients = [
+  { id = "lamb", amount = 1, unit = "kg" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "olive-oil", amount = 3, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "large" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "tomato-paste", amount = 1, unit = "tbsp" },
+  { id = "red-wine", amount = 120, unit = "ml" },
+  { id = "canned-tomatoes", amount = 400, unit = "g" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "bay-leaves", amount = 2, unit = "leaf" },
+  { id = "water", amount = 1.2, unit = "l" },
+  { id = "orzo", amount = 400, unit = "g" },
+  { id = "feta", amount = 100, unit = "g" },
+]
+steps = [
+  "Heat the oven to 180°C.",
+  "Cut the lamb into 4 cm chunks and season with the salt and black pepper. Chop the onion and crush the garlic.",
+  "Heat the olive oil in a flameproof casserole over medium-high heat. Brown the lamb in batches for 6 minutes, until golden all over. Set aside.",
+  "Lower the heat and cook the onion for 5 minutes, until soft.",
+  "Add the garlic and tomato paste and stir for 1 minute. Pour in the red wine and bubble for 2 minutes.",
+  "Return the lamb with the canned tomatoes, cinnamon stick, bay leaves and half the water. Cover and bake for 75 to 90 minutes, until the lamb is very tender.",
+  "Bring the rest of the water to the boil.",
+  "Stir the orzo and the boiling water into the casserole. Bake uncovered for 20 to 25 minutes, stirring once halfway, until the orzo is tender and has soaked up most of the liquid.",
+  "Remove the cinnamon stick and bay leaves and taste for salt.",
+  "Crumble over the feta and rest for 5 minutes before serving.",
+]
+
+[[recipe]]
+id = "01a23c1f-a639-7f13-9393-9ac72741c835"
+name = "Soutzoukakia"
+serves = 4
+prep_minutes = 25
+cook_minutes = 45
+cuisine = "mediterranean"
+courses = ["mains"]
+moods = ["savoury", "comforting"]
+also_known_as = ["smyrna meatballs"]
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18c1a-e227-7ec3-9d05-d16f1fce345b", "01a18c16-b226-7f9a-b520-d9efd665bed4"]  # Greek Salad, Tzatziki, Lebanese Garlic Potatoes
+ingredients = [
+  { id = "white-bread", amount = 2, unit = "slice" },
+  { id = "red-wine", amount = 60, unit = "ml" },
+  { id = "beef-mince", amount = 500, unit = "g" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "cumin-powder", amount = 2, unit = "tsp" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "olive-oil", amount = 3, unit = "tbsp" },
+  { id = "passata", amount = 500, unit = "ml" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "sugar", amount = 0.5, unit = "tsp" },
+  { id = "bay-leaves", amount = 1, unit = "leaf" },
+]
+steps = [
+  "Remove the crusts from the white bread, tear it up and soak it in the red wine for 5 minutes. Squeeze it lightly.",
+  "Crush the garlic and chop the parsley.",
+  "Mix the bread with the beef mince, garlic, cumin powder, parsley, egg, most of the salt and the black pepper. Knead for 2 minutes, until sticky.",
+  "Shape into oval, finger-shaped meatballs about 7 cm long.",
+  "Heat the oven to 200°C. Brush a baking tray with a little of the olive oil, lay the meatballs on it and bake for 15 minutes, until browned.",
+  "Meanwhile, simmer the passata with the rest of the olive oil, the cinnamon stick, sugar, bay leaf and the rest of the salt for 15 minutes.",
+  "Add the meatballs to the sauce, cover and simmer gently for 15 minutes, until cooked through with no pink in the centre.",
+  "Remove the cinnamon stick and bay leaf, taste the sauce and serve hot.",
+]
+
+[[recipe]]
+id = "01a23c1f-a63a-7dae-8692-110aa5340a5a"
+name = "Maqluba"
+serves = 6
+prep_minutes = 40
+cook_minutes = 75
+cuisine = "middle-eastern"
+courses = ["mains"]
+moods = ["savoury", "hearty", "comforting"]
+also_known_as = ["maqlouba", "upside-down rice"]
+pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c16-b200-746a-9aa1-ae1a0b39d650", "01a18c1a-e227-7ec3-9d05-d16f1fce345b"]  # Shirazi Salad, Fattoush, Tzatziki
+ingredients = [
+  { id = "basmati-rice", amount = 400, unit = "g" },
+  { id = "chicken", amount = 1.2, unit = "kg" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "bay-leaves", amount = 2, unit = "leaf" },
+  { id = "baharat", amount = 2, unit = "tsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 3, unit = "tsp" },
+  { id = "brinjal", amount = 1, unit = "large" },
+  { id = "cauliflower", amount = 0.5, unit = "small-head" },
+  { id = "oil", amount = 250, unit = "ml" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "almonds", amount = 40, unit = "g" },
+  { id = "pine-nuts", amount = 30, unit = "g" },
+]
+steps = [
+  "Rinse the basmati rice until the water runs clear. Soak it in plenty of cold water for 30 minutes, then drain.",
+  "Halve the onion. Put the chicken in a pot with the water, onion, cinnamon stick, bay leaves, half the baharat and a third of the salt.",
+  "Simmer for 35 minutes, skimming, until the chicken is cooked through. Lift out the chicken, strain the broth and keep it.",
+  "Meanwhile, slice the brinjal into 1 cm rounds and break the cauliflower into florets. Slice the tomatoes.",
+  "Heat the oil in a deep pan to 180°C, when a cauliflower floret sizzles at once. Fry the brinjal and cauliflower in batches for 4 to 5 minutes, until deep golden. Drain on paper towels.",
+  "Toss the drained basmati rice with the rest of the baharat, the turmeric and half the rest of the salt.",
+  "Oil a heavy, deep pot about 24 cm wide. Layer in the tomatoes, then the chicken, then the fried vegetables, then the basmati rice, pressing each layer gently.",
+  "Season the broth with the last of the salt and pour in enough to cover the basmati rice by 2 cm.",
+  "Bring to the boil, then cover tightly and cook on the lowest heat for 30 minutes, until the basmati rice is tender and the liquid is absorbed. Rest off the heat, covered, for 10 minutes.",
+  "Toast the almonds and pine nuts in a dry pan for 3 minutes, until golden.",
+  "Set a large platter over the pot and, holding both firmly, flip them over in one move. Tap the base, wait 2 minutes, then lift the pot.",
+  "Scatter with the nuts and serve.",
+]
+
+[[recipe]]
+id = "01a23c1f-a63b-7e2c-8567-2e85f0c7f70c"
+name = "Musakhan"
+serves = 4
+prep_minutes = 25
+cook_minutes = 70
+cuisine = "middle-eastern"
+courses = ["mains"]
+moods = ["tangy", "savoury"]
+also_known_as = ["musakhan chicken"]
+pairs_with = ["01a18c16-b200-746a-9aa1-ae1a0b39d650", "01a18c16-b1f7-7efc-a15b-2215d35ab4bd", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e"]  # Fattoush, Hummus, Shirazi Salad
+ingredients = [
+  { id = "chicken", amount = 1.2, unit = "kg" },
+  { id = "sumac", amount = 3, unit = "tbsp" },
+  { id = "allspice", amount = 1, unit = "tsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "olive-oil", amount = 120, unit = "ml" },
+  { id = "onion", amount = 4, unit = "large" },
+  { id = "pine-nuts", amount = 40, unit = "g" },
+  { id = "lavash", amount = 4, unit = "piece" },
+]
+steps = [
+  "Rub the chicken with a third of the sumac, the allspice, cumin powder, half the salt, the black pepper and a little of the olive oil.",
+  "Heat the oven to 200°C. Roast the chicken on a tray for 40 to 45 minutes, until golden and the juices run clear at the bone.",
+  "Meanwhile, thinly slice the onions.",
+  "Cook the onions in most of the rest of the olive oil with the rest of the salt over medium-low heat for 25 to 30 minutes, stirring often, until very soft and pale gold.",
+  "Stir most of the rest of the sumac into the onions and taste for salt.",
+  "Toast the pine nuts in a dry pan for 3 minutes, until golden.",
+  "Lay the lavash on a tray, brush with a little of the olive oil from the onion pan and spread the onions over it. Set the chicken on top.",
+  "Bake for 8 to 10 minutes, until the edges of the bread crisp.",
+  "Scatter with the pine nuts and the last of the sumac, drizzle with the last of the olive oil and serve.",
+]
+
+[[recipe]]
+id = "01a23c1f-a63c-7523-b974-92f10fb49c7b"
+name = "Lamb Tagine with Apricots"
+serves = 6
+prep_minutes = 25
+cook_minutes = 135
+cuisine = "middle-eastern"
+courses = ["mains"]
+moods = ["sweet", "savoury", "hearty"]
+also_known_as = ["lamb and apricot tagine"]
+pairs_with = ["01a18c16-b219-77ad-9f5a-e63ffafc19de", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e"]  # Couscous with Vegetables, Shirazi Salad
+ingredients = [
+  { id = "lamb", amount = 1.2, unit = "kg" },
+  { id = "ras-el-hanout", amount = 2, unit = "tbsp" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "olive-oil", amount = 3, unit = "tbsp" },
+  { id = "onion", amount = 2, unit = "large" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "saffron", amount = 0.25, unit = "tsp" },
+  { id = "canned-tomatoes", amount = 400, unit = "g" },
+  { id = "chicken-stock", amount = 500, unit = "ml" },
+  { id = "honey", amount = 2, unit = "tbsp" },
+  { id = "dried-apricots", amount = 150, unit = "g" },
+  { id = "almonds", amount = 50, unit = "g" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Cut the lamb into 4 cm chunks and toss with the ras el hanout and salt.",
+  "Chop the onions, crush the garlic and grate the ginger.",
+  "Heat the olive oil in a tagine or heavy casserole over medium-high heat. Brown the lamb in batches for 6 minutes. Set aside.",
+  "Lower the heat, add the onions and cook for 8 minutes, until soft.",
+  "Add the garlic, ginger and cinnamon stick and cook for 1 minute, until fragrant.",
+  "Crumble in the saffron, then add the canned tomatoes, chicken stock and lamb. Bring to a simmer, cover and cook very gently for 75 minutes.",
+  "Stir in the honey and dried apricots. Cover and cook for 30 to 40 minutes more, until the lamb is very tender and the sauce is thick and glossy.",
+  "Toast the almonds in a dry pan for 3 minutes, until golden. Chop the coriander leaves.",
+  "Taste the tagine for salt and serve scattered with the almonds and coriander leaves.",
+]
+
+[[recipe]]
+id = "01a23c1f-a63d-7d68-85dd-d0f2c1fb404a"
+name = "Chicken Kabsa"
+serves = 6
+prep_minutes = 20
+cook_minutes = 60
+cuisine = "middle-eastern"
+courses = ["mains"]
+moods = ["savoury", "hearty", "comforting"]
+also_known_as = ["kabsa"]
+pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c16-b200-746a-9aa1-ae1a0b39d650"]  # Shirazi Salad, Fattoush
+ingredients = [
+  { id = "basmati-rice", amount = 450, unit = "g" },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "chicken", amount = 1.2, unit = "kg" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "tomato-paste", amount = 2, unit = "tbsp" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "baharat", amount = 1, unit = "tbsp" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "green-cardamom", amount = 4, unit = "piece" },
+  { id = "cloves", amount = 4, unit = "piece" },
+  { id = "bay-leaves", amount = 2, unit = "leaf" },
+  { id = "salt", amount = 2.5, unit = "tsp" },
+  { id = "water", amount = 900, unit = "ml" },
+  { id = "raisins", amount = 50, unit = "g" },
+  { id = "almonds", amount = 40, unit = "g" },
+]
+steps = [
+  "Rinse the basmati rice until the water runs clear. Soak it in plenty of cold water for 20 minutes, then drain.",
+  "Chop the onions and tomatoes and crush the garlic.",
+  "Heat the oil in a large, heavy pot over medium-high heat. Brown the chicken for 8 minutes, turning, until golden. Set aside.",
+  "Lower the heat, add the onions and cook for 8 minutes, until golden.",
+  "Add the garlic and tomato paste and stir for 1 minute.",
+  "Add the tomatoes, baharat, cinnamon stick, green cardamom, cloves and bay leaves and cook for 3 minutes, until the tomatoes soften.",
+  "Return the chicken, add the water and salt, cover and simmer for 25 minutes, until the chicken is cooked through. Lift it out and keep it warm.",
+  "Taste the broth for salt. Stir in the basmati rice and bring to the boil.",
+  "Cover tightly and cook on the lowest heat for 18 to 20 minutes, until the basmati rice is tender and the liquid is absorbed. Rest for 10 minutes.",
+  "Toast the almonds and raisins in a dry pan for 3 minutes, until the raisins plump.",
+  "Pile the basmati rice on a platter, top with the chicken and scatter with the almonds and raisins.",
+]
+
+[[recipe]]
+id = "01a23c1f-a63e-7eb4-a460-267d74cbd2bf"
+name = "Koshari"
+serves = 6
+prep_minutes = 25
+cook_minutes = 70
+cuisine = "middle-eastern"
+courses = ["mains"]
+moods = ["hearty", "tangy", "crispy"]
+also_known_as = ["kushari"]
+pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c16-b200-746a-9aa1-ae1a0b39d650"]  # Shirazi Salad, Fattoush
+ingredients = [
+  { id = "green-lentils", amount = 200, unit = "g" },
+  { id = "basmati-rice", amount = 200, unit = "g" },
+  { id = "pasta", amount = 200, unit = "g" },
+  { id = "chickpeas", amount = 400, unit = "g" },
+  { id = "onion", amount = 3, unit = "large" },
+  { id = "oil", amount = 200, unit = "ml" },
+  { id = "salt", amount = 3, unit = "tsp" },
+  { id = "water", amount = 3, unit = "l" },
+  { id = "garlic", amount = 5, unit = "clove" },
+  { id = "cumin-powder", amount = 2, unit = "tsp" },
+  { id = "passata", amount = 500, unit = "ml" },
+  { id = "white-vinegar", amount = 3, unit = "tbsp" },
+  { id = "chilli-flakes", amount = 1, unit = "tsp" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+]
+steps = [
+  "Thinly slice the onions.",
+  "Fry the onions in the oil over medium heat for 20 to 25 minutes, stirring often, until deep brown and crisp. Drain on paper towels, salt lightly and keep the oil.",
+  "Rinse the green lentils and simmer them in part of the water for 20 to 25 minutes, until tender but not mushy. Drain.",
+  "Rinse the basmati rice. Heat a little of the onion oil in a pot, add the basmati rice and stir for 1 minute.",
+  "Add twice its volume of the water and a third of the salt. Cover and cook on low for 15 minutes, until tender. Fold in the lentils.",
+  "Boil the pasta in the rest of the water with a third of the salt until al dente. Drain.",
+  "For the sauce, crush the garlic and cook it in a little of the onion oil for 1 minute, until fragrant.",
+  "Add the cumin powder, passata, cinnamon stick, chilli flakes and the rest of the salt and simmer for 15 minutes.",
+  "Stir in the white vinegar, remove the cinnamon stick and taste the sauce.",
+  "Drain and warm the chickpeas.",
+  "Layer the basmati rice and lentils, then the pasta, then the chickpeas in bowls. Spoon over the sauce and pile the crispy onions on top.",
+]
+
+[[recipe]]
+id = "01a23c20-8ea7-7ab2-a3d8-f4b79b83cdff"
+name = "Khao Soi"
+serves = 4
+prep_minutes = 20
+cook_minutes = 45
+cuisine = "thai"
+courses = ["mains", "soups"]
+moods = ["spicy", "creamy", "comforting"]
+also_known_as = ["khao soi gai"]
+pairs_with = ["01a18c0c-0cc9-72e1-a05c-a224cdf481aa", "01a18c0c-0cd4-7ffe-9d0e-415bcdd7df9d"]  # Som Tam, Thai Fish Cakes
+ingredients = [
+  { id = "coconut-milk", amount = 800, unit = "ml" },
+  { id = "thai-curry-paste", amount = 4, unit = "tbsp" },
+  { id = "curry-powder", amount = 2, unit = "tsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "chicken", amount = 800, unit = "g" },
+  { id = "chicken-stock", amount = 500, unit = "ml" },
+  { id = "fish-sauce", amount = 2, unit = "tbsp" },
+  { id = "palm-sugar", amount = 1, unit = "tbsp" },
+  { id = "egg-noodles", amount = 400, unit = "g" },
+  { id = "oil", amount = 250, unit = "ml" },
+  { id = "water", amount = 3, unit = "l" },
+  { id = "shallot", amount = 4, unit = "medium" },
+  { id = "lime", amount = 2, unit = "medium" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "chilli-oil", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Spoon the thick layer from the top of the coconut milk into a large pot. Boil it over medium heat for 3 to 4 minutes, stirring, until the oil starts to separate.",
+  "Add the thai curry paste, curry powder and turmeric and fry for 2 minutes, stirring, until very fragrant.",
+  "Add the chicken and turn to coat.",
+  "Pour in the rest of the coconut milk and the chicken stock and season with the fish sauce and palm sugar.",
+  "Simmer, partly covered, for 25 to 30 minutes, until the chicken is tender and cooked through. Taste the broth and adjust.",
+  "Meanwhile, slice the shallots, cut the limes into wedges and chop the coriander leaves.",
+  "Heat the oil to 180°C, when a strand of noodle puffs at once. Deep-fry about a fifth of the egg noodles, untangled, for 30 to 60 seconds, until crisp and golden. Drain on paper towels.",
+  "Boil the rest of the egg noodles in the water for 2 to 3 minutes, until just tender. Drain and divide between deep bowls.",
+  "Ladle the chicken and broth over the noodles and top with the crispy noodles.",
+  "Serve with the shallots, lime wedges, coriander leaves and chilli oil for each person to add.",
+]
+
+[[recipe]]
+id = "01a23c20-8ea8-70c1-9eb9-50279ccf2d5f"
+name = "Gai Yang"
+serves = 4
+prep_minutes = 20
+cook_minutes = 40
+plan_ahead = { wait_minutes = 240, note = "marinate the chicken" }
+cuisine = "thai"
+courses = ["mains"]
+moods = ["smoky", "savoury", "spicy"]
+also_known_as = ["thai grilled chicken"]
+pairs_with = ["01a18c0c-0cc9-72e1-a05c-a224cdf481aa", "01a18c0c-0ccb-799c-9cbf-2de39f21d098", "01a18b54-81c7-70ee-be9d-ec402bc962fd"]  # Som Tam, Larb, Coconut Rice
+ingredients = [
+  { id = "chicken", amount = 1.2, unit = "kg" },
+  { id = "garlic", amount = 6, unit = "clove" },
+  { id = "coriander-leaves", amount = 4, unit = "tbsp" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "lemongrass", amount = 2, unit = "piece" },
+  { id = "fish-sauce", amount = 3, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "palm-sugar", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "sweet-chilli-sauce", amount = 120, unit = "ml" },
+]
+steps = [
+  "Slash each chicken leg twice to the bone on the meaty side.",
+  "Thinly slice the lemongrass.",
+  "Pound the garlic, coriander leaves and stems, black pepper and lemongrass in a mortar to a coarse paste.",
+  "Stir in the fish sauce, soy sauce, palm sugar and oil.",
+  "Rub the paste all over the chicken, working it into the cuts. Cover and chill for at least 4 hours or overnight.",
+  "Heat a charcoal or gas grill to medium.",
+  "Grill the chicken over indirect heat, lid closed, for 30 to 35 minutes, turning every 8 minutes.",
+  "Move it over direct heat for the last 4 to 5 minutes to char the skin in spots, until the juices run clear at the bone.",
+  "Rest for 5 minutes and serve with the sweet chilli sauce for dipping.",
+]
+
+[[recipe]]
+id = "01a23c20-8ea9-7de3-a8de-57ea2de79db8"
+name = "Moo Ping"
+serves = 4
+prep_minutes = 25
+cook_minutes = 15
+plan_ahead = { wait_minutes = 120, note = "marinate the pork" }
+cuisine = "thai"
+courses = ["mains", "snacks-starters"]
+moods = ["sweet", "smoky", "savoury"]
+also_known_as = ["thai grilled pork skewers"]
+pairs_with = ["01a18c0c-0cc9-72e1-a05c-a224cdf481aa", "01a18b54-81c7-70ee-be9d-ec402bc962fd"]  # Som Tam, Coconut Rice
+ingredients = [
+  { id = "pork", amount = 700, unit = "g" },
+  { id = "garlic", amount = 5, unit = "clove" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "white-pepper", amount = 1, unit = "tsp" },
+  { id = "palm-sugar", amount = 3, unit = "tbsp" },
+  { id = "fish-sauce", amount = 2, unit = "tbsp" },
+  { id = "oyster-sauce", amount = 2, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "coconut-milk", amount = 120, unit = "ml" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "Slice the pork across the grain into thin strips about 5 mm thick.",
+  "Pound the garlic, coriander leaves and stems and white pepper to a paste.",
+  "Mix the paste with the palm sugar, fish sauce, oyster sauce, soy sauce, oil and a third of the coconut milk until the palm sugar dissolves.",
+  "Toss the pork in the marinade, cover and chill for at least 2 hours.",
+  "Soak bamboo skewers in the water for 30 minutes.",
+  "Thread the pork onto the skewers, bunching it tightly so it stays juicy.",
+  "Grill over medium-high heat for 10 to 12 minutes, turning every 2 minutes and brushing with the rest of the coconut milk each time, until caramelised at the edges and cooked through.",
+  "Serve hot.",
+]
+
+[[recipe]]
+id = "01a23c20-8eaa-70d0-b60f-0937ea555b93"
+name = "Pad Prik King"
+serves = 4
+prep_minutes = 15
+cook_minutes = 12
+cuisine = "thai"
+courses = ["mains"]
+moods = ["spicy", "savoury"]
+also_known_as = ["prik king"]
+pairs_with = ["01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a23c25-f91c-7a58-a2cc-dc4d70b46d04"]  # Coconut Rice, Kai Jeow
+ingredients = [
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "thai-curry-paste", amount = 3, unit = "tbsp" },
+  { id = "pork", amount = 400, unit = "g" },
+  { id = "french-beans", amount = 300, unit = "g" },
+  { id = "fish-sauce", amount = 1, unit = "tbsp" },
+  { id = "palm-sugar", amount = 1, unit = "tbsp" },
+  { id = "water", amount = 3, unit = "tbsp" },
+  { id = "makrut-lime-leaves", amount = 6, unit = "leaf" },
+]
+steps = [
+  "Slice the pork into thin bite-sized strips.",
+  "Cut the french beans into 4 cm lengths.",
+  "Remove the tough central ribs from the makrut lime leaves and shred them as finely as you can.",
+  "Heat the oil in a wok over medium heat. Fry the thai curry paste for 1 to 2 minutes, stirring, until fragrant and the oil turns red.",
+  "Raise the heat to high, add the pork and stir-fry for 3 minutes, until no pink remains.",
+  "Add the french beans and the water and stir-fry for 3 to 4 minutes, until the beans are bright green and just tender but still snappy.",
+  "Season with the fish sauce and palm sugar and toss for 1 minute, until the sauce is dry and clings to everything.",
+  "Taste and adjust, stir in the lime leaves and serve straight away.",
+]
+
+[[recipe]]
+id = "01a23c20-8eab-7ac7-8b66-f3a1826bfc26"
+name = "Thit Kho"
+serves = 4
+prep_minutes = 15
+cook_minutes = 90
+cuisine = "southeast-asian"
+courses = ["mains"]
+moods = ["sweet", "savoury", "comforting"]
+also_known_as = ["thit kho trung", "caramelised pork and eggs"]
+pairs_with = ["01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a23c27-3743-71a5-9d76-8c0253d70246"]  # Coconut Rice, Canh Chua
+ingredients = [
+  { id = "pork-belly", amount = 800, unit = "g" },
+  { id = "egg", amount = 6, unit = "large" },
+  { id = "sugar", amount = 3, unit = "tbsp" },
+  { id = "shallot", amount = 3, unit = "medium" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "fish-sauce", amount = 4, unit = "tbsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "tender-coconut", amount = 500, unit = "ml" },
+  { id = "water", amount = 2, unit = "l" },
+]
+steps = [
+  "Cut the pork belly into 4 cm cubes.",
+  "Put the pork belly in a pot with some of the water to cover, boil for 3 minutes, then drain and rinse.",
+  "Boil the eggs in more of the water for 9 minutes. Cool them in cold water and peel.",
+  "Mince the shallots and garlic.",
+  "In a heavy pot over medium heat, cook the sugar without stirring, swirling now and then, for about 4 minutes, until it turns a deep amber caramel.",
+  "Add the pork belly, shallots and garlic and stir for 3 minutes to coat the pork belly in the caramel.",
+  "Add the fish sauce and black pepper.",
+  "Pour in the coconut water so the pork belly is just covered. Bring to the boil, skim, then cover and simmer gently for 45 minutes.",
+  "Add the eggs and simmer uncovered for 30 minutes more, turning the eggs now and then, until the pork belly is very tender and the liquid has reduced to a glossy amber sauce.",
+  "Skim off excess fat, taste and serve.",
+]
+
+[[recipe]]
+id = "01a23c20-8eac-73f5-8f6b-95df4a089ccf"
+name = "Vietnamese Caramel Fish"
+serves = 4
+prep_minutes = 15
+cook_minutes = 40
+cuisine = "southeast-asian"
+courses = ["mains"]
+moods = ["sweet", "savoury", "spicy"]
+also_known_as = ["vietnamese caramelised fish", "ca kho to"]
+pairs_with = ["01a23c27-3743-71a5-9d76-8c0253d70246", "01a18b54-81c7-70ee-be9d-ec402bc962fd"]  # Canh Chua, Coconut Rice
+ingredients = [
+  { id = "basa", amount = 600, unit = "g" },
+  { id = "fish-sauce", amount = 3, unit = "tbsp" },
+  { id = "sugar", amount = 3, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "shallot", amount = 3, unit = "medium" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "birds-eye-chillies", amount = 2, unit = "piece" },
+  { id = "tender-coconut", amount = 250, unit = "ml" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+]
+steps = [
+  "Cut the basa into 5 cm chunks. Toss with a third of the fish sauce and leave for 10 minutes.",
+  "Mince the shallots and garlic, slice the thai chillies and slice the spring onions.",
+  "In a clay pot or small heavy pan over medium heat, cook the sugar with the oil, swirling, for 4 to 5 minutes, until dark amber.",
+  "Add the shallots and garlic and stir for 30 seconds.",
+  "Lay in the fish in a single layer. Add the rest of the fish sauce, half the black pepper, the chillies and the coconut water. Bring to the boil.",
+  "Lower the heat and simmer uncovered for 25 to 30 minutes, spooning the sauce over and turning the fish once, until the sauce is thick and sticky and the fish is deep brown and flakes easily.",
+  "Sprinkle with the rest of the black pepper and the spring onions and serve.",
+]
+
+[[recipe]]
+id = "01a23c20-8ead-7625-9d15-d463b0228c72"
+name = "Bo Luc Lac"
+serves = 4
+prep_minutes = 20
+cook_minutes = 10
+cuisine = "southeast-asian"
+courses = ["mains"]
+moods = ["savoury", "tangy"]
+also_known_as = ["shaking beef"]
+pairs_with = ["01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a18c12-05d7-74e6-b16d-95b0ded08ba3"]  # Coconut Rice, Vietnamese Spring Rolls
+ingredients = [
+  { id = "beef", amount = 600, unit = "g" },
+  { id = "garlic", amount = 5, unit = "clove" },
+  { id = "oyster-sauce", amount = 2, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "fish-sauce", amount = 1, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "butter", amount = 1, unit = "tbsp" },
+  { id = "watercress", amount = 100, unit = "g" },
+  { id = "cherry-tomatoes", amount = 150, unit = "g" },
+  { id = "lime", amount = 1, unit = "medium" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Cut the beef into 2.5 cm cubes. Mince the garlic.",
+  "Toss the beef with half the garlic, the oyster sauce, soy sauce, fish sauce, sugar and half the black pepper. Leave for 30 minutes.",
+  "Halve the cherry tomatoes and arrange them on a platter with the watercress. Cut the onion into wedges.",
+  "Squeeze the lime and mix the juice with the salt and the rest of the black pepper in a small dish for dipping.",
+  "Heat a wok or heavy frying pan over high heat until smoking. Add the oil, then the beef in one layer.",
+  "Leave the beef for 1 minute to sear, then shake the pan to turn the cubes.",
+  "Cook for 2 to 3 minutes more, shaking often, until browned outside and pink inside.",
+  "Add the onion, the rest of the garlic and the butter and shake for 30 seconds more.",
+  "Tip onto the watercress and serve with the lime pepper dip.",
+]
+
+[[recipe]]
+id = "01a23c20-8eae-726f-8b92-e3b09f39d832"
+name = "Bun Thit Nuong"
+serves = 4
+prep_minutes = 30
+cook_minutes = 15
+plan_ahead = { wait_minutes = 60, note = "marinate the pork" }
+cuisine = "southeast-asian"
+courses = ["mains", "salads"]
+moods = ["fresh-herby", "sweet-sour", "light"]
+also_known_as = ["grilled pork vermicelli bowl"]
+pairs_with = ["01a18c12-05d7-74e6-b16d-95b0ded08ba3", "01a23c27-3743-71a5-9d76-8c0253d70246"]  # Vietnamese Spring Rolls, Canh Chua
+ingredients = [
+  { id = "pork", amount = 600, unit = "g" },
+  { id = "shallot", amount = 2, unit = "medium" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "fish-sauce", amount = 5, unit = "tbsp" },
+  { id = "sugar", amount = 5, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "rice-vermicelli", amount = 300, unit = "g" },
+  { id = "water", amount = 2, unit = "l" },
+  { id = "lime", amount = 2, unit = "medium" },
+  { id = "birds-eye-chillies", amount = 1, unit = "piece" },
+  { id = "lettuce", amount = 1, unit = "small-head" },
+  { id = "cucumber", amount = 1, unit = "medium" },
+  { id = "carrot", amount = 1, unit = "medium" },
+  { id = "mint", amount = 1, unit = "bunch" },
+  { id = "peanuts", amount = 50, unit = "g" },
+]
+steps = [
+  "Slice the pork thinly. Mince the shallots and garlic.",
+  "Mix the pork with the shallots, half the garlic, a third of the fish sauce, a third of the sugar, the oil and the black pepper. Marinate for at least 1 hour.",
+  "For the dipping sauce, stir the rest of the sugar into a little warm water from the measured amount until dissolved.",
+  "Squeeze the limes and slice the thai chillies. Add them to the sauce with the rest of the fish sauce and garlic. Taste; it should be sweet, sour and salty in balance.",
+  "Bring the rest of the water to the boil and cook the rice vermicelli for 3 to 5 minutes, until tender. Drain, rinse under cold running water and drain well.",
+  "Shred the lettuce, cut the cucumber and carrot into thin matchsticks, pick the mint leaves and roughly chop the peanuts.",
+  "Grill the pork over high heat for 3 to 4 minutes a side, until charred at the edges and cooked through.",
+  "Divide the noodles between bowls with the lettuce, cucumber, carrot and mint.",
+  "Top with the pork and peanuts and pour over the dipping sauce at the table.",
+]
+
+[[recipe]]
+id = "01a23c21-a128-76e9-9623-42e14a94de0a"
+name = "Galbi Jjim"
+serves = 6
+prep_minutes = 30
+cook_minutes = 150
+plan_ahead = { wait_minutes = 60, note = "soak the ribs in cold water" }
+cuisine = "korean"
+courses = ["mains"]
+moods = ["sweet", "savoury", "comforting"]
+also_known_as = ["braised short ribs"]
+pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b6-76f0-b1d1-fa24c33911e9", "01a23c27-3741-7c75-8c1c-38be79cab59c"]  # Kongnamul Muchim, Gyeran Mari, Miyeok Guk
+ingredients = [
+  { id = "beef", amount = 1.5, unit = "kg" },
+  { id = "water", amount = 2.5, unit = "l" },
+  { id = "soy-sauce", amount = 120, unit = "ml" },
+  { id = "pear", amount = 1, unit = "medium" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 8, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "brown-sugar", amount = 3, unit = "tbsp" },
+  { id = "mirin", amount = 3, unit = "tbsp" },
+  { id = "sesame-oil", amount = 1, unit = "tbsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "radish", amount = 400, unit = "g" },
+  { id = "carrot", amount = 2, unit = "medium" },
+  { id = "chestnuts", amount = 12, unit = "piece" },
+  { id = "dates", amount = 6, unit = "piece" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "sesame-seeds", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Soak the beef short ribs in cold water from the measured amount for 1 hour, changing the water twice. Trim off excess fat.",
+  "Put the ribs in a large pot with more of the water to cover, boil for 5 minutes, then drain and rinse the ribs and the pot.",
+  "Peel and core the pear. Blend it with the onion, garlic and ginger to a smooth puree.",
+  "Mix the puree with the soy sauce, brown sugar, mirin, sesame oil and black pepper.",
+  "Return the ribs to the pot with the sauce and enough of the rest of the water to just cover. Bring to the boil, cover and simmer gently for 90 minutes.",
+  "Cut the radish and carrots into 4 cm chunks and round off the sharp edges so they don't break up. Peel the chestnuts.",
+  "Add the radish, carrots, chestnuts and dates. Simmer uncovered for 40 to 45 minutes, until the ribs are very tender and the sauce is reduced and glossy.",
+  "Spoon off any fat and taste the sauce.",
+  "Toast the sesame seeds and slice the spring onions. Scatter them over and serve.",
+]
+
+[[recipe]]
+id = "01a23c21-a129-70bf-9c51-a3102ddf07af"
+name = "Jeyuk Bokkeum"
+serves = 4
+prep_minutes = 15
+cook_minutes = 12
+plan_ahead = { wait_minutes = 60, note = "marinate the pork" }
+cuisine = "korean"
+courses = ["mains"]
+moods = ["spicy", "sweet", "savoury"]
+also_known_as = ["spicy korean pork stir-fry", "jeyuk"]
+pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b8-7ce9-be22-d87e34acc693", "01a18c12-05b6-76f0-b1d1-fa24c33911e9"]  # Kongnamul Muchim, Doenjang Jjigae, Gyeran Mari
+ingredients = [
+  { id = "pork", amount = 600, unit = "g" },
+  { id = "gochujang", amount = 3, unit = "tbsp" },
+  { id = "gochugaru", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 2, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tbsp" },
+  { id = "mirin", amount = 1, unit = "tbsp" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "sesame-oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "spring-onions", amount = 3, unit = "piece" },
+  { id = "sesame-seeds", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Slice the pork into thin strips about 3 mm thick.",
+  "Mince the garlic and grate the ginger.",
+  "Mix the gochujang, gochugaru, soy sauce, sugar, mirin, garlic, ginger and sesame oil.",
+  "Toss the pork in the sauce, cover and chill for at least 1 hour.",
+  "Slice the onion and cut the spring onions into 4 cm lengths.",
+  "Heat the oil in a large frying pan or wok over high heat. Add the pork in a single layer and cook for 3 minutes without moving it, so it browns.",
+  "Add the onion and stir-fry for 5 to 6 minutes, until the pork is cooked through and lightly charred and the onion is soft.",
+  "Add the spring onions and toss for 1 minute. Sprinkle with the sesame seeds and serve.",
+]
+
+[[recipe]]
+id = "01a23c21-a12a-7fe4-8ea9-2c9feb2b6388"
+name = "Budae Jjigae"
+serves = 4
+prep_minutes = 20
+cook_minutes = 20
+cuisine = "korean"
+courses = ["mains", "soups"]
+moods = ["spicy", "hearty", "comforting"]
+also_known_as = ["army stew"]
+pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b6-76f0-b1d1-fa24c33911e9"]  # Kongnamul Muchim, Gyeran Mari
+ingredients = [
+  { id = "chicken-stock", amount = 1.2, unit = "l" },
+  { id = "gochujang", amount = 2, unit = "tbsp" },
+  { id = "gochugaru", amount = 2, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "kimchi", amount = 250, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "sausages", amount = 4, unit = "piece" },
+  { id = "ham", amount = 200, unit = "g" },
+  { id = "tofu", amount = 200, unit = "g" },
+  { id = "baked-beans", amount = 150, unit = "g" },
+  { id = "ramen-noodles", amount = 1, unit = "piece" },
+  { id = "processed-cheese", amount = 2, unit = "slice" },
+  { id = "spring-onions", amount = 3, unit = "piece" },
+]
+steps = [
+  "Mince the garlic. Mix it with the gochujang, gochugaru, soy sauce and sugar into a paste.",
+  "Slice the sausages on the diagonal. Cut the ham into 1 cm slices and the tofu into thick slices.",
+  "Roughly chop the kimchi and slice the onion. Slice the spring onions.",
+  "Arrange the kimchi, onion, sausages, ham, tofu and baked beans in neat sections in a wide, shallow pot. Spoon the paste into the middle.",
+  "Pour in the chicken stock and bring to the boil over high heat.",
+  "Simmer for 8 minutes, until the sausages are hot through.",
+  "Add the ramen noodles and lay the processed cheese on top. Simmer for 3 to 4 minutes, until the noodles are just tender and the cheese has melted into the broth.",
+  "Taste the broth, scatter with the spring onions and serve at the table from the pot.",
+]
+
+[[recipe]]
+id = "01a23c21-a12b-7e4c-bc3d-e859fc91dc99"
+name = "Dakdoritang"
+serves = 4
+prep_minutes = 20
+cook_minutes = 50
+cuisine = "korean"
+courses = ["mains"]
+moods = ["spicy", "hearty", "comforting"]
+also_known_as = ["dakbokkeumtang", "spicy braised chicken"]
+pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b6-76f0-b1d1-fa24c33911e9"]  # Kongnamul Muchim, Gyeran Mari
+ingredients = [
+  { id = "chicken", amount = 1.2, unit = "kg" },
+  { id = "water", amount = 700, unit = "ml" },
+  { id = "gochujang", amount = 2, unit = "tbsp" },
+  { id = "gochugaru", amount = 3, unit = "tbsp" },
+  { id = "soy-sauce", amount = 4, unit = "tbsp" },
+  { id = "sugar", amount = 1.5, unit = "tbsp" },
+  { id = "garlic", amount = 6, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "potato", amount = 3, unit = "medium" },
+  { id = "carrot", amount = 1, unit = "large" },
+  { id = "onion", amount = 1, unit = "large" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "sesame-oil", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Put the chicken pieces in a pot with some of the water to cover, boil for 3 minutes, then drain and rinse.",
+  "Mince the garlic and grate the ginger.",
+  "Mix the gochujang, gochugaru, soy sauce, sugar, garlic, ginger and black pepper into a sauce.",
+  "Return the chicken to the pot with the sauce and the rest of the water. Bring to the boil, cover and simmer for 15 minutes.",
+  "Cut the potatoes and carrot into large chunks. Add them and simmer, partly covered, for 20 minutes, stirring now and then.",
+  "Cut the onion into wedges, slice the green chillies and cut the spring onions into 4 cm lengths.",
+  "Add the onion and green chillies and simmer uncovered for 8 to 10 minutes, until the potatoes are tender, the sauce has thickened and the chicken is cooked through.",
+  "Taste and add a splash of soy sauce if needed. Stir in the spring onions and sesame oil and serve.",
+]
+
+[[recipe]]
+id = "01a23c21-a12c-7fdf-8b49-dd29a7ce27c2"
+name = "Mongolian Beef"
+serves = 4
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "chinese"
+courses = ["mains"]
+moods = ["sweet", "savoury", "crispy"]
+pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Egg Fried Rice, Garlic Bok Choy
+ingredients = [
+  { id = "beef", amount = 500, unit = "g" },
+  { id = "cornflour", amount = 4, unit = "tbsp" },
+  { id = "oil", amount = 120, unit = "ml" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 80, unit = "ml" },
+  { id = "dark-soy-sauce", amount = 1, unit = "tsp" },
+  { id = "brown-sugar", amount = 60, unit = "g" },
+  { id = "water", amount = 80, unit = "ml" },
+  { id = "spring-onions", amount = 6, unit = "piece" },
+  { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Slice the beef thinly across the grain.",
+  "Toss the beef with the cornflour until every piece is coated.",
+  "Mince the garlic, grate the ginger and cut the spring onions into 5 cm lengths.",
+  "Heat the oil in a wok to 190°C, when a test strip of beef sizzles hard at once. Fry the beef in two batches for 2 minutes each, until crisp at the edges. Drain on a rack.",
+  "Pour all but a thin film of oil out of the wok. Over medium heat, fry the garlic, ginger and chilli flakes for 30 seconds, until fragrant.",
+  "Add the soy sauce, dark soy sauce, brown sugar and water and simmer for 2 to 3 minutes, until it thickens to a syrupy glaze.",
+  "Return the beef with the spring onions and toss for 1 minute, until the beef is glossy and the spring onions just wilt. Serve straight away.",
+]
+
+[[recipe]]
+id = "01a23c21-a12d-76d3-9047-0560ae8481ab"
+name = "Three-Cup Chicken"
+serves = 4
+prep_minutes = 15
+cook_minutes = 25
+cuisine = "chinese"
+courses = ["mains"]
+moods = ["savoury", "sweet"]
+also_known_as = ["san bei ji", "sanbeiji"]
+pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a18c0c-0c98-78ec-b4e3-bf80061baee4"]  # Egg Fried Rice, Garlic Bok Choy, Dry-Fried Green Beans
+ingredients = [
+  { id = "chicken", amount = 800, unit = "g" },
+  { id = "sesame-oil", amount = 3, unit = "tbsp" },
+  { id = "ginger", amount = 40, unit = "g" },
+  { id = "garlic", amount = 10, unit = "clove" },
+  { id = "birds-eye-chillies", amount = 2, unit = "piece" },
+  { id = "shaoxing-wine", amount = 80, unit = "ml" },
+  { id = "soy-sauce", amount = 3, unit = "tbsp" },
+  { id = "dark-soy-sauce", amount = 1, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tbsp" },
+  { id = "thai-basil", amount = 1, unit = "bunch" },
+]
+steps = [
+  "Cut the chicken into 4 cm pieces.",
+  "Slice the ginger into thin coins, peel the garlic, leaving it whole, and halve the thai chillies.",
+  "Heat the sesame oil in a clay pot or wok over medium heat. Fry the ginger for 2 to 3 minutes, until the edges curl and turn golden.",
+  "Add the garlic and chillies and fry for 1 minute.",
+  "Raise the heat, add the chicken and stir-fry for 5 minutes, until browned outside.",
+  "Add the shaoxing wine, soy sauce, dark soy sauce and sugar. Bring to the boil, cover and simmer for 8 minutes.",
+  "Uncover and cook over medium-high heat for 5 to 6 minutes, stirring, until the sauce is a sticky glaze and the chicken is cooked through.",
+  "Turn off the heat, add the thai basil leaves and toss until just wilted. Serve straight away.",
+]
+
+[[recipe]]
+id = "01a23c21-a12e-721e-99bd-731acbdeeee8"
+name = "Lion's Head Meatballs"
+serves = 4
+prep_minutes = 30
+cook_minutes = 50
+cuisine = "chinese"
+courses = ["mains"]
+moods = ["comforting", "savoury"]
+also_known_as = ["shizi tou"]
+pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Egg Fried Rice, Garlic Bok Choy
+ingredients = [
+  { id = "pork", amount = 600, unit = "g" },
+  { id = "spring-onions", amount = 3, unit = "piece" },
+  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "shaoxing-wine", amount = 2, unit = "tbsp" },
+  { id = "soy-sauce", amount = 3, unit = "tbsp" },
+  { id = "sesame-oil", amount = 1, unit = "tsp" },
+  { id = "white-pepper", amount = 0.25, unit = "tsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "cornflour", amount = 2, unit = "tbsp" },
+  { id = "water", amount = 80, unit = "ml" },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "chicken-stock", amount = 600, unit = "ml" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "chinese-cabbage", amount = 500, unit = "g" },
+]
+steps = [
+  "Cut the pork into chunks and pulse in a food processor until coarsely ground.",
+  "Mince the white parts of the spring onions and slice the green parts. Grate the ginger.",
+  "Add the white parts of the spring onions, the ginger, shaoxing wine, a third of the soy sauce, the sesame oil, white pepper, salt, egg and cornflour to the pork.",
+  "Stir in one direction, adding the water a splash at a time, for 3 to 4 minutes, until sticky and springy.",
+  "With wet hands, shape into large meatballs about the size of a tennis ball, slapping each from hand to hand to firm it.",
+  "Heat the oil in a casserole over medium heat and brown the meatballs gently for 6 to 8 minutes, turning carefully, until golden all over.",
+  "Cut the chinese cabbage into wide pieces and lay it around and over the meatballs.",
+  "Add the chicken stock, the rest of the soy sauce and the sugar. Bring to the boil, cover and simmer gently for 35 to 40 minutes, until the meatballs are cooked through and the chinese cabbage is silky.",
+  "Taste the broth, then serve the meatballs on the chinese cabbage with the broth, scattered with the green parts of the spring onions.",
+]
+
+[[recipe]]
+id = "01a23c21-a12f-7562-b68f-017c7516800a"
+name = "Salt and Pepper Squid"
+serves = 4
+prep_minutes = 20
+cook_minutes = 10
+cuisine = "chinese"
+courses = ["snacks-starters", "mains"]
+moods = ["crispy", "spicy", "savoury"]
+also_known_as = ["salt and pepper calamari"]
+pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a23c28-3e9c-7a90-ae15-f1d392ec132e"]  # Egg Fried Rice, Smashed Cucumber Salad
+ingredients = [
+  { id = "squid", amount = 500, unit = "g" },
+  { id = "cornflour", amount = 60, unit = "g" },
+  { id = "rice-flour", amount = 30, unit = "g" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "white-pepper", amount = 1, unit = "tsp" },
+  { id = "sichuan-peppercorns", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 750, unit = "ml" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "birds-eye-chillies", amount = 2, unit = "piece" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "lemon", amount = 1, unit = "medium" },
+]
+steps = [
+  "Clean the squid, cut the tubes open, score the inside in a fine criss-cross and cut into 4 cm pieces. Pat very dry.",
+  "Toast the sichuan peppercorns in a dry pan for 1 minute, until fragrant, then grind them with the salt and white pepper.",
+  "Mix half the seasoning with the cornflour and rice flour.",
+  "Mince the garlic and slice the thai chillies and spring onions. Cut the lemon into wedges.",
+  "Heat the oil in a wok or deep pan to 190°C, when a little of the flour mix sizzles at once.",
+  "Toss the squid in the flour mix to coat, shaking off the excess.",
+  "Fry the squid in small batches for 60 to 90 seconds, until pale golden and crisp. Don't overcook or it turns rubbery. Drain on a rack.",
+  "Pour off all but a little of the oil. Fry the garlic, chillies and spring onions over medium heat for 30 seconds.",
+  "Toss the squid back in with the rest of the seasoning for 20 seconds and serve straight away with the lemon wedges.",
+]
+
+[[recipe]]
+id = "01a23c21-a130-7753-9b32-2a864063c929"
+name = "Carne Asada"
+serves = 6
+prep_minutes = 15
+cook_minutes = 12
+plan_ahead = { wait_minutes = 120, note = "marinate the steak" }
+cuisine = "mexican-latin"
+courses = ["mains"]
+moods = ["smoky", "tangy", "savoury"]
+pairs_with = ["01a18c16-b1ba-71d5-a397-f131b301bc3c", "01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1dc-7661-b3c5-f26b7b54eaab", "01a18c16-b1da-75e9-9ce3-dc405ae494ae"]  # Pico de Gallo, Guacamole, Refried Beans, Mexican Rice
+ingredients = [
+  { id = "beef", amount = 1, unit = "kg" },
+  { id = "orange", amount = 1, unit = "medium" },
+  { id = "lime", amount = 3, unit = "medium" },
+  { id = "garlic", amount = 5, unit = "clove" },
+  { id = "jalapeno", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 4, unit = "tbsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "dried-oregano", amount = 1, unit = "tsp" },
+  { id = "soy-sauce", amount = 2, unit = "tbsp" },
+  { id = "olive-oil", amount = 4, unit = "tbsp" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "corn-tortillas", amount = 12, unit = "piece" },
+  { id = "onion", amount = 1, unit = "small" },
+]
+steps = [
+  "Squeeze the orange and limes. Mince the garlic and jalapeno and chop the coriander leaves.",
+  "Mix the juices, garlic, jalapeno, half the coriander leaves, the cumin powder, dried oregano, soy sauce, olive oil and salt.",
+  "Coat the beef in the marinade, cover and chill for 2 to 8 hours, turning once. Any longer and the citrus makes the meat mushy.",
+  "Heat a grill or griddle pan to very high. Lift the beef from the marinade and pat off the excess.",
+  "Grill for 4 to 5 minutes a side, until well charred outside and pink in the thickest part. Rest for 10 minutes.",
+  "Finely chop the onion.",
+  "Warm the corn tortillas on the grill for 30 seconds a side.",
+  "Slice the beef thinly across the grain and serve in the tortillas with the onion and the rest of the coriander leaves.",
+]
+
+[[recipe]]
+id = "01a23c21-a131-7d45-a7fb-7431fb9702b3"
+name = "Bistec a La Mexicana"
+serves = 4
+prep_minutes = 15
+cook_minutes = 25
+cuisine = "mexican-latin"
+courses = ["mains"]
+moods = ["savoury", "spicy"]
+pairs_with = ["01a18c16-b1da-75e9-9ce3-dc405ae494ae", "01a18c16-b1dc-7661-b3c5-f26b7b54eaab"]  # Mexican Rice, Refried Beans
+ingredients = [
+  { id = "beef", amount = 600, unit = "g" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "jalapeno", amount = 2, unit = "medium" },
+  { id = "tomato", amount = 4, unit = "medium" },
+  { id = "water", amount = 120, unit = "ml" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "corn-tortillas", amount = 8, unit = "piece" },
+]
+steps = [
+  "Cut the beef into 2 cm strips and season with the salt and black pepper.",
+  "Chop the onion and tomatoes, mince the garlic, and seed and chop the jalapenos. Chop the coriander leaves.",
+  "Heat the oil in a large frying pan over high heat. Brown the beef in two batches for 3 minutes each. Set aside.",
+  "Lower the heat to medium and cook the onion for 4 minutes, until soft.",
+  "Add the garlic and jalapenos and cook for 2 minutes.",
+  "Add the tomatoes and cook for 5 minutes, until they break down into a chunky sauce.",
+  "Return the beef with the water, cover and simmer for 10 minutes, until tender.",
+  "Taste for salt and stir in the coriander leaves.",
+  "Warm the corn tortillas in a dry pan for 30 seconds a side and serve with the beef.",
+]
+
+[[recipe]]
+id = "01a23c21-a132-7636-a7d4-0dd3e6ec47fa"
+name = "Carne Guisada"
+serves = 6
+prep_minutes = 20
+cook_minutes = 120
+cuisine = "mexican-latin"
+courses = ["mains"]
+moods = ["hearty", "comforting", "savoury"]
+pairs_with = ["01a18c16-b1da-75e9-9ce3-dc405ae494ae", "01a18c16-b1dc-7661-b3c5-f26b7b54eaab", "01a15175-3c25-7f40-bf4a-9042230e50c8"]  # Mexican Rice, Refried Beans, Guacamole
+ingredients = [
+  { id = "beef", amount = 1.2, unit = "kg" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "all-purpose-flour", amount = 3, unit = "tbsp" },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "large" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "jalapeno", amount = 1, unit = "medium" },
+  { id = "cumin-powder", amount = 2, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 2, unit = "tsp" },
+  { id = "dried-oregano", amount = 1, unit = "tsp" },
+  { id = "tomato-paste", amount = 2, unit = "tbsp" },
+  { id = "chicken-stock", amount = 750, unit = "ml" },
+  { id = "bay-leaves", amount = 1, unit = "leaf" },
+  { id = "flour-tortillas", amount = 12, unit = "piece" },
+]
+steps = [
+  "Cut the beef into 2.5 cm cubes. Season with the salt and black pepper and toss with the all-purpose flour.",
+  "Chop the onion, dice the bell pepper and mince the jalapeno and garlic.",
+  "Heat the oil in a heavy pot over medium-high heat. Brown the beef in batches for 6 to 8 minutes. Set aside.",
+  "Lower the heat and cook the onion, bell pepper and jalapeno for 6 minutes, until soft.",
+  "Add the garlic, cumin powder, red chilli powder, dried oregano and tomato paste and stir for 1 minute.",
+  "Pour in the chicken stock, scraping up the browned bits. Return the beef with the bay leaf.",
+  "Cover and simmer gently for 90 minutes to 2 hours, stirring now and then, until the beef is very tender and the gravy is thick.",
+  "Remove the bay leaf and taste for salt.",
+  "Warm the flour tortillas in a dry pan and serve the beef spooned into them.",
+]
+
+[[recipe]]
+id = "01a23c22-42c2-704c-9489-70f24363ee36"
+name = "Salisbury Steak"
+serves = 4
+prep_minutes = 20
+cook_minutes = 35
+cuisine = "american-british"
+courses = ["mains"]
+moods = ["comforting", "savoury", "hearty"]
+pairs_with = ["01a23b82-984b-72a6-80ef-9381954bc6d3", "01a23c29-6173-75f4-9a7d-8893db504cfb", "01a23c29-6172-7924-90b7-36f2dbc777f9"]  # Mashed Potatoes, Honey Glazed Carrots, Creamed Spinach
+ingredients = [
+  { id = "beef-mince", amount = 600, unit = "g" },
+  { id = "breadcrumbs", amount = 40, unit = "g" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "ketchup", amount = 2, unit = "tbsp" },
+  { id = "worcestershire-sauce", amount = 1, unit = "tbsp" },
+  { id = "mustard-powder", amount = 0.5, unit = "tsp" },
+  { id = "onion", amount = 1, unit = "large" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "butter", amount = 2, unit = "tbsp" },
+  { id = "mushroom", amount = 250, unit = "g" },
+  { id = "all-purpose-flour", amount = 2, unit = "tbsp" },
+  { id = "chicken-stock", amount = 500, unit = "ml" },
+  { id = "thyme", amount = 2, unit = "sprig" },
+]
+steps = [
+  "Grate half the onion and thinly slice the other half. Slice the mushrooms.",
+  "Mix the beef mince, breadcrumbs, egg, ketchup, half the Worcestershire sauce, the mustard powder, grated onion, salt and black pepper until just combined.",
+  "Shape into four oval patties about 2 cm thick.",
+  "Heat the oil in a large frying pan over medium-high heat. Brown the patties for 3 to 4 minutes a side. Set aside; they finish cooking in the gravy.",
+  "Melt the butter in the pan and cook the sliced onion and mushrooms over medium heat for 8 minutes, until golden.",
+  "Sprinkle in the all-purpose flour and stir for 1 minute.",
+  "Whisk in the chicken stock a little at a time with the rest of the Worcestershire sauce. Add the thyme and simmer, stirring, until thickened.",
+  "Return the patties, cover and simmer for 12 to 15 minutes, spooning the gravy over now and then, until cooked through with no pink in the centre.",
+  "Taste the gravy for salt and serve hot with plenty of it.",
+]
+
+[[recipe]]
+id = "01a23c22-42c3-75f4-b41d-877f1b346d24"
+name = "Chicken-Fried Steak"
+serves = 4
+prep_minutes = 20
+cook_minutes = 25
+cuisine = "american-british"
+courses = ["mains"]
+moods = ["crispy", "comforting", "hearty"]
+also_known_as = ["country-fried steak"]
+pairs_with = ["01a23b82-984b-72a6-80ef-9381954bc6d3", "01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a18c1e-2c54-7f46-8356-de32c07c1a16"]  # Mashed Potatoes, Coleslaw, Cornbread
+ingredients = [
+  { id = "beef", amount = 600, unit = "g" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "black-pepper", amount = 1.5, unit = "tsp" },
+  { id = "all-purpose-flour", amount = 200, unit = "g" },
+  { id = "garlic-powder", amount = 1, unit = "tsp" },
+  { id = "paprika", amount = 1, unit = "tsp" },
+  { id = "buttermilk", amount = 250, unit = "ml" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "oil", amount = 250, unit = "ml" },
+  { id = "butter", amount = 2, unit = "tbsp" },
+  { id = "milk", amount = 500, unit = "ml" },
+]
+steps = [
+  "Cut the beef into four portions and pound each between sheets of baking parchment to 6 mm thick.",
+  "Season the beef with half the salt and a little of the black pepper.",
+  "Mix the all-purpose flour, garlic powder, paprika and a little black pepper on a plate, keeping back a little flour for the gravy.",
+  "Whisk the buttermilk and egg in a shallow dish.",
+  "Dredge each steak in the flour, dip it in the buttermilk, then press it firmly into the flour again so it is thickly coated.",
+  "Heat the oil, about 1 cm deep, in a large heavy frying pan to 175°C, when a little flour sprinkled in sizzles at once.",
+  "Fry the steaks for 3 to 4 minutes a side, until deep golden and crisp. Drain on a rack in a low oven.",
+  "Pour off all but a thin layer of the oil, add the butter and whisk in the kept flour. Cook for 1 minute.",
+  "Whisk in the milk a little at a time and simmer for 4 to 5 minutes, until thick. Season with the rest of the salt and plenty of black pepper, then taste.",
+  "Serve the steaks with the gravy poured over.",
+]
+
+[[recipe]]
+id = "01a23c22-42c4-74fd-9d7b-b94accd4ce3c"
+name = "Oven Pulled Pork"
+serves = 8
+prep_minutes = 20
+cook_minutes = 300
+plan_ahead = { wait_minutes = 240, note = "dry-rub the pork" }
+cuisine = "american-british"
+courses = ["mains"]
+moods = ["smoky", "sweet", "hearty"]
+also_known_as = ["pulled pork"]
+pairs_with = ["01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a18c1e-2c54-7f46-8356-de32c07c1a16", "01a23c28-3e9b-7b25-bec2-0aed5d6e6e50"]  # Coleslaw, Cornbread, Macaroni Salad
+ingredients = [
+  { id = "pork", amount = 2, unit = "kg" },
+  { id = "brown-sugar", amount = 3, unit = "tbsp" },
+  { id = "smoked-paprika", amount = 2, unit = "tbsp" },
+  { id = "salt", amount = 1, unit = "tbsp" },
+  { id = "black-pepper", amount = 2, unit = "tsp" },
+  { id = "garlic-powder", amount = 2, unit = "tsp" },
+  { id = "onion-powder", amount = 2, unit = "tsp" },
+  { id = "mustard-powder", amount = 1, unit = "tsp" },
+  { id = "apple-cider-vinegar", amount = 120, unit = "ml" },
+  { id = "water", amount = 120, unit = "ml" },
+  { id = "ketchup", amount = 250, unit = "ml" },
+  { id = "worcestershire-sauce", amount = 1, unit = "tbsp" },
+  { id = "burger-buns", amount = 8, unit = "piece" },
+]
+steps = [
+  "Mix the brown sugar, smoked paprika, salt, black pepper, garlic powder, onion powder and mustard powder. Keep back a small spoonful of the rub.",
+  "Massage the rest of the rub all over the pork. Chill uncovered for at least 4 hours.",
+  "Heat the oven to 150°C.",
+  "Set the pork fat side up in a heavy lidded casserole and pour half the apple cider vinegar and the water around it.",
+  "Cover and roast for 4.5 to 5 hours, until a fork twists in the pork with no resistance. Uncover for the last 30 minutes to darken the crust.",
+  "Meanwhile, simmer the ketchup, the rest of the vinegar, the Worcestershire sauce and the kept rub for 10 minutes, until slightly thickened.",
+  "Rest the pork for 20 minutes, then shred it with two forks, discarding any large pieces of fat.",
+  "Toss the pork with some of the pan juices and half the sauce. Taste for salt.",
+  "Split the burger buns, pile in the pork and serve with the rest of the sauce.",
+]
+
+[[recipe]]
+id = "01a23c22-42c5-7c61-9701-3919df2c515d"
+name = "Chicken and Dumplings"
+serves = 6
+prep_minutes = 25
+cook_minutes = 60
+cuisine = "american-british"
+courses = ["mains", "soups"]
+moods = ["comforting", "hearty", "creamy"]
+pairs_with = ["01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a23c29-6173-75f4-9a7d-8893db504cfb"]  # Coleslaw, Honey Glazed Carrots
+ingredients = [
+  { id = "butter", amount = 6, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "large" },
+  { id = "carrot", amount = 2, unit = "medium" },
+  { id = "celery", amount = 2, unit = "piece" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "all-purpose-flour", amount = 300, unit = "g" },
+  { id = "chicken-stock", amount = 1.5, unit = "l" },
+  { id = "chicken", amount = 900, unit = "g" },
+  { id = "thyme", amount = 3, unit = "sprig" },
+  { id = "bay-leaves", amount = 1, unit = "leaf" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "baking-powder", amount = 2, unit = "tsp" },
+  { id = "buttermilk", amount = 250, unit = "ml" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+  { id = "cream", amount = 120, unit = "ml" },
+]
+steps = [
+  "Dice the onion, carrots and celery. Crush the garlic and chop the parsley.",
+  "Melt half the butter in a large pot over medium heat and cook the onion, carrots and celery for 8 minutes, until soft.",
+  "Add the garlic and cook for 1 minute, until fragrant.",
+  "Sprinkle in a fifth of the all-purpose flour and stir for 2 minutes. Stir in the chicken stock a little at a time.",
+  "Add the chicken, thyme, bay leaf, half the salt and the black pepper. Cover and simmer for 25 minutes, until the chicken is cooked through.",
+  "Lift out the chicken, shred it and return it to the pot. Stir in the cream and taste for salt.",
+  "For the dumplings, mix the rest of the flour, the baking powder, the rest of the salt and the parsley.",
+  "Melt the rest of the butter and stir it in, then stir in the buttermilk until just combined into a soft, sticky dough.",
+  "Bring the stew to a gentle simmer and drop in heaped spoonfuls of the dough, spaced apart.",
+  "Cover tightly and simmer for 15 minutes without lifting the lid, until the dumplings are puffed and fluffy, not doughy, in the centre.",
+  "Remove the thyme stems and bay leaf and serve in bowls.",
+]
