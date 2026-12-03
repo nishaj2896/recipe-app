@@ -36,6 +36,7 @@ describe("the per-recipe cache", () => {
     allergens: [],
     ingredient_ids: [],
     image: null,
+    plan_ahead: null,
   });
 
   test("asks only for what it doesn't know yet, in order and once each", () => {

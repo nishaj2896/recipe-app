@@ -11,7 +11,7 @@ The cookbook lists every saved recipe with its photo, name and time. Today it se
 
 ## Decision
 
-1. **`GET /api/v1/recipes/cards?ids=…` returns many saved recipes in one request.** It answers `{"results": [...]}`, each result the same summary a pairing has (`PairCard`): id, name, total time, courses, diet, Jain flag, allergens, ingredient ids and photo. That is what a cookbook row shows, plus what the device needs to warn about its food rules, as with pairings (ADR-0012 rule 8).
+1. **`GET /api/v1/recipes/cards?ids=…` returns many saved recipes in one request.** It answers `{"results": [...]}`, each result the same summary a pairing has (`PairCard`): id, name, total time, courses, diet, Jain flag, allergens, ingredient ids, photo and the plan-ahead wait (ADR-0009), so a list can tell a quick dish from one that soaks or chills first. That is what a cookbook row shows, plus what the device needs to warn about its food rules, as with pairings (ADR-0012 rule 8).
 2. **Up to 50 ids a request,** with `ids` repeated, one per recipe. More than 50, none, or one that isn't a UUID is a 422. A cookbook with more saves asks in pages of 50, in the order it lists them. Fifty ids fit easily in a URL (about 2 KB), and one page is one database query.
 3. **Results come back in the order asked.** An id with no recipe is left out, and so is a repeat. The app keeps a missing id saved and shows it as "not available right now", because a recipe can be back after the next sync (ADR-0006 rule 5, as for a 404 today).
 4. **GET, cacheable for five minutes** (`Cache-Control: public, max-age=300`), like recipe search: recipes change only with a sync. It reads, so it is a GET; a POST would need its own rules for caching and retries.

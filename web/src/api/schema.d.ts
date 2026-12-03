@@ -389,6 +389,8 @@ export interface components {
       jain: boolean;
       /** Name */
       name: string;
+      /** @description A wait the total time leaves out, so a list can tell a quick dish from one that soaks or chills first. */
+      plan_ahead: components["schemas"]["PlanAhead"] | null;
       /** Total Minutes */
       total_minutes: number;
     };

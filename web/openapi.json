@@ -388,6 +388,17 @@
             "title": "Name",
             "type": "string"
           },
+          "plan_ahead": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanAhead"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A wait the total time leaves out, so a list can tell a quick dish from one that soaks or chills first."
+          },
           "total_minutes": {
             "title": "Total Minutes",
             "type": "integer"
@@ -402,7 +413,8 @@
           "jain",
           "allergens",
           "ingredient_ids",
-          "image"
+          "image",
+          "plan_ahead"
         ],
         "title": "PairCard",
         "type": "object"
