@@ -1,7 +1,7 @@
 from dataclasses import replace
 from uuid import UUID
 
-from recipe_app.api.presenters import _scored_card, recipe_detail
+from recipe_app.api.presenters import _scored_card, recipe_detail, recipe_summaries
 from recipe_app.domain.catalog import parse_catalog
 from recipe_app.domain.content import Amount, RecipeContent, RecipeWithContent
 from recipe_app.domain.matching import ScoredMatch
@@ -97,6 +97,27 @@ def test_the_plan_ahead_wait_is_on_the_detail() -> None:
 
     assert detail.plan_ahead is not None
     assert (detail.plan_ahead.wait_minutes, detail.plan_ahead.note) == (
+        480,
+        "soak overnight",
+    )
+    assert plain.plan_ahead is None
+
+
+def test_the_plan_ahead_wait_is_on_the_summary_and_pairing() -> None:
+    waits = build_recipe(
+        id=UUID(int=4),
+        name="Soaked potatoes",
+        prep_minutes=5,
+        cook_minutes=20,
+        ingredient_ids=["potato"],
+        catalog=CATALOG,
+        plan_ahead={"wait_minutes": 480, "note": "soak overnight"},
+    )
+
+    soaked, plain = recipe_summaries([waits, RECIPE]).results
+
+    assert soaked.plan_ahead is not None
+    assert (soaked.plan_ahead.wait_minutes, soaked.plan_ahead.note) == (
         480,
         "soak overnight",
     )

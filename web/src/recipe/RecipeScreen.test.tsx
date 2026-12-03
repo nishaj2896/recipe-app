@@ -169,6 +169,7 @@ function withCashewsAndPairs() {
     allergens: [],
     ingredient_ids: ["flour"],
     image: null,
+    plan_ahead: null,
     ...extra,
   });
   stubApi(undefined, (card) => ({

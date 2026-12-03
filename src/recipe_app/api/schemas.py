@@ -241,6 +241,10 @@ class PairCard(BaseModel):
         "food rules avoid."
     )
     image: RecipeImage | None
+    plan_ahead: PlanAhead | None = Field(
+        description="A wait the total time leaves out, so a list can tell a "
+        "quick dish from one that soaks or chills first."
+    )
 
 
 class RecipeDetail(BaseModel):
