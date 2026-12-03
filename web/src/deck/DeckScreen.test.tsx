@@ -76,6 +76,8 @@ test("the search sends the pantry, the staples you're out of, and what you've sk
     weather: [],
     cursor: null,
   });
+  expect(api.searches[0]).not.toHaveProperty("high_protein");
+  expect(api.searches[0]).not.toHaveProperty("high_fibre");
 });
 
 test("a card shows the match, what you have, and the one thing you're missing", async () => {
@@ -603,4 +605,16 @@ test("a save is kept even if the user leaves before the card has flown off", asy
   expect(
     await screen.findByRole("heading", { name: "Your cookbook" }),
   ).toBeInTheDocument();
+});
+
+test("the badge food rules are sent, and the rules chip names them", async () => {
+  useDevice.setState({ highProteinOnly: true, highFibreOnly: true });
+  const { api } = await openDeck();
+
+  expect(api.searches[0]).toMatchObject({ high_protein: true, high_fibre: true });
+  expect(
+    screen.getByRole("link", {
+      name: "Your food rules: Any diet · High protein · High fibre",
+    }),
+  ).toHaveAttribute("href", "/food-rules");
 });

@@ -2,7 +2,13 @@ import type { components } from "../api/schema";
 import { timeLimits } from "../rules/labels";
 import { type DeviceData, MAX_HIDDEN, type MoodPicks } from "../store/device";
 
-export type SearchRequest = components["schemas"]["SearchRequest"];
+export type FullSearchRequest = components["schemas"]["SearchRequest"];
+/**
+ * The badge food rules are left out when off (recipe-app ADR-0020 rule 7),
+ * so they are optional here though the API gives them defaults.
+ */
+export type SearchRequest = Omit<FullSearchRequest, "high_protein" | "high_fibre"> &
+  Partial<Pick<FullSearchRequest, "high_protein" | "high_fibre">>;
 
 /** Cards in one deck: the most the API deals at once. */
 export const DECK_SIZE = 20;
@@ -57,6 +63,8 @@ export function searchFor(
     | "jain"
     | "avoidAllergens"
     | "avoidIngredients"
+    | "highProteinOnly"
+    | "highFibreOnly"
   >,
   mood: MoodPicks,
   staples: ReadonlySet<string> = new Set(),
@@ -74,6 +82,11 @@ export function searchFor(
     jain: device.jain,
     avoid_allergens: device.avoidAllergens,
     avoid_ingredient_ids: device.avoidIngredients.slice(-MAX_AVOIDED_INGREDIENTS),
+    // The badge food rules (ADR-0020 rule 7).
+    // Sent only when on, so a request with both off is the same as before the
+    // filters existed and works against an API that doesn't know them yet.
+    ...(device.highProteinOnly ? { high_protein: true } : {}),
+    ...(device.highFibreOnly ? { high_fibre: true } : {}),
     // The mood screen (rule 5).
     ...timeLimits(mood.time),
     courses: mood.courses,

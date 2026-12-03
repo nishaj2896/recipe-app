@@ -13,6 +13,7 @@ from recipe_app.domain.matching import (
     ScoredMatch,
     match_recipe,
 )
+from recipe_app.domain.nutrition_facts import Badge
 from recipe_app.domain.recipe import Recipe
 from recipe_app.domain.tags import Allergen, Course, Mood, Weather
 
@@ -36,6 +37,9 @@ class SearchFilters:
     courses: frozenset[Course] = field(default_factory=frozenset)
     moods: frozenset[Mood] = field(default_factory=frozenset)
     weather: frozenset[Weather] = field(default_factory=frozenset)
+    # Only recipes that earn the badge (ADR-0020 rule 7).
+    high_protein: bool = False
+    high_fibre: bool = False
 
     @property
     def ranks_by_fit(self) -> bool:
@@ -121,4 +125,11 @@ def passes_filters(recipe: Recipe, filters: SearchFilters) -> bool:
         or any(item.id in filters.avoid_ingredient_ids for item in recipe.ingredients)
         or (filters.courses and filters.courses.isdisjoint(tags.courses))
         or (filters.moods and filters.moods.isdisjoint(tags.moods))
+        or (filters.high_protein and not _earns(recipe, Badge.HIGH_PROTEIN))
+        or (filters.high_fibre and not _earns(recipe, Badge.HIGH_FIBRE))
     )
+
+
+def _earns(recipe: Recipe, badge: Badge) -> bool:
+    """A recipe with no nutrition yet earns no badge, so a badge filter drops it."""
+    return recipe.nutrition is not None and badge in recipe.nutrition.badges

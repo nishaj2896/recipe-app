@@ -5,9 +5,32 @@ import { BackArrow } from "../app/BackArrow";
 import { useLeave } from "../app/leave";
 import { MAX_AVOIDED_INGREDIENTS } from "../deck/searchRequest";
 import { searchIngredients } from "../pantry/search";
-import { type Allergen, useDevice } from "../store/device";
+import { type Allergen, type NutritionPrefs, useDevice } from "../store/device";
 import styles from "./Choices.module.css";
 import { ALLERGENS, DIET_CHOICES, dietChoice, fromDietChoice, keysOf } from "./labels";
+
+/** The nutrition choices (ADR-0020 rules 7 and 8), in screen order. */
+const NUTRITION_CHOICES: readonly {
+  key: keyof NutritionPrefs;
+  label: string;
+  hint: string;
+}[] = [
+  {
+    key: "highProteinOnly",
+    label: "High protein only",
+    hint: "Only recipes with the High protein badge.",
+  },
+  {
+    key: "highFibreOnly",
+    label: "High fibre only",
+    hint: "Only recipes with the High fibre badge.",
+  },
+  {
+    key: "showCalories",
+    label: "Show calories",
+    hint: "On cards and recipes. Protein, fibre and the rest always show.",
+  },
+];
 
 /**
  * The food rules (ADR-0012 rules 4 and 12): a diet, allergies and any other
@@ -22,14 +45,18 @@ export function FoodRulesScreen() {
 
 function FoodRulesForm() {
   const stored = useDevice.getState();
-  const { setFoodRules, markFoodRulesSeen, setShowCalories } = stored;
+  const { setFoodRules, markFoodRulesSeen, setNutritionPrefs } = stored;
   const firstTime = !stored.foodRulesSeen;
   const leave = useLeave();
   const ingredients = useIngredients();
   const [diet, setDiet] = useState(dietChoice(stored.diet, stored.jain));
   const [allergens, setAllergens] = useState<readonly Allergen[]>(stored.avoidAllergens);
   const [avoided, setAvoided] = useState<readonly string[]>(stored.avoidIngredients);
-  const [showCalories, setCalories] = useState(stored.showCalories);
+  const [nutrition, setNutrition] = useState<NutritionPrefs>({
+    showCalories: stored.showCalories,
+    highProteinOnly: stored.highProteinOnly,
+    highFibreOnly: stored.highFibreOnly,
+  });
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState("");
 
@@ -60,7 +87,7 @@ function FoodRulesForm() {
       avoidAllergens: [...allergens],
       avoidIngredients: avoided.slice(-MAX_AVOIDED_INGREDIENTS),
     });
-    setShowCalories(showCalories);
+    setNutritionPrefs(nutrition);
     leave();
   }
 
@@ -220,23 +247,24 @@ function FoodRulesForm() {
         <fieldset className={styles.section}>
           <legend className={styles.heading}>Nutrition</legend>
           <div className={styles.rows}>
-            <label className={styles.row}>
-              <input
-                type="checkbox"
-                className={styles.input}
-                checked={showCalories}
-                onChange={(event) => {
-                  setCalories(event.target.checked);
-                }}
-              />
-              <span className={styles.rowText}>
-                <span className={styles.rowLabel}>Show calories</span>
-                <span className={styles.rowHint}>
-                  On cards and recipes. Protein, fibre and the rest always show.
+            {NUTRITION_CHOICES.map((choice) => (
+              <label key={choice.key} className={styles.row}>
+                <input
+                  type="checkbox"
+                  className={styles.input}
+                  checked={nutrition[choice.key]}
+                  onChange={(event) => {
+                    const checked = event.target.checked;
+                    setNutrition((now) => ({ ...now, [choice.key]: checked }));
+                  }}
+                />
+                <span className={styles.rowText}>
+                  <span className={styles.rowLabel}>{choice.label}</span>
+                  <span className={styles.rowHint}>{choice.hint}</span>
                 </span>
-              </span>
-              <span className={styles.dot} aria-hidden="true" />
-            </label>
+                <span className={styles.dot} aria-hidden="true" />
+              </label>
+            ))}
           </div>
         </fieldset>
       </div>

@@ -10,8 +10,9 @@ import {
 } from "./labels";
 
 /**
- * The food rules chip on the deck, such as "Veg · No peanuts" or
- * "Jain · Avoiding 3". `ingredientName` names an avoided ingredient.
+ * The food rules chip on the deck, such as "Veg · No peanuts", "Jain ·
+ * Avoiding 3" or "Any diet · High protein". `ingredientName` names an
+ * avoided ingredient.
  */
 export function foodRulesSummary(
   rules: {
@@ -19,11 +20,17 @@ export function foodRulesSummary(
     jain: boolean;
     avoidAllergens: readonly Allergen[];
     avoidIngredients: readonly string[];
+    highProteinOnly?: boolean;
+    highFibreOnly?: boolean;
   },
   ingredientName: (id: string) => string | undefined,
 ): string {
   const choice = dietChoice(rules.diet, rules.jain);
-  const diet = DIET_CHOICES.find((item) => item.id === choice)?.short ?? "Any diet";
+  const diet = [
+    DIET_CHOICES.find((item) => item.id === choice)?.short ?? "Any diet",
+    ...(rules.highProteinOnly ? ["High protein"] : []),
+    ...(rules.highFibreOnly ? ["High fibre"] : []),
+  ].join(" · ");
   const avoided = [
     ...rules.avoidAllergens.map((allergen) => ALLERGENS[allergen]),
     ...rules.avoidIngredients.map((id) => ingredientName(id) ?? id),

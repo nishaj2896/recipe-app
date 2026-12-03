@@ -1,10 +1,12 @@
 from collections.abc import Sequence
+from dataclasses import replace
 from uuid import UUID
 
 import pytest
 
 from recipe_app.domain.catalog import Diet, parse_catalog
 from recipe_app.domain.matching import resolve_pantry
+from recipe_app.domain.nutrition_facts import Badge, NutritionFacts
 from recipe_app.domain.ranking import Ranking, SearchFilters, rank
 from recipe_app.domain.recipe import Recipe, build_recipe
 from recipe_app.domain.tags import Allergen, Course, Mood, Weather
@@ -201,6 +203,38 @@ def test_an_avoided_ingredient_counts_even_as_an_assumed_staple() -> None:
 
     assert scored_ids(ranking) == []
     assert all_staples_ids(ranking) == []
+
+
+def _with_badges(number: int, *badges: Badge) -> Recipe:
+    facts = NutritionFacts(
+        kcal=400,
+        protein_g=25,
+        carbs_g=40,
+        fat_g=10,
+        fibre_g=9,
+        sugar_g=3,
+        badges=badges,
+    )
+    return replace(recipe(number, ["potato"]), nutrition=facts)
+
+
+def test_badge_filters_keep_only_recipes_that_earn_the_badge() -> None:
+    """ADR-0020 rule 7; "Source of" badges don't count, and nor does a recipe
+    with no nutrition yet."""
+    recipes = [
+        _with_badges(1, Badge.HIGH_PROTEIN, Badge.HIGH_FIBRE),
+        _with_badges(2, Badge.HIGH_PROTEIN, Badge.SOURCE_OF_FIBRE),
+        _with_badges(3, Badge.SOURCE_OF_PROTEIN, Badge.HIGH_FIBRE),
+        recipe(4, ["potato"]),
+    ]
+
+    def kept(**on: bool) -> list[int]:
+        return scored_ids(ranked(recipes, filters=SearchFilters(**on)))  # type: ignore[arg-type]
+
+    assert kept() == [1, 2, 3, 4]
+    assert kept(high_protein=True) == [1, 2]
+    assert kept(high_fibre=True) == [1, 3]
+    assert kept(high_protein=True, high_fibre=True) == [1]
 
 
 def test_courses_and_moods_keep_recipes_with_any_of_them() -> None:

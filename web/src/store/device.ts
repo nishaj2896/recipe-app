@@ -67,7 +67,17 @@ export interface DeviceData {
    * hides calories only: protein, fibre, the rest and the badges stay.
    */
   showCalories: boolean;
+  /** Whether the deck deals only recipes with the High protein badge (ADR-0020 rule 7). */
+  highProteinOnly: boolean;
+  /** Whether the deck deals only recipes with the High fibre badge. */
+  highFibreOnly: boolean;
 }
+
+/** The nutrition choices on the food rules screen, saved together. */
+export type NutritionPrefs = Pick<
+  DeviceData,
+  "showCalories" | "highProteinOnly" | "highFibreOnly"
+>;
 
 /**
  * Where reading the saved data has got to. Until it is "ready" nothing is
@@ -105,13 +115,13 @@ interface DeviceActions {
   markSwipeHintSeen: () => void;
   markVoiceNoticeSeen: () => void;
   dismissInstallNudge: () => void;
-  setShowCalories: (show: boolean) => void;
+  setNutritionPrefs: (prefs: NutritionPrefs) => void;
 }
 
 export type DeviceState = DeviceData & DeviceActions & { hydration: Hydration };
 
 export const DEVICE_STORE_NAME = "device";
-export const DEVICE_STORE_VERSION = 7;
+export const DEVICE_STORE_VERSION = 8;
 /** The most hidden ids the search API accepts (ADR-0006 rule 5). */
 export const MAX_HIDDEN = 200;
 
@@ -132,6 +142,8 @@ export const emptyDevice: DeviceData = {
   voiceNoticeSeen: false,
   installNudgeDismissed: false,
   showCalories: true,
+  highProteinOnly: false,
+  highFibreOnly: false,
 };
 
 /** Moves an id to the end of a list, so the list stays oldest first. */
@@ -149,8 +161,12 @@ const without = (list: readonly string[], id: string) =>
  */
 export function migrateDevice(stored: unknown, version: number): DeviceData {
   if (version === DEVICE_STORE_VERSION) return stored as DeviceData;
+  // v7 had no badge filters: every recipe is dealt, as before.
+  if (version === 7)
+    return { ...(stored as DeviceData), highProteinOnly: false, highFibreOnly: false };
   // v6 had no nutrition: calories show until the user turns them off.
-  if (version === 6) return { ...(stored as DeviceData), showCalories: true };
+  if (version === 6)
+    return migrateDevice({ ...(stored as DeviceData), showCalories: true }, 7);
   // v5 had a time limit in minutes and no food rules. 15 and 30 keep their
   // value, 45 and 60 become "1 hr" (ADR-0012 rule 12). The food rules screen
   // is new to everyone, so it opens once.
@@ -166,6 +182,8 @@ export function migrateDevice(stored: unknown, version: number): DeviceData {
       foodRulesSeen: false,
       mood: { ...noMood, time: timeFromMinutes(maxTotalMinutes) },
       showCalories: true,
+      highProteinOnly: false,
+      highFibreOnly: false,
     };
   }
   // v4 had no install nudge.
@@ -349,8 +367,8 @@ export const useDevice = create<DeviceState>()(
       dismissInstallNudge: () => {
         set({ installNudgeDismissed: true });
       },
-      setShowCalories: (show) => {
-        set({ showCalories: show });
+      setNutritionPrefs: ({ showCalories, highProteinOnly, highFibreOnly }) => {
+        set({ showCalories, highProteinOnly, highFibreOnly });
       },
     }),
     {
@@ -379,6 +397,8 @@ export const useDevice = create<DeviceState>()(
         voiceNoticeSeen,
         installNudgeDismissed,
         showCalories,
+        highProteinOnly,
+        highFibreOnly,
       }): DeviceData => ({
         pantry,
         outOfStaples,
@@ -394,6 +414,8 @@ export const useDevice = create<DeviceState>()(
         voiceNoticeSeen,
         installNudgeDismissed,
         showCalories,
+        highProteinOnly,
+        highFibreOnly,
       }),
       migrate: migrateDevice,
       onRehydrateStorage: () => (_state, error) => {

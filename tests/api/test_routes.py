@@ -387,3 +387,19 @@ async def test_trailing_slash_is_not_redirected(client: AsyncClient) -> None:
 
     assert response.status_code == 404
     assert "location" not in response.headers
+
+
+async def test_badge_filters_deal_only_recipes_with_the_badge(
+    client: AsyncClient,
+) -> None:
+    """ADR-0020 rule 7: the High protein and High fibre food rules."""
+    pantry = ["chicken", "egg", "paneer", "chickpeas", "kidney-beans", "rice", "potato"]
+    for flag, badge in (("high_protein", "high-protein"), ("high_fibre", "high-fibre")):
+        response = await client.post(
+            SEARCH, json={"ingredient_ids": pantry, flag: True}
+        )
+
+        assert response.status_code == 200
+        cards = response.json()["results"]
+        assert cards
+        assert all(badge in card["nutrition"]["badges"] for card in cards)

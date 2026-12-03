@@ -97,6 +97,8 @@ export function DeckScreen() {
   const jain = useDevice((state) => state.jain);
   const avoidAllergens = useDevice((state) => state.avoidAllergens);
   const avoidIngredients = useDevice((state) => state.avoidIngredients);
+  const highProteinOnly = useDevice((state) => state.highProteinOnly);
+  const highFibreOnly = useDevice((state) => state.highFibreOnly);
   const swipeHintSeen = useDevice((state) => state.swipeHintSeen);
   const {
     saveRecipe,
@@ -305,8 +307,9 @@ export function DeckScreen() {
     wider !== null && firstPage !== undefined && firstPage.results.length < SHORT_DECK;
 
   const names = new Map((ingredients.data ?? []).map((item) => [item.id, item.name]));
-  const rules = foodRulesSummary({ diet, jain, avoidAllergens, avoidIngredients }, (id) =>
-    names.get(id),
+  const rules = foodRulesSummary(
+    { diet, jain, avoidAllergens, avoidIngredients, highProteinOnly, highFibreOnly },
+    (id) => names.get(id),
   );
   const picks = moodSummary(mood);
   const weatherBadge =

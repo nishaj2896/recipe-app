@@ -150,12 +150,29 @@ def test_omitted_diet_fingerprints_as_non_veg() -> None:
                 ("courses", (Course.MAINS,)),
                 ("moods", (Mood.SPICY,)),
                 ("weather", (Weather.WARMING,)),
+                ("high_protein", True),
+                ("high_fibre", True),
             )
         ),
     ],
 )
 def test_fingerprint_changes_with_each_filter(changed: str) -> None:
     assert changed != REQ
+
+
+def test_badge_filters_left_off_keep_an_older_fingerprint() -> None:
+    """A cursor issued before the badge filters (ADR-0020) still matches."""
+    assert (
+        request_fingerprint(
+            diet=Diet.VEGETARIAN,
+            max_total_minutes=30,
+            ingredient_ids=("potato", "peas"),
+            excluded_staples=("turmeric",),
+            high_protein=False,
+            high_fibre=False,
+        )
+        == REQ
+    )
 
 
 # Invalid: a client bug or tampering

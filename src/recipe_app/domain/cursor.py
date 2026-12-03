@@ -88,12 +88,22 @@ def request_fingerprint(
     courses: Iterable[Course] = (),
     moods: Iterable[Mood] = (),
     weather: Iterable[Weather] = (),
+    high_protein: bool = False,
+    high_fibre: bool = False,
 ) -> str:
     """SHA-256 of the filters that change the list, each list sorted
-    (ADR-0012 rule 7); `hidden_recipe_ids` is left out.
+    (ADR-0012 rule 7); `hidden_recipe_ids` is left out. The badge filters
+    (ADR-0020 rule 7) are in it only when on, so a cursor issued before they
+    existed still matches the same request.
     """
+    badge_filters = {
+        name: True
+        for name, on in (("high_protein", high_protein), ("high_fibre", high_fibre))
+        if on
+    }
     canonical = _canonical(
         {
+            **badge_filters,
             "diet": str(diet or Diet.NON_VEG),
             "max_total_minutes": max_total_minutes,
             "min_total_minutes": min_total_minutes,
