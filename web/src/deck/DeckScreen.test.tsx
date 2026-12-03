@@ -313,6 +313,8 @@ test("pantry items the API now ignores are taken out, and the user is told", asy
     next_cursor: null,
     ignored_ingredients: [
       { id: "milk", name: "Milk", reason: "retired" },
+      // A staple the cook added on purpose stays, and isn't announced.
+      { id: "egg", name: "Egg", reason: "now_staple" },
       // Sent as out of stock, never in the pantry: not announced.
       { id: "old-spice", name: "Old spice", reason: "retired" },
     ],

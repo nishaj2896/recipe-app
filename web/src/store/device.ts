@@ -252,7 +252,14 @@ export const useDevice = create<DeviceState>()(
       addToPantry: (ids) => {
         set((state) => {
           const pantry = [...new Set([...state.pantry, ...ids])];
-          return pantry.length === state.pantry.length ? state : { pantry };
+          // Adding a staple says the cook has it, so it's no longer run out.
+          const outOfStaples = state.outOfStaples.filter((id) => !ids.includes(id));
+          if (
+            pantry.length === state.pantry.length &&
+            outOfStaples.length === state.outOfStaples.length
+          )
+            return state;
+          return { pantry, outOfStaples };
         });
       },
       removeFromPantry: (id) => {
@@ -262,11 +269,15 @@ export const useDevice = create<DeviceState>()(
         set({ pantry: [] });
       },
       toggleStaple: (id) => {
-        set((state) => ({
-          outOfStaples: state.outOfStaples.includes(id)
-            ? state.outOfStaples.filter((item) => item !== id)
-            : [...state.outOfStaples, id],
-        }));
+        set((state) =>
+          state.outOfStaples.includes(id)
+            ? { outOfStaples: state.outOfStaples.filter((item) => item !== id) }
+            : {
+                outOfStaples: [...state.outOfStaples, id],
+                // Run out means not in the pantry either: the two never disagree.
+                pantry: state.pantry.filter((item) => item !== id),
+              },
+        );
       },
       saveRecipe: (id) => {
         // The first save asks the browser to keep this site's storage

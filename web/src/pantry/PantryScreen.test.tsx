@@ -30,13 +30,20 @@ test("the grid starts with popular ingredients the catalog has", async () => {
   );
 });
 
-test("staples are never offered as tiles", async () => {
+test("staples aren't in the tabs, but a search finds one and can add it", async () => {
   const user = await openApp();
+  expect(screen.queryByRole("button", { name: /Salt/ })).not.toBeInTheDocument();
+
+  useDevice.setState({ outOfStaples: ["salt"] });
   await user.type(
     screen.getByRole("searchbox", { name: "Search recipes or ingredients" }),
-    "salt",
+    "sal",
   );
-  expect(screen.getByText(/No ingredient matches/)).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: /Salt/ }));
+
+  expect(useDevice.getState().pantry).toEqual(["salt"]);
+  // Adding it says the cook has it, so it's no longer marked as run out.
+  expect(useDevice.getState().outOfStaples).toEqual([]);
 });
 
 test("tapping a tile adds it to the pantry, flies it to the jar, and tapping again removes it", async () => {

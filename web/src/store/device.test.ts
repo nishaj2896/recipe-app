@@ -428,6 +428,17 @@ describe("actions", () => {
     useDevice.getState().toggleStaple("salt");
     expect(useDevice.getState().outOfStaples).toEqual([]);
   });
+
+  test("a staple is never both in the pantry and run out", () => {
+    useDevice.getState().toggleStaple("onion");
+    useDevice.getState().addToPantry(["onion", "potato"]);
+    expect(useDevice.getState().outOfStaples).toEqual([]);
+    expect(useDevice.getState().pantry).toEqual(["onion", "potato"]);
+
+    useDevice.getState().toggleStaple("onion");
+    expect(useDevice.getState().outOfStaples).toEqual(["onion"]);
+    expect(useDevice.getState().pantry).toEqual(["potato"]);
+  });
 });
 
 describe("two tabs", () => {

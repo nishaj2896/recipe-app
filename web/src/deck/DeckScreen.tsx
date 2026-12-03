@@ -118,9 +118,19 @@ export function DeckScreen() {
     () => (loaded ? useDevice.getState().mood : noMood),
     [loaded],
   );
+  // Staples are sent last, if at all, when the pantry is over the limit.
+  const stapleIds = useMemo(
+    () =>
+      new Set(
+        (ingredients.data ?? [])
+          .filter((item) => item.class === "S")
+          .map((item) => item.id),
+      ),
+    [ingredients.data],
+  );
   const searchOnOpen = useMemo(
-    () => (loaded ? searchFor(useDevice.getState(), moodOnOpen) : undefined),
-    [loaded, moodOnOpen],
+    () => (loaded ? searchFor(useDevice.getState(), moodOnOpen, stapleIds) : undefined),
+    [loaded, moodOnOpen, stapleIds],
   );
   // "Show more?" deals again with fewer picks; the saved picks stay as they are.
   const [widenedTo, setWidenedTo] = useState<{
@@ -168,15 +178,19 @@ export function DeckScreen() {
     [byId],
   );
 
-  // Pantry ids the API now ignores (retired, or now a staple) leave the
-  // pantry, and the user is told which (ADR-0006 rule 5). Only ids sent as
-  // pantry count: a retired out-of-stock staple was never in the pantry.
+  // Pantry ids the API now ignores because they were retired leave the
+  // pantry, and the user is told which (ADR-0006 rule 5). A staple in the
+  // pantry stays: the cook may add one on purpose (ADR-0002 rule 11), and it
+  // is assumed either way. Only ids sent as pantry count: a retired
+  // out-of-stock staple was never in the pantry.
   const firstPage = pages[0];
   const ignored = useMemo(
     () =>
       (firstPage?.ignored_ingredients ?? []).filter(
         (item) =>
-          item.reason !== "not_staple" && search?.ingredient_ids.includes(item.id),
+          item.reason !== "not_staple" &&
+          item.reason !== "now_staple" &&
+          search?.ingredient_ids.includes(item.id),
       ),
     [firstPage, search],
   );
@@ -280,7 +294,10 @@ export function DeckScreen() {
   const wider = widened(mood);
   function showMore() {
     if (!wider) return;
-    setWidenedTo({ mood: wider, search: searchFor(useDevice.getState(), wider) });
+    setWidenedTo({
+      mood: wider,
+      search: searchFor(useDevice.getState(), wider, stapleIds),
+    });
     startOver();
   }
   // Only the first deck is ever short: a deck of 20 has no next deck.
