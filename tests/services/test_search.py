@@ -21,10 +21,12 @@ from tests.domain.factories import DATA_DIR, catalog, category, ingredient
 
 KEYS = SigningKeys(active_kid="a", keys={"a": b"a" * 32})
 NOW = 1_800_000_000
-MAX_PAGES = 100
 
 CATALOG = load_catalog(DATA_DIR)
 SEED = load_recipes(CATALOG, DATA_DIR)
+# Every page but the last shows at least one card, so a walk that ends takes at
+# most one page per seed recipe plus one; the cap scales with the book.
+MAX_PAGES = len(SEED) + 1
 # Common enough that most seed recipes are scored, so walks span several decks.
 BROAD = ["potato", "peas", "paneer", "rice", "basmati-rice", "egg", "chicken"]
 
