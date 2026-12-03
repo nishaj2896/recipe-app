@@ -252,7 +252,14 @@ export const useDevice = create<DeviceState>()(
       addToPantry: (ids) => {
         set((state) => {
           const pantry = [...new Set([...state.pantry, ...ids])];
-          return pantry.length === state.pantry.length ? state : { pantry };
+          // Adding a staple says the cook has it, so it's no longer run out.
+          const outOfStaples = state.outOfStaples.filter((id) => !ids.includes(id));
+          if (
+            pantry.length === state.pantry.length &&
+            outOfStaples.length === state.outOfStaples.length
+          )
+            return state;
+          return { pantry, outOfStaples };
         });
       },
       removeFromPantry: (id) => {

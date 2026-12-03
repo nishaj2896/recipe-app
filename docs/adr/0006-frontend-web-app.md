@@ -33,7 +33,7 @@ Three things constrain the choice:
 - After the first save, the app asks for persistent storage (`navigator.storage.persist()`) and suggests installing to the home screen. Installed apps are exempt from Safari's 7-day eviction.
 - **A saved or hidden id is never dropped because the API returns 404.** Recipes are never deleted (ADR-0001 rule 2, ADR-0005 rule 2), but a pod can return 404 for a real recipe between a sync and its restart (ADR-0005, Risk). The card shows as "unavailable right now" and the app retries on the next launch. Pruning would need an explicit signal from the API, never an absence.
 - Hidden ids keep the newest 200, the most the API accepts. The 201st hide lets the oldest hidden recipe back into decks, which is an accepted trade-off.
-- Pantry ids the search reports under `ignored_ingredients` (retired, or now a staple) are removed from the pantry, and the user is told which ones.
+- Pantry ids the search reports under `ignored_ingredients` as retired are removed from the pantry, and the user is told which ones. A staple in the pantry stays (amended 2026-12-03 by ADR-0002 rule 11).
 
 **6. Styling uses design tokens as CSS custom properties, with CSS Modules per component.** Saffron Night is the dark theme and Fresh Market the light one, chosen by `prefers-color-scheme`. Colour carries meaning, and the meanings are fixed: green means save or have, red means skip, saffron means missing or a call to action. Text meets WCAG AA contrast in both themes.
 

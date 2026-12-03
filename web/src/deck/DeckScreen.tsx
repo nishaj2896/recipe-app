@@ -168,15 +168,19 @@ export function DeckScreen() {
     [byId],
   );
 
-  // Pantry ids the API now ignores (retired, or now a staple) leave the
-  // pantry, and the user is told which (ADR-0006 rule 5). Only ids sent as
-  // pantry count: a retired out-of-stock staple was never in the pantry.
+  // Pantry ids the API now ignores because they were retired leave the
+  // pantry, and the user is told which (ADR-0006 rule 5). A staple in the
+  // pantry stays: the cook may add one on purpose (ADR-0002 rule 11), and it
+  // is assumed either way. Only ids sent as pantry count: a retired
+  // out-of-stock staple was never in the pantry.
   const firstPage = pages[0];
   const ignored = useMemo(
     () =>
       (firstPage?.ignored_ingredients ?? []).filter(
         (item) =>
-          item.reason !== "not_staple" && search?.ingredient_ids.includes(item.id),
+          item.reason !== "not_staple" &&
+          item.reason !== "now_staple" &&
+          search?.ingredient_ids.includes(item.id),
       ),
     [firstPage, search],
   );

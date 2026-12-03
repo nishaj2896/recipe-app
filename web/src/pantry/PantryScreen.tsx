@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 
 import type { CatalogIngredient } from "../api/client";
-import { useCatalog, useStaples } from "../api/queries";
+import { useIngredients, useStaples } from "../api/queries";
 import { BackupPanel } from "../backup/BackupPanel";
 import { isIos, runningInstalled } from "../install/install";
 import { useFlight } from "../motion/flightContext";
@@ -46,7 +46,7 @@ const list = (names: readonly string[]) =>
 
 /** The first screen: tell the app what's in your kitchen. */
 export function PantryScreen() {
-  const catalog = useCatalog();
+  const catalog = useIngredients();
   const staples = useStaples();
   const {
     pantry,
@@ -105,10 +105,17 @@ export function PantryScreen() {
   // (the store refuses writes before then anyway).
   const loaded = hydration !== "pending";
 
-  const ingredients = useMemo(() => catalog.data ?? [], [catalog.data]);
+  // Every live ingredient, staples included: a search finds and adds a
+  // staple too, though it is assumed either way (ADR-0002 rule 11). The
+  // tabs list only what isn't a staple.
+  const everything = useMemo(() => catalog.data ?? [], [catalog.data]);
+  const ingredients = useMemo(
+    () => everything.filter((item) => item.class !== "S"),
+    [everything],
+  );
   const byId = useMemo(
-    () => new Map(ingredients.map((item) => [item.id, item])),
-    [ingredients],
+    () => new Map(everything.map((item) => [item.id, item])),
+    [everything],
   );
   // Ids this catalog doesn't list stay saved but aren't shown (ADR-0006 rule 5).
   const pantryItems = pantry.flatMap((id) => byId.get(id) ?? []);
@@ -121,7 +128,7 @@ export function PantryScreen() {
   }, [ingredients]);
 
   const shown: CatalogIngredient[] = query.trim()
-    ? searchIngredients(ingredients, query)
+    ? searchIngredients(everything, query)
     : tab === POPULAR_TAB
       ? POPULAR.flatMap((id) => byId.get(id) ?? [])
       : ingredients.filter((item) => item.category.id === tab);

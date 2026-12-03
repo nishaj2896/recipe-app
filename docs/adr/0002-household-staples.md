@@ -3,6 +3,7 @@
 - Status: Accepted
 - Date: 2026-10-15
 - Amended: 2026-10-17 (ingredient categories: rules 7, 8 and 10)
+- Amended: 2026-12-03 (rule 11: a search finds staples and can add them)
 - Amended by: ADR-0004 (rule 10, tie-break 6), ADR-0012 (rule 6: Jain sits beside the diet order)
 - Deciders: Nisha
 - Supersedes: "Egg is non-veg" and the three-level diet filter in the Task 1 "Product decisions locked" table
@@ -95,6 +96,8 @@ Changing an ingredient's class is a reviewed PR. Changing the rule needs a new A
   8. Couscous, which is made from semolina, goes in `pasta-and-noodles`.
   9. Extracts and flower waters (vanilla, rose water, kewra) go in `flours-and-baking`; stock and seasoning liquids (mirin, Shaoxing wine) go in `sauces-and-condiments`.
 - **The catalog holds recipe ingredients, not groceries.** Ready dishes and mixes (baked beans, instant noodles, drink mixes), breakfast cereals and crisps are left out.
+
+**11. A pantry search finds staples, and the cook can add one.** The picker's tabs still list only what isn't a staple, but typing in the pantry search matches every live ingredient, staples included, best match first, so "onion" finds Onion. Adding a staple puts it in the pantry and takes it off the run-out list, since the cook has just said they have it. It is still a staple for matching and scoring: the API reports a staple sent as a pantry id under `ignored_ingredients` with reason `now_staple`, and assumes it as before. The apps keep such an id in the pantry and don't announce it, which amends ADR-0006 rule 5: only retired ids are removed and announced.
 
 ## Consequences
 
