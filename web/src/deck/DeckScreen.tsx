@@ -118,9 +118,19 @@ export function DeckScreen() {
     () => (loaded ? useDevice.getState().mood : noMood),
     [loaded],
   );
+  // Staples are sent last, if at all, when the pantry is over the limit.
+  const stapleIds = useMemo(
+    () =>
+      new Set(
+        (ingredients.data ?? [])
+          .filter((item) => item.class === "S")
+          .map((item) => item.id),
+      ),
+    [ingredients.data],
+  );
   const searchOnOpen = useMemo(
-    () => (loaded ? searchFor(useDevice.getState(), moodOnOpen) : undefined),
-    [loaded, moodOnOpen],
+    () => (loaded ? searchFor(useDevice.getState(), moodOnOpen, stapleIds) : undefined),
+    [loaded, moodOnOpen, stapleIds],
   );
   // "Show more?" deals again with fewer picks; the saved picks stay as they are.
   const [widenedTo, setWidenedTo] = useState<{
@@ -284,7 +294,10 @@ export function DeckScreen() {
   const wider = widened(mood);
   function showMore() {
     if (!wider) return;
-    setWidenedTo({ mood: wider, search: searchFor(useDevice.getState(), wider) });
+    setWidenedTo({
+      mood: wider,
+      search: searchFor(useDevice.getState(), wider, stapleIds),
+    });
     startOver();
   }
   // Only the first deck is ever short: a deck of 20 has no next deck.

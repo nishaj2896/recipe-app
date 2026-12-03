@@ -1,5 +1,10 @@
 import { emptyDevice, MAX_HIDDEN, noMood } from "../store/device";
-import { MAX_AVOIDED_INGREDIENTS, MAX_INGREDIENTS, searchFor } from "./searchRequest";
+import {
+  MAX_AVOIDED_INGREDIENTS,
+  MAX_INGREDIENTS,
+  pantryIds,
+  searchFor,
+} from "./searchRequest";
 
 const ids = (count: number, prefix: string) =>
   Array.from({ length: count }, (_, index) => `${prefix}-${String(index)}`);
@@ -61,4 +66,34 @@ test.each([
   const search = searchFor({ ...emptyDevice, pantry: ["paneer"] }, { ...noMood, time });
 
   expect(search).toMatchObject({ min_total_minutes: min, max_total_minutes: max });
+});
+
+test("past the limit, staples go before any ingredient the cook has", () => {
+  const core = ids(MAX_INGREDIENTS, "core");
+  const pantry = ["onion", ...core.slice(0, 10), "garlic", ...core.slice(10)];
+  const sent = pantryIds(pantry, new Set(["onion", "garlic"]));
+  expect(sent).toEqual(core);
+});
+
+test("a staple is sent while there is room, in pantry order", () => {
+  expect(pantryIds(["potato", "onion", "milk"], new Set(["onion"]))).toEqual([
+    "potato",
+    "onion",
+    "milk",
+  ]);
+});
+
+test("a pantry of only staples still sends them", () => {
+  const staples = ids(MAX_INGREDIENTS + 2, "staple");
+  expect(pantryIds(staples, new Set(staples))).toEqual(staples.slice(2));
+});
+
+test("the search sends core ingredients over staples", () => {
+  const core = ids(MAX_INGREDIENTS, "core");
+  const request = searchFor(
+    { ...emptyDevice, pantry: ["onion", ...core] },
+    noMood,
+    new Set(["onion"]),
+  );
+  expect(request?.ingredient_ids).toEqual(core);
 });

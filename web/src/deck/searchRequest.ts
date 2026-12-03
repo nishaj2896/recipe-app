@@ -22,6 +22,31 @@ export const MAX_AVOIDED_INGREDIENTS = 50;
  * never reused or deleted, so the API reports retired ones under
  * `ignored_ingredients` instead of refusing them (ADR-0006 rule 5).
  */
+/**
+ * The pantry ids to send, at most `MAX_INGREDIENTS`, in pantry order. Past
+ * the limit, staples go first, oldest first: the API assumes a staple
+ * anyway, so a staple must never push out an ingredient the cook has
+ * (ADR-0002 rule 11). Then the oldest of the rest go, so the newest
+ * additions win. A pantry of only staples still sends them, since a search
+ * needs at least one id.
+ */
+export function pantryIds(
+  pantry: readonly string[],
+  staples: ReadonlySet<string>,
+): string[] {
+  let drop = pantry.length - MAX_INGREDIENTS;
+  if (drop <= 0) return [...pantry];
+  const dropped = new Set<number>();
+  pantry.forEach((id, index) => {
+    if (drop > 0 && staples.has(id)) {
+      dropped.add(index);
+      drop -= 1;
+    }
+  });
+  const kept = pantry.filter((_, index) => !dropped.has(index));
+  return kept.slice(-MAX_INGREDIENTS);
+}
+
 export function searchFor(
   device: Pick<
     DeviceData,
@@ -34,12 +59,13 @@ export function searchFor(
     | "avoidIngredients"
   >,
   mood: MoodPicks,
+  staples: ReadonlySet<string> = new Set(),
 ): SearchRequest | null {
   if (device.pantry.length === 0) return null;
   return {
     limit: DECK_SIZE,
-    // Past the limit, the newest additions win: they're what the user just did.
-    ingredient_ids: device.pantry.slice(-MAX_INGREDIENTS),
+    // Past the limit, staples go first, then the oldest additions.
+    ingredient_ids: pantryIds(device.pantry, staples),
     excluded_staples: device.outOfStaples.slice(-MAX_EXCLUDED_STAPLES),
     hidden_recipe_ids: device.hidden.slice(-MAX_HIDDEN),
     // The food rules (ADR-0012 rule 4). Jain needs a veg diet, which the
