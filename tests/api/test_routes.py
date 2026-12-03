@@ -116,9 +116,12 @@ async def test_recipe_search_shape_and_caching(client: AsyncClient) -> None:
         "image",
         "allergens",
         "ingredient_ids",
+        "nutrition",
     }
     assert first["name"].lower().startswith("aloo")
     assert "potato" in first["ingredient_ids"]
+    # ADR-0020 rule 7: a search card has only what its summary line needs.
+    assert set(first["nutrition"]) == {"kcal", "protein_g", "fibre_g", "badges"}
 
 
 async def test_recipe_search_ignores_food_rules_and_shows_allergens(
@@ -201,6 +204,21 @@ async def test_recipe_detail(client: AsyncClient) -> None:
     assert 1 <= detail["serves"] <= 12
     assert len(detail["steps"]) >= 2
     assert detail["image"] is None or set(detail["image"]) == {"url", "alt"}
+    # ADR-0020 rule 7: the whole panel on the detail, the line on the card.
+    nutrition = detail["nutrition"]
+    assert set(nutrition) == {
+        "kcal",
+        "protein_g",
+        "carbs_g",
+        "fat_g",
+        "fibre_g",
+        "sugar_g",
+        "badges",
+    }
+    assert nutrition["kcal"] > 0
+    assert card["nutrition"] == {
+        key: nutrition[key] for key in ("kcal", "protein_g", "fibre_g", "badges")
+    }
 
 
 async def test_recipe_detail_marks_to_taste_ingredients(client: AsyncClient) -> None:

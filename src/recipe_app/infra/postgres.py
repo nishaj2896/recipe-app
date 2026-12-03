@@ -53,6 +53,7 @@ from recipe_app.domain.matching import (
     ScoredMatch,
     match_recipe,
 )
+from recipe_app.domain.nutrition_facts import Badge, NutritionFacts
 from recipe_app.domain.ranking import Ranking, SearchFilters, mood_fit, weather_fit
 from recipe_app.domain.recipe import Image, PlanAhead, Recipe, RecipeTags
 from recipe_app.domain.recipe_search import (
@@ -67,6 +68,7 @@ from recipe_app.domain.tags import Course, Cuisine, Mood, Weather
 from recipe_app.domain.units import Unit
 from recipe_app.infra.database import connected
 from recipe_app.infra.tables import (
+    NUTRIENT_GRAMS,
     recipe_ingredients,
     recipe_pairings,
     recipe_search_names,
@@ -117,6 +119,9 @@ _RECIPE = select(
     recipes.c.moods,
     recipes.c.weather,
     recipes.c.also_known_as,
+    recipes.c.kcal,
+    *(recipes.c[name] for name in NUTRIENT_GRAMS),
+    recipes.c.nutrition_badges,
     _INGREDIENT_IDS,
     _PAIRS,
 )
@@ -382,6 +387,7 @@ class PostgresRecipeRepository:
                     ),
                     image=_image(row),
                     tags=_tags(row),
+                    nutrition=_nutrition(row),
                 )
             )
         if skipped:
@@ -566,6 +572,21 @@ def _to_content(
         ),
         steps=tuple(steps),
         image=_image(row),
+    )
+
+
+def _nutrition(row: RowMapping) -> NutritionFacts | None:
+    if row["kcal"] is None:
+        return None
+    protein, carbs, fat, fibre, sugar = (float(row[name]) for name in NUTRIENT_GRAMS)
+    return NutritionFacts(
+        kcal=row["kcal"],
+        protein_g=protein,
+        carbs_g=carbs,
+        fat_g=fat,
+        fibre_g=fibre,
+        sugar_g=sugar,
+        badges=tuple(Badge(value) for value in row["nutrition_badges"]),
     )
 
 

@@ -43,6 +43,7 @@ from recipe_app.domain.content import (
     MAX_STEP_LENGTH,
     MIN_SERVES,
 )
+from recipe_app.domain.nutrition_facts import Badge
 from recipe_app.domain.recipe import (
     MAX_TOTAL_MINUTES,
     MAX_WAIT_MINUTES,
@@ -62,6 +63,9 @@ from recipe_app.domain.tags import (
     Weather,
 )
 from recipe_app.domain.units import Unit
+
+# The per-serving grams on recipes (ADR-0020 rule 5), in NutritionFacts order.
+NUTRIENT_GRAMS = ("protein_g", "carbs_g", "fat_g", "fibre_g", "sugar_g")
 
 # Every constraint gets a predictable name, so a later migration can drop it by name.
 metadata = MetaData(
@@ -199,6 +203,17 @@ recipes = Table(
         "allergens", ARRAY(Text), nullable=False, server_default=text("'{}'::text[]")
     ),
     Column("jain", Boolean, nullable=False, server_default=text("false")),
+    # Per serving, worked out by the sync from the nutrition files (ADR-0020
+    # rule 5). NULL only between the migration that added them and the next
+    # sync; all six are set or all NULL.
+    Column("kcal", Integer),
+    *(Column(name, Numeric(6, 1)) for name in NUTRIENT_GRAMS),
+    Column(
+        "nutrition_badges",
+        ARRAY(Text),
+        nullable=False,
+        server_default=text("'{}'::text[]"),
+    ),
     CheckConstraint("prep_minutes >= 0", name="prep_not_negative"),
     CheckConstraint("core_weight >= 0", name="core_weight_not_negative"),
     CheckConstraint("cook_minutes >= 0", name="cook_not_negative"),
@@ -234,6 +249,17 @@ recipes = Table(
     ),
     CheckConstraint(
         _subset_of("allergens", Allergen, len(Allergen)), name="allergens_known"
+    ),
+    CheckConstraint(
+        " AND ".join(f"(kcal IS NULL) = ({name} IS NULL)" for name in NUTRIENT_GRAMS),
+        name="nutrition_all_or_none",
+    ),
+    CheckConstraint(
+        " AND ".join(f"{name} >= 0" for name in ("kcal", *NUTRIENT_GRAMS)),
+        name="nutrition_not_negative",
+    ),
+    CheckConstraint(
+        _subset_of("nutrition_badges", Badge, 2), name="nutrition_badges_known"
     ),
     _name_not_blank(),
     # The search's other way in: the few recipes any pantry can cook, in the

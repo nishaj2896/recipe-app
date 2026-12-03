@@ -98,6 +98,7 @@ export function recipe(
     weather_fit: false,
     jain: false,
     allergens: [],
+    nutrition: null,
   };
 }
 
@@ -131,6 +132,7 @@ export function detailOf(card: RecipeCard): RecipeDetail {
     jain: card.jain,
     allergens: [],
     pairs_with: [],
+    nutrition: null,
   };
 }
 
@@ -166,6 +168,7 @@ export function foundOf(card: RecipeCard): components["schemas"]["FoundRecipe"] 
       ...card.missing_ingredients,
       ...card.assumed_staples,
     ].map((item) => item.id),
+    nutrition: card.nutrition,
   };
 }
 

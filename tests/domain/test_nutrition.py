@@ -5,7 +5,6 @@ import pytest
 from recipe_app.domain.catalog import Diet, Ingredient, IngredientClass
 from recipe_app.domain.content import Amount
 from recipe_app.domain.nutrition import (
-    Badge,
     NutritionError,
     badges,
     counts,
@@ -14,6 +13,7 @@ from recipe_app.domain.nutrition import (
     nutrition_facts,
     parse_nutrition,
 )
+from recipe_app.domain.nutrition_facts import Badge
 from recipe_app.domain.units import Unit
 
 

@@ -8,12 +8,13 @@ recipe is covered live with the data tests.
 
 import tomllib
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
-from enum import StrEnum
+from dataclasses import dataclass, replace
 from types import MappingProxyType
 
+from recipe_app.domain.book import RecipeBook
 from recipe_app.domain.catalog import Ingredient
 from recipe_app.domain.content import Amount
+from recipe_app.domain.nutrition_facts import Badge, NutritionFacts
 from recipe_app.domain.units import Unit
 
 # Rule 2: whole categories that never count in the displayed numbers.
@@ -69,13 +70,6 @@ MIN_PROTEIN_G = {"high": 10.0, "source": 5.0}
 MIN_FIBRE_G = {"high": 6.0, "source": 3.0}
 
 
-class Badge(StrEnum):
-    HIGH_PROTEIN = "high-protein"
-    SOURCE_OF_PROTEIN = "source-of-protein"
-    HIGH_FIBRE = "high-fibre"
-    SOURCE_OF_FIBRE = "source-of-fibre"
-
-
 class NutritionError(ValueError):
     def __init__(self, problems: list[str]) -> None:
         super().__init__("; ".join(problems))
@@ -105,19 +99,6 @@ class Nutrients:
 class NutritionTables:
     nutrients: Mapping[str, Nutrients]
     weights: Mapping[tuple[str, Unit], float]
-
-
-@dataclass(frozen=True, slots=True)
-class NutritionFacts:
-    """Per serving, rounded for display (rule 5)."""
-
-    kcal: int
-    protein_g: float
-    carbs_g: float
-    fat_g: float
-    fibre_g: float
-    sugar_g: float
-    badges: tuple[Badge, ...]
 
 
 def counts(ingredient: Ingredient) -> bool:
@@ -218,6 +199,18 @@ def nutrition_facts(
         sugar_g=_round_grams(sugar),
         badges=badges(protein, fibre, kcal + oil_kcal),
     )
+
+
+def with_nutrition(book: RecipeBook, tables: NutritionTables) -> RecipeBook:
+    """Every recipe in the book with its per-serving nutrition attached."""
+    recipes = []
+    for recipe in book.recipes:
+        content = book.content[recipe.id]
+        facts = nutrition_facts(
+            recipe.ingredients, content.amounts, content.serves, tables
+        )
+        recipes.append(replace(recipe, nutrition=facts))
+    return replace(book, recipes=tuple(recipes))
 
 
 def badges(protein_g: float, fibre_g: float, badge_kcal: float) -> tuple[Badge, ...]:

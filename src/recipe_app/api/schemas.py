@@ -24,6 +24,7 @@ from recipe_app.domain.catalog import MAX_ID_LENGTH, SLUG, Diet
 from recipe_app.domain.cursor import MAX_CURSOR_LENGTH
 from recipe_app.domain.deck import MAX_DECK_SIZE
 from recipe_app.domain.matching import IgnoredReason
+from recipe_app.domain.nutrition_facts import Badge
 from recipe_app.domain.tags import Allergen, Course, Cuisine, Mood, Weather
 from recipe_app.domain.units import Unit
 
@@ -177,6 +178,36 @@ class RecipeImage(BaseModel):
     alt: str
 
 
+class CardNutrition(BaseModel):
+    """Per serving, for a card's summary line and badges (ADR-0020 rule 7)."""
+
+    kcal: int = Field(description="The app hides it when calories are turned off.")
+    protein_g: float
+    fibre_g: float
+    badges: list[Badge] = Field(
+        description="A card shows only the high-protein and high-fibre badges."
+    )
+
+
+class Nutrition(BaseModel):
+    """Estimated per serving at `serves` from the main ingredients (ADR-0020).
+
+    Cooking oil is not included; ghee and butter are. The servings stepper
+    doesn't change these numbers.
+    """
+
+    kcal: int
+    protein_g: float
+    carbs_g: float
+    fat_g: float
+    fibre_g: float
+    sugar_g: float
+    badges: list[Badge] = Field(
+        description="Food-label thresholds (EU 1924/2006): at most one protein "
+        "and one fibre badge."
+    )
+
+
 class RecipeCard(BaseModel):
     id: UUID
     name: str
@@ -205,6 +236,9 @@ class RecipeCard(BaseModel):
     )
     allergens: list[Allergen] = Field(
         description="Best-effort: ready-made ingredients can hide allergens."
+    )
+    nutrition: CardNutrition | None = Field(
+        description="Null until the recipe's nutrition is synced."
     )
 
 
@@ -273,6 +307,9 @@ class RecipeDetail(BaseModel):
         description="Hand-picked recipes to serve alongside, in order. The app "
         "hides any that break the user's food rules (ADR-0012 rule 8)."
     )
+    nutrition: Nutrition | None = Field(
+        description="Null until the recipe's nutrition is synced."
+    )
 
 
 class FoundRecipe(BaseModel):
@@ -291,6 +328,9 @@ class FoundRecipe(BaseModel):
     ingredient_ids: list[str] = Field(
         description="Every ingredient, so the app can count what the pantry "
         "has without sending it."
+    )
+    nutrition: CardNutrition | None = Field(
+        description="Null until the recipe's nutrition is synced."
     )
 
 

@@ -14,6 +14,7 @@ from recipe_app.domain.catalog import (
     IngredientClass,
 )
 from recipe_app.domain.normalization import normalize
+from recipe_app.domain.nutrition_facts import NutritionFacts
 from recipe_app.domain.tags import (
     MAX_ALIAS_LENGTH,
     MAX_ALIASES,
@@ -102,6 +103,9 @@ class Recipe:
     # Copied from the recipe's content so the swipe card can show it (ADR-0010).
     image: Image | None = None
     tags: RecipeTags = NO_TAGS
+    # Per serving, worked out from the data files at load (ADR-0020); None
+    # only for a recipe built without them, as in most unit tests.
+    nutrition: NutritionFacts | None = None
 
     @property
     def total_minutes(self) -> int:
