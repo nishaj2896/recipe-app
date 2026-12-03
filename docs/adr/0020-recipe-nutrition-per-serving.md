@@ -24,12 +24,12 @@ Nutrition facts are low risk in the app stores; health claims are not. The audit
 
 **2. Only the main ingredients count.** Never counted:
 
-- cooking fat: every ingredient in `oils-and-fats` (oils, margarine, lard, shortening and the rest), plus `ghee` and `butter`, which the catalog files under `dairy-and-eggs` but the recipes mostly use for tadka, frying and basting (Open question 2);
+- every ingredient in `oils-and-fats` (oils, margarine, lard, shortening and the rest);
 - `spices-and-seasonings` (hing, kasuri methi, garam masala) and `fresh-herbs`;
 - `drinks-and-water`, which includes `beer`, `rum`, `red-wine` and `white-wine`: they add some calories to batters, sauces and desserts, and are left out as minor amounts;
 - every to-taste line.
 
-Every other ingredient counts. The rule lives in one domain function with its own tests, listing the excluded categories and the two named ids, so a category or fat added later is a deliberate choice.
+Every other ingredient counts, including `ghee` and `butter` (`dairy-and-eggs`), even where a recipe uses them for tadka or frying (decided by Nisha, 2026-12-03). The rule lives in one domain function with its own tests, listing the excluded categories, so a category added later is a deliberate choice.
 
 **3. Two new data files, reviewed like the catalog.**
 
@@ -75,17 +75,15 @@ The per-100 g fibre tests are not used, because the finished weight of a dish is
 
 **7. The API adds the fields.** `GET /api/v1/recipes/{id}` gains `nutrition`: `{ "kcal", "protein_g", "carbs_g", "fat_g", "fibre_g", "sugar_g", "badges": [...] }`, or `null` when a recipe has none. Search cards gain `nutrition` with `kcal`, `protein_g`, `fibre_g` and `badges` only, for the card's summary line. Both changes only add fields, so they stay in `/api/v1`. The food rules gain `high_protein` and `high_fibre` filters (ADR-0012).
 
-**8. The apps show estimates, never claims.** The swipe card shows its "High" badges above the name and one summary line under it: time, calories, protein and fibre ("25 min · 385 kcal · 24 g protein · 8 g fibre"). The recipe screen shows a "Nutrition per serving" panel: protein and fibre first with % of reference intake ("% RI": protein 50 g, the EU/UK reference intake; fibre 30 g, UK guidance, in line with ICMR-NIN's about 30 g per 2,000 kcal), so the panel and the badges use the same EU/UK system, then calories, carbs, fat and sugar. Under it, always: "Estimated per serving from the main ingredients (USDA). Cooking oil, ghee and butter not included. Not medical advice." Calories are shown by default. One setting, "Show calories" on the Profile screen, hides calories everywhere: the calories tile on the panel and the kcal in the card line. Protein, fibre, carbs, fat, sugar, the badges and the filters stay; the setting hides calories only, as decided. No screen says healthy, low sugar, weight loss, diabetic-friendly or GLP-1, and no badge exists beyond rule 6. Cook Mode shows no nutrition.
+**8. The apps show estimates, never claims.** The swipe card shows its "High" badges above the name and one summary line under it: time, calories, protein and fibre ("25 min · 385 kcal · 24 g protein · 8 g fibre"). The recipe screen shows a "Nutrition per serving" panel: protein and fibre first with % of reference intake ("% RI": protein 50 g, the EU/UK reference intake; fibre 30 g, UK guidance, in line with ICMR-NIN's about 30 g per 2,000 kcal), so the panel and the badges use the same EU/UK system, then calories, carbs, fat and sugar. Under it, always: "Estimated per serving from the main ingredients (USDA). Cooking oil not included; ghee and butter are. Not medical advice." Calories are shown by default. One setting, "Show calories" on the Profile screen, hides calories everywhere: the calories tile on the panel and the kcal in the card line. Protein, fibre, carbs, fat, sugar, the badges and the filters stay; the setting hides calories only, as decided. No screen says healthy, low sugar, weight loss, diabetic-friendly or GLP-1, and no badge exists beyond rule 6. Cook Mode shows no nutrition.
 
 ## Open questions
 
 1. **Calories in the badge tests.** Displayed numbers never include oil, which makes protein's share of calories look higher than it is (for example 25% instead of 19% for a curry with 2 tbsp oil per serving). Recommended: the badge tests in rule 6 use calories that include oil and other fats at their written amounts; the displayed numbers stay oil-free.
 
-2. **Ghee and butter.** Recommended, and written into rule 2: excluded like oil, so dishes compare fairly whichever fat they use and the footnote stays true. The cost is that butter-rich bakes and ghee-rich sweets read low, as fried dishes already do. The alternatives are to count them and say so in the footnote, or to tag each fat line as cooking fat or ingredient (about 900 lines of data work).
-
 ## Consequences
 
 - **Easier:** every recipe, now and later, gets nutrition from data already in the file; a reviewer can trace each value to a USDA record.
 - **Harder:** about 420 ingredients and 700 ingredient-unit pairs to map once, and raw-versus-cooked mistakes are easy to make; the CI range check and a spot-check of about 20 known dishes before launch catch the worst.
-- **Risk:** calories read low for oily, fried, butter-rich and ghee-rich dishes, by design; the note under the numbers says so.
+- **Risk:** calories read low for oily and fried dishes, by design, while a dish tempered with ghee or butter shows its fat (about 240 kcal for 2 tbsp) and the same dish made with oil does not. The note under the numbers says which fats are counted.
 - **Later:** a "Low sugar" badge at 5 g per 100 g or less; IFCT values for Indian ingredients if NIN grants permission.
