@@ -58,7 +58,7 @@ grams = 185
 
 `g`, `kg`, `ml` and `l` need no entry (`ml` uses the ingredient's density when it has one, else 1 g per ml). Values are copied from the USDA record named by `fdc_id`. A `proxy = true` entry names the food it stands in for in a comment.
 
-**4. CI checks the data.** A test fails when a counted ingredient used by any recipe has no nutrients entry, when a counted ingredient-unit pair has no weight, or when a recipe's serving lands outside 30 to 1,500 kcal. An entry for an ingredient no recipe counts yet only prints a warning, so data can land ahead of the recipes that need it.
+**4. CI checks the data.** A test fails when a counted ingredient (or an `oils-and-fats` ingredient, for rule 6) used by any recipe has no nutrients entry, when a counted ingredient-unit pair has no weight, or when a recipe's serving lands outside 30 to 1,500 kcal. An entry for an ingredient no recipe counts yet only prints a warning, so data can land ahead of the recipes that need it.
 
 **5. The sync computes and stores it.** For each recipe the sync adds grams × nutrients per 100 g over the counted ingredients, divides by `serves`, rounds (kcal to the nearest 5, grams to 1 decimal under 10 and whole numbers above), and writes the values and the badges (rule 6) to a `recipe_nutrition` table in the same transaction as the rest of the recipe. No AI and no runtime cost.
 
@@ -71,15 +71,11 @@ grams = 185
 | High fibre | at least 3 g per 100 kcal | swipe card, recipe screen, filter |
 | Source of fibre | at least 1.5 g per 100 kcal | recipe screen |
 
-The per-100 g fibre tests are not used, because the finished weight of a dish is unknown. The swipe card shows only the "High" badges a recipe earns (none, one or both). The calories used in these tests are decided in Open question 1.
+The per-100 g fibre tests are not used, because the finished weight of a dish is unknown. The swipe card shows only the "High" badges a recipe earns (none, one or both). The tests use "badge calories": the displayed calories plus every `oils-and-fats` line at its written amount (decided 2026-12-03). Leaving oil out would make protein's share of calories look higher than it is (for example 25% instead of 19% for a curry with 2 tbsp oil per serving). Badge calories are never shown. Frying oil written as to-taste has no amount and stays out, so badges on deep-fried dishes remain generous; the spot-check covers a few of them. Because of this, `oils-and-fats` ingredients need nutrients and unit weights too (rules 3 and 4), even though they never count in the displayed numbers.
 
 **7. The API adds the fields.** `GET /api/v1/recipes/{id}` gains `nutrition`: `{ "kcal", "protein_g", "carbs_g", "fat_g", "fibre_g", "sugar_g", "badges": [...] }`, or `null` when a recipe has none. Search cards gain `nutrition` with `kcal`, `protein_g`, `fibre_g` and `badges` only, for the card's summary line. Both changes only add fields, so they stay in `/api/v1`. The food rules gain `high_protein` and `high_fibre` filters (ADR-0012).
 
 **8. The apps show estimates, never claims.** The swipe card shows its "High" badges above the name and one summary line under it: time, calories, protein and fibre ("25 min · 385 kcal · 24 g protein · 8 g fibre"). The recipe screen shows a "Nutrition per serving" panel: protein and fibre first with % of reference intake ("% RI": protein 50 g, the EU/UK reference intake; fibre 30 g, UK guidance, in line with ICMR-NIN's about 30 g per 2,000 kcal), so the panel and the badges use the same EU/UK system, then calories, carbs, fat and sugar. Under it, always: "Estimated per serving from the main ingredients (USDA). Cooking oil not included; ghee and butter are. Not medical advice." Calories are shown by default. One setting, "Show calories" on the Profile screen, hides calories everywhere: the calories tile on the panel and the kcal in the card line. Protein, fibre, carbs, fat, sugar, the badges and the filters stay; the setting hides calories only, as decided. No screen says healthy, low sugar, weight loss, diabetic-friendly or GLP-1, and no badge exists beyond rule 6. Cook Mode shows no nutrition.
-
-## Open questions
-
-1. **Calories in the badge tests.** Displayed numbers never include oil, which makes protein's share of calories look higher than it is (for example 25% instead of 19% for a curry with 2 tbsp oil per serving). Recommended: the badge tests in rule 6 use calories that include oil and other fats at their written amounts; the displayed numbers stay oil-free.
 
 ## Consequences
 
