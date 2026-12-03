@@ -1,0 +1,1745 @@
+# Classic breakfasts, soups, salads and sides (data/recipes, ADR-0008 rules 2 and 3).
+#
+# Recipe ids are published: never change or reuse one. Prep and cook time count
+# hands-on work only; waiting such as soaking, fermenting, marinating, resting,
+# chilling or freezing is left out (ADR-0003 rule 10). Steps never state an
+# amount; the screen scales the ingredient amounts and the steps don't.
+
+[[recipe]]
+id = "01a23c25-4486-7a4d-bbd3-bde383da174f"
+name = "Dutch Baby"
+serves = 4
+prep_minutes = 10
+cook_minutes = 20
+cuisine = "american-british"
+courses = ["breakfast"]
+moods = ["sweet", "comforting"]
+also_known_as = ["german pancake", "dutch baby pancake"]
+ingredients = [
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "milk", amount = 180, unit = "ml" },
+  { id = "all-purpose-flour", amount = 90, unit = "g" },
+  { id = "sugar", amount = 1, unit = "tbsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "vanilla-extract", amount = 0.5, unit = "tsp" },
+  { id = "butter", amount = 3, unit = "tbsp" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "icing-sugar", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Put a 25 cm cast-iron or other ovenproof frying pan in the oven and heat the oven to 220°C for at least 15 minutes, so the pan is very hot.",
+  "Leave the milk out until it is at room temperature.",
+  "Whisk the eggs, milk, all-purpose flour, sugar, salt and vanilla extract for 30 seconds, until completely smooth and frothy.",
+  "Using oven gloves, take out the pan, add the butter and swirl until it melts and foams.",
+  "Pour in the batter all at once and return the pan to the oven.",
+  "Bake for 18 to 20 minutes without opening the door, until the edges have puffed high and are deep golden brown. The centre will be set but custardy.",
+  "Cut the lemon into wedges.",
+  "Sift over the icing sugar and serve straight away, before it sinks, with the lemon to squeeze over.",
+]
+
+[[recipe]]
+id = "01a23c25-4487-7d5b-b260-a961ef109eb4"
+name = "Eggs Florentine"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "american-british"
+courses = ["breakfast"]
+moods = ["creamy", "comforting"]
+ingredients = [
+  { id = "butter", amount = 120, unit = "g" },
+  { id = "egg", amount = 6, unit = "large" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "spinach", amount = 200, unit = "g" },
+  { id = "nutmeg", amount = 0.25, unit = "tsp" },
+  { id = "white-vinegar", amount = 1, unit = "tbsp" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "english-muffins", amount = 2, unit = "piece" },
+]
+steps = [
+  "Melt most of the butter and keep it warm. Squeeze the lemon.",
+  "Separate two of the eggs, keeping the whites for another use.",
+  "Bring a little of the water to a bare simmer in a pan. Whisk the two yolks with the lemon juice and a little of the salt in a heatproof bowl set over it for 2 to 3 minutes, until thick and pale.",
+  "Take the bowl off the heat and add the warm butter in a thin stream, whisking constantly, until thick and glossy. Add a few drops of warm water if it gets too thick. Keep warm over the pan with the heat off.",
+  "Wilt the spinach in the rest of the butter in a frying pan over medium heat for 2 minutes.",
+  "Season the spinach with the nutmeg and a little salt, then squeeze out any liquid.",
+  "Bring the rest of the water to a bare simmer with the white vinegar.",
+  "Crack the rest of the eggs into small cups. Swirl the water and slip them in one at a time.",
+  "Poach for 3 minutes, until the whites are set and the yolks still soft. Drain on paper towels.",
+  "Split and toast the english muffins.",
+  "Top each half with spinach, a poached egg and a spoonful of the sauce. Taste the sauce for salt and serve straight away.",
+]
+
+[[recipe]]
+id = "01a23c25-4488-7c30-ae67-a938d69ccaaa"
+name = "Eggs in Purgatory"
+serves = 2
+prep_minutes = 10
+cook_minutes = 25
+cuisine = "italian"
+courses = ["breakfast", "mains"]
+moods = ["spicy", "comforting"]
+also_known_as = ["uova in purgatorio"]
+ingredients = [
+  { id = "olive-oil", amount = 3, unit = "tbsp" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
+  { id = "canned-tomatoes", amount = 400, unit = "g" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "parmesan", amount = 20, unit = "g" },
+  { id = "basil", amount = 6, unit = "leaf" },
+  { id = "baguette", amount = 1, unit = "piece" },
+]
+steps = [
+  "Slice the garlic, grate the parmesan and tear the basil.",
+  "Heat the olive oil in a 25 cm frying pan over medium heat. Add the garlic and chilli flakes and cook for 1 minute, until the garlic is pale gold.",
+  "Add the canned tomatoes, crushing them with a spoon, and the salt.",
+  "Simmer for 12 to 15 minutes, until thick enough that a spoon leaves a trail. Taste and adjust.",
+  "Make wells in the sauce with the back of a spoon and crack an egg into each.",
+  "Cover and cook over low heat for 5 to 7 minutes, until the whites are completely set and the yolks are still runny.",
+  "Slice and toast the baguette.",
+  "Scatter the pan with the parmesan and basil and serve with the toast for dipping.",
+]
+
+[[recipe]]
+id = "01a23c25-4489-7359-b370-f32fc09123bf"
+name = "Denver Omelette"
+serves = 1
+prep_minutes = 10
+cook_minutes = 10
+cuisine = "american-british"
+courses = ["breakfast"]
+moods = ["savoury", "hearty"]
+also_known_as = ["western omelette"]
+ingredients = [
+  { id = "butter", amount = 1, unit = "tbsp" },
+  { id = "ham", amount = 60, unit = "g" },
+  { id = "bell-pepper", amount = 0.5, unit = "medium" },
+  { id = "onion", amount = 0.5, unit = "small" },
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "milk", amount = 1, unit = "tbsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "cheddar", amount = 30, unit = "g" },
+]
+steps = [
+  "Dice the ham, bell pepper and onion into 5 mm pieces. Grate the cheddar.",
+  "Melt half the butter in a 20 cm non-stick frying pan over medium heat. Cook the ham, bell pepper and onion for 4 minutes, until the vegetables soften. Tip onto a plate.",
+  "Beat the eggs with the milk, salt and black pepper until no streaks of white remain.",
+  "Melt the rest of the butter in the pan over medium-low heat. Pour in the eggs and stir gently for 20 seconds.",
+  "Leave the eggs for 1 to 2 minutes, lifting the edges so raw egg runs underneath, until almost set on top.",
+  "Scatter the filling and cheddar over one half and fold the other half over.",
+  "Cook for 1 minute more, until the cheese melts and the egg is fully set. Slide onto a plate and serve.",
+]
+
+[[recipe]]
+id = "01a23c25-448a-7f5e-b908-45fba0750842"
+name = "Migas"
+serves = 2
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "mexican-latin"
+courses = ["breakfast"]
+moods = ["crispy", "savoury", "spicy"]
+also_known_as = ["tex-mex migas"]
+ingredients = [
+  { id = "corn-tortillas", amount = 4, unit = "piece" },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "onion", amount = 0.5, unit = "medium" },
+  { id = "jalapeno", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "egg", amount = 5, unit = "large" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "cheddar", amount = 50, unit = "g" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "avocado", amount = 1, unit = "medium" },
+]
+steps = [
+  "Cut the corn tortillas into 2 cm squares.",
+  "Chop the onion, seed and chop the jalapeno and dice the tomato. Grate the cheddar.",
+  "Heat the oil in a large non-stick frying pan over medium-high heat. Fry the tortilla pieces for 4 to 5 minutes, stirring, until golden and mostly crisp.",
+  "Add the onion and jalapeno and cook for 3 minutes, until the onion softens.",
+  "Add the tomato and cook for 1 minute.",
+  "Beat the eggs with the salt and pour them in. Lower the heat to medium-low.",
+  "Stir gently for 2 to 3 minutes, until softly set with no runny egg left.",
+  "Take off the heat, scatter with the cheddar and let it melt.",
+  "Slice the avocado and serve on top with the coriander leaves.",
+]
+
+[[recipe]]
+id = "01a23c25-448b-74eb-9e55-a1828a91754a"
+name = "Kaya Toast"
+serves = 4
+prep_minutes = 15
+cook_minutes = 45
+cuisine = "southeast-asian"
+courses = ["breakfast", "snacks-starters"]
+moods = ["sweet", "comforting"]
+also_known_as = ["kaya butter toast"]
+ingredients = [
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "sugar", amount = 150, unit = "g" },
+  { id = "coconut-milk", amount = 200, unit = "ml" },
+  { id = "pandan-leaves", amount = 3, unit = "leaf" },
+  { id = "salt", amount = 1, unit = "pinch" },
+  { id = "water", to_taste = true },
+  { id = "white-bread", amount = 8, unit = "slice" },
+  { id = "butter", amount = 60, unit = "g" },
+]
+steps = [
+  "Whisk the eggs and sugar in a heatproof bowl until the sugar mostly dissolves.",
+  "Whisk in the coconut milk and salt. Knot the pandan leaves and add them.",
+  "Bring the water to a bare simmer in a pan and set the bowl over it.",
+  "Cook for 35 to 40 minutes, stirring every few minutes and scraping the sides, until thick enough to coat a spoon heavily. Remove the pandan leaves.",
+  "Push the kaya through a sieve for a smoother spread. It thickens as it cools; keep it in a clean jar in the fridge for up to a week.",
+  "Toast the white bread until golden and crisp. Trim off the crusts.",
+  "Split each slice horizontally into two thin slices if you can.",
+  "Spread with a thick layer of kaya and add a thin, cold slice of the butter. Sandwich together and cut into fingers.",
+]
+
+[[recipe]]
+id = "01a23c25-448c-7f2b-8663-3eaf164ea24e"
+name = "Breakfast Strata"
+serves = 8
+prep_minutes = 20
+cook_minutes = 60
+plan_ahead = { wait_minutes = 480, note = "chill the strata overnight" }
+cuisine = "american-british"
+courses = ["breakfast"]
+moods = ["comforting", "hearty", "savoury"]
+also_known_as = ["savoury bread pudding"]
+ingredients = [
+  { id = "sausages", amount = 400, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "spinach", amount = 150, unit = "g" },
+  { id = "white-bread", amount = 10, unit = "slice" },
+  { id = "cheddar", amount = 200, unit = "g" },
+  { id = "egg", amount = 8, unit = "large" },
+  { id = "milk", amount = 600, unit = "ml" },
+  { id = "dijon-mustard", amount = 1, unit = "tbsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "butter", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Squeeze the meat out of the skins of the sausages. Chop the onion and grate the cheddar.",
+  "Fry the sausage meat in a frying pan over medium-high heat for 8 minutes, breaking it up, until browned with no pink left. Add the onion for the last 4 minutes.",
+  "Add the spinach and stir until it wilts. Take off the heat.",
+  "Butter a 23 by 33 cm baking dish. Cut the white bread into 2.5 cm cubes.",
+  "Layer half the bread, half the sausage mixture and half the cheddar in the dish, then repeat.",
+  "Whisk the eggs, milk, dijon mustard, salt and black pepper and pour evenly over the top. Press the bread down so it soaks.",
+  "Cover and chill for at least 8 hours or overnight.",
+  "Take the dish out of the fridge 30 minutes before baking. Heat the oven to 175°C.",
+  "Bake uncovered for 50 to 60 minutes, until puffed and golden and a knife in the centre comes out clean.",
+  "Rest for 10 minutes before cutting.",
+]
+
+[[recipe]]
+id = "01a23c25-448d-7cc0-9fe8-cf2d71267359"
+name = "Bircher Muesli"
+serves = 4
+prep_minutes = 10
+cook_minutes = 0
+plan_ahead = { wait_minutes = 480, note = "soak the oats overnight" }
+cuisine = "european"
+courses = ["breakfast"]
+moods = ["fresh-herby", "light", "creamy"]
+also_known_as = ["swiss bircher muesli"]
+ingredients = [
+  { id = "rolled-oats", amount = 160, unit = "g" },
+  { id = "milk", amount = 250, unit = "ml" },
+  { id = "curd", amount = 250, unit = "g" },
+  { id = "apple", amount = 2, unit = "medium" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "honey", amount = 2, unit = "tbsp" },
+  { id = "hazelnuts", amount = 40, unit = "g" },
+  { id = "raisins", amount = 40, unit = "g" },
+  { id = "strawberries", amount = 150, unit = "g" },
+]
+steps = [
+  "Mix the rolled oats, milk, plain yogurt, raisins and honey in a bowl.",
+  "Squeeze the lemon.",
+  "Coarsely grate half the apples, skin on, straight into the bowl and stir in the lemon juice at once so they don't brown.",
+  "Cover and chill for at least 8 hours or overnight, until the oats are soft and creamy.",
+  "In the morning, stir well and loosen with a splash of milk if it is too thick.",
+  "Roughly chop the hazelnuts and toast them in a dry pan for 3 minutes, until fragrant.",
+  "Thinly slice the rest of the apples and slice the strawberries.",
+  "Serve the muesli topped with the apple, strawberries and hazelnuts.",
+]
+
+[[recipe]]
+id = "01a23c25-f91a-73cf-973f-de6977ed973b"
+name = "Oeufs En Cocotte"
+serves = 4
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "french"
+courses = ["breakfast", "snacks-starters"]
+moods = ["creamy", "comforting", "light"]
+also_known_as = ["french baked eggs"]
+ingredients = [
+  { id = "butter", amount = 1, unit = "tbsp" },
+  { id = "ham", amount = 60, unit = "g" },
+  { id = "whipping-cream", amount = 120, unit = "ml" },
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "chives", amount = 1, unit = "tbsp" },
+  { id = "gruyere", amount = 30, unit = "g" },
+  { id = "water", amount = 1, unit = "l" },
+  { id = "baguette", amount = 1, unit = "piece" },
+]
+steps = [
+  "Heat the oven to 180°C and bring the water to the boil in a kettle.",
+  "Butter a small ramekin for each egg. Finely chop the ham and chives and grate the gruyere.",
+  "Divide the ham between the ramekins and spoon half the whipping cream over it.",
+  "Crack an egg into each ramekin, taking care not to break the yolk.",
+  "Spoon the rest of the whipping cream around the yolks, season with the salt and black pepper and scatter with the gruyere.",
+  "Set the ramekins in a roasting tin and pour in boiling water to come halfway up their sides.",
+  "Bake for 12 to 15 minutes, until the whites are just set and opaque but the yolks still wobble.",
+  "Cut the baguette into fingers and toast them.",
+  "Sprinkle the eggs with the chives and serve with the toast for dipping.",
+]
+
+[[recipe]]
+id = "01a23c25-f91b-7de3-b0b0-11e58b783b5e"
+name = "Monte Cristo Sandwich"
+serves = 2
+prep_minutes = 10
+cook_minutes = 10
+cuisine = "american-british"
+courses = ["breakfast", "mains"]
+moods = ["sweet", "savoury", "crispy"]
+also_known_as = ["monte cristo"]
+ingredients = [
+  { id = "white-bread", amount = 4, unit = "slice" },
+  { id = "dijon-mustard", amount = 2, unit = "tsp" },
+  { id = "ham", amount = 100, unit = "g" },
+  { id = "gruyere", amount = 80, unit = "g" },
+  { id = "egg", amount = 2, unit = "large" },
+  { id = "milk", amount = 60, unit = "ml" },
+  { id = "salt", amount = 1, unit = "pinch" },
+  { id = "butter", amount = 2, unit = "tbsp" },
+  { id = "jam", amount = 4, unit = "tbsp" },
+  { id = "icing-sugar", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Spread half the white bread slices thinly with the dijon mustard. Slice the gruyere.",
+  "Layer the ham and gruyere on top and close with the other slices, pressing down firmly.",
+  "Whisk the eggs, milk and salt in a shallow dish.",
+  "Melt the butter in a frying pan over medium-low heat until it foams.",
+  "Dip each sandwich in the egg mixture for 10 seconds a side, let the excess drip off and lay it in the pan.",
+  "Cook for 3 to 4 minutes a side, pressing gently with a spatula, until deep golden and the cheese has melted. Lower the heat if the outside browns too fast.",
+  "Cut in half on the diagonal, dust with the icing sugar and serve with the jam for dipping.",
+]
+
+[[recipe]]
+id = "01a23c25-f91c-7a58-a2cc-dc4d70b46d04"
+name = "Kai Jeow"
+serves = 2
+prep_minutes = 5
+cook_minutes = 5
+cuisine = "thai"
+courses = ["breakfast", "mains"]
+moods = ["crispy", "savoury"]
+also_known_as = ["thai omelette", "khai jiao"]
+ingredients = [
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "fish-sauce", amount = 1, unit = "tsp" },
+  { id = "lime", amount = 0.5, unit = "medium" },
+  { id = "cornflour", amount = 1, unit = "tsp" },
+  { id = "water", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 250, unit = "ml" },
+  { id = "sriracha", amount = 2, unit = "tbsp" },
+  { id = "spring-onions", amount = 1, unit = "piece" },
+]
+steps = [
+  "Squeeze the lime and slice the spring onions.",
+  "Beat the eggs with the fish sauce and a squeeze of the lime juice.",
+  "Mix the cornflour with the water until smooth. Beat it into the eggs for about 30 seconds, until very frothy.",
+  "Heat the oil in a wok over high heat until a drop of egg sizzles and puffs instantly.",
+  "Hold the bowl about 30 cm above the wok and pour the eggs into the centre in one go. They will puff dramatically.",
+  "Cook for 30 to 45 seconds, until the edges are lacy and deep golden.",
+  "Flip with two spatulas and cook for 30 seconds more, until crisp on both sides and set all the way through.",
+  "Drain on paper towels and serve straight away, scattered with the spring onions, with the sriracha for dipping.",
+]
+
+[[recipe]]
+id = "01a23c25-f91d-7bf9-9f64-fcc73469532a"
+name = "Huevos a La Flamenca"
+serves = 4
+prep_minutes = 15
+cook_minutes = 30
+cuisine = "spanish-portuguese"
+courses = ["breakfast", "mains"]
+moods = ["savoury", "smoky", "hearty"]
+also_known_as = ["flamenco eggs"]
+ingredients = [
+  { id = "olive-oil", amount = 3, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "chorizo", amount = 120, unit = "g" },
+  { id = "ham", amount = 60, unit = "g" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "smoked-paprika", amount = 1, unit = "tsp" },
+  { id = "canned-tomatoes", amount = 400, unit = "g" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "peas", amount = 100, unit = "g" },
+  { id = "egg", amount = 8, unit = "large" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Heat the oven to 200°C.",
+  "Dice the chorizo, ham and bell pepper. Chop the onion, slice the garlic and chop the parsley.",
+  "Heat the olive oil in a wide ovenproof pan over medium heat. Cook the chorizo and ham for 3 minutes, until the chorizo releases its red fat.",
+  "Lift out half the chorizo and ham for the top.",
+  "Add the onion and bell pepper and cook for 8 minutes, until soft.",
+  "Add the garlic and smoked paprika and stir for 1 minute.",
+  "Add the canned tomatoes and salt and simmer for 10 minutes, until thick. Stir in the peas and taste.",
+  "Make hollows in the sauce and crack in the eggs. Scatter the kept chorizo and ham around them.",
+  "Bake for 8 to 10 minutes, until the whites are fully set and the yolks are still soft.",
+  "Scatter with the parsley and serve.",
+]
+
+[[recipe]]
+id = "01a23c25-f91e-7b4b-8d0a-4857232219d8"
+name = "Italian Wedding Soup"
+serves = 6
+prep_minutes = 30
+cook_minutes = 35
+cuisine = "italian"
+courses = ["soups"]
+moods = ["comforting", "light"]
+also_known_as = ["minestra maritata"]
+pairs_with = ["01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a18bbd-3cf6-7749-91f2-7e78cdf3ef7e", "01a23b82-9840-7f73-b29d-60d253b4b40a"]  # Focaccia, Bruschetta, Garlic Bread
+ingredients = [
+  { id = "beef-mince", amount = 400, unit = "g" },
+  { id = "breadcrumbs", amount = 30, unit = "g" },
+  { id = "parmesan", amount = 60, unit = "g" },
+  { id = "egg", amount = 2, unit = "large" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "parsley", amount = 3, unit = "tbsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "carrot", amount = 2, unit = "medium" },
+  { id = "celery", amount = 2, unit = "piece" },
+  { id = "chicken-stock", amount = 2, unit = "l" },
+  { id = "pasta", amount = 120, unit = "g" },
+  { id = "spinach", amount = 150, unit = "g" },
+]
+steps = [
+  "Grate the parmesan, crush the garlic and chop the parsley.",
+  "Mix the beef mince, breadcrumbs, half the parmesan, one of the eggs, the garlic, half the parsley, the salt and the black pepper.",
+  "Roll the mixture into small meatballs about 2 cm across.",
+  "Dice the onion, carrots and celery.",
+  "Heat the olive oil in a large pot over medium heat and cook the onion, carrots and celery for 8 minutes, until soft.",
+  "Pour in the chicken stock and bring to the boil. Lower to a simmer, drop in the meatballs and cook for 10 minutes.",
+  "Add the pasta and simmer for 8 to 10 minutes, until the pasta is tender and the meatballs are cooked through.",
+  "Stir in the spinach for 1 minute, until wilted.",
+  "Beat the other egg with a little of the parmesan and drizzle it into the simmering soup, stirring gently, so it sets in thin strands.",
+  "Taste for salt and serve with the rest of the parmesan and parsley scattered over.",
+]
+
+[[recipe]]
+id = "01a23c25-f91f-76a6-bb1f-9df45eb75835"
+name = "Stracciatella Soup"
+serves = 4
+prep_minutes = 5
+cook_minutes = 15
+cuisine = "italian"
+courses = ["soups"]
+moods = ["light", "comforting"]
+also_known_as = ["stracciatella alla romana"]
+pairs_with = ["01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a18bbd-3cf6-7749-91f2-7e78cdf3ef7e"]  # Focaccia, Bruschetta
+ingredients = [
+  { id = "chicken-stock", amount = 1.5, unit = "l" },
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "parmesan", amount = 50, unit = "g" },
+  { id = "semolina", amount = 2, unit = "tbsp" },
+  { id = "nutmeg", amount = 0.25, unit = "tsp" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Finely grate the parmesan and the zest of the lemon. Chop the parsley.",
+  "Bring the chicken stock to the boil in a pot, then lower to a steady simmer.",
+  "Beat the eggs with the parmesan, semolina, nutmeg, lemon zest, salt and black pepper until smooth.",
+  "Pour the egg mixture into the simmering stock in a thin stream, stirring gently with a fork in one direction, so it sets into fine, ragged strands.",
+  "Simmer for 2 to 3 minutes, until the strands are cooked through and the broth is lightly thickened.",
+  "Taste for salt, ladle into warm bowls and scatter with the parsley.",
+]
+
+[[recipe]]
+id = "01a23c26-cf74-7ef9-adbe-f90207c471cc"
+name = "Fasolada"
+serves = 6
+prep_minutes = 20
+cook_minutes = 100
+plan_ahead = { wait_minutes = 720, note = "soak the beans overnight" }
+cuisine = "mediterranean"
+courses = ["soups", "mains"]
+moods = ["hearty", "comforting"]
+also_known_as = ["greek bean soup"]
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18c1a-e225-7218-89eb-d75b3423a537"]  # Greek Salad, Spanakopita
+ingredients = [
+  { id = "cannellini-beans", amount = 450, unit = "g" },
+  { id = "water", amount = 2, unit = "l" },
+  { id = "olive-oil", amount = 120, unit = "ml" },
+  { id = "onion", amount = 1, unit = "large" },
+  { id = "carrot", amount = 2, unit = "medium" },
+  { id = "celery", amount = 2, unit = "piece" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "tomato-paste", amount = 2, unit = "tbsp" },
+  { id = "canned-tomatoes", amount = 400, unit = "g" },
+  { id = "bay-leaves", amount = 2, unit = "leaf" },
+  { id = "dried-oregano", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "parsley", amount = 3, unit = "tbsp" },
+]
+steps = [
+  "Soak the cannellini beans in plenty of cold water for 12 hours, then drain.",
+  "Cover the beans with fresh water, boil for 10 minutes, then drain and rinse.",
+  "Chop the onion, cut the carrots into rounds, slice the celery and slice the garlic.",
+  "Heat half the olive oil in a large pot over medium heat and cook the onion, carrots and celery for 10 minutes, until soft.",
+  "Add the garlic and tomato paste and stir for 1 minute.",
+  "Add the beans, canned tomatoes, bay leaves, dried oregano and the water. Bring to the boil, then cover and simmer gently for 75 to 90 minutes, until the beans are completely creamy inside.",
+  "Season with the salt and black pepper only now; salting earlier can keep the skins tough.",
+  "Stir in the rest of the olive oil and simmer uncovered for 10 minutes, until the broth is thick and silky.",
+  "Remove the bay leaves and taste. Chop the parsley and cut the lemon into wedges.",
+  "Serve scattered with the parsley, with the lemon wedges to squeeze over.",
+]
+
+[[recipe]]
+id = "01a23c26-cf75-76ab-b8ca-97949b00ab23"
+name = "Bouillabaisse"
+serves = 6
+prep_minutes = 40
+cook_minutes = 50
+cuisine = "french"
+courses = ["soups", "mains"]
+moods = ["savoury", "fresh-herby", "hearty"]
+pairs_with = ["01a23b82-9840-7f73-b29d-60d253b4b40a", "01a23c28-3e9a-794e-addb-1b357f6cc4a1"]  # Garlic Bread, Celeriac Remoulade
+ingredients = [
+  { id = "olive-oil", amount = 4, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "large" },
+  { id = "leek", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 6, unit = "clove" },
+  { id = "fennel-seeds", amount = 1, unit = "tsp" },
+  { id = "orange", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 4, unit = "medium" },
+  { id = "tomato-paste", amount = 1, unit = "tbsp" },
+  { id = "saffron", amount = 0.5, unit = "tsp" },
+  { id = "thyme", amount = 3, unit = "sprig" },
+  { id = "bay-leaves", amount = 2, unit = "leaf" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "potato", amount = 500, unit = "g" },
+  { id = "basa", amount = 600, unit = "g" },
+  { id = "prawns", amount = 300, unit = "g" },
+  { id = "mussels", amount = 500, unit = "g" },
+  { id = "mayonnaise", amount = 120, unit = "g" },
+  { id = "red-chilli-powder", amount = 0.25, unit = "tsp" },
+  { id = "baguette", amount = 1, unit = "piece" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Slice the onion and the white and pale green parts of the leek. Slice most of the garlic and crush the rest.",
+  "Pare a wide strip of peel from the orange. Chop the tomatoes.",
+  "Heat the olive oil in a large, wide pot over medium heat. Cook the onion and leek for 8 minutes, until soft.",
+  "Add the sliced garlic, fennel seeds and orange peel and cook for 1 minute.",
+  "Add the tomatoes, tomato paste, half the saffron, the thyme and bay leaves and cook for 5 minutes.",
+  "Pour in the water, add the salt and simmer for 20 minutes, until the broth is full-flavoured.",
+  "Peel the potatoes, cut them into 1 cm slices and simmer them in the broth for 12 minutes, until almost tender.",
+  "For the rouille, soak the rest of the saffron in a spoonful of the hot broth. Stir it into the mayonnaise with the crushed garlic and the red chilli powder.",
+  "Cut the basa into 5 cm chunks. Peel the prawns and scrub the mussels, throwing away any that stay open when tapped.",
+  "Add the fish to the pot and simmer gently for 3 minutes.",
+  "Add the prawns and mussels, cover and cook for 3 to 4 minutes, until the mussels open and the prawns are pink. Throw away any mussels that stay closed.",
+  "Remove the orange peel, thyme stems and bay leaves and taste the broth. Serve in wide bowls with the parsley, toasted slices of baguette and the rouille.",
+]
+
+[[recipe]]
+id = "01a23c26-cf76-70aa-afb7-a9180843c125"
+name = "Cock-A-Leekie"
+serves = 6
+prep_minutes = 20
+cook_minutes = 90
+cuisine = "american-british"
+courses = ["soups"]
+moods = ["comforting", "light"]
+also_known_as = ["cock-a-leekie soup"]
+pairs_with = ["01a23b82-983d-7c49-9871-1bd1087492e8", "01a18c20-05e8-76f5-9e83-2ff6f7cb10ea"]  # Irish Soda Bread, Dinner Rolls
+ingredients = [
+  { id = "chicken", amount = 1.2, unit = "kg" },
+  { id = "water", amount = 2, unit = "l" },
+  { id = "carrot", amount = 1, unit = "medium" },
+  { id = "celery", amount = 1, unit = "piece" },
+  { id = "bay-leaves", amount = 2, unit = "leaf" },
+  { id = "thyme", amount = 3, unit = "sprig" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "leek", amount = 4, unit = "medium" },
+  { id = "pearl-barley", amount = 60, unit = "g" },
+  { id = "prunes", amount = 8, unit = "piece" },
+  { id = "parsley", amount = 3, unit = "tbsp" },
+]
+steps = [
+  "Cut the carrot and celery into chunks.",
+  "Put the chicken in a large pot with the water, carrot, celery, bay leaves, thyme and salt. Bring slowly to the boil and skim off any foam.",
+  "Rinse the pearl barley and add it. Simmer gently, partly covered, for 45 minutes, until the chicken is very tender.",
+  "Lift out the chicken, carrot, celery and herbs.",
+  "When the chicken is cool enough to handle, shred the meat, discarding the skin and bones.",
+  "Cut the leeks, including the tender green parts, into 1 cm slices and wash them well. Halve the prunes.",
+  "Add the leeks and prunes to the broth and simmer for 20 minutes, until the leeks are silky and the barley is tender.",
+  "Return the chicken, season with the black pepper and heat through for 5 minutes. Taste for salt.",
+  "Chop the parsley and scatter it over to serve.",
+]
+
+[[recipe]]
+id = "01a23c26-cf77-7eb0-85dc-91875e3c45e3"
+name = "Scotch Broth"
+serves = 6
+prep_minutes = 20
+cook_minutes = 120
+plan_ahead = { wait_minutes = 480, note = "soak the split peas" }
+cuisine = "american-british"
+courses = ["soups", "mains"]
+moods = ["hearty", "comforting"]
+pairs_with = ["01a23b82-983d-7c49-9871-1bd1087492e8", "01a18c20-05e8-76f5-9e83-2ff6f7cb10ea"]  # Irish Soda Bread, Dinner Rolls
+ingredients = [
+  { id = "lamb", amount = 700, unit = "g" },
+  { id = "water", amount = 2.5, unit = "l" },
+  { id = "pearl-barley", amount = 80, unit = "g" },
+  { id = "green-split-peas", amount = 80, unit = "g" },
+  { id = "onion", amount = 1, unit = "large" },
+  { id = "carrot", amount = 2, unit = "medium" },
+  { id = "turnip", amount = 1, unit = "medium" },
+  { id = "leek", amount = 1, unit = "medium" },
+  { id = "cabbage", amount = 150, unit = "g" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "parsley", amount = 3, unit = "tbsp" },
+]
+steps = [
+  "Soak the green split peas in plenty of cold water for at least 8 hours, then drain and rinse.",
+  "Put the lamb in a large pot with the water. Bring slowly to the boil and skim off all the grey foam.",
+  "Rinse the pearl barley. Add it with the green split peas, cover and simmer gently for 1 hour.",
+  "Dice the onion, carrots and turnip and slice the leek.",
+  "Add the vegetables and salt and simmer for 40 minutes more, until the lamb is very tender and comes away from the bone.",
+  "Lift out the lamb, pull the meat off the bones into small pieces and return it to the pot.",
+  "Shred the cabbage, add it and simmer for 10 minutes, until tender. Skim off any fat.",
+  "Season with the black pepper and taste for salt.",
+  "Chop the parsley and stir it in just before serving.",
+]
+
+[[recipe]]
+id = "01a23c26-cf78-706e-9a16-50d38e44b408"
+name = "Mulligatawny Soup"
+serves = 6
+prep_minutes = 20
+cook_minutes = 50
+cuisine = "american-british"
+courses = ["soups"]
+moods = ["spicy", "creamy", "comforting"]
+also_known_as = ["mulligatawny"]
+pairs_with = ["01a188ac-05af-7758-b298-8c9999377ec6", "01a188ac-05ad-7540-a452-90d483cf792b"]  # Garlic Naan, Butter Naan
+ingredients = [
+  { id = "butter", amount = 3, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "large" },
+  { id = "carrot", amount = 2, unit = "medium" },
+  { id = "celery", amount = 2, unit = "piece" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "curry-powder", amount = 2, unit = "tbsp" },
+  { id = "tomato-paste", amount = 1, unit = "tbsp" },
+  { id = "masoor-dal", amount = 150, unit = "g" },
+  { id = "apple", amount = 1, unit = "medium" },
+  { id = "chicken-stock", amount = 1.5, unit = "l" },
+  { id = "chicken", amount = 500, unit = "g" },
+  { id = "coconut-milk", amount = 200, unit = "ml" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Chop the onion, carrots and celery. Crush the garlic and grate the ginger.",
+  "Peel, core and dice the apple. Rinse the masoor dal.",
+  "Melt the butter in a large pot over medium heat and cook the onion, carrots and celery for 8 minutes, until soft.",
+  "Add the garlic, ginger, curry powder and tomato paste and stir for 1 to 2 minutes, until fragrant.",
+  "Add the masoor dal, apple and chicken stock and bring to the boil. Add the chicken whole.",
+  "Simmer, partly covered, for 25 minutes, until the dal has collapsed and the chicken is cooked through.",
+  "Lift out the chicken and shred it.",
+  "Blend the soup until smooth, then return the chicken.",
+  "Stir in the coconut milk and heat through for 3 minutes without boiling.",
+  "Season with the salt and the juice of the lemon, tasting as you go, and serve with the coriander leaves scattered over.",
+]
+
+[[recipe]]
+id = "01a23c26-cf79-7282-8a07-17f3b0d6a5a3"
+name = "Beef and Barley Soup"
+serves = 6
+prep_minutes = 20
+cook_minutes = 120
+cuisine = "american-british"
+courses = ["soups", "mains"]
+moods = ["hearty", "comforting"]
+pairs_with = ["01a23b82-983d-7c49-9871-1bd1087492e8", "01a23b82-9840-7f73-b29d-60d253b4b40a"]  # Irish Soda Bread, Garlic Bread
+ingredients = [
+  { id = "beef", amount = 700, unit = "g" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "large" },
+  { id = "carrot", amount = 2, unit = "medium" },
+  { id = "celery", amount = 2, unit = "piece" },
+  { id = "mushroom", amount = 200, unit = "g" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "tomato-paste", amount = 2, unit = "tbsp" },
+  { id = "worcestershire-sauce", amount = 1, unit = "tbsp" },
+  { id = "chicken-stock", amount = 1, unit = "l" },
+  { id = "water", amount = 1, unit = "l" },
+  { id = "thyme", amount = 3, unit = "sprig" },
+  { id = "bay-leaves", amount = 2, unit = "leaf" },
+  { id = "pearl-barley", amount = 150, unit = "g" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Cut the beef into 2 cm cubes and season with half the salt and the black pepper.",
+  "Dice the onion, carrots and celery, slice the mushrooms and crush the garlic.",
+  "Heat the oil in a large pot over medium-high heat. Brown the beef in batches for 6 minutes. Set aside.",
+  "Lower the heat and cook the onion, carrots, celery and mushrooms for 8 minutes, until soft.",
+  "Add the garlic and tomato paste and stir for 1 minute.",
+  "Return the beef and add the Worcestershire sauce, chicken stock, water, thyme and bay leaves. Bring to the boil, cover and simmer gently for 1 hour.",
+  "Rinse the pearl barley. Add it with the rest of the salt and simmer, partly covered, for 45 to 50 minutes, until the beef is tender and the barley is plump. Add a splash of water if it gets too thick.",
+  "Remove the thyme stems and bay leaves and taste for salt.",
+  "Chop the parsley and stir it in to serve.",
+]
+
+[[recipe]]
+id = "01a23c26-cf7a-7668-9ba5-d2479488aab6"
+name = "Sopa de Fideo"
+serves = 4
+prep_minutes = 10
+cook_minutes = 25
+cuisine = "mexican-latin"
+courses = ["soups"]
+moods = ["comforting", "light"]
+also_known_as = ["mexican noodle soup"]
+pairs_with = ["01a18c16-b1c8-7dc9-abcd-f837e31826be", "01a15175-3c25-7f40-bf4a-9042230e50c8"]  # Cheese Quesadilla, Guacamole
+ingredients = [
+  { id = "tomato", amount = 3, unit = "medium" },
+  { id = "onion", amount = 0.5, unit = "medium" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "chicken-stock", amount = 1.5, unit = "l" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "pasta", amount = 200, unit = "g" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "lime", amount = 1, unit = "medium" },
+  { id = "avocado", amount = 1, unit = "medium" },
+]
+steps = [
+  "Roughly chop the tomatoes and onion and peel the garlic.",
+  "Blend them with a little of the chicken stock until completely smooth.",
+  "Snap the pasta into 3 cm pieces.",
+  "Heat the oil in a pot over medium heat. Fry the pasta for 3 to 4 minutes, stirring constantly, until deep golden.",
+  "Pour in the blended tomato mixture carefully; it will splutter. Cook for 3 minutes, stirring, until it darkens slightly.",
+  "Add the rest of the stock and the salt and bring to the boil. Simmer for 8 to 10 minutes, until the pasta is soft.",
+  "Taste for salt. Dice the avocado and cut the lime into wedges.",
+  "Serve topped with the coriander leaves, with the avocado and lime wedges.",
+]
+
+[[recipe]]
+id = "01a23c27-3741-7c75-8c1c-38be79cab59c"
+name = "Miyeok Guk"
+serves = 4
+prep_minutes = 40
+cook_minutes = 35
+cuisine = "korean"
+courses = ["soups"]
+moods = ["comforting", "light", "savoury"]
+also_known_as = ["korean seaweed soup", "birthday soup"]
+pairs_with = ["01a18c12-05ac-7ede-bdd7-28382fdd8332", "01a18c12-05b6-76f0-b1d1-fa24c33911e9", "01a18c12-05ba-797e-a429-511c8aa7595c"]  # Bulgogi, Gyeran Mari, Kongnamul Muchim
+ingredients = [
+  { id = "wakame", amount = 20, unit = "g" },
+  { id = "beef", amount = 200, unit = "g" },
+  { id = "sesame-oil", amount = 1.5, unit = "tbsp" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "soy-sauce", amount = 2, unit = "tbsp" },
+  { id = "fish-sauce", amount = 1, unit = "tsp" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Soak the wakame in plenty of cold water for 30 minutes, until fully expanded.",
+  "Drain the wakame, rinse it twice, squeeze it dry and cut it into 4 cm pieces.",
+  "Cut the beef into thin bite-sized pieces and mince the garlic.",
+  "Heat the sesame oil in a pot over medium heat. Stir-fry the beef with the garlic for 2 minutes, until no longer pink.",
+  "Add the wakame and half the soy sauce and stir-fry for 2 minutes, until the seaweed smells nutty.",
+  "Pour in the water and bring to the boil.",
+  "Lower the heat, cover and simmer for 25 to 30 minutes, until the broth turns milky and the beef is tender.",
+  "Season with the rest of the soy sauce, the fish sauce and the salt, tasting as you go. Serve hot.",
+]
+
+[[recipe]]
+id = "01a23c27-3742-75bb-9371-84782d1ebd4c"
+name = "Tteokguk"
+serves = 4
+prep_minutes = 40
+cook_minutes = 30
+cuisine = "korean"
+courses = ["soups", "mains"]
+moods = ["comforting", "savoury"]
+also_known_as = ["rice cake soup", "korean new year soup"]
+pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b6-76f0-b1d1-fa24c33911e9"]  # Kongnamul Muchim, Gyeran Mari
+ingredients = [
+  { id = "korean-rice-cakes", amount = 500, unit = "g" },
+  { id = "beef", amount = 200, unit = "g" },
+  { id = "sesame-oil", amount = 1, unit = "tbsp" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "soy-sauce", amount = 2, unit = "tbsp" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "egg", amount = 2, unit = "large" },
+  { id = "oil", amount = 1, unit = "tsp" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "nori", amount = 1, unit = "piece" },
+]
+steps = [
+  "Soak the korean rice cakes in plenty of cold water for 30 minutes, then drain.",
+  "Cut the beef into thin bite-sized strips and mince the garlic. Slice the spring onions.",
+  "Heat the sesame oil in a pot over medium heat and cook the beef with the garlic for 2 minutes, until browned.",
+  "Add half the soy sauce and the water and bring to the boil. Skim, then simmer for 20 minutes.",
+  "Meanwhile, separate the eggs and beat the yolks and whites in separate bowls.",
+  "Cook each in a non-stick pan brushed with the oil over low heat as a thin sheet, about 1 minute a side, until set. Roll up and slice into thin strips.",
+  "Add the korean rice cakes to the simmering broth and cook for 4 to 6 minutes, until they float and are soft and chewy all the way through.",
+  "Season with the rest of the soy sauce and the salt, taste, and stir in the spring onions.",
+  "Toast the nori over a flame for a few seconds and crumble it.",
+  "Ladle into bowls and top with the egg strips and nori.",
+]
+
+[[recipe]]
+id = "01a23c27-3743-71a5-9d76-8c0253d70246"
+name = "Canh Chua"
+serves = 4
+prep_minutes = 25
+cook_minutes = 25
+cuisine = "southeast-asian"
+courses = ["soups"]
+moods = ["sweet-sour", "tangy", "fresh-herby"]
+also_known_as = ["vietnamese sour soup", "canh chua ca"]
+pairs_with = ["01a23c20-8eac-73f5-8f6b-95df4a089ccf", "01a23c20-8eab-7ac7-8b66-f3a1826bfc26", "01a18b54-81c7-70ee-be9d-ec402bc962fd"]  # Vietnamese Caramel Fish, Thit Kho, Coconut Rice
+ingredients = [
+  { id = "tamarind", amount = 30, unit = "g" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "pineapple", amount = 200, unit = "g" },
+  { id = "fish-sauce", amount = 3, unit = "tbsp" },
+  { id = "sugar", amount = 2, unit = "tbsp" },
+  { id = "basa", amount = 400, unit = "g" },
+  { id = "okra", amount = 8, unit = "piece" },
+  { id = "bean-sprouts", amount = 150, unit = "g" },
+  { id = "birds-eye-chillies", amount = 1, unit = "piece" },
+  { id = "thai-basil", amount = 1, unit = "bunch" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Soak the tamarind in a little of the water, just off the boil, for 10 minutes.",
+  "Mash the tamarind with your fingers and push it through a sieve, keeping the sour liquid and discarding the seeds and fibres.",
+  "Mince the garlic. Cut the tomatoes into wedges and the pineapple into bite-sized pieces.",
+  "Heat the oil in a pot over medium heat and fry the garlic for 1 minute, until golden. Lift out half for the garnish.",
+  "Add the tomatoes and pineapple and cook for 2 minutes.",
+  "Pour in the rest of the water, the tamarind liquid, fish sauce and sugar. Bring to the boil and simmer for 5 minutes. Taste; it should be clearly sour, sweet and salty.",
+  "Cut the basa into 4 cm pieces and slice the okra on the diagonal.",
+  "Add the fish and okra and simmer for 5 to 6 minutes, until the fish is opaque and the okra is tender.",
+  "Turn off the heat and stir in the bean sprouts. Slice the thai chillies.",
+  "Ladle into bowls and top with the fried garlic, chillies, thai basil leaves and coriander leaves.",
+]
+
+[[recipe]]
+id = "01a23c27-3744-7624-ae58-8a432ce1a2d2"
+name = "Pasta e Ceci"
+serves = 4
+prep_minutes = 10
+cook_minutes = 35
+cuisine = "italian"
+courses = ["soups", "mains"]
+moods = ["comforting", "hearty"]
+also_known_as = ["pasta and chickpeas"]
+pairs_with = ["01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a18bbd-3cf6-7749-91f2-7e78cdf3ef7e"]  # Focaccia, Bruschetta
+ingredients = [
+  { id = "olive-oil", amount = 4, unit = "tbsp" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "rosemary", amount = 1, unit = "sprig" },
+  { id = "chilli-flakes", amount = 0.25, unit = "tsp" },
+  { id = "tomato-paste", amount = 2, unit = "tbsp" },
+  { id = "chickpeas", amount = 800, unit = "g" },
+  { id = "vegetable-stock", amount = 1, unit = "l" },
+  { id = "pasta", amount = 150, unit = "g" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "parmesan", amount = 40, unit = "g" },
+]
+steps = [
+  "Slice the garlic. Drain the chickpeas. Grate the parmesan.",
+  "Heat most of the olive oil in a pot over medium heat. Cook the garlic, rosemary sprig and chilli flakes for 2 minutes, until the garlic is pale gold.",
+  "Stir in the tomato paste and cook for 1 minute, until it darkens slightly.",
+  "Add the chickpeas and vegetable stock and simmer for 10 minutes. Remove the rosemary.",
+  "Blend about a third of the soup until smooth and stir it back in, so the broth turns creamy.",
+  "Add the pasta and simmer for 10 to 12 minutes, stirring often so it doesn't stick, until the pasta is tender and the soup is thick.",
+  "Season with the salt and black pepper, tasting as you go.",
+  "Serve drizzled with the rest of the olive oil and topped with the parmesan.",
+]
+
+[[recipe]]
+id = "01a23c28-3e91-791e-aaf9-ab18d576e42b"
+name = "Wedge Salad"
+serves = 4
+prep_minutes = 20
+cook_minutes = 10
+cuisine = "american-british"
+courses = ["salads"]
+moods = ["creamy", "crispy", "savoury"]
+also_known_as = ["iceberg wedge salad"]
+pairs_with = ["01a18c1e-2c18-7153-810a-f7fcdbe62089", "01a18c1e-2c2a-7bcb-8d05-73263c3cdc7b", "01a18c1e-2c26-7602-b476-32b344331bf7"]  # Classic Cheeseburger, Meatloaf, Fried Chicken
+ingredients = [
+  { id = "bacon", amount = 150, unit = "g" },
+  { id = "blue-cheese", amount = 120, unit = "g" },
+  { id = "mayonnaise", amount = 80, unit = "g" },
+  { id = "sour-cream", amount = 60, unit = "g" },
+  { id = "buttermilk", amount = 80, unit = "ml" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "garlic", amount = 1, unit = "clove" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "lettuce", amount = 1, unit = "small-head" },
+  { id = "cherry-tomatoes", amount = 150, unit = "g" },
+  { id = "chives", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Cook the bacon in a dry frying pan over medium heat for 8 to 10 minutes, turning, until crisp. Drain on paper towels and crumble.",
+  "Squeeze the lemon and crush the garlic.",
+  "For the dressing, mash a little over half the blue cheese with the mayonnaise and sour cream.",
+  "Whisk in the buttermilk, lemon juice, garlic, black pepper and salt until thick but pourable. Taste and adjust.",
+  "Trim the root end of the lettuce, keeping the core intact, and cut the head into four wedges through the core. Chill until serving.",
+  "Halve the cherry tomatoes and chop the chives.",
+  "Set each wedge on a plate and spoon over plenty of dressing.",
+  "Scatter with the bacon, cherry tomatoes, the rest of the blue cheese, crumbled, and the chives.",
+]
+
+[[recipe]]
+id = "01a23c28-3e92-7ba1-947f-a6821c31c532"
+name = "Three-Bean Salad"
+serves = 6
+prep_minutes = 15
+cook_minutes = 5
+plan_ahead = { wait_minutes = 120, note = "chill so the beans marinate" }
+cuisine = "american-british"
+courses = ["salads", "sides"]
+moods = ["tangy", "fresh-herby", "light"]
+pairs_with = ["01a23c22-42c4-74fd-9d7b-b94accd4ce3c", "01a18c1e-2c1b-7471-85fe-d890bb9e9534", "01a18c4f-8e83-7646-8bd2-bc94525cd58e"]  # Oven Pulled Pork, Veggie Burger, Black Bean Burgers
+ingredients = [
+  { id = "french-beans", amount = 250, unit = "g" },
+  { id = "water", amount = 1, unit = "l" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "kidney-beans", amount = 400, unit = "g" },
+  { id = "chickpeas", amount = 400, unit = "g" },
+  { id = "onion", amount = 0.5, unit = "medium" },
+  { id = "celery", amount = 1, unit = "piece" },
+  { id = "apple-cider-vinegar", amount = 80, unit = "ml" },
+  { id = "sugar", amount = 2, unit = "tbsp" },
+  { id = "olive-oil", amount = 60, unit = "ml" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "parsley", amount = 3, unit = "tbsp" },
+]
+steps = [
+  "Trim the french beans and cut them into 3 cm lengths.",
+  "Boil the french beans in the water with half the salt for 4 minutes, until bright green and just tender.",
+  "Drain and plunge them into iced water, then drain well.",
+  "Drain and rinse the kidney beans and chickpeas.",
+  "Finely chop the onion, thinly slice the celery and chop the parsley.",
+  "Whisk the apple cider vinegar, sugar, the rest of the salt and the black pepper until the sugar dissolves, then whisk in the olive oil.",
+  "Toss all the beans with the onion, celery, parsley and dressing.",
+  "Cover and chill for at least 2 hours, stirring once, so the beans soak up the dressing.",
+  "Stir again, taste and adjust the salt before serving.",
+]
+
+[[recipe]]
+id = "01a23c28-3e93-7a49-a0ad-3b9b044c6a0b"
+name = "Egg Salad"
+serves = 4
+prep_minutes = 15
+cook_minutes = 12
+cuisine = "american-british"
+courses = ["salads", "snacks-starters"]
+moods = ["creamy", "comforting"]
+also_known_as = ["egg mayonnaise"]
+pairs_with = ["01a15175-3c28-7e20-acbd-34fc9479bf29", "01a18c1a-e262-7e5c-b443-f2989481b98a"]  # Tomato Soup, Potato Leek Soup
+ingredients = [
+  { id = "egg", amount = 8, unit = "large" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "mayonnaise", amount = 100, unit = "g" },
+  { id = "dijon-mustard", amount = 1, unit = "tsp" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "celery", amount = 1, unit = "piece" },
+  { id = "chives", amount = 2, unit = "tbsp" },
+  { id = "paprika", amount = 0.25, unit = "tsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "white-bread", amount = 8, unit = "slice" },
+]
+steps = [
+  "Bring the water to the boil, lower in the eggs gently and boil for 10 minutes, until the yolks are fully set.",
+  "Move the eggs to iced water for 10 minutes, then peel them.",
+  "Chop the eggs into small pieces, or mash them roughly with a fork.",
+  "Very finely dice the celery and chop the chives. Squeeze the lemon.",
+  "Mix the mayonnaise, dijon mustard, lemon juice, salt and black pepper.",
+  "Fold in the eggs, celery and most of the chives.",
+  "Taste and add more lemon juice or black pepper if you like. Chill until needed, for up to 2 days.",
+  "Spread thickly on the white bread to make sandwiches, dusted with the paprika and the rest of the chives.",
+]
+
+[[recipe]]
+id = "01a23c28-3e94-7a2c-b401-1e7cb2adbd08"
+name = "Coronation Chicken"
+serves = 4
+prep_minutes = 20
+cook_minutes = 25
+cuisine = "american-british"
+courses = ["salads", "mains"]
+moods = ["creamy", "sweet", "spicy"]
+pairs_with = ["01a18c1e-2c4b-7dfc-a7c9-42e2549bc691", "01a18c1e-2c49-7734-b225-6ad66cd5966a"]  # Potato Salad, Coleslaw
+ingredients = [
+  { id = "chicken", amount = 600, unit = "g" },
+  { id = "chicken-stock", amount = 750, unit = "ml" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "onion", amount = 0.5, unit = "small" },
+  { id = "curry-powder", amount = 2, unit = "tsp" },
+  { id = "tomato-paste", amount = 1, unit = "tsp" },
+  { id = "mayonnaise", amount = 150, unit = "g" },
+  { id = "curd", amount = 100, unit = "g" },
+  { id = "jam", amount = 2, unit = "tbsp" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "raisins", amount = 40, unit = "g" },
+  { id = "almond-flakes", amount = 30, unit = "g" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Bring the chicken stock to a simmer. Add the chicken, cover and poach gently for 15 to 18 minutes, until cooked through with clear juices.",
+  "Cool the chicken in the stock, then shred it or cut it into bite-sized pieces.",
+  "Very finely chop the onion.",
+  "Heat the oil in a small pan over low heat and cook the onion for 5 minutes, until soft.",
+  "Add the curry powder and tomato paste and stir for 1 minute, until fragrant. Cool completely.",
+  "Squeeze the lemon. Push the jam through a sieve to remove any large pieces of fruit.",
+  "Mix the cooled curry base into the mayonnaise and plain yogurt. Stir in the jam, lemon juice and salt.",
+  "Fold in the chicken and raisins. Taste and adjust.",
+  "Toast the almond flakes in a dry pan for 2 to 3 minutes, until golden.",
+  "Scatter the almond flakes and coriander leaves over and serve chilled.",
+]
+
+[[recipe]]
+id = "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e"
+name = "Shirazi Salad"
+serves = 4
+prep_minutes = 15
+cook_minutes = 0
+cuisine = "middle-eastern"
+courses = ["salads"]
+moods = ["fresh-herby", "tangy", "light"]
+also_known_as = ["salad shirazi"]
+pairs_with = ["01a23c1f-a63d-7d68-85dd-d0f2c1fb404a", "01a18c16-b209-7d99-9c42-bc6502136fb5", "01a18c16-b1fb-7119-aad6-b093cf759ea7", "01a18c16-b207-7c33-9307-ea008a44cf84"]  # Chicken Kabsa, Mujadara, Falafel, Lamb Kofta
+ingredients = [
+  { id = "cucumber", amount = 2, unit = "medium" },
+  { id = "tomato", amount = 3, unit = "medium" },
+  { id = "onion", amount = 0.5, unit = "medium" },
+  { id = "lime", amount = 2, unit = "medium" },
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "dried-mint", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 0.75, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Dice the cucumbers, tomatoes and onion into small, even 5 mm cubes. The fine dice is what makes this salad.",
+  "Tip the tomatoes into a sieve for 5 minutes to drain off excess juice.",
+  "Squeeze the limes.",
+  "Whisk the lime juice, olive oil, dried mint, salt and black pepper.",
+  "Toss the vegetables with the dressing.",
+  "Rest for 10 minutes so the flavours come together. Taste for salt and serve within an hour, while the cucumber is still crisp.",
+]
+
+[[recipe]]
+id = "01a23c28-3e96-7d3b-8ca5-5ca135fe7206"
+name = "Olivier Salad"
+serves = 6
+prep_minutes = 30
+cook_minutes = 25
+plan_ahead = { wait_minutes = 60, note = "chill before serving" }
+cuisine = "european"
+courses = ["salads"]
+moods = ["creamy", "comforting"]
+also_known_as = ["russian salad", "salad olivier"]
+pairs_with = ["01a23b82-984d-765b-9801-5446519c0d00", "01a18c4f-8e3f-75c2-bb6a-2fea6fbd422c", "01a23b82-9852-7a8a-ac32-41ae5fc21cf5"]  # Chicken Kiev, Borscht, Blini
+ingredients = [
+  { id = "potato", amount = 600, unit = "g" },
+  { id = "carrot", amount = 2, unit = "medium" },
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "water", amount = 2, unit = "l" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "peas", amount = 150, unit = "g" },
+  { id = "ham", amount = 200, unit = "g" },
+  { id = "gherkins", amount = 4, unit = "piece" },
+  { id = "onion", amount = 0.5, unit = "small" },
+  { id = "mayonnaise", amount = 200, unit = "g" },
+  { id = "dijon-mustard", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "dill", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Put the potatoes and carrots, whole and unpeeled, in the water with half the salt. Bring to the boil and simmer for 20 to 25 minutes, until a knife slides in easily.",
+  "Add the eggs for the last 10 minutes and the peas for the last 2 minutes.",
+  "Drain everything. Cool the eggs in iced water.",
+  "Let the vegetables cool completely, then peel the potatoes and carrots. Peel the eggs.",
+  "Cut the potatoes, carrots, eggs, ham and gherkins into even 7 mm dice.",
+  "Finely chop the onion and the dill.",
+  "Mix the mayonnaise with the dijon mustard, the rest of the salt and the black pepper.",
+  "Fold everything except the dill together until evenly coated. Taste and adjust.",
+  "Chill for at least 1 hour and scatter with the dill before serving.",
+]
+
+[[recipe]]
+id = "01a23c28-3e97-7dfd-b3c5-d7845a6b2486"
+name = "Thai Beef Salad"
+serves = 4
+prep_minutes = 20
+cook_minutes = 10
+cuisine = "thai"
+courses = ["salads", "mains"]
+moods = ["spicy", "tangy", "fresh-herby"]
+also_known_as = ["yam nua"]
+pairs_with = ["01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a18c0c-0cb9-7a88-bdde-57551b5d091e"]  # Coconut Rice, Tom Yum Soup
+ingredients = [
+  { id = "beef", amount = 500, unit = "g" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tsp" },
+  { id = "fish-sauce", amount = 3, unit = "tbsp" },
+  { id = "lime", amount = 3, unit = "medium" },
+  { id = "palm-sugar", amount = 1, unit = "tbsp" },
+  { id = "birds-eye-chillies", amount = 3, unit = "piece" },
+  { id = "garlic", amount = 1, unit = "clove" },
+  { id = "shallot", amount = 3, unit = "medium" },
+  { id = "cucumber", amount = 1, unit = "medium" },
+  { id = "cherry-tomatoes", amount = 150, unit = "g" },
+  { id = "mint", amount = 1, unit = "bunch" },
+  { id = "coriander-leaves", amount = 4, unit = "tbsp" },
+  { id = "lettuce", amount = 1, unit = "small-head" },
+]
+steps = [
+  "Rub the beef with the salt and oil.",
+  "Sear the beef in a very hot pan for 3 to 4 minutes a side, until well browned outside and pink inside. Rest for 10 minutes.",
+  "Squeeze the limes. Finely chop the thai chillies and mince the garlic.",
+  "Stir the fish sauce, lime juice and palm sugar until the palm sugar dissolves, then add the chillies and garlic.",
+  "Taste the dressing; it should be sour, salty and hot, with a little sweetness.",
+  "Thinly slice the shallots. Halve the cucumber lengthways and slice it, and halve the cherry tomatoes.",
+  "Pick the mint leaves, roughly chop the coriander leaves and separate the lettuce leaves.",
+  "Slice the beef thinly across the grain and toss it, with any resting juices, in the dressing.",
+  "Add the shallots, cucumber, cherry tomatoes and herbs and toss gently.",
+  "Pile onto the lettuce leaves and serve straight away.",
+]
+
+[[recipe]]
+id = "01a23c28-3e98-7eaa-8567-7e4dae208b6d"
+name = "Watermelon and Feta Salad"
+serves = 4
+prep_minutes = 15
+cook_minutes = 0
+cuisine = "mediterranean"
+courses = ["salads"]
+moods = ["fresh-herby", "sweet", "light"]
+pairs_with = ["01a18c22-48cb-7c4a-a884-4d880921c8cd", "01a18c16-b1fb-7119-aad6-b093cf759ea7", "01a18c1a-e233-73f7-85d6-68f83129f860"]  # Lemon Herb Grilled Chicken, Falafel, Gigantes Plaki
+ingredients = [
+  { id = "watermelon", amount = 1, unit = "kg" },
+  { id = "feta", amount = 150, unit = "g" },
+  { id = "onion", amount = 0.5, unit = "small" },
+  { id = "lime", amount = 1, unit = "medium" },
+  { id = "mint", amount = 0.5, unit = "bunch" },
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "olives", amount = 40, unit = "g" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Squeeze the lime.",
+  "Very thinly slice the onion and soak it in the lime juice for 10 minutes to soften its bite.",
+  "Remove the rind and seeds from the watermelon and cut the flesh into 3 cm chunks. Drain off any juice.",
+  "Arrange the watermelon on a platter and crumble the feta over it in large pieces.",
+  "Scatter with the onion and its lime juice, the olives and the mint leaves, torn.",
+  "Drizzle with the olive oil, grind over the black pepper and serve straight away, while the watermelon is cold.",
+]
+
+[[recipe]]
+id = "01a23c28-3e99-7e7e-8f2a-02b4310a5ada"
+name = "Carottes Rapees"
+serves = 4
+prep_minutes = 15
+cook_minutes = 0
+cuisine = "french"
+courses = ["salads", "sides"]
+moods = ["fresh-herby", "tangy", "light"]
+also_known_as = ["french grated carrot salad"]
+pairs_with = ["01a18c1a-e252-7f62-a590-359eefff3fae", "01a18c1a-e250-74b1-966c-5ae1ee0ad31c", "01a18c22-48a9-7d28-bc67-5de769d392c2", "01a18c1a-e262-7e5c-b443-f2989481b98a"]  # Quiche Lorraine, Croque Monsieur, Mushroom Soup, Potato Leek Soup
+ingredients = [
+  { id = "carrot", amount = 500, unit = "g" },
+  { id = "dijon-mustard", amount = 1, unit = "tsp" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "olive-oil", amount = 3, unit = "tbsp" },
+  { id = "sugar", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "parsley", amount = 3, unit = "tbsp" },
+]
+steps = [
+  "Peel the carrots and grate them on the fine side of a box grater.",
+  "Squeeze the lemon and chop the parsley.",
+  "Whisk the dijon mustard, lemon juice, sugar, salt and black pepper.",
+  "Whisk in the olive oil until the dressing thickens slightly.",
+  "Toss the carrots with the dressing and parsley until evenly coated.",
+  "Rest for 15 minutes so the carrots soften slightly and absorb the dressing.",
+  "Toss again, taste for salt and serve.",
+]
+
+[[recipe]]
+id = "01a23c28-3e9a-794e-addb-1b357f6cc4a1"
+name = "Celeriac Remoulade"
+serves = 4
+prep_minutes = 20
+cook_minutes = 0
+cuisine = "french"
+courses = ["salads", "sides"]
+moods = ["creamy", "tangy"]
+also_known_as = ["celeri remoulade"]
+pairs_with = ["01a23c1e-3ad2-7d53-b0f9-4229f6d4a322", "01a18c1a-e250-74b1-966c-5ae1ee0ad31c", "01a18c1a-e262-7e5c-b443-f2989481b98a", "01a18c22-48a9-7d28-bc67-5de769d392c2"]  # Steak au Poivre, Croque Monsieur, Potato Leek Soup, Mushroom Soup
+ingredients = [
+  { id = "celeriac", amount = 600, unit = "g" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "salt", amount = 0.75, unit = "tsp" },
+  { id = "mayonnaise", amount = 120, unit = "g" },
+  { id = "dijon-mustard", amount = 2, unit = "tbsp" },
+  { id = "capers", amount = 1, unit = "tbsp" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Squeeze the lemon.",
+  "Peel the celeriac with a knife, cutting away all the knobbly skin.",
+  "Cut the celeriac into fine matchsticks with a mandoline or knife.",
+  "Toss it straight away with half the lemon juice and the salt so it doesn't turn brown. Leave for 10 minutes.",
+  "Squeeze out the liquid the celeriac releases.",
+  "Chop the capers and parsley.",
+  "Mix the mayonnaise, dijon mustard, the rest of the lemon juice, the capers and the black pepper.",
+  "Fold the celeriac into the dressing with the parsley. Taste and adjust.",
+  "Chill for 30 minutes before serving so it softens slightly.",
+]
+
+[[recipe]]
+id = "01a23c28-3e9b-7b25-bec2-0aed5d6e6e50"
+name = "Macaroni Salad"
+serves = 8
+prep_minutes = 20
+cook_minutes = 10
+plan_ahead = { wait_minutes = 120, note = "chill before serving" }
+cuisine = "american-british"
+courses = ["salads", "sides"]
+moods = ["creamy", "tangy", "comforting"]
+also_known_as = ["american macaroni salad"]
+pairs_with = ["01a23c22-42c4-74fd-9d7b-b94accd4ce3c", "01a18c1e-2c1b-7471-85fe-d890bb9e9534", "01a18c4f-8e83-7646-8bd2-bc94525cd58e"]  # Oven Pulled Pork, Veggie Burger, Black Bean Burgers
+ingredients = [
+  { id = "pasta", amount = 400, unit = "g" },
+  { id = "water", amount = 4, unit = "l" },
+  { id = "salt", amount = 1.5, unit = "tbsp" },
+  { id = "mayonnaise", amount = 250, unit = "g" },
+  { id = "apple-cider-vinegar", amount = 2, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tbsp" },
+  { id = "dijon-mustard", amount = 1, unit = "tbsp" },
+  { id = "paprika", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "celery", amount = 2, unit = "piece" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "onion", amount = 0.5, unit = "small" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Bring the water to the boil with most of the salt.",
+  "Cook the pasta for 1 minute longer than the packet time, so it stays tender when chilled.",
+  "Drain, rinse under cold running water and drain well.",
+  "Finely dice the celery, bell pepper and onion. Chop the parsley.",
+  "Whisk the mayonnaise, apple cider vinegar, sugar, dijon mustard, paprika, black pepper and the rest of the salt.",
+  "Fold the pasta and vegetables into the dressing until evenly coated.",
+  "Cover and chill for at least 2 hours; the pasta soaks up some dressing as it sits.",
+  "Stir, taste for salt and scatter with the parsley before serving.",
+]
+
+[[recipe]]
+id = "01a23c28-3e9c-7a90-ae15-f1d392ec132e"
+name = "Smashed Cucumber Salad"
+serves = 4
+prep_minutes = 15
+cook_minutes = 0
+cuisine = "chinese"
+courses = ["salads", "sides"]
+moods = ["tangy", "spicy", "fresh-herby"]
+also_known_as = ["pai huang gua"]
+pairs_with = ["01a18c0c-0c90-7f6e-b008-450543d82631", "01a18bba-785c-7cb8-834d-24e0197260c4", "01a15175-3c24-7cf4-9ec4-2e239c353e9f", "01a18c0c-0c94-7245-8103-1e8150106026"]  # Dan Dan Noodles, Kung Pao Chicken, Tofu and Broccoli Stir-Fry, Tomato and Egg Stir-Fry
+ingredients = [
+  { id = "cucumber", amount = 2, unit = "medium" },
+  { id = "salt", amount = 0.75, unit = "tsp" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "black-vinegar", amount = 2, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "sesame-oil", amount = 1, unit = "tsp" },
+  { id = "chilli-oil", amount = 1, unit = "tbsp" },
+  { id = "sesame-seeds", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Lay the cucumbers on a board and smash them firmly with the flat of a cleaver or a rolling pin until they split open.",
+  "Cut the cucumbers into 3 cm chunks.",
+  "Toss the cucumber with the salt in a colander and leave for 15 minutes to draw out moisture. Shake well and pat dry.",
+  "Mince the garlic.",
+  "Mix the garlic, black vinegar, soy sauce, sugar and sesame oil until the sugar dissolves.",
+  "Toast the sesame seeds in a dry pan for 1 minute, until golden.",
+  "Toss the cucumber with the dressing and chilli oil. Taste and adjust.",
+  "Scatter with the sesame seeds and serve straight away, while crisp.",
+]
+
+[[recipe]]
+id = "01a23c29-6171-7a2a-bd16-3af3f7f2a201"
+name = "Roast Potatoes"
+serves = 6
+prep_minutes = 15
+cook_minutes = 70
+cuisine = "american-british"
+courses = ["sides"]
+moods = ["crispy", "comforting"]
+also_known_as = ["crispy roast potatoes"]
+pairs_with = ["01a23b82-9847-71c9-9ef4-d0529c4f5b00", "01a18c22-48c9-7cf2-a1d9-362573045180", "01a18c4f-8e75-7780-bfa6-e5bcdfe6c1c8", "01a18c4f-8e7e-7813-b3c1-301bf746f818"]  # Pot Roast, Roast Chicken with Vegetables, Roasted Cauliflower Steak, Vegetable Pot Pie
+ingredients = [
+  { id = "potato", amount = 1.5, unit = "kg" },
+  { id = "water", amount = 3, unit = "l" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "oil", amount = 120, unit = "ml" },
+  { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
+  { id = "garlic", amount = 6, unit = "clove" },
+  { id = "rosemary", amount = 3, unit = "sprig" },
+]
+steps = [
+  "Heat the oven to 220°C. Pour the oil into a large, sturdy roasting tin and heat it in the oven for 10 minutes.",
+  "Peel the potatoes and cut them into 5 cm chunks.",
+  "Put the potatoes in a pot with the cold water and half the salt. Bring to the boil and simmer for 8 to 10 minutes, until the edges are soft but the centres still firm.",
+  "Drain well and leave to steam dry for 3 minutes.",
+  "Sprinkle over the all-purpose flour and the rest of the salt. Put the lid on and shake hard to rough up the edges.",
+  "Carefully tip the potatoes into the hot oil; they should sizzle. Turn to coat and spread them out in one layer.",
+  "Roast for 30 minutes, then turn them.",
+  "Lightly crush the garlic in its skin. Add it with the rosemary.",
+  "Roast for 20 to 25 minutes more, until deep golden and glassy-crisp outside and fluffy inside. Serve straight away.",
+]
+
+[[recipe]]
+id = "01a23c29-6172-7924-90b7-36f2dbc777f9"
+name = "Creamed Spinach"
+serves = 4
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "american-british"
+courses = ["sides"]
+moods = ["creamy", "comforting"]
+pairs_with = ["01a23c1e-3ad2-7d53-b0f9-4229f6d4a322", "01a23c22-42c2-704c-9489-70f24363ee36", "01a18c22-48c9-7cf2-a1d9-362573045180"]  # Steak au Poivre, Salisbury Steak, Roast Chicken with Vegetables
+ingredients = [
+  { id = "spinach", amount = 700, unit = "g" },
+  { id = "butter", amount = 3, unit = "tbsp" },
+  { id = "shallot", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
+  { id = "milk", amount = 200, unit = "ml" },
+  { id = "whipping-cream", amount = 120, unit = "ml" },
+  { id = "nutmeg", amount = 0.25, unit = "tsp" },
+  { id = "parmesan", amount = 40, unit = "g" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Wilt the spinach in batches in a large dry pot over medium-high heat, about 2 minutes a batch.",
+  "Tip the spinach into a colander, cool slightly, squeeze out as much liquid as you can and chop it roughly.",
+  "Finely chop the shallot, mince the garlic and grate the parmesan.",
+  "Melt the butter in the pot over medium heat and cook the shallot for 3 minutes, until soft.",
+  "Add the garlic and cook for 30 seconds, until fragrant.",
+  "Stir in the all-purpose flour for 1 minute.",
+  "Whisk in the milk and whipping cream a little at a time. Simmer for 3 minutes, stirring, until thick.",
+  "Add the nutmeg, parmesan, salt and black pepper.",
+  "Stir in the spinach and cook for 2 minutes, until hot and evenly coated. Taste, adjust and serve.",
+]
+
+[[recipe]]
+id = "01a23c29-6173-75f4-9a7d-8893db504cfb"
+name = "Honey Glazed Carrots"
+serves = 4
+prep_minutes = 10
+cook_minutes = 20
+cuisine = "american-british"
+courses = ["sides"]
+moods = ["sweet", "light"]
+also_known_as = ["glazed carrots"]
+pairs_with = ["01a23b82-9847-71c9-9ef4-d0529c4f5b00", "01a18c22-48c9-7cf2-a1d9-362573045180", "01a18c4f-8e7e-7813-b3c1-301bf746f818", "01a18c4f-8e75-7780-bfa6-e5bcdfe6c1c8"]  # Pot Roast, Roast Chicken with Vegetables, Vegetable Pot Pie, Roasted Cauliflower Steak
+ingredients = [
+  { id = "carrot", amount = 600, unit = "g" },
+  { id = "water", amount = 120, unit = "ml" },
+  { id = "butter", amount = 2, unit = "tbsp" },
+  { id = "honey", amount = 2, unit = "tbsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "thyme", amount = 2, unit = "sprig" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "parsley", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Peel the carrots and cut them on the diagonal into 1 cm slices.",
+  "Put them in a wide frying pan in one layer with the water, butter, honey, salt and thyme.",
+  "Bring to the boil, cover and simmer for 6 to 8 minutes, until just tender to the tip of a knife.",
+  "Uncover, raise the heat to medium-high and cook for 4 to 6 minutes, shaking the pan, until the liquid has reduced to a sticky glaze that coats the carrots.",
+  "Remove the thyme stems and chop the parsley.",
+  "Add a squeeze of the lemon, taste for salt and scatter with the parsley.",
+]
+
+[[recipe]]
+id = "01a23c29-6174-7e98-943b-916d518508fa"
+name = "Beer-Battered Onion Rings"
+serves = 4
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "american-british"
+courses = ["sides", "snacks-starters"]
+moods = ["crispy", "savoury"]
+also_known_as = ["onion rings"]
+pairs_with = ["01a18c1e-2c18-7153-810a-f7fcdbe62089", "01a18c1e-2c1b-7471-85fe-d890bb9e9534", "01a18c4f-8e83-7646-8bd2-bc94525cd58e"]  # Classic Cheeseburger, Veggie Burger, Black Bean Burgers
+ingredients = [
+  { id = "onion", amount = 2, unit = "large" },
+  { id = "all-purpose-flour", amount = 160, unit = "g" },
+  { id = "cornflour", amount = 30, unit = "g" },
+  { id = "baking-powder", amount = 1, unit = "tsp" },
+  { id = "paprika", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "beer", amount = 250, unit = "ml" },
+  { id = "oil", amount = 1, unit = "l" },
+]
+steps = [
+  "Cut the onions into 1 cm thick slices and separate them into rings, keeping the larger ones.",
+  "Toss the rings in a little of the all-purpose flour so the batter sticks.",
+  "Heat the oil in a deep, heavy pot to 185°C, when a drop of batter rises and sizzles at once.",
+  "Whisk the rest of the flour, the cornflour, baking powder, paprika and half the salt.",
+  "Whisk in the cold beer until just smooth, like a thick pancake batter.",
+  "Dip the rings in the batter a few at a time and let the excess drip off.",
+  "Fry for 2 to 3 minutes, turning once, until deep golden and crisp. Let the oil come back to temperature between batches.",
+  "Drain on a rack, sprinkle with the rest of the salt and serve straight away.",
+]
+
+[[recipe]]
+id = "01a23c29-6175-70f5-b892-83a7223f1c88"
+name = "Mozzarella Sticks"
+serves = 4
+prep_minutes = 20
+cook_minutes = 10
+plan_ahead = { wait_minutes = 60, note = "freeze the breaded sticks" }
+cuisine = "american-british"
+courses = ["snacks-starters"]
+moods = ["crispy", "comforting"]
+also_known_as = ["fried mozzarella sticks"]
+pairs_with = ["01a18c1e-2c18-7153-810a-f7fcdbe62089", "01a18c1e-2c23-72f6-82d2-c21de41d22ab"]  # Classic Cheeseburger, Buffalo Chicken Wings
+ingredients = [
+  { id = "mozzarella", amount = 450, unit = "g" },
+  { id = "all-purpose-flour", amount = 60, unit = "g" },
+  { id = "egg", amount = 2, unit = "large" },
+  { id = "breadcrumbs", amount = 120, unit = "g" },
+  { id = "dried-oregano", amount = 1, unit = "tsp" },
+  { id = "garlic-powder", amount = 0.5, unit = "tsp" },
+  { id = "parmesan", amount = 20, unit = "g" },
+  { id = "oil", amount = 1, unit = "l" },
+  { id = "pasta-sauce", amount = 250, unit = "ml" },
+]
+steps = [
+  "Cut the mozzarella into sticks about 1.5 cm thick and 8 cm long.",
+  "Finely grate the parmesan. Mix it with the breadcrumbs, dried oregano and garlic powder in a dish.",
+  "Put the all-purpose flour in a second dish and the eggs, beaten, in a third.",
+  "Coat each stick in flour, then egg, then crumbs.",
+  "Dip each stick again in the egg and crumbs for a double coat, so no cheese leaks out.",
+  "Freeze the sticks on a tray for at least 1 hour, until firm.",
+  "Heat the oil in a deep pot to 180°C, when a few crumbs sizzle at once.",
+  "Fry the frozen sticks in batches for 1 to 2 minutes, until golden. Lift them out as soon as any cheese starts to ooze.",
+  "Warm the pasta sauce. Drain the sticks on a rack and serve hot with the sauce for dipping.",
+]
+
+[[recipe]]
+id = "01a23c29-6176-7c9e-adb7-364f04b23685"
+name = "Stuffed Mushrooms"
+serves = 6
+prep_minutes = 20
+cook_minutes = 25
+cuisine = "american-british"
+courses = ["snacks-starters", "sides"]
+moods = ["savoury", "comforting"]
+pairs_with = ["01a18c22-48c9-7cf2-a1d9-362573045180", "01a18c22-48a9-7d28-bc67-5de769d392c2"]  # Roast Chicken with Vegetables, Mushroom Soup
+ingredients = [
+  { id = "mushroom", amount = 24, unit = "piece" },
+  { id = "butter", amount = 3, unit = "tbsp" },
+  { id = "shallot", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "cream-cheese", amount = 120, unit = "g" },
+  { id = "parmesan", amount = 50, unit = "g" },
+  { id = "breadcrumbs", amount = 30, unit = "g" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Heat the oven to 190°C.",
+  "Wipe the mushrooms clean, pull out the stems and chop the stems finely.",
+  "Finely chop the shallot, mince the garlic, grate the parmesan and chop the parsley.",
+  "Melt most of the butter in a frying pan over medium heat. Cook the chopped stems and shallot for 5 minutes, until the liquid has evaporated.",
+  "Add the garlic and cook for 1 minute. Cool slightly.",
+  "Mix the stem mixture with the cream cheese, most of the parmesan, half the breadcrumbs, the parsley, salt and black pepper. Taste and adjust.",
+  "Brush the mushroom caps with the olive oil and set them on a baking tray, hollow side up. Fill each one generously.",
+  "Melt the rest of the butter and mix it with the rest of the breadcrumbs and parmesan. Sprinkle over the tops.",
+  "Bake for 18 to 22 minutes, until the mushrooms are tender and the tops are golden. Cool for 5 minutes before serving.",
+]
+
+[[recipe]]
+id = "01a23c29-6177-7e9b-ab39-ea62c48a7e9d"
+name = "Jalapeno Poppers"
+serves = 6
+prep_minutes = 25
+cook_minutes = 25
+cuisine = "american-british"
+courses = ["snacks-starters"]
+moods = ["spicy", "creamy", "crispy"]
+also_known_as = ["bacon-wrapped jalapeno poppers"]
+pairs_with = ["01a18c1e-2c18-7153-810a-f7fcdbe62089", "01a18c1e-2c23-72f6-82d2-c21de41d22ab", "01a18c4f-8e63-7cd3-a190-7be2ee65327a"]  # Classic Cheeseburger, Buffalo Chicken Wings, Nachos
+ingredients = [
+  { id = "jalapeno", amount = 12, unit = "medium" },
+  { id = "cream-cheese", amount = 200, unit = "g" },
+  { id = "cheddar", amount = 80, unit = "g" },
+  { id = "garlic-powder", amount = 0.5, unit = "tsp" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "bacon", amount = 12, unit = "slice" },
+]
+steps = [
+  "Leave the cream cheese at room temperature until soft.",
+  "Heat the oven to 200°C and line a baking tray with baking parchment.",
+  "Halve the jalapenos lengthways and scrape out the seeds and white ribs with a small spoon. Wear gloves, or wash your hands well afterwards.",
+  "Grate the cheddar and finely slice the spring onions.",
+  "Mix the cream cheese, cheddar, garlic powder and spring onions.",
+  "Fill each jalapeno half with the cheese mixture, levelling it off.",
+  "Cut the bacon slices in half. Wrap a half-slice around each popper, tucking the ends underneath, and set them on the tray.",
+  "Bake for 20 to 25 minutes, until the bacon is crisp and the jalapenos are tender.",
+  "Cool for 5 minutes before serving; the filling is very hot.",
+]
+
+[[recipe]]
+id = "01a23c29-6178-76f7-b696-be46679aaa96"
+name = "Spinach Artichoke Dip"
+serves = 8
+prep_minutes = 15
+cook_minutes = 25
+cuisine = "american-british"
+courses = ["snacks-starters"]
+moods = ["creamy", "comforting"]
+also_known_as = ["hot spinach and artichoke dip"]
+pairs_with = ["01a23b82-983e-7d85-afa9-a73900609f21", "01a23b82-9840-7f73-b29d-60d253b4b40a"]  # Soft Pretzels, Garlic Bread
+ingredients = [
+  { id = "spinach", amount = 250, unit = "g" },
+  { id = "artichoke", amount = 400, unit = "g" },
+  { id = "cream-cheese", amount = 220, unit = "g" },
+  { id = "sour-cream", amount = 120, unit = "g" },
+  { id = "mayonnaise", amount = 60, unit = "g" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "parmesan", amount = 60, unit = "g" },
+  { id = "mozzarella", amount = 120, unit = "g" },
+  { id = "chilli-flakes", amount = 0.25, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "baguette", amount = 1, unit = "piece" },
+]
+steps = [
+  "Leave the cream cheese at room temperature until soft. Heat the oven to 190°C.",
+  "Wilt the spinach in a dry pan for 2 minutes. Cool, squeeze out all the liquid and chop it.",
+  "Drain and chop the artichoke. Mince the garlic and grate the parmesan and mozzarella.",
+  "Beat the cream cheese, sour cream, mayonnaise, garlic, chilli flakes and salt until smooth.",
+  "Stir in the spinach, artichoke, parmesan and most of the mozzarella. Taste and adjust.",
+  "Spread in a small baking dish and top with the rest of the mozzarella.",
+  "Bake for 20 to 25 minutes, until bubbling and golden in spots.",
+  "Slice and toast the baguette and serve it with the hot dip.",
+]
+
+[[recipe]]
+id = "01a23c29-6179-7ac9-b848-9fd928dec7ab"
+name = "Hasselback Potatoes"
+serves = 4
+prep_minutes = 20
+cook_minutes = 65
+cuisine = "european"
+courses = ["sides"]
+moods = ["crispy", "comforting"]
+pairs_with = ["01a18c22-48c9-7cf2-a1d9-362573045180", "01a23b82-984d-765b-9801-5446519c0d00", "01a18c22-48cd-7934-b769-cdb5e04cb99d"]  # Roast Chicken with Vegetables, Chicken Kiev, Baked Salmon with Herbs
+ingredients = [
+  { id = "potato", amount = 8, unit = "medium" },
+  { id = "butter", amount = 4, unit = "tbsp" },
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "thyme", amount = 3, unit = "sprig" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "parmesan", amount = 30, unit = "g" },
+]
+steps = [
+  "Heat the oven to 220°C and line a baking tray with baking parchment.",
+  "Scrub the potatoes, leaving the skins on.",
+  "Lay each potato between two chopsticks and cut thin slices 3 mm apart, stopping when the knife hits the sticks, so the base stays joined.",
+  "Crush the garlic and strip the thyme leaves. Melt the butter with the olive oil, garlic and thyme.",
+  "Brush the potatoes all over and into the cuts. Season with the salt and black pepper.",
+  "Roast for 30 minutes.",
+  "Brush again with the butter, letting it run between the slices, which will have started to fan open.",
+  "Roast for 25 to 30 minutes more, until the edges are crisp and a knife slides easily into the centre.",
+  "Grate the parmesan, sprinkle it over and roast for 5 minutes more, until melted and browned.",
+]
+
+[[recipe]]
+id = "01a23c29-617a-7b53-b011-e21363d80cbb"
+name = "Colcannon"
+serves = 6
+prep_minutes = 15
+cook_minutes = 30
+cuisine = "american-british"
+courses = ["sides"]
+moods = ["comforting", "creamy"]
+pairs_with = ["01a18c1e-2c35-7b45-ac27-4a7522d2376a", "01a23b82-9847-71c9-9ef4-d0529c4f5b00", "01a18c4f-8e7e-7813-b3c1-301bf746f818", "01a18c4f-8e7c-7950-bcb5-1169c9b59a47"]  # Bangers and Mash, Pot Roast, Vegetable Pot Pie, Mushroom Stroganoff
+ingredients = [
+  { id = "potato", amount = 1.2, unit = "kg" },
+  { id = "water", amount = 2.5, unit = "l" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "kale", amount = 200, unit = "g" },
+  { id = "butter", amount = 6, unit = "tbsp" },
+  { id = "spring-onions", amount = 4, unit = "piece" },
+  { id = "milk", amount = 200, unit = "ml" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Peel the potatoes and cut them into large chunks.",
+  "Boil the potatoes in the water with half the salt for 18 to 20 minutes, until completely tender. Drain and steam dry for 2 minutes.",
+  "Meanwhile, strip the kale leaves from the stalks and shred them finely.",
+  "Cook the kale in a little of the butter in a frying pan for 4 to 5 minutes, until tender.",
+  "Slice the spring onions. Warm them in the milk in a small pan for 3 minutes, until soft.",
+  "Mash the potatoes until smooth.",
+  "Beat in the warm milk and spring onions, half the rest of the butter, the rest of the salt and the black pepper. Fold in the kale and taste.",
+  "Serve in a mound with a well in the top and the rest of the butter melting into it.",
+]
+
+[[recipe]]
+id = "01a23c29-617b-7e56-9b3f-c1035d457c5b"
+name = "Sausage Rolls"
+serves = 8
+prep_minutes = 25
+cook_minutes = 30
+cuisine = "american-british"
+courses = ["snacks-starters"]
+moods = ["savoury", "crispy", "comforting"]
+pairs_with = ["01a15175-3c28-7e20-acbd-34fc9479bf29", "01a18c1e-2c49-7734-b225-6ad66cd5966a"]  # Tomato Soup, Coleslaw
+ingredients = [
+  { id = "sausages", amount = 500, unit = "g" },
+  { id = "onion", amount = 0.5, unit = "medium" },
+  { id = "dried-sage", amount = 1, unit = "tsp" },
+  { id = "breadcrumbs", amount = 30, unit = "g" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "puff-pastry", amount = 320, unit = "g" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Heat the oven to 200°C and line a baking tray with baking parchment.",
+  "Squeeze the meat out of the skins of the sausages into a bowl. Grate the onion.",
+  "Mix the sausage meat with the onion, dried sage, breadcrumbs and black pepper.",
+  "Unroll the puff pastry on a surface dusted with the all-purpose flour and cut it in half lengthways into two long strips.",
+  "Shape the meat into two long logs and lay one along the centre of each strip.",
+  "Beat the egg. Brush one long edge of each strip with it, fold the pastry over and press to seal. Crimp with a fork.",
+  "Cut each roll into 5 cm lengths and set them seam side down on the tray.",
+  "Brush with the rest of the egg and cut a couple of small slits in each top.",
+  "Bake for 25 to 30 minutes, until puffed and deep golden and the filling is cooked through.",
+  "Cool for 5 minutes before serving.",
+]
+
+[[recipe]]
+id = "01a23c29-617c-7228-975f-0e93554d699c"
+name = "Hush Puppies"
+serves = 6
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "american-british"
+courses = ["sides", "snacks-starters"]
+moods = ["crispy", "comforting"]
+pairs_with = ["01a18c1e-2c26-7602-b476-32b344331bf7", "01a18c4f-8e6c-75c5-a86d-561682e482fb", "01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a18c16-b1d7-7a3a-a3c6-acade1bb6015"]  # Fried Chicken, Shrimp and Grits, Coleslaw, Vegetarian Chilli
+ingredients = [
+  { id = "cornmeal", amount = 150, unit = "g" },
+  { id = "all-purpose-flour", amount = 60, unit = "g" },
+  { id = "baking-powder", amount = 2, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tbsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "onion", amount = 0.5, unit = "small" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "buttermilk", amount = 180, unit = "ml" },
+  { id = "oil", amount = 1, unit = "l" },
+]
+steps = [
+  "Whisk the cornmeal, all-purpose flour, baking powder, sugar and salt in a bowl.",
+  "Grate the onion.",
+  "Whisk the egg with the buttermilk and onion.",
+  "Stir the wet mixture into the dry until just combined into a thick batter that holds its shape. Rest for 10 minutes.",
+  "Heat the oil in a deep pot to 180°C, when a drop of batter rises and sizzles at once.",
+  "Drop in heaped teaspoonfuls of batter a few at a time, using a second spoon to push them off.",
+  "Fry for 3 minutes, turning, until deep golden and fluffy, not wet, inside when one is broken open.",
+  "Drain on paper towels and serve hot.",
+]
+
+[[recipe]]
+id = "01a23c29-617d-7671-8302-9411ad304c75"
+name = "Cheese Straws"
+serves = 8
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "american-british"
+courses = ["snacks-starters"]
+moods = ["crispy", "savoury"]
+pairs_with = ["01a15175-3c28-7e20-acbd-34fc9479bf29", "01a18c22-48a7-7e7c-8eb5-069a3ed8724b"]  # Tomato Soup, Roasted Pumpkin Soup
+ingredients = [
+  { id = "puff-pastry", amount = 320, unit = "g" },
+  { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "cheddar", amount = 80, unit = "g" },
+  { id = "parmesan", amount = 30, unit = "g" },
+  { id = "paprika", amount = 0.5, unit = "tsp" },
+  { id = "mustard-powder", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Heat the oven to 200°C and line two baking trays with baking parchment.",
+  "Finely grate the cheddar and parmesan and mix them with the paprika and mustard powder.",
+  "Roll out the puff pastry on a surface dusted with the all-purpose flour to a rectangle about 3 mm thick.",
+  "Beat the egg. Brush the pastry with it and scatter the cheese over half, pressing it in.",
+  "Fold the bare half over the cheese, press down firmly with the rolling pin and roll gently back to 3 mm thick.",
+  "Cut into strips 1.5 cm wide.",
+  "Twist each strip several times and lay it on the trays, pressing the ends down so they don't unwind. Brush lightly with egg.",
+  "Bake for 12 to 15 minutes, until puffed and deep golden.",
+  "Cool on the trays for 5 minutes, then on a rack, so they crisp.",
+]

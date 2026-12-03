@@ -1,0 +1,1772 @@
+# Classic global bakes, breads and desserts (data/recipes, ADR-0008 rules 2 and 3).
+#
+# Recipe ids are published: never change or reuse one. Prep and cook time count
+# hands-on work only; waiting such as soaking, fermenting, marinating, resting,
+# chilling or freezing is left out (ADR-0003 rule 10). Steps never state an
+# amount; the screen scales the ingredient amounts and the steps don't.
+
+[[recipe]]
+id = "01a23c2c-45e2-7ac6-ab1c-58cab6d3d657"
+name = "Black Forest Cake"
+serves = 12
+prep_minutes = 60
+cook_minutes = 35
+plan_ahead = { wait_minutes = 60, note = "chill before slicing" }
+cuisine = "european"
+courses = ["desserts"]
+moods = ["sweet", "creamy", "comforting"]
+also_known_as = ["schwarzwalder kirschtorte", "black forest gateau"]
+ingredients = [
+  { id = "all-purpose-flour", amount = 200, unit = "g" },
+  { id = "cocoa-powder", amount = 60, unit = "g" },
+  { id = "baking-powder", amount = 1.5, unit = "tsp" },
+  { id = "baking-soda", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "sugar", amount = 300, unit = "g" },
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "buttermilk", amount = 240, unit = "ml" },
+  { id = "oil", amount = 120, unit = "ml" },
+  { id = "vanilla-extract", amount = 2, unit = "tsp" },
+  { id = "water", amount = 120, unit = "ml" },
+  { id = "cherries", amount = 600, unit = "g" },
+  { id = "cornflour", amount = 2, unit = "tbsp" },
+  { id = "brandy", amount = 3, unit = "tbsp" },
+  { id = "whipping-cream", amount = 750, unit = "ml" },
+  { id = "icing-sugar", amount = 60, unit = "g" },
+  { id = "dark-chocolate", amount = 80, unit = "g" },
+  { id = "butter", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Heat the oven to 175°C. Butter two 20 cm round cake tins and line the bases with baking parchment.",
+  "Whisk the all-purpose flour, cocoa powder, baking powder, baking soda, salt and two thirds of the sugar in a large bowl.",
+  "In another bowl, whisk the eggs, buttermilk, oil and half the vanilla extract.",
+  "Stir the wet mixture into the dry, then whisk in the water, just off the boil, until smooth and thin.",
+  "Divide between the tins and bake for 30 to 35 minutes, until a skewer in the centre comes out clean.",
+  "Cool in the tins for 10 minutes, then on a rack. Slice each cake in half horizontally to make four layers.",
+  "Pit the cherries and simmer them with the rest of the sugar for 5 minutes.",
+  "Mix the cornflour with a spoonful of the juice, stir it in and simmer for 1 minute, until thick and glossy. Cool, then drain, keeping the syrup.",
+  "Stir the brandy into the syrup.",
+  "Whip the whipping cream with the icing sugar and the rest of the vanilla extract to soft, pipeable peaks.",
+  "Brush a cake layer with the syrup, spread with a layer of the whipped mixture and scatter with cherries. Repeat with the next two layers, then top with the last layer.",
+  "Cover the top and sides with most of the rest of the whipped mixture, keeping some back for rosettes.",
+  "Shave the dark chocolate with a vegetable peeler and press it onto the sides and top.",
+  "Pipe rosettes around the edge and top each with a cherry. Chill for at least 1 hour before slicing.",
+]
+
+[[recipe]]
+id = "01a23c2c-45e3-75e1-a63b-2e182cceac1d"
+name = "Sachertorte"
+serves = 12
+prep_minutes = 40
+cook_minutes = 50
+plan_ahead = { wait_minutes = 120, note = "let the glaze set" }
+cuisine = "european"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+also_known_as = ["sacher torte"]
+ingredients = [
+  { id = "dark-chocolate", amount = 230, unit = "g" },
+  { id = "butter", amount = 130, unit = "g" },
+  { id = "icing-sugar", amount = 110, unit = "g" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "egg", amount = 6, unit = "large" },
+  { id = "sugar", amount = 310, unit = "g" },
+  { id = "all-purpose-flour", amount = 130, unit = "g" },
+  { id = "salt", amount = 1, unit = "pinch" },
+  { id = "jam", amount = 250, unit = "g" },
+  { id = "water", amount = 120, unit = "ml" },
+  { id = "whipping-cream", amount = 250, unit = "ml" },
+]
+steps = [
+  "Heat the oven to 170°C. Butter a 23 cm springform tin and line the base with baking parchment. Leave the rest of the butter to soften.",
+  "Bring a little of the water to a bare simmer. Melt half the dark chocolate in a bowl set over it and cool slightly.",
+  "Separate the eggs.",
+  "Beat the soft butter with the icing sugar and vanilla extract for 3 minutes, until pale.",
+  "Beat in the yolks one at a time, then the melted chocolate.",
+  "Whisk the whites with the salt to soft peaks, then whisk in a third of the sugar a little at a time until glossy and firm.",
+  "Fold a third of the whites into the chocolate mixture to loosen it, then fold in the rest alternately with the sifted all-purpose flour.",
+  "Spread in the tin and bake for 45 to 50 minutes, until a skewer comes out clean.",
+  "Cool in the tin for 10 minutes, then turn out onto a rack. Cool completely and level the top.",
+  "Slice the cake in half horizontally. Warm the jam and push it through a sieve.",
+  "Spread a thin layer of jam on the bottom half, replace the top and brush the top and sides with the rest. Leave for 30 minutes to set.",
+  "For the glaze, boil the rest of the sugar with the rest of the water until syrupy and a drop forms a soft thread between your fingers when cooled.",
+  "Take off the heat, add the rest of the chocolate, chopped, and stir until smooth and thick.",
+  "Pour the glaze over the cake in one go and smooth it over the top and sides with as few strokes as possible.",
+  "Leave to set for 2 hours at cool room temperature. Whip the whipping cream softly, unsweetened, and serve it alongside.",
+]
+
+[[recipe]]
+id = "01a23c2c-45e4-7b1b-b929-2597c831fa26"
+name = "Angel Food Cake"
+serves = 12
+prep_minutes = 25
+cook_minutes = 40
+plan_ahead = { wait_minutes = 120, note = "cool the cake upside down" }
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "light"]
+ingredients = [
+  { id = "cake-flour", amount = 120, unit = "g" },
+  { id = "sugar", amount = 300, unit = "g" },
+  { id = "egg", amount = 12, unit = "large" },
+  { id = "cream-of-tartar", amount = 1.5, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "vanilla-extract", amount = 1.5, unit = "tsp" },
+  { id = "almond-extract", amount = 0.25, unit = "tsp" },
+  { id = "strawberries", amount = 300, unit = "g" },
+]
+steps = [
+  "Heat the oven to 175°C. Have ready an ungreased 25 cm tube pan with a removable base; the batter needs to cling to the sides.",
+  "Sift the cake flour with a third of the sugar three times, so it is very light.",
+  "Separate the eggs, with no trace of yolk in the whites. Keep the yolks for another use.",
+  "Whisk the whites with the cream of tartar and salt until foamy.",
+  "Add the rest of the sugar a spoonful at a time and whisk to soft, glossy peaks that just bend over.",
+  "Whisk in the vanilla extract and almond extract.",
+  "Sift the flour mixture over the whites in four additions, folding gently after each, until no dry streaks remain.",
+  "Spoon into the pan, run a knife through to pop air pockets and smooth the top.",
+  "Bake for 35 to 40 minutes, until golden and springy and the cracks on top look dry.",
+  "Turn the pan upside down at once, over the neck of a bottle if it has no feet, and cool completely, about 2 hours.",
+  "Run a thin knife around the sides and tube to release the cake.",
+  "Slice the strawberries. Cut the cake with a serrated knife and serve with the strawberries.",
+]
+
+[[recipe]]
+id = "01a23c2c-45e5-74ca-ba3b-465e738265d8"
+name = "Pineapple Upside-Down Cake"
+serves = 10
+prep_minutes = 20
+cook_minutes = 45
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+ingredients = [
+  { id = "butter", amount = 170, unit = "g" },
+  { id = "brown-sugar", amount = 100, unit = "g" },
+  { id = "pineapple", amount = 8, unit = "slice" },
+  { id = "glace-cherries", amount = 8, unit = "piece" },
+  { id = "all-purpose-flour", amount = 190, unit = "g" },
+  { id = "baking-powder", amount = 2, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "sugar", amount = 150, unit = "g" },
+  { id = "egg", amount = 2, unit = "large" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "milk", amount = 120, unit = "ml" },
+]
+steps = [
+  "Heat the oven to 175°C. Leave most of the butter to soften.",
+  "Melt a third of the butter and pour it into a 23 cm round cake tin at least 5 cm deep. Sprinkle the brown sugar evenly over it.",
+  "Pat the pineapple rings dry and arrange them on the sugar. Set the glace cherries in the centres of the rings.",
+  "Whisk the all-purpose flour, baking powder and salt.",
+  "Beat the soft butter with the sugar for 3 minutes, until pale and fluffy.",
+  "Beat in the eggs one at a time, then the vanilla extract.",
+  "Fold in the flour mixture in three additions, alternating with the milk, until just smooth.",
+  "Spread the batter carefully over the fruit.",
+  "Bake for 40 to 45 minutes, until golden and a skewer in the centre comes out clean.",
+  "Cool in the tin for 5 minutes only. Run a knife around the edge, set a plate on top and flip it over.",
+  "Lift off the tin and scrape any stuck topping back onto the cake. Serve warm or at room temperature.",
+]
+
+[[recipe]]
+id = "01a23c2c-45e6-7869-a395-f3b8762aa21d"
+name = "Swiss Roll"
+serves = 10
+prep_minutes = 30
+cook_minutes = 12
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "light"]
+also_known_as = ["jam roll", "jelly roll"]
+ingredients = [
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "sugar", amount = 120, unit = "g" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "all-purpose-flour", amount = 100, unit = "g" },
+  { id = "baking-powder", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 1, unit = "pinch" },
+  { id = "butter", amount = 1, unit = "tbsp" },
+  { id = "jam", amount = 200, unit = "g" },
+  { id = "whipping-cream", amount = 200, unit = "ml" },
+  { id = "icing-sugar", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Heat the oven to 200°C. Butter a 23 by 33 cm swiss roll tin and line it with baking parchment.",
+  "Whisk the eggs and most of the sugar with an electric mixer for 6 to 8 minutes, until very thick and pale and the batter leaves a trail on the surface for 3 seconds.",
+  "Whisk in the vanilla extract.",
+  "Sift over the all-purpose flour, baking powder and salt and fold in gently until no streaks remain.",
+  "Spread the batter into the tin, right into the corners.",
+  "Bake for 9 to 11 minutes, until golden and springy to the touch.",
+  "Lay a sheet of baking parchment on the counter and sprinkle it with the rest of the sugar.",
+  "Turn the hot sponge onto it and peel off the lining paper. Starting from a short end, roll it up loosely with the sugared paper inside. Cool completely while rolled.",
+  "Whip the whipping cream to soft peaks.",
+  "Unroll the sponge gently and spread it with the jam, then the whipped mixture.",
+  "Roll it up again without the paper, set it seam side down and dust with the icing sugar.",
+]
+
+[[recipe]]
+id = "01a23c2c-45e7-7584-ad28-719a4120fc68"
+name = "Marble Cake"
+serves = 12
+prep_minutes = 20
+cook_minutes = 55
+cuisine = "european"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+also_known_as = ["marmorkuchen"]
+ingredients = [
+  { id = "butter", amount = 230, unit = "g" },
+  { id = "sugar", amount = 230, unit = "g" },
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "vanilla-extract", amount = 2, unit = "tsp" },
+  { id = "all-purpose-flour", amount = 250, unit = "g" },
+  { id = "baking-powder", amount = 2, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "milk", amount = 120, unit = "ml" },
+  { id = "cocoa-powder", amount = 25, unit = "g" },
+]
+steps = [
+  "Leave the butter at room temperature until soft.",
+  "Heat the oven to 175°C. Butter a 23 by 13 cm loaf tin and line it with baking parchment.",
+  "Beat the soft butter and sugar for 4 to 5 minutes, until pale and fluffy.",
+  "Beat in the eggs one at a time, then the vanilla extract.",
+  "Whisk the all-purpose flour, baking powder and salt together.",
+  "Fold the flour mixture into the butter mixture in three additions, alternating with most of the milk, until smooth.",
+  "Spoon a little under half the batter into another bowl and stir in the cocoa powder and the rest of the milk.",
+  "Spoon the plain and chocolate batters into the tin in alternating dollops.",
+  "Draw a knife through in a few loose figure-of-eight swirls; don't over-mix.",
+  "Bake for 50 to 55 minutes, until a skewer comes out clean.",
+  "Cool in the tin for 10 minutes, then turn out onto a rack.",
+]
+
+[[recipe]]
+id = "01a23c2d-0f62-74db-83a5-80bca349e294"
+name = "Coffee and Walnut Cake"
+serves = 12
+prep_minutes = 30
+cook_minutes = 30
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+ingredients = [
+  { id = "instant-coffee", amount = 3, unit = "tbsp" },
+  { id = "water", amount = 3, unit = "tbsp" },
+  { id = "butter", amount = 400, unit = "g" },
+  { id = "brown-sugar", amount = 230, unit = "g" },
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "self-raising-flour", amount = 230, unit = "g" },
+  { id = "baking-powder", amount = 1, unit = "tsp" },
+  { id = "walnuts", amount = 120, unit = "g" },
+  { id = "milk", amount = 2, unit = "tbsp" },
+  { id = "icing-sugar", amount = 350, unit = "g" },
+]
+steps = [
+  "Leave the butter at room temperature until very soft.",
+  "Heat the oven to 180°C. Butter two 20 cm round cake tins and line the bases with baking parchment.",
+  "Dissolve the instant coffee in the water, just off the boil, and cool.",
+  "Chop most of the walnuts, keeping some whole halves for the top.",
+  "Beat half the soft butter with the brown sugar for 4 minutes, until light.",
+  "Beat in the eggs one at a time, adding a spoonful of the self-raising flour with the last one.",
+  "Fold in the rest of the flour and the baking powder, then two thirds of the coffee, the milk and the chopped walnuts.",
+  "Divide between the tins and level the tops.",
+  "Bake for 25 to 30 minutes, until risen and springy and a skewer comes out clean. Cool in the tins for 5 minutes, then on a rack.",
+  "For the icing, beat the rest of the butter until very soft. Beat in the sifted icing sugar and the rest of the coffee for 3 minutes, until fluffy.",
+  "Sandwich the cakes with half the icing and spread the rest on top.",
+  "Decorate with the walnut halves.",
+]
+
+[[recipe]]
+id = "01a23c2d-0f63-7cf9-9c21-32e1200e9771"
+name = "Lamingtons"
+serves = 12
+prep_minutes = 45
+cook_minutes = 30
+plan_ahead = { wait_minutes = 120, note = "chill the cake, then set the coating" }
+cuisine = "american-british"
+courses = ["desserts", "snacks-starters"]
+moods = ["sweet", "comforting"]
+ingredients = [
+  { id = "butter", amount = 130, unit = "g" },
+  { id = "sugar", amount = 200, unit = "g" },
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "all-purpose-flour", amount = 220, unit = "g" },
+  { id = "baking-powder", amount = 2, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "milk", amount = 250, unit = "ml" },
+  { id = "icing-sugar", amount = 400, unit = "g" },
+  { id = "cocoa-powder", amount = 40, unit = "g" },
+  { id = "water", amount = 4, unit = "tbsp" },
+  { id = "desiccated-coconut", amount = 250, unit = "g" },
+]
+steps = [
+  "Leave most of the butter at room temperature until soft.",
+  "Heat the oven to 180°C. Butter a 20 by 30 cm baking tin and line it with baking parchment.",
+  "Beat the soft butter with the sugar for 4 minutes, until pale.",
+  "Beat in the eggs one at a time, then the vanilla extract.",
+  "Fold in the all-purpose flour, baking powder and salt alternately with half the milk.",
+  "Spread in the tin and bake for 25 to 30 minutes, until a skewer comes out clean.",
+  "Cool completely, then chill for 1 hour; a cold cake is much easier to coat.",
+  "Trim the edges and cut the cake into even 5 cm squares.",
+  "For the coating, sift the icing sugar and cocoa powder into a heatproof bowl. Add the rest of the butter and milk and the water.",
+  "Stir over a pan of simmering water until smooth and pourable.",
+  "Spread the desiccated coconut on a plate.",
+  "Using two forks, dip each square into the coating, let the excess drip off, then roll it in the desiccated coconut.",
+  "Set on a rack for 1 hour, until the coating is firm.",
+]
+
+[[recipe]]
+id = "01a23c2d-0f64-79a0-90e9-06e196c01076"
+name = "Madeira Cake"
+serves = 10
+prep_minutes = 15
+cook_minutes = 60
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+ingredients = [
+  { id = "butter", amount = 180, unit = "g" },
+  { id = "sugar", amount = 180, unit = "g" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "self-raising-flour", amount = 180, unit = "g" },
+  { id = "all-purpose-flour", amount = 80, unit = "g" },
+  { id = "milk", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Leave the butter at room temperature until soft.",
+  "Heat the oven to 165°C. Butter a 23 by 13 cm loaf tin and line it with baking parchment.",
+  "Finely grate the zest of the lemon and squeeze a little of its juice.",
+  "Beat the soft butter, most of the sugar and the lemon zest for 4 to 5 minutes, until pale and fluffy.",
+  "Beat in the eggs one at a time, adding a spoonful of the self-raising flour with each to stop curdling.",
+  "Fold in the rest of the self-raising flour and the all-purpose flour, then the milk and the lemon juice, to a soft dropping consistency.",
+  "Spoon into the tin, level the top and sprinkle with the rest of the sugar.",
+  "Bake for 55 to 65 minutes, until golden with a crack along the top and a skewer comes out clean.",
+  "Cool in the tin for 10 minutes, then on a rack. It keeps, wrapped, for up to 5 days.",
+]
+
+[[recipe]]
+id = "01a23c2d-0f65-7768-8247-4a8deb82c113"
+name = "Tarta de Santiago"
+serves = 10
+prep_minutes = 15
+cook_minutes = 40
+cuisine = "spanish-portuguese"
+courses = ["desserts"]
+moods = ["sweet", "light"]
+also_known_as = ["santiago almond cake"]
+ingredients = [
+  { id = "almond-flour", amount = 250, unit = "g" },
+  { id = "sugar", amount = 250, unit = "g" },
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "ground-cinnamon", amount = 0.5, unit = "tsp" },
+  { id = "butter", amount = 1, unit = "tbsp" },
+  { id = "icing-sugar", amount = 3, unit = "tbsp" },
+]
+steps = [
+  "Heat the oven to 180°C. Butter a 23 cm springform tin and line the base with baking parchment.",
+  "Finely grate the zest of the lemon.",
+  "Whisk the eggs and sugar for 3 to 4 minutes, until pale and slightly thickened.",
+  "Fold in the almond flour, lemon zest and ground cinnamon until evenly mixed.",
+  "Pour into the tin and bake for 35 to 40 minutes, until golden, set in the centre and a skewer comes out clean.",
+  "Cool completely in the tin.",
+  "Lay a cross-shaped paper stencil in the centre and dust the whole top with the icing sugar. Lift the stencil off carefully and serve.",
+]
+
+[[recipe]]
+id = "01a23c2d-0f66-7f75-806f-17b5ba883d68"
+name = "Kladdkaka"
+serves = 8
+prep_minutes = 10
+cook_minutes = 20
+cuisine = "european"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+also_known_as = ["swedish sticky chocolate cake"]
+ingredients = [
+  { id = "butter", amount = 120, unit = "g" },
+  { id = "sugar", amount = 200, unit = "g" },
+  { id = "egg", amount = 2, unit = "large" },
+  { id = "cocoa-powder", amount = 40, unit = "g" },
+  { id = "all-purpose-flour", amount = 80, unit = "g" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "whipping-cream", amount = 200, unit = "ml" },
+]
+steps = [
+  "Heat the oven to 175°C. Butter a 20 cm springform tin with a little of the butter and dust it with a little of the cocoa powder.",
+  "Melt the rest of the butter and let it cool for 5 minutes.",
+  "Whisk the eggs and sugar for 1 minute, until just combined; you don't want air in this cake.",
+  "Sift in the rest of the cocoa powder, the all-purpose flour and the salt.",
+  "Add the vanilla extract and melted butter and stir until smooth and glossy.",
+  "Pour into the tin and bake for 15 to 18 minutes, until the edges are set and the top has a crackly crust but the centre still wobbles.",
+  "Cool completely in the tin, then chill for 30 minutes to firm the sticky middle.",
+  "Lightly whip the whipping cream and serve it with the cake.",
+]
+
+[[recipe]]
+id = "01a23c2d-0f67-7f0d-ba21-048f8695977e"
+name = "Torta Caprese"
+serves = 10
+prep_minutes = 20
+cook_minutes = 45
+cuisine = "italian"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+also_known_as = ["caprese chocolate almond cake"]
+ingredients = [
+  { id = "dark-chocolate", amount = 200, unit = "g" },
+  { id = "butter", amount = 200, unit = "g" },
+  { id = "egg", amount = 5, unit = "large" },
+  { id = "sugar", amount = 180, unit = "g" },
+  { id = "almond-flour", amount = 200, unit = "g" },
+  { id = "salt", amount = 1, unit = "pinch" },
+  { id = "icing-sugar", amount = 2, unit = "tbsp" },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "Heat the oven to 170°C. Butter a 23 cm springform tin with a little of the butter and line the base with baking parchment.",
+  "Bring the water to a bare simmer in a pan. Melt the dark chocolate and the rest of the butter in a bowl set over it, stirring until smooth. Cool for 10 minutes.",
+  "Separate the eggs.",
+  "Whisk the yolks with half the sugar for 3 minutes, until pale.",
+  "Stir in the chocolate mixture, then the almond flour.",
+  "Whisk the whites with the salt to soft peaks, then add the rest of the sugar and whisk until glossy and firm.",
+  "Fold a third of the whites into the chocolate mixture to loosen it, then gently fold in the rest.",
+  "Pour into the tin and bake for 40 to 45 minutes, until the top is crisp and cracked and a skewer comes out with moist crumbs.",
+  "Cool completely in the tin, then dust with the icing sugar.",
+]
+
+[[recipe]]
+id = "01a23c2d-0f68-71e2-b70a-5fbfced67b0a"
+name = "Olive Oil Cake"
+serves = 10
+prep_minutes = 15
+cook_minutes = 45
+cuisine = "italian"
+courses = ["desserts"]
+moods = ["sweet", "fresh-herby", "light"]
+also_known_as = ["torta all'olio d'oliva"]
+ingredients = [
+  { id = "all-purpose-flour", amount = 250, unit = "g" },
+  { id = "baking-powder", amount = 2, unit = "tsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "sugar", amount = 200, unit = "g" },
+  { id = "orange", amount = 1, unit = "medium" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "olive-oil", amount = 180, unit = "ml" },
+  { id = "milk", amount = 180, unit = "ml" },
+  { id = "butter", amount = 1, unit = "tbsp" },
+  { id = "icing-sugar", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Heat the oven to 175°C. Butter a 23 cm round cake tin and line the base with baking parchment.",
+  "Whisk the all-purpose flour, baking powder and salt.",
+  "Finely grate the zest of the orange and lemon, then squeeze the orange.",
+  "Whisk the eggs, sugar and zest for 3 minutes, until pale and thick.",
+  "Whisk in the olive oil a little at a time, then the milk and orange juice.",
+  "Fold in the dry ingredients until just smooth and pour into the tin.",
+  "Bake for 40 to 45 minutes, until deep golden and a skewer in the centre comes out clean.",
+  "Cool in the tin for 15 minutes, then on a rack.",
+  "Dust with the icing sugar before serving.",
+]
+
+[[recipe]]
+id = "01a23c2d-0f69-71ab-896d-ca7e4d923c13"
+name = "Chiffon Cake"
+serves = 12
+prep_minutes = 25
+cook_minutes = 55
+plan_ahead = { wait_minutes = 90, note = "cool the cake upside down" }
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "light"]
+ingredients = [
+  { id = "cake-flour", amount = 220, unit = "g" },
+  { id = "sugar", amount = 300, unit = "g" },
+  { id = "baking-powder", amount = 1, unit = "tbsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "oil", amount = 120, unit = "ml" },
+  { id = "egg", amount = 7, unit = "large" },
+  { id = "water", amount = 180, unit = "ml" },
+  { id = "vanilla-extract", amount = 2, unit = "tsp" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "cream-of-tartar", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Heat the oven to 165°C. Have ready an ungreased 25 cm tube pan.",
+  "Separate the eggs. Finely grate the zest of the lemon.",
+  "Sift the cake flour, two thirds of the sugar, the baking powder and salt into a bowl and make a well in the centre.",
+  "Add the oil, yolks, cold water, vanilla extract and lemon zest to the well and beat until smooth.",
+  "Whisk the whites with the cream of tartar until foamy.",
+  "Whisk in the rest of the sugar a little at a time until the whites hold stiff, glossy peaks.",
+  "Fold a third of the whites into the yolk batter, then gently fold in the rest until no white streaks remain.",
+  "Pour into the pan and bake for 50 to 55 minutes, until the top springs back when pressed.",
+  "Turn the pan upside down at once and cool completely, about 1.5 hours.",
+  "Run a knife around the sides and tube to release the cake.",
+]
+
+[[recipe]]
+id = "01a23c2d-0f6a-7c44-b975-53f9111c16f6"
+name = "Basbousa"
+serves = 12
+prep_minutes = 20
+cook_minutes = 40
+plan_ahead = { wait_minutes = 120, note = "let the syrup soak in" }
+cuisine = "middle-eastern"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+also_known_as = ["revani", "hareeseh"]
+ingredients = [
+  { id = "sugar", amount = 400, unit = "g" },
+  { id = "water", amount = 250, unit = "ml" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "orange-blossom-water", amount = 1, unit = "tsp" },
+  { id = "semolina", amount = 300, unit = "g" },
+  { id = "desiccated-coconut", amount = 50, unit = "g" },
+  { id = "baking-powder", amount = 1.5, unit = "tsp" },
+  { id = "butter", amount = 120, unit = "g" },
+  { id = "curd", amount = 250, unit = "g" },
+  { id = "almonds", amount = 30, unit = "g" },
+]
+steps = [
+  "For the syrup, boil most of the sugar with the water and the juice of the lemon for 8 to 10 minutes, until slightly syrupy.",
+  "Stir in the orange blossom water and let the syrup cool completely.",
+  "Heat the oven to 180°C. Butter a 23 by 33 cm baking tin with a little of the butter and melt the rest.",
+  "Mix the semolina, desiccated coconut, baking powder and the rest of the sugar.",
+  "Stir in the melted butter until the grains are coated, then the plain yogurt, to a thick, spreadable batter.",
+  "Spread in the tin and smooth the top with wet hands.",
+  "Score into diamonds with a knife and press the almonds in, one in the centre of each.",
+  "Bake for 35 to 40 minutes, until deep golden. Run under a hot grill for 1 to 2 minutes for a darker top, watching closely.",
+  "Pour the cold syrup slowly over the hot cake.",
+  "Leave for at least 2 hours to soak in, then cut along the scored lines.",
+]
+
+[[recipe]]
+id = "01a23c2d-0f6b-7ffc-87bb-068078d1b4cb"
+name = "Hummingbird Cake"
+serves = 12
+prep_minutes = 30
+cook_minutes = 30
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+ingredients = [
+  { id = "all-purpose-flour", amount = 360, unit = "g" },
+  { id = "baking-soda", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "ground-cinnamon", amount = 1.5, unit = "tsp" },
+  { id = "sugar", amount = 400, unit = "g" },
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "oil", amount = 240, unit = "ml" },
+  { id = "vanilla-extract", amount = 2, unit = "tsp" },
+  { id = "pineapple", amount = 220, unit = "g" },
+  { id = "banana", amount = 3, unit = "medium" },
+  { id = "pecans", amount = 150, unit = "g" },
+  { id = "cream-cheese", amount = 450, unit = "g" },
+  { id = "butter", amount = 230, unit = "g" },
+  { id = "icing-sugar", amount = 450, unit = "g" },
+]
+steps = [
+  "Leave the butter at room temperature until soft. Heat the oven to 175°C.",
+  "Butter three 23 cm round cake tins and line the bases with baking parchment.",
+  "Toast the pecans in the oven for 8 minutes, until fragrant, then chop them.",
+  "Mash the bananas. Crush the pineapple with its juice.",
+  "Whisk the all-purpose flour, baking soda, salt, ground cinnamon and sugar.",
+  "Stir in the eggs, oil and half the vanilla extract until just moistened; don't beat.",
+  "Fold in the pineapple, bananas and most of the pecans.",
+  "Divide between the tins and bake for 25 to 30 minutes, until a skewer comes out clean.",
+  "Cool in the tins for 10 minutes, then completely on racks.",
+  "For the frosting, beat the cold cream cheese and soft butter until smooth, then beat in the sifted icing sugar and the rest of the vanilla extract until fluffy.",
+  "Stack the layers with frosting between them, then cover the top and sides.",
+  "Scatter with the rest of the pecans and chill for 30 minutes before slicing.",
+]
+
+[[recipe]]
+id = "01a23c2d-dcb5-7f9a-a2c9-62ddc9019d12"
+name = "Lemon Meringue Pie"
+serves = 10
+prep_minutes = 45
+cook_minutes = 45
+plan_ahead = { wait_minutes = 120, note = "cool before slicing" }
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["tangy", "sweet"]
+ingredients = [
+  { id = "shortcrust-pastry", amount = 320, unit = "g" },
+  { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
+  { id = "lemon", amount = 4, unit = "medium" },
+  { id = "cornflour", amount = 50, unit = "g" },
+  { id = "water", amount = 300, unit = "ml" },
+  { id = "sugar", amount = 350, unit = "g" },
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "butter", amount = 50, unit = "g" },
+  { id = "cream-of-tartar", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Roll out the shortcrust pastry on a surface dusted with the all-purpose flour and line a 23 cm loose-based tart tin. Prick the base and chill for 20 minutes.",
+  "Heat the oven to 190°C.",
+  "Line the pastry with baking parchment and baking beans and bake for 15 minutes.",
+  "Remove the parchment and beans and bake for 8 to 10 minutes more, until golden and dry. Lower the oven to 175°C.",
+  "Finely grate the zest of the lemons and squeeze their juice. Separate the eggs.",
+  "Whisk the cornflour with a little of the water until smooth. Add the rest of the water, the lemon juice, zest and half the sugar.",
+  "Bring to the boil, whisking, and cook for 1 minute, until very thick.",
+  "Take off the heat and whisk in the butter, then the yolks.",
+  "Return to low heat and whisk for 2 minutes, until it thickens further. Pour into the pastry case.",
+  "For the meringue, whisk the whites and the rest of the sugar in a heatproof bowl over simmering water until the sugar dissolves and the mixture feels hot to the touch.",
+  "Take off the heat, add the cream of tartar and whisk for 5 to 6 minutes, until stiff, glossy and cool.",
+  "Spread the meringue over the warm filling, sealing it to the pastry edge so it doesn't shrink, and swirl into peaks.",
+  "Bake for 10 to 12 minutes, until the peaks are golden.",
+  "Cool for at least 2 hours before slicing.",
+]
+
+[[recipe]]
+id = "01a23c2d-dcb6-76f5-91e2-8e33cc04cc6b"
+name = "Banoffee Pie"
+serves = 10
+prep_minutes = 30
+cook_minutes = 10
+plan_ahead = { wait_minutes = 120, note = "chill the toffee base" }
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "creamy"]
+also_known_as = ["banoffi pie"]
+ingredients = [
+  { id = "digestive-biscuits", amount = 250, unit = "g" },
+  { id = "butter", amount = 180, unit = "g" },
+  { id = "brown-sugar", amount = 100, unit = "g" },
+  { id = "condensed-milk", amount = 400, unit = "g" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "banana", amount = 3, unit = "large" },
+  { id = "whipping-cream", amount = 400, unit = "ml" },
+  { id = "icing-sugar", amount = 2, unit = "tbsp" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "dark-chocolate", amount = 20, unit = "g" },
+]
+steps = [
+  "Crush the digestive biscuits to fine crumbs.",
+  "Melt a little under half the butter and mix it with the crumbs.",
+  "Press the crumbs firmly into the base and sides of a 23 cm loose-based tart tin and chill for 20 minutes.",
+  "For the toffee, melt the rest of the butter with the brown sugar in a pan over low heat, stirring, until the brown sugar dissolves.",
+  "Add the condensed milk and salt and bring to a gentle boil, stirring constantly and scraping the bottom, for 3 to 5 minutes, until thick and deep golden. Don't let it catch.",
+  "Pour the toffee over the base, spread it level and chill for at least 2 hours, until set.",
+  "Slice the bananas and arrange them over the toffee.",
+  "Whip the whipping cream with the icing sugar and vanilla extract to soft peaks and pile it on top.",
+  "Grate the dark chocolate over and serve in wedges within a few hours, while the bananas are fresh.",
+]
+
+[[recipe]]
+id = "01a23c2d-dcb7-742e-ac8c-1884dd0d93e9"
+name = "Bakewell Tart"
+serves = 10
+prep_minutes = 30
+cook_minutes = 50
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+ingredients = [
+  { id = "shortcrust-pastry", amount = 320, unit = "g" },
+  { id = "all-purpose-flour", amount = 40, unit = "g" },
+  { id = "jam", amount = 150, unit = "g" },
+  { id = "butter", amount = 150, unit = "g" },
+  { id = "sugar", amount = 150, unit = "g" },
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "almond-flour", amount = 150, unit = "g" },
+  { id = "almond-extract", amount = 0.5, unit = "tsp" },
+  { id = "almond-flakes", amount = 25, unit = "g" },
+  { id = "icing-sugar", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Leave the butter at room temperature until soft.",
+  "Roll out the shortcrust pastry on a surface dusted with a little of the all-purpose flour and line a 23 cm loose-based tart tin. Chill for 20 minutes.",
+  "Heat the oven to 190°C.",
+  "Line the pastry with baking parchment and baking beans and bake for 15 minutes. Remove them and bake for 5 minutes more, until pale golden. Lower the oven to 175°C.",
+  "Spread the jam over the base of the pastry case.",
+  "Beat the soft butter and sugar for 3 minutes, until pale.",
+  "Beat in the eggs one at a time, then fold in the almond flour, the rest of the all-purpose flour and the almond extract.",
+  "Spread the almond mixture gently over the jam, right to the edges, and scatter with the almond flakes.",
+  "Bake for 30 to 35 minutes, until golden and springy and a skewer in the centre comes out clean.",
+  "Cool in the tin and dust with the icing sugar.",
+]
+
+[[recipe]]
+id = "01a23c2d-dcb8-7941-a011-ad27ab123a0c"
+name = "Treacle Tart"
+serves = 10
+prep_minutes = 25
+cook_minutes = 50
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+ingredients = [
+  { id = "shortcrust-pastry", amount = 320, unit = "g" },
+  { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
+  { id = "golden-syrup", amount = 450, unit = "g" },
+  { id = "breadcrumbs", amount = 120, unit = "g" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "whipping-cream", amount = 60, unit = "ml" },
+  { id = "dry-ginger-powder", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Roll out the shortcrust pastry on a surface dusted with the all-purpose flour and line a 23 cm loose-based tart tin. Chill for 20 minutes.",
+  "Heat the oven to 190°C.",
+  "Line the pastry with baking parchment and baking beans and bake for 15 minutes. Remove them and bake for 5 minutes more. Lower the oven to 170°C.",
+  "Finely grate the zest of the lemon and squeeze its juice.",
+  "Warm the golden syrup in a pan over low heat for 2 minutes, until runny but not hot.",
+  "Stir in the breadcrumbs, lemon zest and juice and the dry ginger powder. Leave for 5 minutes so the crumbs soak up the syrup.",
+  "Beat the egg with the whipping cream and stir it in.",
+  "Pour into the pastry case.",
+  "Bake for 30 to 35 minutes, until golden and just set with a slight wobble in the centre.",
+  "Cool for at least 30 minutes and serve warm or at room temperature.",
+]
+
+[[recipe]]
+id = "01a23c2d-dcb9-7549-afdf-9b87498df9be"
+name = "Tarte au Citron"
+serves = 10
+prep_minutes = 40
+cook_minutes = 45
+plan_ahead = { wait_minutes = 120, note = "chill until set" }
+cuisine = "french"
+courses = ["desserts"]
+moods = ["tangy", "sweet", "creamy"]
+also_known_as = ["french lemon tart"]
+ingredients = [
+  { id = "all-purpose-flour", amount = 200, unit = "g" },
+  { id = "icing-sugar", amount = 60, unit = "g" },
+  { id = "salt", amount = 1, unit = "pinch" },
+  { id = "butter", amount = 120, unit = "g" },
+  { id = "egg", amount = 6, unit = "large" },
+  { id = "water", amount = 1, unit = "tbsp" },
+  { id = "lemon", amount = 4, unit = "medium" },
+  { id = "sugar", amount = 180, unit = "g" },
+  { id = "whipping-cream", amount = 150, unit = "ml" },
+]
+steps = [
+  "Dice the butter and keep it cold. Separate one of the eggs.",
+  "Pulse the all-purpose flour, icing sugar, salt and butter in a food processor to fine crumbs.",
+  "Add the yolk and the cold water and pulse until the dough just clumps.",
+  "Flatten into a disc, wrap and chill for 30 minutes.",
+  "Roll out to 3 mm and line a 23 cm loose-based tart tin. Prick the base and chill for 20 minutes.",
+  "Heat the oven to 190°C.",
+  "Line the pastry with baking parchment and baking beans and bake for 15 minutes. Remove them and bake for 8 to 10 minutes more, until golden.",
+  "Brush the inside with a little of the egg white and bake for 1 minute to seal. Lower the oven to 150°C.",
+  "Finely grate the zest of half the lemons and squeeze the juice of them all.",
+  "Whisk the rest of the eggs with the sugar until smooth, then whisk in the lemon juice, zest and whipping cream. Skim off the foam.",
+  "Set the tart case on the oven shelf and pour in the filling.",
+  "Bake for 25 to 30 minutes, until set at the edges with a slight wobble in the centre.",
+  "Cool completely, then chill for at least 2 hours before slicing.",
+]
+
+[[recipe]]
+id = "01a23c2d-dcba-712f-b8e7-7aadf760ec3c"
+name = "Sweet Potato Pie"
+serves = 10
+prep_minutes = 25
+cook_minutes = 110
+plan_ahead = { wait_minutes = 120, note = "cool before slicing" }
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "comforting", "creamy"]
+ingredients = [
+  { id = "sweet-potato", amount = 700, unit = "g" },
+  { id = "shortcrust-pastry", amount = 320, unit = "g" },
+  { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
+  { id = "butter", amount = 60, unit = "g" },
+  { id = "brown-sugar", amount = 150, unit = "g" },
+  { id = "evaporated-milk", amount = 170, unit = "ml" },
+  { id = "egg", amount = 2, unit = "large" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "ground-cinnamon", amount = 1, unit = "tsp" },
+  { id = "nutmeg", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Heat the oven to 200°C.",
+  "Prick the sweet potatoes and roast them on a tray for 50 to 60 minutes, until completely soft.",
+  "Meanwhile, roll out the shortcrust pastry on a surface dusted with the all-purpose flour and line a 23 cm pie dish. Crimp the edge and chill.",
+  "Cool the sweet potatoes slightly, then scoop out the flesh. Lower the oven to 175°C.",
+  "Beat the warm sweet potato with the butter until completely smooth; push it through a sieve for a silky pie.",
+  "Beat in the brown sugar, evaporated milk, eggs, vanilla extract, ground cinnamon, nutmeg and salt.",
+  "Pour into the pastry case.",
+  "Bake for 50 to 55 minutes, until the edges are set and the centre wobbles only slightly.",
+  "Cool on a rack for at least 2 hours before slicing.",
+]
+
+[[recipe]]
+id = "01a23c2d-dcbb-760d-8e12-16b2748625cf"
+name = "Coconut Cream Pie"
+serves = 10
+prep_minutes = 35
+cook_minutes = 35
+plan_ahead = { wait_minutes = 240, note = "chill the filling" }
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "creamy"]
+ingredients = [
+  { id = "shortcrust-pastry", amount = 320, unit = "g" },
+  { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
+  { id = "coconut-milk", amount = 400, unit = "ml" },
+  { id = "milk", amount = 250, unit = "ml" },
+  { id = "sugar", amount = 130, unit = "g" },
+  { id = "cornflour", amount = 40, unit = "g" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "butter", amount = 2, unit = "tbsp" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "desiccated-coconut", amount = 100, unit = "g" },
+  { id = "whipping-cream", amount = 300, unit = "ml" },
+  { id = "icing-sugar", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Roll out the shortcrust pastry on a surface dusted with the all-purpose flour, line a 23 cm pie dish and chill for 20 minutes.",
+  "Heat the oven to 190°C.",
+  "Line the pastry with baking parchment and baking beans and bake for 15 minutes. Remove them and bake for 10 minutes more, until golden. Cool.",
+  "Toast a third of the desiccated coconut in a dry pan for 2 to 3 minutes, until golden. Set aside for the top.",
+  "Separate the eggs, keeping the whites for another use.",
+  "Whisk the coconut milk, milk, sugar, cornflour, salt and yolks in a pan until smooth.",
+  "Cook over medium heat, whisking constantly, until it bubbles and is very thick, then cook for 1 minute more.",
+  "Take off the heat and stir in the butter, vanilla extract and the rest of the desiccated coconut.",
+  "Pour into the pastry case, press baking parchment onto the surface and chill for at least 4 hours, until set.",
+  "Whip the whipping cream with the icing sugar to soft peaks and spread it over the filling.",
+  "Scatter with the toasted desiccated coconut and slice with a hot knife.",
+]
+
+[[recipe]]
+id = "01a23c2d-dcbc-7928-8ef9-480b8b640d4b"
+name = "Cherry Pie"
+serves = 10
+prep_minutes = 40
+cook_minutes = 60
+plan_ahead = { wait_minutes = 180, note = "cool so the filling sets" }
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "tangy", "comforting"]
+ingredients = [
+  { id = "shortcrust-pastry", amount = 640, unit = "g" },
+  { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
+  { id = "cherries", amount = 900, unit = "g" },
+  { id = "sugar", amount = 180, unit = "g" },
+  { id = "cornflour", amount = 40, unit = "g" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "almond-extract", amount = 0.25, unit = "tsp" },
+  { id = "salt", amount = 1, unit = "pinch" },
+  { id = "butter", amount = 1, unit = "tbsp" },
+  { id = "egg", amount = 1, unit = "large" },
+]
+steps = [
+  "Heat the oven to 200°C with a baking tray on the middle shelf.",
+  "Pit the cherries. Squeeze the lemon.",
+  "Toss the cherries with most of the sugar, the cornflour, lemon juice, almond extract and salt.",
+  "Roll out half the shortcrust pastry on a surface dusted with the all-purpose flour and line a 23 cm pie dish.",
+  "Spoon in the filling and dot with the butter.",
+  "Roll out the rest of the pastry, cut it into 2.5 cm strips and weave a lattice over the filling. Trim and crimp the edges.",
+  "Beat the egg, brush it over the pastry and sprinkle with the rest of the sugar. Chill for 15 minutes.",
+  "Bake on the hot tray for 20 minutes.",
+  "Lower the oven to 180°C and bake for 35 to 40 minutes more, until the pastry is deep golden and the filling bubbles thickly through the lattice. Cover the edges with foil if they brown too fast.",
+  "Cool for at least 3 hours so the filling sets before slicing.",
+]
+
+[[recipe]]
+id = "01a23c2e-702f-7026-b799-5c828feee900"
+name = "Far Breton"
+serves = 8
+prep_minutes = 15
+cook_minutes = 50
+plan_ahead = { wait_minutes = 120, note = "soak the prunes and rest the batter" }
+cuisine = "french"
+courses = ["desserts"]
+moods = ["sweet", "comforting", "creamy"]
+also_known_as = ["far breton aux pruneaux"]
+ingredients = [
+  { id = "prunes", amount = 200, unit = "g" },
+  { id = "rum", amount = 3, unit = "tbsp" },
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "sugar", amount = 120, unit = "g" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "all-purpose-flour", amount = 130, unit = "g" },
+  { id = "milk", amount = 750, unit = "ml" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "butter", amount = 40, unit = "g" },
+  { id = "icing-sugar", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Soak the prunes in the rum for at least 1 hour.",
+  "Whisk the eggs, sugar and salt until smooth.",
+  "Whisk in the all-purpose flour until there are no lumps.",
+  "Whisk in the milk and vanilla extract a little at a time to a thin batter. Rest for 1 hour at room temperature.",
+  "Heat the oven to 200°C. Put the butter in a 23 by 30 cm baking dish and heat it in the oven for 3 to 4 minutes, until melted and sizzling.",
+  "Scatter the prunes and any rum into the dish. Whisk the batter again and pour it over.",
+  "Bake for 15 minutes.",
+  "Lower the oven to 180°C and bake for 30 to 35 minutes more, until puffed, set in the centre and deep brown on top.",
+  "It sinks as it cools. Serve lukewarm or chilled, dusted with the icing sugar and cut into squares.",
+]
+
+[[recipe]]
+id = "01a23c2e-7030-7416-9116-b463f09cc120"
+name = "Financiers"
+serves = 12
+prep_minutes = 20
+cook_minutes = 15
+cuisine = "french"
+courses = ["desserts", "snacks-starters"]
+moods = ["sweet", "comforting"]
+also_known_as = ["friands"]
+ingredients = [
+  { id = "butter", amount = 130, unit = "g" },
+  { id = "almond-flour", amount = 80, unit = "g" },
+  { id = "all-purpose-flour", amount = 50, unit = "g" },
+  { id = "icing-sugar", amount = 150, unit = "g" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "vanilla-extract", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Heat the oven to 200°C.",
+  "Melt the butter. Brush a 12-hole financier or mini muffin tin generously with a little of it.",
+  "Heat the rest of the butter in a light-coloured pan over medium heat, swirling, for 5 to 7 minutes, until it foams, the solids turn hazelnut brown and it smells nutty.",
+  "Pour the browned butter into a bowl at once and cool for 10 minutes.",
+  "Separate the eggs, keeping the yolks for another use.",
+  "Whisk the almond flour, all-purpose flour, icing sugar and salt in a bowl.",
+  "Whisk the whites just until frothy, not stiff, and stir them into the dry ingredients with the vanilla extract.",
+  "Stir in the browned butter, including the brown bits, until smooth and glossy.",
+  "Fill the moulds three quarters full.",
+  "Bake for 12 to 15 minutes, until golden brown at the edges and springy in the middle.",
+  "Cool for 5 minutes, then turn out onto a rack.",
+]
+
+[[recipe]]
+id = "01a23c2e-7031-7aa8-8eb4-7ad865d2e89e"
+name = "Profiteroles"
+serves = 8
+prep_minutes = 40
+cook_minutes = 35
+cuisine = "french"
+courses = ["desserts"]
+moods = ["sweet", "creamy"]
+also_known_as = ["choux buns with chocolate sauce"]
+ingredients = [
+  { id = "water", amount = 120, unit = "ml" },
+  { id = "milk", amount = 120, unit = "ml" },
+  { id = "butter", amount = 110, unit = "g" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "all-purpose-flour", amount = 140, unit = "g" },
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "whipping-cream", amount = 600, unit = "ml" },
+  { id = "icing-sugar", amount = 2, unit = "tbsp" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "dark-chocolate", amount = 150, unit = "g" },
+  { id = "golden-syrup", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Heat the oven to 200°C and line two baking trays with baking parchment.",
+  "Bring the water, half the milk, most of the butter, the sugar and salt to a rolling boil.",
+  "Tip in the all-purpose flour all at once and beat hard over low heat for 2 minutes, until the dough forms a smooth ball and leaves a film on the pan.",
+  "Cool the dough for 5 minutes.",
+  "Beat in the eggs one at a time until the dough is glossy and falls from the spoon in a thick V shape; you may not need all of the last egg.",
+  "Pipe or spoon 3 cm mounds onto the trays, spaced well apart, and smooth the tips with a wet finger.",
+  "Bake for 25 to 30 minutes, until puffed, deep golden and hollow-sounding.",
+  "Pierce the side of each puff and return them to the switched-off oven for 5 minutes to dry out. Cool.",
+  "For the sauce, melt the dark chocolate with the rest of the milk and butter and the golden syrup over low heat, stirring until smooth and glossy. Keep warm.",
+  "Whip the whipping cream with the icing sugar and vanilla extract to firm peaks.",
+  "Split or pipe into each puff to fill it.",
+  "Pile the puffs on a plate and pour over the warm chocolate sauce.",
+]
+
+[[recipe]]
+id = "01a23c2e-7032-72af-9710-c78a81e15792"
+name = "Palmiers"
+serves = 12
+prep_minutes = 20
+cook_minutes = 20
+plan_ahead = { wait_minutes = 60, note = "chill the rolled pastry" }
+cuisine = "french"
+courses = ["desserts", "snacks-starters"]
+moods = ["sweet", "crispy"]
+also_known_as = ["elephant ears"]
+ingredients = [
+  { id = "puff-pastry", amount = 320, unit = "g" },
+  { id = "sugar", amount = 120, unit = "g" },
+  { id = "ground-cinnamon", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 1, unit = "pinch" },
+]
+steps = [
+  "Mix the sugar with the ground cinnamon and salt. Sprinkle a third over the work surface.",
+  "Unroll the puff pastry onto the sugar and sprinkle another third over the top.",
+  "Roll gently to press the sugar in and stretch the sheet to about 25 by 35 cm.",
+  "Fold the two long sides in to meet in the centre and sprinkle with half the rest of the sugar.",
+  "Fold one half over the other, like closing a book, and press lightly. Wrap and chill for 1 hour, until firm.",
+  "Heat the oven to 200°C and line two baking trays with baking parchment.",
+  "Cut the log into 1 cm slices. Dip both cut sides in the rest of the sugar and lay them flat on the trays, well spaced, as they spread.",
+  "Bake for 8 to 10 minutes, until caramelised underneath.",
+  "Turn them over and bake for 5 to 6 minutes more, until golden and crisp on both sides. Cool on a rack.",
+]
+
+[[recipe]]
+id = "01a23c2e-7033-7040-80e5-55cd3dcf0f1f"
+name = "Bagels"
+serves = 8
+prep_minutes = 40
+cook_minutes = 25
+plan_ahead = { wait_minutes = 780, note = "cold-prove the shaped dough overnight" }
+cuisine = "american-british"
+courses = ["breakfast", "rice-breads"]
+moods = ["savoury", "comforting"]
+also_known_as = ["new york bagels"]
+pairs_with = ["01a23c28-3e93-7a49-a0ad-3b9b044c6a0b", "01a15175-3c28-7e20-acbd-34fc9479bf29"]  # Egg Salad, Tomato Soup
+ingredients = [
+  { id = "bread-flour", amount = 500, unit = "g" },
+  { id = "active-dry-yeast", amount = 1.5, unit = "tsp" },
+  { id = "honey", amount = 1, unit = "tbsp" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "water", amount = 300, unit = "ml" },
+  { id = "baking-soda", amount = 1, unit = "tbsp" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "sesame-seeds", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Warm most of the water until lukewarm.",
+  "Mix the bread flour, active dry yeast, salt and half the honey with the warm water.",
+  "Knead for 10 minutes, until very smooth and stiff.",
+  "Cover and leave for 1 hour, until puffy.",
+  "Divide into equal pieces, one per serving, and roll each into a tight ball.",
+  "Poke your thumb through the centre of each ball and stretch it to a 5 cm hole.",
+  "Set them on a tray lined with oiled baking parchment, cover and chill for 12 to 18 hours. This slow rise gives the chewy texture.",
+  "Heat the oven to 220°C. Bring a wide pot of the rest of the water, at least 8 cm deep, to the boil with the baking soda and the rest of the honey.",
+  "Boil the rings a few at a time for 1 minute a side, then lift them out with a slotted spoon onto a lined tray.",
+  "Beat the egg, brush it over the rings and sprinkle with the sesame seeds.",
+  "Bake for 20 to 25 minutes, until deep golden brown.",
+  "Cool on a rack for at least 20 minutes before slicing.",
+]
+
+[[recipe]]
+id = "01a23c2f-3b25-761e-a1fe-10054e6f6a4c"
+name = "Ciabatta"
+serves = 8
+prep_minutes = 30
+cook_minutes = 25
+plan_ahead = { wait_minutes = 840, note = "make the starter the night before" }
+cuisine = "italian"
+courses = ["rice-breads"]
+moods = ["savoury", "crispy"]
+pairs_with = ["01a18bbd-3cfb-7ae2-8e94-3abb35af35c9", "01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a15175-3c28-7e20-acbd-34fc9479bf29"]  # Minestrone, Caprese Salad, Tomato Soup
+ingredients = [
+  { id = "bread-flour", amount = 500, unit = "g" },
+  { id = "water", amount = 400, unit = "ml" },
+  { id = "active-dry-yeast", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "For the starter, mix a third of the bread flour with a third of the water, lukewarm, and a tiny amount of the active dry yeast.",
+  "Cover the starter and leave at room temperature for 12 to 16 hours, until bubbly and domed.",
+  "Add the rest of the flour, water and yeast and mix for 5 minutes in a stand mixer with the paddle, or with a wet hand, into a very wet, sticky dough.",
+  "Add the salt and mix for 5 minutes more, until the dough pulls from the sides in sheets.",
+  "Tip into a bowl oiled with the olive oil.",
+  "Leave for 2 hours, giving it a set of stretches and folds with wet hands every 30 minutes for the first 1.5 hours, until doubled and full of bubbles.",
+  "Turn the dough gently onto a heavily floured surface, dust the top and cut it into two rectangles.",
+  "Stretch each to about 30 by 10 cm and set it on floured baking parchment. Leave uncovered for 45 minutes.",
+  "Heat the oven to 230°C with a baking tray inside.",
+  "Slide the loaves on their paper onto the hot tray and bake for 22 to 25 minutes, until deep golden and hollow-sounding when tapped underneath.",
+  "Cool on a rack for at least 30 minutes before slicing.",
+]
+
+[[recipe]]
+id = "01a23c2f-3b26-7f4a-95e2-e81272c1199f"
+name = "Brioche"
+serves = 10
+prep_minutes = 40
+cook_minutes = 35
+plan_ahead = { wait_minutes = 660, note = "rise, chill overnight and rise again" }
+cuisine = "french"
+courses = ["rice-breads", "breakfast"]
+moods = ["sweet", "comforting"]
+also_known_as = ["brioche loaf"]
+pairs_with = ["01a23c28-3e93-7a49-a0ad-3b9b044c6a0b", "01a15175-3c2d-7620-b329-81eec06563fc"]  # Egg Salad, Shakshuka
+ingredients = [
+  { id = "bread-flour", amount = 400, unit = "g" },
+  { id = "active-dry-yeast", amount = 2, unit = "tsp" },
+  { id = "sugar", amount = 50, unit = "g" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "milk", amount = 80, unit = "ml" },
+  { id = "egg", amount = 5, unit = "large" },
+  { id = "butter", amount = 200, unit = "g" },
+]
+steps = [
+  "Leave the butter at room temperature until soft. Warm the milk until lukewarm.",
+  "Beat four of the eggs.",
+  "Mix the bread flour, active dry yeast, sugar, salt, milk and beaten eggs in a stand mixer with the dough hook on low for 5 minutes, then on medium for 5 minutes, until smooth and elastic.",
+  "With the mixer running, add the butter a spoonful at a time, waiting until each is absorbed.",
+  "Keep mixing for 8 to 10 minutes more, until the dough is glossy and pulls cleanly from the bowl.",
+  "Cover and leave for 1 hour at room temperature.",
+  "Knock back the dough, cover and chill for 8 to 12 hours. Cold dough is much easier to shape.",
+  "Butter a 23 by 13 cm loaf tin.",
+  "Divide the cold dough into equal pieces, one per serving, roll them into tight balls and set them in the tin in two rows.",
+  "Cover and leave for 2 to 3 hours, until risen just above the rim.",
+  "Heat the oven to 180°C. Beat the last egg and brush it over the top.",
+  "Bake for 30 to 35 minutes, until deep golden and hollow-sounding when tapped. Cover loosely with foil if it browns too quickly.",
+  "Cool in the tin for 10 minutes, then on a rack.",
+]
+
+[[recipe]]
+id = "01a23c2f-3b27-7404-a52b-685cc5719481"
+name = "Crumpets"
+serves = 8
+prep_minutes = 15
+cook_minutes = 40
+plan_ahead = { wait_minutes = 60, note = "let the batter rise" }
+cuisine = "american-british"
+courses = ["breakfast", "rice-breads"]
+moods = ["comforting", "savoury"]
+pairs_with = ["01a23b82-9841-7497-a7e6-af3bc46f4d4f", "01a15175-3c2d-7620-b329-81eec06563fc", "01a18c22-48c6-7ff9-93cf-4d1fe32b816f"]  # Welsh Rarebit, Shakshuka, Garlic Butter Mushrooms
+ingredients = [
+  { id = "all-purpose-flour", amount = 250, unit = "g" },
+  { id = "bread-flour", amount = 100, unit = "g" },
+  { id = "active-dry-yeast", amount = 2, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "milk", amount = 200, unit = "ml" },
+  { id = "water", amount = 250, unit = "ml" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "baking-soda", amount = 0.5, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "butter", amount = 4, unit = "tbsp" },
+]
+steps = [
+  "Whisk the all-purpose flour, bread flour, active dry yeast and sugar.",
+  "Warm the milk with most of the water until lukewarm.",
+  "Beat the warm liquid into the flour for 3 minutes, until a smooth, thick batter forms.",
+  "Cover and leave for 1 hour, until bubbly and doubled.",
+  "Warm the rest of the water and dissolve the salt and baking soda in it. Beat it into the batter and rest for 15 minutes.",
+  "Heat a heavy frying pan over low heat. Brush it and the insides of some 8 cm metal crumpet rings with the oil.",
+  "Set the rings in the pan and fill each with batter to 1.5 cm deep.",
+  "Cook for 8 to 10 minutes, until the surface is covered in holes and has just set.",
+  "Lift off the rings, flip the crumpets and cook for 1 minute more, until lightly coloured.",
+  "Re-oil the rings between batches. Toast the crumpets and serve hot with the butter.",
+]
+
+[[recipe]]
+id = "01a23c2f-3b28-7e3c-939b-5a264b61e657"
+name = "Popovers"
+serves = 6
+prep_minutes = 10
+cook_minutes = 35
+cuisine = "american-british"
+courses = ["breakfast", "rice-breads"]
+moods = ["comforting", "crispy"]
+pairs_with = ["01a23b82-9847-71c9-9ef4-d0529c4f5b00", "01a18c22-48a7-7e7c-8eb5-069a3ed8724b", "01a18c22-48a9-7d28-bc67-5de769d392c2"]  # Pot Roast, Roasted Pumpkin Soup, Mushroom Soup
+ingredients = [
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "milk", amount = 300, unit = "ml" },
+  { id = "all-purpose-flour", amount = 150, unit = "g" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "butter", amount = 3, unit = "tbsp" },
+]
+steps = [
+  "Heat the oven to 220°C with a popover pan or deep muffin tin inside for 10 minutes.",
+  "Leave the milk out until it reaches room temperature.",
+  "Whisk the eggs and milk, then whisk in the all-purpose flour and salt until smooth, with only tiny lumps.",
+  "Melt the butter and whisk a third of it into the batter.",
+  "Brush the cups of the hot pan with the rest of the butter and fill each one halfway with batter.",
+  "Bake for 20 minutes without opening the oven.",
+  "Lower the heat to 175°C and bake for 12 to 15 minutes more, until tall, deep golden and firm.",
+  "Pierce the side of each popover with a knife to release steam and serve straight away.",
+]
+
+[[recipe]]
+id = "01a23c2f-3b29-740a-9710-200c198d0337"
+name = "Steamed Bao Buns"
+serves = 6
+prep_minutes = 40
+cook_minutes = 15
+plan_ahead = { wait_minutes = 60, note = "let the dough rise" }
+cuisine = "chinese"
+courses = ["rice-breads", "snacks-starters"]
+moods = ["comforting", "light"]
+also_known_as = ["gua bao buns", "lotus leaf buns"]
+pairs_with = ["01a18c0c-0c8d-7a83-a7e3-2c0d7c110e37", "01a18c0c-0c9b-7fd2-a681-080da440ba0a", "01a18c22-48c0-7d0a-8ea9-de8935531e63", "01a15175-3c24-7cf4-9ec4-2e239c353e9f"]  # Char Siu Pork, Hong Shao Rou, Teriyaki Tofu Bowl, Tofu and Broccoli Stir-Fry
+ingredients = [
+  { id = "all-purpose-flour", amount = 300, unit = "g" },
+  { id = "active-dry-yeast", amount = 1.5, unit = "tsp" },
+  { id = "sugar", amount = 2, unit = "tbsp" },
+  { id = "baking-powder", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "milk", amount = 170, unit = "ml" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "Warm the milk until lukewarm.",
+  "Mix the all-purpose flour, active dry yeast, sugar, baking powder and salt.",
+  "Add the milk and half the oil and knead for 8 to 10 minutes, until very smooth and soft.",
+  "Cover and leave for 1 hour, until doubled.",
+  "Knock back the dough and divide it into equal pieces, two per serving.",
+  "Roll each into an oval about 3 mm thick and brush the top with the rest of the oil.",
+  "Fold each oval in half over a chopstick, slide out the chopstick and set the bun on a square of baking parchment.",
+  "Cover and leave for 30 minutes, until puffy.",
+  "Bring the water to the boil under a bamboo steamer. Steam the buns, spaced apart, for 10 to 12 minutes, until puffed and springy.",
+  "Turn off the heat and leave the lid on for 3 minutes so they don't wrinkle. Fill while warm.",
+]
+
+[[recipe]]
+id = "01a23c2f-3b2a-73a2-a99b-dfdf057f0623"
+name = "Hokkaido Milk Bread"
+serves = 10
+prep_minutes = 40
+cook_minutes = 35
+plan_ahead = { wait_minutes = 60, note = "let the dough rise" }
+cuisine = "japanese"
+courses = ["rice-breads", "breakfast"]
+moods = ["sweet", "comforting", "light"]
+also_known_as = ["shokupan", "japanese milk bread"]
+pairs_with = ["01a23c28-3e93-7a49-a0ad-3b9b044c6a0b", "01a18c22-48a7-7e7c-8eb5-069a3ed8724b"]  # Egg Salad, Roasted Pumpkin Soup
+ingredients = [
+  { id = "bread-flour", amount = 350, unit = "g" },
+  { id = "milk", amount = 220, unit = "ml" },
+  { id = "sugar", amount = 40, unit = "g" },
+  { id = "milk-powder", amount = 2, unit = "tbsp" },
+  { id = "active-dry-yeast", amount = 2, unit = "tsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "butter", amount = 40, unit = "g" },
+]
+steps = [
+  "For the starter paste, whisk a tenth of the bread flour with a third of the milk in a small pan.",
+  "Cook over medium-low heat, stirring, for 2 to 3 minutes, until it thickens to a paste. Cool to lukewarm.",
+  "Leave the butter at room temperature until soft. Warm the rest of the milk until lukewarm.",
+  "Mix the rest of the flour, the sugar, milk powder, active dry yeast and salt.",
+  "Add the paste, the warm milk and the egg and knead for 8 minutes.",
+  "Add the butter and knead for 8 to 10 minutes more, until very smooth and a thin piece stretches without tearing.",
+  "Cover and leave for 1 hour, until doubled.",
+  "Butter a 23 by 13 cm loaf tin. Divide the dough into three.",
+  "Roll each piece into an oval, fold the sides in to the middle, then roll it up tightly from a short end. Set the rolls side by side in the tin.",
+  "Cover and leave for 45 to 60 minutes, until the dough is about 1 cm below the rim. Heat the oven to 175°C.",
+  "Bake for 30 to 35 minutes, until deep golden and hollow-sounding when tapped.",
+  "Turn out and cool completely on a rack before slicing.",
+]
+
+[[recipe]]
+id = "01a23c2f-3b2b-7aac-afa8-2f6251c13bbc"
+name = "Hot Cross Buns"
+serves = 12
+prep_minutes = 45
+cook_minutes = 25
+plan_ahead = { wait_minutes = 90, note = "let the dough rise" }
+cuisine = "american-british"
+courses = ["rice-breads", "breakfast"]
+moods = ["sweet", "comforting"]
+ingredients = [
+  { id = "bread-flour", amount = 500, unit = "g" },
+  { id = "active-dry-yeast", amount = 2, unit = "tsp" },
+  { id = "sugar", amount = 75, unit = "g" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "ground-cinnamon", amount = 2, unit = "tsp" },
+  { id = "allspice", amount = 1, unit = "tsp" },
+  { id = "nutmeg", amount = 0.5, unit = "tsp" },
+  { id = "orange", amount = 1, unit = "medium" },
+  { id = "milk", amount = 250, unit = "ml" },
+  { id = "butter", amount = 50, unit = "g" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "raisins", amount = 150, unit = "g" },
+  { id = "candied-peel", amount = 50, unit = "g" },
+  { id = "all-purpose-flour", amount = 75, unit = "g" },
+  { id = "water", amount = 75, unit = "ml" },
+  { id = "golden-syrup", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Finely grate the zest of the orange.",
+  "Mix the bread flour, active dry yeast, most of the sugar, the salt, ground cinnamon, allspice, nutmeg and orange zest.",
+  "Warm the milk with the butter until the butter melts. Cool to lukewarm and beat in the egg.",
+  "Add the milk mixture to the flour and knead for 10 minutes, until smooth and elastic.",
+  "Knead in the raisins and candied peel.",
+  "Cover and leave for 1 to 1.5 hours, until doubled.",
+  "Divide into equal pieces, one per serving, and roll into tight balls. Set them on a lined baking tray about 1 cm apart.",
+  "Cover and leave for 45 minutes, until puffy and touching. Heat the oven to 200°C.",
+  "Mix the all-purpose flour, the rest of the sugar and the water to a thick, smooth paste and pipe a cross over each bun.",
+  "Bake for 20 to 25 minutes, until deep golden and hollow-sounding underneath.",
+  "Warm the golden syrup and brush it over the hot buns for a sticky glaze. Cool on a rack.",
+]
+
+[[recipe]]
+id = "01a23c2f-3b2c-7344-aa9b-82842f80a214"
+name = "Chocolate Babka"
+serves = 10
+prep_minutes = 45
+cook_minutes = 45
+plan_ahead = { wait_minutes = 570, note = "chill the dough overnight, then rise" }
+cuisine = "european"
+courses = ["desserts", "breakfast"]
+moods = ["sweet", "comforting"]
+also_known_as = ["babka"]
+ingredients = [
+  { id = "all-purpose-flour", amount = 400, unit = "g" },
+  { id = "active-dry-yeast", amount = 2, unit = "tsp" },
+  { id = "sugar", amount = 200, unit = "g" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "egg", amount = 2, unit = "large" },
+  { id = "milk", amount = 120, unit = "ml" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "butter", amount = 230, unit = "g" },
+  { id = "dark-chocolate", amount = 130, unit = "g" },
+  { id = "cocoa-powder", amount = 30, unit = "g" },
+  { id = "water", amount = 80, unit = "ml" },
+]
+steps = [
+  "Leave the butter at room temperature until soft. Warm the milk until lukewarm.",
+  "Mix the all-purpose flour, active dry yeast, a quarter of the sugar, the salt, eggs, milk and vanilla extract and knead for 5 minutes.",
+  "Add about half the butter a little at a time and knead for 10 minutes more, until smooth and shiny.",
+  "Cover and chill overnight.",
+  "For the filling, melt the dark chocolate with most of the rest of the butter. Stir in the cocoa powder and a quarter of the sugar to a spreadable paste. Cool.",
+  "Butter a 23 by 13 cm loaf tin with the last of the butter and line it with baking parchment.",
+  "Roll the cold dough to a 40 by 30 cm rectangle, spread it with the filling to the edges and roll it up tightly from a long side. Chill for 15 minutes.",
+  "Cut the roll in half lengthways to expose the layers.",
+  "Twist the two halves over each other, cut sides up, press the ends together and lift into the tin.",
+  "Cover and leave for 1.5 to 2 hours, until risen by half.",
+  "Heat the oven to 190°C. Bake for 40 to 45 minutes, until deep brown and a skewer in the centre comes out free of raw dough. Cover with foil if it darkens too fast.",
+  "Meanwhile, boil the rest of the sugar with the water for 2 minutes.",
+  "Brush the syrup over the hot babka, then cool in the tin for 20 minutes before lifting out.",
+]
+
+[[recipe]]
+id = "01a23c2f-bf56-7b5c-8136-04ec923b1df1"
+name = "Biscotti"
+serves = 12
+prep_minutes = 20
+cook_minutes = 50
+cuisine = "italian"
+courses = ["desserts", "snacks-starters"]
+moods = ["sweet", "crispy"]
+also_known_as = ["cantucci", "almond biscotti"]
+ingredients = [
+  { id = "almonds", amount = 150, unit = "g" },
+  { id = "all-purpose-flour", amount = 280, unit = "g" },
+  { id = "sugar", amount = 200, unit = "g" },
+  { id = "baking-powder", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "orange", amount = 1, unit = "medium" },
+]
+steps = [
+  "Heat the oven to 175°C and line a baking tray with baking parchment.",
+  "Toast the almonds on the tray for 8 minutes, until fragrant, then cool.",
+  "Finely grate the zest of the orange.",
+  "Whisk the all-purpose flour, sugar, baking powder, salt and orange zest.",
+  "Beat the eggs with the vanilla extract and stir them into the dry ingredients with the almonds. Bring together with floured hands into a sticky dough.",
+  "Divide in half and shape each into a log about 5 cm wide and 2 cm high on the tray, well apart.",
+  "Bake for 25 to 30 minutes, until firm and pale golden.",
+  "Cool for 10 minutes and lower the oven to 150°C.",
+  "Cut the logs on the diagonal into 1.5 cm slices with a serrated knife and lay them cut side down on the tray.",
+  "Bake for 10 minutes, turn them over and bake for 10 minutes more, until dry and lightly golden.",
+  "Cool completely; they crisp as they cool. Store airtight for up to 3 weeks.",
+]
+
+[[recipe]]
+id = "01a23c2f-bf57-7e8a-93af-f39ebe729224"
+name = "Ma'amoul"
+serves = 12
+prep_minutes = 60
+cook_minutes = 20
+plan_ahead = { wait_minutes = 480, note = "rest the semolina dough" }
+cuisine = "middle-eastern"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+also_known_as = ["maamoul", "date-filled semolina cookies"]
+ingredients = [
+  { id = "semolina", amount = 300, unit = "g" },
+  { id = "all-purpose-flour", amount = 60, unit = "g" },
+  { id = "ghee", amount = 150, unit = "g" },
+  { id = "sugar", amount = 2, unit = "tbsp" },
+  { id = "active-dry-yeast", amount = 0.5, unit = "tsp" },
+  { id = "orange-blossom-water", amount = 2, unit = "tbsp" },
+  { id = "rose-water", amount = 1, unit = "tbsp" },
+  { id = "milk", amount = 60, unit = "ml" },
+  { id = "dates", amount = 300, unit = "g" },
+  { id = "butter", amount = 1, unit = "tbsp" },
+  { id = "ground-cinnamon", amount = 0.5, unit = "tsp" },
+  { id = "icing-sugar", amount = 3, unit = "tbsp" },
+]
+steps = [
+  "Melt the ghee. Rub the semolina and all-purpose flour with it until every grain is coated.",
+  "Cover and leave for at least 8 hours or overnight, so the semolina softens.",
+  "For the filling, cook the dates with the butter and ground cinnamon over low heat for 5 minutes, mashing, into a smooth paste.",
+  "Cool the paste and roll it into small balls, one for each cookie.",
+  "Warm the milk until lukewarm.",
+  "Add the sugar, active dry yeast, orange blossom water and rose water to the semolina. Add the milk a little at a time and knead lightly until the dough just holds together.",
+  "Rest the dough for 30 minutes. Heat the oven to 190°C.",
+  "Take walnut-sized pieces of dough and press each into a hollow in your palm.",
+  "Set a date ball inside and close the dough around it.",
+  "Press into a floured ma'amoul mould and tap out, or flatten and mark the top with a fork.",
+  "Bake on a lined tray for 15 to 20 minutes, until the bottoms are golden but the tops stay pale.",
+  "Cool completely, then dust with the icing sugar. Store airtight for up to 2 weeks.",
+]
+
+[[recipe]]
+id = "01a23c2f-bf58-7eab-8997-a4d24007e2c0"
+name = "Daifuku Mochi"
+serves = 8
+prep_minutes = 40
+cook_minutes = 120
+plan_ahead = { wait_minutes = 480, note = "soak the adzuki beans" }
+cuisine = "japanese"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+also_known_as = ["daifuku"]
+ingredients = [
+  { id = "adzuki-beans", amount = 150, unit = "g" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "sugar", amount = 200, unit = "g" },
+  { id = "salt", amount = 1, unit = "pinch" },
+  { id = "glutinous-rice-flour", amount = 200, unit = "g" },
+  { id = "cornflour", amount = 50, unit = "g" },
+]
+steps = [
+  "Soak the adzuki beans in plenty of the water for 8 hours, then drain.",
+  "Cover the beans with more of the water, boil for 5 minutes, then drain and discard the water to remove bitterness.",
+  "Cover the beans with more of the water again and simmer for 60 to 90 minutes, topping up whenever they peek above the surface, until they crush easily between your fingers. Drain.",
+  "Return the beans to the pan with three quarters of the sugar and the salt.",
+  "Cook over medium-low heat, stirring constantly, for 15 to 20 minutes, until it becomes a thick paste that holds its shape.",
+  "Cool the paste and roll it into equal balls, one per serving.",
+  "Mix the glutinous rice flour and the rest of the sugar in a microwave-safe bowl.",
+  "Stir in enough of the water, a little at a time, to make a smooth, thick batter like pancake batter.",
+  "Cover and microwave on high for 1 minute and stir with a wet spatula. Repeat for 1 minute, then 30 seconds, until thick, glossy and slightly translucent.",
+  "Dust a tray heavily with the cornflour and tip the hot dough onto it. Dust the top and divide it into equal pieces.",
+  "While still warm, flatten each piece and wrap it around a ball of bean paste, pinching to seal.",
+  "Brush off the excess cornflour. Eat the same day.",
+]
+
+[[recipe]]
+id = "01a23c2f-bf59-74c5-a31a-26777c9e792f"
+name = "Dorayaki"
+serves = 6
+prep_minutes = 20
+cook_minutes = 120
+plan_ahead = { wait_minutes = 480, note = "soak the adzuki beans" }
+cuisine = "japanese"
+courses = ["desserts", "snacks-starters"]
+moods = ["sweet", "comforting"]
+ingredients = [
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "sugar", amount = 120, unit = "g" },
+  { id = "honey", amount = 2, unit = "tbsp" },
+  { id = "all-purpose-flour", amount = 160, unit = "g" },
+  { id = "baking-powder", amount = 1, unit = "tsp" },
+  { id = "water", amount = 3, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tsp" },
+  { id = "adzuki-beans", amount = 120, unit = "g" },
+  { id = "salt", amount = 1, unit = "pinch" },
+]
+steps = [
+  "Soak the adzuki beans in plenty of the water for 8 hours, then drain.",
+  "Simmer the beans in more of the water for 60 to 90 minutes, topping up as needed, until soft. Drain.",
+  "Return the beans to the pan with half the sugar and the salt and cook, stirring, for 15 minutes, until thick. Cool.",
+  "Whisk the eggs, the rest of the sugar and the honey for 2 minutes, until pale and slightly thick.",
+  "Sift in the all-purpose flour and baking powder and whisk until smooth.",
+  "Cover and rest for 15 minutes, then whisk in a little of the water to a thick but pourable batter.",
+  "Heat a non-stick frying pan over medium-low heat and wipe it with the oil, leaving only a thin film.",
+  "Pour in enough batter for an 8 cm round. Cook for 2 minutes, until bubbles form on top.",
+  "Flip and cook for 30 seconds more, until evenly golden. Keep the pancakes under a damp cloth while you cook the rest.",
+  "Spread a thick layer of the bean paste on half the pancakes, slightly mounded in the centre, and top with the others. Press the edges gently to seal.",
+  "Wrap in cling film for 10 minutes so they soften and hold their shape, then serve.",
+]
+
+[[recipe]]
+id = "01a23c30-750c-7ad0-be92-369fe4c5b0a0"
+name = "Hong Kong Egg Tarts"
+serves = 12
+prep_minutes = 30
+cook_minutes = 25
+cuisine = "chinese"
+courses = ["desserts", "snacks-starters"]
+moods = ["sweet", "creamy"]
+also_known_as = ["dan tat", "egg tarts"]
+ingredients = [
+  { id = "shortcrust-pastry", amount = 400, unit = "g" },
+  { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 80, unit = "g" },
+  { id = "water", amount = 160, unit = "ml" },
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "evaporated-milk", amount = 100, unit = "ml" },
+  { id = "vanilla-extract", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Heat the oven to 200°C.",
+  "Roll out the shortcrust pastry to 3 mm on a surface dusted with the all-purpose flour and cut 9 cm rounds.",
+  "Press the rounds into a 12-hole muffin or tart tin so the pastry comes just above the rims. Chill for 15 minutes.",
+  "Heat the water and dissolve the sugar in it. Cool to lukewarm.",
+  "Whisk the eggs gently, without making foam.",
+  "Whisk in the sugar syrup, evaporated milk and vanilla extract. Strain through a fine sieve into a jug.",
+  "Fill the pastry cases nearly to the top.",
+  "Bake for 10 minutes, then lower the oven to 170°C.",
+  "Bake for 12 to 15 minutes more, until the custard is just set with a slight wobble. If it starts to puff, open the oven door a little for a minute.",
+  "Cool in the tin for 10 minutes, then lift out. Serve warm or at room temperature.",
+]
+
+[[recipe]]
+id = "01a23c30-750d-75e8-bf7b-138580501547"
+name = "Hotteok"
+serves = 8
+prep_minutes = 30
+cook_minutes = 20
+plan_ahead = { wait_minutes = 60, note = "let the dough rise" }
+cuisine = "korean"
+courses = ["desserts", "snacks-starters"]
+moods = ["sweet", "crispy", "comforting"]
+also_known_as = ["korean sweet pancakes"]
+ingredients = [
+  { id = "all-purpose-flour", amount = 250, unit = "g" },
+  { id = "glutinous-rice-flour", amount = 50, unit = "g" },
+  { id = "active-dry-yeast", amount = 1.5, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tbsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "milk", amount = 220, unit = "ml" },
+  { id = "oil", amount = 4, unit = "tbsp" },
+  { id = "brown-sugar", amount = 100, unit = "g" },
+  { id = "ground-cinnamon", amount = 1, unit = "tsp" },
+  { id = "peanuts", amount = 40, unit = "g" },
+]
+steps = [
+  "Warm the milk until lukewarm.",
+  "Mix the all-purpose flour, glutinous rice flour, active dry yeast, sugar and salt.",
+  "Stir in the milk and a spoonful of the oil to a soft, sticky dough.",
+  "Cover and leave for 1 hour, until doubled.",
+  "For the filling, chop the peanuts and mix them with the brown sugar and ground cinnamon.",
+  "Oil your hands and divide the dough into equal pieces, one per serving.",
+  "Flatten each piece in your palm, add a heaped spoonful of filling and pinch the edges together to seal completely.",
+  "Heat a little of the oil in a frying pan over medium heat. Set a ball in seam side down and cook for 1 minute, until golden underneath.",
+  "Flip and press flat to about 1 cm thick with an oiled spatula. Cook for 1 to 2 minutes.",
+  "Lower the heat, cover and cook for 1 minute more, until both sides are golden and the sugar inside has melted.",
+  "Serve warm, with care; the filling is very hot.",
+]
+
+[[recipe]]
+id = "01a23c30-750e-7811-bca5-df5f34532e53"
+name = "Creme Caramel"
+serves = 6
+prep_minutes = 20
+cook_minutes = 45
+plan_ahead = { wait_minutes = 240, note = "chill until set" }
+cuisine = "french"
+courses = ["desserts"]
+moods = ["sweet", "creamy"]
+also_known_as = ["flan", "caramel custard"]
+ingredients = [
+  { id = "sugar", amount = 200, unit = "g" },
+  { id = "water", amount = 1, unit = "l" },
+  { id = "milk", amount = 500, unit = "ml" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "egg", amount = 5, unit = "large" },
+]
+steps = [
+  "Heat the oven to 150°C. Set six ramekins in a deep roasting tin. Bring most of the water to the boil.",
+  "For the caramel, heat half the sugar with a splash of the cold water in a pan over medium heat, swirling but not stirring, for 6 to 8 minutes, until deep amber.",
+  "Pour the caramel quickly into the ramekins and tilt to coat the bases.",
+  "Warm the milk with the vanilla extract until steaming.",
+  "Whisk the eggs with the rest of the sugar until just combined.",
+  "Slowly whisk in the hot milk. Strain into a jug and skim off the foam.",
+  "Pour the custard over the set caramel.",
+  "Pour the boiling water into the tin to come halfway up the ramekins.",
+  "Bake for 35 to 45 minutes, until set at the edges with a slight wobble in the centre.",
+  "Cool, then chill for at least 4 hours.",
+  "Run a thin knife around each, set a plate on top and turn out in one quick flip so the caramel runs over.",
+]
+
+[[recipe]]
+id = "01a23c30-750f-7615-85ad-12a284560186"
+name = "Alfajores"
+serves = 12
+prep_minutes = 40
+cook_minutes = 180
+cuisine = "mexican-latin"
+courses = ["desserts", "snacks-starters"]
+moods = ["sweet", "comforting"]
+also_known_as = ["alfajores de maicena"]
+ingredients = [
+  { id = "condensed-milk", amount = 400, unit = "g" },
+  { id = "water", amount = 2, unit = "l" },
+  { id = "cornflour", amount = 150, unit = "g" },
+  { id = "all-purpose-flour", amount = 100, unit = "g" },
+  { id = "baking-powder", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "butter", amount = 120, unit = "g" },
+  { id = "sugar", amount = 80, unit = "g" },
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "desiccated-coconut", amount = 40, unit = "g" },
+]
+steps = [
+  "For the dulce de leche, pour the condensed milk into a heatproof bowl and cover tightly with foil.",
+  "Set the bowl over a pan of simmering water from the measured amount. Cook for 2.5 to 3 hours, topping up the water, until thick and caramel-brown.",
+  "Whisk the dulce de leche smooth and cool completely.",
+  "Leave the butter at room temperature until soft. Separate the eggs and grate the zest of the lemon.",
+  "Whisk the cornflour, all-purpose flour, baking powder and salt.",
+  "Beat the soft butter and sugar for 3 minutes, until pale.",
+  "Beat in the yolks one at a time, then the vanilla extract and lemon zest.",
+  "Stir in the dry ingredients to a soft dough. Wrap and chill for 30 minutes.",
+  "Heat the oven to 175°C. Roll the dough to 5 mm between sheets of baking parchment and cut 5 cm rounds.",
+  "Bake on lined trays for 10 to 12 minutes, until set but still pale. Cool completely; they are fragile.",
+  "Sandwich pairs of cookies with a thick layer of the dulce de leche.",
+  "Roll the edges in the desiccated coconut.",
+]
+
+[[recipe]]
+id = "01a23c30-7510-7c4a-ab8c-d572be4324a2"
+name = "Loukoumades"
+serves = 6
+prep_minutes = 20
+cook_minutes = 25
+plan_ahead = { wait_minutes = 60, note = "let the batter rise" }
+cuisine = "mediterranean"
+courses = ["desserts"]
+moods = ["sweet", "crispy"]
+also_known_as = ["greek honey puffs"]
+ingredients = [
+  { id = "all-purpose-flour", amount = 250, unit = "g" },
+  { id = "active-dry-yeast", amount = 2, unit = "tsp" },
+  { id = "sugar", amount = 100, unit = "g" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "water", amount = 320, unit = "ml" },
+  { id = "oil", amount = 1, unit = "l" },
+  { id = "honey", amount = 150, unit = "g" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "ground-cinnamon", amount = 1, unit = "tsp" },
+  { id = "walnuts", amount = 50, unit = "g" },
+]
+steps = [
+  "Warm two thirds of the water until lukewarm.",
+  "Whisk the all-purpose flour, active dry yeast, a spoonful of the sugar and the salt.",
+  "Beat in the warm water to a thick, sticky batter.",
+  "Cover and leave for 1 hour, until doubled and very bubbly.",
+  "For the syrup, squeeze the lemon. Simmer the honey, the rest of the sugar, the rest of the water and the lemon juice for 5 minutes. Keep warm.",
+  "Chop the walnuts.",
+  "Heat the oil in a deep pot to 175°C, when a drop of batter rises and sizzles at once.",
+  "Drop small balls of batter from a wet teaspoon into the oil. Fry a few at a time for 3 to 4 minutes, turning, until puffed and golden.",
+  "Drain on paper towels for a moment, then toss in the warm syrup.",
+  "Pile onto a plate, sprinkle with the ground cinnamon and walnuts and serve straight away.",
+]
+
+[[recipe]]
+id = "01a23c30-7511-7b77-82f3-a147b70af064"
+name = "Flapjacks"
+serves = 12
+prep_minutes = 10
+cook_minutes = 30
+cuisine = "american-british"
+courses = ["desserts", "snacks-starters"]
+moods = ["sweet", "comforting"]
+ingredients = [
+  { id = "butter", amount = 200, unit = "g" },
+  { id = "brown-sugar", amount = 150, unit = "g" },
+  { id = "golden-syrup", amount = 150, unit = "g" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "rolled-oats", amount = 350, unit = "g" },
+]
+steps = [
+  "Heat the oven to 180°C. Butter a 20 by 30 cm baking tin with a little of the butter and line it with baking parchment.",
+  "Melt the rest of the butter with the brown sugar and golden syrup in a large pan over low heat, stirring, until the brown sugar dissolves. Don't let it boil.",
+  "Take off the heat and stir in the salt.",
+  "Stir in the rolled oats until every flake is coated.",
+  "Press firmly and evenly into the tin with the back of a spoon.",
+  "Bake for 20 to 25 minutes, until golden all over and slightly darker at the edges.",
+  "Mark into bars while hot.",
+  "Cool completely in the tin before cutting through and lifting out.",
+]
+
+[[recipe]]
+id = "01a23c30-7512-7539-bfc0-ae4156ff4466"
+name = "Welsh Cakes"
+serves = 10
+prep_minutes = 20
+cook_minutes = 20
+cuisine = "american-british"
+courses = ["desserts", "snacks-starters"]
+moods = ["sweet", "comforting"]
+also_known_as = ["picau ar y maen", "bakestones"]
+ingredients = [
+  { id = "self-raising-flour", amount = 250, unit = "g" },
+  { id = "sugar", amount = 90, unit = "g" },
+  { id = "allspice", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 1, unit = "pinch" },
+  { id = "butter", amount = 120, unit = "g" },
+  { id = "currants", amount = 80, unit = "g" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "milk", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Whisk the self-raising flour, most of the sugar, the allspice and salt.",
+  "Dice most of the butter, keeping a little back for the pan.",
+  "Rub the butter into the flour with your fingertips until it looks like fine crumbs.",
+  "Stir in the currants.",
+  "Beat the egg and stir it in with enough of the milk to make a firm dough that rolls without cracking.",
+  "Roll out on a floured surface to 5 mm thick and cut into 6 cm rounds, re-rolling the trimmings once.",
+  "Heat a heavy griddle or frying pan over medium-low heat and rub it with a little of the kept butter.",
+  "Cook the cakes for 3 to 4 minutes a side, until golden brown and the sides no longer look raw.",
+  "Sprinkle with the rest of the sugar while warm.",
+]
+
+[[recipe]]
+id = "01a23c30-7513-7c6c-89d6-88393ffaf043"
+name = "Whoopie Pies"
+serves = 12
+prep_minutes = 30
+cook_minutes = 12
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "creamy"]
+ingredients = [
+  { id = "all-purpose-flour", amount = 250, unit = "g" },
+  { id = "cocoa-powder", amount = 50, unit = "g" },
+  { id = "baking-soda", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "butter", amount = 280, unit = "g" },
+  { id = "brown-sugar", amount = 200, unit = "g" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "vanilla-extract", amount = 2, unit = "tsp" },
+  { id = "buttermilk", amount = 240, unit = "ml" },
+  { id = "icing-sugar", amount = 300, unit = "g" },
+  { id = "milk", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Leave the butter at room temperature until soft.",
+  "Heat the oven to 180°C and line two baking trays with baking parchment.",
+  "Whisk the all-purpose flour, cocoa powder, baking soda and salt.",
+  "Beat a little under half the butter with the brown sugar for 3 minutes, until fluffy.",
+  "Beat in the egg and half the vanilla extract.",
+  "Fold in the dry ingredients alternately with the buttermilk.",
+  "Drop heaped spoonfuls of batter onto the trays 5 cm apart, to make rounds of about 6 cm.",
+  "Bake for 10 to 12 minutes, until they spring back when pressed. Cool completely.",
+  "For the filling, beat the rest of the butter until very soft. Beat in the icing sugar, milk and the rest of the vanilla extract for 4 minutes, until light and fluffy.",
+  "Pair the cakes by size. Spread the flat side of one with a thick layer of filling and press another on top.",
+]
+
+[[recipe]]
+id = "01a23c30-7514-7361-bd96-6735da3ce266"
+name = "Blondies"
+serves = 12
+prep_minutes = 15
+cook_minutes = 30
+cuisine = "american-british"
+courses = ["desserts", "snacks-starters"]
+moods = ["sweet", "comforting"]
+ingredients = [
+  { id = "butter", amount = 170, unit = "g" },
+  { id = "brown-sugar", amount = 250, unit = "g" },
+  { id = "egg", amount = 2, unit = "large" },
+  { id = "vanilla-extract", amount = 2, unit = "tsp" },
+  { id = "all-purpose-flour", amount = 200, unit = "g" },
+  { id = "baking-powder", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "white-chocolate", amount = 150, unit = "g" },
+  { id = "pecans", amount = 80, unit = "g" },
+]
+steps = [
+  "Heat the oven to 175°C. Butter a 23 cm square tin with a little of the butter and line it with baking parchment.",
+  "Chop the white chocolate and pecans.",
+  "Melt the rest of the butter and stir in the brown sugar until glossy. Cool for 5 minutes.",
+  "Beat in the eggs one at a time, then the vanilla extract, until smooth and thick.",
+  "Fold in the all-purpose flour, baking powder and salt until just combined.",
+  "Fold in the white chocolate and pecans.",
+  "Spread in the tin and bake for 25 to 30 minutes, until golden and set at the edges and a skewer in the centre comes out with moist crumbs.",
+  "Cool completely in the tin before cutting into squares.",
+]
