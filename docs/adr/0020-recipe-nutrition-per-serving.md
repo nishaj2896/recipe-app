@@ -29,7 +29,7 @@ Nutrition facts are low risk in the app stores; health claims are not. The audit
 - `drinks-and-water`, which includes `beer`, `rum`, `red-wine` and `white-wine`: they add some calories to batters, sauces and desserts, and are left out as minor amounts;
 - every to-taste line.
 
-Every other ingredient counts, including `ghee` and `butter` (`dairy-and-eggs`), even where a recipe uses them for tadka or frying (decided by Nisha, 2026-12-03). The rule lives in one domain function with its own tests, listing the excluded categories, so a category added later is a deliberate choice.
+Every other ingredient counts, including `ghee` and `butter` (`dairy-and-eggs`), even where a recipe uses them for tadka or frying (decided 2026-12-03). The rule lives in one domain function with its own tests, listing the excluded categories, so a category added later is a deliberate choice.
 
 **3. Two new data files, reviewed like the catalog.**
 
@@ -84,6 +84,6 @@ The per-100 g fibre tests are not used, because the finished weight of a dish is
 ## Consequences
 
 - **Easier:** every recipe, now and later, gets nutrition from data already in the file; a reviewer can trace each value to a USDA record.
-- **Harder:** about 420 ingredients and 700 ingredient-unit pairs to map once, and raw-versus-cooked mistakes are easy to make; the CI range check and a spot-check of about 20 known dishes before launch catch the worst.
+- **Harder:** about 420 ingredients and 700 ingredient-unit pairs to map once, and raw-versus-cooked mistakes are easy to make; the CI range check and a spot-check of about 20 known dishes before launch catch the worst, including a ghee-tempered dal against the same dal tempered with oil.
 - **Risk:** calories read low for oily and fried dishes, by design, while a dish tempered with ghee or butter shows its fat (about 240 kcal for 2 tbsp) and the same dish made with oil does not. The note under the numbers says which fats are counted.
 - **Later:** a "Low sugar" badge at 5 g per 100 g or less; IFCT values for Indian ingredients if NIN grants permission.
