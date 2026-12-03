@@ -7,7 +7,7 @@
 
 [[recipe]]
 id = "01a18c12-05bc-7ee2-a97d-f619d0729c98"
-name = "Nasi goreng"
+name = "Nasi Goreng"
 serves = 2
 prep_minutes = 10
 cook_minutes = 12
@@ -15,7 +15,7 @@ image = { file = "01a18c12-05bc-7ee2-a97d-f619d0729c98.webp", sha256 = "cde63b31
 cuisine = "southeast-asian"
 courses = ["mains", "rice-breads"]
 moods = ["spicy", "savoury", "sweet"]
-pairs_with = ["01a18c12-05c1-7817-a7a0-c3bcf90f7c81", "01a18c12-05cc-7f07-8dd1-2c174ad6bd82"]  # Chicken satay (Malaysian), Gado-gado
+pairs_with = ["01a18c12-05c1-7817-a7a0-c3bcf90f7c81", "01a18c12-05cc-7f07-8dd1-2c174ad6bd82"]  # Chicken Satay (Malaysian), Gado-Gado
 ingredients = [
   { id = "rice", amount = 2, unit = "cup" },
   { id = "chicken", amount = 200, unit = "g" },
@@ -42,7 +42,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05be-7940-8353-deed67958a02"
-name = "Mee goreng"
+name = "Mee Goreng"
 serves = 2
 prep_minutes = 15
 cook_minutes = 10
@@ -50,7 +50,7 @@ image = { file = "01a18c12-05be-7940-8353-deed67958a02.webp", sha256 = "3a955b08
 cuisine = "southeast-asian"
 courses = ["mains"]
 moods = ["spicy", "savoury", "sweet"]
-pairs_with = ["01a18c12-05c1-7817-a7a0-c3bcf90f7c81", "01a18c12-05cc-7f07-8dd1-2c174ad6bd82"]  # Chicken satay (Malaysian), Gado-gado
+pairs_with = ["01a18c12-05c1-7817-a7a0-c3bcf90f7c81", "01a18c12-05cc-7f07-8dd1-2c174ad6bd82"]  # Chicken Satay (Malaysian), Gado-Gado
 ingredients = [
   { id = "egg-noodles", amount = 200, unit = "g" },
   { id = "prawns", amount = 150, unit = "g" },
@@ -80,7 +80,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05c1-7817-a7a0-c3bcf90f7c81"
-name = "Chicken satay (Malaysian)"
+name = "Chicken Satay (Malaysian)"
 serves = 4
 prep_minutes = 25
 cook_minutes = 25
@@ -90,7 +90,7 @@ cuisine = "southeast-asian"
 courses = ["snacks-starters"]
 moods = ["smoky", "sweet", "savoury"]
 also_known_as = ["chicken satay", "satay"]
-pairs_with = ["01a18c12-05bc-7ee2-a97d-f619d0729c98", "01a18c12-05cc-7f07-8dd1-2c174ad6bd82"]  # Nasi goreng, Gado-gado
+pairs_with = ["01a18c12-05bc-7ee2-a97d-f619d0729c98", "01a18c12-05cc-7f07-8dd1-2c174ad6bd82"]  # Nasi Goreng, Gado-Gado
 ingredients = [
   { id = "chicken", amount = 600, unit = "g" },
   { id = "lemongrass", amount = 2, unit = "piece" },
@@ -121,7 +121,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05c3-70ea-8643-588ed0682229"
-name = "Beef rendang"
+name = "Beef Rendang"
 serves = 6
 prep_minutes = 30
 cook_minutes = 180
@@ -130,7 +130,7 @@ cuisine = "southeast-asian"
 courses = ["mains"]
 moods = ["spicy", "creamy", "hearty"]
 also_known_as = ["rendang"]
-pairs_with = ["01a18c12-05bc-7ee2-a97d-f619d0729c98", "01a18c12-05cc-7f07-8dd1-2c174ad6bd82"]  # Nasi goreng, Gado-gado
+pairs_with = ["01a18c12-05bc-7ee2-a97d-f619d0729c98", "01a18c12-05cc-7f07-8dd1-2c174ad6bd82"]  # Nasi Goreng, Gado-Gado
 ingredients = [
   { id = "beef", amount = 1, unit = "kg" },
   { id = "coconut-milk", amount = 2, unit = "cup" },
@@ -174,7 +174,7 @@ courses = ["soups", "mains"]
 moods = ["spicy", "creamy", "comforting"]
 weather = ["rainy-day-cosy", "cosy-night-in"]
 also_known_as = ["curry laksa"]
-pairs_with = ["01a18c12-05c1-7817-a7a0-c3bcf90f7c81", "01a18c0c-0cd4-7ffe-9d0e-415bcdd7df9d"]  # Chicken satay (Malaysian), Thai fish cakes
+pairs_with = ["01a18c12-05c1-7817-a7a0-c3bcf90f7c81", "01a18c0c-0cd4-7ffe-9d0e-415bcdd7df9d"]  # Chicken Satay (Malaysian), Thai Fish Cakes
 ingredients = [
   { id = "rice-vermicelli", amount = 200, unit = "g" },
   { id = "chicken", amount = 300, unit = "g" },
@@ -213,7 +213,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05c8-719e-9bef-f6d5dd1971d9"
-name = "Hainanese chicken rice"
+name = "Hainanese Chicken Rice"
 serves = 4
 prep_minutes = 20
 cook_minutes = 60
@@ -221,7 +221,7 @@ image = { file = "01a18c12-05c8-719e-9bef-f6d5dd1971d9.webp", sha256 = "4e69fa64
 cuisine = "southeast-asian"
 courses = ["mains"]
 moods = ["savoury", "light"]
-pairs_with = ["01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a18c12-05c1-7817-a7a0-c3bcf90f7c81"]  # Garlic bok choy, Chicken satay (Malaysian)
+pairs_with = ["01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a18c12-05c1-7817-a7a0-c3bcf90f7c81"]  # Garlic Bok Choy, Chicken Satay (Malaysian)
 ingredients = [
   { id = "chicken", amount = 1.5, unit = "kg" },
   { id = "jasmine-rice", amount = 1.5, unit = "cup" },
@@ -252,7 +252,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05ca-7255-a495-c8a66a5e3891"
-name = "Char kway teow"
+name = "Char Kway Teow"
 serves = 2
 prep_minutes = 15
 cook_minutes = 8
@@ -261,7 +261,7 @@ cuisine = "southeast-asian"
 courses = ["mains"]
 moods = ["smoky", "savoury"]
 also_known_as = ["char koay teow"]
-pairs_with = ["01a18c12-05c1-7817-a7a0-c3bcf90f7c81", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Chicken satay (Malaysian), Garlic bok choy
+pairs_with = ["01a18c12-05c1-7817-a7a0-c3bcf90f7c81", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Chicken Satay (Malaysian), Garlic Bok Choy
 ingredients = [
   { id = "flat-rice-noodles", amount = 300, unit = "g" },
   { id = "prawns", amount = 150, unit = "g" },
@@ -289,7 +289,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05cc-7f07-8dd1-2c174ad6bd82"
-name = "Gado-gado"
+name = "Gado-Gado"
 serves = 4
 prep_minutes = 25
 cook_minutes = 25
@@ -329,7 +329,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05ce-7e43-9ce5-fdc95ffd4fe0"
-name = "Pho bo"
+name = "Pho Bo"
 serves = 4
 prep_minutes = 25
 cook_minutes = 180
@@ -339,7 +339,7 @@ courses = ["soups", "mains"]
 moods = ["fresh-herby", "comforting"]
 weather = ["rainy-day-cosy", "under-the-weather"]
 also_known_as = ["beef pho"]
-pairs_with = ["01a18c12-05d7-74e6-b16d-95b0ded08ba3", "01a18c12-05d5-7522-b0bf-1c1591a91e41"]  # Vietnamese spring rolls, Banh mi
+pairs_with = ["01a18c12-05d7-74e6-b16d-95b0ded08ba3", "01a18c12-05d5-7522-b0bf-1c1591a91e41"]  # Vietnamese Spring Rolls, Banh Mi
 ingredients = [
   { id = "beef", amount = 1, unit = "kg" },
   { id = "onion", amount = 2, unit = "medium" },
@@ -375,7 +375,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05d1-7c88-bf63-87aac9ac94bb"
-name = "Pho ga"
+name = "Pho Ga"
 serves = 4
 prep_minutes = 20
 cook_minutes = 90
@@ -385,7 +385,7 @@ courses = ["soups", "mains"]
 moods = ["fresh-herby", "comforting", "light"]
 weather = ["under-the-weather"]
 also_known_as = ["chicken pho"]
-pairs_with = ["01a18c12-05d7-74e6-b16d-95b0ded08ba3", "01a18c12-05d5-7522-b0bf-1c1591a91e41"]  # Vietnamese spring rolls, Banh mi
+pairs_with = ["01a18c12-05d7-74e6-b16d-95b0ded08ba3", "01a18c12-05d5-7522-b0bf-1c1591a91e41"]  # Vietnamese Spring Rolls, Banh Mi
 ingredients = [
   { id = "chicken", amount = 1.5, unit = "kg" },
   { id = "onion", amount = 1, unit = "large" },
@@ -419,14 +419,14 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05d3-7a8e-8f70-738e1d4d1faa"
-name = "Bun cha"
+name = "Bun Cha"
 serves = 4
 prep_minutes = 30
 cook_minutes = 20
 cuisine = "southeast-asian"
 courses = ["mains"]
 moods = ["smoky", "fresh-herby", "sweet"]
-pairs_with = ["01a18c12-05d7-74e6-b16d-95b0ded08ba3", "01a18c0c-0cd7-7285-97cc-18da54cdf186"]  # Vietnamese spring rolls, Glass noodle salad
+pairs_with = ["01a18c12-05d7-74e6-b16d-95b0ded08ba3", "01a18c0c-0cd7-7285-97cc-18da54cdf186"]  # Vietnamese Spring Rolls, Glass Noodle Salad
 ingredients = [
   { id = "pork", amount = 400, unit = "g" },
   { id = "pork-belly", amount = 300, unit = "g" },
@@ -457,7 +457,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05d5-7522-b0bf-1c1591a91e41"
-name = "Banh mi"
+name = "Banh Mi"
 serves = 4
 prep_minutes = 25
 cook_minutes = 15
@@ -466,7 +466,7 @@ cuisine = "southeast-asian"
 courses = ["snacks-starters", "mains"]
 moods = ["fresh-herby", "tangy", "crispy"]
 also_known_as = ["banh mi sandwich"]
-pairs_with = ["01a18c12-05ce-7e43-9ce5-fdc95ffd4fe0", "01a18c12-05d7-74e6-b16d-95b0ded08ba3"]  # Pho bo, Vietnamese spring rolls
+pairs_with = ["01a18c12-05ce-7e43-9ce5-fdc95ffd4fe0", "01a18c12-05d7-74e6-b16d-95b0ded08ba3"]  # Pho Bo, Vietnamese Spring Rolls
 ingredients = [
   { id = "baguette", amount = 2, unit = "piece" },
   { id = "pork", amount = 400, unit = "g" },
@@ -498,7 +498,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05d7-74e6-b16d-95b0ded08ba3"
-name = "Vietnamese spring rolls"
+name = "Vietnamese Spring Rolls"
 serves = 4
 prep_minutes = 30
 cook_minutes = 10
@@ -508,7 +508,7 @@ courses = ["snacks-starters"]
 moods = ["fresh-herby", "light"]
 weather = ["cool-down", "sticky-sluggish"]
 also_known_as = ["summer rolls", "goi cuon"]
-pairs_with = ["01a18c12-05ce-7e43-9ce5-fdc95ffd4fe0", "01a18c12-05d3-7a8e-8f70-738e1d4d1faa", "01a18c12-05da-7eee-8b37-581661776ea3"]  # Pho bo, Bun cha, Lemongrass chicken
+pairs_with = ["01a18c12-05ce-7e43-9ce5-fdc95ffd4fe0", "01a18c12-05d3-7a8e-8f70-738e1d4d1faa", "01a18c12-05da-7eee-8b37-581661776ea3"]  # Pho Bo, Bun Cha, Lemongrass Chicken
 ingredients = [
   { id = "rice-paper", amount = 12, unit = "piece" },
   { id = "rice-vermicelli", amount = 100, unit = "g" },
@@ -535,14 +535,14 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05da-7eee-8b37-581661776ea3"
-name = "Lemongrass chicken"
+name = "Lemongrass Chicken"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
 cuisine = "southeast-asian"
 courses = ["mains"]
 moods = ["fresh-herby", "savoury"]
-pairs_with = ["01a18c12-05d7-74e6-b16d-95b0ded08ba3", "01a18c0c-0cd7-7285-97cc-18da54cdf186"]  # Vietnamese spring rolls, Glass noodle salad
+pairs_with = ["01a18c12-05d7-74e6-b16d-95b0ded08ba3", "01a18c0c-0cd7-7285-97cc-18da54cdf186"]  # Vietnamese Spring Rolls, Glass Noodle Salad
 ingredients = [
   { id = "chicken", amount = 600, unit = "g" },
   { id = "lemongrass", amount = 3, unit = "piece" },
@@ -567,7 +567,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05dc-7d43-8bbb-a8f70519d3c3"
-name = "Chicken adobo"
+name = "Chicken Adobo"
 serves = 4
 prep_minutes = 10
 cook_minutes = 45
@@ -600,7 +600,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05de-731f-9838-1f50081d2e6a"
-name = "Pancit canton"
+name = "Pancit Canton"
 serves = 4
 prep_minutes = 20
 cook_minutes = 15
@@ -608,7 +608,7 @@ cuisine = "southeast-asian"
 courses = ["mains"]
 moods = ["savoury"]
 also_known_as = ["pancit"]
-pairs_with = ["01a18c12-05e3-70a4-aabc-de4de389c7ef", "01a18c12-05dc-7d43-8bbb-a8f70519d3c3"]  # Lumpia, Chicken adobo
+pairs_with = ["01a18c12-05e3-70a4-aabc-de4de389c7ef", "01a18c12-05dc-7d43-8bbb-a8f70519d3c3"]  # Lumpia, Chicken Adobo
 ingredients = [
   { id = "egg-noodles", amount = 250, unit = "g" },
   { id = "chicken", amount = 200, unit = "g" },
@@ -646,7 +646,7 @@ cuisine = "southeast-asian"
 courses = ["soups"]
 moods = ["tangy", "comforting"]
 weather = ["rainy-day-cosy", "under-the-weather"]
-pairs_with = ["01a18c12-05dc-7d43-8bbb-a8f70519d3c3", "01a18c12-05e3-70a4-aabc-de4de389c7ef"]  # Chicken adobo, Lumpia
+pairs_with = ["01a18c12-05dc-7d43-8bbb-a8f70519d3c3", "01a18c12-05e3-70a4-aabc-de4de389c7ef"]  # Chicken Adobo, Lumpia
 ingredients = [
   { id = "pork", amount = 750, unit = "g" },
   { id = "tamarind", amount = 3, unit = "tbsp" },
@@ -681,7 +681,7 @@ cuisine = "southeast-asian"
 courses = ["snacks-starters"]
 moods = ["crispy", "savoury"]
 also_known_as = ["filipino spring rolls"]
-pairs_with = ["01a18c12-05de-731f-9838-1f50081d2e6a", "01a18c12-05dc-7d43-8bbb-a8f70519d3c3", "01a18c12-05e1-798c-bdae-9314d8658870"]  # Pancit canton, Chicken adobo, Sinigang
+pairs_with = ["01a18c12-05de-731f-9838-1f50081d2e6a", "01a18c12-05dc-7d43-8bbb-a8f70519d3c3", "01a18c12-05e1-798c-bdae-9314d8658870"]  # Pancit Canton, Chicken Adobo, Sinigang
 ingredients = [
   { id = "spring-roll-wrappers", amount = 20, unit = "piece" },
   { id = "pork", amount = 400, unit = "g" },
@@ -707,7 +707,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05e5-7b2f-9314-b48c9c3302af"
-name = "Burmese khow suey"
+name = "Burmese Khow Suey"
 serves = 4
 prep_minutes = 25
 cook_minutes = 40
@@ -749,7 +749,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05e7-7b4c-b63a-f2318ce7bd53"
-name = "Singapore noodles"
+name = "Singapore Noodles"
 serves = 2
 prep_minutes = 15
 cook_minutes = 10
@@ -757,7 +757,7 @@ cuisine = "chinese"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
 also_known_as = ["singapore mei fun"]
-pairs_with = ["01a18c0c-0c86-76cd-838f-e85d444f482c", "01a18c12-05c1-7817-a7a0-c3bcf90f7c81"]  # Wonton soup, Chicken satay (Malaysian)
+pairs_with = ["01a18c0c-0c86-76cd-838f-e85d444f482c", "01a18c12-05c1-7817-a7a0-c3bcf90f7c81"]  # Wonton Soup, Chicken Satay (Malaysian)
 ingredients = [
   { id = "rice-vermicelli", amount = 150, unit = "g" },
   { id = "prawns", amount = 150, unit = "g" },

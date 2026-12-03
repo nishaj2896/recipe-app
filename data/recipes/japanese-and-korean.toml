@@ -7,7 +7,7 @@
 
 [[recipe]]
 id = "01a18c12-057c-7595-8e84-0c214eda32e4"
-name = "Chicken teriyaki"
+name = "Chicken Teriyaki"
 serves = 4
 prep_minutes = 10
 cook_minutes = 15
@@ -16,7 +16,7 @@ cuisine = "japanese"
 courses = ["mains"]
 moods = ["sweet", "savoury"]
 also_known_as = ["teriyaki chicken"]
-pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-059c-795e-86e7-3cf49987770d"]  # Miso soup, Cucumber sunomono, Edamame with sea salt
+pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-059c-795e-86e7-3cf49987770d"]  # Miso Soup, Cucumber Sunomono, Edamame with Sea Salt
 ingredients = [
   { id = "chicken", amount = 600, unit = "g" },
   { id = "soy-sauce", amount = 4, unit = "tbsp" },
@@ -41,7 +41,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-057e-7570-9122-4d5aa8119343"
-name = "Salmon teriyaki"
+name = "Salmon Teriyaki"
 serves = 2
 prep_minutes = 5
 cook_minutes = 12
@@ -50,7 +50,7 @@ cuisine = "japanese"
 courses = ["mains"]
 moods = ["sweet", "savoury"]
 also_known_as = ["teriyaki salmon"]
-pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Miso soup, Cucumber sunomono
+pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Miso Soup, Cucumber Sunomono
 ingredients = [
   { id = "salmon", amount = 2, unit = "piece" },
   { id = "soy-sauce", amount = 3, unit = "tbsp" },
@@ -74,7 +74,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-0581-7b81-9a6b-9632b57e5a6b"
-name = "Chicken katsu"
+name = "Chicken Katsu"
 serves = 4
 prep_minutes = 20
 cook_minutes = 15
@@ -82,7 +82,7 @@ image = { file = "01a18c12-0581-7b81-9a6b-9632b57e5a6b.webp", sha256 = "998a05ba
 cuisine = "japanese"
 courses = ["mains"]
 moods = ["crispy", "savoury"]
-pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Miso soup, Cucumber sunomono
+pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Miso Soup, Cucumber Sunomono
 ingredients = [
   { id = "chicken", amount = 600, unit = "g" },
   { id = "all-purpose-flour", amount = 0.33, unit = "cup" },
@@ -109,7 +109,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-0583-7039-8ac5-f83074f83c43"
-name = "Katsu curry"
+name = "Katsu Curry"
 serves = 4
 prep_minutes = 25
 cook_minutes = 45
@@ -118,7 +118,7 @@ cuisine = "japanese"
 courses = ["mains"]
 moods = ["savoury", "comforting", "hearty"]
 weather = ["rainy-day-cosy", "cosy-night-in"]
-pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Miso soup, Cucumber sunomono
+pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Miso Soup, Cucumber Sunomono
 ingredients = [
   { id = "chicken", amount = 600, unit = "g" },
   { id = "all-purpose-flour", amount = 0.5, unit = "cup" },
@@ -160,7 +160,7 @@ cuisine = "japanese"
 courses = ["mains"]
 moods = ["savoury", "comforting"]
 also_known_as = ["chicken and egg rice bowl"]
-pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Miso soup, Cucumber sunomono
+pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Miso Soup, Cucumber Sunomono
 ingredients = [
   { id = "rice", amount = 1, unit = "cup" },
   { id = "chicken", amount = 300, unit = "g" },
@@ -195,7 +195,7 @@ cuisine = "japanese"
 courses = ["mains"]
 moods = ["savoury", "sweet", "comforting"]
 also_known_as = ["beef bowl"]
-pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-0597-7e5e-ac40-cfb172a0404a"]  # Miso soup, Tamagoyaki
+pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-0597-7e5e-ac40-cfb172a0404a"]  # Miso Soup, Tamagoyaki
 ingredients = [
   { id = "rice", amount = 1, unit = "cup" },
   { id = "beef", amount = 300, unit = "g" },
@@ -222,7 +222,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-058a-7d1f-979e-239d8d907c5e"
-name = "Miso soup"
+name = "Miso Soup"
 serves = 4
 prep_minutes = 5
 cook_minutes = 15
@@ -231,7 +231,7 @@ cuisine = "japanese"
 courses = ["soups"]
 moods = ["savoury", "light"]
 weather = ["under-the-weather"]
-pairs_with = ["01a18c12-059a-7721-81dd-7131e81407a3", "01a18c12-05a0-73a8-a766-96806251dc80"]  # Onigiri, Agedashi tofu
+pairs_with = ["01a18c12-059a-7721-81dd-7131e81407a3", "01a18c12-05a0-73a8-a766-96806251dc80"]  # Onigiri, Agedashi Tofu
 ingredients = [
   { id = "miso", amount = 3, unit = "tbsp" },
   { id = "tofu", amount = 200, unit = "g" },
@@ -252,7 +252,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-058c-79a2-bbdb-2322eab198b0"
-name = "Vegetable ramen"
+name = "Vegetable Ramen"
 serves = 2
 prep_minutes = 10
 cook_minutes = 20
@@ -261,7 +261,7 @@ courses = ["soups", "mains"]
 moods = ["savoury", "comforting"]
 weather = ["rainy-day-cosy", "cosy-night-in"]
 also_known_as = ["veg ramen"]
-pairs_with = ["01a18c12-059c-795e-86e7-3cf49987770d", "01a18c12-059e-722d-a067-310f47137a7d"]  # Edamame with sea salt, Vegetable tempura
+pairs_with = ["01a18c12-059c-795e-86e7-3cf49987770d", "01a18c12-059e-722d-a067-310f47137a7d"]  # Edamame with Sea Salt, Vegetable Tempura
 ingredients = [
   { id = "ramen-noodles", amount = 200, unit = "g" },
   { id = "vegetable-stock", amount = 4, unit = "cup" },
@@ -291,7 +291,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-058f-7662-80eb-6650ca8f7264"
-name = "Shoyu ramen"
+name = "Shoyu Ramen"
 serves = 2
 prep_minutes = 15
 cook_minutes = 25
@@ -300,7 +300,7 @@ cuisine = "japanese"
 courses = ["soups", "mains"]
 moods = ["savoury", "comforting", "hearty"]
 weather = ["rainy-day-cosy", "cosy-night-in"]
-pairs_with = ["01a18c0c-0c8b-7ec8-ace2-6083872a7596", "01a18c12-059c-795e-86e7-3cf49987770d"]  # Pan-fried potstickers, Edamame with sea salt
+pairs_with = ["01a18c0c-0c8b-7ec8-ace2-6083872a7596", "01a18c12-059c-795e-86e7-3cf49987770d"]  # Pan-Fried Potstickers, Edamame with Sea Salt
 ingredients = [
   { id = "ramen-noodles", amount = 200, unit = "g" },
   { id = "chicken-stock", amount = 4, unit = "cup" },
@@ -330,7 +330,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-0591-7b34-916c-e6776ebf5ec3"
-name = "Yaki udon"
+name = "Yaki Udon"
 serves = 2
 prep_minutes = 10
 cook_minutes = 10
@@ -338,7 +338,7 @@ cuisine = "japanese"
 courses = ["mains"]
 moods = ["savoury"]
 also_known_as = ["stir fried udon"]
-pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-059c-795e-86e7-3cf49987770d"]  # Miso soup, Edamame with sea salt
+pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-059c-795e-86e7-3cf49987770d"]  # Miso Soup, Edamame with Sea Salt
 ingredients = [
   { id = "udon", amount = 400, unit = "g" },
   { id = "chicken", amount = 200, unit = "g" },
@@ -371,7 +371,7 @@ cook_minutes = 10
 cuisine = "japanese"
 courses = ["mains"]
 moods = ["savoury", "sweet"]
-pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-059c-795e-86e7-3cf49987770d"]  # Miso soup, Edamame with sea salt
+pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-059c-795e-86e7-3cf49987770d"]  # Miso Soup, Edamame with Sea Salt
 ingredients = [
   { id = "ramen-noodles", amount = 200, unit = "g" },
   { id = "pork-belly", amount = 150, unit = "g" },
@@ -406,7 +406,7 @@ cuisine = "japanese"
 courses = ["mains", "snacks-starters"]
 moods = ["savoury", "crispy"]
 also_known_as = ["japanese pancake"]
-pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Miso soup, Cucumber sunomono
+pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Miso Soup, Cucumber Sunomono
 ingredients = [
   { id = "all-purpose-flour", amount = 0.75, unit = "cup" },
   { id = "baking-powder", amount = 0.5, unit = "tsp" },
@@ -444,7 +444,7 @@ cuisine = "japanese"
 courses = ["breakfast", "sides"]
 moods = ["sweet", "savoury", "light"]
 also_known_as = ["japanese omelette"]
-pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-059a-7721-81dd-7131e81407a3", "01a18c12-058c-79a2-bbdb-2322eab198b0"]  # Miso soup, Onigiri, Vegetable ramen
+pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-059a-7721-81dd-7131e81407a3", "01a18c12-058c-79a2-bbdb-2322eab198b0"]  # Miso Soup, Onigiri, Vegetable Ramen
 ingredients = [
   { id = "egg", amount = 4, unit = "large" },
   { id = "sugar", amount = 2, unit = "tsp" },
@@ -474,7 +474,7 @@ cuisine = "japanese"
 courses = ["snacks-starters"]
 moods = ["savoury", "light"]
 also_known_as = ["rice ball"]
-pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-0597-7e5e-ac40-cfb172a0404a"]  # Miso soup, Tamagoyaki
+pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-0597-7e5e-ac40-cfb172a0404a"]  # Miso Soup, Tamagoyaki
 ingredients = [
   { id = "sushi-rice", amount = 1.5, unit = "cup" },
   { id = "canned-tuna", amount = 1, unit = "can" },
@@ -497,7 +497,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-059c-795e-86e7-3cf49987770d"
-name = "Edamame with sea salt"
+name = "Edamame with Sea Salt"
 serves = 4
 prep_minutes = 2
 cook_minutes = 6
@@ -506,7 +506,7 @@ cuisine = "japanese"
 courses = ["snacks-starters"]
 moods = ["savoury", "light"]
 also_known_as = ["edamame"]
-pairs_with = ["01a18c22-48c0-7d0a-8ea9-de8935531e63", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Teriyaki tofu bowl, Cucumber sunomono
+pairs_with = ["01a18c22-48c0-7d0a-8ea9-de8935531e63", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Teriyaki Tofu Bowl, Cucumber Sunomono
 ingredients = [
   { id = "edamame", amount = 400, unit = "g" },
   { id = "salt", to_taste = true },
@@ -522,7 +522,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-059e-722d-a067-310f47137a7d"
-name = "Vegetable tempura"
+name = "Vegetable Tempura"
 serves = 4
 prep_minutes = 20
 cook_minutes = 20
@@ -530,7 +530,7 @@ cuisine = "japanese"
 courses = ["snacks-starters"]
 moods = ["crispy", "light"]
 also_known_as = ["tempura"]
-pairs_with = ["01a18c12-058c-79a2-bbdb-2322eab198b0", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Vegetable ramen, Cucumber sunomono
+pairs_with = ["01a18c12-058c-79a2-bbdb-2322eab198b0", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Vegetable Ramen, Cucumber Sunomono
 ingredients = [
   { id = "sweet-potato", amount = 1, unit = "medium" },
   { id = "zucchini", amount = 1, unit = "medium" },
@@ -558,14 +558,14 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05a0-73a8-a766-96806251dc80"
-name = "Agedashi tofu"
+name = "Agedashi Tofu"
 serves = 4
 prep_minutes = 15
 cook_minutes = 25
 cuisine = "japanese"
 courses = ["snacks-starters"]
 moods = ["savoury", "crispy"]
-pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-059a-7721-81dd-7131e81407a3"]  # Miso soup, Onigiri
+pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-059a-7721-81dd-7131e81407a3"]  # Miso Soup, Onigiri
 ingredients = [
   { id = "tofu", amount = 400, unit = "g" },
   { id = "potato-starch", amount = 0.33, unit = "cup" },
@@ -591,7 +591,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05a3-729e-b778-26e6d8ef394a"
-name = "Cucumber sunomono"
+name = "Cucumber Sunomono"
 serves = 4
 prep_minutes = 15
 cook_minutes = 0
@@ -600,7 +600,7 @@ courses = ["salads", "sides"]
 moods = ["tangy", "fresh-herby", "light"]
 weather = ["cool-down", "sticky-sluggish"]
 also_known_as = ["sunomono"]
-pairs_with = ["01a18c12-057e-7570-9122-4d5aa8119343", "01a18c12-059c-795e-86e7-3cf49987770d", "01a18c22-48c0-7d0a-8ea9-de8935531e63", "01a18c12-0581-7b81-9a6b-9632b57e5a6b"]  # Salmon teriyaki, Edamame with sea salt, Teriyaki tofu bowl, Chicken katsu
+pairs_with = ["01a18c12-057e-7570-9122-4d5aa8119343", "01a18c12-059c-795e-86e7-3cf49987770d", "01a18c22-48c0-7d0a-8ea9-de8935531e63", "01a18c12-0581-7b81-9a6b-9632b57e5a6b"]  # Salmon Teriyaki, Edamame with Sea Salt, Teriyaki Tofu Bowl, Chicken Katsu
 ingredients = [
   { id = "cucumber", amount = 2, unit = "medium" },
   { id = "wakame", amount = 1, unit = "tbsp" },
@@ -630,7 +630,7 @@ cuisine = "korean"
 courses = ["mains"]
 moods = ["spicy", "savoury", "hearty"]
 also_known_as = ["bibim bap"]
-pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b8-7ce9-be22-d87e34acc693"]  # Kongnamul muchim, Doenjang jjigae
+pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b8-7ce9-be22-d87e34acc693"]  # Kongnamul Muchim, Doenjang Jjigae
 ingredients = [
   { id = "rice", amount = 1.5, unit = "cup" },
   { id = "beef", amount = 250, unit = "g" },
@@ -663,7 +663,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05a7-7b68-9f25-51ce04f8a789"
-name = "Kimchi fried rice"
+name = "Kimchi Fried Rice"
 serves = 2
 prep_minutes = 10
 cook_minutes = 12
@@ -672,7 +672,7 @@ cuisine = "korean"
 courses = ["mains", "rice-breads"]
 moods = ["spicy", "tangy", "savoury"]
 also_known_as = ["kimchi bokkeumbap"]
-pairs_with = ["01a18c12-05b6-76f0-b1d1-fa24c33911e9", "01a18c12-05ba-797e-a429-511c8aa7595c"]  # Gyeran mari, Kongnamul muchim
+pairs_with = ["01a18c12-05b6-76f0-b1d1-fa24c33911e9", "01a18c12-05ba-797e-a429-511c8aa7595c"]  # Gyeran Mari, Kongnamul Muchim
 ingredients = [
   { id = "rice", amount = 2, unit = "cup" },
   { id = "kimchi", amount = 1, unit = "cup" },
@@ -706,7 +706,7 @@ cuisine = "korean"
 courses = ["mains", "sides"]
 moods = ["savoury", "sweet"]
 also_known_as = ["chapchae"]
-pairs_with = ["01a18c12-05ac-7ede-bdd7-28382fdd8332", "01a18c12-05ba-797e-a429-511c8aa7595c"]  # Bulgogi, Kongnamul muchim
+pairs_with = ["01a18c12-05ac-7ede-bdd7-28382fdd8332", "01a18c12-05ba-797e-a429-511c8aa7595c"]  # Bulgogi, Kongnamul Muchim
 ingredients = [
   { id = "sweet-potato-noodles", amount = 200, unit = "g" },
   { id = "beef", amount = 200, unit = "g" },
@@ -747,7 +747,7 @@ cuisine = "korean"
 courses = ["mains"]
 moods = ["sweet", "savoury", "smoky"]
 also_known_as = ["beef bulgogi"]
-pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b6-76f0-b1d1-fa24c33911e9", "01a18c12-05b8-7ce9-be22-d87e34acc693"]  # Kongnamul muchim, Gyeran mari, Doenjang jjigae
+pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b6-76f0-b1d1-fa24c33911e9", "01a18c12-05b8-7ce9-be22-d87e34acc693"]  # Kongnamul Muchim, Gyeran Mari, Doenjang Jjigae
 ingredients = [
   { id = "beef", amount = 600, unit = "g" },
   { id = "pear", amount = 1, unit = "small" },
@@ -774,7 +774,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05ae-78d5-bd9b-c8a6cf79f983"
-name = "Kimchi jjigae"
+name = "Kimchi Jjigae"
 serves = 4
 prep_minutes = 10
 cook_minutes = 30
@@ -784,7 +784,7 @@ courses = ["soups", "mains"]
 moods = ["spicy", "tangy", "comforting"]
 weather = ["rainy-day-cosy", "cosy-night-in"]
 also_known_as = ["kimchi stew"]
-pairs_with = ["01a18c12-05b6-76f0-b1d1-fa24c33911e9", "01a18c12-05ba-797e-a429-511c8aa7595c"]  # Gyeran mari, Kongnamul muchim
+pairs_with = ["01a18c12-05b6-76f0-b1d1-fa24c33911e9", "01a18c12-05ba-797e-a429-511c8aa7595c"]  # Gyeran Mari, Kongnamul Muchim
 ingredients = [
   { id = "kimchi", amount = 2, unit = "cup" },
   { id = "pork-belly", amount = 250, unit = "g" },
@@ -819,7 +819,7 @@ cuisine = "korean"
 courses = ["snacks-starters"]
 moods = ["spicy", "sweet", "comforting"]
 also_known_as = ["topokki", "ddukbokki"]
-pairs_with = ["01a18c12-05b2-739b-9fe9-2cafc76f1bc3", "01a18c12-05b6-76f0-b1d1-fa24c33911e9", "01a18c12-05ba-797e-a429-511c8aa7595c"]  # Korean fried chicken, Gyeran mari, Kongnamul muchim
+pairs_with = ["01a18c12-05b2-739b-9fe9-2cafc76f1bc3", "01a18c12-05b6-76f0-b1d1-fa24c33911e9", "01a18c12-05ba-797e-a429-511c8aa7595c"]  # Korean Fried Chicken, Gyeran Mari, Kongnamul Muchim
 ingredients = [
   { id = "korean-rice-cakes", amount = 500, unit = "g" },
   { id = "gochujang", amount = 3, unit = "tbsp" },
@@ -846,7 +846,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05b2-739b-9fe9-2cafc76f1bc3"
-name = "Korean fried chicken"
+name = "Korean Fried Chicken"
 serves = 4
 prep_minutes = 20
 cook_minutes = 30
@@ -855,7 +855,7 @@ cuisine = "korean"
 courses = ["mains", "snacks-starters"]
 moods = ["crispy", "spicy", "sweet"]
 also_known_as = ["yangnyeom chicken"]
-pairs_with = ["01a18c12-05b0-7c66-ab75-c9c955089d41", "01a18c12-05ba-797e-a429-511c8aa7595c"]  # Tteokbokki, Kongnamul muchim
+pairs_with = ["01a18c12-05b0-7c66-ab75-c9c955089d41", "01a18c12-05ba-797e-a429-511c8aa7595c"]  # Tteokbokki, Kongnamul Muchim
 ingredients = [
   { id = "chicken", amount = 1, unit = "kg" },
   { id = "potato-starch", amount = 0.75, unit = "cup" },
@@ -883,7 +883,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05b6-76f0-b1d1-fa24c33911e9"
-name = "Gyeran mari"
+name = "Gyeran Mari"
 serves = 2
 prep_minutes = 10
 cook_minutes = 10
@@ -891,7 +891,7 @@ cuisine = "korean"
 courses = ["sides", "breakfast"]
 moods = ["savoury", "light"]
 also_known_as = ["korean rolled omelette"]
-pairs_with = ["01a18c12-05ae-78d5-bd9b-c8a6cf79f983", "01a18c12-05ac-7ede-bdd7-28382fdd8332", "01a18c12-05b8-7ce9-be22-d87e34acc693"]  # Kimchi jjigae, Bulgogi, Doenjang jjigae
+pairs_with = ["01a18c12-05ae-78d5-bd9b-c8a6cf79f983", "01a18c12-05ac-7ede-bdd7-28382fdd8332", "01a18c12-05b8-7ce9-be22-d87e34acc693"]  # Kimchi Jjigae, Bulgogi, Doenjang Jjigae
 ingredients = [
   { id = "egg", amount = 5, unit = "large" },
   { id = "carrot", amount = 0.5, unit = "small" },
@@ -912,7 +912,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05b8-7ce9-be22-d87e34acc693"
-name = "Doenjang jjigae"
+name = "Doenjang Jjigae"
 serves = 4
 prep_minutes = 10
 cook_minutes = 25
@@ -921,7 +921,7 @@ courses = ["soups", "mains"]
 moods = ["savoury", "comforting"]
 weather = ["rainy-day-cosy", "cosy-night-in"]
 also_known_as = ["soybean paste stew"]
-pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b6-76f0-b1d1-fa24c33911e9"]  # Kongnamul muchim, Gyeran mari
+pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b6-76f0-b1d1-fa24c33911e9"]  # Kongnamul Muchim, Gyeran Mari
 ingredients = [
   { id = "doenjang", amount = 3, unit = "tbsp" },
   { id = "tofu", amount = 300, unit = "g" },
@@ -948,7 +948,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c12-05ba-797e-a429-511c8aa7595c"
-name = "Kongnamul muchim"
+name = "Kongnamul Muchim"
 serves = 4
 prep_minutes = 5
 cook_minutes = 6
@@ -956,7 +956,7 @@ cuisine = "korean"
 courses = ["sides"]
 moods = ["savoury", "fresh-herby", "light"]
 also_known_as = ["soybean sprout salad"]
-pairs_with = ["01a18c12-05a5-7159-8e6a-b67889e637dd", "01a18c12-05b8-7ce9-be22-d87e34acc693", "01a18c12-05ac-7ede-bdd7-28382fdd8332"]  # Bibimbap, Doenjang jjigae, Bulgogi
+pairs_with = ["01a18c12-05a5-7159-8e6a-b67889e637dd", "01a18c12-05b8-7ce9-be22-d87e34acc693", "01a18c12-05ac-7ede-bdd7-28382fdd8332"]  # Bibimbap, Doenjang Jjigae, Bulgogi
 ingredients = [
   { id = "soybean-sprouts", amount = 300, unit = "g" },
   { id = "garlic", amount = 1, unit = "clove" },

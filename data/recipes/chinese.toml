@@ -7,7 +7,7 @@
 
 [[recipe]]
 id = "01a18bba-785c-7cb8-834d-24e0197260c4"
-name = "Kung pao chicken"
+name = "Kung Pao Chicken"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
@@ -16,7 +16,7 @@ cuisine = "chinese"
 courses = ["mains"]
 moods = ["spicy", "savoury", "sweet"]
 also_known_as = ["gong bao chicken", "kung po chicken"]
-pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a18ba9-fdbf-7184-9155-c47cc6706208"]  # Egg fried rice, Garlic bok choy, Hot and sour soup
+pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a18ba9-fdbf-7184-9155-c47cc6706208"]  # Egg Fried Rice, Garlic Bok Choy, Hot and Sour Soup
 ingredients = [
   { id = "chicken", amount = 500, unit = "g" },
   { id = "peanuts", amount = 0.5, unit = "cup" },
@@ -47,7 +47,7 @@ steps = [
 
 [[recipe]]
 id = "01a18bba-785e-7793-8335-d5dc9b148364"
-name = "Mapo tofu"
+name = "Mapo Tofu"
 serves = 4
 prep_minutes = 10
 cook_minutes = 15
@@ -57,7 +57,7 @@ courses = ["mains"]
 moods = ["spicy", "savoury"]
 weather = ["warming"]
 also_known_as = ["ma po tofu"]
-pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Egg fried rice, Garlic bok choy
+pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Egg Fried Rice, Garlic Bok Choy
 ingredients = [
   { id = "silken-tofu", amount = 400, unit = "g" },
   { id = "beef-mince", amount = 150, unit = "g" },
@@ -85,7 +85,7 @@ steps = [
 
 [[recipe]]
 id = "01a18bba-7860-7ecc-b429-d4ea871652b1"
-name = "Sweet and sour chicken"
+name = "Sweet and Sour Chicken"
 serves = 4
 prep_minutes = 20
 cook_minutes = 25
@@ -93,7 +93,7 @@ image = { file = "01a18bba-7860-7ecc-b429-d4ea871652b1.webp", sha256 = "ea2ce788
 cuisine = "chinese"
 courses = ["mains"]
 moods = ["sweet-sour", "crispy"]
-pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a18c0c-0c84-72c3-9cb7-30ec9cbf0399"]  # Egg fried rice, Garlic bok choy, Egg drop soup
+pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a18c0c-0c84-72c3-9cb7-30ec9cbf0399"]  # Egg Fried Rice, Garlic Bok Choy, Egg Drop Soup
 ingredients = [
   { id = "chicken", amount = 500, unit = "g" },
   { id = "egg", amount = 1, unit = "large" },
@@ -123,7 +123,7 @@ steps = [
 
 [[recipe]]
 id = "01a18bba-7862-7210-821e-6abaa08ba499"
-name = "Sweet and sour pork"
+name = "Sweet and Sour Pork"
 serves = 4
 prep_minutes = 20
 cook_minutes = 25
@@ -132,7 +132,7 @@ cuisine = "chinese"
 courses = ["mains"]
 moods = ["sweet-sour", "crispy"]
 also_known_as = ["gu lao rou"]
-pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Egg fried rice, Garlic bok choy
+pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Egg Fried Rice, Garlic Bok Choy
 ingredients = [
   { id = "pork", amount = 500, unit = "g" },
   { id = "egg", amount = 1, unit = "large" },
@@ -163,7 +163,7 @@ steps = [
 
 [[recipe]]
 id = "01a18bba-7864-7566-a0af-e8db965d1e38"
-name = "Beef and broccoli"
+name = "Beef and Broccoli"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
@@ -171,7 +171,7 @@ image = { file = "01a18bba-7864-7566-a0af-e8db965d1e38.webp", sha256 = "dcdee715
 cuisine = "chinese"
 courses = ["mains"]
 moods = ["savoury"]
-pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c84-72c3-9cb7-30ec9cbf0399"]  # Egg fried rice, Egg drop soup
+pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c84-72c3-9cb7-30ec9cbf0399"]  # Egg Fried Rice, Egg Drop Soup
 ingredients = [
   { id = "beef", amount = 400, unit = "g" },
   { id = "broccoli", amount = 1, unit = "medium" },
@@ -200,7 +200,7 @@ steps = [
 
 [[recipe]]
 id = "01a18bba-7867-75c3-afd9-3f677a5b2c4b"
-name = "Chow mein"
+name = "Chow Mein"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
@@ -209,7 +209,7 @@ cuisine = "chinese"
 courses = ["mains"]
 moods = ["savoury"]
 also_known_as = ["chowmein"]
-pairs_with = ["01a18c0c-0c8b-7ec8-ace2-6083872a7596", "01a18c0c-0c84-72c3-9cb7-30ec9cbf0399"]  # Pan-fried potstickers, Egg drop soup
+pairs_with = ["01a18c0c-0c8b-7ec8-ace2-6083872a7596", "01a18c0c-0c84-72c3-9cb7-30ec9cbf0399"]  # Pan-Fried Potstickers, Egg Drop Soup
 ingredients = [
   { id = "egg-noodles", amount = 250, unit = "g" },
   { id = "chicken", amount = 250, unit = "g" },
@@ -238,14 +238,14 @@ steps = [
 
 [[recipe]]
 id = "01a18bba-7869-772a-9277-d52a3e914da2"
-name = "Lo mein"
+name = "Lo Mein"
 serves = 4
 prep_minutes = 15
 cook_minutes = 12
 cuisine = "chinese"
 courses = ["mains"]
 moods = ["savoury"]
-pairs_with = ["01a18c0c-0c8b-7ec8-ace2-6083872a7596", "01a18c0c-0c86-76cd-838f-e85d444f482c"]  # Pan-fried potstickers, Wonton soup
+pairs_with = ["01a18c0c-0c8b-7ec8-ace2-6083872a7596", "01a18c0c-0c86-76cd-838f-e85d444f482c"]  # Pan-Fried Potstickers, Wonton Soup
 ingredients = [
   { id = "egg-noodles", amount = 250, unit = "g" },
   { id = "mushroom", amount = 150, unit = "g" },
@@ -275,7 +275,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c0c-0c7e-7648-8def-906c51a046e5"
-name = "Yangzhou fried rice"
+name = "Yangzhou Fried Rice"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
@@ -283,7 +283,7 @@ cuisine = "chinese"
 courses = ["rice-breads", "mains"]
 moods = ["savoury"]
 also_known_as = ["yeung chow fried rice", "special fried rice"]
-pairs_with = ["01a18bba-7860-7ecc-b429-d4ea871652b1", "01a18c0c-0c84-72c3-9cb7-30ec9cbf0399", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Sweet and sour chicken, Egg drop soup, Garlic bok choy
+pairs_with = ["01a18bba-7860-7ecc-b429-d4ea871652b1", "01a18c0c-0c84-72c3-9cb7-30ec9cbf0399", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Sweet and Sour Chicken, Egg Drop Soup, Garlic Bok Choy
 ingredients = [
   { id = "rice", amount = 1.5, unit = "cup" },
   { id = "prawns", amount = 200, unit = "g" },
@@ -310,7 +310,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c0c-0c84-72c3-9cb7-30ec9cbf0399"
-name = "Egg drop soup"
+name = "Egg Drop Soup"
 serves = 4
 prep_minutes = 5
 cook_minutes = 12
@@ -320,7 +320,7 @@ courses = ["soups"]
 moods = ["savoury", "light", "comforting"]
 weather = ["under-the-weather", "rainy-day-cosy"]
 also_known_as = ["egg flower soup"]
-pairs_with = ["01a18c0c-0c8b-7ec8-ace2-6083872a7596", "01a18c0c-0c92-7cb2-8e19-527eff504a2f"]  # Pan-fried potstickers, Scallion pancakes
+pairs_with = ["01a18c0c-0c8b-7ec8-ace2-6083872a7596", "01a18c0c-0c92-7cb2-8e19-527eff504a2f"]  # Pan-Fried Potstickers, Scallion Pancakes
 ingredients = [
   { id = "chicken-stock", amount = 5, unit = "cup" },
   { id = "egg", amount = 3, unit = "large" },
@@ -344,7 +344,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c0c-0c86-76cd-838f-e85d444f482c"
-name = "Wonton soup"
+name = "Wonton Soup"
 serves = 4
 prep_minutes = 40
 cook_minutes = 15
@@ -354,7 +354,7 @@ courses = ["soups"]
 moods = ["savoury", "comforting", "light"]
 weather = ["under-the-weather", "rainy-day-cosy"]
 also_known_as = ["wanton soup"]
-pairs_with = ["01a18c0c-0c92-7cb2-8e19-527eff504a2f", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Scallion pancakes, Garlic bok choy
+pairs_with = ["01a18c0c-0c92-7cb2-8e19-527eff504a2f", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Scallion Pancakes, Garlic Bok Choy
 ingredients = [
   { id = "wonton-wrappers", amount = 30, unit = "piece" },
   { id = "pork", amount = 250, unit = "g" },
@@ -381,7 +381,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c0c-0c89-764f-8418-92103561610f"
-name = "Steamed pork dumplings"
+name = "Steamed Pork Dumplings"
 serves = 4
 prep_minutes = 45
 cook_minutes = 15
@@ -390,7 +390,7 @@ cuisine = "chinese"
 courses = ["snacks-starters"]
 moods = ["savoury"]
 also_known_as = ["siu mai", "shumai"]
-pairs_with = ["01a18c0c-0c86-76cd-838f-e85d444f482c", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Wonton soup, Garlic bok choy
+pairs_with = ["01a18c0c-0c86-76cd-838f-e85d444f482c", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Wonton Soup, Garlic Bok Choy
 ingredients = [
   { id = "wonton-wrappers", amount = 30, unit = "piece" },
   { id = "pork", amount = 300, unit = "g" },
@@ -416,7 +416,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c0c-0c8b-7ec8-ace2-6083872a7596"
-name = "Pan-fried potstickers"
+name = "Pan-Fried Potstickers"
 serves = 4
 prep_minutes = 45
 cook_minutes = 20
@@ -424,7 +424,7 @@ cuisine = "chinese"
 courses = ["snacks-starters"]
 moods = ["savoury", "crispy"]
 also_known_as = ["potstickers", "guo tie"]
-pairs_with = ["01a18c0c-0c84-72c3-9cb7-30ec9cbf0399", "01a18c0c-0c98-78ec-b4e3-bf80061baee4"]  # Egg drop soup, Dry-fried green beans
+pairs_with = ["01a18c0c-0c84-72c3-9cb7-30ec9cbf0399", "01a18c0c-0c98-78ec-b4e3-bf80061baee4"]  # Egg Drop Soup, Dry-Fried Green Beans
 ingredients = [
   { id = "wonton-wrappers", amount = 30, unit = "piece" },
   { id = "pork", amount = 300, unit = "g" },
@@ -452,7 +452,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c0c-0c8d-7a83-a7e3-2c0d7c110e37"
-name = "Char siu pork"
+name = "Char Siu Pork"
 serves = 4
 prep_minutes = 15
 cook_minutes = 60
@@ -462,7 +462,7 @@ cuisine = "chinese"
 courses = ["mains"]
 moods = ["sweet", "smoky", "savoury"]
 also_known_as = ["char siu", "chinese bbq pork"]
-pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Egg fried rice, Garlic bok choy
+pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Egg Fried Rice, Garlic Bok Choy
 ingredients = [
   { id = "pork", amount = 750, unit = "g" },
   { id = "hoisin-sauce", amount = 3, unit = "tbsp" },
@@ -486,7 +486,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c0c-0c90-7f6e-b008-450543d82631"
-name = "Dan dan noodles"
+name = "Dan Dan Noodles"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
@@ -496,7 +496,7 @@ courses = ["mains"]
 moods = ["spicy", "savoury"]
 weather = ["warming"]
 also_known_as = ["dandan noodles"]
-pairs_with = ["01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a18c0c-0c89-764f-8418-92103561610f"]  # Garlic bok choy, Steamed pork dumplings
+pairs_with = ["01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a18c0c-0c89-764f-8418-92103561610f"]  # Garlic Bok Choy, Steamed Pork Dumplings
 ingredients = [
   { id = "egg-noodles", amount = 400, unit = "g" },
   { id = "pork", amount = 200, unit = "g" },
@@ -525,7 +525,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c0c-0c92-7cb2-8e19-527eff504a2f"
-name = "Scallion pancakes"
+name = "Scallion Pancakes"
 serves = 4
 prep_minutes = 30
 cook_minutes = 20
@@ -533,7 +533,7 @@ cuisine = "chinese"
 courses = ["snacks-starters"]
 moods = ["crispy", "savoury"]
 also_known_as = ["cong you bing", "spring onion pancakes"]
-pairs_with = ["01a18ba9-fdbf-7184-9155-c47cc6706208", "01a15175-3c24-7cf4-9ec4-2e239c353e9f"]  # Hot and sour soup, Tofu and broccoli stir-fry
+pairs_with = ["01a18ba9-fdbf-7184-9155-c47cc6706208", "01a15175-3c24-7cf4-9ec4-2e239c353e9f"]  # Hot and Sour Soup, Tofu and Broccoli Stir-Fry
 ingredients = [
   { id = "all-purpose-flour", amount = 2, unit = "cup" },
   { id = "spring-onions", amount = 6, unit = "piece" },
@@ -553,7 +553,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c0c-0c94-7245-8103-1e8150106026"
-name = "Tomato and egg stir-fry"
+name = "Tomato and Egg Stir-Fry"
 serves = 2
 prep_minutes = 5
 cook_minutes = 8
@@ -561,7 +561,7 @@ cuisine = "chinese"
 courses = ["mains"]
 moods = ["savoury", "tangy", "comforting"]
 also_known_as = ["tomato egg"]
-pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18ba9-fdbf-7184-9155-c47cc6706208"]  # Egg fried rice, Hot and sour soup
+pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18ba9-fdbf-7184-9155-c47cc6706208"]  # Egg Fried Rice, Hot and Sour Soup
 ingredients = [
   { id = "tomato", amount = 3, unit = "medium" },
   { id = "egg", amount = 4, unit = "large" },
@@ -582,7 +582,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"
-name = "Garlic bok choy"
+name = "Garlic Bok Choy"
 serves = 4
 prep_minutes = 5
 cook_minutes = 5
@@ -591,7 +591,7 @@ cuisine = "chinese"
 courses = ["sides"]
 moods = ["savoury", "fresh-herby", "light"]
 also_known_as = ["bok choy"]
-pairs_with = ["01a18c0c-0c9b-7fd2-a681-080da440ba0a", "01a18c0c-0c9d-704d-9c75-895ccf99a70e", "01a18c0c-0c8d-7a83-a7e3-2c0d7c110e37"]  # Hong shao rou, Ginger scallion fish, Char siu pork
+pairs_with = ["01a18c0c-0c9b-7fd2-a681-080da440ba0a", "01a18c0c-0c9d-704d-9c75-895ccf99a70e", "01a18c0c-0c8d-7a83-a7e3-2c0d7c110e37"]  # Hong Shao Rou, Ginger Scallion Fish, Char Siu Pork
 ingredients = [
   { id = "bok-choy", amount = 6, unit = "piece" },
   { id = "garlic", amount = 5, unit = "clove" },
@@ -611,7 +611,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c0c-0c98-78ec-b4e3-bf80061baee4"
-name = "Dry-fried green beans"
+name = "Dry-Fried Green Beans"
 serves = 4
 prep_minutes = 10
 cook_minutes = 15
@@ -619,7 +619,7 @@ cuisine = "chinese"
 courses = ["sides"]
 moods = ["spicy", "savoury"]
 also_known_as = ["sichuan green beans"]
-pairs_with = ["01a18bba-785c-7cb8-834d-24e0197260c4", "01a18c0c-0c9b-7fd2-a681-080da440ba0a", "01a18bba-785e-7793-8335-d5dc9b148364"]  # Kung pao chicken, Hong shao rou, Mapo tofu
+pairs_with = ["01a18bba-785c-7cb8-834d-24e0197260c4", "01a18c0c-0c9b-7fd2-a681-080da440ba0a", "01a18bba-785e-7793-8335-d5dc9b148364"]  # Kung Pao Chicken, Hong Shao Rou, Mapo Tofu
 ingredients = [
   { id = "french-beans", amount = 400, unit = "g" },
   { id = "pork", amount = 100, unit = "g" },
@@ -644,7 +644,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c0c-0c9b-7fd2-a681-080da440ba0a"
-name = "Hong shao rou"
+name = "Hong Shao Rou"
 serves = 4
 prep_minutes = 15
 cook_minutes = 90
@@ -653,7 +653,7 @@ courses = ["mains"]
 moods = ["sweet", "savoury", "comforting"]
 weather = ["cosy-night-in"]
 also_known_as = ["red braised pork"]
-pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a18c0c-0c98-78ec-b4e3-bf80061baee4"]  # Egg fried rice, Garlic bok choy, Dry-fried green beans
+pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a18c0c-0c98-78ec-b4e3-bf80061baee4"]  # Egg Fried Rice, Garlic Bok Choy, Dry-Fried Green Beans
 ingredients = [
   { id = "pork-belly", amount = 750, unit = "g" },
   { id = "rock-sugar", amount = 2, unit = "tbsp" },
@@ -680,14 +680,14 @@ steps = [
 
 [[recipe]]
 id = "01a18c0c-0c9d-704d-9c75-895ccf99a70e"
-name = "Ginger scallion fish"
+name = "Ginger Scallion Fish"
 serves = 2
 prep_minutes = 10
 cook_minutes = 15
 cuisine = "chinese"
 courses = ["mains"]
 moods = ["fresh-herby", "light", "savoury"]
-pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Egg fried rice, Garlic bok choy
+pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Egg Fried Rice, Garlic Bok Choy
 ingredients = [
   { id = "barramundi", amount = 2, unit = "piece" },
   { id = "ginger", amount = 1, unit = "piece" },
@@ -710,7 +710,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c0c-0c9f-7f13-9754-6d27f3c0efaf"
-name = "Cashew chicken"
+name = "Cashew Chicken"
 serves = 4
 prep_minutes = 15
 cook_minutes = 12
@@ -718,7 +718,7 @@ image = { file = "01a18c0c-0c9f-7f13-9754-6d27f3c0efaf.webp", sha256 = "6271cc44
 cuisine = "chinese"
 courses = ["mains"]
 moods = ["savoury", "sweet"]
-pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c98-78ec-b4e3-bf80061baee4"]  # Egg fried rice, Dry-fried green beans
+pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c98-78ec-b4e3-bf80061baee4"]  # Egg Fried Rice, Dry-Fried Green Beans
 ingredients = [
   { id = "chicken", amount = 500, unit = "g" },
   { id = "cashews", amount = 0.75, unit = "cup" },
@@ -746,14 +746,14 @@ steps = [
 
 [[recipe]]
 id = "01a18c0c-0ca2-792e-ab38-ebe31ee3733b"
-name = "Orange chicken"
+name = "Orange Chicken"
 serves = 4
 prep_minutes = 20
 cook_minutes = 25
 cuisine = "chinese"
 courses = ["mains"]
 moods = ["sweet-sour", "crispy"]
-pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Egg fried rice, Garlic bok choy
+pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Egg Fried Rice, Garlic Bok Choy
 ingredients = [
   { id = "chicken", amount = 600, unit = "g" },
   { id = "orange", amount = 2, unit = "medium" },
@@ -790,7 +790,7 @@ courses = ["breakfast", "mains"]
 moods = ["comforting", "light"]
 weather = ["under-the-weather", "rainy-day-cosy"]
 also_known_as = ["jook", "rice porridge"]
-pairs_with = ["01a18c0c-0ca6-7663-a3b1-a9bc14bfc4c5", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Chinese steamed egg, Garlic bok choy
+pairs_with = ["01a18c0c-0ca6-7663-a3b1-a9bc14bfc4c5", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Chinese Steamed Egg, Garlic Bok Choy
 ingredients = [
   { id = "rice", amount = 0.75, unit = "cup" },
   { id = "chicken", amount = 300, unit = "g" },
@@ -813,7 +813,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c0c-0ca6-7663-a3b1-a9bc14bfc4c5"
-name = "Chinese steamed egg"
+name = "Chinese Steamed Egg"
 serves = 2
 prep_minutes = 5
 cook_minutes = 12
@@ -821,7 +821,7 @@ cuisine = "chinese"
 courses = ["sides"]
 moods = ["light", "savoury"]
 also_known_as = ["steamed egg custard"]
-pairs_with = ["01a18c0c-0ca4-723c-b4e4-813d4740db1c", "01a18c0c-0c94-7245-8103-1e8150106026", "01a18c0c-0c9d-704d-9c75-895ccf99a70e"]  # Congee, Tomato and egg stir-fry, Ginger scallion fish
+pairs_with = ["01a18c0c-0ca4-723c-b4e4-813d4740db1c", "01a18c0c-0c94-7245-8103-1e8150106026", "01a18c0c-0c9d-704d-9c75-895ccf99a70e"]  # Congee, Tomato and Egg Stir-Fry, Ginger Scallion Fish
 ingredients = [
   { id = "egg", amount = 3, unit = "large" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
@@ -840,7 +840,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c0c-0ca9-74fa-beb4-cbc350dbbeda"
-name = "Sesame noodles"
+name = "Sesame Noodles"
 serves = 4
 prep_minutes = 10
 cook_minutes = 10
@@ -849,7 +849,7 @@ courses = ["mains"]
 moods = ["savoury", "creamy"]
 weather = ["cool-down", "sticky-sluggish"]
 also_known_as = ["cold sesame noodles"]
-pairs_with = ["01a18c0c-0c92-7cb2-8e19-527eff504a2f", "01a18ba9-fdbf-7184-9155-c47cc6706208"]  # Scallion pancakes, Hot and sour soup
+pairs_with = ["01a18c0c-0c92-7cb2-8e19-527eff504a2f", "01a18ba9-fdbf-7184-9155-c47cc6706208"]  # Scallion Pancakes, Hot and Sour Soup
 ingredients = [
   { id = "egg-noodles", amount = 400, unit = "g" },
   { id = "tahini", amount = 3, unit = "tbsp" },

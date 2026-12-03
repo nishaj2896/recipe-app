@@ -16,7 +16,7 @@ cuisine = "middle-eastern"
 courses = ["breakfast", "mains"]
 moods = ["spicy", "tangy", "savoury"]
 also_known_as = ["shakshouka"]
-pairs_with = ["01a18c16-b21f-7240-a280-85a631ce2371", "01a18c16-b1f7-7efc-a15b-2215d35ab4bd", "01a18c16-b200-746a-9aa1-ae1a0b39d650"]  # Labneh with za'atar, Hummus, Fattoush
+pairs_with = ["01a18c16-b21f-7240-a280-85a631ce2371", "01a18c16-b1f7-7efc-a15b-2215d35ab4bd", "01a18c16-b200-746a-9aa1-ae1a0b39d650"]  # Labneh with Za'atar, Hummus, Fattoush
 ingredients = [
   { id = "egg", amount = 6, unit = "piece" },
   { id = "bell-pepper", amount = 1, unit = "large" },
@@ -71,7 +71,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1f9-7734-b05c-1bd32e66ce7e"
-name = "Baba ganoush"
+name = "Baba Ganoush"
 serves = 4
 prep_minutes = 10
 cook_minutes = 35
@@ -207,7 +207,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b202-7160-98cc-bea7bf35c726"
-name = "Chicken shawarma"
+name = "Chicken Shawarma"
 serves = 4
 prep_minutes = 15
 cook_minutes = 25
@@ -217,7 +217,7 @@ cuisine = "middle-eastern"
 courses = ["mains", "snacks-starters"]
 moods = ["savoury", "spicy"]
 also_known_as = ["shawarma", "shwarma"]
-pairs_with = ["01a18c16-b1f7-7efc-a15b-2215d35ab4bd", "01a18c16-b200-746a-9aa1-ae1a0b39d650", "01a18c16-b226-7f9a-b520-d9efd665bed4"]  # Hummus, Fattoush, Lebanese garlic potatoes
+pairs_with = ["01a18c16-b1f7-7efc-a15b-2215d35ab4bd", "01a18c16-b200-746a-9aa1-ae1a0b39d650", "01a18c16-b226-7f9a-b520-d9efd665bed4"]  # Hummus, Fattoush, Lebanese Garlic Potatoes
 ingredients = [
   { id = "chicken", amount = 750, unit = "g" },
   { id = "curd", amount = 1, unit = "cup" },
@@ -247,7 +247,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b204-7b41-92fa-be5f2f70a297"
-name = "Chicken kebab with garlic sauce"
+name = "Chicken Kebab with Garlic Sauce"
 serves = 4
 prep_minutes = 20
 cook_minutes = 15
@@ -255,7 +255,7 @@ plan_ahead = { wait_minutes = 60, note = "marinate for 1 hour" }
 cuisine = "middle-eastern"
 courses = ["mains"]
 moods = ["savoury", "smoky"]
-pairs_with = ["01a18c16-b226-7f9a-b520-d9efd665bed4", "01a18c16-b200-746a-9aa1-ae1a0b39d650", "01a18c16-b1f7-7efc-a15b-2215d35ab4bd"]  # Lebanese garlic potatoes, Fattoush, Hummus
+pairs_with = ["01a18c16-b226-7f9a-b520-d9efd665bed4", "01a18c16-b200-746a-9aa1-ae1a0b39d650", "01a18c16-b1f7-7efc-a15b-2215d35ab4bd"]  # Lebanese Garlic Potatoes, Fattoush, Hummus
 ingredients = [
   { id = "chicken", amount = 750, unit = "g" },
   { id = "lemon", amount = 2, unit = "medium" },
@@ -277,7 +277,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b207-7c33-9307-ea008a44cf84"
-name = "Lamb kofta"
+name = "Lamb Kofta"
 serves = 4
 prep_minutes = 20
 cook_minutes = 12
@@ -286,7 +286,7 @@ cuisine = "middle-eastern"
 courses = ["mains"]
 moods = ["savoury", "smoky", "spicy"]
 also_known_as = ["kofta kebab"]
-pairs_with = ["01a18c16-b1f7-7efc-a15b-2215d35ab4bd", "01a18c16-b1fe-74e7-bca1-bb959369b478", "01a18c16-b1f9-7734-b05c-1bd32e66ce7e"]  # Hummus, Tabbouleh, Baba ganoush
+pairs_with = ["01a18c16-b1f7-7efc-a15b-2215d35ab4bd", "01a18c16-b1fe-74e7-bca1-bb959369b478", "01a18c16-b1f9-7734-b05c-1bd32e66ce7e"]  # Hummus, Tabbouleh, Baba Ganoush
 ingredients = [
   { id = "lamb-mince", amount = 600, unit = "g" },
   { id = "onion", amount = 1, unit = "small" },
@@ -322,7 +322,7 @@ cuisine = "middle-eastern"
 courses = ["mains"]
 moods = ["savoury", "comforting"]
 also_known_as = ["mujaddara"]
-pairs_with = ["01a18c16-b200-746a-9aa1-ae1a0b39d650", "01a18c16-b21f-7240-a280-85a631ce2371"]  # Fattoush, Labneh with za'atar
+pairs_with = ["01a18c16-b200-746a-9aa1-ae1a0b39d650", "01a18c16-b21f-7240-a280-85a631ce2371"]  # Fattoush, Labneh with Za'atar
 ingredients = [
   { id = "green-lentils", amount = 1, unit = "cup" },
   { id = "basmati-rice", amount = 0.75, unit = "cup" },
@@ -344,7 +344,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b20b-7687-a8d0-61a4d7a722dc"
-name = "Lentil soup (Middle Eastern)"
+name = "Lentil Soup (Middle Eastern)"
 serves = 4
 prep_minutes = 10
 cook_minutes = 35
@@ -412,7 +412,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b210-724c-8e53-471af8adad98"
-name = "Ful medames"
+name = "Ful Medames"
 serves = 4
 prep_minutes = 10
 cook_minutes = 90
@@ -444,7 +444,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b212-7c32-8007-d7113fc06483"
-name = "Moroccan chicken tagine"
+name = "Moroccan Chicken Tagine"
 serves = 4
 prep_minutes = 20
 cook_minutes = 60
@@ -454,7 +454,7 @@ courses = ["mains"]
 moods = ["sweet", "savoury", "comforting"]
 weather = ["cosy-night-in"]
 also_known_as = ["chicken tagine"]
-pairs_with = ["01a18c16-b219-77ad-9f5a-e63ffafc19de", "01a18c16-b21b-72d4-8743-b45d91b056e2"]  # Couscous with vegetables, Harira
+pairs_with = ["01a18c16-b219-77ad-9f5a-e63ffafc19de", "01a18c16-b21b-72d4-8743-b45d91b056e2"]  # Couscous with Vegetables, Harira
 ingredients = [
   { id = "chicken", amount = 1.2, unit = "kg" },
   { id = "onion", amount = 2, unit = "medium" },
@@ -484,7 +484,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b214-70e4-8fb8-d4a9e2481bd9"
-name = "Vegetable tagine"
+name = "Vegetable Tagine"
 serves = 4
 prep_minutes = 20
 cook_minutes = 45
@@ -492,7 +492,7 @@ cuisine = "middle-eastern"
 courses = ["mains"]
 moods = ["sweet", "savoury", "comforting"]
 also_known_as = ["veg tagine"]
-pairs_with = ["01a18c16-b219-77ad-9f5a-e63ffafc19de", "01a18c16-b20b-7687-a8d0-61a4d7a722dc"]  # Couscous with vegetables, Lentil soup (Middle Eastern)
+pairs_with = ["01a18c16-b219-77ad-9f5a-e63ffafc19de", "01a18c16-b20b-7687-a8d0-61a4d7a722dc"]  # Couscous with Vegetables, Lentil Soup (Middle Eastern)
 ingredients = [
   { id = "butternut-squash", amount = 500, unit = "g" },
   { id = "carrot", amount = 2, unit = "medium" },
@@ -520,14 +520,14 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b216-752a-ad76-8e7d7e47ed30"
-name = "Chickpea tagine"
+name = "Chickpea Tagine"
 serves = 4
 prep_minutes = 15
 cook_minutes = 40
 cuisine = "middle-eastern"
 courses = ["mains"]
 moods = ["savoury", "spicy", "comforting"]
-pairs_with = ["01a18c16-b219-77ad-9f5a-e63ffafc19de", "01a18c16-b1fe-74e7-bca1-bb959369b478"]  # Couscous with vegetables, Tabbouleh
+pairs_with = ["01a18c16-b219-77ad-9f5a-e63ffafc19de", "01a18c16-b1fe-74e7-bca1-bb959369b478"]  # Couscous with Vegetables, Tabbouleh
 ingredients = [
   { id = "chickpeas", amount = 2, unit = "can" },
   { id = "sweet-potato", amount = 1, unit = "large" },
@@ -555,7 +555,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b219-77ad-9f5a-e63ffafc19de"
-name = "Couscous with vegetables"
+name = "Couscous with Vegetables"
 serves = 4
 prep_minutes = 20
 cook_minutes = 40
@@ -563,7 +563,7 @@ cuisine = "middle-eastern"
 courses = ["mains"]
 moods = ["savoury", "light"]
 also_known_as = ["vegetable couscous"]
-pairs_with = ["01a18c16-b20b-7687-a8d0-61a4d7a722dc", "01a18c16-b21f-7240-a280-85a631ce2371"]  # Lentil soup (Middle Eastern), Labneh with za'atar
+pairs_with = ["01a18c16-b20b-7687-a8d0-61a4d7a722dc", "01a18c16-b21f-7240-a280-85a631ce2371"]  # Lentil Soup (Middle Eastern), Labneh with Za'atar
 ingredients = [
   { id = "couscous", amount = 1.5, unit = "cup" },
   { id = "vegetable-stock", amount = 4, unit = "cup" },
@@ -600,7 +600,7 @@ cuisine = "middle-eastern"
 courses = ["soups"]
 moods = ["spicy", "comforting", "hearty"]
 weather = ["cosy-night-in"]
-pairs_with = ["01a18c16-b219-77ad-9f5a-e63ffafc19de", "01a18c16-b212-7c32-8007-d7113fc06483"]  # Couscous with vegetables, Moroccan chicken tagine
+pairs_with = ["01a18c16-b219-77ad-9f5a-e63ffafc19de", "01a18c16-b212-7c32-8007-d7113fc06483"]  # Couscous with Vegetables, Moroccan Chicken Tagine
 ingredients = [
   { id = "lamb", amount = 300, unit = "g" },
   { id = "green-lentils", amount = 0.5, unit = "cup" },
@@ -665,7 +665,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b21f-7240-a280-85a631ce2371"
-name = "Labneh with za'atar"
+name = "Labneh with Za'atar"
 serves = 6
 prep_minutes = 10
 cook_minutes = 0
@@ -704,7 +704,7 @@ cuisine = "middle-eastern"
 courses = ["snacks-starters", "breakfast"]
 moods = ["fresh-herby", "savoury"]
 also_known_as = ["manakeesh", "zaatar bread"]
-pairs_with = ["01a18c16-b21f-7240-a280-85a631ce2371", "01a18c16-b200-746a-9aa1-ae1a0b39d650", "01a18c16-b20b-7687-a8d0-61a4d7a722dc"]  # Labneh with za'atar, Fattoush, Lentil soup (Middle Eastern)
+pairs_with = ["01a18c16-b21f-7240-a280-85a631ce2371", "01a18c16-b200-746a-9aa1-ae1a0b39d650", "01a18c16-b20b-7687-a8d0-61a4d7a722dc"]  # Labneh with Za'atar, Fattoush, Lentil Soup (Middle Eastern)
 ingredients = [
   { id = "all-purpose-flour", amount = 2.5, unit = "cup" },
   { id = "active-dry-yeast", amount = 1.5, unit = "tsp" },
@@ -726,7 +726,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b224-7f04-92ee-74edc53f2d1e"
-name = "Stuffed peppers (dolma)"
+name = "Stuffed Peppers (Dolma)"
 serves = 4
 prep_minutes = 25
 cook_minutes = 55
@@ -763,7 +763,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b226-7f9a-b520-d9efd665bed4"
-name = "Lebanese garlic potatoes"
+name = "Lebanese Garlic Potatoes"
 serves = 4
 prep_minutes = 10
 cook_minutes = 35
@@ -771,7 +771,7 @@ cuisine = "middle-eastern"
 courses = ["sides"]
 moods = ["savoury", "crispy"]
 also_known_as = ["batata harra"]
-pairs_with = ["01a18c16-b202-7160-98cc-bea7bf35c726", "01a18c4f-8e51-78cf-94a3-56308cf794c4", "01a18c16-b1fb-7119-aad6-b093cf759ea7", "01a18c16-b209-7d99-9c42-bc6502136fb5"]  # Chicken shawarma, Shish tawook, Falafel, Mujadara
+pairs_with = ["01a18c16-b202-7160-98cc-bea7bf35c726", "01a18c4f-8e51-78cf-94a3-56308cf794c4", "01a18c16-b1fb-7119-aad6-b093cf759ea7", "01a18c16-b209-7d99-9c42-bc6502136fb5"]  # Chicken Shawarma, Shish Tawook, Falafel, Mujadara
 ingredients = [
   { id = "potato", amount = 750, unit = "g" },
   { id = "garlic", amount = 6, unit = "clove" },
@@ -793,7 +793,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b228-79f2-aae6-a01b03825bb0"
-name = "Chicken freekeh"
+name = "Chicken Freekeh"
 serves = 4
 prep_minutes = 15
 cook_minutes = 60
