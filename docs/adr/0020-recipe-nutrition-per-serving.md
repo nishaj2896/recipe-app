@@ -64,11 +64,11 @@ grams = 185
 | High fibre | at least 3 g per 100 kcal | swipe card, recipe screen, filter |
 | Source of fibre | at least 1.5 g per 100 kcal | recipe screen |
 
-The per-100 g fibre tests are not used, because the finished weight of a dish is unknown. A recipe shows at most one "High" badge on the swipe card (protein first). The calories used in these tests are decided in Open question 1.
+The per-100 g fibre tests are not used, because the finished weight of a dish is unknown. The swipe card shows only the "High" badges a recipe earns (none, one or both). The calories used in these tests are decided in Open question 1.
 
-**7. The API adds the fields.** `GET /api/v1/recipes/{id}` gains `nutrition`: `{ "kcal", "protein_g", "carbs_g", "fat_g", "fibre_g", "sugar_g", "badges": [...] }`, or `null` when a recipe has none. Search cards gain `badges` only. Both changes only add fields, so they stay in `/api/v1`. The food rules gain `high_protein` and `high_fibre` filters (ADR-0012).
+**7. The API adds the fields.** `GET /api/v1/recipes/{id}` gains `nutrition`: `{ "kcal", "protein_g", "carbs_g", "fat_g", "fibre_g", "sugar_g", "badges": [...] }`, or `null` when a recipe has none. Search cards gain `nutrition` with `kcal`, `protein_g`, `fibre_g` and `badges` only, for the card's summary line. Both changes only add fields, so they stay in `/api/v1`. The food rules gain `high_protein` and `high_fibre` filters (ADR-0012).
 
-**8. The apps show estimates, never claims.** The recipe screen shows a "Nutrition per serving" panel: protein and fibre first with % daily value (US reference amounts: protein 50 g, fibre 28 g), then calories, carbs, fat and sugar. Under it, always: "Estimated per serving from the main ingredients (USDA). Cooking oil not included. Not medical advice." Calories are shown by default, with a setting to hide them everywhere. No screen says healthy, low sugar, weight loss, diabetic-friendly or GLP-1, and no badge exists beyond rule 6. Cook Mode shows no nutrition.
+**8. The apps show estimates, never claims.** The swipe card shows its "High" badges above the name and one summary line under it: time, calories, protein and fibre ("25 min · 385 kcal · 24 g protein · 8 g fibre"). The recipe screen shows a "Nutrition per serving" panel: protein and fibre first with % daily value (US reference amounts: protein 50 g, fibre 28 g), then calories, carbs, fat and sugar. Under it, always: "Estimated per serving from the main ingredients (USDA). Cooking oil not included. Not medical advice." Calories are shown by default, with a setting to hide them everywhere (the card line then drops kcal). No screen says healthy, low sugar, weight loss, diabetic-friendly or GLP-1, and no badge exists beyond rule 6. Cook Mode shows no nutrition.
 
 ## Open questions
 
