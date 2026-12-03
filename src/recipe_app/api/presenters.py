@@ -127,6 +127,7 @@ def _pair(recipe: Recipe) -> PairCard:
         allergens=list(recipe.allergens),
         ingredient_ids=[item.id for item in recipe.ingredients],
         image=_image(recipe.image),
+        plan_ahead=_plan_ahead(recipe),
     )
 
 

@@ -235,6 +235,7 @@ async def test_recipe_cards_in_the_order_asked(client: AsyncClient) -> None:
         "allergens",
         "ingredient_ids",
         "image",
+        "plan_ahead",
     }
     assert results[0]["name"] == cards[-1]["name"]
 

@@ -146,6 +146,7 @@ export function summaryOf(detail: RecipeDetail): components["schemas"]["PairCard
     allergens: detail.allergens.map((source) => source.allergen),
     ingredient_ids: detail.ingredients.map((item) => item.id),
     image: detail.image,
+    plan_ahead: detail.plan_ahead,
   };
 }
 
