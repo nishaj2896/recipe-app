@@ -7,13 +7,12 @@ import pytest
 from recipe_app.domain.book import RecipeBook
 from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.domain.nutrition import (
-    Badge,
-    NutritionFacts,
     NutritionTables,
     missing_data,
     needs_data,
     nutrition_facts,
 )
+from recipe_app.domain.nutrition_facts import Badge, NutritionFacts
 from recipe_app.infra.data import load_nutrition
 from tests.domain.factories import DATA_DIR
 

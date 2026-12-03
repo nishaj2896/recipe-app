@@ -39,6 +39,40 @@
         "title": "AllergenSource",
         "type": "object"
       },
+      "Badge": {
+        "enum": ["high-protein", "source-of-protein", "high-fibre", "source-of-fibre"],
+        "title": "Badge",
+        "type": "string"
+      },
+      "CardNutrition": {
+        "description": "Per serving, for a card's summary line and badges (ADR-0020 rule 7).",
+        "properties": {
+          "badges": {
+            "description": "A card shows only the high-protein and high-fibre badges.",
+            "items": {
+              "$ref": "#/components/schemas/Badge"
+            },
+            "title": "Badges",
+            "type": "array"
+          },
+          "fibre_g": {
+            "title": "Fibre G",
+            "type": "number"
+          },
+          "kcal": {
+            "description": "The app hides it when calories are turned off.",
+            "title": "Kcal",
+            "type": "integer"
+          },
+          "protein_g": {
+            "title": "Protein G",
+            "type": "number"
+          }
+        },
+        "required": ["kcal", "protein_g", "fibre_g", "badges"],
+        "title": "CardNutrition",
+        "type": "object"
+      },
       "CatalogIngredient": {
         "properties": {
           "category": {
@@ -216,6 +250,17 @@
             "title": "Name",
             "type": "string"
           },
+          "nutrition": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CardNutrition"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null until the recipe's nutrition is synced."
+          },
           "total_minutes": {
             "title": "Total Minutes",
             "type": "integer"
@@ -230,7 +275,8 @@
           "jain",
           "image",
           "allergens",
-          "ingredient_ids"
+          "ingredient_ids",
+          "nutrition"
         ],
         "title": "FoundRecipe",
         "type": "object"
@@ -336,6 +382,54 @@
         ],
         "title": "Mood",
         "type": "string"
+      },
+      "Nutrition": {
+        "description": "Estimated per serving at `serves` from the main ingredients (ADR-0020).\n\nCooking oil is not included; ghee and butter are. The servings stepper\ndoesn't change these numbers.",
+        "properties": {
+          "badges": {
+            "description": "Food-label thresholds (EU 1924/2006): at most one protein and one fibre badge.",
+            "items": {
+              "$ref": "#/components/schemas/Badge"
+            },
+            "title": "Badges",
+            "type": "array"
+          },
+          "carbs_g": {
+            "title": "Carbs G",
+            "type": "number"
+          },
+          "fat_g": {
+            "title": "Fat G",
+            "type": "number"
+          },
+          "fibre_g": {
+            "title": "Fibre G",
+            "type": "number"
+          },
+          "kcal": {
+            "title": "Kcal",
+            "type": "integer"
+          },
+          "protein_g": {
+            "title": "Protein G",
+            "type": "number"
+          },
+          "sugar_g": {
+            "title": "Sugar G",
+            "type": "number"
+          }
+        },
+        "required": [
+          "kcal",
+          "protein_g",
+          "carbs_g",
+          "fat_g",
+          "fibre_g",
+          "sugar_g",
+          "badges"
+        ],
+        "title": "Nutrition",
+        "type": "object"
       },
       "PairCard": {
         "description": "Enough of a paired recipe to show it and check it against food rules.",
@@ -607,6 +701,17 @@
             "title": "Name",
             "type": "string"
           },
+          "nutrition": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CardNutrition"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null until the recipe's nutrition is synced."
+          },
           "plan_ahead": {
             "anyOf": [
               {
@@ -653,7 +758,8 @@
           "moods",
           "weather_fit",
           "jain",
-          "allergens"
+          "allergens",
+          "nutrition"
         ],
         "title": "RecipeCard",
         "type": "object"
@@ -730,6 +836,17 @@
             "title": "Name",
             "type": "string"
           },
+          "nutrition": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Nutrition"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null until the recipe's nutrition is synced."
+          },
           "pairs_with": {
             "description": "Hand-picked recipes to serve alongside, in order. The app hides any that break the user's food rules (ADR-0012 rule 8).",
             "items": {
@@ -793,7 +910,8 @@
           "moods",
           "jain",
           "allergens",
-          "pairs_with"
+          "pairs_with",
+          "nutrition"
         ],
         "title": "RecipeDetail",
         "type": "object"

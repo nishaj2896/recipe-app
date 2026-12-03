@@ -196,6 +196,31 @@ export interface components {
       /** Ingredients */
       ingredients: components["schemas"]["IngredientRef"][];
     };
+    /**
+     * Badge
+     * @enum {string}
+     */
+    Badge: "high-protein" | "source-of-protein" | "high-fibre" | "source-of-fibre";
+    /**
+     * CardNutrition
+     * @description Per serving, for a card's summary line and badges (ADR-0020 rule 7).
+     */
+    CardNutrition: {
+      /**
+       * Badges
+       * @description A card shows only the high-protein and high-fibre badges.
+       */
+      badges: components["schemas"]["Badge"][];
+      /** Fibre G */
+      fibre_g: number;
+      /**
+       * Kcal
+       * @description The app hides it when calories are turned off.
+       */
+      kcal: number;
+      /** Protein G */
+      protein_g: number;
+    };
     /** CatalogIngredient */
     CatalogIngredient: {
       category: components["schemas"]["CategoryRef"];
@@ -300,6 +325,8 @@ export interface components {
       jain: boolean;
       /** Name */
       name: string;
+      /** @description Null until the recipe's nutrition is synced. */
+      nutrition: components["schemas"]["CardNutrition"] | null;
       /** Total Minutes */
       total_minutes: number;
     };
@@ -364,6 +391,32 @@ export interface components {
       | "sweet-sour"
       | "light"
       | "hearty";
+    /**
+     * Nutrition
+     * @description Estimated per serving at `serves` from the main ingredients (ADR-0020).
+     *
+     *     Cooking oil is not included; ghee and butter are. The servings stepper
+     *     doesn't change these numbers.
+     */
+    Nutrition: {
+      /**
+       * Badges
+       * @description Food-label thresholds (EU 1924/2006): at most one protein and one fibre badge.
+       */
+      badges: components["schemas"]["Badge"][];
+      /** Carbs G */
+      carbs_g: number;
+      /** Fat G */
+      fat_g: number;
+      /** Fibre G */
+      fibre_g: number;
+      /** Kcal */
+      kcal: number;
+      /** Protein G */
+      protein_g: number;
+      /** Sugar G */
+      sugar_g: number;
+    };
     /**
      * PairCard
      * @description Enough of a paired recipe to show it and check it against food rules.
@@ -479,6 +532,8 @@ export interface components {
       moods: components["schemas"]["Mood"][];
       /** Name */
       name: string;
+      /** @description Null until the recipe's nutrition is synced. */
+      nutrition: components["schemas"]["CardNutrition"] | null;
       plan_ahead: components["schemas"]["PlanAhead"] | null;
       /** Prep Minutes */
       prep_minutes: number;
@@ -519,6 +574,8 @@ export interface components {
       moods: components["schemas"]["Mood"][];
       /** Name */
       name: string;
+      /** @description Null until the recipe's nutrition is synced. */
+      nutrition: components["schemas"]["Nutrition"] | null;
       /**
        * Pairs With
        * @description Hand-picked recipes to serve alongside, in order. The app hides any that break the user's food rules (ADR-0012 rule 8).

@@ -4,6 +4,7 @@ from collections.abc import Sequence
 
 from recipe_app.api.schemas import (
     AllergenSource,
+    CardNutrition,
     CatalogIngredient,
     CategoryRef,
     FoundRecipe,
@@ -11,6 +12,7 @@ from recipe_app.api.schemas import (
     IgnoredIngredient,
     IngredientRef,
     IngredientsResponse,
+    Nutrition,
     PairCard,
     PlanAhead,
     RecipeCard,
@@ -89,6 +91,7 @@ def recipe_detail(detail: RecipeWithContent) -> RecipeDetail:
             for allergen in recipe.allergens
         ],
         pairs_with=[_pair(pair) for pair in detail.pairs],
+        nutrition=_nutrition(recipe),
     )
 
 
@@ -105,6 +108,7 @@ def found_recipes(found: Found) -> FoundRecipes:
                 image=_image(recipe.image),
                 allergens=list(recipe.allergens),
                 ingredient_ids=[item.id for item in recipe.ingredients],
+                nutrition=_card_nutrition(recipe),
             )
             for recipe in found.recipes
         ],
@@ -233,6 +237,34 @@ def _card(
         weather_fit=weather_fit,
         jain=recipe.jain,
         allergens=list(recipe.allergens),
+        nutrition=_card_nutrition(recipe),
+    )
+
+
+def _nutrition(recipe: Recipe) -> Nutrition | None:
+    facts = recipe.nutrition
+    if facts is None:
+        return None
+    return Nutrition(
+        kcal=facts.kcal,
+        protein_g=facts.protein_g,
+        carbs_g=facts.carbs_g,
+        fat_g=facts.fat_g,
+        fibre_g=facts.fibre_g,
+        sugar_g=facts.sugar_g,
+        badges=list(facts.badges),
+    )
+
+
+def _card_nutrition(recipe: Recipe) -> CardNutrition | None:
+    facts = recipe.nutrition
+    if facts is None:
+        return None
+    return CardNutrition(
+        kcal=facts.kcal,
+        protein_g=facts.protein_g,
+        fibre_g=facts.fibre_g,
+        badges=list(facts.badges),
     )
 
 

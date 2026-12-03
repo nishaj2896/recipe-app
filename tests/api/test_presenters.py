@@ -1,11 +1,18 @@
 from dataclasses import replace
 from uuid import UUID
 
-from recipe_app.api.presenters import _scored_card, recipe_detail, recipe_summaries
+from recipe_app.api.presenters import (
+    _scored_card,
+    found_recipes,
+    recipe_detail,
+    recipe_summaries,
+)
 from recipe_app.domain.catalog import parse_catalog
 from recipe_app.domain.content import Amount, RecipeContent, RecipeWithContent
 from recipe_app.domain.matching import ScoredMatch
-from recipe_app.domain.recipe import Image, build_recipe
+from recipe_app.domain.nutrition_facts import Badge, NutritionFacts
+from recipe_app.domain.recipe import Image, Recipe, build_recipe
+from recipe_app.domain.recipe_search import Found
 from recipe_app.domain.units import Unit
 from tests.domain.factories import catalog, category, ingredient
 
@@ -68,6 +75,68 @@ def test_the_card_carries_the_photo_with_the_same_versioned_url() -> None:
     assert card.image.url == f"/dishes/{RECIPE.id}.webp?v=0123456789ab"
     assert card.image.alt == "x"
     assert bare.image is None
+
+
+FACTS = NutritionFacts(
+    kcal=385,
+    protein_g=24.0,
+    carbs_g=40.0,
+    fat_g=12.0,
+    fibre_g=8.0,
+    sugar_g=6.5,
+    badges=(Badge.HIGH_PROTEIN, Badge.HIGH_FIBRE),
+)
+
+
+def _scored(recipe: Recipe) -> ScoredMatch:
+    return ScoredMatch(
+        recipe=recipe,
+        score_int=1,
+        match_tenths=1000,
+        matched=RECIPE.ingredients,
+        missing=(),
+        assumed=(),
+    )
+
+
+def test_the_detail_carries_every_nutrient_and_the_badges() -> None:
+    """ADR-0020 rule 7: the recipe screen's panel."""
+    fed = replace(RECIPE, nutrition=FACTS)
+
+    detail = recipe_detail(RecipeWithContent(recipe=fed, content=None))
+    bare = recipe_detail(RecipeWithContent(recipe=RECIPE, content=None))
+
+    assert detail.nutrition is not None
+    assert detail.nutrition.model_dump() == {
+        "kcal": 385,
+        "protein_g": 24.0,
+        "carbs_g": 40.0,
+        "fat_g": 12.0,
+        "fibre_g": 8.0,
+        "sugar_g": 6.5,
+        "badges": [Badge.HIGH_PROTEIN, Badge.HIGH_FIBRE],
+    }
+    assert bare.nutrition is None
+
+
+def test_cards_carry_only_the_summary_line_and_badges() -> None:
+    """ADR-0020 rule 7: swipe and search cards get kcal, protein, fibre, badges."""
+    fed = replace(RECIPE, nutrition=FACTS)
+    expected = {
+        "kcal": 385,
+        "protein_g": 24.0,
+        "fibre_g": 8.0,
+        "badges": [Badge.HIGH_PROTEIN, Badge.HIGH_FIBRE],
+    }
+
+    card = _scored_card(_scored(fed))
+    (found,) = found_recipes(Found(recipes=(fed,), total=1)).results
+
+    assert card.nutrition is not None
+    assert card.nutrition.model_dump() == expected
+    assert found.nutrition is not None
+    assert found.nutrition.model_dump() == expected
+    assert _scored_card(_scored(RECIPE)).nutrition is None
 
 
 def test_a_recipe_without_content_still_lists_its_ingredients() -> None:

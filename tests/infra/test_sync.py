@@ -76,6 +76,44 @@ async def test_stored_derived_columns_match_the_domain(
     }
 
 
+async def test_stored_nutrition_matches_the_domain(
+    engine: AsyncEngine, real_catalog: IngredientCatalog, seed: tuple[Recipe, ...]
+) -> None:
+    """ADR-0020 rule 5: every recipe's per-serving numbers and badges are stored."""
+    await sync(engine, real_catalog, seed, now=NOW)
+
+    async with engine.connect() as connection:
+        rows = await connection.execute(
+            select(
+                tables.recipes.c.id,
+                tables.recipes.c.kcal,
+                tables.recipes.c.protein_g,
+                tables.recipes.c.fibre_g,
+                tables.recipes.c.nutrition_badges,
+            )
+        )
+        stored = {
+            row.id: (
+                row.kcal,
+                float(row.protein_g),
+                float(row.fibre_g),
+                row.nutrition_badges,
+            )
+            for row in rows
+        }
+    expected = {}
+    for recipe in seed:
+        assert recipe.nutrition is not None
+        facts = recipe.nutrition
+        expected[recipe.id] = (
+            facts.kcal,
+            facts.protein_g,
+            facts.fibre_g,
+            [badge.value for badge in facts.badges],
+        )
+    assert stored == expected
+
+
 async def test_stored_weights_match_the_domain(
     engine: AsyncEngine, real_catalog: IngredientCatalog, seed: tuple[Recipe, ...]
 ) -> None:

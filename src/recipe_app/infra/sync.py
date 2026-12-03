@@ -22,6 +22,7 @@ from recipe_app.domain.matching import match_weight
 from recipe_app.domain.recipe import Recipe
 from recipe_app.domain.recipe_search import search_names
 from recipe_app.infra import tables
+from recipe_app.infra.tables import NUTRIENT_GRAMS
 
 # Any fixed number works; every sync takes the same one, so two never interleave.
 SYNC_LOCK_KEY = 0x5EC1_9E5
@@ -118,6 +119,7 @@ async def sync(
                     **_wait_columns(recipe),
                     **_content_columns(content.get(recipe.id)),
                     **_tag_columns(recipe),
+                    **_nutrition_columns(recipe),
                 }
                 for recipe in recipes
             ],
@@ -209,6 +211,24 @@ def _tag_columns(recipe: Recipe) -> dict[str, Any]:
         # Derived, so recomputed on every run (ADR-0012 rule 2).
         "allergens": [allergen.value for allergen in recipe.allergens],
         "jain": recipe.jain,
+    }
+
+
+def _nutrition_columns(recipe: Recipe) -> dict[str, Any]:
+    """Derived from the data files, so recomputed on every run (ADR-0020 rule 5).
+
+    Written from the computed facts, never by comparing a recipe's lines with
+    what is stored: a line's `nutrients` variant takes no part in comparing
+    amounts, so a diff would miss a change to it.
+    """
+    facts = recipe.nutrition
+    return {
+        "kcal": facts.kcal if facts else None,
+        **{
+            name: Decimal(str(getattr(facts, name))) if facts else None
+            for name in NUTRIENT_GRAMS
+        },
+        "nutrition_badges": [badge.value for badge in facts.badges] if facts else [],
     }
 
 

@@ -2,7 +2,7 @@
 
 - Status: Proposed
 - Date: 2026-12-03
-- Amended: 2026-12-03 (rules 2, 3, 4 and 6: negligible additives, edible share, dried-bean cans and boneless variants, the range check, frying fat and minimum amounts for badges)
+- Amended: 2026-12-03 (rules 2, 3, 4, 5 and 6: negligible additives, edible share, dried-bean cans and boneless variants, the range check, columns on `recipes`, frying fat and minimum amounts for badges)
 - Deciders: Nisha
 - Related: ADR-0002 (ingredient catalog and categories), ADR-0005 (sync), ADR-0008 (amounts and units; "Deferred: nutrition"), ADR-0012 (food rules and mood filters), the legal and app-store risk audit (2 Dec 2026), the Stovekin phone app's recipe screen
 
@@ -62,7 +62,7 @@ Three more details keep weights honest. An `edible` share (0 to 1, default 1) ta
 
 **4. CI checks the data.** A test fails when a counted ingredient (or an `oils-and-fats` ingredient, for rule 6) used by any recipe has no nutrients entry, when a counted ingredient-unit pair has no weight, or when a recipe's serving is 0 kcal or over 1,500 kcal (chutneys and salads are rightly a few calories). About 20 well-known dishes are also checked against a typical range, so a raw-for-cooked or can-for-dried mistake shows up. An entry for an ingredient no recipe counts yet only prints a warning, so data can land ahead of the recipes that need it.
 
-**5. The sync computes and stores it.** For each recipe the sync adds grams × nutrients per 100 g over the counted ingredients, divides by `serves`, rounds (kcal to the nearest 5, grams to 1 decimal under 10 and whole numbers above), and writes the values and the badges (rule 6) to a `recipe_nutrition` table in the same transaction as the rest of the recipe. No AI and no runtime cost.
+**5. The sync computes and stores it.** For each recipe the sync adds grams × nutrients per 100 g over the counted ingredients, divides by `serves`, rounds (kcal to the nearest 5, grams to 1 decimal under 10 and whole numbers above), and writes the values and the badges (rule 6) to columns on `recipes` (`kcal`, `protein_g`, `carbs_g`, `fat_g`, `fibre_g`, `sugar_g`, `nutrition_badges`) in the same transaction as the rest of the recipe. They are one row per recipe and are read with it, so a separate table would only add a join. All six are NULL until the first sync after the migration, and the API serves `nutrition: null` until then. No AI and no runtime cost.
 
 **6. Badges follow food-label thresholds.** The badges follow EU Regulation 1924/2006, which the UK retains. India's FSSAI (Advertising and Claims) Regulations 2018 use the same fibre thresholds, but express protein as a share of the RDA (Schedule I: "High" at 10% of RDA per 100 kcal or 20% per 100 g), not as a share of energy, so an FSSAI protein test could give a different answer for some recipes.
 
