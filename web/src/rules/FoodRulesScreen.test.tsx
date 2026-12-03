@@ -94,6 +94,26 @@ test("any ingredient can be avoided, staples included, and taken off again", asy
   expect(useDevice.getState().avoidIngredients).toEqual(["brinjal"]);
 });
 
+test("at 50 avoided ingredients the search gives way to a note", async () => {
+  const fifty = Array.from({ length: 50 }, (_, index) => `gone-${String(index)}`);
+  useDevice.setState({ foodRulesSeen: true, avoidIngredients: fifty });
+  window.history.pushState({}, "", "/food-rules");
+  const user = userEvent.setup();
+  render(<App />);
+
+  expect(
+    await screen.findByText(/You can avoid up to 50 ingredients/),
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByRole("button", { name: "+ Something else? Search any ingredient" }),
+  ).not.toBeInTheDocument();
+
+  await user.click(screen.getByRole("button", { name: "Stop avoiding gone-0" }));
+  expect(
+    screen.getByRole("button", { name: "+ Something else? Search any ingredient" }),
+  ).toBeInTheDocument();
+});
+
 test("from the profile, the saved rules show and Back keeps them as they were", async () => {
   useDevice.setState({
     foodRulesSeen: true,

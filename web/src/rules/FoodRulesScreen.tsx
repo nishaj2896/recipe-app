@@ -42,6 +42,8 @@ function FoodRulesForm() {
   );
   const matches = searchIngredients(live, query, 8);
   const count = allergens.length + avoided.length;
+  // The API takes at most this many, so "+" stops offering more.
+  const full = avoided.length >= MAX_AVOIDED_INGREDIENTS;
 
   function toggleAllergen(allergen: Allergen) {
     setAllergens((list) =>
@@ -136,7 +138,12 @@ function FoodRulesForm() {
             </p>
           )}
 
-          {searching ? (
+          {full ? (
+            <p className={styles.note} role="note">
+              You can avoid up to {MAX_AVOIDED_INGREDIENTS} ingredients. Remove one to add
+              another.
+            </p>
+          ) : searching ? (
             <input
               type="search"
               className={styles.search}
@@ -160,7 +167,7 @@ function FoodRulesForm() {
               + Something else? Search any ingredient
             </button>
           )}
-          {query.trim() !== "" && (
+          {!full && query.trim() !== "" && (
             <div className={styles.pills} aria-label="Matching ingredients" role="group">
               {matches.length === 0 && (
                 <p className={styles.note}>No ingredient matches “{query.trim()}”.</p>
