@@ -19,6 +19,9 @@ On top of the loader it checks the house style that the loader can't:
   first course is a main, soup, starter, side, rice or bread with no
   pairs_with (ADR-0012 rule 8), and a
   name close to an existing recipe's.
+
+After it passes, run the full test suite (`uv run pytest`, with
+TEST_DATABASE_URL set): some tests walk the whole seed and grow with it.
 """
 
 import argparse
