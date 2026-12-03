@@ -59,6 +59,14 @@ const BREAKS = new Set([
   "from",
 ]);
 
+/**
+ * Words that make a count apply to each of something else ("press one of
+ * the cashews into the middle of each"), so the step uses more than the
+ * count. Looked for within a few words after the name.
+ */
+const PER = new Set(["each", "per", "every"]);
+const PER_WINDOW = 6;
+
 /** Up to two describing words may sit between the phrase and the name ("half the chopped onions"). */
 const MAX_GAP = 2;
 
@@ -102,8 +110,12 @@ export function stepShares(
     );
     const shares = new Map<RecipeIngredient, Share>();
     for (const match of matches) {
-      if (!shares.has(match.item))
-        shares.set(match.item, shareAt(words, match.start, taken));
+      if (shares.has(match.item)) continue;
+      let share = shareAt(words, match.start, taken);
+      const end = match.start + match.length;
+      const after = words.slice(end, end + PER_WINDOW);
+      if (share.kind === "count" && after.some((word) => PER.has(word))) share = ALL;
+      shares.set(match.item, share);
     }
     return shares;
   });

@@ -30,6 +30,12 @@ describe("stepShares", () => {
     });
   });
 
+  it("shows the total when the count is for each of something", () => {
+    expect(shareOf("Press one of the onions into the middle of each.", onion)).toEqual({
+      kind: "all",
+    });
+  });
+
   it("reads 'another' as one", () => {
     expect(shareOf("Add another onion.", onion)).toEqual({ kind: "count", count: 1 });
   });
