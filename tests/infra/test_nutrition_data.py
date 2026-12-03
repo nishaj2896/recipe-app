@@ -7,6 +7,7 @@ import pytest
 from recipe_app.domain.book import RecipeBook
 from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.domain.nutrition import (
+    Badge,
     NutritionFacts,
     NutritionTables,
     missing_data,
@@ -61,15 +62,23 @@ def test_entries_no_recipe_uses_only_warn(
     seed_book: RecipeBook, real_catalog: IngredientCatalog, tables: NutritionTables
 ) -> None:
     used = {
-        ingredient.id
+        amount.nutrients if amount and amount.nutrients else ingredient.id
         for recipe in seed_book.recipes
-        for ingredient in recipe.ingredients
+        for ingredient, amount in zip(
+            recipe.ingredients, seed_book.content[recipe.id].amounts, strict=True
+        )
         if needs_data(ingredient)
     }
     unused = sorted(set(tables.nutrients) - used)
     if unused:
         warnings.warn(f"nutrients no recipe counts yet: {unused}", stacklevel=1)
-    assert set(tables.nutrients) <= set(real_catalog.by_id)
+    # An entry is a catalog ingredient, or a variant of one.
+    assert {entry.variant_of or key for key, entry in tables.nutrients.items()} <= set(
+        real_catalog.by_id
+    )
+    assert not {
+        key for key, entry in tables.nutrients.items() if entry.variant_of
+    } & set(real_catalog.by_id)
 
 
 # Spot-checks against what these dishes usually come to per serving, so a
@@ -124,3 +133,43 @@ def test_ghee_tempered_dal_shows_more_than_the_same_dal_with_oil(
     oil_version = nutrition_facts(with_oil, content.amounts, content.serves, tables)
     assert as_written.kcal > oil_version.kcal
     assert as_written.fat_g > oil_version.fat_g
+
+
+def test_hollandaise_butter_counts_in_full(facts: dict[str, NutritionFacts]) -> None:
+    """Rule 6 caps ghee for deep-frying, not butter that is eaten as a sauce."""
+    eggs = facts["Eggs Benedict"]
+    assert eggs.kcal >= 800
+    assert Badge.HIGH_PROTEIN not in eggs.badges
+    assert Badge.SOURCE_OF_PROTEIN in eggs.badges
+
+
+def test_ghee_for_deep_frying_counts_only_what_is_absorbed(
+    facts: dict[str, NutritionFacts],
+) -> None:
+    assert facts["Gulab Jamun"].kcal < 800
+
+
+def test_boneless_chicken_lines_use_a_boneless_record(
+    seed_book: RecipeBook, tables: NutritionTables
+) -> None:
+    """A recipe whose steps say boneless names the boneless variant (rule 3)."""
+    unmarked = []
+    for recipe in seed_book.recipes:
+        content = seed_book.content[recipe.id]
+        steps = " ".join(content.steps).lower()
+        if "boneless" not in steps:
+            continue
+        for ingredient, amount in zip(recipe.ingredients, content.amounts, strict=True):
+            if ingredient.id == "chicken" and amount and not amount.nutrients:
+                unmarked.append(recipe.name)
+    assert unmarked == []
+    tikka = facts_for(seed_book, tables, "Chicken Tikka")
+    assert Badge.HIGH_PROTEIN in tikka.badges
+
+
+def facts_for(
+    seed_book: RecipeBook, tables: NutritionTables, name: str
+) -> NutritionFacts:
+    recipe = next(r for r in seed_book.recipes if r.name == name)
+    content = seed_book.content[recipe.id]
+    return nutrition_facts(recipe.ingredients, content.amounts, content.serves, tables)

@@ -227,7 +227,7 @@ moods = ["smoky", "spicy"]
 also_known_as = ["sekuwa"]
 pairs_with = ["01a18c4a-5f7c-7af2-abda-7824f1b45653", "01a18c4a-5f81-79c4-af41-905f6eb5afb5"]  # Nepali Dal Bhat, Aloo Tama
 ingredients = [
-  { id = "chicken", amount = 750, unit = "g" },
+  { id = "chicken", amount = 750, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "mustard-oil", amount = 2, unit = "tbsp" },
   { id = "garlic", amount = 4, unit = "clove" },
   { id = "ginger", amount = 1, unit = "piece" },

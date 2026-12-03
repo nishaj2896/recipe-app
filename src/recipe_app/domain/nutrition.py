@@ -42,17 +42,18 @@ NEGLIGIBLE_INGREDIENTS = frozenset(
 )
 # Rule 6: cooking fat above this much per serving is for deep-frying, and
 # only FRYING_FAT_ABSORBED_G of it counts. Both are tablespoons of oil (13.6 g).
-# For oil this applies to the badge calories; for ghee and butter, which the
-# displayed numbers count, it applies to those too.
+# For oil this applies to the badge calories; for ghee, which the displayed
+# numbers count, it applies to those too. Butter is left out: a lot of butter
+# a serving is a sauce that is eaten (hollandaise), not a frying medium.
 FRYING_FAT_THRESHOLD_G = 4 * 13.6
 FRYING_FAT_ABSORBED_G = 2 * 13.6
-FRYING_FATS = frozenset({"ghee", "butter"})
+FRYING_FATS = frozenset({"ghee"})
 
 MASS_GRAMS = {Unit.G: 1.0, Unit.KG: 1000.0}
 STATES = frozenset({"dry", "raw", "cooked", "as-sold"})
 NUTRIENT_FIELDS = ("kcal", "protein_g", "carbs_g", "fat_g", "fibre_g", "sugar_g")
 NUTRIENTS_ENTRY_FIELDS = frozenset(
-    {"id", "fdc_id", "state", "proxy", "edible", *NUTRIENT_FIELDS}
+    {"id", "fdc_id", "state", "proxy", "edible", "variant_of", *NUTRIENT_FIELDS}
 )
 WEIGHT_ENTRY_FIELDS = frozenset({"id", "unit", "grams"})
 
@@ -86,7 +87,8 @@ class Nutrients:
     """Per 100 g. A nutrient USDA has no value for is 0.
 
     `edible` is the share of a written weight that is eaten, for ingredients
-    bought with bone (rule 3).
+    bought with bone (rule 3). `variant_of` names the catalog ingredient an
+    entry is a cut or form of; a recipe line picks it with `nutrients = ...`.
     """
 
     kcal: float
@@ -96,6 +98,7 @@ class Nutrients:
     fibre_g: float
     sugar_g: float
     edible: float = 1.0
+    variant_of: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -159,9 +162,13 @@ def missing_data(
     for ingredient, amount in zip(ingredients, amounts, strict=True):
         if amount is None or not needs_data(ingredient):
             continue
-        if ingredient.id not in tables.nutrients:
-            problems.append(f"no nutrients for {ingredient.id!r}")
-        if grams(ingredient.id, amount, tables.weights) is None:
+        key = _key(ingredient, amount)
+        entry = tables.nutrients.get(key)
+        if entry is None:
+            problems.append(f"no nutrients for {key!r}")
+        elif key != ingredient.id and entry.variant_of != ingredient.id:
+            problems.append(f"{key!r} is not a variant of {ingredient.id!r}")
+        if _grams(ingredient, amount, tables.weights) is None:
             problems.append(f"no weight for {ingredient.id!r} in {amount.unit}")
     return problems
 
@@ -185,10 +192,10 @@ def nutrition_facts(
     for ingredient, amount in zip(ingredients, amounts, strict=True):
         if amount is None or not needs_data(ingredient):
             continue
-        weight = grams(ingredient.id, amount, tables.weights)
+        weight = _grams(ingredient, amount, tables.weights)
         if weight is None:  # missing_data above already ruled this out
             raise NutritionError([f"no weight for {ingredient.id!r}"])
-        per_100 = tables.nutrients[ingredient.id]
+        per_100 = tables.nutrients[_key(ingredient, amount)]
         weight *= per_100.edible
         if ingredient.category == OILS_AND_FATS:
             oil_g += weight
@@ -232,6 +239,22 @@ def badges(protein_g: float, fibre_g: float, badge_kcal: float) -> tuple[Badge, 
     ):
         found.append(Badge.SOURCE_OF_FIBRE)
     return tuple(found)
+
+
+def _key(ingredient: Ingredient, amount: Amount) -> str:
+    """The nutrients entry for a line: its own `nutrients` variant, or the id."""
+    return amount.nutrients or ingredient.id
+
+
+def _grams(
+    ingredient: Ingredient, amount: Amount, weights: Mapping[tuple[str, Unit], float]
+) -> float | None:
+    """A variant uses its own unit weights when it has them, else the id's."""
+    if amount.nutrients is not None:
+        weight = grams(amount.nutrients, amount, weights)
+        if weight is not None:
+            return weight
+    return grams(ingredient.id, amount, weights)
 
 
 def _absorbed(fat_g_per_serving: float) -> float:
@@ -284,6 +307,12 @@ def _parse_nutrients(raw: bytes, problems: list[str]) -> dict[str, Nutrients]:
         if type(edible) not in {int, float} or not 0 < edible <= 1:  # type: ignore[operator]
             problems.append(f"{where}: edible must be above 0 and at most 1")
             edible = 1.0
+        variant_of = row.get("variant_of")
+        if variant_of is not None and (
+            not isinstance(variant_of, str) or not variant_of
+        ):
+            problems.append(f"{where}: variant_of must be text")
+            variant_of = None
         found[ingredient_id] = Nutrients(
             kcal,
             protein,
@@ -292,6 +321,7 @@ def _parse_nutrients(raw: bytes, problems: list[str]) -> dict[str, Nutrients]:
             fibre,
             sugar,
             float(edible),  # type: ignore[arg-type]
+            variant_of,
         )
     return found
 

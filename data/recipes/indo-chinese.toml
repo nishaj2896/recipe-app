@@ -430,7 +430,7 @@ moods = ["spicy", "crispy"]
 weather = ["rainy-day-cosy"]
 pairs_with = ["01a15175-3c12-7238-998a-d2b358a0c24e", "01a15175-3c11-7d06-89b9-1b9f415eeffd"]  # Curd Rice, Lemon Rice
 ingredients = [
-  { id = "chicken", amount = 500, unit = "g" },
+  { id = "chicken", amount = 500, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "curd", amount = 3, unit = "tbsp" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "kashmiri-chilli-powder", amount = 2, unit = "tsp" },

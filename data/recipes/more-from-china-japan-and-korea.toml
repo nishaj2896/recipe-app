@@ -18,7 +18,7 @@ moods = ["sweet", "spicy", "crispy"]
 also_known_as = ["general tso chicken", "general tsos chicken"]
 pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a18c0c-0c84-72c3-9cb7-30ec9cbf0399"]  # Egg Fried Rice, Garlic Bok Choy, Egg Drop Soup
 ingredients = [
-  { id = "chicken", amount = 600, unit = "g" },
+  { id = "chicken", amount = 600, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "cornflour", amount = 0.5, unit = "cup" },
   { id = "egg", amount = 1, unit = "large" },
   { id = "soy-sauce", amount = 3, unit = "tbsp" },
@@ -254,7 +254,7 @@ moods = ["crispy", "savoury"]
 also_known_as = ["karaage", "japanese fried chicken"]
 pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-059a-7721-81dd-7131e81407a3"]  # Miso Soup, Cucumber Sunomono, Onigiri
 ingredients = [
-  { id = "chicken", amount = 600, unit = "g" },
+  { id = "chicken", amount = 600, unit = "g", nutrients = "chicken-thigh-skin-on-boneless" },
   { id = "soy-sauce", amount = 2, unit = "tbsp" },
   { id = "sake", amount = 1, unit = "tbsp" },
   { id = "ginger", amount = 1, unit = "piece" },
@@ -354,7 +354,7 @@ also_known_as = ["kare raisu"]
 pairs_with = ["01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-058a-7d1f-979e-239d8d907c5e"]  # Cucumber Sunomono, Miso Soup
 ingredients = [
   { id = "rice", amount = 1.5, unit = "cup" },
-  { id = "chicken", amount = 500, unit = "g" },
+  { id = "chicken", amount = 500, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "carrot", amount = 1, unit = "large" },
   { id = "potato", amount = 2, unit = "medium" },
@@ -393,7 +393,7 @@ moods = ["spicy", "sweet", "savoury"]
 also_known_as = ["dak galbi"]
 pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b6-76f0-b1d1-fa24c33911e9"]  # Kongnamul Muchim, Gyeran Mari
 ingredients = [
-  { id = "chicken", amount = 600, unit = "g" },
+  { id = "chicken", amount = 600, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "gochujang", amount = 3, unit = "tbsp" },
   { id = "gochugaru", amount = 1, unit = "tbsp" },
   { id = "soy-sauce", amount = 2, unit = "tbsp" },

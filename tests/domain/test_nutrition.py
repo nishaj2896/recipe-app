@@ -65,6 +65,23 @@ protein_g = 20
 carbs_g = 0
 fat_g = 13
 edible = 0.5
+
+[[nutrients]]
+id = "chicken-breast"
+variant_of = "chicken"
+fdc_id = 5
+state = "raw"
+kcal = 120
+protein_g = 22
+fat_g = 3
+
+[[nutrients]]
+id = "butter"
+fdc_id = 6
+state = "as-sold"
+kcal = 717
+protein_g = 1
+fat_g = 81
 """
 WEIGHTS = b"""
 [[weight]]
@@ -81,6 +98,21 @@ grams = 13.6
 id = "ghee"
 unit = "tbsp"
 grams = 13
+
+[[weight]]
+id = "butter"
+unit = "tbsp"
+grams = 14
+
+[[weight]]
+id = "chicken"
+unit = "piece"
+grams = 150
+
+[[weight]]
+id = "chicken-breast"
+unit = "piece"
+grams = 200
 """
 TABLES = parse_nutrition(NUTRIENTS, WEIGHTS)
 DAL = ingredient("dal", "dals-and-pulses")
@@ -88,6 +120,7 @@ OIL = ingredient("oil", "oils-and-fats")
 GHEE = ingredient("ghee", "dairy-and-eggs")
 CHICKEN = ingredient("chicken", "meat-and-poultry")
 HING = ingredient("hing", "spices-and-seasonings")
+BUTTER = ingredient("butter", "dairy-and-eggs")
 
 
 def test_only_main_ingredients_count() -> None:
@@ -156,6 +189,33 @@ def test_frying_ghee_counts_as_two_tablespoons_a_serving() -> None:
     assert fried.kcal == 590
 
 
+def test_butter_is_never_capped_because_a_sauce_is_eaten() -> None:
+    sauce = nutrition_facts([BUTTER], [Amount(8, Unit.TBSP)], 2, TABLES)
+    # 4 tbsp of 14 g a serving at 717 kcal per 100 g, all of it counted.
+    assert sauce.kcal == 400
+
+
+def test_a_line_can_use_a_variant_of_its_ingredient() -> None:
+    boneless = nutrition_facts(
+        [CHICKEN], [Amount(1, Unit.KG, nutrients="chicken-breast")], 4, TABLES
+    )
+    assert boneless.protein_g == 55.0
+    # Its own unit weight first, the catalog id's when it has none.
+    piece = nutrition_facts(
+        [CHICKEN], [Amount(1, Unit.PIECE, nutrients="chicken-breast")], 1, TABLES
+    )
+    assert piece.protein_g == 44.0
+
+
+def test_a_variant_must_belong_to_the_line_ingredient() -> None:
+    assert missing_data(
+        [DAL], [Amount(1, Unit.CUP, nutrients="chicken-breast")], TABLES
+    ) == ["'chicken-breast' is not a variant of 'dal'"]
+    assert missing_data(
+        [CHICKEN], [Amount(1, Unit.KG, nutrients="chicken-wing")], TABLES
+    ) == ["no nutrients for 'chicken-wing'"]
+
+
 def test_edible_share_takes_off_the_bone() -> None:
     facts = nutrition_facts([CHICKEN], [Amount(1, Unit.KG)], 4, TABLES)
     assert facts.protein_g == 25.0
@@ -213,6 +273,12 @@ def test_badges_follow_the_thresholds(
             b"kcal = 1\nedible = 0\n",
             b"",
             "edible must be",
+        ),
+        (
+            b'[[nutrients]]\nid = "x"\nfdc_id = 1\nstate = "raw"\n'
+            b"kcal = 1\nvariant_of = 2\n",
+            b"",
+            "variant_of must be text",
         ),
         (b"", b'[[weight]]\nid = "x"\nunit = "g"\ngrams = 1\n', "needs no weight"),
         (b"", b'[[weight]]\nid = "x"\nunit = "inch"\ngrams = 1\n', "unknown unit"),

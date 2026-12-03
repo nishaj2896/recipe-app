@@ -1,7 +1,7 @@
 """What a cook needs beyond the matcher: servings, amounts, steps, photo (ADR-0008)."""
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from recipe_app.domain.catalog import IngredientClass
 from recipe_app.domain.recipe import Image, Recipe
@@ -9,7 +9,7 @@ from recipe_app.domain.steps import StepMatcher, states_amount
 from recipe_app.domain.units import Unit, on_grid
 
 CONTENT_FIELDS = frozenset({"serves", "steps", "image"})
-INGREDIENT_ENTRY_FIELDS = frozenset({"id", "amount", "unit", "to_taste"})
+INGREDIENT_ENTRY_FIELDS = frozenset({"id", "amount", "unit", "to_taste", "nutrients"})
 IMAGE_FIELDS = frozenset({"file", "sha256", "alt"})
 
 MIN_SERVES, MAX_SERVES = 1, 12
@@ -23,6 +23,11 @@ SHA256 = re.compile(r"[0-9a-f]{64}")
 class Amount:
     value: float
     unit: Unit
+    # A nutrients-file variant for this line, such as boneless chicken where
+    # the catalog id is any chicken (ADR-0020 rule 3). None uses the id's own.
+    # Only the sync's calculation reads it, so the database doesn't store it
+    # and it takes no part in comparing two amounts.
+    nutrients: str | None = field(default=None, compare=False)
 
 
 @dataclass(frozen=True, slots=True)
@@ -93,8 +98,8 @@ def _amount(entry: dict[str, object], problems: list[str]) -> Amount | None:
     ingredient_id = entry.get("id")
     where = f"ingredient {ingredient_id!r}"
     problems.extend(
-        f"{where}: unknown field {field!r}"
-        for field in sorted(set(entry) - INGREDIENT_ENTRY_FIELDS)
+        f"{where}: unknown field {name!r}"
+        for name in sorted(set(entry) - INGREDIENT_ENTRY_FIELDS)
     )
     to_taste = entry.get("to_taste", False)
     has_amount = "amount" in entry or "unit" in entry
@@ -104,7 +109,13 @@ def _amount(entry: dict[str, object], problems: list[str]) -> Amount | None:
     if to_taste and has_amount:
         problems.append(f"{where}: has both an amount and to_taste")
         return None
+    variant = entry.get("nutrients")
+    if variant is not None and (not isinstance(variant, str) or not variant):
+        problems.append(f"{where}: nutrients must be the id of a nutrients entry")
+        return None
     if to_taste:
+        if variant is not None:
+            problems.append(f"{where}: a to-taste line has no nutrients")
         return None
 
     value = entry.get("amount")
@@ -122,7 +133,7 @@ def _amount(entry: dict[str, object], problems: list[str]) -> Amount | None:
     if not on_grid(amount, unit):
         problems.append(f"{where}: {amount:g} {unit} is not on the {unit} grid")
         return None
-    return Amount(value=amount, unit=unit)
+    return Amount(value=amount, unit=unit, nutrients=variant)
 
 
 def _steps(value: object, problems: list[str]) -> list[str]:
@@ -173,7 +184,7 @@ def _image(value: object, recipe: Recipe, problems: list[str]) -> Image | None:
         return None
     before = len(problems)
     problems.extend(
-        f"image: unknown field {field!r}" for field in sorted(set(value) - IMAGE_FIELDS)
+        f"image: unknown field {name!r}" for name in sorted(set(value) - IMAGE_FIELDS)
     )
     file, sha256, alt = value.get("file"), value.get("sha256"), value.get("alt")
     if file != f"{recipe.id}.webp":

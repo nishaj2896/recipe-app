@@ -304,7 +304,7 @@ courses = ["salads"]
 moods = ["fresh-herby", "light", "savoury"]
 weather = ["just-pleasant"]
 ingredients = [
-  { id = "chicken", amount = 400, unit = "g" },
+  { id = "chicken", amount = 400, unit = "g", nutrients = "chicken-breast-boneless" },
   { id = "olive-oil", amount = 3, unit = "tbsp" },
   { id = "dried-oregano", amount = 0.5, unit = "tsp" },
   { id = "lemon", amount = 1, unit = "medium" },

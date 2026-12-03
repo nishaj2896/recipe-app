@@ -1,7 +1,11 @@
 # Nutrients per 100 g of each counted ingredient, as the recipes measure it (ADR-0020 rule 3).
 # Values come from USDA FoodData Central, SR Legacy (April 2018), public domain (CC0).
+# Cite as: U.S. Department of Agriculture, Agricultural Research Service. FoodData Central:
+# SR Legacy, April 2018. fdc.nal.usda.gov.
 # fdc_id names the record; a missing nutrient means USDA has no value for it and counts as 0.
 # proxy = true: no USDA record for this food, so the closest one stands in; the comment says why.
+# variant_of: a cut or form of a catalog ingredient (boneless chicken), which a recipe line
+# picks with nutrients = "<id>" when its steps say so; other lines use the catalog id's entry.
 
 [[nutrients]]
 id = "00-flour"
@@ -985,6 +989,42 @@ fat_g = 15.1
 fibre_g = 0
 sugar_g = 0
 edible = 0.75  # bone-in pieces and whole birds; about a quarter of the weight is bone
+
+[[nutrients]]
+id = "chicken-breast-boneless"
+variant_of = "chicken"
+fdc_id = 171077  # Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw
+state = "raw"
+kcal = 120
+protein_g = 22.5
+carbs_g = 0
+fat_g = 2.6
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "chicken-thigh-skin-on-boneless"
+variant_of = "chicken"
+fdc_id = 172385  # Chicken, broilers or fryers, thigh, meat and skin, raw
+state = "raw"
+kcal = 221
+protein_g = 16.5
+carbs_g = 0
+fat_g = 16.6
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "chicken-thigh-boneless"
+variant_of = "chicken"
+fdc_id = 173627  # Chicken, broilers or fryers, dark meat, thigh, meat only, raw
+state = "raw"
+kcal = 121
+protein_g = 19.7
+carbs_g = 0
+fat_g = 4.1
+fibre_g = 0
+sugar_g = 0
 
 [[nutrients]]
 id = "chicken-mince"
