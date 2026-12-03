@@ -56,7 +56,7 @@ moods = ["smoky", "spicy"]
 also_known_as = ["murgh tikka"]
 pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint Chutney, Laccha Onion
 ingredients = [
-  { id = "chicken", amount = 600, unit = "g" },
+  { id = "chicken", amount = 600, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "curd", amount = 0.5, unit = "cup" },
   { id = "gram-flour", amount = 1, unit = "tbsp" },
   { id = "ginger-garlic-paste", amount = 1.5, unit = "tbsp" },
@@ -93,7 +93,7 @@ moods = ["creamy", "smoky"]
 also_known_as = ["malai tikka", "murgh malai tikka"]
 pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint Chutney, Laccha Onion
 ingredients = [
-  { id = "chicken", amount = 600, unit = "g" },
+  { id = "chicken", amount = 600, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "hung-curd", amount = 0.5, unit = "cup" },
   { id = "cream", amount = 4, unit = "tbsp" },
   { id = "cream-cheese", amount = 50, unit = "g" },

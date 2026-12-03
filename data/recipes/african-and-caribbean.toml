@@ -371,7 +371,7 @@ weather = ["rainy-day-cosy", "cosy-night-in"]
 also_known_as = ["peanut stew", "maafe", "mafe"]
 pairs_with = ["01a18c4a-5f8e-7c60-acaf-8a4fe25a35f2", "01a18c4a-5fb3-7bd1-9db2-f8d7f9200fcb"]  # Jollof Rice, Fried Plantains
 ingredients = [
-  { id = "chicken", amount = 750, unit = "g" },
+  { id = "chicken", amount = 750, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "peanut-butter", amount = 0.5, unit = "cup" },
   { id = "canned-tomatoes", amount = 1, unit = "can" },
   { id = "onion", amount = 1, unit = "large" },

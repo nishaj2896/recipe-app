@@ -18,7 +18,7 @@ moods = ["sweet", "savoury"]
 also_known_as = ["teriyaki chicken"]
 pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-059c-795e-86e7-3cf49987770d"]  # Miso Soup, Cucumber Sunomono, Edamame with Sea Salt
 ingredients = [
-  { id = "chicken", amount = 600, unit = "g" },
+  { id = "chicken", amount = 600, unit = "g", nutrients = "chicken-thigh-skin-on-boneless" },
   { id = "soy-sauce", amount = 4, unit = "tbsp" },
   { id = "mirin", amount = 3, unit = "tbsp" },
   { id = "sake", amount = 2, unit = "tbsp" },
@@ -84,7 +84,7 @@ courses = ["mains"]
 moods = ["crispy", "savoury"]
 pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Miso Soup, Cucumber Sunomono
 ingredients = [
-  { id = "chicken", amount = 600, unit = "g" },
+  { id = "chicken", amount = 600, unit = "g", nutrients = "chicken-breast-boneless" },
   { id = "all-purpose-flour", amount = 0.33, unit = "cup" },
   { id = "egg", amount = 2, unit = "large" },
   { id = "panko", amount = 2, unit = "cup" },
@@ -120,7 +120,7 @@ moods = ["savoury", "comforting", "hearty"]
 weather = ["rainy-day-cosy", "cosy-night-in"]
 pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Miso Soup, Cucumber Sunomono
 ingredients = [
-  { id = "chicken", amount = 600, unit = "g" },
+  { id = "chicken", amount = 600, unit = "g", nutrients = "chicken-breast-boneless" },
   { id = "all-purpose-flour", amount = 0.5, unit = "cup" },
   { id = "egg", amount = 2, unit = "large" },
   { id = "panko", amount = 2, unit = "cup" },
@@ -163,7 +163,7 @@ also_known_as = ["chicken and egg rice bowl"]
 pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Miso Soup, Cucumber Sunomono
 ingredients = [
   { id = "rice", amount = 1, unit = "cup" },
-  { id = "chicken", amount = 300, unit = "g" },
+  { id = "chicken", amount = 300, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "egg", amount = 3, unit = "large" },
   { id = "kombu", amount = 5, unit = "g" },
@@ -308,7 +308,7 @@ ingredients = [
   { id = "mirin", amount = 1, unit = "tbsp" },
   { id = "garlic", amount = 2, unit = "clove" },
   { id = "ginger", amount = 1, unit = "piece" },
-  { id = "chicken", amount = 250, unit = "g" },
+  { id = "chicken", amount = 250, unit = "g", nutrients = "chicken-breast-boneless" },
   { id = "egg", amount = 2, unit = "large" },
   { id = "bamboo-shoots", amount = 0.33, unit = "cup" },
   { id = "spring-onions", amount = 2, unit = "piece" },

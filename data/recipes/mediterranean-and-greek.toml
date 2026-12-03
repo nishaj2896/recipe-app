@@ -161,7 +161,7 @@ weather = ["breezy-evening"]
 also_known_as = ["souvlaki"]
 pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18c16-b226-7f9a-b520-d9efd665bed4"]  # Greek Salad, Lebanese Garlic Potatoes
 ingredients = [
-  { id = "chicken", amount = 750, unit = "g" },
+  { id = "chicken", amount = 750, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "lemon", amount = 2, unit = "medium" },
   { id = "garlic", amount = 4, unit = "clove" },
   { id = "dried-oregano", amount = 2, unit = "tsp" },
@@ -395,7 +395,7 @@ also_known_as = ["seafood paella"]
 pairs_with = ["01a18c1a-e23e-7160-97b9-408aa2d7c024", "01a18c1a-e240-7717-ba70-99578e6fe513"]  # Gazpacho, Patatas Bravas
 ingredients = [
   { id = "bomba-rice", amount = 2, unit = "cup" },
-  { id = "chicken", amount = 500, unit = "g" },
+  { id = "chicken", amount = 500, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "prawns", amount = 300, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "bell-pepper", amount = 1, unit = "medium" },

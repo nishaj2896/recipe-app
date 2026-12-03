@@ -609,7 +609,7 @@ moods = ["fresh-herby", "tangy", "light"]
 weather = ["just-pleasant"]
 pairs_with = ["01a18c22-48b2-74d0-8a43-2df3b2454ab2", "01a18c22-48c6-7ff9-93cf-4d1fe32b816f", "01a18c1a-e21f-7a45-9042-2fc871e11814"]  # Quinoa Salad, Garlic Butter Mushrooms, Greek Salad
 ingredients = [
-  { id = "chicken", amount = 750, unit = "g" },
+  { id = "chicken", amount = 750, unit = "g", nutrients = "chicken-breast-boneless" },
   { id = "lemon", amount = 2, unit = "medium" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "rosemary", amount = 2, unit = "sprig" },

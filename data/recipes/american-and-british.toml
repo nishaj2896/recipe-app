@@ -153,7 +153,7 @@ moods = ["savoury", "hearty"]
 pairs_with = ["01a18c1e-2c4b-7dfc-a7c9-42e2549bc691", "01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a18c22-48d6-73e1-ad5e-9405ad8e716c"]  # Potato Salad, Coleslaw, Iced Lemon Tea
 ingredients = [
   { id = "white-bread", amount = 6, unit = "slice" },
-  { id = "chicken", amount = 250, unit = "g" },
+  { id = "chicken", amount = 250, unit = "g", nutrients = "chicken-breast-boneless" },
   { id = "bacon", amount = 4, unit = "slice" },
   { id = "lettuce", amount = 4, unit = "leaf" },
   { id = "tomato", amount = 1, unit = "large" },
@@ -285,7 +285,7 @@ moods = ["smoky", "sweet", "savoury"]
 also_known_as = ["bbq pulled chicken", "pulled chicken"]
 pairs_with = ["01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a18c1e-2c54-7f46-8356-de32c07c1a16", "01a18c1e-2c4b-7dfc-a7c9-42e2549bc691"]  # Coleslaw, Cornbread, Potato Salad
 ingredients = [
-  { id = "chicken", amount = 750, unit = "g" },
+  { id = "chicken", amount = 750, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "barbecue-sauce", amount = 0.75, unit = "cup" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "garlic", amount = 2, unit = "clove" },
@@ -785,7 +785,7 @@ courses = ["salads"]
 moods = ["savoury", "hearty"]
 ingredients = [
   { id = "lettuce", amount = 1, unit = "small-head" },
-  { id = "chicken", amount = 400, unit = "g" },
+  { id = "chicken", amount = 400, unit = "g", nutrients = "chicken-breast-boneless" },
   { id = "bacon", amount = 6, unit = "slice" },
   { id = "egg", amount = 3, unit = "large" },
   { id = "avocado", amount = 1, unit = "large" },
@@ -922,7 +922,7 @@ courses = ["mains", "breakfast"]
 moods = ["savoury", "sweet", "crispy"]
 pairs_with = ["01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a18c22-48d6-73e1-ad5e-9405ad8e716c"]  # Coleslaw, Iced Lemon Tea
 ingredients = [
-  { id = "chicken", amount = 600, unit = "g" },
+  { id = "chicken", amount = 600, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "buttermilk", amount = 1, unit = "cup" },
   { id = "all-purpose-flour", amount = 2.5, unit = "cup" },
   { id = "paprika", amount = 1, unit = "tsp" },

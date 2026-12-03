@@ -58,7 +58,7 @@ moods = ["spicy", "creamy", "fresh-herby"]
 also_known_as = ["thai green curry", "green curry"]
 pairs_with = ["01a18c0c-0cd4-7ffe-9d0e-415bcdd7df9d", "01a18c0c-0cc9-72e1-a05c-a224cdf481aa"]  # Thai Fish Cakes, Som Tam
 ingredients = [
-  { id = "chicken", amount = 500, unit = "g" },
+  { id = "chicken", amount = 500, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "thai-curry-paste", amount = 3, unit = "tbsp" },
   { id = "coconut-milk", amount = 2, unit = "cup" },
   { id = "small-brinjal", amount = 6, unit = "piece" },
@@ -171,7 +171,7 @@ moods = ["creamy", "spicy"]
 also_known_as = ["phanaeng curry"]
 pairs_with = ["01a18c0c-0cc9-72e1-a05c-a224cdf481aa", "01a18c0c-0cd4-7ffe-9d0e-415bcdd7df9d"]  # Som Tam, Thai Fish Cakes
 ingredients = [
-  { id = "chicken", amount = 500, unit = "g" },
+  { id = "chicken", amount = 500, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "thai-curry-paste", amount = 3, unit = "tbsp" },
   { id = "peanut-butter", amount = 1, unit = "tbsp" },
   { id = "coconut-milk", amount = 1.5, unit = "cup" },
@@ -204,7 +204,7 @@ moods = ["creamy", "comforting"]
 also_known_as = ["thai yellow curry"]
 pairs_with = ["01a18c0c-0cd4-7ffe-9d0e-415bcdd7df9d", "01a18c0c-0cc9-72e1-a05c-a224cdf481aa"]  # Thai Fish Cakes, Som Tam
 ingredients = [
-  { id = "chicken", amount = 500, unit = "g" },
+  { id = "chicken", amount = 500, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "potato", amount = 2, unit = "medium" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "thai-curry-paste", amount = 2, unit = "tbsp" },
@@ -274,7 +274,7 @@ weather = ["under-the-weather"]
 also_known_as = ["tom kha"]
 pairs_with = ["01a18c0c-0cd4-7ffe-9d0e-415bcdd7df9d", "01a18c0c-0cc7-7be5-8dad-725bbc89a6d1"]  # Thai Fish Cakes, Pineapple Fried Rice
 ingredients = [
-  { id = "chicken", amount = 400, unit = "g" },
+  { id = "chicken", amount = 400, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "coconut-milk", amount = 2, unit = "cup" },
   { id = "chicken-stock", amount = 2, unit = "cup" },
   { id = "lemongrass", amount = 2, unit = "piece" },

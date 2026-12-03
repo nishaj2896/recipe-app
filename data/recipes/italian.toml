@@ -799,7 +799,7 @@ moods = ["savoury", "creamy", "crispy"]
 also_known_as = ["chicken parmesan", "chicken parm"]
 pairs_with = ["01a18bbd-3cd9-7a10-8b53-edda3e236417", "01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4"]  # Pasta Pomodoro, Caprese Salad
 ingredients = [
-  { id = "chicken", amount = 4, unit = "piece" },
+  { id = "chicken", amount = 4, unit = "piece", nutrients = "chicken-breast-boneless" },
   { id = "all-purpose-flour", amount = 0.5, unit = "cup" },
   { id = "egg", amount = 2, unit = "large" },
   { id = "breadcrumbs", amount = 1, unit = "cup" },
@@ -834,7 +834,7 @@ courses = ["mains"]
 moods = ["tangy", "savoury", "light"]
 pairs_with = ["01a15175-3c20-7774-8764-e8cf6dcf654a", "01a18bbd-3d0b-7ac3-b229-7b08b4010644"]  # Pasta Aglio e Olio, Panzanella
 ingredients = [
-  { id = "chicken", amount = 4, unit = "piece" },
+  { id = "chicken", amount = 4, unit = "piece", nutrients = "chicken-breast-boneless" },
   { id = "all-purpose-flour", amount = 0.33, unit = "cup" },
   { id = "lemon", amount = 2, unit = "medium" },
   { id = "capers", amount = 2, unit = "tbsp" },

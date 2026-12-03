@@ -91,6 +91,17 @@ def test_content_follows_ingredient_order() -> None:
     assert content.image is None
 
 
+def test_a_line_can_name_a_nutrients_variant() -> None:
+    first = {**INGREDIENTS[0], "nutrients": "potato-baby"}
+    raw = recipe_table(ingredients=[first, *INGREDIENTS[1:]]).encode()
+
+    book = parse_recipe_book([("a.toml", raw)], CATALOG)
+    amount = book.content[book.recipes[0].id].amounts[0]
+
+    assert amount is not None
+    assert amount.nutrients == "potato-baby"
+
+
 def test_files_keep_the_order_given() -> None:
     book = parse_recipe_book(
         [
@@ -200,6 +211,16 @@ def test_bad_recipe(fields: dict[str, object], expected: str) -> None:
         ),
         pytest.param(
             {"id": "potato", "to_taste": "yes"}, "true or false", id="to-taste-str"
+        ),
+        pytest.param(
+            {"id": "potato", "amount": 2, "unit": "medium", "nutrients": 3},
+            "nutrients must be the id",
+            id="nutrients-not-text",
+        ),
+        pytest.param(
+            {"id": "salt", "to_taste": True, "nutrients": "sea-salt"},
+            "a to-taste line has no nutrients",
+            id="nutrients-to-taste",
         ),
         pytest.param(
             {"id": "potato", "amount": 2, "unit": "medium", "note": "diced"},

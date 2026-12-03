@@ -334,7 +334,7 @@ moods = ["creamy", "savoury"]
 also_known_as = ["reshmi kebab", "reshmi kabab"]
 pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b", "01a188ac-05ad-7540-a452-90d483cf792b"]  # Mint Chutney, Laccha Onion, Butter Naan
 ingredients = [
-  { id = "chicken", amount = 600, unit = "g" },
+  { id = "chicken", amount = 600, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "cream", amount = 0.25, unit = "cup" },
   { id = "hung-curd", amount = 0.25, unit = "cup" },
   { id = "cashews", amount = 15, unit = "piece" },

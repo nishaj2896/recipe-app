@@ -18,7 +18,7 @@ moods = ["spicy", "savoury", "sweet"]
 also_known_as = ["gong bao chicken", "kung po chicken"]
 pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a18ba9-fdbf-7184-9155-c47cc6706208"]  # Egg Fried Rice, Garlic Bok Choy, Hot and Sour Soup
 ingredients = [
-  { id = "chicken", amount = 500, unit = "g" },
+  { id = "chicken", amount = 500, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "peanuts", amount = 0.5, unit = "cup" },
   { id = "dried-red-chillies", amount = 10, unit = "piece" },
   { id = "sichuan-peppercorns", amount = 1, unit = "tsp" },
@@ -720,7 +720,7 @@ courses = ["mains"]
 moods = ["savoury", "sweet"]
 pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c98-78ec-b4e3-bf80061baee4"]  # Egg Fried Rice, Dry-Fried Green Beans
 ingredients = [
-  { id = "chicken", amount = 500, unit = "g" },
+  { id = "chicken", amount = 500, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "cashews", amount = 0.75, unit = "cup" },
   { id = "bell-pepper", amount = 1, unit = "medium" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -755,7 +755,7 @@ courses = ["mains"]
 moods = ["sweet-sour", "crispy"]
 pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Egg Fried Rice, Garlic Bok Choy
 ingredients = [
-  { id = "chicken", amount = 600, unit = "g" },
+  { id = "chicken", amount = 600, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "orange", amount = 2, unit = "medium" },
   { id = "egg", amount = 1, unit = "large" },
   { id = "cornflour", amount = 0.5, unit = "cup" },

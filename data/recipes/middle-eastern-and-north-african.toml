@@ -219,7 +219,7 @@ moods = ["savoury", "spicy"]
 also_known_as = ["shawarma", "shwarma"]
 pairs_with = ["01a18c16-b1f7-7efc-a15b-2215d35ab4bd", "01a18c16-b200-746a-9aa1-ae1a0b39d650", "01a18c16-b226-7f9a-b520-d9efd665bed4"]  # Hummus, Fattoush, Lebanese Garlic Potatoes
 ingredients = [
-  { id = "chicken", amount = 750, unit = "g" },
+  { id = "chicken", amount = 750, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "curd", amount = 1, unit = "cup" },
   { id = "lemon", amount = 1, unit = "large" },
   { id = "garlic", amount = 4, unit = "clove" },
@@ -257,7 +257,7 @@ courses = ["mains"]
 moods = ["savoury", "smoky"]
 pairs_with = ["01a18c16-b226-7f9a-b520-d9efd665bed4", "01a18c16-b200-746a-9aa1-ae1a0b39d650", "01a18c16-b1f7-7efc-a15b-2215d35ab4bd"]  # Lebanese Garlic Potatoes, Fattoush, Hummus
 ingredients = [
-  { id = "chicken", amount = 750, unit = "g" },
+  { id = "chicken", amount = 750, unit = "g", nutrients = "chicken-breast-boneless" },
   { id = "lemon", amount = 2, unit = "medium" },
   { id = "garlic", amount = 8, unit = "clove" },
   { id = "paprika", amount = 1, unit = "tsp" },
