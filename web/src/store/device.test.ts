@@ -131,6 +131,12 @@ const v6 = (data: Partial<DeviceData>) =>
     version: 6,
   });
 
+const v7 = (data: Partial<DeviceData>) =>
+  JSON.stringify({
+    ...(JSON.parse(v6({ showCalories: true, ...data })) as object),
+    version: 7,
+  });
+
 test("a first visit starts empty and saves what the user adds", async () => {
   const { device, stored } = await coldStart();
   const { useDevice } = device;
@@ -138,7 +144,7 @@ test("a first visit starts empty and saves what the user adds", async () => {
 
   useDevice.getState().addToPantry(["milk"]);
 
-  expect(await stored()).toBe(v6({ pantry: ["milk"] }));
+  expect(await stored()).toBe(v7({ pantry: ["milk"] }));
 });
 
 test("a return visit gets back what was saved", async () => {
@@ -167,6 +173,16 @@ test("a return visit gets back what was saved", async () => {
   expect(device.useDevice.getState()).toMatchObject({ hydration: "ready", ...saved });
 });
 
+test("v6 data is upgraded with calories shown, and the choice is kept", async () => {
+  const { device, stored } = await coldStart(v6({ pantry: ["milk"] }));
+  const { useDevice } = device;
+  expect(useDevice.getState()).toMatchObject({ pantry: ["milk"], showCalories: true });
+
+  useDevice.getState().setShowCalories(false);
+
+  expect(await stored()).toBe(v7({ pantry: ["milk"], showCalories: false }));
+});
+
 test("data saved before recipes existed (v1) is upgraded, not lost", async () => {
   const { device, stored } = await coldStart(v1(["milk", "egg"], ["salt"]));
   const { useDevice } = device;
@@ -182,7 +198,7 @@ test("data saved before recipes existed (v1) is upgraded, not lost", async () =>
   useDevice.getState().saveRecipe("r1");
 
   expect(await stored()).toBe(
-    v6({
+    v7({
       pantry: ["milk", "egg"],
       outOfStaples: ["salt"],
       saved: ["r1"],
@@ -268,7 +284,7 @@ test.each([
 test.each([
   [
     "from a newer version of the app",
-    JSON.stringify({ state: { pantry: ["milk"], saved: ["r1"], lists: [] }, version: 7 }),
+    JSON.stringify({ state: { pantry: ["milk"], saved: ["r1"], lists: [] }, version: 8 }),
   ],
   ["that isn't valid JSON", "{not json"],
 ])("data %s is never written over", async (_case, saved) => {
@@ -460,7 +476,7 @@ describe("two tabs", () => {
 
     a.getState().addToPantry(["egg"]);
 
-    expect(await second.stored()).toBe(v6({ pantry: ["milk", "egg"], saved: ["r1"] }));
+    expect(await second.stored()).toBe(v7({ pantry: ["milk", "egg"], saved: ["r1"] }));
   });
 });
 

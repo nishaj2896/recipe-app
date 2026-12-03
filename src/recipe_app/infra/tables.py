@@ -67,6 +67,11 @@ from recipe_app.domain.units import Unit
 # The per-serving grams on recipes (ADR-0020 rule 5), in NutritionFacts order.
 NUTRIENT_GRAMS = ("protein_g", "carbs_g", "fat_g", "fibre_g", "sugar_g")
 
+NUTRITION_BADGES_ONE_EACH = (
+    "NOT nutrition_badges @> ARRAY['high-protein', 'source-of-protein']::text[]"
+    " AND NOT nutrition_badges @> ARRAY['high-fibre', 'source-of-fibre']::text[]"
+)
+
 # Every constraint gets a predictable name, so a later migration can drop it by name.
 metadata = MetaData(
     naming_convention={
@@ -261,6 +266,8 @@ recipes = Table(
     CheckConstraint(
         _subset_of("nutrition_badges", Badge, 2), name="nutrition_badges_known"
     ),
+    # At most one protein badge and one fibre badge (ADR-0020 rule 6).
+    CheckConstraint(NUTRITION_BADGES_ONE_EACH, name="nutrition_badges_one_each"),
     _name_not_blank(),
     # The search's other way in: the few recipes any pantry can cook, in the
     # tier's order, so a page stops after `limit` rows instead of sorting.

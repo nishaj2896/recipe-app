@@ -6,6 +6,7 @@ import { useCatalog, useRecipe, useStaples } from "../api/queries";
 import { DishPhoto } from "../art/DishPhoto";
 import { DishArt, IngredientArt } from "../art/IngredientArt";
 import { DIETS } from "../deck/diets";
+import { NutritionPanel } from "../nutrition/NutritionPanel";
 import { type Breaks, breaks, type FoodRules, keepsRules } from "../rules/check";
 import { ALLERGENS, COURSES, DIET_CHOICES, dietChoice } from "../rules/labels";
 import { type Allergen, useDevice } from "../store/device";
@@ -199,6 +200,10 @@ export function RecipeDetail({
           {formatWait(detail.plan_ahead.wait_minutes)} hands-off, not counted in the times
           above.
         </p>
+      )}
+
+      {detail.nutrition && (
+        <NutritionPanel nutrition={detail.nutrition} Title={GroupTitle} />
       )}
 
       {serves !== null && shownServings !== null && (
