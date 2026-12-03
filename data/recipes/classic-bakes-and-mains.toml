@@ -1,0 +1,1632 @@
+# Classic bakes and mains (data/recipes, ADR-0008 rules 2 and 3).
+#
+# Recipe ids are published: never change or reuse one. Prep and cook time count
+# hands-on work only; waiting such as soaking, fermenting, marinating, resting,
+# chilling or freezing is left out (ADR-0003 rule 10). Steps never state an
+# amount; the screen scales the ingredient amounts and the steps don't.
+
+[[recipe]]
+id = "01a23b82-982a-7e99-a1cf-d3ef7ff198f9"
+name = "Snickerdoodles"
+serves = 9
+prep_minutes = 20
+cook_minutes = 20
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+ingredients = [
+  { id = "butter", amount = 8, unit = "tbsp" },
+  { id = "sugar", amount = 180, unit = "g" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "vanilla-extract", amount = 0.5, unit = "tsp" },
+  { id = "all-purpose-flour", amount = 170, unit = "g" },
+  { id = "cream-of-tartar", amount = 1, unit = "tsp" },
+  { id = "baking-soda", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "ground-cinnamon", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Leave the butter at room temperature until a finger leaves a clear dent without sinking in.",
+  "Tip about one seventh of the sugar into a shallow dish and stir in the ground cinnamon. Set aside for rolling.",
+  "Beat the soft butter with the rest of the sugar for 3 minutes, until pale and fluffy.",
+  "Beat in the egg and vanilla extract until smooth.",
+  "Whisk the all-purpose flour, cream of tartar, baking soda and salt together in another bowl.",
+  "Fold the flour mixture into the butter mixture until no dry flour remains. The dough will be soft.",
+  "Cover and chill the dough for 30 minutes, until firm enough to roll.",
+  "Heat the oven to 190°C and line two baking trays with baking parchment.",
+  "Roll the dough into balls about 3 cm wide, coat each in the spiced sugar and set them 5 cm apart on the trays.",
+  "Bake one tray at a time for 9 to 10 minutes, until the edges are set and the tops are puffed, cracked and still pale.",
+  "Leave on the tray for 5 minutes, then move to a rack. They firm up as they cool.",
+]
+
+[[recipe]]
+id = "01a23b82-982b-7097-b725-75fd463152df"
+name = "Peanut Butter Cookies"
+serves = 9
+prep_minutes = 15
+cook_minutes = 12
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+ingredients = [
+  { id = "peanut-butter", amount = 250, unit = "g" },
+  { id = "sugar", amount = 100, unit = "g" },
+  { id = "brown-sugar", amount = 100, unit = "g" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "baking-soda", amount = 0.5, unit = "tsp" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Heat the oven to 175°C and line two baking trays with baking parchment.",
+  "Stir the peanut butter, sugar and brown sugar together in a bowl until smooth and evenly mixed.",
+  "Beat in the egg and vanilla extract until glossy.",
+  "Stir in the baking soda and salt until the dough is thick and uniform.",
+  "Roll the dough into balls about 3 cm wide and set them 5 cm apart on the trays.",
+  "Press each ball twice with the back of a fork, once in each direction, to flatten it to about 1.5 cm thick.",
+  "Bake for 10 to 12 minutes, until the edges are golden and the centres look set but still soft.",
+  "Leave the cookies on the tray for 10 minutes; they are fragile while hot. Move to a rack to finish cooling.",
+]
+
+[[recipe]]
+id = "01a23b82-982d-7ebc-81ed-cf110a1f7ce7"
+name = "Sugar Cookies"
+serves = 12
+prep_minutes = 30
+cook_minutes = 10
+plan_ahead = { wait_minutes = 60, note = "chill the dough" }
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet"]
+ingredients = [
+  { id = "butter", amount = 230, unit = "g" },
+  { id = "sugar", amount = 200, unit = "g" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "vanilla-extract", amount = 2, unit = "tsp" },
+  { id = "all-purpose-flour", amount = 380, unit = "g" },
+  { id = "baking-powder", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Leave the butter at room temperature until a finger leaves a clear dent without sinking in.",
+  "Beat the soft butter with the sugar for 3 minutes, until pale and fluffy.",
+  "Beat in the egg and vanilla extract until smooth.",
+  "Whisk the all-purpose flour, baking powder and salt together, then mix them into the butter mixture until a soft dough forms.",
+  "Divide the dough in two, flatten each piece into a disc and wrap it. Chill for at least 1 hour, until firm.",
+  "Heat the oven to 175°C and line two baking trays with baking parchment.",
+  "Roll one disc between two sheets of baking parchment to 6 mm thick.",
+  "Cut out shapes and set them 3 cm apart on the trays. Re-roll the scraps once, then repeat with the second disc.",
+  "Bake for 8 to 10 minutes, until the edges are just turning light golden.",
+  "Leave on the tray for 5 minutes, then move to a rack and cool completely before decorating.",
+]
+
+[[recipe]]
+id = "01a23b82-982e-752a-8f09-bd17213760d9"
+name = "Red Velvet Cake"
+serves = 12
+prep_minutes = 45
+cook_minutes = 32
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "creamy"]
+ingredients = [
+  { id = "all-purpose-flour", amount = 300, unit = "g" },
+  { id = "sugar", amount = 300, unit = "g" },
+  { id = "cocoa-powder", amount = 1, unit = "tbsp" },
+  { id = "baking-soda", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 240, unit = "ml" },
+  { id = "buttermilk", amount = 240, unit = "ml" },
+  { id = "egg", amount = 2, unit = "large" },
+  { id = "liquid-food-colouring", amount = 2, unit = "tbsp" },
+  { id = "vanilla-extract", amount = 2, unit = "tsp" },
+  { id = "white-vinegar", amount = 1, unit = "tsp" },
+  { id = "cream-cheese", amount = 450, unit = "g" },
+  { id = "butter", amount = 8, unit = "tbsp" },
+  { id = "icing-sugar", amount = 360, unit = "g" },
+]
+steps = [
+  "Leave the butter and cream cheese at room temperature until soft.",
+  "Heat the oven to 175°C. Line the bases of two 20 cm round cake tins with baking parchment and brush the sides with a little of the oil.",
+  "Whisk the all-purpose flour, sugar, cocoa powder, baking soda and salt together in a large bowl.",
+  "In a second bowl, whisk the rest of the oil with the buttermilk, eggs, liquid food colouring and half the vanilla extract until smooth and evenly red.",
+  "Pour the wet mixture into the dry and whisk until just smooth. Stir in the white vinegar last.",
+  "Divide the batter between the tins. Bake for 28 to 32 minutes, until a skewer pushed into the centre comes out clean.",
+  "Cool in the tins for 10 minutes, then turn out onto a rack and cool completely.",
+  "For the frosting, beat the soft butter until smooth, then beat in the cream cheese just until combined.",
+  "Sift in the icing sugar, add the rest of the vanilla extract and beat until smooth and spreadable. Don't overbeat or it turns runny.",
+  "Spread a third of the frosting over one cake layer and set the second layer on top.",
+  "Cover the top and sides with the rest of the frosting. Keep chilled and serve at cool room temperature.",
+]
+
+[[recipe]]
+id = "01a23b82-982f-7c1e-8ed9-a0946c92d191"
+name = "Pound Cake"
+serves = 10
+prep_minutes = 20
+cook_minutes = 65
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+ingredients = [
+  { id = "butter", amount = 230, unit = "g" },
+  { id = "sugar", amount = 230, unit = "g" },
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "all-purpose-flour", amount = 230, unit = "g" },
+  { id = "baking-powder", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "milk", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Leave most of the butter at room temperature until a finger leaves a clear dent.",
+  "Heat the oven to 160°C. Grease a 23 by 13 cm loaf tin with a little of the butter and line the base with baking parchment.",
+  "Beat the soft butter with the sugar for 5 minutes, until very pale and fluffy. This puts the air into the cake.",
+  "Beat in the eggs one at a time, mixing well after each. If the mixture looks curdled, add a spoonful of the flour and keep beating.",
+  "Beat in the vanilla extract.",
+  "Whisk the all-purpose flour, baking powder and salt together.",
+  "Fold the flour mixture into the batter in two batches with the milk, stopping as soon as no dry flour shows.",
+  "Spoon the batter into the tin and level the top.",
+  "Bake for 60 to 70 minutes, until the top is deep golden with a long crack and a skewer pushed into the centre comes out clean.",
+  "Cool in the tin for 15 minutes, then turn out onto a rack and cool completely before slicing.",
+]
+
+[[recipe]]
+id = "01a23b82-9830-7435-9698-3ee990c2370a"
+name = "Victoria Sponge Cake"
+serves = 8
+prep_minutes = 30
+cook_minutes = 25
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "light"]
+also_known_as = ["victoria sandwich"]
+ingredients = [
+  { id = "butter", amount = 230, unit = "g" },
+  { id = "sugar", amount = 230, unit = "g" },
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "self-raising-flour", amount = 230, unit = "g" },
+  { id = "baking-powder", amount = 1, unit = "tsp" },
+  { id = "milk", amount = 2, unit = "tbsp" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "jam", amount = 120, unit = "g" },
+  { id = "whipping-cream", amount = 240, unit = "ml" },
+  { id = "icing-sugar", amount = 3, unit = "tbsp" },
+]
+steps = [
+  "Leave most of the butter at room temperature until a finger leaves a clear dent.",
+  "Heat the oven to 180°C. Grease two 18 cm sandwich tins with a little of the butter and line the bases with baking parchment.",
+  "Beat the soft butter with the sugar for 4 minutes, until very pale and fluffy.",
+  "Beat in the eggs one at a time. If the mixture starts to curdle, add a spoonful of the self-raising flour and keep beating.",
+  "Sift in the self-raising flour and baking powder, add the milk and half the vanilla extract, and fold gently until smooth. Don't overmix.",
+  "Divide the batter between the tins and level the tops.",
+  "Bake for 22 to 25 minutes, until golden and the tops spring back when pressed lightly.",
+  "Cool in the tins for 5 minutes, then turn out onto a rack and cool completely.",
+  "Whip the whipping cream with half the icing sugar and the rest of the vanilla extract until it holds soft peaks.",
+  "Spread the jam over one sponge, cover with the whipped mixture and set the second sponge on top.",
+  "Dust with the rest of the icing sugar and serve the same day.",
+]
+
+[[recipe]]
+id = "01a23b82-9831-7b2f-95c5-8c315f1283ca"
+name = "Key Lime Pie"
+serves = 8
+prep_minutes = 25
+cook_minutes = 35
+plan_ahead = { wait_minutes = 180, note = "chill for 3 hours" }
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["tangy", "creamy"]
+ingredients = [
+  { id = "graham-crackers", amount = 150, unit = "g" },
+  { id = "butter", amount = 6, unit = "tbsp" },
+  { id = "sugar", amount = 2, unit = "tbsp" },
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "condensed-milk", amount = 1, unit = "can" },
+  { id = "lime", amount = 8, unit = "small" },
+  { id = "whipping-cream", amount = 240, unit = "ml" },
+  { id = "icing-sugar", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Heat the oven to 175°C.",
+  "Crush the graham crackers to fine crumbs in a food processor, or in a sealed bag with a rolling pin.",
+  "Melt the butter and mix it with the crumbs and sugar until the mixture clumps when squeezed.",
+  "Press the crumbs firmly over the base and up the sides of a 23 cm pie dish.",
+  "Bake the crust for 10 minutes, until lightly golden and fragrant. Leave the oven on.",
+  "Separate the eggs and keep the whites for another use.",
+  "Grate the zest from about a third of the limes, then squeeze all the limes for their juice.",
+  "Whisk the egg yolks with the zest for 2 minutes, until thick and pale.",
+  "Whisk in the condensed milk, then the lime juice, until smooth.",
+  "Pour the filling into the warm crust. Bake for 15 minutes, until the edges are set and the centre trembles slightly like set jelly.",
+  "Cool for 30 minutes, then chill for at least 3 hours, until fully set.",
+  "Whip the whipping cream with the icing sugar to soft peaks, spread it over the top and serve cold.",
+]
+
+[[recipe]]
+id = "01a23b82-9832-7114-a7b7-857e0e9ffa76"
+name = "Lemon Bars"
+serves = 12
+prep_minutes = 25
+cook_minutes = 45
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["tangy", "sweet"]
+ingredients = [
+  { id = "butter", amount = 8, unit = "tbsp" },
+  { id = "all-purpose-flour", amount = 180, unit = "g" },
+  { id = "icing-sugar", amount = 80, unit = "g" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "sugar", amount = 200, unit = "g" },
+  { id = "lemon", amount = 3, unit = "medium" },
+]
+steps = [
+  "Heat the oven to 175°C. Line a 20 cm square tin with baking parchment, leaving some hanging over two sides to lift the bars out later.",
+  "Melt the butter.",
+  "Stir most of the icing sugar, the salt and all but one sixth of the all-purpose flour into the butter until a crumbly dough forms.",
+  "Press the dough firmly and evenly into the tin.",
+  "Bake for 18 to 20 minutes, until pale golden at the edges.",
+  "Meanwhile, grate the zest from two thirds of the lemons, then squeeze all the lemons for their juice.",
+  "Whisk the eggs with the sugar, then whisk in the lemon zest, the juice and the rest of the flour until smooth.",
+  "Pour the filling over the hot crust. Bake for 20 to 25 minutes, until set and it no longer wobbles when the tin is nudged.",
+  "Cool completely in the tin, then chill until firm.",
+  "Lift out, cut into squares and dust with the rest of the icing sugar.",
+]
+
+[[recipe]]
+id = "01a23b82-9833-77f8-84a4-2badf5304963"
+name = "Pecan Pie"
+serves = 8
+prep_minutes = 25
+cook_minutes = 60
+plan_ahead = { wait_minutes = 120, note = "cool for 2 hours" }
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+ingredients = [
+  { id = "shortcrust-pastry", amount = 300, unit = "g" },
+  { id = "pecans", amount = 200, unit = "g" },
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "golden-syrup", amount = 240, unit = "ml" },
+  { id = "brown-sugar", amount = 100, unit = "g" },
+  { id = "butter", amount = 4, unit = "tbsp" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Heat the oven to 190°C.",
+  "Roll out the shortcrust pastry and line a 23 cm pie dish. Trim the edge and prick the base all over with a fork.",
+  "Line the pastry with baking parchment and fill with baking beans. Bake for 15 minutes.",
+  "Remove the parchment and beans and bake for 5 minutes more, until pale golden. Lower the oven to 175°C.",
+  "Melt the butter and let it cool for 5 minutes.",
+  "Whisk the eggs, golden syrup, brown sugar, vanilla extract and salt together, then whisk in the butter.",
+  "Spread the pecans over the pastry base and pour the filling over them. The nuts will rise to the top.",
+  "Bake for 40 to 50 minutes, until the edges are puffed and set and the centre wobbles only slightly when nudged. Cover the crust edge with foil if it browns too fast.",
+  "Cool for at least 2 hours so the filling sets fully before slicing.",
+]
+
+[[recipe]]
+id = "01a23b82-9834-7696-af98-7aed43bf8e54"
+name = "Apple Crumble"
+serves = 6
+prep_minutes = 25
+cook_minutes = 45
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+also_known_as = ["apple crisp"]
+ingredients = [
+  { id = "apple", amount = 5, unit = "medium" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "sugar", amount = 3, unit = "tbsp" },
+  { id = "ground-cinnamon", amount = 1, unit = "tsp" },
+  { id = "all-purpose-flour", amount = 150, unit = "g" },
+  { id = "butter", amount = 100, unit = "g" },
+  { id = "brown-sugar", amount = 100, unit = "g" },
+  { id = "rolled-oats", amount = 50, unit = "g" },
+]
+steps = [
+  "Heat the oven to 180°C.",
+  "Peel and core the apples and cut them into 2 cm chunks.",
+  "Toss the apples with the juice of the lemon, the sugar and half the ground cinnamon. Spread them in a 1.5 litre baking dish.",
+  "Cut the cold butter into cubes.",
+  "Rub the butter into the all-purpose flour with your fingertips until it looks like rough crumbs with some pea-sized lumps.",
+  "Stir in the brown sugar, rolled oats and the rest of the ground cinnamon.",
+  "Scatter the topping evenly over the apples without pressing it down.",
+  "Bake for 40 to 45 minutes, until the topping is deep golden and the fruit juices bubble up at the edges.",
+  "Rest for 10 minutes before serving warm.",
+]
+
+[[recipe]]
+id = "01a23b82-9835-7569-aea5-ecbb76a8529a"
+name = "Peach Cobbler"
+serves = 8
+prep_minutes = 25
+cook_minutes = 50
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+ingredients = [
+  { id = "peach", amount = 6, unit = "medium" },
+  { id = "sugar", amount = 200, unit = "g" },
+  { id = "ground-cinnamon", amount = 1, unit = "tsp" },
+  { id = "butter", amount = 8, unit = "tbsp" },
+  { id = "all-purpose-flour", amount = 1, unit = "cup" },
+  { id = "baking-powder", amount = 1, unit = "tbsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "milk", amount = 1, unit = "cup" },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "Heat the oven to 175°C.",
+  "Bring the water to the boil, dip the peaches in it for 30 seconds and slip the skins off.",
+  "Cut the peaches into 2 cm slices.",
+  "Toss the peaches with a third of the sugar and the ground cinnamon and leave them while you make the batter.",
+  "Put the butter in a 23 by 33 cm baking dish and set it in the oven for 5 minutes, until melted and sizzling.",
+  "Whisk the all-purpose flour, the rest of the sugar, the baking powder and salt together. Whisk in the milk until just smooth.",
+  "Pour the batter evenly over the melted butter without stirring.",
+  "Spoon the peaches and their juice over the batter.",
+  "Bake for 40 to 45 minutes, until the batter has risen around the fruit and is golden brown and bubbling at the edges.",
+  "Cool for 10 minutes before serving.",
+]
+
+[[recipe]]
+id = "01a23b82-9836-75e4-8b7e-5884acc56410"
+name = "Pavlova"
+serves = 8
+prep_minutes = 30
+cook_minutes = 75
+plan_ahead = { wait_minutes = 60, note = "cool in the switched-off oven" }
+cuisine = "european"
+courses = ["desserts"]
+moods = ["sweet", "light"]
+ingredients = [
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "sugar", amount = 220, unit = "g" },
+  { id = "cornflour", amount = 2, unit = "tsp" },
+  { id = "white-vinegar", amount = 1, unit = "tsp" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "whipping-cream", amount = 300, unit = "ml" },
+  { id = "strawberries", amount = 300, unit = "g" },
+  { id = "passion-fruit", amount = 2, unit = "piece" },
+]
+steps = [
+  "Heat the oven to 120°C. Draw a 20 cm circle on a sheet of baking parchment, turn it over and lay it on a baking tray.",
+  "Separate the eggs, making sure no yolk gets into the whites. Keep the yolks for another use.",
+  "Whisk the whites in a clean, dry bowl until they hold soft peaks.",
+  "Add the sugar one spoonful at a time, whisking well after each, for about 8 minutes, until the meringue is stiff and glossy and feels smooth, not gritty, between your fingers.",
+  "Sift the cornflour over the meringue, add the white vinegar and vanilla extract and fold in gently.",
+  "Pile the meringue onto the circle and shape it into a round with a slight dip in the middle.",
+  "Bake for 70 to 75 minutes, until the outside is crisp and pale ivory.",
+  "Switch off the oven, keep the door shut and let the pavlova cool inside for at least 1 hour.",
+  "Slice the strawberries and scoop the pulp from the passion fruit.",
+  "Whip the whipping cream to soft peaks. Just before serving, pile it into the dip and top with the strawberries and passion fruit.",
+]
+
+[[recipe]]
+id = "01a23b82-9837-70a4-9555-64ddcab7959e"
+name = "Eton Mess"
+serves = 6
+prep_minutes = 20
+cook_minutes = 90
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "light"]
+ingredients = [
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "sugar", amount = 170, unit = "g" },
+  { id = "whipping-cream", amount = 300, unit = "ml" },
+  { id = "strawberries", amount = 400, unit = "g" },
+  { id = "icing-sugar", amount = 2, unit = "tbsp" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Heat the oven to 120°C and line a baking tray with baking parchment.",
+  "Separate the eggs and keep the yolks for another use. Whisk the whites in a clean, dry bowl until they hold stiff peaks.",
+  "Add the sugar one spoonful at a time, whisking for about 8 minutes, until the meringue is thick and glossy and feels smooth, not gritty, between your fingers.",
+  "Spoon the meringue in rough mounds onto the tray.",
+  "Bake for 75 to 90 minutes, until the meringues are crisp and lift off the paper cleanly. Cool completely.",
+  "Hull the strawberries and cut most of them into pieces.",
+  "Crush the rest of the strawberries with a fork and the icing sugar to make a rough sauce.",
+  "Whip the whipping cream with the vanilla extract to soft peaks.",
+  "Break the meringues into chunks and fold them gently through the whipped mixture with the strawberry pieces.",
+  "Swirl in the sauce and serve straight away, before the meringue softens.",
+]
+
+[[recipe]]
+id = "01a23b82-9838-73fa-b941-1d5e56c9f9e7"
+name = "Chocolate Lava Cake"
+serves = 4
+prep_minutes = 20
+cook_minutes = 12
+cuisine = "french"
+courses = ["desserts"]
+moods = ["sweet", "creamy"]
+also_known_as = ["molten chocolate cake"]
+ingredients = [
+  { id = "dark-chocolate", amount = 120, unit = "g" },
+  { id = "butter", amount = 100, unit = "g" },
+  { id = "icing-sugar", amount = 100, unit = "g" },
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "all-purpose-flour", amount = 40, unit = "g" },
+  { id = "cocoa-powder", amount = 1, unit = "tbsp" },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "Heat the oven to 220°C.",
+  "Brush four ramekins generously with a little of the butter, dust them with the cocoa powder and tap out the extra. Set them on a baking tray.",
+  "Bring a little of the water to a bare simmer in a pan. Break the dark chocolate into a heatproof bowl with the rest of the butter.",
+  "Set the bowl over the pan and stir until the chocolate and butter melt together smoothly. Take off the heat and cool for 5 minutes.",
+  "Whisk the eggs with the icing sugar for 3 minutes, until pale and slightly thick.",
+  "Fold in the melted chocolate until smooth.",
+  "Sift in the all-purpose flour and fold until just combined.",
+  "Divide the batter between the ramekins. Bake for 10 to 12 minutes, until the sides are set and the centre still looks soft and jiggles slightly.",
+  "Rest for 1 minute, run a knife around the edge and turn each cake out onto a plate. Serve straight away.",
+]
+
+[[recipe]]
+id = "01a23b82-9839-7449-a151-e286302701c5"
+name = "Bread and Butter Pudding"
+serves = 6
+prep_minutes = 20
+cook_minutes = 40
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+ingredients = [
+  { id = "white-bread", amount = 8, unit = "slice" },
+  { id = "butter", amount = 4, unit = "tbsp" },
+  { id = "raisins", amount = 60, unit = "g" },
+  { id = "milk", amount = 400, unit = "ml" },
+  { id = "whipping-cream", amount = 200, unit = "ml" },
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "sugar", amount = 100, unit = "g" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "nutmeg", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Heat the oven to 160°C. Grease a 1.5 litre baking dish with a little of the butter.",
+  "Spread the rest of the butter thinly over the white bread and cut each slice into triangles.",
+  "Layer the bread in the dish, buttered side up, scattering the raisins between the layers.",
+  "Whisk the eggs with most of the sugar until smooth.",
+  "Whisk in the milk, whipping cream and vanilla extract.",
+  "Pour the egg mixture over the bread and press it down gently. Leave for 15 minutes so the bread soaks it up.",
+  "Sprinkle the nutmeg and the rest of the sugar over the top.",
+  "Bake for 35 to 40 minutes, until just set with a slight wobble in the middle and crisp and golden on top.",
+  "Rest for 10 minutes before serving warm.",
+]
+
+[[recipe]]
+id = "01a23b82-983a-74bb-88a8-9fdc996f52ac"
+name = "Rice Pudding"
+serves = 4
+prep_minutes = 5
+cook_minutes = 50
+cuisine = "american-british"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+also_known_as = ["creamy rice pudding"]
+ingredients = [
+  { id = "rice", amount = 100, unit = "g" },
+  { id = "milk", amount = 1, unit = "l" },
+  { id = "sugar", amount = 50, unit = "g" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "butter", amount = 1, unit = "tbsp" },
+  { id = "nutmeg", amount = 0.25, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "Rinse the rice in a sieve under cold running water until the water runs almost clear.",
+  "Put the milk, sugar, salt and rice in a heavy-based pan over medium heat.",
+  "Bring to a gentle simmer, stirring so nothing sticks to the base.",
+  "Lower the heat so the milk barely bubbles. Cook for 40 to 45 minutes, stirring every few minutes, until the rice is very soft and the mixture is creamy, like loose porridge.",
+  "Stir in the vanilla extract and butter.",
+  "Take off the heat and leave for 5 minutes; it thickens as it stands.",
+  "Taste, add a little more sugar if you like, and serve warm, dusted with the nutmeg.",
+]
+
+[[recipe]]
+id = "01a23b82-983b-795d-b3cf-5382e3c65391"
+name = "Madeleines"
+serves = 8
+prep_minutes = 20
+cook_minutes = 12
+plan_ahead = { wait_minutes = 60, note = "chill the batter" }
+cuisine = "french"
+courses = ["desserts"]
+moods = ["sweet", "light"]
+ingredients = [
+  { id = "butter", amount = 8, unit = "tbsp" },
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "sugar", amount = 150, unit = "g" },
+  { id = "all-purpose-flour", amount = 1, unit = "cup" },
+  { id = "baking-powder", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Melt the butter and let it cool until just warm.",
+  "Brush a 12-hole madeleine tin with a little of the butter, dust with a little of the all-purpose flour and tap out the extra.",
+  "Whisk the eggs and sugar for 4 minutes, until pale, thick and doubled in volume.",
+  "Grate in the zest of the lemon and add the vanilla extract.",
+  "Sift in the rest of the flour, the baking powder and the salt and fold gently until almost combined.",
+  "Fold in the cooled butter until the batter is smooth.",
+  "Cover and chill for at least 1 hour. Cold batter gives the cakes their hump.",
+  "Heat the oven to 190°C. Spoon the cold batter into the tin, filling each hole about three quarters full without spreading it.",
+  "Bake for 10 to 12 minutes, until golden at the edges with a raised hump in the middle.",
+  "Turn out at once onto a rack and serve warm.",
+]
+
+[[recipe]]
+id = "01a23b82-983c-7415-879a-aa23ecd43110"
+name = "Zucchini Bread"
+serves = 10
+prep_minutes = 20
+cook_minutes = 60
+cuisine = "american-british"
+courses = ["breakfast", "desserts"]
+moods = ["sweet", "comforting"]
+also_known_as = ["courgette bread"]
+ingredients = [
+  { id = "zucchini", amount = 300, unit = "g" },
+  { id = "all-purpose-flour", amount = 250, unit = "g" },
+  { id = "sugar", amount = 200, unit = "g" },
+  { id = "oil", amount = 120, unit = "ml" },
+  { id = "egg", amount = 2, unit = "large" },
+  { id = "vanilla-extract", amount = 2, unit = "tsp" },
+  { id = "baking-soda", amount = 1, unit = "tsp" },
+  { id = "baking-powder", amount = 0.5, unit = "tsp" },
+  { id = "ground-cinnamon", amount = 1.5, unit = "tsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "walnuts", amount = 80, unit = "g" },
+]
+steps = [
+  "Heat the oven to 175°C. Grease a 23 by 13 cm loaf tin with a little of the oil and line the base with baking parchment.",
+  "Grate the zucchini on the coarse side of a box grater.",
+  "Press the zucchini gently in a clean tea towel to remove only the loosest liquid; the bread needs some of its moisture.",
+  "Roughly chop the walnuts.",
+  "Whisk the eggs, sugar, the rest of the oil and the vanilla extract together until smooth. Stir in the zucchini.",
+  "In another bowl, whisk the all-purpose flour, baking soda, baking powder, ground cinnamon and salt.",
+  "Fold the dry mixture into the wet until just combined, then fold in the walnuts.",
+  "Scrape into the tin and bake for 55 to 60 minutes, until a skewer pushed into the centre comes out clean.",
+  "Cool in the tin for 15 minutes, then turn out onto a rack and cool completely before slicing.",
+]
+
+[[recipe]]
+id = "01a23b82-983d-7c49-9871-1bd1087492e8"
+name = "Irish Soda Bread"
+serves = 8
+prep_minutes = 10
+cook_minutes = 40
+cuisine = "european"
+courses = ["breakfast", "rice-breads"]
+moods = ["comforting"]
+also_known_as = ["soda bread"]
+pairs_with = ["01a18c1a-e262-7e5c-b443-f2989481b98a", "01a23c26-cf79-7282-8a07-17f3b0d6a5a3", "01a23c26-cf77-7eb0-85dc-91875e3c45e3", "01a18c22-48a9-7d28-bc67-5de769d392c2"]  # Potato Leek Soup, Beef and Barley Soup, Scotch Broth, Mushroom Soup
+ingredients = [
+  { id = "all-purpose-flour", amount = 450, unit = "g" },
+  { id = "baking-soda", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "buttermilk", amount = 400, unit = "ml" },
+]
+steps = [
+  "Heat the oven to 220°C and dust a baking tray lightly with some of the all-purpose flour.",
+  "Sift the rest of the flour, the baking soda and salt into a large bowl and mix well.",
+  "Make a well in the middle and pour in most of the buttermilk.",
+  "Mix quickly with one hand in a loose circular motion, adding the rest of the buttermilk only if the dough is dry. It should be soft and sticky but not wet.",
+  "Turn the dough onto a floured surface and knead for just 30 seconds, until it comes together. Overworking makes it tough.",
+  "Shape into a round about 4 cm high and set it on the tray.",
+  "Cut a deep cross into the top, going about two thirds of the way through.",
+  "Bake for 15 minutes, then lower the oven to 200°C and bake for 20 to 25 minutes more, until deep golden and hollow-sounding when tapped underneath.",
+  "Cool on a rack for at least 20 minutes before slicing.",
+]
+
+[[recipe]]
+id = "01a23b82-983e-7d85-afa9-a73900609f21"
+name = "Soft Pretzels"
+serves = 8
+prep_minutes = 40
+cook_minutes = 30
+plan_ahead = { wait_minutes = 60, note = "let the dough rise" }
+cuisine = "european"
+courses = ["snacks-starters"]
+moods = ["savoury", "comforting"]
+pairs_with = ["01a15175-3c28-7e20-acbd-34fc9479bf29", "01a23c29-6178-76f7-b696-be46679aaa96", "01a18c1a-e262-7e5c-b443-f2989481b98a"]  # Tomato Soup, Spinach Artichoke Dip, Potato Leek Soup
+ingredients = [
+  { id = "bread-flour", amount = 500, unit = "g" },
+  { id = "active-dry-yeast", amount = 2, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tbsp" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "water", amount = 300, unit = "ml" },
+  { id = "butter", amount = 2, unit = "tbsp" },
+  { id = "baking-soda", amount = 4, unit = "tbsp" },
+]
+steps = [
+  "Warm a little of the water until it feels comfortably warm on your wrist. Stir in the active dry yeast and sugar and leave for 5 minutes, until foamy.",
+  "Melt the butter.",
+  "Mix the bread flour and most of the salt in a large bowl. Add the yeast mixture, the butter and enough of the rest of the water to make a rough, firm dough.",
+  "Knead on a lightly floured surface for 8 minutes, until smooth and elastic.",
+  "Put the dough in an oiled bowl, cover and leave to rise for about 1 hour, until doubled.",
+  "Heat the oven to 220°C and line two baking trays with baking parchment.",
+  "Divide the dough into pieces about the size of a small fist.",
+  "Roll each piece into a rope about 50 cm long. Form a U shape, cross the ends twice and press them onto the base of the U to make a pretzel shape.",
+  "Fill a wide, deep pan with plenty of water and bring it to a gentle boil. Carefully stir in the baking soda; it will foam.",
+  "Lower in the pretzels two at a time and simmer for 30 seconds a side. Lift out with a slotted spatula onto the trays.",
+  "Sprinkle with the rest of the salt and bake for 12 to 15 minutes, until deep mahogany brown.",
+  "Cool for 5 minutes and serve warm.",
+]
+
+[[recipe]]
+id = "01a23b82-983f-7d97-9a60-b52984410493"
+name = "Challah"
+serves = 10
+prep_minutes = 40
+cook_minutes = 35
+plan_ahead = { wait_minutes = 120, note = "let the dough rise twice" }
+cuisine = "european"
+courses = ["rice-breads", "breakfast"]
+moods = ["sweet", "comforting"]
+pairs_with = ["01a18c1e-2c3e-7307-b37a-a3756c335821", "01a15175-3c2d-7620-b329-81eec06563fc", "01a18c22-48a7-7e7c-8eb5-069a3ed8724b"]  # Chicken Noodle Soup, Shakshuka, Roasted Pumpkin Soup
+ingredients = [
+  { id = "bread-flour", amount = 500, unit = "g" },
+  { id = "active-dry-yeast", amount = 2, unit = "tsp" },
+  { id = "honey", amount = 3, unit = "tbsp" },
+  { id = "water", amount = 180, unit = "ml" },
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "oil", amount = 60, unit = "ml" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "poppy-seeds", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Warm the water until it feels comfortably warm on your wrist. Stir in the active dry yeast and half the honey and leave for 5 minutes, until foamy.",
+  "Mix the bread flour and salt in a large bowl.",
+  "Add the yeast mixture, the rest of the honey, the oil and all but one of the eggs. Stir to a shaggy dough.",
+  "Knead on a lightly floured surface for 10 minutes, until smooth, elastic and slightly tacky.",
+  "Put the dough in an oiled bowl, cover and leave to rise for about 1 hour, until doubled.",
+  "Divide the dough into three equal pieces and roll each into a rope about 40 cm long.",
+  "Braid the ropes, pinch the ends together and tuck them under.",
+  "Set the loaf on a lined baking tray, cover and leave to rise for about 45 minutes, until puffy. Heat the oven to 180°C.",
+  "Beat the last egg and brush it over the loaf, then sprinkle with the poppy seeds.",
+  "Bake for 30 to 35 minutes, until deep golden and hollow-sounding when tapped underneath.",
+  "Cool completely on a rack before slicing.",
+]
+
+[[recipe]]
+id = "01a23b82-9840-7f73-b29d-60d253b4b40a"
+name = "Garlic Bread"
+serves = 6
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "american-british"
+courses = ["sides", "snacks-starters"]
+moods = ["savoury", "comforting"]
+pairs_with = ["01a18bbd-3cd2-7037-a970-caa33cd9c967", "01a18bbd-3ce2-7a5b-b957-059ee79f0139", "01a15175-3c21-75ea-9433-d3744b9ac581", "01a15175-3c28-7e20-acbd-34fc9479bf29"]  # Spaghetti Bolognese, Lasagne, Penne Arrabbiata, Tomato Soup
+ingredients = [
+  { id = "baguette", amount = 1, unit = "piece" },
+  { id = "butter", amount = 8, unit = "tbsp" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Leave the butter at room temperature until a finger leaves a clear dent in it.",
+  "Heat the oven to 200°C.",
+  "Peel and crush the garlic. Finely chop the parsley.",
+  "Mash the garlic and parsley into the soft butter with the salt until evenly mixed.",
+  "Make deep diagonal cuts along the baguette, stopping just short of the bottom crust.",
+  "Spread the garlic butter generously between the slices.",
+  "Wrap loosely in foil and bake for 10 minutes, until the butter has melted into the bread.",
+  "Open the foil and bake for 5 minutes more, until the crust is crisp and golden. Serve hot.",
+]
+
+[[recipe]]
+id = "01a23b82-9841-7497-a7e6-af3bc46f4d4f"
+name = "Welsh Rarebit"
+serves = 4
+prep_minutes = 10
+cook_minutes = 10
+cuisine = "american-british"
+courses = ["snacks-starters"]
+moods = ["savoury", "comforting"]
+also_known_as = ["welsh rabbit"]
+pairs_with = ["01a15175-3c28-7e20-acbd-34fc9479bf29", "01a18c1e-2c49-7734-b225-6ad66cd5966a"]  # Tomato Soup, Coleslaw
+ingredients = [
+  { id = "white-bread", amount = 4, unit = "slice" },
+  { id = "butter", amount = 2, unit = "tbsp" },
+  { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
+  { id = "beer", amount = 80, unit = "ml" },
+  { id = "cheddar", amount = 200, unit = "g" },
+  { id = "mustard-powder", amount = 1, unit = "tsp" },
+  { id = "worcestershire-sauce", amount = 1, unit = "tbsp" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "black-pepper", to_taste = true },
+]
+steps = [
+  "Heat the grill to high. Grate the cheddar.",
+  "Toast the white bread lightly on both sides and set the slices on a baking tray.",
+  "Melt the butter in a small pan over low heat. Stir in the all-purpose flour and cook for 1 minute, stirring, to make a paste.",
+  "Stir in the beer a little at a time, then cook for 2 minutes, until smooth and thick.",
+  "Take the pan off the heat. Stir in the cheddar, mustard powder, Worcestershire sauce and black pepper until the cheese has just melted into a thick sauce. Don't let it boil or it turns stringy.",
+  "Beat in the egg until glossy. Leave for a few minutes so it thickens slightly.",
+  "Spread the mixture thickly over the toast, right to the edges.",
+  "Grill for 3 to 4 minutes, until bubbling and golden brown in patches. Serve straight away.",
+]
+
+[[recipe]]
+id = "01a23b82-9842-765e-9109-54242f38efec"
+name = "Yorkshire Pudding"
+serves = 6
+prep_minutes = 10
+cook_minutes = 25
+plan_ahead = { wait_minutes = 60, note = "rest the batter" }
+cuisine = "american-british"
+courses = ["sides"]
+moods = ["savoury", "comforting"]
+pairs_with = ["01a23b82-9847-71c9-9ef4-d0529c4f5b00", "01a23c29-6171-7a2a-bd16-3af3f7f2a201", "01a23c29-6173-75f4-9a7d-8893db504cfb"]  # Pot Roast, Roast Potatoes, Honey Glazed Carrots
+ingredients = [
+  { id = "all-purpose-flour", amount = 140, unit = "g" },
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "milk", amount = 200, unit = "ml" },
+  { id = "oil", amount = 6, unit = "tbsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Whisk the all-purpose flour and salt in a bowl. Make a well in the centre and crack in the eggs.",
+  "Whisk the eggs into the flour, adding the milk a little at a time, until the batter is smooth, pourable and coats the back of a spoon.",
+  "Rest the batter for at least 1 hour at room temperature.",
+  "Heat the oven to 220°C. Put a little of the oil into each hole of a 12-hole muffin tin and heat it in the oven for 10 minutes, until smoking hot.",
+  "Whisk the batter once more and pour it quickly into the hot holes, about two thirds full. It should sizzle.",
+  "Bake for 20 to 25 minutes without opening the oven door, until the puddings are tall, deep golden and crisp.",
+  "Serve straight away.",
+]
+
+[[recipe]]
+id = "01a23b82-9843-7330-9a86-bd3f571b703c"
+name = "Toad in the Hole"
+serves = 4
+prep_minutes = 10
+cook_minutes = 45
+cuisine = "american-british"
+courses = ["mains"]
+moods = ["savoury", "hearty"]
+pairs_with = ["01a23b82-984b-72a6-80ef-9381954bc6d3", "01a23c29-6173-75f4-9a7d-8893db504cfb", "01a23c29-6172-7924-90b7-36f2dbc777f9"]  # Mashed Potatoes, Honey Glazed Carrots, Creamed Spinach
+ingredients = [
+  { id = "sausages", amount = 8, unit = "piece" },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "all-purpose-flour", amount = 140, unit = "g" },
+  { id = "egg", amount = 3, unit = "large" },
+  { id = "milk", amount = 300, unit = "ml" },
+  { id = "mustard-powder", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Heat the oven to 220°C.",
+  "Whisk the all-purpose flour, mustard powder and salt in a bowl, make a well in the centre and crack in the eggs.",
+  "Whisk in the milk a little at a time until smooth. Rest the batter while the oven heats.",
+  "Put the oil and the sausages in a 25 by 30 cm roasting tin and roast for 10 minutes, until the sausages start to brown.",
+  "Take the tin out and quickly pour the batter around the sausages. It should sizzle as it hits the hot oil.",
+  "Return the tin to the oven straight away and bake for 30 to 35 minutes without opening the door, until the batter is risen, deep golden and crisp at the edges.",
+  "Check the sausages are cooked through with no pink inside, and serve straight away.",
+]
+
+[[recipe]]
+id = "01a23b82-9844-7392-b5de-96093c391816"
+name = "Scotch Eggs"
+serves = 6
+prep_minutes = 45
+cook_minutes = 40
+cuisine = "american-british"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "hearty"]
+pairs_with = ["01a18c1e-2c4b-7dfc-a7c9-42e2549bc691", "01a18c1e-2c49-7734-b225-6ad66cd5966a"]  # Potato Salad, Coleslaw
+ingredients = [
+  { id = "egg", amount = 7, unit = "large" },
+  { id = "sausages", amount = 450, unit = "g" },
+  { id = "all-purpose-flour", amount = 4, unit = "tbsp" },
+  { id = "breadcrumbs", amount = 100, unit = "g" },
+  { id = "mustard-powder", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "Bring a pan of the water to the boil. Lower in all but one of the eggs and simmer for 6 minutes.",
+  "Move the eggs to a bowl of iced water for 10 minutes, then peel them carefully.",
+  "Heat the oven to 200°C and line a baking tray with baking parchment.",
+  "Slit the skins of the sausages and squeeze the meat into a bowl. Mix it with the mustard powder and black pepper until evenly combined.",
+  "Divide the sausage meat into as many equal portions as you have peeled eggs.",
+  "Flatten one portion in your palm into a thin round, set an egg in the middle and wrap the meat around it. Seal any gaps with wet fingers so no egg shows. Repeat with the rest.",
+  "Put the all-purpose flour on one plate, the last egg, beaten, in a shallow bowl and the breadcrumbs on a third plate.",
+  "Roll each wrapped egg in the flour, then the beaten egg, then the breadcrumbs.",
+  "Set them on the tray and brush all over with the oil.",
+  "Bake for 25 to 30 minutes, turning once halfway, until deep golden and the sausage meat is cooked through with no pink.",
+  "Rest for 10 minutes. Serve warm or cold, halved; the yolks stay soft in the middle.",
+]
+
+[[recipe]]
+id = "01a23b82-9845-7e8e-9865-76278b47b91b"
+name = "Cornish Pasty"
+serves = 4
+prep_minutes = 40
+cook_minutes = 55
+cuisine = "american-british"
+courses = ["mains"]
+moods = ["savoury", "hearty"]
+pairs_with = ["01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a15175-3c28-7e20-acbd-34fc9479bf29"]  # Coleslaw, Tomato Soup
+ingredients = [
+  { id = "shortcrust-pastry", amount = 500, unit = "g" },
+  { id = "beef", amount = 300, unit = "g" },
+  { id = "potato", amount = 200, unit = "g" },
+  { id = "turnip", amount = 100, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "butter", amount = 1, unit = "tbsp" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "Heat the oven to 220°C and line a baking tray with baking parchment.",
+  "Peel the potato and turnip and cut them into small dice.",
+  "Finely chop the onion.",
+  "Cut the beef into 1 cm pieces, trimming away any gristle.",
+  "Mix the beef, potato, turnip and onion with the salt and black pepper until evenly combined.",
+  "Divide the shortcrust pastry into four. Dust the surface with a little of the all-purpose flour and roll each piece into a circle about 20 cm across.",
+  "Pile a quarter of the filling onto the middle of each circle, dot with a little of the butter and brush the pastry edge with a little of the water.",
+  "Fold the pastry over the filling to make a half-moon. Press the edges together firmly and crimp them into a rope-like seam.",
+  "Beat the egg and brush it all over the pasties. Cut a small slit in the top of each to let steam out.",
+  "Bake for 15 minutes, then lower the oven to 180°C and bake for 35 to 40 minutes more, until the pastry is deep golden and the beef is tender when tested through the slit.",
+  "Rest for 10 minutes before serving; the filling is very hot.",
+]
+
+[[recipe]]
+id = "01a23b82-9846-7769-af81-b62bf402d37b"
+name = "Lancashire Hotpot"
+serves = 4
+prep_minutes = 30
+cook_minutes = 165
+cuisine = "american-british"
+courses = ["mains"]
+moods = ["savoury", "hearty", "comforting"]
+pairs_with = ["01a23c29-6173-75f4-9a7d-8893db504cfb", "01a23c29-6172-7924-90b7-36f2dbc777f9"]  # Honey Glazed Carrots, Creamed Spinach
+ingredients = [
+  { id = "lamb", amount = 800, unit = "g" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "carrot", amount = 2, unit = "medium" },
+  { id = "potato", amount = 800, unit = "g" },
+  { id = "butter", amount = 3, unit = "tbsp" },
+  { id = "chicken-stock", amount = 400, unit = "ml" },
+  { id = "worcestershire-sauce", amount = 1, unit = "tbsp" },
+  { id = "thyme", amount = 4, unit = "sprig" },
+  { id = "bay-leaves", amount = 2, unit = "leaf" },
+  { id = "all-purpose-flour", amount = 2, unit = "tbsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Heat the oven to 160°C.",
+  "Cut the lamb into 3 cm chunks, trimming excess fat, and toss with the all-purpose flour, salt and black pepper.",
+  "Slice the onions into thin half-moons and cut the carrots into 1 cm slices.",
+  "Peel the potatoes and slice them 3 mm thick.",
+  "Layer half the lamb, onions and carrots in a deep casserole dish. Add the thyme and bay leaves, then the rest of the lamb, onions and carrots.",
+  "Mix the chicken stock with the Worcestershire sauce and pour it over the meat.",
+  "Arrange the potato slices over the top in overlapping circles. Melt the butter and brush half of it over the potatoes.",
+  "Cover with a lid or foil and bake for 2 hours, until the lamb is very tender.",
+  "Uncover, brush the potatoes with the rest of the butter and raise the oven to 200°C.",
+  "Bake for 30 to 40 minutes more, until the potatoes are crisp and golden at the edges. Taste the juices for salt and serve hot.",
+]
+
+[[recipe]]
+id = "01a23b82-9847-71c9-9ef4-d0529c4f5b00"
+name = "Pot Roast"
+serves = 6
+prep_minutes = 25
+cook_minutes = 210
+cuisine = "american-british"
+courses = ["mains"]
+moods = ["savoury", "hearty", "comforting"]
+pairs_with = ["01a23b82-984b-72a6-80ef-9381954bc6d3", "01a23b82-9842-765e-9109-54242f38efec", "01a23c29-6173-75f4-9a7d-8893db504cfb"]  # Mashed Potatoes, Yorkshire Pudding, Honey Glazed Carrots
+ingredients = [
+  { id = "beef", amount = 1.4, unit = "kg" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "onion", amount = 2, unit = "large" },
+  { id = "carrot", amount = 4, unit = "medium" },
+  { id = "potato", amount = 500, unit = "g" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "tomato-paste", amount = 2, unit = "tbsp" },
+  { id = "red-wine", amount = 250, unit = "ml" },
+  { id = "water", amount = 500, unit = "ml" },
+  { id = "worcestershire-sauce", amount = 1, unit = "tbsp" },
+  { id = "thyme", amount = 4, unit = "sprig" },
+  { id = "bay-leaves", amount = 2, unit = "leaf" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Heat the oven to 160°C.",
+  "Pat the beef dry and season it all over with the salt and black pepper.",
+  "Heat the oil in a heavy casserole over medium-high heat. Brown the beef for about 4 minutes a side, until deeply browned all over, then set it aside on a plate.",
+  "Cut the onions into thick wedges, add them to the pot and cook for 5 minutes, until they start to brown.",
+  "Crush the garlic. Stir it in with the tomato paste and cook for 1 minute, until the raw garlic smell is gone.",
+  "Pour in the red wine and scrape up the browned bits from the base. Simmer for 3 minutes, until reduced by about half.",
+  "Return the beef to the pot and add the water, Worcestershire sauce, thyme and bay leaves; the liquid should come about halfway up the meat. Cover and bring to a simmer.",
+  "Move the pot to the oven and cook for 2 hours.",
+  "Cut the carrots into chunks and quarter the potatoes. Add them to the pot and cook for 1 hour more, until the beef is fork-tender and the vegetables are soft.",
+  "Rest the beef for 15 minutes, then slice it against the grain.",
+  "Skim the fat from the juices, taste them for salt and spoon them over the meat and vegetables.",
+]
+
+[[recipe]]
+id = "01a23b82-9848-7a9e-910f-d8d58919e41b"
+name = "Hash Browns"
+serves = 4
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "american-british"
+courses = ["breakfast", "sides"]
+moods = ["crispy", "savoury"]
+pairs_with = ["01a23c25-4489-7359-b370-f32fc09123bf", "01a15175-3c2d-7620-b329-81eec06563fc", "01a18c1e-2c1b-7471-85fe-d890bb9e9534"]  # Denver Omelette, Shakshuka, Veggie Burger
+ingredients = [
+  { id = "potato", amount = 600, unit = "g" },
+  { id = "onion", amount = 0.5, unit = "medium" },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "butter", amount = 2, unit = "tbsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Peel the potatoes and grate them on the coarse side of a box grater. Grate the onion too.",
+  "Wrap the potato and onion in a clean tea towel and wring out as much liquid as you can. Dry potato crisps; wet potato steams.",
+  "Toss the potato and onion with the salt and black pepper.",
+  "Heat half the oil and half the butter in a large non-stick frying pan over medium heat until the butter foams.",
+  "Add the potato in a thin, even layer and press it down gently.",
+  "Cook for 6 to 7 minutes without moving it, until the underside is deep golden and crisp.",
+  "Slide it onto a plate, add the rest of the oil and butter to the pan and flip the hash brown back in, browned side up.",
+  "Cook for 5 to 6 minutes more, until crisp and golden on both sides and soft in the middle.",
+  "Cut into wedges and serve hot.",
+]
+
+[[recipe]]
+id = "01a23b82-9849-7cb0-b419-d602fbf936be"
+name = "Split Pea Soup"
+serves = 6
+prep_minutes = 15
+cook_minutes = 80
+cuisine = "american-british"
+courses = ["soups"]
+moods = ["savoury", "hearty", "comforting"]
+pairs_with = ["01a23b82-983d-7c49-9871-1bd1087492e8", "01a18c1e-2c54-7f46-8356-de32c07c1a16"]  # Irish Soda Bread, Cornbread
+ingredients = [
+  { id = "green-split-peas", amount = 300, unit = "g" },
+  { id = "ham", amount = 200, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "carrot", amount = 2, unit = "medium" },
+  { id = "celery", amount = 2, unit = "piece" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "bay-leaves", amount = 1, unit = "leaf" },
+  { id = "thyme", amount = 3, unit = "sprig" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Rinse the green split peas in a sieve under cold running water and pick out any stones.",
+  "Finely chop the onion, carrots and celery. Crush the garlic. Dice the ham.",
+  "Heat the oil in a large pot over medium heat. Cook the onion, carrots and celery for 6 minutes, until the onion is soft.",
+  "Stir in the garlic and cook for 1 minute, until fragrant.",
+  "Add the green split peas, water, bay leaf and thyme. Bring to the boil, then lower to a gentle simmer and skim off any foam.",
+  "Simmer, partly covered, for 60 to 70 minutes, stirring now and then, until the green split peas have collapsed and the soup is thick. Add a splash of water if it gets too thick.",
+  "Remove the bay leaf and thyme stems.",
+  "Stir in the ham and cook for 5 minutes, until heated through.",
+  "Blend part of the soup with a stick blender for a creamier texture, or leave it chunky.",
+  "Season with the salt and black pepper, tasting as you go; the ham is salty. Serve hot.",
+]
+
+[[recipe]]
+id = "01a23b82-984a-7b89-9556-0528043d03ae"
+name = "Crab Cakes"
+serves = 4
+prep_minutes = 20
+cook_minutes = 10
+cuisine = "american-british"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "crispy"]
+pairs_with = ["01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a18c1e-2c4b-7dfc-a7c9-42e2549bc691", "01a23c28-3e91-791e-aaf9-ab18d576e42b"]  # Coleslaw, Potato Salad, Wedge Salad
+ingredients = [
+  { id = "crab", amount = 450, unit = "g" },
+  { id = "panko", amount = 50, unit = "g" },
+  { id = "mayonnaise", amount = 3, unit = "tbsp" },
+  { id = "dijon-mustard", amount = 2, unit = "tsp" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+  { id = "worcestershire-sauce", amount = 1, unit = "tsp" },
+  { id = "paprika", amount = 1, unit = "tsp" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Tip the crab into a bowl and pick through it gently with your fingers to remove any bits of shell, keeping the lumps whole.",
+  "Finely chop the parsley.",
+  "In another bowl, whisk the mayonnaise, dijon mustard, egg, parsley, Worcestershire sauce, paprika and black pepper until smooth.",
+  "Fold this into the crab with about two thirds of the panko, keeping the lumps whole. The mixture should just hold together when pressed.",
+  "Shape into patties about 7 cm wide and 2 cm thick.",
+  "Press the patties into the rest of the panko to coat them lightly. Chill for 30 minutes so they hold their shape.",
+  "Heat the oil in a large non-stick frying pan over medium heat.",
+  "Cook the crab cakes for 4 to 5 minutes a side, until deep golden and hot right through.",
+  "Cut the lemon into wedges and serve with the hot crab cakes.",
+]
+
+[[recipe]]
+id = "01a23b82-984b-72a6-80ef-9381954bc6d3"
+name = "Mashed Potatoes"
+serves = 4
+prep_minutes = 10
+cook_minutes = 25
+cuisine = "american-british"
+courses = ["sides"]
+moods = ["creamy", "comforting"]
+pairs_with = ["01a23c22-42c2-704c-9489-70f24363ee36", "01a18c1e-2c2a-7bcb-8d05-73263c3cdc7b", "01a18c4f-8e7c-7950-bcb5-1169c9b59a47", "01a18c4f-8e7e-7813-b3c1-301bf746f818"]  # Salisbury Steak, Meatloaf, Mushroom Stroganoff, Vegetable Pot Pie
+ingredients = [
+  { id = "potato", amount = 1, unit = "kg" },
+  { id = "butter", amount = 6, unit = "tbsp" },
+  { id = "milk", amount = 150, unit = "ml" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "water", amount = 2, unit = "l" },
+  { id = "white-pepper", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Peel the potatoes and cut them into even chunks about 4 cm wide so they cook at the same rate. Rinse briefly.",
+  "Put them in a large pot with the water and half the salt. Bring to the boil.",
+  "Simmer for 15 to 20 minutes, until a knife slides into a chunk with no resistance.",
+  "Meanwhile, warm the milk and butter in a small pan until the butter has melted.",
+  "Drain the potatoes well and return them to the hot pot over low heat for 1 minute, shaking, to steam off extra moisture.",
+  "Mash with a masher or press through a ricer until no lumps remain. A food processor makes potato gluey.",
+  "Stir in the warm milk and butter a little at a time until smooth and creamy.",
+  "Season with the rest of the salt and the white pepper, taste and adjust, and serve hot.",
+]
+
+[[recipe]]
+id = "01a23b82-984c-7b71-acbe-a3d60fa8ad12"
+name = "Deviled Eggs"
+serves = 6
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "american-british"
+courses = ["snacks-starters"]
+moods = ["savoury", "creamy"]
+also_known_as = ["devilled eggs"]
+pairs_with = ["01a18c1e-2c4b-7dfc-a7c9-42e2549bc691", "01a18c1e-2c49-7734-b225-6ad66cd5966a"]  # Potato Salad, Coleslaw
+ingredients = [
+  { id = "egg", amount = 6, unit = "large" },
+  { id = "mayonnaise", amount = 3, unit = "tbsp" },
+  { id = "dijon-mustard", amount = 1, unit = "tsp" },
+  { id = "white-vinegar", amount = 1, unit = "tsp" },
+  { id = "paprika", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "Bring a pan of the water to a rolling boil. Lower in the cold eggs gently with a spoon and boil for 11 minutes, until the yolks are fully set.",
+  "Move the eggs to a bowl of iced water for 10 minutes.",
+  "Peel the eggs under a little running water and halve them lengthways.",
+  "Scoop the yolks into a bowl and mash with a fork until completely fine, with no lumps.",
+  "Stir in the mayonnaise, dijon mustard, white vinegar, salt and black pepper until smooth and creamy. Taste and adjust.",
+  "Spoon or pipe the yolk mixture back into the whites.",
+  "Dust with the paprika and keep chilled until serving.",
+]
+
+[[recipe]]
+id = "01a23b82-984d-765b-9801-5446519c0d00"
+name = "Chicken Kiev"
+serves = 4
+prep_minutes = 40
+cook_minutes = 35
+plan_ahead = { wait_minutes = 60, note = "freeze the garlic butter" }
+cuisine = "european"
+courses = ["mains"]
+moods = ["savoury", "crispy"]
+pairs_with = ["01a23b82-984b-72a6-80ef-9381954bc6d3", "01a23c29-6179-7ac9-b848-9fd928dec7ab", "01a23c29-6172-7924-90b7-36f2dbc777f9"]  # Mashed Potatoes, Hasselback Potatoes, Creamed Spinach
+ingredients = [
+  { id = "butter", amount = 100, unit = "g" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "chicken", amount = 700, unit = "g" },
+  { id = "all-purpose-flour", amount = 3, unit = "tbsp" },
+  { id = "egg", amount = 2, unit = "large" },
+  { id = "breadcrumbs", amount = 100, unit = "g" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Leave the butter at room temperature until soft.",
+  "Crush the garlic, finely chop the parsley and grate the zest from the lemon.",
+  "Mash the butter with the garlic, parsley, lemon zest and a little of the salt.",
+  "Shape the butter into a log, wrap it in baking parchment and freeze for at least 1 hour, until hard.",
+  "Cut a deep pocket into the thickest side of each chicken breast without cutting through. Season inside and out with the rest of the salt and the black pepper.",
+  "Cut the frozen butter into as many pieces as you have chicken breasts and push one into each pocket. Fold the flesh over and close it with cocktail sticks.",
+  "Put the all-purpose flour on one plate, the eggs, beaten, in a shallow bowl and the breadcrumbs on a third plate.",
+  "Coat each breast in the flour, then egg, then breadcrumbs, then egg and breadcrumbs again for a thick seal.",
+  "Heat the oven to 190°C.",
+  "Heat the oil in a large ovenproof frying pan over medium heat and brown the chicken for 3 minutes a side, until golden.",
+  "Move the pan to the oven and bake for 20 to 25 minutes, until the chicken is white right through in the thickest part.",
+  "Rest for 5 minutes and remove the cocktail sticks. Cut in carefully; the butter inside is very hot.",
+]
+
+[[recipe]]
+id = "01a23b82-984e-7c60-878a-54bbc3702823"
+name = "Rosti"
+serves = 4
+prep_minutes = 20
+cook_minutes = 25
+plan_ahead = { wait_minutes = 120, note = "chill the boiled potatoes" }
+cuisine = "european"
+courses = ["breakfast", "sides"]
+moods = ["crispy", "savoury"]
+also_known_as = ["swiss rosti"]
+pairs_with = ["01a18c4f-8e43-75c6-8647-fe98c8b15ce7", "01a18c22-48c6-7ff9-93cf-4d1fe32b816f", "01a18c4f-8e7c-7950-bcb5-1169c9b59a47"]  # Schnitzel, Garlic Butter Mushrooms, Mushroom Stroganoff
+ingredients = [
+  { id = "potato", amount = 700, unit = "g" },
+  { id = "butter", amount = 3, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "Boil the unpeeled potatoes in salted water for 8 to 10 minutes, until a knife meets slight resistance in the centre. They should be only part-cooked.",
+  "Drain and chill the potatoes until completely cold, at least 2 hours. Cold potatoes give the crispest rosti.",
+  "Peel the cold potatoes and grate them on the coarse side of a box grater.",
+  "Toss the potato gently with the rest of the salt and the black pepper.",
+  "Heat half the butter and all the oil in a 24 cm non-stick frying pan over medium heat until the butter foams.",
+  "Add the potato and spread it into an even layer, pressing lightly. Don't pack it tightly or it turns dense.",
+  "Cook over medium-low heat for 10 to 12 minutes, until the underside is deep golden and crisp.",
+  "Slide the rosti onto a plate, melt the rest of the butter in the pan and flip the rosti back in, browned side up.",
+  "Cook for 8 to 10 minutes more, until golden underneath and hot through. Cut into wedges and serve hot.",
+]
+
+[[recipe]]
+id = "01a23b82-984f-7229-b375-ef5721cfe323"
+name = "Cheese Fondue"
+serves = 4
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "european"
+courses = ["mains", "snacks-starters"]
+moods = ["creamy", "savoury"]
+pairs_with = ["01a18c22-48c6-7ff9-93cf-4d1fe32b816f", "01a23b82-983e-7d85-afa9-a73900609f21"]  # Garlic Butter Mushrooms, Soft Pretzels
+ingredients = [
+  { id = "garlic", amount = 1, unit = "clove" },
+  { id = "white-wine", amount = 200, unit = "ml" },
+  { id = "gruyere", amount = 200, unit = "g" },
+  { id = "emmental", amount = 200, unit = "g" },
+  { id = "cornflour", amount = 2, unit = "tsp" },
+  { id = "nutmeg", amount = 0.25, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "baguette", amount = 1, unit = "piece" },
+]
+steps = [
+  "Cut the baguette into 2 cm cubes so each has some crust.",
+  "Grate the gruyere and emmental and toss them with the cornflour so each shred is coated.",
+  "Cut the garlic clove in half and rub the cut sides all over the inside of a heavy pot or fondue pot. Discard the garlic.",
+  "Pour in the white wine and heat over medium-low heat until it steams, just below a simmer.",
+  "Add the cheese a handful at a time, stirring in a figure of eight, and let each handful melt before adding the next. Never let it boil, or it turns grainy.",
+  "When the fondue is smooth and thick, stir in the nutmeg and black pepper.",
+  "Keep it warm over a low flame at the table. Dip the bread cubes, stirring the pot every so often.",
+]
+
+[[recipe]]
+id = "01a23b82-9850-7c67-9ef5-38c3737c8583"
+name = "Kaiserschmarrn"
+serves = 4
+prep_minutes = 15
+cook_minutes = 20
+cuisine = "european"
+courses = ["desserts", "breakfast"]
+moods = ["sweet", "comforting"]
+also_known_as = ["emperor's pancake"]
+ingredients = [
+  { id = "egg", amount = 4, unit = "large" },
+  { id = "milk", amount = 250, unit = "ml" },
+  { id = "all-purpose-flour", amount = 150, unit = "g" },
+  { id = "sugar", amount = 40, unit = "g" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "raisins", amount = 50, unit = "g" },
+  { id = "butter", amount = 3, unit = "tbsp" },
+  { id = "icing-sugar", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Separate the eggs.",
+  "Whisk the yolks with the milk, all-purpose flour, vanilla extract and salt into a smooth batter. Leave for 10 minutes.",
+  "Whisk the whites in a clean bowl until foamy. Add the sugar and keep whisking until they hold stiff peaks.",
+  "Fold the whites into the batter in two batches until no streaks remain.",
+  "Melt half the butter in a 28 cm non-stick frying pan over medium-low heat.",
+  "Pour in the batter and scatter the raisins on top. Cook for 4 to 5 minutes, until the underside is golden and the top is nearly set.",
+  "Cut the pancake into quarters and flip each piece.",
+  "Add the rest of the butter and cook for 3 to 4 minutes more, tearing the pancake into bite-sized pieces with two forks and turning them, until golden and cooked through.",
+  "Dust with the icing sugar and serve straight from the pan.",
+]
+
+[[recipe]]
+id = "01a23b82-9851-713e-9d58-6fc60752c44b"
+name = "Cheese Souffle"
+serves = 4
+prep_minutes = 30
+cook_minutes = 30
+cuisine = "french"
+courses = ["mains"]
+moods = ["savoury", "creamy"]
+pairs_with = ["01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a18c1a-e21f-7a45-9042-2fc871e11814"]  # Carottes Rapees, Greek Salad
+ingredients = [
+  { id = "butter", amount = 4, unit = "tbsp" },
+  { id = "parmesan", amount = 20, unit = "g" },
+  { id = "all-purpose-flour", amount = 3, unit = "tbsp" },
+  { id = "milk", amount = 240, unit = "ml" },
+  { id = "egg", amount = 5, unit = "large" },
+  { id = "gruyere", amount = 120, unit = "g" },
+  { id = "dijon-mustard", amount = 1, unit = "tsp" },
+  { id = "nutmeg", amount = 0.25, unit = "tsp" },
+  { id = "cream-of-tartar", amount = 0.25, unit = "tsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Heat the oven to 190°C with a shelf in the lower third.",
+  "Grate the parmesan and the gruyere.",
+  "Grease a 1.5 litre souffle dish thickly with some of the butter, coat the inside with the parmesan and tap out the extra.",
+  "Melt the rest of the butter in a pan over medium heat. Stir in the all-purpose flour and cook for 1 minute without letting it brown.",
+  "Whisk in the milk a little at a time and cook for 3 to 4 minutes, stirring, until thick and smooth.",
+  "Take off the heat and stir in the dijon mustard, nutmeg, salt and black pepper.",
+  "Separate the eggs. Beat the yolks into the sauce one at a time, then stir in the gruyere until melted. Cool for 5 minutes.",
+  "Whisk the whites with the cream of tartar in a clean, dry bowl until they hold stiff, glossy peaks.",
+  "Stir a quarter of the whites into the sauce to loosen it, then gently fold in the rest in two batches, keeping as much air as you can.",
+  "Pour into the dish and run a thumb around the inside rim to help it rise straight.",
+  "Bake for 25 to 30 minutes without opening the door, until well risen and golden with a slight wobble. Serve straight away.",
+]
+
+[[recipe]]
+id = "01a23b82-9852-7a8a-ac32-41ae5fc21cf5"
+name = "Blini"
+serves = 4
+prep_minutes = 30
+cook_minutes = 20
+plan_ahead = { wait_minutes = 60, note = "let the batter rise" }
+cuisine = "european"
+courses = ["snacks-starters", "breakfast"]
+moods = ["savoury", "light"]
+pairs_with = ["01a18c4f-8e3f-75c2-bb6a-2fea6fbd422c", "01a23c28-3e96-7d3b-8ca5-5ca135fe7206"]  # Borscht, Olivier Salad
+ingredients = [
+  { id = "buckwheat-flour", amount = 100, unit = "g" },
+  { id = "all-purpose-flour", amount = 100, unit = "g" },
+  { id = "active-dry-yeast", amount = 1, unit = "tsp" },
+  { id = "milk", amount = 300, unit = "ml" },
+  { id = "egg", amount = 2, unit = "large" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "butter", amount = 3, unit = "tbsp" },
+  { id = "sour-cream", amount = 120, unit = "ml" },
+  { id = "smoked-salmon", amount = 150, unit = "g" },
+  { id = "dill", amount = 4, unit = "sprig" },
+]
+steps = [
+  "Warm the milk until it feels comfortably warm on your wrist. Stir in the active dry yeast and sugar and leave for 5 minutes, until foamy.",
+  "Separate the eggs.",
+  "Whisk the buckwheat flour, all-purpose flour and salt together. Whisk in the yeast milk and the yolks until smooth.",
+  "Cover and leave in a warm place for about 1 hour, until bubbly and risen.",
+  "Whisk the whites to soft peaks in a clean bowl and fold them into the risen batter.",
+  "Melt a little of the butter in a non-stick frying pan over medium heat. Drop in small spoonfuls of batter to make blini about 7 cm wide.",
+  "Cook for about 1.5 minutes, until bubbles appear on the surface and the underside is golden. Flip and cook for 1 minute more.",
+  "Repeat with the rest of the batter, adding a little butter to the pan before each batch.",
+  "Chop the dill. Top the warm blini with the sour cream, smoked salmon and dill and serve straight away.",
+]
+
+[[recipe]]
+id = "01a23b82-9853-75bf-b8c3-91d90f0adf66"
+name = "Syrniki"
+serves = 4
+prep_minutes = 20
+cook_minutes = 12
+cuisine = "european"
+courses = ["breakfast", "desserts"]
+moods = ["sweet", "comforting"]
+also_known_as = ["russian cottage cheese pancakes"]
+ingredients = [
+  { id = "cottage-cheese", amount = 400, unit = "g" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "sugar", amount = 3, unit = "tbsp" },
+  { id = "vanilla-extract", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+  { id = "all-purpose-flour", amount = 100, unit = "g" },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "sour-cream", amount = 100, unit = "ml" },
+  { id = "jam", amount = 3, unit = "tbsp" },
+]
+steps = [
+  "Press the cottage cheese through a fine sieve with a spoon until dry and smooth. Wet cheese makes a sticky dough.",
+  "Mix the cottage cheese with the egg, sugar, vanilla extract and salt until combined.",
+  "Stir in about two thirds of the all-purpose flour to make a soft, slightly sticky dough.",
+  "Dust a board with some of the rest of the flour. Roll the dough into a log and cut it into slices about 2 cm thick.",
+  "Shape each slice into a flat round about 1.5 cm thick, dusting lightly with flour.",
+  "Heat the oil in a non-stick frying pan over medium-low heat.",
+  "Fry the syrniki in batches for about 3 minutes a side, until golden brown and set in the middle.",
+  "Serve warm with the sour cream and jam.",
+]
+
+[[recipe]]
+id = "01a23b82-9854-72cd-9c62-b03640fe8dca"
+name = "Tonkatsu"
+serves = 4
+prep_minutes = 20
+cook_minutes = 12
+cuisine = "japanese"
+courses = ["mains"]
+moods = ["crispy", "savoury"]
+pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Miso Soup, Cucumber Sunomono
+ingredients = [
+  { id = "pork", amount = 500, unit = "g" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "all-purpose-flour", amount = 3, unit = "tbsp" },
+  { id = "egg", amount = 2, unit = "large" },
+  { id = "panko", amount = 100, unit = "g" },
+  { id = "oil", amount = 300, unit = "ml" },
+  { id = "cabbage", amount = 250, unit = "g" },
+  { id = "ketchup", amount = 3, unit = "tbsp" },
+  { id = "worcestershire-sauce", amount = 2, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "Cut the pork into cutlets about 1.5 cm thick. Make a few shallow cuts through the fat along the edges so the meat stays flat. Season with the salt and black pepper.",
+  "Put the all-purpose flour, the eggs, beaten, and the panko in three shallow dishes.",
+  "Coat each cutlet in the flour, shaking off the extra, then the egg, then press it firmly into the panko.",
+  "Shred the cabbage as finely as you can and keep it in iced water until serving.",
+  "Stir the ketchup, Worcestershire sauce, soy sauce and sugar together to make the sauce.",
+  "Pour the oil into a wide frying pan about 1.5 cm deep and heat to 170°C, when a crumb of panko sizzles at once.",
+  "Fry the cutlets two at a time for 3 to 4 minutes a side, until deep golden and crisp and the pork is cooked through with clear juices.",
+  "Drain on a wire rack and rest for 3 minutes.",
+  "Slice each cutlet into strips and serve on the drained cabbage with the sauce.",
+]
+
+[[recipe]]
+id = "01a23b82-9855-7fff-b1e3-cb4053f974a7"
+name = "Sukiyaki"
+serves = 4
+prep_minutes = 25
+cook_minutes = 20
+cuisine = "japanese"
+courses = ["mains"]
+moods = ["savoury", "comforting"]
+pairs_with = ["01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-0597-7e5e-ac40-cfb172a0404a"]  # Cucumber Sunomono, Tamagoyaki
+ingredients = [
+  { id = "beef", amount = 400, unit = "g" },
+  { id = "tofu", amount = 200, unit = "g" },
+  { id = "shirataki-noodles", amount = 200, unit = "g" },
+  { id = "chinese-cabbage", amount = 250, unit = "g" },
+  { id = "mushroom", amount = 150, unit = "g" },
+  { id = "spring-onions", amount = 4, unit = "piece" },
+  { id = "soy-sauce", amount = 100, unit = "ml" },
+  { id = "mirin", amount = 100, unit = "ml" },
+  { id = "sake", amount = 100, unit = "ml" },
+  { id = "sugar", amount = 3, unit = "tbsp" },
+  { id = "water", amount = 100, unit = "ml" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "egg", amount = 4, unit = "large" },
+]
+steps = [
+  "Slice the beef as thinly as you can; 30 minutes in the freezer first makes this easier.",
+  "Cut the tofu into 3 cm cubes, the chinese cabbage into wide strips and the spring onions into 5 cm lengths. Halve any large mushrooms.",
+  "Drain and rinse the shirataki noodles, boil them for 2 minutes and drain again.",
+  "Stir the soy sauce, mirin, sake, sugar and water together until the sugar dissolves.",
+  "Heat the oil in a wide, shallow pot over medium heat. Lay in a few slices of beef, pour in a little of the broth and cook for 1 minute, until no longer pink.",
+  "Add the tofu, chinese cabbage, mushrooms, spring onions and noodles in separate sections and pour in the rest of the broth.",
+  "Simmer for 8 to 10 minutes, until the vegetables are tender. Taste the broth and add a splash of water if it is too salty.",
+  "Beat each egg lightly in a small bowl for dipping; use very fresh eggs, or skip the dip. Lift out the beef and vegetables, dip and eat hot.",
+]
+
+[[recipe]]
+id = "01a23b82-9856-717b-b6f7-a1074c47284e"
+name = "Yakitori"
+serves = 4
+prep_minutes = 25
+cook_minutes = 12
+cuisine = "japanese"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "smoky"]
+pairs_with = ["01a18c12-059c-795e-86e7-3cf49987770d", "01a18c12-059a-7721-81dd-7131e81407a3", "01a18c12-058a-7d1f-979e-239d8d907c5e"]  # Edamame with Sea Salt, Onigiri, Miso Soup
+ingredients = [
+  { id = "chicken", amount = 600, unit = "g" },
+  { id = "spring-onions", amount = 8, unit = "piece" },
+  { id = "soy-sauce", amount = 60, unit = "ml" },
+  { id = "mirin", amount = 60, unit = "ml" },
+  { id = "sake", amount = 60, unit = "ml" },
+  { id = "sugar", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "Soak bamboo skewers in plenty of water for 30 minutes so they don't burn.",
+  "Cut the chicken into 3 cm pieces and the spring onions into 3 cm lengths.",
+  "Simmer the soy sauce, mirin, sake and sugar in a small pan over medium heat for 8 to 10 minutes, until glossy and reduced by about a third. Cool a little.",
+  "Pour a third of the sauce into a clean bowl for serving.",
+  "Thread the chicken and spring onions alternately onto the skewers, packing them snugly.",
+  "Heat a grill pan or barbecue to medium-high and brush it with the oil.",
+  "Grill the skewers for 8 to 10 minutes, turning every 2 minutes and brushing with the rest of the sauce, until browned and the chicken is white right through.",
+  "Serve hot with the clean sauce spooned over. Throw away any sauce left from brushing.",
+]
+
+[[recipe]]
+id = "01a23b82-9857-7bf9-83c7-7a3ec1060a57"
+name = "Picadillo"
+serves = 4
+prep_minutes = 15
+cook_minutes = 35
+cuisine = "mexican-latin"
+courses = ["mains"]
+moods = ["savoury", "hearty"]
+pairs_with = ["01a18c16-b1da-75e9-9ce3-dc405ae494ae", "01a18c16-b1dc-7661-b3c5-f26b7b54eaab", "01a18c4a-5fb3-7bd1-9db2-f8d7f9200fcb"]  # Mexican Rice, Refried Beans, Fried Plantains
+ingredients = [
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "beef-mince", amount = 500, unit = "g" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "dried-oregano", amount = 1, unit = "tsp" },
+  { id = "canned-tomatoes", amount = 400, unit = "g" },
+  { id = "potato", amount = 1, unit = "medium" },
+  { id = "bay-leaves", amount = 1, unit = "leaf" },
+  { id = "olives", amount = 60, unit = "g" },
+  { id = "raisins", amount = 40, unit = "g" },
+  { id = "white-vinegar", amount = 1, unit = "tbsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Finely chop the onion and bell pepper and crush the garlic.",
+  "Peel the potato and cut it into 1 cm cubes.",
+  "Heat the oil in a large deep frying pan over medium heat. Cook the onion and bell pepper for 6 minutes, until soft.",
+  "Add the garlic and cook for 1 minute, until fragrant.",
+  "Add the beef mince and cook for 8 minutes, breaking it up, until no pink remains and the juices have mostly cooked off.",
+  "Stir in the cumin powder, dried oregano, salt and black pepper and cook for 1 minute.",
+  "Add the canned tomatoes, potato and bay leaf. Cover and simmer over low heat for 15 to 20 minutes, until the potato is tender and the sauce is thick.",
+  "Stir in the olives, raisins and white vinegar and simmer uncovered for 5 minutes.",
+  "Remove the bay leaf, taste and adjust the salt, and serve hot.",
+]
+
+[[recipe]]
+id = "01a23b82-9858-76d5-a8ed-218029fe700b"
+name = "Carnitas"
+serves = 8
+prep_minutes = 20
+cook_minutes = 200
+cuisine = "mexican-latin"
+courses = ["mains"]
+moods = ["savoury", "crispy", "hearty"]
+pairs_with = ["01a18c16-b1ba-71d5-a397-f131b301bc3c", "01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1dc-7661-b3c5-f26b7b54eaab", "01a18c16-b1da-75e9-9ce3-dc405ae494ae"]  # Pico de Gallo, Guacamole, Refried Beans, Mexican Rice
+ingredients = [
+  { id = "pork", amount = 1.5, unit = "kg" },
+  { id = "orange", amount = 2, unit = "medium" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 5, unit = "clove" },
+  { id = "bay-leaves", amount = 2, unit = "leaf" },
+  { id = "cumin-powder", amount = 2, unit = "tsp" },
+  { id = "dried-oregano", amount = 2, unit = "tsp" },
+  { id = "salt", amount = 2, unit = "tsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "water", amount = 250, unit = "ml" },
+  { id = "corn-tortillas", amount = 16, unit = "piece" },
+  { id = "lime", amount = 2, unit = "medium" },
+]
+steps = [
+  "Heat the oven to 160°C.",
+  "Cut the pork into 5 cm chunks, leaving the fat on, and toss with the salt, cumin powder and dried oregano.",
+  "Heat the oil in a large ovenproof pot over medium-high heat. Brown the pork in two batches for about 5 minutes each, until golden on a couple of sides. Return it all to the pot.",
+  "Halve the onion and the oranges and crush the garlic.",
+  "Squeeze the oranges over the pork, then drop in the squeezed halves, the onion, garlic and bay leaves. Pour in the water.",
+  "Cover and cook in the oven for 2.5 to 3 hours, until the pork is very tender and shreds easily.",
+  "Discard the orange halves, onion and bay leaves. Shred the pork with two forks and spread it on a baking tray with some of the juices.",
+  "Heat the grill to high and grill the pork for 8 to 10 minutes, until the edges are crisp and browned. Taste for salt.",
+  "Warm the corn tortillas in a dry pan. Cut the limes into wedges and serve with the carnitas in the tortillas.",
+]
+
+[[recipe]]
+id = "01a23b82-9859-718c-8515-8fccbd9b683c"
+name = "Pao de Queijo"
+serves = 6
+prep_minutes = 20
+cook_minutes = 25
+cuisine = "mexican-latin"
+courses = ["snacks-starters", "breakfast"]
+moods = ["savoury", "creamy"]
+also_known_as = ["brazilian cheese bread"]
+pairs_with = ["01a18c16-b1de-73bd-83d6-265b83a49fbb", "01a18c16-b1e7-7713-875c-4155c7f744eb"]  # Black Bean Soup, Arroz con Pollo
+ingredients = [
+  { id = "tapioca-starch", amount = 250, unit = "g" },
+  { id = "milk", amount = 120, unit = "ml" },
+  { id = "water", amount = 60, unit = "ml" },
+  { id = "oil", amount = 80, unit = "ml" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "egg", amount = 2, unit = "large" },
+  { id = "parmesan", amount = 100, unit = "g" },
+]
+steps = [
+  "Heat the oven to 200°C and line a baking tray with baking parchment.",
+  "Finely grate the parmesan.",
+  "Put the tapioca starch in a large heatproof bowl.",
+  "Bring the milk, water, oil and salt to the boil in a small pan, stirring.",
+  "Pour the boiling liquid over the tapioca starch and stir with a wooden spoon until no dry starch remains and the dough is glossy and sticky. Cool for 10 minutes.",
+  "Beat in the eggs one at a time until fully absorbed.",
+  "Mix in the parmesan until the dough is smooth, soft and stretchy.",
+  "With oiled hands, roll the dough into balls about 3 cm wide and set them 3 cm apart on the tray.",
+  "Bake for 20 to 25 minutes, until puffed and light golden with crisp outsides. Serve warm.",
+]
+
+[[recipe]]
+id = "01a23b82-985a-7119-b05f-90494f61ba4b"
+name = "Brigadeiro"
+serves = 8
+prep_minutes = 20
+cook_minutes = 12
+cuisine = "mexican-latin"
+courses = ["desserts"]
+moods = ["sweet", "creamy"]
+ingredients = [
+  { id = "condensed-milk", amount = 1, unit = "can" },
+  { id = "cocoa-powder", amount = 3, unit = "tbsp" },
+  { id = "butter", amount = 1, unit = "tbsp" },
+  { id = "sprinkles", amount = 50, unit = "g" },
+]
+steps = [
+  "Grease a plate with a little of the butter.",
+  "Put the condensed milk, cocoa powder and the rest of the butter in a small heavy-based non-stick pan.",
+  "Cook over medium-low heat, stirring constantly with a wooden spoon, for 8 to 10 minutes, until thick and a spoon dragged through leaves a trail that takes about 2 seconds to close.",
+  "Pour onto the greased plate and cool for about 30 minutes, until firm enough to hold its shape.",
+  "Butter your palms lightly and roll the mixture into balls about 2.5 cm wide.",
+  "Roll each ball in the sprinkles and set it in a mini paper case. Keep covered at room temperature for up to 2 days.",
+]
+
+[[recipe]]
+id = "01a23b82-985b-7334-b8e9-f2821270d9c1"
+name = "Spinach and Feta Borek"
+serves = 6
+prep_minutes = 30
+cook_minutes = 45
+cuisine = "middle-eastern"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "crispy"]
+also_known_as = ["spinach borek", "ispanakli borek"]
+pairs_with = ["01a18c16-b20b-7687-a8d0-61a4d7a722dc", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e227-7ec3-9d05-d16f1fce345b"]  # Lentil Soup (Middle Eastern), Shirazi Salad, Tzatziki
+ingredients = [
+  { id = "spinach", amount = 300, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "feta", amount = 200, unit = "g" },
+  { id = "egg", amount = 2, unit = "large" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "filo-pastry", amount = 250, unit = "g" },
+  { id = "butter", amount = 4, unit = "tbsp" },
+  { id = "milk", amount = 100, unit = "ml" },
+]
+steps = [
+  "Heat the oven to 180°C and grease a 23 by 33 cm baking dish with a little of the butter.",
+  "Finely chop the onion and wash the spinach.",
+  "Heat the olive oil in a large pan over medium heat and cook the onion for 6 minutes, until soft.",
+  "Add the spinach in handfuls and cook for 3 to 4 minutes, until wilted.",
+  "Tip into a sieve, press out as much liquid as you can and leave to cool.",
+  "Crumble the feta into a bowl. Add the spinach and onion, one of the eggs and the black pepper and mix well.",
+  "Melt the rest of the butter. Lay a sheet of filo pastry in the dish and brush with butter. Repeat until half the sheets are used, keeping the rest covered with a damp cloth.",
+  "Spread the filling evenly over the pastry. Top with the rest of the sheets, brushing each with butter, and tuck in the edges.",
+  "Cut the pastry into squares right through the layers.",
+  "Beat the other egg with the milk and pour it evenly over the top.",
+  "Bake for 40 to 45 minutes, until deep golden and puffed. Rest for 10 minutes and serve warm.",
+]
