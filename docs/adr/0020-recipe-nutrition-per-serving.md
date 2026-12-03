@@ -2,6 +2,7 @@
 
 - Status: Proposed
 - Date: 2026-12-03
+- Amended: 2026-12-03 (rules 2, 3, 4 and 6: negligible additives, edible share and dried-bean cans, the range check, frying fat and minimum amounts for badges)
 - Deciders: Nisha
 - Related: ADR-0002 (ingredient catalog and categories), ADR-0005 (sync), ADR-0008 (amounts and units; "Deferred: nutrition"), ADR-0012 (food rules and mood filters), the legal and app-store risk audit (2 Dec 2026), the Stovekin phone app's recipe screen
 
@@ -27,6 +28,7 @@ Nutrition facts are low risk in the app stores; health claims are not. The audit
 - every ingredient in `oils-and-fats` (oils, margarine, lard, shortening and the rest);
 - `spices-and-seasonings` (hing, kasuri methi, garam masala) and `fresh-herbs`;
 - `drinks-and-water`, which includes `beer`, `rum`, `red-wine` and `white-wine`: they add some calories to batters, sauces and desserts, and are left out as minor amounts;
+- a short list of additives too small to move any number, named in the domain module: baking powder, baking soda, yeast, cream of tartar, fruit salt, vanilla and almond extract, rose, kewra and orange-blossom water, food colouring, gelatin, and shirataki noodles (next to no calories);
 - every to-taste line.
 
 Every other ingredient counts, including `ghee` and `butter` (`dairy-and-eggs`), even where a recipe uses them for tadka or frying (decided 2026-12-03). The rule lives in one domain function with its own tests, listing the excluded categories, so a category added later is a deliberate choice.
@@ -34,18 +36,16 @@ Every other ingredient counts, including `ghee` and `butter` (`dairy-and-eggs`),
 **3. Two new data files, reviewed like the catalog.**
 
 ```toml
-# data/nutrients.v1.toml: per 100 g of the ingredient as the recipes measure it (values illustrative)
+# data/nutrients.v1.toml: per 100 g of the ingredient as the recipes measure it
 [[nutrients]]
 id = "toor-dal"            # catalog id
-fdc_id = 172440            # USDA FoodData Central record
+fdc_id = 172436            # USDA FoodData Central record: pigeon peas, mature seeds, raw
 state = "dry"              # dry | raw | cooked | as-sold
 kcal = 343
 protein_g = 21.7
 carbs_g = 62.8
 fat_g = 1.5
-fibre_g = 15.0
-sugar_g = 2.9
-proxy = false              # true when the record is the closest match, not the same food
+fibre_g = 15               # sugar_g left out: USDA has no value, so it counts as 0
 ```
 
 ```toml
@@ -56,9 +56,11 @@ unit = "cup"
 grams = 185
 ```
 
-`g`, `kg`, `ml` and `l` need no entry (`ml` uses the ingredient's density when it has one, else 1 g per ml). Values are copied from the USDA record named by `fdc_id`. A `proxy = true` entry names the food it stands in for in a comment.
+`g` and `kg` need no entry. Every other unit in use has one, `ml` and `l` included; spoons and millilitres follow the ingredient's cup weight (1 cup = 240 ml = 16 tbsp = 48 tsp). Values are copied from USDA FoodData Central's SR Legacy release (April 2018), the record named by `fdc_id`; a nutrient USDA has no value for is left out and counts as 0. A `proxy = true` entry is the closest record for a food USDA doesn't list (paneer is queso fresco, rohu is carp), and its comment says so.
 
-**4. CI checks the data.** A test fails when a counted ingredient (or an `oils-and-fats` ingredient, for rule 6) used by any recipe has no nutrients entry, when a counted ingredient-unit pair has no weight, or when a recipe's serving lands outside 30 to 1,500 kcal. An entry for an ingredient no recipe counts yet only prints a warning, so data can land ahead of the recipes that need it.
+Two more details keep weights honest. An `edible` share (0 to 1, default 1) takes off what isn't eaten, for ingredients mostly bought with bone: chicken 0.75, duck 0.6. A bean written in grams or cups is usually dried, so it maps to the dried record, and its `can` weight is the dried beans a 400 g can holds (95 g), not the drained weight.
+
+**4. CI checks the data.** A test fails when a counted ingredient (or an `oils-and-fats` ingredient, for rule 6) used by any recipe has no nutrients entry, when a counted ingredient-unit pair has no weight, or when a recipe's serving is 0 kcal or over 1,500 kcal (chutneys and salads are rightly a few calories). About 20 well-known dishes are also checked against a typical range, so a raw-for-cooked or can-for-dried mistake shows up. An entry for an ingredient no recipe counts yet only prints a warning, so data can land ahead of the recipes that need it.
 
 **5. The sync computes and stores it.** For each recipe the sync adds grams × nutrients per 100 g over the counted ingredients, divides by `serves`, rounds (kcal to the nearest 5, grams to 1 decimal under 10 and whole numbers above), and writes the values and the badges (rule 6) to a `recipe_nutrition` table in the same transaction as the rest of the recipe. No AI and no runtime cost.
 
@@ -71,7 +73,7 @@ grams = 185
 | High fibre | at least 3 g per 100 kcal | swipe card, recipe screen, filter |
 | Source of fibre | at least 1.5 g per 100 kcal | recipe screen |
 
-The per-100 g fibre tests are not used, because the finished weight of a dish is unknown. The swipe card shows only the "High" badges a recipe earns (none, one or both). The tests use "badge calories": the displayed calories plus every `oils-and-fats` line at its written amount (decided 2026-12-03). Leaving oil out would make protein's share of calories look higher than it is (for example 25% instead of 19% for a curry with 2 tbsp oil per serving). Badge calories are never shown. Frying oil written as to-taste has no amount, so a recipe with a to-taste `oils-and-fats` line gets no badges at all: its calories can't be known well enough to make a claim. Because of this, `oils-and-fats` ingredients need nutrients and unit weights too (rules 3 and 4), even though they never count in the displayed numbers.
+The per-100 g fibre tests are not used, because the finished weight of a dish is unknown. The swipe card shows only the "High" badges a recipe earns (none, one or both). The tests use "badge calories": the displayed calories plus every `oils-and-fats` line at its written amount (decided 2026-12-03). Leaving oil out would make protein's share of calories look higher than it is (for example 25% instead of 19% for a curry with 2 tbsp oil per serving). Badge calories are never shown. Deep-frying fat is listed at pot volume (6 cups of oil for Fried Chicken), and the food soaks up only part of it, so cooking fat above 4 tbsp a serving counts as 2 tbsp a serving (decided 2026-12-03). For oil that applies to the badge calories; for ghee and butter, which the displayed numbers count, it applies there too, so ghee for frying gulab jamun counts what the sweets absorb. A serving also needs enough of the nutrient itself: at least 10 g protein for "High protein" and 5 g for "Source of protein", and at least 6 g fibre for "High fibre" and 3 g for "Source of fibre". Without that, a 25 kcal onion salad would pass the per-100 kcal test and be called high in fibre. Because of this, `oils-and-fats` ingredients need nutrients and unit weights too (rules 3 and 4), even though they never count in the displayed numbers.
 
 **7. The API adds the fields.** `GET /api/v1/recipes/{id}` gains `nutrition`: `{ "kcal", "protein_g", "carbs_g", "fat_g", "fibre_g", "sugar_g", "badges": [...] }`, or `null` when a recipe has none. Search cards gain `nutrition` with `kcal`, `protein_g`, `fibre_g` and `badges` only, for the card's summary line. Both changes only add fields, so they stay in `/api/v1`. The food rules gain `high_protein` and `high_fibre` filters (ADR-0012).
 

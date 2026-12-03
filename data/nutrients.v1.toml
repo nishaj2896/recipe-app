@@ -1,0 +1,4594 @@
+# Nutrients per 100 g of each counted ingredient, as the recipes measure it (ADR-0020 rule 3).
+# Values come from USDA FoodData Central, SR Legacy (April 2018), public domain (CC0).
+# fdc_id names the record; a missing nutrient means USDA has no value for it and counts as 0.
+# proxy = true: no USDA record for this food, so the closest one stands in; the comment says why.
+
+[[nutrients]]
+id = "00-flour"
+fdc_id = 168894  # Wheat flour, white, all-purpose, enriched, bleached
+state = "dry"
+kcal = 364
+protein_g = 10.3
+carbs_g = 76.3
+fat_g = 1
+fibre_g = 2.7
+sugar_g = 0.3
+
+[[nutrients]]
+id = "adzuki-beans"
+fdc_id = 173727  # Beans, adzuki, mature seeds, raw
+state = "dry"
+kcal = 329
+protein_g = 19.9
+carbs_g = 62.9
+fat_g = 0.5
+fibre_g = 12.7
+
+[[nutrients]]
+id = "all-purpose-flour"
+fdc_id = 168894  # Wheat flour, white, all-purpose, enriched, bleached
+state = "dry"
+kcal = 364
+protein_g = 10.3
+carbs_g = 76.3
+fat_g = 1
+fibre_g = 2.7
+sugar_g = 0.3
+
+[[nutrients]]
+id = "almond-flakes"
+fdc_id = 170567  # Nuts, almonds
+state = "dry"
+kcal = 579
+protein_g = 21.1
+carbs_g = 21.6
+fat_g = 49.9
+fibre_g = 12.5
+sugar_g = 4.3
+
+[[nutrients]]
+id = "almond-flour"
+fdc_id = 170568  # Nuts, almonds, blanched
+state = "dry"
+kcal = 590
+protein_g = 21.4
+carbs_g = 18.7
+fat_g = 52.5
+fibre_g = 9.9
+sugar_g = 4.6
+proxy = true  # closest record: blanched almonds
+
+[[nutrients]]
+id = "almonds"
+fdc_id = 170567  # Nuts, almonds
+state = "dry"
+kcal = 579
+protein_g = 21.1
+carbs_g = 21.6
+fat_g = 49.9
+fibre_g = 12.5
+sugar_g = 4.3
+
+[[nutrients]]
+id = "amaranth-leaves"
+fdc_id = 168385  # Amaranth leaves, raw
+state = "raw"
+kcal = 23
+protein_g = 2.5
+carbs_g = 4
+fat_g = 0.3
+
+[[nutrients]]
+id = "anchovies"
+fdc_id = 174183  # Fish, anchovy, european, canned in oil, drained solids
+state = "as-sold"
+kcal = 210
+protein_g = 28.9
+carbs_g = 0
+fat_g = 9.7
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "apple"
+fdc_id = 171688  # Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)
+state = "raw"
+kcal = 52
+protein_g = 0.3
+carbs_g = 13.8
+fat_g = 0.2
+fibre_g = 2.4
+sugar_g = 10.4
+
+[[nutrients]]
+id = "apple-cider-vinegar"
+fdc_id = 173469  # Vinegar, cider
+state = "as-sold"
+kcal = 21
+protein_g = 0
+carbs_g = 0.9
+fat_g = 0
+fibre_g = 0
+sugar_g = 0.4
+
+[[nutrients]]
+id = "arborio-rice"
+fdc_id = 168879  # Rice, white, medium-grain, raw, enriched
+state = "dry"
+kcal = 360
+protein_g = 6.6
+carbs_g = 79.3
+fat_g = 0.6
+fibre_g = 1.4
+
+[[nutrients]]
+id = "artichoke"
+fdc_id = 168387  # Artichokes, (globe or french), frozen, unprepared
+state = "raw"
+kcal = 38
+protein_g = 2.6
+carbs_g = 7.8
+fat_g = 0.4
+fibre_g = 3.9
+
+[[nutrients]]
+id = "ash-gourd"
+fdc_id = 169232  # Gourd, white-flowered (calabash), raw
+state = "raw"
+kcal = 14
+protein_g = 0.6
+carbs_g = 3.4
+fat_g = 0
+fibre_g = 0.5
+proxy = true  # closest record: calabash
+
+[[nutrients]]
+id = "asparagus"
+fdc_id = 168389  # Asparagus, raw
+state = "raw"
+kcal = 20
+protein_g = 2.2
+carbs_g = 3.9
+fat_g = 0.1
+fibre_g = 2.1
+sugar_g = 1.9
+
+[[nutrients]]
+id = "avocado"
+fdc_id = 171705  # Avocados, raw, all commercial varieties
+state = "raw"
+kcal = 160
+protein_g = 2
+carbs_g = 8.5
+fat_g = 14.7
+fibre_g = 6.7
+sugar_g = 0.7
+
+[[nutrients]]
+id = "baby-corn"
+fdc_id = 169998  # Corn, sweet, yellow, raw
+state = "raw"
+kcal = 86
+protein_g = 3.3
+carbs_g = 18.7
+fat_g = 1.4
+fibre_g = 2
+sugar_g = 6.3
+proxy = true  # closest record: sweet corn
+
+[[nutrients]]
+id = "bacon"
+fdc_id = 168277  # Pork, cured, bacon, unprepared
+state = "raw"
+kcal = 393
+protein_g = 13.7
+carbs_g = 0
+fat_g = 37.1
+fibre_g = 0
+sugar_g = 0.3
+
+[[nutrients]]
+id = "baguette"
+fdc_id = 172675  # Bread, french or vienna (includes sourdough)
+state = "as-sold"
+kcal = 272
+protein_g = 10.8
+carbs_g = 51.9
+fat_g = 2.4
+fibre_g = 2.2
+sugar_g = 4.6
+
+[[nutrients]]
+id = "baked-beans"
+fdc_id = 175182  # Beans, baked, canned, plain or vegetarian
+state = "as-sold"
+kcal = 94
+protein_g = 4.8
+carbs_g = 21.1
+fat_g = 0.4
+fibre_g = 4.1
+sugar_g = 8
+
+[[nutrients]]
+id = "balsamic-vinegar"
+fdc_id = 172241  # Vinegar, balsamic
+state = "as-sold"
+kcal = 88
+protein_g = 0.5
+carbs_g = 17
+fat_g = 0
+sugar_g = 14.9
+
+[[nutrients]]
+id = "bamboo-shoots"
+fdc_id = 169212  # Bamboo shoots, canned, drained solids
+state = "as-sold"
+kcal = 19
+protein_g = 1.7
+carbs_g = 3.2
+fat_g = 0.4
+fibre_g = 1.4
+sugar_g = 1.9
+
+[[nutrients]]
+id = "banana"
+fdc_id = 173944  # Bananas, raw
+state = "raw"
+kcal = 89
+protein_g = 1.1
+carbs_g = 22.8
+fat_g = 0.3
+fibre_g = 2.6
+sugar_g = 12.2
+
+[[nutrients]]
+id = "barbecue-sauce"
+fdc_id = 174523  # Sauce, barbecue
+state = "as-sold"
+kcal = 172
+protein_g = 0.8
+carbs_g = 40.8
+fat_g = 0.6
+fibre_g = 0.9
+sugar_g = 33.2
+
+[[nutrients]]
+id = "barramundi"
+fdc_id = 175142  # Fish, sea bass, mixed species, raw
+state = "raw"
+kcal = 97
+protein_g = 18.4
+carbs_g = 0
+fat_g = 2
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: sea bass
+
+[[nutrients]]
+id = "basa"
+fdc_id = 175165  # Fish, catfish, channel, farmed, raw
+state = "raw"
+kcal = 119
+protein_g = 15.2
+carbs_g = 0
+fat_g = 5.9
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: farmed channel catfish
+
+[[nutrients]]
+id = "basmati-rice"
+fdc_id = 168877  # Rice, white, long-grain, regular, raw, enriched
+state = "dry"
+kcal = 365
+protein_g = 7.1
+carbs_g = 80
+fat_g = 0.7
+fibre_g = 1.3
+sugar_g = 0.1
+
+[[nutrients]]
+id = "bean-sprouts"
+fdc_id = 169957  # Mung beans, mature seeds, sprouted, raw
+state = "raw"
+kcal = 30
+protein_g = 3
+carbs_g = 5.9
+fat_g = 0.2
+fibre_g = 1.8
+sugar_g = 4.1
+
+[[nutrients]]
+id = "beef"
+fdc_id = 171206  # Beef, chuck for stew, separable lean and fat, all grades, raw
+state = "raw"
+kcal = 128
+protein_g = 21.8
+carbs_g = 0.2
+fat_g = 4.5
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "beef-mince"
+fdc_id = 174036  # Beef, ground, 80% lean meat / 20% fat, raw
+state = "raw"
+kcal = 254
+protein_g = 17.2
+carbs_g = 0
+fat_g = 20
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "beetroot"
+fdc_id = 169145  # Beets, raw
+state = "raw"
+kcal = 43
+protein_g = 1.6
+carbs_g = 9.6
+fat_g = 0.2
+fibre_g = 2.8
+sugar_g = 6.8
+
+[[nutrients]]
+id = "bell-pepper"
+fdc_id = 170108  # Peppers, sweet, red, raw
+state = "raw"
+kcal = 26
+protein_g = 1
+carbs_g = 6
+fat_g = 0.3
+fibre_g = 2.1
+sugar_g = 4.2
+
+[[nutrients]]
+id = "birds-eye-chillies"
+fdc_id = 170106  # Peppers, hot chili, red, raw
+state = "raw"
+kcal = 40
+protein_g = 1.9
+carbs_g = 8.8
+fat_g = 0.4
+fibre_g = 1.5
+sugar_g = 5.3
+
+[[nutrients]]
+id = "bitter-gourd"
+fdc_id = 168393  # Balsam-pear (bitter gourd), pods, raw
+state = "raw"
+kcal = 17
+protein_g = 1
+carbs_g = 3.7
+fat_g = 0.2
+fibre_g = 2.8
+
+[[nutrients]]
+id = "black-bean-sauce"
+fdc_id = 172886  # Sauce, hoisin, ready-to-serve
+state = "as-sold"
+kcal = 220
+protein_g = 3.3
+carbs_g = 44.1
+fat_g = 3.4
+fibre_g = 2.8
+sugar_g = 27.3
+proxy = true  # closest record: hoisin sauce
+
+[[nutrients]]
+id = "black-beans"
+fdc_id = 175188  # Beans, black turtle, mature seeds, canned
+state = "as-sold"
+kcal = 91
+protein_g = 6
+carbs_g = 16.6
+fat_g = 0.3
+fibre_g = 6.9
+sugar_g = 0.2
+
+[[nutrients]]
+id = "black-chickpeas"
+fdc_id = 173756  # Chickpeas (garbanzo beans, bengal gram), mature seeds, raw
+state = "dry"
+kcal = 378
+protein_g = 20.5
+carbs_g = 63
+fat_g = 6
+fibre_g = 12.2
+sugar_g = 10.7
+
+[[nutrients]]
+id = "black-eyed-peas"
+fdc_id = 173758  # Cowpeas, common (blackeyes, crowder, southern), mature seeds, raw
+state = "dry"
+kcal = 336
+protein_g = 23.5
+carbs_g = 60
+fat_g = 1.3
+fibre_g = 10.6
+sugar_g = 6.9
+
+[[nutrients]]
+id = "black-rice"
+fdc_id = 169703  # Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)
+state = "dry"
+kcal = 367
+protein_g = 7.5
+carbs_g = 76.2
+fat_g = 3.2
+fibre_g = 3.6
+sugar_g = 0.7
+proxy = true  # closest record: brown rice
+
+[[nutrients]]
+id = "black-vinegar"
+fdc_id = 172240  # Vinegar, red wine
+state = "as-sold"
+kcal = 19
+protein_g = 0
+carbs_g = 0.3
+fat_g = 0
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: red wine vinegar
+
+[[nutrients]]
+id = "blue-cheese"
+fdc_id = 172175  # Cheese, blue
+state = "as-sold"
+kcal = 353
+protein_g = 21.4
+carbs_g = 2.3
+fat_g = 28.7
+fibre_g = 0
+sugar_g = 0.5
+
+[[nutrients]]
+id = "blueberries"
+fdc_id = 171711  # Blueberries, raw
+state = "raw"
+kcal = 57
+protein_g = 0.7
+carbs_g = 14.5
+fat_g = 0.3
+fibre_g = 2.4
+sugar_g = 10
+
+[[nutrients]]
+id = "bok-choy"
+fdc_id = 170390  # Cabbage, chinese (pak-choi), raw
+state = "raw"
+kcal = 13
+protein_g = 1.5
+carbs_g = 2.2
+fat_g = 0.2
+fibre_g = 1
+sugar_g = 1.2
+
+[[nutrients]]
+id = "bomba-rice"
+fdc_id = 168879  # Rice, white, medium-grain, raw, enriched
+state = "dry"
+kcal = 360
+protein_g = 6.6
+carbs_g = 79.3
+fat_g = 0.6
+fibre_g = 1.4
+
+[[nutrients]]
+id = "bombay-duck"
+fdc_id = 173713  # Fish, whiting, mixed species, raw
+state = "raw"
+kcal = 90
+protein_g = 18.3
+carbs_g = 0
+fat_g = 1.3
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: whiting
+
+[[nutrients]]
+id = "bonito-flakes"
+fdc_id = 174190  # Fish, cod, Atlantic, dried and salted
+state = "dry"
+kcal = 290
+protein_g = 62.8
+carbs_g = 0
+fat_g = 2.4
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: dried salted cod
+
+[[nutrients]]
+id = "boondi"
+fdc_id = 174288  # Chickpea flour (besan)
+state = "dry"
+kcal = 387
+protein_g = 22.4
+carbs_g = 57.8
+fat_g = 6.7
+fibre_g = 10.8
+sugar_g = 10.8
+proxy = true  # closest record: fried chickpea-flour pearls; besan before frying
+
+[[nutrients]]
+id = "borlotti-beans"
+fdc_id = 173737  # Beans, cranberry (roman), mature seeds, canned
+state = "as-sold"
+kcal = 83
+protein_g = 5.5
+carbs_g = 15.1
+fat_g = 0.3
+fibre_g = 6.3
+
+[[nutrients]]
+id = "bottle-gourd"
+fdc_id = 169232  # Gourd, white-flowered (calabash), raw
+state = "raw"
+kcal = 14
+protein_g = 0.6
+carbs_g = 3.4
+fat_g = 0
+fibre_g = 0.5
+
+[[nutrients]]
+id = "bread-flour"
+fdc_id = 168896  # Wheat flour, white, bread, enriched
+state = "dry"
+kcal = 361
+protein_g = 12
+carbs_g = 72.5
+fat_g = 1.7
+fibre_g = 2.4
+sugar_g = 0.3
+
+[[nutrients]]
+id = "breadcrumbs"
+fdc_id = 174928  # Bread, crumbs, dry, grated, plain
+state = "as-sold"
+kcal = 395
+protein_g = 13.3
+carbs_g = 72
+fat_g = 5.3
+fibre_g = 4.5
+sugar_g = 6.2
+
+[[nutrients]]
+id = "brinjal"
+fdc_id = 169228  # Eggplant, raw
+state = "raw"
+kcal = 25
+protein_g = 1
+carbs_g = 5.9
+fat_g = 0.2
+fibre_g = 3
+sugar_g = 3.5
+
+[[nutrients]]
+id = "broad-beans"
+fdc_id = 170377  # Broadbeans, immature seeds, raw
+state = "raw"
+kcal = 72
+protein_g = 5.6
+carbs_g = 11.7
+fat_g = 0.6
+fibre_g = 4.2
+
+[[nutrients]]
+id = "broccoli"
+fdc_id = 170379  # Broccoli, raw
+state = "raw"
+kcal = 34
+protein_g = 2.8
+carbs_g = 6.6
+fat_g = 0.4
+fibre_g = 2.6
+sugar_g = 1.7
+
+[[nutrients]]
+id = "broken-wheat"
+fdc_id = 170688  # Bulgur, dry
+state = "dry"
+kcal = 342
+protein_g = 12.3
+carbs_g = 75.9
+fat_g = 1.3
+fibre_g = 12.5
+sugar_g = 0.4
+proxy = true  # closest record: bulgur
+
+[[nutrients]]
+id = "brown-rice"
+fdc_id = 169703  # Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)
+state = "dry"
+kcal = 367
+protein_g = 7.5
+carbs_g = 76.2
+fat_g = 3.2
+fibre_g = 3.6
+sugar_g = 0.7
+
+[[nutrients]]
+id = "brown-sugar"
+fdc_id = 168833  # Sugars, brown
+state = "as-sold"
+kcal = 380
+protein_g = 0.1
+carbs_g = 98.1
+fat_g = 0
+fibre_g = 0
+sugar_g = 97
+
+[[nutrients]]
+id = "buckwheat-flour"
+fdc_id = 170687  # Buckwheat flour, whole-groat
+state = "dry"
+kcal = 335
+protein_g = 12.6
+carbs_g = 70.6
+fat_g = 3.1
+fibre_g = 10
+sugar_g = 2.6
+
+[[nutrients]]
+id = "bulgur"
+fdc_id = 170688  # Bulgur, dry
+state = "dry"
+kcal = 342
+protein_g = 12.3
+carbs_g = 75.9
+fat_g = 1.3
+fibre_g = 12.5
+sugar_g = 0.4
+
+[[nutrients]]
+id = "burger-buns"
+fdc_id = 172796  # Rolls, hamburger or hotdog, plain
+state = "as-sold"
+kcal = 279
+protein_g = 9.8
+carbs_g = 50.1
+fat_g = 3.9
+fibre_g = 1.8
+sugar_g = 7.3
+
+[[nutrients]]
+id = "butter"
+fdc_id = 173410  # Butter, salted
+state = "as-sold"
+kcal = 717
+protein_g = 0.8
+carbs_g = 0.1
+fat_g = 81.1
+fibre_g = 0
+sugar_g = 0.1
+
+[[nutrients]]
+id = "butter-beans"
+fdc_id = 174254  # Lima beans, large, mature seeds, canned
+state = "as-sold"
+kcal = 79
+protein_g = 4.9
+carbs_g = 14.9
+fat_g = 0.2
+fibre_g = 4.8
+
+[[nutrients]]
+id = "buttermilk"
+fdc_id = 170874  # Milk, buttermilk, fluid, cultured, lowfat
+state = "as-sold"
+kcal = 40
+protein_g = 3.3
+carbs_g = 4.8
+fat_g = 1.1
+fibre_g = 0
+sugar_g = 5.4
+
+[[nutrients]]
+id = "butternut-squash"
+fdc_id = 169295  # Squash, winter, butternut, raw
+state = "raw"
+kcal = 45
+protein_g = 1
+carbs_g = 11.7
+fat_g = 0.1
+fibre_g = 2
+sugar_g = 2.2
+
+[[nutrients]]
+id = "cabbage"
+fdc_id = 169975  # Cabbage, raw
+state = "raw"
+kcal = 25
+protein_g = 1.3
+carbs_g = 5.8
+fat_g = 0.1
+fibre_g = 2.5
+sugar_g = 3.2
+
+[[nutrients]]
+id = "cake-flour"
+fdc_id = 169723  # Wheat flour, white, cake, enriched
+state = "dry"
+kcal = 362
+protein_g = 8.2
+carbs_g = 78
+fat_g = 0.9
+fibre_g = 1.7
+sugar_g = 0.3
+
+[[nutrients]]
+id = "candied-peel"
+fdc_id = 167781  # Candied fruit
+state = "as-sold"
+kcal = 322
+protein_g = 0.3
+carbs_g = 82.7
+fat_g = 0.1
+fibre_g = 1.6
+sugar_g = 80.7
+
+[[nutrients]]
+id = "cane-vinegar"
+fdc_id = 172237  # Vinegar, distilled
+state = "as-sold"
+kcal = 18
+protein_g = 0
+carbs_g = 0
+fat_g = 0
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: distilled vinegar
+
+[[nutrients]]
+id = "canned-tomatoes"
+fdc_id = 170051  # Tomatoes, red, ripe, canned, packed in tomato juice
+state = "as-sold"
+kcal = 16
+protein_g = 0.8
+carbs_g = 3.5
+fat_g = 0.2
+fibre_g = 1.9
+sugar_g = 2.5
+
+[[nutrients]]
+id = "canned-tuna"
+fdc_id = 173709  # Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)
+state = "as-sold"
+kcal = 86
+protein_g = 19.4
+carbs_g = 0
+fat_g = 1
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "cannellini-beans"
+fdc_id = 175204  # Beans, white, mature seeds, canned
+state = "as-sold"
+kcal = 114
+protein_g = 7.3
+carbs_g = 21.2
+fat_g = 0.3
+fibre_g = 4.8
+sugar_g = 0.3
+
+[[nutrients]]
+id = "cannelloni-tubes"
+fdc_id = 169736  # Pasta, dry, enriched
+state = "dry"
+kcal = 371
+protein_g = 13
+carbs_g = 74.7
+fat_g = 1.5
+fibre_g = 3.2
+sugar_g = 2.7
+
+[[nutrients]]
+id = "capers"
+fdc_id = 172238  # Capers, canned
+state = "as-sold"
+kcal = 23
+protein_g = 2.4
+carbs_g = 4.9
+fat_g = 0.9
+fibre_g = 3.2
+sugar_g = 0.4
+
+[[nutrients]]
+id = "carrot"
+fdc_id = 170393  # Carrots, raw
+state = "raw"
+kcal = 41
+protein_g = 0.9
+carbs_g = 9.6
+fat_g = 0.2
+fibre_g = 2.8
+sugar_g = 4.7
+
+[[nutrients]]
+id = "cashews"
+fdc_id = 170162  # Nuts, cashew nuts, raw
+state = "dry"
+kcal = 553
+protein_g = 18.2
+carbs_g = 30.2
+fat_g = 43.9
+fibre_g = 3.3
+sugar_g = 5.9
+
+[[nutrients]]
+id = "cassava"
+fdc_id = 169985  # Cassava, raw
+state = "raw"
+kcal = 160
+protein_g = 1.4
+carbs_g = 38.1
+fat_g = 0.3
+fibre_g = 1.8
+sugar_g = 1.7
+
+[[nutrients]]
+id = "catla"
+fdc_id = 171952  # Fish, carp, raw
+state = "raw"
+kcal = 127
+protein_g = 17.8
+carbs_g = 0
+fat_g = 5.6
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: carp
+
+[[nutrients]]
+id = "cauliflower"
+fdc_id = 169986  # Cauliflower, raw
+state = "raw"
+kcal = 25
+protein_g = 1.9
+carbs_g = 5
+fat_g = 0.3
+fibre_g = 2
+sugar_g = 1.9
+
+[[nutrients]]
+id = "celeriac"
+fdc_id = 170400  # Celeriac, raw
+state = "raw"
+kcal = 42
+protein_g = 1.5
+carbs_g = 9.2
+fat_g = 0.3
+fibre_g = 1.8
+sugar_g = 1.6
+
+[[nutrients]]
+id = "celery"
+fdc_id = 169988  # Celery, raw
+state = "raw"
+kcal = 14
+protein_g = 0.7
+carbs_g = 3
+fat_g = 0.2
+fibre_g = 1.6
+sugar_g = 1.3
+
+[[nutrients]]
+id = "chana-dal"
+fdc_id = 173756  # Chickpeas (garbanzo beans, bengal gram), mature seeds, raw
+state = "dry"
+kcal = 378
+protein_g = 20.5
+carbs_g = 63
+fat_g = 6
+fibre_g = 12.2
+sugar_g = 10.7
+proxy = true  # closest record: whole chickpeas
+
+[[nutrients]]
+id = "charoli"
+fdc_id = 170562  # Seeds, sunflower seed kernels, dried
+state = "dry"
+kcal = 584
+protein_g = 20.8
+carbs_g = 20
+fat_g = 51.5
+fibre_g = 8.6
+sugar_g = 2.6
+proxy = true  # closest record: sunflower seeds
+
+[[nutrients]]
+id = "cheddar"
+fdc_id = 170899  # Cheese, cheddar, sharp, sliced
+state = "as-sold"
+kcal = 410
+protein_g = 24.2
+carbs_g = 2.1
+fat_g = 33.8
+fibre_g = 0
+sugar_g = 0.3
+
+[[nutrients]]
+id = "cheese-filled-pasta"
+fdc_id = 172094  # Tortellini, pasta with cheese filling, fresh-refrigerated, as purchased
+state = "as-sold"
+kcal = 307
+protein_g = 13.5
+carbs_g = 47
+fat_g = 7.2
+fibre_g = 1.9
+sugar_g = 0.9
+
+[[nutrients]]
+id = "cherries"
+fdc_id = 171719  # Cherries, sweet, raw
+state = "raw"
+kcal = 63
+protein_g = 1.1
+carbs_g = 16
+fat_g = 0.2
+fibre_g = 2.1
+sugar_g = 12.8
+
+[[nutrients]]
+id = "cherry-tomatoes"
+fdc_id = 170457  # Tomatoes, red, ripe, raw, year round average
+state = "raw"
+kcal = 18
+protein_g = 0.9
+carbs_g = 3.9
+fat_g = 0.2
+fibre_g = 1.2
+sugar_g = 2.6
+
+[[nutrients]]
+id = "chestnuts"
+fdc_id = 170190  # Nuts, chestnuts, european, roasted
+state = "as-sold"
+kcal = 245
+protein_g = 3.2
+carbs_g = 53
+fat_g = 2.2
+fibre_g = 5.1
+sugar_g = 10.6
+
+[[nutrients]]
+id = "chhena"
+fdc_id = 172179  # Cheese, cottage, creamed, large or small curd
+state = "as-sold"
+kcal = 98
+protein_g = 11.1
+carbs_g = 3.4
+fat_g = 4.3
+fibre_g = 0
+sugar_g = 2.7
+proxy = true  # closest record: creamed cottage cheese
+
+[[nutrients]]
+id = "chia-seeds"
+fdc_id = 170554  # Seeds, chia seeds, dried
+state = "dry"
+kcal = 486
+protein_g = 16.5
+carbs_g = 42.1
+fat_g = 30.7
+fibre_g = 34.4
+
+[[nutrients]]
+id = "chicken"
+fdc_id = 171447  # Chicken, broilers or fryers, meat and skin, raw
+state = "raw"
+kcal = 215
+protein_g = 18.6
+carbs_g = 0
+fat_g = 15.1
+fibre_g = 0
+sugar_g = 0
+edible = 0.75  # bone-in pieces and whole birds; about a quarter of the weight is bone
+
+[[nutrients]]
+id = "chicken-mince"
+fdc_id = 171116  # Chicken, ground, raw
+state = "raw"
+kcal = 143
+protein_g = 17.4
+carbs_g = 0
+fat_g = 8.1
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "chicken-stock"
+fdc_id = 172884  # Soup, stock, chicken, home-prepared
+state = "as-sold"
+kcal = 36
+protein_g = 2.5
+carbs_g = 3.5
+fat_g = 1.2
+fibre_g = 0
+sugar_g = 1.6
+
+[[nutrients]]
+id = "chickpeas"
+fdc_id = 173756  # Chickpeas (garbanzo beans, bengal gram), mature seeds, raw
+state = "dry"
+kcal = 378
+protein_g = 20.5
+carbs_g = 63
+fat_g = 6
+fibre_g = 12.2
+sugar_g = 10.7
+# g and cup are dried chickpeas; a can is weighed as the dried chickpeas it holds
+
+[[nutrients]]
+id = "chilli-garlic-sauce"
+fdc_id = 171186  # Sauce, hot chile, sriracha
+state = "as-sold"
+kcal = 93
+protein_g = 1.9
+carbs_g = 19.2
+fat_g = 0.9
+fibre_g = 2.2
+sugar_g = 15.1
+proxy = true  # closest record: sriracha
+
+[[nutrients]]
+id = "chilli-oil"
+fdc_id = 171016  # Oil, sesame, salad or cooking
+state = "as-sold"
+kcal = 884
+protein_g = 0
+carbs_g = 0
+fat_g = 100
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: sesame oil
+
+[[nutrients]]
+id = "chinese-cabbage"
+fdc_id = 169979  # Cabbage, chinese (pe-tsai), raw
+state = "raw"
+kcal = 16
+protein_g = 1.2
+carbs_g = 3.2
+fat_g = 0.2
+fibre_g = 1.2
+sugar_g = 1.4
+
+[[nutrients]]
+id = "chocolate-chips"
+fdc_id = 167976  # Candies, semisweet chocolate
+state = "as-sold"
+kcal = 480
+protein_g = 4.2
+carbs_g = 63.9
+fat_g = 30
+fibre_g = 5.9
+sugar_g = 54.5
+
+[[nutrients]]
+id = "chorizo"
+fdc_id = 173859  # Sausage, pork, chorizo, link or ground, raw
+state = "raw"
+kcal = 296
+protein_g = 13.6
+carbs_g = 3.8
+fat_g = 25.1
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "clams"
+fdc_id = 174214  # Mollusks, clam, mixed species, raw
+state = "raw"
+kcal = 86
+protein_g = 14.7
+carbs_g = 3.6
+fat_g = 1
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "cluster-beans"
+fdc_id = 169961  # Beans, snap, green, raw
+state = "raw"
+kcal = 31
+protein_g = 1.8
+carbs_g = 7
+fat_g = 0.2
+fibre_g = 2.7
+sugar_g = 3.3
+proxy = true  # closest record: green beans
+
+[[nutrients]]
+id = "cocoa-powder"
+fdc_id = 169593  # Cocoa, dry powder, unsweetened
+state = "dry"
+kcal = 228
+protein_g = 19.6
+carbs_g = 57.9
+fat_g = 13.7
+fibre_g = 37
+sugar_g = 1.8
+
+[[nutrients]]
+id = "coconut"
+fdc_id = 170169  # Nuts, coconut meat, raw
+state = "raw"
+kcal = 354
+protein_g = 3.3
+carbs_g = 15.2
+fat_g = 33.5
+fibre_g = 9
+sugar_g = 6.2
+
+[[nutrients]]
+id = "coconut-cream"
+fdc_id = 170580  # Nuts, coconut cream, raw (liquid expressed from grated meat)
+state = "as-sold"
+kcal = 330
+protein_g = 3.6
+carbs_g = 6.7
+fat_g = 34.7
+fibre_g = 2.2
+
+[[nutrients]]
+id = "coconut-milk"
+fdc_id = 170173  # Nuts, coconut milk, canned (liquid expressed from grated meat and water)
+state = "as-sold"
+kcal = 197
+protein_g = 2
+carbs_g = 2.8
+fat_g = 21.3
+
+[[nutrients]]
+id = "coconut-oil"
+fdc_id = 171412  # Oil, coconut
+state = "as-sold"
+kcal = 892
+protein_g = 0
+carbs_g = 0
+fat_g = 99.1
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "cod"
+fdc_id = 171955  # Fish, cod, Atlantic, raw
+state = "raw"
+kcal = 82
+protein_g = 17.8
+carbs_g = 0
+fat_g = 0.7
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "collard-greens"
+fdc_id = 170406  # Collards, raw
+state = "raw"
+kcal = 32
+protein_g = 3
+carbs_g = 5.4
+fat_g = 0.6
+fibre_g = 4
+sugar_g = 0.5
+
+[[nutrients]]
+id = "colocasia"
+fdc_id = 169308  # Taro, raw
+state = "raw"
+kcal = 112
+protein_g = 1.5
+carbs_g = 26.5
+fat_g = 0.2
+fibre_g = 4.1
+sugar_g = 0.4
+
+[[nutrients]]
+id = "colocasia-leaves"
+fdc_id = 168487  # Taro leaves, raw
+state = "raw"
+kcal = 42
+protein_g = 5
+carbs_g = 6.7
+fat_g = 0.7
+fibre_g = 3.7
+sugar_g = 3
+
+[[nutrients]]
+id = "condensed-milk"
+fdc_id = 171275  # Milk, canned, condensed, sweetened
+state = "as-sold"
+kcal = 321
+protein_g = 7.9
+carbs_g = 54.4
+fat_g = 8.7
+fibre_g = 0
+sugar_g = 54.4
+
+[[nutrients]]
+id = "corn-on-the-cob"
+fdc_id = 169998  # Corn, sweet, yellow, raw
+state = "raw"
+kcal = 86
+protein_g = 3.3
+carbs_g = 18.7
+fat_g = 1.4
+fibre_g = 2
+sugar_g = 6.3
+
+[[nutrients]]
+id = "corn-tortillas"
+fdc_id = 175036  # Tortillas, ready-to-bake or -fry, corn
+state = "as-sold"
+kcal = 218
+protein_g = 5.7
+carbs_g = 44.6
+fat_g = 2.9
+fibre_g = 6.3
+sugar_g = 0.9
+
+[[nutrients]]
+id = "cornflour"
+fdc_id = 169698  # Cornstarch
+state = "dry"
+kcal = 381
+protein_g = 0.3
+carbs_g = 91.3
+fat_g = 0.1
+fibre_g = 0.9
+sugar_g = 0
+
+[[nutrients]]
+id = "cornmeal"
+fdc_id = 169697  # Cornmeal, whole-grain, yellow
+state = "dry"
+kcal = 362
+protein_g = 8.1
+carbs_g = 76.9
+fat_g = 3.6
+fibre_g = 7.3
+sugar_g = 0.6
+
+[[nutrients]]
+id = "cottage-cheese"
+fdc_id = 172179  # Cheese, cottage, creamed, large or small curd
+state = "as-sold"
+kcal = 98
+protein_g = 11.1
+carbs_g = 3.4
+fat_g = 4.3
+fibre_g = 0
+sugar_g = 2.7
+
+[[nutrients]]
+id = "couscous"
+fdc_id = 169699  # Couscous, dry
+state = "dry"
+kcal = 376
+protein_g = 12.8
+carbs_g = 77.4
+fat_g = 0.6
+fibre_g = 5
+
+[[nutrients]]
+id = "crab"
+fdc_id = 174204  # Crustaceans, crab, blue, raw
+state = "raw"
+kcal = 87
+protein_g = 18.1
+carbs_g = 0
+fat_g = 1.1
+fibre_g = 0
+
+[[nutrients]]
+id = "cranberry-sauce"
+fdc_id = 173961  # Cranberry sauce, canned, sweetened
+state = "as-sold"
+kcal = 159
+protein_g = 0.9
+carbs_g = 40.4
+fat_g = 0.1
+fibre_g = 1.1
+sugar_g = 31.8
+
+[[nutrients]]
+id = "cream"
+fdc_id = 170859  # Cream, fluid, heavy whipping
+state = "as-sold"
+kcal = 340
+protein_g = 2.8
+carbs_g = 2.8
+fat_g = 36.1
+fibre_g = 0
+sugar_g = 2.9
+
+[[nutrients]]
+id = "cream-cheese"
+fdc_id = 173418  # Cheese, cream
+state = "as-sold"
+kcal = 350
+protein_g = 6.2
+carbs_g = 5.5
+fat_g = 34.4
+fibre_g = 0
+sugar_g = 3.8
+
+[[nutrients]]
+id = "creme-fraiche"
+fdc_id = 171257  # Cream, sour, cultured
+state = "as-sold"
+kcal = 198
+protein_g = 2.4
+carbs_g = 4.6
+fat_g = 19.4
+fibre_g = 0
+sugar_g = 3.4
+proxy = true  # closest record: cultured sour cream
+
+[[nutrients]]
+id = "cucumber"
+fdc_id = 168409  # Cucumber, with peel, raw
+state = "raw"
+kcal = 15
+protein_g = 0.7
+carbs_g = 3.6
+fat_g = 0.1
+fibre_g = 0.5
+sugar_g = 1.7
+
+[[nutrients]]
+id = "curd"
+fdc_id = 171284  # Yogurt, plain, whole milk
+state = "as-sold"
+kcal = 61
+protein_g = 3.5
+carbs_g = 4.7
+fat_g = 3.2
+fibre_g = 0
+sugar_g = 4.7
+
+[[nutrients]]
+id = "currants"
+fdc_id = 171724  # Currants, zante, dried
+state = "dry"
+kcal = 290
+protein_g = 3.4
+carbs_g = 77
+fat_g = 0.2
+fibre_g = 4.4
+sugar_g = 62.3
+
+[[nutrients]]
+id = "dark-chocolate"
+fdc_id = 170273  # Chocolate, dark, 70-85% cacao solids
+state = "as-sold"
+kcal = 598
+protein_g = 7.8
+carbs_g = 45.9
+fat_g = 42.6
+fibre_g = 10.9
+sugar_g = 24
+
+[[nutrients]]
+id = "dark-soy-sauce"
+fdc_id = 174277  # Soy sauce made from soy and wheat (shoyu)
+state = "as-sold"
+kcal = 53
+protein_g = 8.1
+carbs_g = 4.9
+fat_g = 0.6
+fibre_g = 0.8
+sugar_g = 0.4
+
+[[nutrients]]
+id = "dates"
+fdc_id = 168191  # Dates, medjool
+state = "dry"
+kcal = 277
+protein_g = 1.8
+carbs_g = 75
+fat_g = 0.1
+fibre_g = 6.7
+sugar_g = 66.5
+
+[[nutrients]]
+id = "desiccated-coconut"
+fdc_id = 170170  # Nuts, coconut meat, dried (desiccated), not sweetened
+state = "dry"
+kcal = 660
+protein_g = 6.9
+carbs_g = 23.6
+fat_g = 64.5
+fibre_g = 16.3
+sugar_g = 7.3
+
+[[nutrients]]
+id = "digestive-biscuits"
+fdc_id = 174957  # Cookies, graham crackers, plain or honey (includes cinnamon)
+state = "as-sold"
+kcal = 430
+protein_g = 6.7
+carbs_g = 77.7
+fat_g = 10.6
+fibre_g = 3.4
+sugar_g = 24.9
+proxy = true  # closest record: graham crackers
+
+[[nutrients]]
+id = "dijon-mustard"
+fdc_id = 172234  # Mustard, prepared, yellow
+state = "as-sold"
+kcal = 60
+protein_g = 3.7
+carbs_g = 5.8
+fat_g = 3.3
+fibre_g = 4
+sugar_g = 0.9
+proxy = true  # closest record: yellow mustard
+
+[[nutrients]]
+id = "doenjang"
+fdc_id = 172442  # Miso
+state = "as-sold"
+kcal = 198
+protein_g = 12.8
+carbs_g = 25.4
+fat_g = 6
+fibre_g = 5.4
+sugar_g = 6.2
+proxy = true  # closest record: miso
+
+[[nutrients]]
+id = "doubanjiang"
+fdc_id = 172442  # Miso
+state = "as-sold"
+kcal = 198
+protein_g = 12.8
+carbs_g = 25.4
+fat_g = 6
+fibre_g = 5.4
+sugar_g = 6.2
+proxy = true  # closest record: miso
+
+[[nutrients]]
+id = "dried-apricots"
+fdc_id = 173941  # Apricots, dried, sulfured, uncooked
+state = "dry"
+kcal = 241
+protein_g = 3.4
+carbs_g = 62.6
+fat_g = 0.5
+fibre_g = 7.3
+sugar_g = 53.4
+
+[[nutrients]]
+id = "dried-coconut"
+fdc_id = 170170  # Nuts, coconut meat, dried (desiccated), not sweetened
+state = "dry"
+kcal = 660
+protein_g = 6.9
+carbs_g = 23.6
+fat_g = 64.5
+fibre_g = 16.3
+sugar_g = 7.3
+
+[[nutrients]]
+id = "dried-fava-beans"
+fdc_id = 175205  # Broadbeans (fava beans), mature seeds, raw
+state = "dry"
+kcal = 341
+protein_g = 26.1
+carbs_g = 58.3
+fat_g = 1.5
+fibre_g = 25
+sugar_g = 5.7
+
+[[nutrients]]
+id = "dried-fish"
+fdc_id = 174190  # Fish, cod, Atlantic, dried and salted
+state = "dry"
+kcal = 290
+protein_g = 62.8
+carbs_g = 0
+fat_g = 2.4
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "dried-mango"
+fdc_id = 169091  # Mango, dried, sweetened
+state = "dry"
+kcal = 319
+protein_g = 2.5
+carbs_g = 78.6
+fat_g = 1.2
+fibre_g = 2.4
+sugar_g = 66.3
+
+[[nutrients]]
+id = "dried-mushrooms"
+fdc_id = 168436  # Mushrooms, shiitake, dried
+state = "dry"
+kcal = 296
+protein_g = 9.6
+carbs_g = 75.4
+fat_g = 1
+fibre_g = 11.5
+sugar_g = 2.2
+
+[[nutrients]]
+id = "dried-shrimp"
+fdc_id = 174190  # Fish, cod, Atlantic, dried and salted
+state = "dry"
+kcal = 290
+protein_g = 62.8
+carbs_g = 0
+fat_g = 2.4
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: dried salted cod
+
+[[nutrients]]
+id = "dried-white-peas"
+fdc_id = 172428  # Peas, green, split, mature seeds, raw
+state = "dry"
+kcal = 364
+protein_g = 23.1
+carbs_g = 61.6
+fat_g = 3.9
+fibre_g = 22.2
+sugar_g = 3.1
+proxy = true  # closest record: green split peas
+
+[[nutrients]]
+id = "drumsticks"
+fdc_id = 170483  # Drumstick pods, raw
+state = "raw"
+kcal = 37
+protein_g = 2.1
+carbs_g = 8.5
+fat_g = 0.2
+fibre_g = 3.2
+
+[[nutrients]]
+id = "duck"
+fdc_id = 172408  # Duck, domesticated, meat and skin, raw
+state = "raw"
+kcal = 404
+protein_g = 11.5
+carbs_g = 0
+fat_g = 39.3
+fibre_g = 0
+sugar_g = 0
+edible = 0.6  # whole duck; bone and rendered fat
+
+[[nutrients]]
+id = "edamame"
+fdc_id = 168410  # Edamame, frozen, unprepared
+state = "raw"
+kcal = 109
+protein_g = 11.2
+carbs_g = 7.6
+fat_g = 4.7
+fibre_g = 4.8
+sugar_g = 2.5
+
+[[nutrients]]
+id = "egg"
+fdc_id = 171287  # Egg, whole, raw, fresh
+state = "raw"
+kcal = 143
+protein_g = 12.6
+carbs_g = 0.7
+fat_g = 9.5
+fibre_g = 0
+sugar_g = 0.4
+
+[[nutrients]]
+id = "egg-noodles"
+fdc_id = 169731  # Noodles, egg, dry, enriched
+state = "dry"
+kcal = 384
+protein_g = 14.2
+carbs_g = 71.3
+fat_g = 4.4
+fibre_g = 3.3
+sugar_g = 1.9
+
+[[nutrients]]
+id = "elephant-foot-yam"
+fdc_id = 170071  # Yam, raw
+state = "raw"
+kcal = 118
+protein_g = 1.5
+carbs_g = 27.9
+fat_g = 0.2
+fibre_g = 4.1
+sugar_g = 0.5
+proxy = true  # closest record: yam
+
+[[nutrients]]
+id = "emmental"
+fdc_id = 171251  # Cheese, swiss
+state = "as-sold"
+kcal = 393
+protein_g = 27
+carbs_g = 1.4
+fat_g = 31
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "english-muffins"
+fdc_id = 175063  # English muffins, plain, enriched, without calcium propionate(includes sourdough)
+state = "as-sold"
+kcal = 235
+protein_g = 7.7
+carbs_g = 46
+fat_g = 1.8
+fibre_g = 2.7
+
+[[nutrients]]
+id = "evaporated-milk"
+fdc_id = 172194  # Milk, canned, evaporated, with added vitamin A
+state = "as-sold"
+kcal = 134
+protein_g = 6.8
+carbs_g = 10
+fat_g = 7.6
+fibre_g = 0
+
+[[nutrients]]
+id = "extra-virgin-olive-oil"
+fdc_id = 171413  # Oil, olive, salad or cooking
+state = "as-sold"
+kcal = 884
+protein_g = 0
+carbs_g = 0
+fat_g = 100
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "fenugreek-leaves"
+fdc_id = 168462  # Spinach, raw
+state = "raw"
+kcal = 23
+protein_g = 2.9
+carbs_g = 3.6
+fat_g = 0.4
+fibre_g = 2.2
+sugar_g = 0.4
+proxy = true  # closest record: spinach
+
+[[nutrients]]
+id = "feta"
+fdc_id = 173420  # Cheese, feta
+state = "as-sold"
+kcal = 265
+protein_g = 14.2
+carbs_g = 3.9
+fat_g = 21.5
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "filo-pastry"
+fdc_id = 172791  # Phyllo dough
+state = "as-sold"
+kcal = 299
+protein_g = 7.1
+carbs_g = 52.6
+fat_g = 6
+fibre_g = 1.9
+sugar_g = 0.2
+
+[[nutrients]]
+id = "finger-millet-flour"
+fdc_id = 169702  # Millet, raw
+state = "dry"
+kcal = 378
+protein_g = 11
+carbs_g = 72.8
+fat_g = 4.2
+fibre_g = 8.5
+proxy = true  # closest record: millet
+
+[[nutrients]]
+id = "fish-sauce"
+fdc_id = 174531  # Sauce, fish, ready-to-serve
+state = "as-sold"
+kcal = 35
+protein_g = 5.1
+carbs_g = 3.6
+fat_g = 0
+fibre_g = 0
+sugar_g = 3.6
+
+[[nutrients]]
+id = "flat-beans"
+fdc_id = 169961  # Beans, snap, green, raw
+state = "raw"
+kcal = 31
+protein_g = 1.8
+carbs_g = 7
+fat_g = 0.2
+fibre_g = 2.7
+sugar_g = 3.3
+
+[[nutrients]]
+id = "flat-rice-noodles"
+fdc_id = 169742  # Rice noodles, dry
+state = "dry"
+kcal = 364
+protein_g = 6
+carbs_g = 80.2
+fat_g = 0.6
+fibre_g = 1.6
+sugar_g = 0.1
+
+[[nutrients]]
+id = "flattened-rice"
+fdc_id = 169756  # Rice, white, long-grain, regular, raw, unenriched
+state = "dry"
+kcal = 365
+protein_g = 7.1
+carbs_g = 80
+fat_g = 0.7
+fibre_g = 1.3
+sugar_g = 0.1
+proxy = true  # closest record: raw white rice
+
+[[nutrients]]
+id = "flour-tortillas"
+fdc_id = 175037  # Tortillas, ready-to-bake or -fry, flour, refrigerated
+state = "as-sold"
+kcal = 306
+protein_g = 8.2
+carbs_g = 49.4
+fat_g = 8
+fibre_g = 3.5
+sugar_g = 3.7
+
+[[nutrients]]
+id = "freekeh"
+fdc_id = 169721  # Wheat, durum
+state = "dry"
+kcal = 339
+protein_g = 13.7
+carbs_g = 71.1
+fat_g = 2.5
+proxy = true  # closest record: durum wheat
+
+[[nutrients]]
+id = "french-beans"
+fdc_id = 169961  # Beans, snap, green, raw
+state = "raw"
+kcal = 31
+protein_g = 1.8
+carbs_g = 7
+fat_g = 0.2
+fibre_g = 2.7
+sugar_g = 3.3
+
+[[nutrients]]
+id = "frozen-parathas"
+fdc_id = 174076  # Bread, paratha, whole wheat, commercially prepared, frozen
+state = "as-sold"
+kcal = 326
+protein_g = 6.4
+carbs_g = 45.4
+fat_g = 13.2
+fibre_g = 9.6
+sugar_g = 4.2
+
+[[nutrients]]
+id = "galangal"
+fdc_id = 169231  # Ginger root, raw
+state = "raw"
+kcal = 80
+protein_g = 1.8
+carbs_g = 17.8
+fat_g = 0.8
+fibre_g = 2
+sugar_g = 1.7
+proxy = true  # closest record: ginger
+
+[[nutrients]]
+id = "garlic"
+fdc_id = 169230  # Garlic, raw
+state = "raw"
+kcal = 149
+protein_g = 6.4
+carbs_g = 33.1
+fat_g = 0.5
+fibre_g = 2.1
+sugar_g = 1
+
+[[nutrients]]
+id = "ghee"
+fdc_id = 171314  # Butter, Clarified butter (ghee)
+state = "as-sold"
+kcal = 900
+protein_g = 0
+carbs_g = 0
+fat_g = 100
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "gherkins"
+fdc_id = 168558  # Pickles, cucumber, dill or kosher dill
+state = "as-sold"
+kcal = 12
+protein_g = 0.5
+carbs_g = 2.4
+fat_g = 0.3
+fibre_g = 1
+sugar_g = 1.1
+
+[[nutrients]]
+id = "ginger"
+fdc_id = 169231  # Ginger root, raw
+state = "raw"
+kcal = 80
+protein_g = 1.8
+carbs_g = 17.8
+fat_g = 0.8
+fibre_g = 2
+sugar_g = 1.7
+
+[[nutrients]]
+id = "ginger-garlic-paste"
+fdc_id = 169230  # Garlic, raw
+state = "raw"
+kcal = 149
+protein_g = 6.4
+carbs_g = 33.1
+fat_g = 0.5
+fibre_g = 2.1
+sugar_g = 1
+proxy = true  # closest record: garlic
+
+[[nutrients]]
+id = "glace-cherries"
+fdc_id = 167766  # Maraschino cherries, canned, drained
+state = "as-sold"
+kcal = 165
+protein_g = 0.2
+carbs_g = 42
+fat_g = 0.2
+fibre_g = 3.2
+sugar_g = 38.8
+proxy = true  # closest record: maraschino cherries
+
+[[nutrients]]
+id = "glass-noodles"
+fdc_id = 174258  # Noodles, chinese, cellophane or long rice (mung beans), dehydrated
+state = "dry"
+kcal = 351
+protein_g = 0.2
+carbs_g = 86.1
+fat_g = 0.1
+fibre_g = 0.5
+sugar_g = 0
+
+[[nutrients]]
+id = "glutinous-rice"
+fdc_id = 168883  # Rice, white, glutinous, unenriched, uncooked
+state = "dry"
+kcal = 370
+protein_g = 6.8
+carbs_g = 81.7
+fat_g = 0.6
+fibre_g = 2.8
+
+[[nutrients]]
+id = "glutinous-rice-flour"
+fdc_id = 169714  # Rice flour, white, unenriched
+state = "dry"
+kcal = 366
+protein_g = 6
+carbs_g = 80.1
+fat_g = 1.4
+fibre_g = 2.4
+sugar_g = 0.1
+proxy = true  # closest record: white rice flour
+
+[[nutrients]]
+id = "gnocchi"
+fdc_id = 169737  # Pasta, cooked, enriched, without added salt
+state = "as-sold"
+kcal = 158
+protein_g = 5.8
+carbs_g = 30.9
+fat_g = 0.9
+fibre_g = 1.8
+sugar_g = 0.6
+proxy = true  # closest record: cooked pasta
+
+[[nutrients]]
+id = "gobindobhog-rice"
+fdc_id = 168931  # Rice, white, short-grain, raw, unenriched
+state = "dry"
+kcal = 358
+protein_g = 6.5
+carbs_g = 79.2
+fat_g = 0.5
+
+[[nutrients]]
+id = "gochujang"
+fdc_id = 171186  # Sauce, hot chile, sriracha
+state = "as-sold"
+kcal = 93
+protein_g = 1.9
+carbs_g = 19.2
+fat_g = 0.9
+fibre_g = 2.2
+sugar_g = 15.1
+proxy = true  # closest record: sriracha
+
+[[nutrients]]
+id = "golden-syrup"
+fdc_id = 169578  # Syrups, table blends, pancake
+state = "as-sold"
+kcal = 234
+protein_g = 0
+carbs_g = 61.5
+fat_g = 0
+fibre_g = 0
+sugar_g = 21.5
+proxy = true  # closest record: pancake syrup
+
+[[nutrients]]
+id = "gongura"
+fdc_id = 168462  # Spinach, raw
+state = "raw"
+kcal = 23
+protein_g = 2.9
+carbs_g = 3.6
+fat_g = 0.4
+fibre_g = 2.2
+sugar_g = 0.4
+proxy = true  # closest record: spinach
+
+[[nutrients]]
+id = "graham-crackers"
+fdc_id = 174957  # Cookies, graham crackers, plain or honey (includes cinnamon)
+state = "as-sold"
+kcal = 430
+protein_g = 6.7
+carbs_g = 77.7
+fat_g = 10.6
+fibre_g = 3.4
+sugar_g = 24.9
+
+[[nutrients]]
+id = "gram-flour"
+fdc_id = 174288  # Chickpea flour (besan)
+state = "dry"
+kcal = 387
+protein_g = 22.4
+carbs_g = 57.8
+fat_g = 6.7
+fibre_g = 10.8
+sugar_g = 10.8
+
+[[nutrients]]
+id = "grapes"
+fdc_id = 174683  # Grapes, red or green (European type, such as Thompson seedless), raw
+state = "raw"
+kcal = 69
+protein_g = 0.7
+carbs_g = 18.1
+fat_g = 0.2
+fibre_g = 0.9
+sugar_g = 15.5
+
+[[nutrients]]
+id = "green-chillies"
+fdc_id = 170497  # Peppers, hot chili, green, raw
+state = "raw"
+kcal = 40
+protein_g = 2
+carbs_g = 9.5
+fat_g = 0.2
+fibre_g = 1.5
+sugar_g = 5.1
+
+[[nutrients]]
+id = "green-chutney"
+fdc_id = 169997  # Coriander (cilantro) leaves, raw
+state = "raw"
+kcal = 23
+protein_g = 2.1
+carbs_g = 3.7
+fat_g = 0.5
+fibre_g = 2.8
+sugar_g = 0.9
+proxy = true  # closest record: coriander leaves
+
+[[nutrients]]
+id = "green-lentils"
+fdc_id = 172420  # Lentils, raw
+state = "dry"
+kcal = 352
+protein_g = 24.6
+carbs_g = 63.4
+fat_g = 1.1
+fibre_g = 10.7
+sugar_g = 2
+
+[[nutrients]]
+id = "green-pigeon-peas"
+fdc_id = 172436  # Pigeon peas (red gram), mature seeds, raw
+state = "dry"
+kcal = 343
+protein_g = 21.7
+carbs_g = 62.8
+fat_g = 1.5
+fibre_g = 15
+proxy = true  # closest record: dry pigeon peas (fresh peas are lighter; small amounts)
+
+[[nutrients]]
+id = "green-split-peas"
+fdc_id = 172428  # Peas, green, split, mature seeds, raw
+state = "dry"
+kcal = 364
+protein_g = 23.1
+carbs_g = 61.6
+fat_g = 3.9
+fibre_g = 22.2
+sugar_g = 3.1
+
+[[nutrients]]
+id = "grits"
+fdc_id = 171654  # Cereals, corn grits, white, regular and quick, enriched, dry
+state = "dry"
+kcal = 370
+protein_g = 7.7
+carbs_g = 79.1
+fat_g = 1.8
+fibre_g = 4.6
+sugar_g = 0.6
+
+[[nutrients]]
+id = "gruyere"
+fdc_id = 171242  # Cheese, gruyere
+state = "as-sold"
+kcal = 413
+protein_g = 29.8
+carbs_g = 0.4
+fat_g = 32.3
+fibre_g = 0
+sugar_g = 0.4
+
+[[nutrients]]
+id = "guava"
+fdc_id = 173044  # Guavas, common, raw
+state = "raw"
+kcal = 68
+protein_g = 2.5
+carbs_g = 14.3
+fat_g = 0.9
+fibre_g = 5.4
+sugar_g = 8.9
+
+[[nutrients]]
+id = "hakka-noodles"
+fdc_id = 169731  # Noodles, egg, dry, enriched
+state = "dry"
+kcal = 384
+protein_g = 14.2
+carbs_g = 71.3
+fat_g = 4.4
+fibre_g = 3.3
+sugar_g = 1.9
+proxy = true  # closest record: dry egg noodles
+
+[[nutrients]]
+id = "halloumi"
+fdc_id = 172223  # Cheese, fresh, queso fresco
+state = "as-sold"
+kcal = 299
+protein_g = 18.1
+carbs_g = 3
+fat_g = 23.8
+fibre_g = 0
+sugar_g = 2.3
+proxy = true  # closest record: queso fresco
+
+[[nutrients]]
+id = "ham"
+fdc_id = 173864  # Ham, sliced, regular (approximately 11% fat)
+state = "as-sold"
+kcal = 164
+protein_g = 16.6
+carbs_g = 3.6
+fat_g = 8.8
+fibre_g = 1.3
+sugar_g = 1
+
+[[nutrients]]
+id = "harissa"
+fdc_id = 171186  # Sauce, hot chile, sriracha
+state = "as-sold"
+kcal = 93
+protein_g = 1.9
+carbs_g = 19.2
+fat_g = 0.9
+fibre_g = 2.2
+sugar_g = 15.1
+proxy = true  # closest record: sriracha
+
+[[nutrients]]
+id = "hazelnuts"
+fdc_id = 170581  # Nuts, hazelnuts or filberts
+state = "dry"
+kcal = 628
+protein_g = 14.9
+carbs_g = 16.7
+fat_g = 60.8
+fibre_g = 9.7
+sugar_g = 4.3
+
+[[nutrients]]
+id = "hilsa"
+fdc_id = 173696  # Fish, shad, american, raw
+state = "raw"
+kcal = 197
+protein_g = 16.9
+carbs_g = 0
+fat_g = 13.8
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: american shad
+
+[[nutrients]]
+id = "hoisin-sauce"
+fdc_id = 172886  # Sauce, hoisin, ready-to-serve
+state = "as-sold"
+kcal = 220
+protein_g = 3.3
+carbs_g = 44.1
+fat_g = 3.4
+fibre_g = 2.8
+sugar_g = 27.3
+
+[[nutrients]]
+id = "hominy"
+fdc_id = 169701  # Hominy, canned, white
+state = "as-sold"
+kcal = 72
+protein_g = 1.5
+carbs_g = 14.3
+fat_g = 0.9
+fibre_g = 2.5
+sugar_g = 1.5
+
+[[nutrients]]
+id = "honey"
+fdc_id = 169640  # Honey
+state = "as-sold"
+kcal = 304
+protein_g = 0.3
+carbs_g = 82.4
+fat_g = 0
+fibre_g = 0.2
+sugar_g = 82.1
+
+[[nutrients]]
+id = "hot-dog-buns"
+fdc_id = 172796  # Rolls, hamburger or hotdog, plain
+state = "as-sold"
+kcal = 279
+protein_g = 9.8
+carbs_g = 50.1
+fat_g = 3.9
+fibre_g = 1.8
+sugar_g = 7.3
+
+[[nutrients]]
+id = "hot-sauce"
+fdc_id = 174527  # Sauce, ready-to-serve, pepper or hot
+state = "as-sold"
+kcal = 11
+protein_g = 0.5
+carbs_g = 1.8
+fat_g = 0.4
+fibre_g = 0.3
+sugar_g = 1.3
+
+[[nutrients]]
+id = "hung-curd"
+fdc_id = 171304  # Yogurt, Greek, plain, whole milk
+state = "as-sold"
+kcal = 97
+protein_g = 9
+carbs_g = 4
+fat_g = 5
+fibre_g = 0
+sugar_g = 4
+
+[[nutrients]]
+id = "icing-sugar"
+fdc_id = 169656  # Sugars, powdered
+state = "as-sold"
+kcal = 389
+protein_g = 0
+carbs_g = 99.8
+fat_g = 0
+fibre_g = 0
+sugar_g = 97.8
+
+[[nutrients]]
+id = "idli-rice"
+fdc_id = 169758  # Rice, white, long-grain, parboiled, unenriched, dry
+state = "dry"
+kcal = 374
+protein_g = 7.5
+carbs_g = 80.9
+fat_g = 1
+fibre_g = 1.8
+sugar_g = 0.3
+
+[[nutrients]]
+id = "indian-vermicelli"
+fdc_id = 169736  # Pasta, dry, enriched
+state = "dry"
+kcal = 371
+protein_g = 13
+carbs_g = 74.7
+fat_g = 1.5
+fibre_g = 3.2
+sugar_g = 2.7
+
+[[nutrients]]
+id = "instant-noodles"
+fdc_id = 171177  # Soup, ramen noodle, any flavor, dry
+state = "dry"
+kcal = 440
+protein_g = 10.2
+carbs_g = 60.3
+fat_g = 17.6
+fibre_g = 2.9
+sugar_g = 2
+
+[[nutrients]]
+id = "ivy-gourd"
+fdc_id = 169232  # Gourd, white-flowered (calabash), raw
+state = "raw"
+kcal = 14
+protein_g = 0.6
+carbs_g = 3.4
+fat_g = 0
+fibre_g = 0.5
+proxy = true  # closest record: calabash
+
+[[nutrients]]
+id = "jaggery"
+fdc_id = 168833  # Sugars, brown
+state = "as-sold"
+kcal = 380
+protein_g = 0.1
+carbs_g = 98.1
+fat_g = 0
+fibre_g = 0
+sugar_g = 97
+proxy = true  # closest record: brown sugar
+
+[[nutrients]]
+id = "jalapeno"
+fdc_id = 168576  # Peppers, jalapeno, raw
+state = "raw"
+kcal = 29
+protein_g = 0.9
+carbs_g = 6.5
+fat_g = 0.4
+fibre_g = 2.8
+sugar_g = 4.1
+
+[[nutrients]]
+id = "jam"
+fdc_id = 169641  # Jams and preserves
+state = "as-sold"
+kcal = 278
+protein_g = 0.4
+carbs_g = 68.9
+fat_g = 0.1
+fibre_g = 1.1
+sugar_g = 48.5
+
+[[nutrients]]
+id = "japanese-mayonnaise"
+fdc_id = 171009  # Salad dressing, mayonnaise, regular
+state = "as-sold"
+kcal = 680
+protein_g = 1
+carbs_g = 0.6
+fat_g = 74.8
+fibre_g = 0
+sugar_g = 0.6
+
+[[nutrients]]
+id = "jasmine-rice"
+fdc_id = 168877  # Rice, white, long-grain, regular, raw, enriched
+state = "dry"
+kcal = 365
+protein_g = 7.1
+carbs_g = 80
+fat_g = 0.7
+fibre_g = 1.3
+sugar_g = 0.1
+
+[[nutrients]]
+id = "kale"
+fdc_id = 168421  # Kale, raw
+state = "raw"
+kcal = 35
+protein_g = 2.9
+carbs_g = 4.4
+fat_g = 1.5
+fibre_g = 4.1
+sugar_g = 1
+
+[[nutrients]]
+id = "kataifi-pastry"
+fdc_id = 172791  # Phyllo dough
+state = "as-sold"
+kcal = 299
+protein_g = 7.1
+carbs_g = 52.6
+fat_g = 6
+fibre_g = 1.9
+sugar_g = 0.2
+proxy = true  # closest record: phyllo dough
+
+[[nutrients]]
+id = "kecap-manis"
+fdc_id = 171167  # Sauce, teriyaki, ready-to-serve
+state = "as-sold"
+kcal = 89
+protein_g = 5.9
+carbs_g = 15.6
+fat_g = 0
+fibre_g = 0.1
+sugar_g = 14.1
+proxy = true  # closest record: teriyaki sauce
+
+[[nutrients]]
+id = "ker"
+fdc_id = 170497  # Peppers, hot chili, green, raw
+state = "raw"
+kcal = 40
+protein_g = 2
+carbs_g = 9.5
+fat_g = 0.2
+fibre_g = 1.5
+sugar_g = 5.1
+proxy = true  # closest record: green chilli
+
+[[nutrients]]
+id = "ketchup"
+fdc_id = 168556  # Catsup
+state = "as-sold"
+kcal = 101
+protein_g = 1
+carbs_g = 27.4
+fat_g = 0.1
+fibre_g = 0.3
+sugar_g = 21.3
+
+[[nutrients]]
+id = "khoa"
+fdc_id = 170876  # Milk, dry, whole, with added vitamin D
+state = "as-sold"
+kcal = 496
+protein_g = 26.3
+carbs_g = 38.4
+fat_g = 26.7
+fibre_g = 0
+sugar_g = 38.4
+proxy = true  # closest record: whole milk powder (khoa is about 60-70% milk solids)
+
+[[nutrients]]
+id = "kidney-beans"
+fdc_id = 173744  # Beans, kidney, red, mature seeds, raw
+state = "dry"
+kcal = 337
+protein_g = 22.5
+carbs_g = 61.3
+fat_g = 1.1
+fibre_g = 15.2
+sugar_g = 2.1
+
+[[nutrients]]
+id = "kimchi"
+fdc_id = 170392  # Cabbage, kimchi
+state = "as-sold"
+kcal = 15
+protein_g = 1.1
+carbs_g = 2.4
+fat_g = 0.5
+fibre_g = 1.6
+sugar_g = 1.1
+
+[[nutrients]]
+id = "kingfish"
+fdc_id = 175122  # Fish, mackerel, king, raw
+state = "raw"
+kcal = 105
+protein_g = 20.3
+carbs_g = 0
+fat_g = 2
+fibre_g = 0
+
+[[nutrients]]
+id = "kombu"
+fdc_id = 168457  # Seaweed, kelp, raw
+state = "raw"
+kcal = 43
+protein_g = 1.7
+carbs_g = 9.6
+fat_g = 0.6
+fibre_g = 1.3
+sugar_g = 0.6
+proxy = true  # closest record: raw kelp
+
+[[nutrients]]
+id = "korean-rice-cakes"
+fdc_id = 168883  # Rice, white, glutinous, unenriched, uncooked
+state = "dry"
+kcal = 370
+protein_g = 6.8
+carbs_g = 81.7
+fat_g = 0.6
+fibre_g = 2.8
+proxy = true  # closest record: glutinous rice, uncooked (tteok is denser than cooked rice)
+
+[[nutrients]]
+id = "ladyfingers"
+fdc_id = 172821  # Cookies, ladyfingers, without lemon juice and rind
+state = "as-sold"
+kcal = 363
+protein_g = 10.6
+carbs_g = 59.7
+fat_g = 9.1
+fibre_g = 1
+
+[[nutrients]]
+id = "lamb"
+fdc_id = 172479  # Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4" fat, choice, raw
+state = "raw"
+kcal = 267
+protein_g = 16.9
+carbs_g = 0
+fat_g = 21.6
+fibre_g = 0
+
+[[nutrients]]
+id = "lamb-mince"
+fdc_id = 174370  # Lamb, ground, raw
+state = "raw"
+kcal = 282
+protein_g = 16.6
+carbs_g = 0
+fat_g = 23.4
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "lasagne-sheets"
+fdc_id = 169736  # Pasta, dry, enriched
+state = "dry"
+kcal = 371
+protein_g = 13
+carbs_g = 74.7
+fat_g = 1.5
+fibre_g = 3.2
+sugar_g = 2.7
+
+[[nutrients]]
+id = "lavash"
+fdc_id = 174915  # Bread, pita, white, enriched
+state = "as-sold"
+kcal = 275
+protein_g = 9.1
+carbs_g = 55.7
+fat_g = 1.2
+fibre_g = 2.2
+sugar_g = 1.3
+proxy = true  # closest record: white pita
+
+[[nutrients]]
+id = "leek"
+fdc_id = 169246  # Leeks, (bulb and lower leaf-portion), raw
+state = "raw"
+kcal = 61
+protein_g = 1.5
+carbs_g = 14.2
+fat_g = 0.3
+fibre_g = 1.8
+sugar_g = 3.9
+
+[[nutrients]]
+id = "lemon"
+fdc_id = 167747  # Lemon juice, raw
+state = "raw"
+kcal = 22
+protein_g = 0.3
+carbs_g = 6.9
+fat_g = 0.2
+fibre_g = 0.3
+sugar_g = 2.5
+# juice only; size units weigh the juice
+
+[[nutrients]]
+id = "lettuce"
+fdc_id = 169248  # Lettuce, iceberg (includes crisphead types), raw
+state = "raw"
+kcal = 14
+protein_g = 0.9
+carbs_g = 3
+fat_g = 0.1
+fibre_g = 1.2
+sugar_g = 2
+
+[[nutrients]]
+id = "lime"
+fdc_id = 168156  # Lime juice, raw
+state = "raw"
+kcal = 25
+protein_g = 0.4
+carbs_g = 8.4
+fat_g = 0.1
+fibre_g = 0.4
+sugar_g = 1.7
+# juice only; size units weigh the juice
+
+[[nutrients]]
+id = "lotus-root"
+fdc_id = 169250  # Lotus root, raw
+state = "raw"
+kcal = 74
+protein_g = 2.6
+carbs_g = 17.2
+fat_g = 0.1
+fibre_g = 4.9
+
+[[nutrients]]
+id = "mackerel"
+fdc_id = 175119  # Fish, mackerel, Atlantic, raw
+state = "raw"
+kcal = 205
+protein_g = 18.6
+carbs_g = 0
+fat_g = 13.9
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "malt-vinegar"
+fdc_id = 173469  # Vinegar, cider
+state = "as-sold"
+kcal = 21
+protein_g = 0
+carbs_g = 0.9
+fat_g = 0
+fibre_g = 0
+sugar_g = 0.4
+proxy = true  # closest record: cider vinegar
+
+[[nutrients]]
+id = "mango"
+fdc_id = 169910  # Mangos, raw
+state = "raw"
+kcal = 60
+protein_g = 0.8
+carbs_g = 15
+fat_g = 0.4
+fibre_g = 1.6
+sugar_g = 13.7
+
+[[nutrients]]
+id = "maple-syrup"
+fdc_id = 169661  # Syrups, maple
+state = "as-sold"
+kcal = 260
+protein_g = 0
+carbs_g = 67
+fat_g = 0.1
+fibre_g = 0
+sugar_g = 60.5
+
+[[nutrients]]
+id = "mascarpone"
+fdc_id = 173418  # Cheese, cream
+state = "as-sold"
+kcal = 350
+protein_g = 6.2
+carbs_g = 5.5
+fat_g = 34.4
+fibre_g = 0
+sugar_g = 3.8
+proxy = true  # closest record: cream cheese
+
+[[nutrients]]
+id = "masoor-dal"
+fdc_id = 174284  # Lentils, pink or red, raw
+state = "dry"
+kcal = 358
+protein_g = 23.9
+carbs_g = 63.1
+fat_g = 2.2
+fibre_g = 10.8
+
+[[nutrients]]
+id = "mayonnaise"
+fdc_id = 171009  # Salad dressing, mayonnaise, regular
+state = "as-sold"
+kcal = 680
+protein_g = 1
+carbs_g = 0.6
+fat_g = 74.8
+fibre_g = 0
+sugar_g = 0.6
+
+[[nutrients]]
+id = "meat-filled-pasta"
+fdc_id = 172094  # Tortellini, pasta with cheese filling, fresh-refrigerated, as purchased
+state = "as-sold"
+kcal = 307
+protein_g = 13.5
+carbs_g = 47
+fat_g = 7.2
+fibre_g = 1.9
+sugar_g = 0.9
+proxy = true  # closest record: cheese tortellini
+
+[[nutrients]]
+id = "melon-seeds"
+fdc_id = 169407  # Seeds, watermelon seed kernels, dried
+state = "dry"
+kcal = 557
+protein_g = 28.3
+carbs_g = 15.3
+fat_g = 47.4
+
+[[nutrients]]
+id = "milk"
+fdc_id = 171265  # Milk, whole, 3.25% milkfat, with added vitamin D
+state = "as-sold"
+kcal = 61
+protein_g = 3.1
+carbs_g = 4.8
+fat_g = 3.2
+fibre_g = 0
+sugar_g = 5
+
+[[nutrients]]
+id = "milk-powder"
+fdc_id = 170876  # Milk, dry, whole, with added vitamin D
+state = "as-sold"
+kcal = 496
+protein_g = 26.3
+carbs_g = 38.4
+fat_g = 26.7
+fibre_g = 0
+sugar_g = 38.4
+
+[[nutrients]]
+id = "mirin"
+fdc_id = 167723  # Alcoholic beverage, rice (sake)
+state = "as-sold"
+kcal = 134
+protein_g = 0.5
+carbs_g = 5
+fat_g = 0
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: sake
+
+[[nutrients]]
+id = "miso"
+fdc_id = 172442  # Miso
+state = "as-sold"
+kcal = 198
+protein_g = 12.8
+carbs_g = 25.4
+fat_g = 6
+fibre_g = 5.4
+sugar_g = 6.2
+
+[[nutrients]]
+id = "moong-dal"
+fdc_id = 174256  # Mung beans, mature seeds, raw
+state = "dry"
+kcal = 347
+protein_g = 23.9
+carbs_g = 62.6
+fat_g = 1.1
+fibre_g = 16.3
+sugar_g = 6.6
+
+[[nutrients]]
+id = "moth-beans"
+fdc_id = 172425  # Mothbeans, mature seeds, raw
+state = "dry"
+kcal = 343
+protein_g = 22.9
+carbs_g = 61.5
+fat_g = 1.6
+
+[[nutrients]]
+id = "mozzarella"
+fdc_id = 170845  # Cheese, mozzarella, whole milk
+state = "as-sold"
+kcal = 299
+protein_g = 22.2
+carbs_g = 2.4
+fat_g = 22.1
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "mung-beans"
+fdc_id = 174256  # Mung beans, mature seeds, raw
+state = "dry"
+kcal = 347
+protein_g = 23.9
+carbs_g = 62.6
+fat_g = 1.1
+fibre_g = 16.3
+sugar_g = 6.6
+
+[[nutrients]]
+id = "muscovado-sugar"
+fdc_id = 168833  # Sugars, brown
+state = "as-sold"
+kcal = 380
+protein_g = 0.1
+carbs_g = 98.1
+fat_g = 0
+fibre_g = 0
+sugar_g = 97
+
+[[nutrients]]
+id = "mushroom"
+fdc_id = 169251  # Mushrooms, white, raw
+state = "raw"
+kcal = 22
+protein_g = 3.1
+carbs_g = 3.3
+fat_g = 0.3
+fibre_g = 1
+sugar_g = 2
+
+[[nutrients]]
+id = "mussels"
+fdc_id = 174216  # Mollusks, mussel, blue, raw
+state = "raw"
+kcal = 86
+protein_g = 11.9
+carbs_g = 3.7
+fat_g = 2.2
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "mustard-greens"
+fdc_id = 169256  # Mustard greens, raw
+state = "raw"
+kcal = 27
+protein_g = 2.9
+carbs_g = 4.7
+fat_g = 0.4
+fibre_g = 3.2
+sugar_g = 1.3
+
+[[nutrients]]
+id = "mustard-oil"
+fdc_id = 172337  # Oil, mustard
+state = "as-sold"
+kcal = 884
+protein_g = 0
+carbs_g = 0
+fat_g = 100
+fibre_g = 0
+
+[[nutrients]]
+id = "mutton"
+fdc_id = 175303  # Game meat, goat, raw
+state = "raw"
+kcal = 109
+protein_g = 20.6
+carbs_g = 0
+fat_g = 2.3
+fibre_g = 0
+proxy = true  # closest record: goat
+
+[[nutrients]]
+id = "nori"
+fdc_id = 168458  # Seaweed, laver, raw
+state = "raw"
+kcal = 35
+protein_g = 5.8
+carbs_g = 5.1
+fat_g = 0.3
+fibre_g = 0.3
+sugar_g = 0.5
+proxy = true  # closest record: raw laver
+
+[[nutrients]]
+id = "oil"
+fdc_id = 172336  # Oil, canola
+state = "as-sold"
+kcal = 884
+protein_g = 0
+carbs_g = 0
+fat_g = 100
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: canola oil
+
+[[nutrients]]
+id = "okra"
+fdc_id = 169260  # Okra, raw
+state = "raw"
+kcal = 33
+protein_g = 1.9
+carbs_g = 7.5
+fat_g = 0.2
+fibre_g = 3.2
+sugar_g = 1.5
+
+[[nutrients]]
+id = "olive-oil"
+fdc_id = 171413  # Oil, olive, salad or cooking
+state = "as-sold"
+kcal = 884
+protein_g = 0
+carbs_g = 0
+fat_g = 100
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "olives"
+fdc_id = 169094  # Olives, ripe, canned (small-extra large)
+state = "as-sold"
+kcal = 116
+protein_g = 0.8
+carbs_g = 6
+fat_g = 10.9
+fibre_g = 1.6
+sugar_g = 0
+
+[[nutrients]]
+id = "onion"
+fdc_id = 170000  # Onions, raw
+state = "raw"
+kcal = 40
+protein_g = 1.1
+carbs_g = 9.3
+fat_g = 0.1
+fibre_g = 1.7
+sugar_g = 4.2
+
+[[nutrients]]
+id = "orange"
+fdc_id = 169097  # Oranges, raw, all commercial varieties
+state = "raw"
+kcal = 47
+protein_g = 0.9
+carbs_g = 11.8
+fat_g = 0.1
+fibre_g = 2.4
+sugar_g = 9.3
+
+[[nutrients]]
+id = "orzo"
+fdc_id = 169736  # Pasta, dry, enriched
+state = "dry"
+kcal = 371
+protein_g = 13
+carbs_g = 74.7
+fat_g = 1.5
+fibre_g = 3.2
+sugar_g = 2.7
+
+[[nutrients]]
+id = "oyster-sauce"
+fdc_id = 174529  # Sauce, oyster, ready-to-serve
+state = "as-sold"
+kcal = 51
+protein_g = 1.4
+carbs_g = 10.9
+fat_g = 0.2
+fibre_g = 0.3
+sugar_g = 0
+
+[[nutrients]]
+id = "palm-sugar"
+fdc_id = 168833  # Sugars, brown
+state = "as-sold"
+kcal = 380
+protein_g = 0.1
+carbs_g = 98.1
+fat_g = 0
+fibre_g = 0
+sugar_g = 97
+proxy = true  # closest record: brown sugar
+
+[[nutrients]]
+id = "paneer"
+fdc_id = 172223  # Cheese, fresh, queso fresco
+state = "as-sold"
+kcal = 299
+protein_g = 18.1
+carbs_g = 3
+fat_g = 23.8
+fibre_g = 0
+sugar_g = 2.3
+proxy = true  # closest record: queso fresco
+
+[[nutrients]]
+id = "panko"
+fdc_id = 174928  # Bread, crumbs, dry, grated, plain
+state = "as-sold"
+kcal = 395
+protein_g = 13.3
+carbs_g = 72
+fat_g = 5.3
+fibre_g = 4.5
+sugar_g = 6.2
+proxy = true  # closest record: dry plain breadcrumbs
+
+[[nutrients]]
+id = "papad"
+fdc_id = 168106  # Papad
+state = "as-sold"
+kcal = 371
+protein_g = 25.6
+carbs_g = 59.9
+fat_g = 3.2
+fibre_g = 18.6
+sugar_g = 0
+
+[[nutrients]]
+id = "papaya"
+fdc_id = 169926  # Papayas, raw
+state = "raw"
+kcal = 43
+protein_g = 0.5
+carbs_g = 10.8
+fat_g = 0.3
+fibre_g = 1.7
+sugar_g = 7.8
+
+[[nutrients]]
+id = "parboiled-rice"
+fdc_id = 169707  # Rice, white, long-grain, parboiled, enriched, dry
+state = "dry"
+kcal = 374
+protein_g = 7.5
+carbs_g = 80.9
+fat_g = 1
+fibre_g = 1.8
+sugar_g = 0.3
+
+[[nutrients]]
+id = "parmesan"
+fdc_id = 170848  # Cheese, parmesan, hard
+state = "as-sold"
+kcal = 392
+protein_g = 35.8
+carbs_g = 3.2
+fat_g = 25
+fibre_g = 0
+sugar_g = 0.1
+
+[[nutrients]]
+id = "passata"
+fdc_id = 170460  # Tomato products, canned, puree, without salt added
+state = "as-sold"
+kcal = 38
+protein_g = 1.6
+carbs_g = 9
+fat_g = 0.2
+fibre_g = 1.9
+sugar_g = 4.8
+
+[[nutrients]]
+id = "passion-fruit"
+fdc_id = 169108  # Passion-fruit, (granadilla), purple, raw
+state = "raw"
+kcal = 97
+protein_g = 2.2
+carbs_g = 23.4
+fat_g = 0.7
+fibre_g = 10.4
+sugar_g = 11.2
+
+[[nutrients]]
+id = "pasta"
+fdc_id = 169736  # Pasta, dry, enriched
+state = "dry"
+kcal = 371
+protein_g = 13
+carbs_g = 74.7
+fat_g = 1.5
+fibre_g = 3.2
+sugar_g = 2.7
+
+[[nutrients]]
+id = "pasta-sauce"
+fdc_id = 171192  # Sauce, pasta, spaghetti/marinara, ready-to-serve
+state = "as-sold"
+kcal = 50
+protein_g = 1.4
+carbs_g = 7.4
+fat_g = 1.6
+fibre_g = 1.8
+sugar_g = 4.9
+
+[[nutrients]]
+id = "pav"
+fdc_id = 172793  # Rolls, dinner, plain, commercially prepared (includes brown-and-serve)
+state = "as-sold"
+kcal = 310
+protein_g = 10.9
+carbs_g = 52
+fat_g = 6.5
+fibre_g = 2
+sugar_g = 5.5
+proxy = true  # closest record: plain dinner rolls
+
+[[nutrients]]
+id = "peach"
+fdc_id = 169928  # Peaches, yellow, raw
+state = "raw"
+kcal = 39
+protein_g = 0.9
+carbs_g = 9.5
+fat_g = 0.2
+fibre_g = 1.5
+sugar_g = 8.4
+
+[[nutrients]]
+id = "peanut-butter"
+fdc_id = 172470  # Peanut butter, smooth style, without salt
+state = "as-sold"
+kcal = 598
+protein_g = 22.2
+carbs_g = 22.3
+fat_g = 51.4
+fibre_g = 5
+sugar_g = 10.5
+
+[[nutrients]]
+id = "peanuts"
+fdc_id = 172430  # Peanuts, all types, raw
+state = "raw"
+kcal = 567
+protein_g = 25.8
+carbs_g = 16.1
+fat_g = 49.2
+fibre_g = 8.5
+sugar_g = 4.7
+
+[[nutrients]]
+id = "pear"
+fdc_id = 169118  # Pears, raw
+state = "raw"
+kcal = 57
+protein_g = 0.4
+carbs_g = 15.2
+fat_g = 0.1
+fibre_g = 3.1
+sugar_g = 9.8
+
+[[nutrients]]
+id = "pearl-barley"
+fdc_id = 170284  # Barley, pearled, raw
+state = "dry"
+kcal = 352
+protein_g = 9.9
+carbs_g = 77.7
+fat_g = 1.2
+fibre_g = 15.6
+sugar_g = 0.8
+
+[[nutrients]]
+id = "pearl-millet"
+fdc_id = 169702  # Millet, raw
+state = "dry"
+kcal = 378
+protein_g = 11
+carbs_g = 72.8
+fat_g = 4.2
+fibre_g = 8.5
+
+[[nutrients]]
+id = "pearl-millet-flour"
+fdc_id = 169702  # Millet, raw
+state = "dry"
+kcal = 378
+protein_g = 11
+carbs_g = 72.8
+fat_g = 4.2
+fibre_g = 8.5
+
+[[nutrients]]
+id = "peas"
+fdc_id = 170016  # Peas, green, frozen, unprepared (Includes foods for USDA's Food Distribution Program)
+state = "raw"
+kcal = 77
+protein_g = 5.2
+carbs_g = 13.6
+fat_g = 0.4
+fibre_g = 4.5
+sugar_g = 5
+
+[[nutrients]]
+id = "pecans"
+fdc_id = 170182  # Nuts, pecans
+state = "dry"
+kcal = 691
+protein_g = 9.2
+carbs_g = 13.9
+fat_g = 72
+fibre_g = 9.6
+sugar_g = 4
+
+[[nutrients]]
+id = "pecorino"
+fdc_id = 171249  # Cheese, romano
+state = "as-sold"
+kcal = 387
+protein_g = 31.8
+carbs_g = 3.6
+fat_g = 26.9
+fibre_g = 0
+sugar_g = 0.7
+
+[[nutrients]]
+id = "pickled-jalapenos"
+fdc_id = 170080  # Peppers, jalapeno, canned, solids and liquids
+state = "as-sold"
+kcal = 27
+protein_g = 0.9
+carbs_g = 4.7
+fat_g = 0.9
+fibre_g = 2.6
+sugar_g = 2.1
+
+[[nutrients]]
+id = "pine-nuts"
+fdc_id = 170591  # Nuts, pine nuts, dried
+state = "dry"
+kcal = 673
+protein_g = 13.7
+carbs_g = 13.1
+fat_g = 68.4
+fibre_g = 3.7
+sugar_g = 3.6
+
+[[nutrients]]
+id = "pineapple"
+fdc_id = 169124  # Pineapple, raw, all varieties
+state = "raw"
+kcal = 50
+protein_g = 0.5
+carbs_g = 13.1
+fat_g = 0.1
+fibre_g = 1.4
+sugar_g = 9.8
+
+[[nutrients]]
+id = "pinto-beans"
+fdc_id = 175201  # Beans, pinto, mature seeds, canned, solids and liquids
+state = "as-sold"
+kcal = 82
+protein_g = 4.6
+carbs_g = 15.2
+fat_g = 0.6
+fibre_g = 4.6
+sugar_g = 1
+
+[[nutrients]]
+id = "pistachios"
+fdc_id = 170184  # Nuts, pistachio nuts, raw
+state = "raw"
+kcal = 560
+protein_g = 20.2
+carbs_g = 27.2
+fat_g = 45.3
+fibre_g = 10.6
+sugar_g = 7.7
+
+[[nutrients]]
+id = "pita-bread"
+fdc_id = 174915  # Bread, pita, white, enriched
+state = "as-sold"
+kcal = 275
+protein_g = 9.1
+carbs_g = 55.7
+fat_g = 1.2
+fibre_g = 2.2
+sugar_g = 1.3
+
+[[nutrients]]
+id = "pointed-gourd"
+fdc_id = 169232  # Gourd, white-flowered (calabash), raw
+state = "raw"
+kcal = 14
+protein_g = 0.6
+carbs_g = 3.4
+fat_g = 0
+fibre_g = 0.5
+proxy = true  # closest record: calabash
+
+[[nutrients]]
+id = "pomegranate"
+fdc_id = 169134  # Pomegranates, raw
+state = "raw"
+kcal = 83
+protein_g = 1.7
+carbs_g = 18.7
+fat_g = 1.2
+fibre_g = 4
+sugar_g = 13.7
+
+[[nutrients]]
+id = "pomfret"
+fdc_id = 171951  # Fish, butterfish, raw
+state = "raw"
+kcal = 146
+protein_g = 17.3
+carbs_g = 0
+fat_g = 8
+fibre_g = 0
+proxy = true  # closest record: butterfish
+
+[[nutrients]]
+id = "pork"
+fdc_id = 167843  # Pork, fresh, shoulder, whole, separable lean and fat, raw
+state = "raw"
+kcal = 236
+protein_g = 17.2
+carbs_g = 0
+fat_g = 18
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "pork-belly"
+fdc_id = 167812  # Pork, fresh, belly, raw
+state = "raw"
+kcal = 518
+protein_g = 9.3
+carbs_g = 0
+fat_g = 53
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "potato"
+fdc_id = 170026  # Potatoes, flesh and skin, raw
+state = "raw"
+kcal = 77
+protein_g = 2
+carbs_g = 17.5
+fat_g = 0.1
+fibre_g = 2.1
+sugar_g = 0.8
+
+[[nutrients]]
+id = "potato-starch"
+fdc_id = 168446  # Potato flour
+state = "dry"
+kcal = 357
+protein_g = 6.9
+carbs_g = 83.1
+fat_g = 0.3
+fibre_g = 5.9
+sugar_g = 3.5
+proxy = true  # closest record: potato flour
+
+[[nutrients]]
+id = "prawns"
+fdc_id = 174210  # Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)
+state = "raw"
+kcal = 71
+protein_g = 13.6
+carbs_g = 0.9
+fat_g = 1
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "precooked-cornmeal"
+fdc_id = 168922  # Cornmeal, degermed, enriched, white
+state = "dry"
+kcal = 370
+protein_g = 7.1
+carbs_g = 79.5
+fat_g = 1.8
+fibre_g = 3.9
+sugar_g = 1.6
+
+[[nutrients]]
+id = "processed-cheese"
+fdc_id = 171290  # Cheese, pasteurized process, American, without added vitamin D
+state = "as-sold"
+kcal = 371
+protein_g = 18.1
+carbs_g = 3.7
+fat_g = 31.8
+fibre_g = 0
+sugar_g = 2.3
+
+[[nutrients]]
+id = "prosciutto"
+fdc_id = 167876  # Pork, cured, ham, whole, separable lean only, unheated
+state = "as-sold"
+kcal = 147
+protein_g = 22.3
+carbs_g = 0.1
+fat_g = 5.7
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: cured ham
+
+[[nutrients]]
+id = "prunes"
+fdc_id = 168162  # Plums, dried (prunes), uncooked
+state = "dry"
+kcal = 240
+protein_g = 2.2
+carbs_g = 63.9
+fat_g = 0.4
+fibre_g = 7.1
+sugar_g = 38.1
+
+[[nutrients]]
+id = "puff-pastry"
+fdc_id = 172790  # Puff pastry, frozen, ready-to-bake
+state = "as-sold"
+kcal = 551
+protein_g = 7.3
+carbs_g = 45.1
+fat_g = 38.1
+fibre_g = 1.5
+sugar_g = 0.7
+
+[[nutrients]]
+id = "puffed-rice"
+fdc_id = 173912  # Cereals ready-to-eat, rice, puffed, fortified
+state = "dry"
+kcal = 402
+protein_g = 6.3
+carbs_g = 89.8
+fat_g = 0.5
+fibre_g = 1.7
+
+[[nutrients]]
+id = "pumpkin"
+fdc_id = 168448  # Pumpkin, raw
+state = "raw"
+kcal = 26
+protein_g = 1
+carbs_g = 6.5
+fat_g = 0.1
+fibre_g = 0.5
+sugar_g = 2.8
+
+[[nutrients]]
+id = "pumpkin-seeds"
+fdc_id = 170556  # Seeds, pumpkin and squash seed kernels, dried
+state = "dry"
+kcal = 559
+protein_g = 30.2
+carbs_g = 10.7
+fat_g = 49
+fibre_g = 6
+sugar_g = 1.4
+
+[[nutrients]]
+id = "puy-lentils"
+fdc_id = 172420  # Lentils, raw
+state = "dry"
+kcal = 352
+protein_g = 24.6
+carbs_g = 63.4
+fat_g = 1.1
+fibre_g = 10.7
+sugar_g = 2
+
+[[nutrients]]
+id = "quinoa"
+fdc_id = 168874  # Quinoa, uncooked
+state = "dry"
+kcal = 368
+protein_g = 14.1
+carbs_g = 64.2
+fat_g = 6.1
+fibre_g = 7
+
+[[nutrients]]
+id = "radish"
+fdc_id = 169276  # Radishes, raw
+state = "raw"
+kcal = 16
+protein_g = 0.7
+carbs_g = 3.4
+fat_g = 0.1
+fibre_g = 1.6
+sugar_g = 1.9
+
+[[nutrients]]
+id = "raisins"
+fdc_id = 168165  # Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)
+state = "dry"
+kcal = 299
+protein_g = 3.3
+carbs_g = 79.3
+fat_g = 0.2
+fibre_g = 4.5
+sugar_g = 65.2
+
+[[nutrients]]
+id = "ramen-noodles"
+fdc_id = 168908  # Noodles, japanese, somen, dry
+state = "dry"
+kcal = 356
+protein_g = 11.3
+carbs_g = 74.1
+fat_g = 0.8
+fibre_g = 4.3
+proxy = true  # closest record: somen
+
+[[nutrients]]
+id = "raspberries"
+fdc_id = 167755  # Raspberries, raw
+state = "raw"
+kcal = 52
+protein_g = 1.2
+carbs_g = 11.9
+fat_g = 0.7
+fibre_g = 6.5
+sugar_g = 4.4
+
+[[nutrients]]
+id = "raw-banana"
+fdc_id = 168215  # Plantains, green, raw
+state = "raw"
+kcal = 152
+protein_g = 1.2
+carbs_g = 36.7
+fat_g = 0.1
+fibre_g = 2.2
+sugar_g = 2.3
+proxy = true  # closest record: green plantain
+
+[[nutrients]]
+id = "raw-jackfruit"
+fdc_id = 174687  # Jackfruit, raw
+state = "raw"
+kcal = 95
+protein_g = 1.7
+carbs_g = 23.2
+fat_g = 0.6
+fibre_g = 1.5
+sugar_g = 19.1
+
+[[nutrients]]
+id = "raw-mango"
+fdc_id = 169910  # Mangos, raw
+state = "raw"
+kcal = 60
+protein_g = 0.8
+carbs_g = 15
+fat_g = 0.4
+fibre_g = 1.6
+sugar_g = 13.7
+
+[[nutrients]]
+id = "raw-papaya"
+fdc_id = 169926  # Papayas, raw
+state = "raw"
+kcal = 43
+protein_g = 0.5
+carbs_g = 10.8
+fat_g = 0.3
+fibre_g = 1.7
+sugar_g = 7.8
+
+[[nutrients]]
+id = "red-cabbage"
+fdc_id = 169977  # Cabbage, red, raw
+state = "raw"
+kcal = 31
+protein_g = 1.4
+carbs_g = 7.4
+fat_g = 0.2
+fibre_g = 2.1
+sugar_g = 3.8
+
+[[nutrients]]
+id = "red-wine-vinegar"
+fdc_id = 172240  # Vinegar, red wine
+state = "as-sold"
+kcal = 19
+protein_g = 0
+carbs_g = 0.3
+fat_g = 0
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "rice"
+fdc_id = 168877  # Rice, white, long-grain, regular, raw, enriched
+state = "dry"
+kcal = 365
+protein_g = 7.1
+carbs_g = 80
+fat_g = 0.7
+fibre_g = 1.3
+sugar_g = 0.1
+
+[[nutrients]]
+id = "rice-flour"
+fdc_id = 169714  # Rice flour, white, unenriched
+state = "dry"
+kcal = 366
+protein_g = 6
+carbs_g = 80.1
+fat_g = 1.4
+fibre_g = 2.4
+sugar_g = 0.1
+
+[[nutrients]]
+id = "rice-paper"
+fdc_id = 169742  # Rice noodles, dry
+state = "dry"
+kcal = 364
+protein_g = 6
+carbs_g = 80.2
+fat_g = 0.6
+fibre_g = 1.6
+sugar_g = 0.1
+proxy = true  # closest record: dry rice noodles
+
+[[nutrients]]
+id = "rice-vermicelli"
+fdc_id = 169742  # Rice noodles, dry
+state = "dry"
+kcal = 364
+protein_g = 6
+carbs_g = 80.2
+fat_g = 0.6
+fibre_g = 1.6
+sugar_g = 0.1
+
+[[nutrients]]
+id = "rice-vinegar"
+fdc_id = 172237  # Vinegar, distilled
+state = "as-sold"
+kcal = 18
+protein_g = 0
+carbs_g = 0
+fat_g = 0
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: distilled vinegar
+
+[[nutrients]]
+id = "rice-wafers"
+fdc_id = 170250  # Snacks, rice cakes, brown rice, plain, unsalted
+state = "as-sold"
+kcal = 387
+protein_g = 8.2
+carbs_g = 81.5
+fat_g = 2.8
+fibre_g = 4.2
+sugar_g = 0.9
+proxy = true  # closest record: plain rice cakes
+
+[[nutrients]]
+id = "ricotta"
+fdc_id = 170851  # Cheese, ricotta, whole milk
+state = "as-sold"
+kcal = 150
+protein_g = 7.5
+carbs_g = 7.3
+fat_g = 10.2
+fibre_g = 0
+sugar_g = 0.3
+
+[[nutrients]]
+id = "ridge-gourd"
+fdc_id = 168414  # Gourd, dishcloth (towelgourd), raw
+state = "raw"
+kcal = 20
+protein_g = 1.2
+carbs_g = 4.3
+fat_g = 0.2
+fibre_g = 1.1
+sugar_g = 2
+
+[[nutrients]]
+id = "roasted-red-peppers"
+fdc_id = 168546  # Peppers, sweet, red, canned, solids and liquids
+state = "as-sold"
+kcal = 18
+protein_g = 0.8
+carbs_g = 3.9
+fat_g = 0.3
+fibre_g = 1.2
+
+[[nutrients]]
+id = "rock-sugar"
+fdc_id = 169655  # Sugars, granulated
+state = "as-sold"
+kcal = 387
+protein_g = 0
+carbs_g = 100
+fat_g = 0
+fibre_g = 0
+sugar_g = 99.8
+
+[[nutrients]]
+id = "rocket"
+fdc_id = 169387  # Arugula, raw
+state = "raw"
+kcal = 25
+protein_g = 2.6
+carbs_g = 3.6
+fat_g = 0.7
+fibre_g = 1.6
+sugar_g = 2
+
+[[nutrients]]
+id = "rohu"
+fdc_id = 171952  # Fish, carp, raw
+state = "raw"
+kcal = 127
+protein_g = 17.8
+carbs_g = 0
+fat_g = 5.6
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: carp
+
+[[nutrients]]
+id = "rolled-oats"
+fdc_id = 173904  # Cereals, oats, regular and quick, not fortified, dry
+state = "dry"
+kcal = 379
+protein_g = 13.2
+carbs_g = 67.7
+fat_g = 6.5
+fibre_g = 10.1
+sugar_g = 1
+
+[[nutrients]]
+id = "rose-syrup"
+fdc_id = 169578  # Syrups, table blends, pancake
+state = "as-sold"
+kcal = 234
+protein_g = 0
+carbs_g = 61.5
+fat_g = 0
+fibre_g = 0
+sugar_g = 21.5
+proxy = true  # closest record: pancake syrup
+
+[[nutrients]]
+id = "sago"
+fdc_id = 169717  # Tapioca, pearl, dry
+state = "dry"
+kcal = 358
+protein_g = 0.2
+carbs_g = 88.7
+fat_g = 0
+fibre_g = 0.9
+sugar_g = 3.4
+
+[[nutrients]]
+id = "sake"
+fdc_id = 167723  # Alcoholic beverage, rice (sake)
+state = "as-sold"
+kcal = 134
+protein_g = 0.5
+carbs_g = 5
+fat_g = 0
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "salmon"
+fdc_id = 175167  # Fish, salmon, Atlantic, farmed, raw
+state = "raw"
+kcal = 208
+protein_g = 20.4
+carbs_g = 0
+fat_g = 13.4
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "salsa"
+fdc_id = 174524  # Sauce, salsa, ready-to-serve
+state = "as-sold"
+kcal = 29
+protein_g = 1.5
+carbs_g = 6.6
+fat_g = 0.2
+fibre_g = 1.9
+sugar_g = 4
+
+[[nutrients]]
+id = "salt-cod"
+fdc_id = 174190  # Fish, cod, Atlantic, dried and salted
+state = "dry"
+kcal = 290
+protein_g = 62.8
+carbs_g = 0
+fat_g = 2.4
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "sangri"
+fdc_id = 169961  # Beans, snap, green, raw
+state = "raw"
+kcal = 31
+protein_g = 1.8
+carbs_g = 7
+fat_g = 0.2
+fibre_g = 2.7
+sugar_g = 3.3
+proxy = true  # closest record: green beans
+
+[[nutrients]]
+id = "sattu"
+fdc_id = 174288  # Chickpea flour (besan)
+state = "dry"
+kcal = 387
+protein_g = 22.4
+carbs_g = 57.8
+fat_g = 6.7
+fibre_g = 10.8
+sugar_g = 10.8
+proxy = true  # closest record: besan (sattu is roasted chickpea flour)
+
+[[nutrients]]
+id = "sausages"
+fdc_id = 171631  # Sausage, Italian, pork, mild, raw
+state = "raw"
+kcal = 290
+protein_g = 13.9
+carbs_g = 3
+fat_g = 24.3
+fibre_g = 0
+sugar_g = 1.2
+
+[[nutrients]]
+id = "schezwan-sauce"
+fdc_id = 171186  # Sauce, hot chile, sriracha
+state = "as-sold"
+kcal = 93
+protein_g = 1.9
+carbs_g = 19.2
+fat_g = 0.9
+fibre_g = 2.2
+sugar_g = 15.1
+proxy = true  # closest record: sriracha
+
+[[nutrients]]
+id = "self-raising-flour"
+fdc_id = 168895  # Wheat flour, white, all-purpose, self-rising, enriched
+state = "dry"
+kcal = 354
+protein_g = 9.9
+carbs_g = 74.2
+fat_g = 1
+fibre_g = 2.7
+sugar_g = 0.2
+
+[[nutrients]]
+id = "semolina"
+fdc_id = 169715  # Semolina, enriched
+state = "dry"
+kcal = 360
+protein_g = 12.7
+carbs_g = 72.8
+fat_g = 1.1
+fibre_g = 3.9
+
+[[nutrients]]
+id = "sesame-oil"
+fdc_id = 171016  # Oil, sesame, salad or cooking
+state = "as-sold"
+kcal = 884
+protein_g = 0
+carbs_g = 0
+fat_g = 100
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "sev"
+fdc_id = 174288  # Chickpea flour (besan)
+state = "dry"
+kcal = 387
+protein_g = 22.4
+carbs_g = 57.8
+fat_g = 6.7
+fibre_g = 10.8
+sugar_g = 10.8
+proxy = true  # closest record: fried chickpea-flour noodles; besan before frying
+
+[[nutrients]]
+id = "shallot"
+fdc_id = 170499  # Shallots, raw
+state = "raw"
+kcal = 72
+protein_g = 2.5
+carbs_g = 16.8
+fat_g = 0.1
+fibre_g = 3.2
+sugar_g = 7.9
+
+[[nutrients]]
+id = "shaoxing-wine"
+fdc_id = 167723  # Alcoholic beverage, rice (sake)
+state = "as-sold"
+kcal = 134
+protein_g = 0.5
+carbs_g = 5
+fat_g = 0
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: sake
+
+[[nutrients]]
+id = "sherry-vinegar"
+fdc_id = 172240  # Vinegar, red wine
+state = "as-sold"
+kcal = 19
+protein_g = 0
+carbs_g = 0.3
+fat_g = 0
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: red wine vinegar
+
+[[nutrients]]
+id = "shortcrust-pastry"
+fdc_id = 175024  # Pie crust, standard-type, frozen, ready-to-bake, enriched
+state = "as-sold"
+kcal = 457
+protein_g = 6.2
+carbs_g = 48.6
+fat_g = 26.1
+fibre_g = 2.5
+sugar_g = 3.7
+
+[[nutrients]]
+id = "silken-tofu"
+fdc_id = 172449  # Tofu, soft, prepared with calcium sulfate and magnesium chloride (nigari)
+state = "as-sold"
+kcal = 61
+protein_g = 7.2
+carbs_g = 1.2
+fat_g = 3.7
+fibre_g = 0.2
+sugar_g = 0.7
+
+[[nutrients]]
+id = "small-brinjal"
+fdc_id = 169228  # Eggplant, raw
+state = "raw"
+kcal = 25
+protein_g = 1
+carbs_g = 5.9
+fat_g = 0.2
+fibre_g = 3
+sugar_g = 3.5
+
+[[nutrients]]
+id = "smoked-salmon"
+fdc_id = 173687  # Fish, salmon, chinook, smoked
+state = "as-sold"
+kcal = 117
+protein_g = 18.3
+carbs_g = 0
+fat_g = 4.3
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "snake-gourd"
+fdc_id = 168414  # Gourd, dishcloth (towelgourd), raw
+state = "raw"
+kcal = 20
+protein_g = 1.2
+carbs_g = 4.3
+fat_g = 0.2
+fibre_g = 1.1
+sugar_g = 2
+proxy = true  # closest record: towelgourd
+
+[[nutrients]]
+id = "soba"
+fdc_id = 168906  # Noodles, japanese, soba, dry
+state = "dry"
+kcal = 336
+protein_g = 14.4
+carbs_g = 74.6
+fat_g = 0.7
+
+[[nutrients]]
+id = "sole"
+fdc_id = 174196  # Fish, flatfish (flounder and sole species), raw
+state = "raw"
+kcal = 70
+protein_g = 12.4
+carbs_g = 0
+fat_g = 1.9
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "sorghum-flour"
+fdc_id = 168943  # Sorghum flour, whole-grain
+state = "dry"
+kcal = 359
+protein_g = 8.4
+carbs_g = 76.6
+fat_g = 3.3
+fibre_g = 6.6
+sugar_g = 1.9
+
+[[nutrients]]
+id = "sour-cream"
+fdc_id = 171257  # Cream, sour, cultured
+state = "as-sold"
+kcal = 198
+protein_g = 2.4
+carbs_g = 4.6
+fat_g = 19.4
+fibre_g = 0
+sugar_g = 3.4
+
+[[nutrients]]
+id = "sourdough"
+fdc_id = 172675  # Bread, french or vienna (includes sourdough)
+state = "as-sold"
+kcal = 272
+protein_g = 10.8
+carbs_g = 51.9
+fat_g = 2.4
+fibre_g = 2.2
+sugar_g = 4.6
+
+[[nutrients]]
+id = "soy-sauce"
+fdc_id = 174277  # Soy sauce made from soy and wheat (shoyu)
+state = "as-sold"
+kcal = 53
+protein_g = 8.1
+carbs_g = 4.9
+fat_g = 0.6
+fibre_g = 0.8
+sugar_g = 0.4
+
+[[nutrients]]
+id = "soya-chunks"
+fdc_id = 174275  # Soy flour, defatted
+state = "dry"
+kcal = 327
+protein_g = 51.5
+carbs_g = 33.9
+fat_g = 1.2
+fibre_g = 17.5
+sugar_g = 16.4
+proxy = true  # closest record: defatted soy flour (soya chunks are extruded defatted soy flour)
+
+[[nutrients]]
+id = "soybean-sprouts"
+fdc_id = 169284  # Soybeans, mature seeds, sprouted, raw
+state = "raw"
+kcal = 122
+protein_g = 13.1
+carbs_g = 9.6
+fat_g = 6.7
+fibre_g = 1.1
+
+[[nutrients]]
+id = "spinach"
+fdc_id = 168462  # Spinach, raw
+state = "raw"
+kcal = 23
+protein_g = 2.9
+carbs_g = 3.6
+fat_g = 0.4
+fibre_g = 2.2
+sugar_g = 0.4
+
+[[nutrients]]
+id = "spring-garlic"
+fdc_id = 169246  # Leeks, (bulb and lower leaf-portion), raw
+state = "raw"
+kcal = 61
+protein_g = 1.5
+carbs_g = 14.2
+fat_g = 0.3
+fibre_g = 1.8
+sugar_g = 3.9
+proxy = true  # closest record: leek
+
+[[nutrients]]
+id = "spring-onions"
+fdc_id = 170005  # Onions, spring or scallions (includes tops and bulb), raw
+state = "raw"
+kcal = 32
+protein_g = 1.8
+carbs_g = 7.3
+fat_g = 0.2
+fibre_g = 2.6
+sugar_g = 2.3
+
+[[nutrients]]
+id = "spring-roll-wrappers"
+fdc_id = 172802  # Wonton wrappers (includes egg roll wrappers)
+state = "as-sold"
+kcal = 291
+protein_g = 9.8
+carbs_g = 57.9
+fat_g = 1.5
+fibre_g = 1.8
+
+[[nutrients]]
+id = "sprinkles"
+fdc_id = 167990  # Candies, hard
+state = "as-sold"
+kcal = 394
+protein_g = 0
+carbs_g = 98
+fat_g = 0.2
+fibre_g = 0
+sugar_g = 62.9
+proxy = true  # closest record: hard candies
+
+[[nutrients]]
+id = "sprouted-mung-beans"
+fdc_id = 169957  # Mung beans, mature seeds, sprouted, raw
+state = "raw"
+kcal = 30
+protein_g = 3
+carbs_g = 5.9
+fat_g = 0.2
+fibre_g = 1.8
+sugar_g = 4.1
+
+[[nutrients]]
+id = "squid"
+fdc_id = 174223  # Mollusks, squid, mixed species, raw
+state = "raw"
+kcal = 92
+protein_g = 15.6
+carbs_g = 3.1
+fat_g = 1.4
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "sriracha"
+fdc_id = 171186  # Sauce, hot chile, sriracha
+state = "as-sold"
+kcal = 93
+protein_g = 1.9
+carbs_g = 19.2
+fat_g = 0.9
+fibre_g = 2.2
+sugar_g = 15.1
+
+[[nutrients]]
+id = "strawberries"
+fdc_id = 167762  # Strawberries, raw
+state = "raw"
+kcal = 32
+protein_g = 0.7
+carbs_g = 7.7
+fat_g = 0.3
+fibre_g = 2
+sugar_g = 4.9
+
+[[nutrients]]
+id = "sugar"
+fdc_id = 169655  # Sugars, granulated
+state = "as-sold"
+kcal = 387
+protein_g = 0
+carbs_g = 100
+fat_g = 0
+fibre_g = 0
+sugar_g = 99.8
+
+[[nutrients]]
+id = "sunflower-seeds"
+fdc_id = 170562  # Seeds, sunflower seed kernels, dried
+state = "dry"
+kcal = 584
+protein_g = 20.8
+carbs_g = 20
+fat_g = 51.5
+fibre_g = 8.6
+sugar_g = 2.6
+
+[[nutrients]]
+id = "sushi-rice"
+fdc_id = 168931  # Rice, white, short-grain, raw, unenriched
+state = "dry"
+kcal = 358
+protein_g = 6.5
+carbs_g = 79.2
+fat_g = 0.5
+
+[[nutrients]]
+id = "sweet-chilli-sauce"
+fdc_id = 174066  # Sauce, sweet and sour, ready-to-serve
+state = "as-sold"
+kcal = 154
+protein_g = 0.3
+carbs_g = 38.2
+fat_g = 0
+fibre_g = 0.1
+sugar_g = 18.8
+proxy = true  # closest record: sweet and sour sauce
+
+[[nutrients]]
+id = "sweet-potato"
+fdc_id = 168482  # Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)
+state = "raw"
+kcal = 86
+protein_g = 1.6
+carbs_g = 20.1
+fat_g = 0.1
+fibre_g = 3
+sugar_g = 4.2
+
+[[nutrients]]
+id = "sweet-potato-noodles"
+fdc_id = 174258  # Noodles, chinese, cellophane or long rice (mung beans), dehydrated
+state = "dry"
+kcal = 351
+protein_g = 0.2
+carbs_g = 86.1
+fat_g = 0.1
+fibre_g = 0.5
+sugar_g = 0
+proxy = true  # closest record: mung bean glass noodles
+
+[[nutrients]]
+id = "sweetcorn"
+fdc_id = 168398  # Corn, sweet, yellow, frozen, kernels cut off cob, unprepared (Includes foods for USDA's Food Distribution Program)
+state = "raw"
+kcal = 88
+protein_g = 3
+carbs_g = 20.7
+fat_g = 0.8
+fibre_g = 2.1
+sugar_g = 2.5
+
+[[nutrients]]
+id = "tahini"
+fdc_id = 170189  # Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)
+state = "as-sold"
+kcal = 595
+protein_g = 17
+carbs_g = 21.2
+fat_g = 53.8
+fibre_g = 9.3
+sugar_g = 0.5
+
+[[nutrients]]
+id = "tamarind-chutney"
+fdc_id = 172879  # Sauce, plum, ready-to-serve
+state = "as-sold"
+kcal = 184
+protein_g = 0.9
+carbs_g = 42.8
+fat_g = 1
+fibre_g = 0.7
+proxy = true  # closest record: plum sauce
+
+[[nutrients]]
+id = "tapioca-starch"
+fdc_id = 169717  # Tapioca, pearl, dry
+state = "dry"
+kcal = 358
+protein_g = 0.2
+carbs_g = 88.7
+fat_g = 0
+fibre_g = 0.9
+sugar_g = 3.4
+proxy = true  # closest record: pearl tapioca
+
+[[nutrients]]
+id = "tartar-sauce"
+fdc_id = 171826  # Sauce, tartar, ready-to-serve
+state = "as-sold"
+kcal = 211
+protein_g = 1
+carbs_g = 13.3
+fat_g = 16.7
+fibre_g = 0.5
+sugar_g = 4.2
+
+[[nutrients]]
+id = "tempeh"
+fdc_id = 174272  # Tempeh
+state = "as-sold"
+kcal = 192
+protein_g = 20.3
+carbs_g = 7.6
+fat_g = 10.8
+
+[[nutrients]]
+id = "tender-coconut"
+fdc_id = 170174  # Nuts, coconut water (liquid from coconuts)
+state = "raw"
+kcal = 19
+protein_g = 0.7
+carbs_g = 3.7
+fat_g = 0.2
+fibre_g = 1.1
+sugar_g = 2.6
+# coconut water; a piece is one coconut's water
+
+[[nutrients]]
+id = "teriyaki-sauce"
+fdc_id = 171167  # Sauce, teriyaki, ready-to-serve
+state = "as-sold"
+kcal = 89
+protein_g = 5.9
+carbs_g = 15.6
+fat_g = 0
+fibre_g = 0.1
+sugar_g = 14.1
+
+[[nutrients]]
+id = "thai-curry-paste"
+fdc_id = 171186  # Sauce, hot chile, sriracha
+state = "as-sold"
+kcal = 93
+protein_g = 1.9
+carbs_g = 19.2
+fat_g = 0.9
+fibre_g = 2.2
+sugar_g = 15.1
+proxy = true  # closest record: sriracha
+
+[[nutrients]]
+id = "tinda"
+fdc_id = 170487  # Squash, summer, all varieties, raw
+state = "raw"
+kcal = 16
+protein_g = 1.2
+carbs_g = 3.4
+fat_g = 0.2
+fibre_g = 1.1
+sugar_g = 2.2
+proxy = true  # closest record: summer squash
+
+[[nutrients]]
+id = "toasted-sesame-oil"
+fdc_id = 171016  # Oil, sesame, salad or cooking
+state = "as-sold"
+kcal = 884
+protein_g = 0
+carbs_g = 0
+fat_g = 100
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "tofu"
+fdc_id = 172475  # Tofu, raw, firm, prepared with calcium sulfate
+state = "as-sold"
+kcal = 144
+protein_g = 17.3
+carbs_g = 2.8
+fat_g = 8.7
+fibre_g = 2.3
+
+[[nutrients]]
+id = "tomato"
+fdc_id = 170457  # Tomatoes, red, ripe, raw, year round average
+state = "raw"
+kcal = 18
+protein_g = 0.9
+carbs_g = 3.9
+fat_g = 0.2
+fibre_g = 1.2
+sugar_g = 2.6
+
+[[nutrients]]
+id = "tomato-paste"
+fdc_id = 170459  # Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)
+state = "as-sold"
+kcal = 82
+protein_g = 4.3
+carbs_g = 18.9
+fat_g = 0.5
+fibre_g = 4.1
+sugar_g = 12.2
+
+[[nutrients]]
+id = "toor-dal"
+fdc_id = 172436  # Pigeon peas (red gram), mature seeds, raw
+state = "dry"
+kcal = 343
+protein_g = 21.7
+carbs_g = 62.8
+fat_g = 1.5
+fibre_g = 15
+
+[[nutrients]]
+id = "turnip"
+fdc_id = 170465  # Turnips, raw
+state = "raw"
+kcal = 28
+protein_g = 0.9
+carbs_g = 6.4
+fat_g = 0.1
+fibre_g = 1.8
+sugar_g = 3.8
+
+[[nutrients]]
+id = "udon"
+fdc_id = 169737  # Pasta, cooked, enriched, without added salt
+state = "as-sold"
+kcal = 158
+protein_g = 5.8
+carbs_g = 30.9
+fat_g = 0.9
+fibre_g = 1.8
+sugar_g = 0.6
+proxy = true  # closest record: cooked pasta
+
+[[nutrients]]
+id = "urad-dal"
+fdc_id = 174259  # Mungo beans, mature seeds, raw
+state = "dry"
+kcal = 341
+protein_g = 25.2
+carbs_g = 59
+fat_g = 1.6
+fibre_g = 18.3
+
+[[nutrients]]
+id = "vanilla-ice-cream"
+fdc_id = 167575  # Ice creams, vanilla
+state = "as-sold"
+kcal = 207
+protein_g = 3.5
+carbs_g = 23.6
+fat_g = 11
+fibre_g = 0.7
+sugar_g = 21.2
+
+[[nutrients]]
+id = "veal"
+fdc_id = 173815  # Veal, composite of trimmed retail cuts, separable lean and fat, raw
+state = "raw"
+kcal = 144
+protein_g = 19.4
+carbs_g = 0
+fat_g = 6.8
+fibre_g = 0
+
+[[nutrients]]
+id = "vegetable-stock"
+fdc_id = 171583  # Soup, vegetable broth, ready to serve
+state = "as-sold"
+kcal = 5
+protein_g = 0.2
+carbs_g = 0.9
+fat_g = 0.1
+fibre_g = 0
+sugar_g = 0.6
+
+[[nutrients]]
+id = "wakame"
+fdc_id = 170496  # Seaweed, wakame, raw
+state = "raw"
+kcal = 45
+protein_g = 3
+carbs_g = 9.1
+fat_g = 0.6
+fibre_g = 0.5
+sugar_g = 0.7
+
+[[nutrients]]
+id = "walnuts"
+fdc_id = 170187  # Nuts, walnuts, english
+state = "dry"
+kcal = 654
+protein_g = 15.2
+carbs_g = 13.7
+fat_g = 65.2
+fibre_g = 6.7
+sugar_g = 2.6
+
+[[nutrients]]
+id = "watercress"
+fdc_id = 170068  # Watercress, raw
+state = "raw"
+kcal = 11
+protein_g = 2.3
+carbs_g = 1.3
+fat_g = 0.1
+fibre_g = 0.5
+sugar_g = 0.2
+
+[[nutrients]]
+id = "watermelon"
+fdc_id = 167765  # Watermelon, raw
+state = "raw"
+kcal = 30
+protein_g = 0.6
+carbs_g = 7.5
+fat_g = 0.1
+fibre_g = 0.4
+sugar_g = 6.2
+
+[[nutrients]]
+id = "whipping-cream"
+fdc_id = 170859  # Cream, fluid, heavy whipping
+state = "as-sold"
+kcal = 340
+protein_g = 2.8
+carbs_g = 2.8
+fat_g = 36.1
+fibre_g = 0
+sugar_g = 2.9
+
+[[nutrients]]
+id = "white-bread"
+fdc_id = 174924  # Bread, white, commercially prepared (includes soft bread crumbs)
+state = "as-sold"
+kcal = 266
+protein_g = 8.8
+carbs_g = 49.4
+fat_g = 3.3
+fibre_g = 2.7
+sugar_g = 5.7
+
+[[nutrients]]
+id = "white-chocolate"
+fdc_id = 167571  # Candies, white chocolate
+state = "as-sold"
+kcal = 539
+protein_g = 5.9
+carbs_g = 59.2
+fat_g = 32.1
+fibre_g = 0.2
+sugar_g = 59
+
+[[nutrients]]
+id = "white-vinegar"
+fdc_id = 172237  # Vinegar, distilled
+state = "as-sold"
+kcal = 18
+protein_g = 0
+carbs_g = 0
+fat_g = 0
+fibre_g = 0
+sugar_g = 0
+
+[[nutrients]]
+id = "white-wine-vinegar"
+fdc_id = 172240  # Vinegar, red wine
+state = "as-sold"
+kcal = 19
+protein_g = 0
+carbs_g = 0.3
+fat_g = 0
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: red wine vinegar
+
+[[nutrients]]
+id = "whole-urad"
+fdc_id = 174259  # Mungo beans, mature seeds, raw
+state = "dry"
+kcal = 341
+protein_g = 25.2
+carbs_g = 59
+fat_g = 1.6
+fibre_g = 18.3
+
+[[nutrients]]
+id = "whole-wheat-flour"
+fdc_id = 168893  # Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)
+state = "dry"
+kcal = 340
+protein_g = 13.2
+carbs_g = 72
+fat_g = 2.5
+fibre_g = 10.7
+sugar_g = 0.4
+
+[[nutrients]]
+id = "wholegrain-mustard"
+fdc_id = 172234  # Mustard, prepared, yellow
+state = "as-sold"
+kcal = 60
+protein_g = 3.7
+carbs_g = 5.8
+fat_g = 3.3
+fibre_g = 4
+sugar_g = 0.9
+proxy = true  # closest record: yellow mustard
+
+[[nutrients]]
+id = "wonton-wrappers"
+fdc_id = 172802  # Wonton wrappers (includes egg roll wrappers)
+state = "as-sold"
+kcal = 291
+protein_g = 9.8
+carbs_g = 57.9
+fat_g = 1.5
+fibre_g = 1.8
+
+[[nutrients]]
+id = "worcestershire-sauce"
+fdc_id = 171610  # Sauce, worcestershire
+state = "as-sold"
+kcal = 77
+protein_g = 0
+carbs_g = 19.2
+fat_g = 0
+fibre_g = 0
+sugar_g = 10
+
+[[nutrients]]
+id = "yellow-mustard"
+fdc_id = 172234  # Mustard, prepared, yellow
+state = "as-sold"
+kcal = 60
+protein_g = 3.7
+carbs_g = 5.8
+fat_g = 3.3
+fibre_g = 4
+sugar_g = 0.9
+
+[[nutrients]]
+id = "yellow-split-peas"
+fdc_id = 172428  # Peas, green, split, mature seeds, raw
+state = "dry"
+kcal = 364
+protein_g = 23.1
+carbs_g = 61.6
+fat_g = 3.9
+fibre_g = 22.2
+sugar_g = 3.1
+
+[[nutrients]]
+id = "zucchini"
+fdc_id = 169291  # Squash, summer, zucchini, includes skin, raw
+state = "raw"
+kcal = 17
+protein_g = 1.2
+carbs_g = 3.1
+fat_g = 0.3
+fibre_g = 1
+sugar_g = 2.5
