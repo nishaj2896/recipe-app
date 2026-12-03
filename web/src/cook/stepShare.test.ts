@@ -30,6 +30,10 @@ describe("stepShares", () => {
     });
   });
 
+  it("reads 'another' as one", () => {
+    expect(shareOf("Add another onion.", onion)).toEqual({ kind: "count", count: 1 });
+  });
+
   it("reads the rest, the other and some as part", () => {
     expect(shareOf("Slice the other onion.", onion)).toEqual({ kind: "part" });
     expect(shareOf("Add the rest of the garlic.", garlic)).toEqual({ kind: "part" });
@@ -57,24 +61,44 @@ describe("stepShares", () => {
 });
 
 describe("shareAmount", () => {
+  const one = { kind: "count", count: 1 } as const;
+
   it("shows a count of counted things as 'n of total'", () => {
-    expect(shareAmount({ kind: "count", count: 1 }, "2 medium", "medium")).toBe(
-      "1 of 2 medium",
+    expect(shareAmount(one, "2 medium", "medium", 2, 1)).toBe("1 of 2 medium");
+  });
+
+  it("scales the count with the servings", () => {
+    // A recipe for 2 with "one of the onions" (2 medium), cooked for 4.
+    expect(shareAmount(one, "4 medium", "medium", 2, 2)).toBe("2 of 4 medium");
+    // Cooked for 3: 1.5 of 3, so the step uses half.
+    expect(shareAmount(one, "3 medium", "medium", 2, 1.5)).toBe("half of 3 medium");
+    // Cooked for 1: half an onion of the one in all.
+    expect(shareAmount(one, "1 medium", "medium", 2, 0.5)).toBe("half of 1 medium");
+    // Two of five at a scale that gives no whole number or named fraction.
+    expect(shareAmount({ kind: "count", count: 2 }, "4 medium", "medium", 5, 0.8)).toBe(
+      "4 medium in all",
     );
   });
 
   it("falls back to 'in all' when the count can't apply", () => {
-    expect(shareAmount({ kind: "count", count: 1 }, "1 medium", "medium")).toBe(
-      "1 medium in all",
-    );
-    expect(shareAmount({ kind: "count", count: 1 }, "400 g", "g")).toBe("400 g in all");
+    expect(shareAmount(one, "1 medium", "medium", 1, 1)).toBe("1 medium in all");
+    expect(shareAmount(one, "400 g", "g", 400, 1)).toBe("400 g in all");
+    expect(shareAmount(one, "to taste", null, null, 1)).toBe("to taste in all");
   });
 
   it("names fractions and parts without doing sums", () => {
     expect(
-      shareAmount({ kind: "fraction", fraction: 0.5, words: "half of" }, "2 cups", "cup"),
+      shareAmount(
+        { kind: "fraction", fraction: 0.5, words: "half of" },
+        "2 cups",
+        "cup",
+        1,
+        2,
+      ),
     ).toBe("half of 2 cups");
-    expect(shareAmount({ kind: "part" }, "2 medium", "medium")).toBe("2 medium in all");
-    expect(shareAmount({ kind: "all" }, "2 medium", "medium")).toBe("2 medium");
+    expect(shareAmount({ kind: "part" }, "2 medium", "medium", 2, 1)).toBe(
+      "2 medium in all",
+    );
+    expect(shareAmount({ kind: "all" }, "2 medium", "medium", 2, 1)).toBe("2 medium");
   });
 });

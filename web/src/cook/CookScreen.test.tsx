@@ -363,3 +363,27 @@ test("timers from another recipe show in the strip too", async () => {
     "Dal tadka · dal",
   );
 });
+
+test("a step shows its share of an ingredient, scaled to the servings", async () => {
+  stubApi(undefined, (card) => ({
+    ...detailOf(card),
+    serves: 2,
+    ingredients: [{ id: "onion", name: "Onion", amount: 2, unit: "medium" }],
+    steps: ["Blend one of the onions.", "Slice the rest of the onions."],
+  }));
+  const said = fakeVoice();
+  const user = openAt(`/cook/${matar.id}?serves=4`);
+  // Get ready keeps the total.
+  expect(await screen.findByText("4 medium")).toBeInTheDocument();
+
+  await user.click(screen.getByRole("button", { name: "Start" }));
+  // The step says one of 2, written for 2 servings: 2 of 4 for 4.
+  expect(screen.getByText("2 of 4 medium")).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Read aloud" }));
+  expect(said.at(-1)).toBe(
+    "Step 1. Blend one of the onions. You need: Onion, 2 of 4 medium.",
+  );
+
+  await user.click(screen.getByRole("button", { name: "Next" }));
+  expect(screen.getByText("4 medium in all")).toBeInTheDocument();
+});

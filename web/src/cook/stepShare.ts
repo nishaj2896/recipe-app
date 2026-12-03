@@ -3,10 +3,11 @@ import { findSpokenAt } from "../pantry/spoken";
 
 /**
  * How much of an ingredient a step uses, read from the words just before
- * its name (ADR-0016 rule 3): "one of the onions" is 1, "half
- * the rice" is a half, "the rest of the onions" is some part, and a plain
- * "the onions" is all of it. Steps never state amounts, so this is how a
- * step card avoids showing 2 onions for a step that uses one.
+ * its name: "one of the onions" is 1, "half the rice" is a half, "the
+ * rest of the onions" is some part, and a plain "the onions" is all of it.
+ * Steps never state amounts (ADR-0016 rule 3, amended
+ * 2026-12-03), so this is how a step card avoids showing 2 onions for a
+ * step that uses one. Wording the parser doesn't know shows the total.
  */
 export type Share =
   | { kind: "all" }
@@ -37,7 +38,7 @@ const BEFORE: readonly [string, Share][] = [
   ["the remaining", PART],
   ["remaining", PART],
   ["the other", PART],
-  ["another", PART],
+  ["another", { kind: "count", count: 1 }],
   ["some of the", PART],
   ["a little of the", PART],
   ["a little more of the", PART],
@@ -123,13 +124,36 @@ const COUNTED = new Set([
   "can",
 ]);
 
+/** Fractions a count can be shown as when it doesn't scale to a whole number. */
+const NAMED: readonly [number, string][] = [
+  [1 / 2, "half of"],
+  [1 / 3, "a third of"],
+  [2 / 3, "two thirds of"],
+  [1 / 4, "a quarter of"],
+  [3 / 4, "three quarters of"],
+];
+
+const EPSILON = 1e-9;
+
 /**
  * The amount a step card shows (product decision, 2026-12-03): "1 of 2
  * medium" or "half of 2 cups" when the step says how much, "2 medium in
  * all" when it uses only some ("the rest of the onions"), and the plain
- * total otherwise. `total` is the scaled amount for the chosen servings.
+ * total otherwise.
+ *
+ * `total` is the amount already scaled to the chosen servings; `base` is
+ * the recipe's own amount and `scale` is servings / serves. A step's words
+ * are written for the base servings, so a count is scaled too: "one of the
+ * onions" from 2 is "2 of 4 medium" when cooking for twice as many, and
+ * "half of 3 medium" at one and a half times.
  */
-export function shareAmount(share: Share, total: string, unit: string | null): string {
+export function shareAmount(
+  share: Share,
+  total: string,
+  unit: string | null,
+  base: number | null,
+  scale: number,
+): string {
   switch (share.kind) {
     case "all":
       return total;
@@ -138,11 +162,25 @@ export function shareAmount(share: Share, total: string, unit: string | null): s
     case "part":
       return `${total} in all`;
     case "count": {
-      const whole = /^(\d+)\s/.exec(total);
-      const amount = whole ? Number(whole[1]) : Number.NaN;
-      return unit !== null && COUNTED.has(unit) && amount > share.count
-        ? `${String(share.count)} of ${total}`
-        : `${total} in all`;
+      if (base === null || base <= 0 || share.count >= base || !(scale > 0)) {
+        return `${total} in all`;
+      }
+      const scaled = share.count * scale;
+      const whole = Math.round(scaled);
+      const shown = /^(\d+)\s/.exec(total);
+      const totalWhole = shown ? Number(shown[1]) : Number.NaN;
+      if (
+        unit !== null &&
+        COUNTED.has(unit) &&
+        whole >= 1 &&
+        Math.abs(scaled - whole) < EPSILON &&
+        totalWhole > whole
+      ) {
+        return `${String(whole)} of ${total}`;
+      }
+      const part = share.count / base;
+      const named = NAMED.find(([value]) => Math.abs(value - part) < EPSILON);
+      return named ? `${named[1]} ${total}` : `${total} in all`;
     }
   }
 }

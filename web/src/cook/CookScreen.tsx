@@ -147,7 +147,9 @@ export function CookScreen() {
     const total = amountOf(item);
     const share = card === 0 ? undefined : sharesPerStep[card - 1]?.get(item);
     if (total === null || total === "to taste" || share === undefined) return total;
-    return shareAmount(share, total, item.unit);
+    // Step words are written for the recipe's own servings (rule 3).
+    const scale = detail.serves && servings ? servings / detail.serves : 1;
+    return shareAmount(share, total, item.unit, item.amount, scale);
   };
   const onPointerDown = (event: PointerEvent) => {
     swipeFrom.current = { x: event.clientX, y: event.clientY };
