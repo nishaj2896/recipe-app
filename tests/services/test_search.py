@@ -91,20 +91,20 @@ def recipes_named(*names: str) -> tuple[Recipe, ...]:
 
 def test_last_page_has_no_cursor() -> None:
     """No cursor that leads to an empty deck: the app would show a blank card."""
-    pool = recipes_named("Kerala fish curry", "Nimbu pani")
+    pool = recipes_named("Kerala Fish Curry", "Nimbu Pani")
     query = SearchQuery(ingredient_ids=["kingfish"], limit=1)
 
     first = search(service(pool), query)
     second = search(service(pool), replace(query, cursor=first.next_cursor))
 
-    assert [m.recipe.name for m in first.deck.scored] == ["Kerala fish curry"]
+    assert [m.recipe.name for m in first.deck.scored] == ["Kerala Fish Curry"]
     assert first.next_cursor is not None
-    assert [m.recipe.name for m in second.deck.all_staples] == ["Nimbu pani"]
+    assert [m.recipe.name for m in second.deck.all_staples] == ["Nimbu Pani"]
     assert second.next_cursor is None
 
 
 def test_no_match_is_an_empty_deck_not_an_error() -> None:
-    pool = recipes_named("Kerala fish curry")
+    pool = recipes_named("Kerala Fish Curry")
 
     page = search(service(pool), SearchQuery(ingredient_ids=["potato"]))
 

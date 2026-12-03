@@ -15,7 +15,7 @@ image = { file = "01a15175-3c0c-7410-9068-956c67818f62.webp", sha256 = "a39d5c8e
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["tangy", "spicy", "comforting"]
-pairs_with = ["01a188e6-a83e-78f1-a1ee-2349f5e25707", "01a188e6-a860-7ddd-8d31-de266d80a111", "01a188ea-3cb8-7efa-b715-9dacb5dc0100"]  # Idli, Medu vada, Beans poriyal
+pairs_with = ["01a188e6-a83e-78f1-a1ee-2349f5e25707", "01a188e6-a860-7ddd-8d31-de266d80a111", "01a188ea-3cb8-7efa-b715-9dacb5dc0100"]  # Idli, Medu Vada, Beans Poriyal
 ingredients = [
   { id = "toor-dal", amount = 150, unit = "g" },
   { id = "drumsticks", amount = 2, unit = "piece" },
@@ -43,7 +43,7 @@ steps = [
 
 [[recipe]]
 id = "01a15175-3c1d-7c1d-b8aa-d85e1a2b9630"
-name = "Kerala fish curry"
+name = "Kerala Fish Curry"
 serves = 4
 prep_minutes = 15
 cook_minutes = 25
@@ -51,7 +51,7 @@ image = { file = "01a15175-3c1d-7c1d-b8aa-d85e1a2b9630.webp", sha256 = "ce1c2ce8
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "tangy"]
-pairs_with = ["01a188e6-a859-75ba-bfec-282fbe3f42b8", "01a188ea-3cb6-7424-9dce-c1297ddd5716"]  # Appam, Thoran (cabbage)
+pairs_with = ["01a188e6-a859-75ba-bfec-282fbe3f42b8", "01a188ea-3cb6-7424-9dce-c1297ddd5716"]  # Appam, Thoran (Cabbage)
 ingredients = [
   { id = "kingfish", amount = 500, unit = "g" },
   { id = "coconut-milk", amount = 400, unit = "ml" },
@@ -81,7 +81,7 @@ steps = [
 
 [[recipe]]
 id = "01a15175-3c1e-730e-b9ba-d7d3a63e5dac"
-name = "Prawn masala"
+name = "Prawn Masala"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
@@ -89,7 +89,7 @@ image = { file = "01a15175-3c1e-730e-b9ba-d7d3a63e5dac.webp", sha256 = "3df8eb83
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
-pairs_with = ["01a18b54-81cc-797d-9841-68d1b732760a", "01a188e6-a884-71cb-8e87-cdbd3d356c9e"]  # Ghee rice, Malabar parotta
+pairs_with = ["01a18b54-81cc-797d-9841-68d1b732760a", "01a188e6-a884-71cb-8e87-cdbd3d356c9e"]  # Ghee Rice, Malabar Parotta
 ingredients = [
   { id = "prawns", amount = 500, unit = "g" },
   { id = "onion", amount = 2, unit = "medium" },
@@ -113,7 +113,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3c95-7b74-afb4-10f1cab70c1b"
-name = "Drumstick sambar"
+name = "Drumstick Sambar"
 serves = 4
 prep_minutes = 30
 cook_minutes = 40
@@ -122,7 +122,7 @@ cuisine = "south-indian"
 courses = ["mains"]
 moods = ["tangy", "spicy", "comforting"]
 also_known_as = ["murungakkai sambar"]
-pairs_with = ["01a188ea-3cbf-7aa1-a5c0-abf9daed67f7", "01a188ea-3cb8-7efa-b715-9dacb5dc0100"]  # Potato roast, Beans poriyal
+pairs_with = ["01a188ea-3cbf-7aa1-a5c0-abf9daed67f7", "01a188ea-3cb8-7efa-b715-9dacb5dc0100"]  # Potato Roast, Beans Poriyal
 ingredients = [
   { id = "toor-dal", amount = 0.75, unit = "cup" },
   { id = "drumsticks", amount = 2, unit = "piece" },
@@ -156,14 +156,14 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3c97-75f7-b409-08118bdf6ec0"
-name = "Arachuvitta sambar"
+name = "Arachuvitta Sambar"
 serves = 4
 prep_minutes = 30
 cook_minutes = 45
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["tangy", "spicy", "comforting"]
-pairs_with = ["01a188ea-3cbf-7aa1-a5c0-abf9daed67f7", "01a188ea-3cba-7699-b681-9cf8fa635c20"]  # Potato roast, Carrot poriyal
+pairs_with = ["01a188ea-3cbf-7aa1-a5c0-abf9daed67f7", "01a188ea-3cba-7699-b681-9cf8fa635c20"]  # Potato Roast, Carrot Poriyal
 ingredients = [
   { id = "toor-dal", amount = 0.75, unit = "cup" },
   { id = "small-brinjal", amount = 4, unit = "piece" },
@@ -207,7 +207,7 @@ courses = ["soups"]
 moods = ["tangy", "spicy", "light"]
 weather = ["under-the-weather", "rainy-day-cosy"]
 also_known_as = ["saaru"]
-pairs_with = ["01a18b54-81b2-73c3-a493-d7534d850d9b", "01a188ea-3cbf-7aa1-a5c0-abf9daed67f7"]  # Paruppu usili, Potato roast
+pairs_with = ["01a18b54-81b2-73c3-a493-d7534d850d9b", "01a188ea-3cbf-7aa1-a5c0-abf9daed67f7"]  # Paruppu Usili, Potato Roast
 ingredients = [
   { id = "tamarind", amount = 1, unit = "tbsp" },
   { id = "tomato", amount = 1, unit = "medium" },
@@ -237,7 +237,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3c9c-7c7f-aa71-7e8a79791cf3"
-name = "Tomato rasam"
+name = "Tomato Rasam"
 serves = 4
 prep_minutes = 10
 cook_minutes = 20
@@ -247,7 +247,7 @@ courses = ["soups"]
 moods = ["tangy", "spicy", "light"]
 weather = ["under-the-weather", "rainy-day-cosy"]
 also_known_as = ["thakkali rasam"]
-pairs_with = ["01a188ea-3cb8-7efa-b715-9dacb5dc0100", "01a188ea-3cbf-7aa1-a5c0-abf9daed67f7"]  # Beans poriyal, Potato roast
+pairs_with = ["01a188ea-3cb8-7efa-b715-9dacb5dc0100", "01a188ea-3cbf-7aa1-a5c0-abf9daed67f7"]  # Beans Poriyal, Potato Roast
 ingredients = [
   { id = "tomato", amount = 4, unit = "medium" },
   { id = "tamarind", amount = 1, unit = "tsp" },
@@ -278,7 +278,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3c9f-74bf-ace5-568ea6e5dff0"
-name = "Pepper rasam"
+name = "Pepper Rasam"
 serves = 4
 prep_minutes = 10
 cook_minutes = 20
@@ -287,7 +287,7 @@ courses = ["soups"]
 moods = ["spicy", "tangy"]
 weather = ["under-the-weather", "rainy-day-cosy"]
 also_known_as = ["milagu rasam"]
-pairs_with = ["01a188ea-3cc1-704c-a751-d4b75825cb38", "01a188ea-3cba-7699-b681-9cf8fa635c20"]  # Vazhakkai fry, Carrot poriyal
+pairs_with = ["01a188ea-3cc1-704c-a751-d4b75825cb38", "01a188ea-3cba-7699-b681-9cf8fa635c20"]  # Vazhakkai Fry, Carrot Poriyal
 ingredients = [
   { id = "black-pepper", amount = 1.5, unit = "tsp" },
   { id = "cumin-seeds", amount = 1.5, unit = "tsp" },
@@ -317,7 +317,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3ca1-74df-9b08-0e0b7a063e5c"
-name = "Lemon rasam"
+name = "Lemon Rasam"
 serves = 4
 prep_minutes = 15
 cook_minutes = 25
@@ -325,7 +325,7 @@ cuisine = "south-indian"
 courses = ["soups"]
 moods = ["tangy", "light"]
 weather = ["under-the-weather"]
-pairs_with = ["01a188ea-3cbc-741f-a28d-f2dde86616e8", "01a188ea-3cbf-7aa1-a5c0-abf9daed67f7"]  # Beetroot poriyal, Potato roast
+pairs_with = ["01a188ea-3cbc-741f-a28d-f2dde86616e8", "01a188ea-3cbf-7aa1-a5c0-abf9daed67f7"]  # Beetroot Poriyal, Potato Roast
 ingredients = [
   { id = "moong-dal", amount = 0.25, unit = "cup" },
   { id = "tomato", amount = 1, unit = "medium" },
@@ -355,7 +355,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3ca3-72ab-a4e9-7d64898edfe3"
-name = "Mysore rasam"
+name = "Mysore Rasam"
 serves = 4
 prep_minutes = 20
 cook_minutes = 30
@@ -363,7 +363,7 @@ cuisine = "south-indian"
 courses = ["soups"]
 moods = ["tangy", "spicy"]
 weather = ["rainy-day-cosy"]
-pairs_with = ["01a18bb3-7947-78e6-9c83-9d7a21edd445", "01a188ea-3cbf-7aa1-a5c0-abf9daed67f7"]  # Cabbage poriyal, Potato roast
+pairs_with = ["01a18bb3-7947-78e6-9c83-9d7a21edd445", "01a188ea-3cbf-7aa1-a5c0-abf9daed67f7"]  # Cabbage Poriyal, Potato Roast
 ingredients = [
   { id = "toor-dal", amount = 0.25, unit = "cup" },
   { id = "tamarind", amount = 1, unit = "tbsp" },
@@ -404,7 +404,7 @@ cook_minutes = 30
 cuisine = "south-indian"
 courses = ["mains", "sides"]
 moods = ["comforting", "light"]
-pairs_with = ["01a188ea-3c9c-7c7f-aa71-7e8a79791cf3", "01a188ea-3cc1-704c-a751-d4b75825cb38"]  # Tomato rasam, Vazhakkai fry
+pairs_with = ["01a188ea-3c9c-7c7f-aa71-7e8a79791cf3", "01a188ea-3cc1-704c-a751-d4b75825cb38"]  # Tomato Rasam, Vazhakkai Fry
 ingredients = [
   { id = "moong-dal", amount = 0.333, unit = "cup" },
   { id = "snake-gourd", amount = 1, unit = "medium" },
@@ -432,14 +432,14 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3ca8-74b0-9935-b6e9b9171523"
-name = "Poricha kootu"
+name = "Poricha Kootu"
 serves = 4
 prep_minutes = 15
 cook_minutes = 30
 cuisine = "south-indian"
 courses = ["mains", "sides"]
 moods = ["comforting", "savoury"]
-pairs_with = ["01a188ea-3c9f-74bf-ace5-568ea6e5dff0", "01a188ea-3cbf-7aa1-a5c0-abf9daed67f7"]  # Pepper rasam, Potato roast
+pairs_with = ["01a188ea-3c9f-74bf-ace5-568ea6e5dff0", "01a188ea-3cbf-7aa1-a5c0-abf9daed67f7"]  # Pepper Rasam, Potato Roast
 ingredients = [
   { id = "moong-dal", amount = 0.333, unit = "cup" },
   { id = "broad-beans", amount = 250, unit = "g" },
@@ -477,7 +477,7 @@ cuisine = "south-indian"
 courses = ["sides", "mains"]
 moods = ["creamy", "tangy"]
 also_known_as = ["aviyal"]
-pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a188ea-3cb3-7eba-97c5-eeb4d7c942c5"]  # Sambar, Moru curry
+pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a188ea-3cb3-7eba-97c5-eeb4d7c942c5"]  # Sambar, Moru Curry
 ingredients = [
   { id = "raw-banana", amount = 1, unit = "medium" },
   { id = "elephant-foot-yam", amount = 150, unit = "g" },
@@ -516,7 +516,7 @@ image = { file = "01a188ea-3cac-71f6-ad23-3ec3ad770d02.webp", sha256 = "9baea823
 cuisine = "south-indian"
 courses = ["sides"]
 moods = ["creamy", "light"]
-pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a18bb3-793b-75c4-8d52-015913570d99", "01a188ea-3caa-7220-9faf-98ccabab40da"]  # Sambar, Kerala parippu curry, Avial
+pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a18bb3-793b-75c4-8d52-015913570d99", "01a188ea-3caa-7220-9faf-98ccabab40da"]  # Sambar, Kerala Parippu Curry, Avial
 ingredients = [
   { id = "ash-gourd", amount = 400, unit = "g" },
   { id = "black-eyed-peas", amount = 0.25, unit = "cup" },
@@ -547,7 +547,7 @@ cuisine = "south-indian"
 courses = ["sides"]
 moods = ["sweet", "savoury", "comforting"]
 also_known_as = ["erisheri"]
-pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a18bb3-793b-75c4-8d52-015913570d99", "01a188ea-3cb3-7eba-97c5-eeb4d7c942c5"]  # Sambar, Kerala parippu curry, Moru curry
+pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a18bb3-793b-75c4-8d52-015913570d99", "01a188ea-3cb3-7eba-97c5-eeb4d7c942c5"]  # Sambar, Kerala Parippu Curry, Moru Curry
 ingredients = [
   { id = "pumpkin", amount = 400, unit = "g" },
   { id = "black-eyed-peas", amount = 0.333, unit = "cup" },
@@ -584,7 +584,7 @@ cook_minutes = 40
 cuisine = "south-indian"
 courses = ["sides"]
 moods = ["tangy", "creamy"]
-pairs_with = ["01a188ea-3cb6-7424-9dce-c1297ddd5716", "01a188ea-3caa-7220-9faf-98ccabab40da", "01a188ea-3cac-71f6-ad23-3ec3ad770d02"]  # Thoran (cabbage), Avial, Olan
+pairs_with = ["01a188ea-3cb6-7424-9dce-c1297ddd5716", "01a188ea-3caa-7220-9faf-98ccabab40da", "01a188ea-3cac-71f6-ad23-3ec3ad770d02"]  # Thoran (Cabbage), Avial, Olan
 ingredients = [
   { id = "raw-banana", amount = 1, unit = "medium" },
   { id = "elephant-foot-yam", amount = 200, unit = "g" },
@@ -614,7 +614,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cb3-7eba-97c5-eeb4d7c942c5"
-name = "Moru curry"
+name = "Moru Curry"
 serves = 4
 prep_minutes = 10
 cook_minutes = 15
@@ -624,7 +624,7 @@ courses = ["mains"]
 moods = ["tangy", "creamy", "light"]
 weather = ["cool-down"]
 also_known_as = ["moru kachiyathu"]
-pairs_with = ["01a188ea-3cb6-7424-9dce-c1297ddd5716", "01a18bb3-7944-7d4c-9de4-2e51067a846f"]  # Thoran (cabbage), Beans mezhukkupuratti
+pairs_with = ["01a188ea-3cb6-7424-9dce-c1297ddd5716", "01a18bb3-7944-7d4c-9de4-2e51067a846f"]  # Thoran (Cabbage), Beans Mezhukkupuratti
 ingredients = [
   { id = "curd", amount = 2, unit = "cup" },
   { id = "coconut", amount = 0.333, unit = "cup" },
@@ -654,7 +654,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cb6-7424-9dce-c1297ddd5716"
-name = "Thoran (cabbage)"
+name = "Thoran (Cabbage)"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
@@ -662,7 +662,7 @@ cuisine = "south-indian"
 courses = ["sides"]
 moods = ["light", "fresh-herby"]
 also_known_as = ["cabbage thoran"]
-pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a18bb3-793b-75c4-8d52-015913570d99", "01a18bb3-793e-7973-9268-9a1926287bf2", "01a15175-3c1d-7c1d-b8aa-d85e1a2b9630"]  # Sambar, Kerala parippu curry, Pulissery, Kerala fish curry
+pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a18bb3-793b-75c4-8d52-015913570d99", "01a18bb3-793e-7973-9268-9a1926287bf2", "01a15175-3c1d-7c1d-b8aa-d85e1a2b9630"]  # Sambar, Kerala Parippu Curry, Pulissery, Kerala Fish Curry
 ingredients = [
   { id = "cabbage", amount = 0.5, unit = "small-head" },
   { id = "coconut", amount = 0.5, unit = "cup" },
@@ -688,7 +688,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cb8-7efa-b715-9dacb5dc0100"
-name = "Beans poriyal"
+name = "Beans Poriyal"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
@@ -696,7 +696,7 @@ cuisine = "south-indian"
 courses = ["sides"]
 moods = ["light", "savoury"]
 also_known_as = ["beans thoran"]
-pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a188ea-3c9a-72ea-8684-721851036d44", "01a188ea-3cee-73fc-8601-97ca471c4d6a"]  # Sambar, Rasam, Mor kuzhambu
+pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a188ea-3c9a-72ea-8684-721851036d44", "01a188ea-3cee-73fc-8601-97ca471c4d6a"]  # Sambar, Rasam, Mor Kuzhambu
 ingredients = [
   { id = "french-beans", amount = 300, unit = "g" },
   { id = "coconut", amount = 0.333, unit = "cup" },
@@ -719,14 +719,14 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cba-7699-b681-9cf8fa635c20"
-name = "Carrot poriyal"
+name = "Carrot Poriyal"
 serves = 4
 prep_minutes = 15
 cook_minutes = 12
 cuisine = "south-indian"
 courses = ["sides"]
 moods = ["sweet", "light"]
-pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a188ea-3c9a-72ea-8684-721851036d44", "01a188ea-3cec-7210-ab93-705e0b4c0ba2"]  # Sambar, Rasam, Vatha kuzhambu
+pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a188ea-3c9a-72ea-8684-721851036d44", "01a188ea-3cec-7210-ab93-705e0b4c0ba2"]  # Sambar, Rasam, Vatha Kuzhambu
 ingredients = [
   { id = "carrot", amount = 4, unit = "medium" },
   { id = "moong-dal", amount = 2, unit = "tbsp" },
@@ -751,7 +751,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cbc-741f-a28d-f2dde86616e8"
-name = "Beetroot poriyal"
+name = "Beetroot Poriyal"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
@@ -759,7 +759,7 @@ image = { file = "01a188ea-3cbc-741f-a28d-f2dde86616e8.webp", sha256 = "eaddd887
 cuisine = "south-indian"
 courses = ["sides"]
 moods = ["sweet", "light"]
-pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a188ea-3c9a-72ea-8684-721851036d44", "01a188ea-3ca1-74df-9b08-0e0b7a063e5c"]  # Sambar, Rasam, Lemon rasam
+pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a188ea-3c9a-72ea-8684-721851036d44", "01a188ea-3ca1-74df-9b08-0e0b7a063e5c"]  # Sambar, Rasam, Lemon Rasam
 ingredients = [
   { id = "beetroot", amount = 3, unit = "medium" },
   { id = "coconut", amount = 0.333, unit = "cup" },
@@ -784,7 +784,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cbf-7aa1-a5c0-abf9daed67f7"
-name = "Potato roast"
+name = "Potato Roast"
 serves = 4
 prep_minutes = 10
 cook_minutes = 30
@@ -792,7 +792,7 @@ cuisine = "south-indian"
 courses = ["sides"]
 moods = ["crispy", "spicy"]
 also_known_as = ["urulai roast"]
-pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a188ea-3c9a-72ea-8684-721851036d44", "01a15175-3c12-7238-998a-d2b358a0c24e", "01a188ea-3cec-7210-ab93-705e0b4c0ba2"]  # Sambar, Rasam, Curd rice, Vatha kuzhambu
+pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a188ea-3c9a-72ea-8684-721851036d44", "01a15175-3c12-7238-998a-d2b358a0c24e", "01a188ea-3cec-7210-ab93-705e0b4c0ba2"]  # Sambar, Rasam, Curd Rice, Vatha Kuzhambu
 ingredients = [
   { id = "potato", amount = 4, unit = "medium" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
@@ -816,7 +816,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cc1-704c-a751-d4b75825cb38"
-name = "Vazhakkai fry"
+name = "Vazhakkai Fry"
 serves = 4
 prep_minutes = 20
 cook_minutes = 20
@@ -824,7 +824,7 @@ cuisine = "south-indian"
 courses = ["sides"]
 moods = ["crispy", "spicy"]
 also_known_as = ["raw banana fry"]
-pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a188ea-3c9f-74bf-ace5-568ea6e5dff0", "01a188ea-3cee-73fc-8601-97ca471c4d6a"]  # Sambar, Pepper rasam, Mor kuzhambu
+pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a188ea-3c9f-74bf-ace5-568ea6e5dff0", "01a188ea-3cee-73fc-8601-97ca471c4d6a"]  # Sambar, Pepper Rasam, Mor Kuzhambu
 ingredients = [
   { id = "raw-banana", amount = 2, unit = "medium" },
   { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
@@ -846,7 +846,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cc3-70fd-b2c5-17178ffc8504"
-name = "Chettinad chicken"
+name = "Chettinad Chicken"
 serves = 4
 prep_minutes = 30
 cook_minutes = 40
@@ -855,7 +855,7 @@ cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury", "hearty"]
 also_known_as = ["chicken chettinad"]
-pairs_with = ["01a188e6-a884-71cb-8e87-cdbd3d356c9e", "01a18b54-81cc-797d-9841-68d1b732760a"]  # Malabar parotta, Ghee rice
+pairs_with = ["01a188e6-a884-71cb-8e87-cdbd3d356c9e", "01a18b54-81cc-797d-9841-68d1b732760a"]  # Malabar Parotta, Ghee Rice
 ingredients = [
   { id = "chicken", amount = 750, unit = "g" },
   { id = "onion", amount = 2, unit = "medium" },
@@ -892,7 +892,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cc6-740b-bac9-18d04c407137"
-name = "Chicken varuval"
+name = "Chicken Varuval"
 serves = 4
 prep_minutes = 15
 cook_minutes = 35
@@ -900,7 +900,7 @@ plan_ahead = { wait_minutes = 60, note = "marinate for 1 hour" }
 cuisine = "south-indian"
 courses = ["mains", "snacks-starters"]
 moods = ["spicy", "savoury"]
-pairs_with = ["01a188ea-3c9a-72ea-8684-721851036d44", "01a18b54-81cc-797d-9841-68d1b732760a"]  # Rasam, Ghee rice
+pairs_with = ["01a188ea-3c9a-72ea-8684-721851036d44", "01a18b54-81cc-797d-9841-68d1b732760a"]  # Rasam, Ghee Rice
 ingredients = [
   { id = "chicken", amount = 750, unit = "g" },
   { id = "onion", amount = 2, unit = "medium" },
@@ -929,7 +929,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cc8-7da1-93a4-f4117af4edcd"
-name = "Pepper chicken"
+name = "Pepper Chicken"
 serves = 4
 prep_minutes = 15
 cook_minutes = 35
@@ -938,7 +938,7 @@ cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
 also_known_as = ["milagu chicken"]
-pairs_with = ["01a188e6-a884-71cb-8e87-cdbd3d356c9e", "01a188ea-3c9a-72ea-8684-721851036d44"]  # Malabar parotta, Rasam
+pairs_with = ["01a188e6-a884-71cb-8e87-cdbd3d356c9e", "01a188ea-3c9a-72ea-8684-721851036d44"]  # Malabar Parotta, Rasam
 ingredients = [
   { id = "chicken", amount = 750, unit = "g" },
   { id = "black-pepper", amount = 1, unit = "tbsp" },
@@ -964,7 +964,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cca-76f8-9ac0-90fb54d62175"
-name = "Kerala chicken stew"
+name = "Kerala Chicken Stew"
 serves = 4
 prep_minutes = 20
 cook_minutes = 40
@@ -1004,14 +1004,14 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3ccd-7acb-9eaf-b3c9454373ef"
-name = "Nadan chicken curry"
+name = "Nadan Chicken Curry"
 serves = 4
 prep_minutes = 20
 cook_minutes = 45
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
-pairs_with = ["01a188e6-a859-75ba-bfec-282fbe3f42b8", "01a188e6-a884-71cb-8e87-cdbd3d356c9e", "01a188e6-a85e-7a81-95c3-da336c547c81"]  # Appam, Malabar parotta, Puttu
+pairs_with = ["01a188e6-a859-75ba-bfec-282fbe3f42b8", "01a188e6-a884-71cb-8e87-cdbd3d356c9e", "01a188e6-a85e-7a81-95c3-da336c547c81"]  # Appam, Malabar Parotta, Puttu
 ingredients = [
   { id = "chicken", amount = 750, unit = "g" },
   { id = "onion", amount = 2, unit = "medium" },
@@ -1044,14 +1044,14 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3ccf-796f-bc81-82eba4b73162"
-name = "Andhra chicken curry"
+name = "Andhra Chicken Curry"
 serves = 4
 prep_minutes = 15
 cook_minutes = 40
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
-pairs_with = ["01a18b54-81bc-7a52-880f-c3f97db20b9e", "01a15175-3c12-7238-998a-d2b358a0c24e"]  # Pappu (Andhra dal), Curd rice
+pairs_with = ["01a18b54-81bc-7a52-880f-c3f97db20b9e", "01a15175-3c12-7238-998a-d2b358a0c24e"]  # Pappu (Andhra Dal), Curd Rice
 ingredients = [
   { id = "chicken", amount = 750, unit = "g" },
   { id = "onion", amount = 2, unit = "medium" },
@@ -1084,7 +1084,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cd1-7f7f-80af-7681e7a27bc1"
-name = "Gongura mutton"
+name = "Gongura Mutton"
 serves = 4
 prep_minutes = 20
 cook_minutes = 60
@@ -1092,7 +1092,7 @@ image = { file = "01a188ea-3cd1-7f7f-80af-7681e7a27bc1.webp", sha256 = "d7bcf85b
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["tangy", "spicy", "hearty"]
-pairs_with = ["01a18b54-81bc-7a52-880f-c3f97db20b9e", "01a15175-3c12-7238-998a-d2b358a0c24e"]  # Pappu (Andhra dal), Curd rice
+pairs_with = ["01a18b54-81bc-7a52-880f-c3f97db20b9e", "01a15175-3c12-7238-998a-d2b358a0c24e"]  # Pappu (Andhra Dal), Curd Rice
 ingredients = [
   { id = "mutton", amount = 750, unit = "g" },
   { id = "gongura", amount = 2, unit = "bunch" },
@@ -1123,14 +1123,14 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cd3-7838-a386-222db3562e34"
-name = "Mutton sukka"
+name = "Mutton Sukka"
 serves = 4
 prep_minutes = 20
 cook_minutes = 60
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury", "hearty"]
-pairs_with = ["01a188ea-3c9a-72ea-8684-721851036d44", "01a188e6-a84e-70a4-8c8d-c3da512978e1"]  # Rasam, Neer dosa
+pairs_with = ["01a188ea-3c9a-72ea-8684-721851036d44", "01a188e6-a84e-70a4-8c8d-c3da512978e1"]  # Rasam, Neer Dosa
 ingredients = [
   { id = "mutton", amount = 750, unit = "g" },
   { id = "onion", amount = 2, unit = "medium" },
@@ -1163,7 +1163,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cd6-7f31-bfda-d62220000e22"
-name = "Chettinad mutton curry"
+name = "Chettinad Mutton Curry"
 serves = 4
 prep_minutes = 30
 cook_minutes = 60
@@ -1172,7 +1172,7 @@ cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury", "hearty"]
 weather = ["cosy-night-in"]
-pairs_with = ["01a188e6-a884-71cb-8e87-cdbd3d356c9e", "01a18b54-81cc-797d-9841-68d1b732760a"]  # Malabar parotta, Ghee rice
+pairs_with = ["01a188e6-a884-71cb-8e87-cdbd3d356c9e", "01a18b54-81cc-797d-9841-68d1b732760a"]  # Malabar Parotta, Ghee Rice
 ingredients = [
   { id = "mutton", amount = 750, unit = "g" },
   { id = "onion", amount = 2, unit = "medium" },
@@ -1207,7 +1207,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cd8-7393-af5e-22e126fec6cf"
-name = "Meen moilee"
+name = "Meen Moilee"
 serves = 4
 prep_minutes = 10
 cook_minutes = 25
@@ -1245,7 +1245,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cda-7b43-bedb-9819794379cb"
-name = "Fish fry (Kerala style)"
+name = "Fish Fry (Kerala Style)"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
@@ -1253,7 +1253,7 @@ cuisine = "south-indian"
 courses = ["snacks-starters", "mains"]
 moods = ["crispy", "spicy"]
 also_known_as = ["meen varuthathu", "kerala fish fry"]
-pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a188ea-3cb3-7eba-97c5-eeb4d7c942c5"]  # Sambar, Moru curry
+pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a188ea-3cb3-7eba-97c5-eeb4d7c942c5"]  # Sambar, Moru Curry
 ingredients = [
   { id = "mackerel", amount = 4, unit = "piece" },
   { id = "kashmiri-chilli-powder", amount = 1.5, unit = "tbsp" },
@@ -1277,7 +1277,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cdc-72fb-9f3a-876114a5e690"
-name = "Prawn ghee roast"
+name = "Prawn Ghee Roast"
 serves = 4
 prep_minutes = 15
 cook_minutes = 25
@@ -1285,7 +1285,7 @@ image = { file = "01a188ea-3cdc-72fb-9f3a-876114a5e690.webp", sha256 = "441b2961
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "tangy"]
-pairs_with = ["01a188e6-a84e-70a4-8c8d-c3da512978e1", "01a18b54-81cc-797d-9841-68d1b732760a"]  # Neer dosa, Ghee rice
+pairs_with = ["01a188e6-a84e-70a4-8c8d-c3da512978e1", "01a18b54-81cc-797d-9841-68d1b732760a"]  # Neer Dosa, Ghee Rice
 ingredients = [
   { id = "prawns", amount = 500, unit = "g" },
   { id = "dried-red-chillies", amount = 10, unit = "piece" },
@@ -1315,7 +1315,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cdf-7d16-b4d2-673f685f5c20"
-name = "Chicken ghee roast"
+name = "Chicken Ghee Roast"
 serves = 4
 prep_minutes = 15
 cook_minutes = 40
@@ -1324,7 +1324,7 @@ cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "tangy"]
 also_known_as = ["mangalorean ghee roast"]
-pairs_with = ["01a188e6-a84e-70a4-8c8d-c3da512978e1", "01a18b54-81cc-797d-9841-68d1b732760a"]  # Neer dosa, Ghee rice
+pairs_with = ["01a188e6-a84e-70a4-8c8d-c3da512978e1", "01a18b54-81cc-797d-9841-68d1b732760a"]  # Neer Dosa, Ghee Rice
 ingredients = [
   { id = "chicken", amount = 750, unit = "g" },
   { id = "curd", amount = 0.25, unit = "cup" },
@@ -1356,7 +1356,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3ce1-7124-af6c-a6af4494637a"
-name = "Kerala egg roast"
+name = "Kerala Egg Roast"
 serves = 4
 prep_minutes = 15
 cook_minutes = 30
@@ -1365,7 +1365,7 @@ cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
 also_known_as = ["mutta roast"]
-pairs_with = ["01a188e6-a859-75ba-bfec-282fbe3f42b8", "01a188e6-a884-71cb-8e87-cdbd3d356c9e", "01a188e6-a85b-7547-9e70-1b8b55331ede"]  # Appam, Malabar parotta, Idiyappam
+pairs_with = ["01a188e6-a859-75ba-bfec-282fbe3f42b8", "01a188e6-a884-71cb-8e87-cdbd3d356c9e", "01a188e6-a85b-7547-9e70-1b8b55331ede"]  # Appam, Malabar Parotta, Idiyappam
 ingredients = [
   { id = "egg", amount = 6, unit = "piece" },
   { id = "onion", amount = 3, unit = "medium" },
@@ -1396,7 +1396,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3ce5-74f8-98e8-cfcf18dd480c"
-name = "Egg curry (Chettinad)"
+name = "Egg Curry (Chettinad)"
 serves = 4
 prep_minutes = 15
 cook_minutes = 35
@@ -1404,7 +1404,7 @@ cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
 also_known_as = ["chettinad egg curry"]
-pairs_with = ["01a188e6-a884-71cb-8e87-cdbd3d356c9e", "01a188e6-a85b-7547-9e70-1b8b55331ede"]  # Malabar parotta, Idiyappam
+pairs_with = ["01a188e6-a884-71cb-8e87-cdbd3d356c9e", "01a188e6-a85b-7547-9e70-1b8b55331ede"]  # Malabar Parotta, Idiyappam
 ingredients = [
   { id = "egg", amount = 6, unit = "piece" },
   { id = "onion", amount = 2, unit = "medium" },
@@ -1437,7 +1437,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3ce7-7640-8b27-c05b0f875f5c"
-name = "Mangalore fish curry"
+name = "Mangalore Fish Curry"
 serves = 4
 prep_minutes = 20
 cook_minutes = 30
@@ -1445,7 +1445,7 @@ image = { file = "01a188ea-3ce7-7640-8b27-c05b0f875f5c.webp", sha256 = "e32882b0
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "tangy"]
-pairs_with = ["01a188e6-a84e-70a4-8c8d-c3da512978e1", "01a18b58-530f-777a-b779-a17ca0df81c2"]  # Neer dosa, Sol kadhi
+pairs_with = ["01a188e6-a84e-70a4-8c8d-c3da512978e1", "01a18b58-530f-777a-b779-a17ca0df81c2"]  # Neer Dosa, Sol Kadhi
 ingredients = [
   { id = "pomfret", amount = 2, unit = "piece" },
   { id = "coconut", amount = 1, unit = "cup" },
@@ -1476,7 +1476,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3ce9-78bd-94f6-1d67a1ae09db"
-name = "Ennai kathirikai"
+name = "Ennai Kathirikai"
 serves = 4
 prep_minutes = 20
 cook_minutes = 35
@@ -1484,7 +1484,7 @@ cuisine = "south-indian"
 courses = ["mains"]
 moods = ["tangy", "spicy"]
 also_known_as = ["ennai kathirikai kuzhambu"]
-pairs_with = ["01a188ea-3c9f-74bf-ace5-568ea6e5dff0", "01a15175-3c12-7238-998a-d2b358a0c24e"]  # Pepper rasam, Curd rice
+pairs_with = ["01a188ea-3c9f-74bf-ace5-568ea6e5dff0", "01a15175-3c12-7238-998a-d2b358a0c24e"]  # Pepper Rasam, Curd Rice
 ingredients = [
   { id = "small-brinjal", amount = 8, unit = "piece" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -1518,7 +1518,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cec-7210-ab93-705e0b4c0ba2"
-name = "Vatha kuzhambu"
+name = "Vatha Kuzhambu"
 serves = 4
 prep_minutes = 10
 cook_minutes = 30
@@ -1526,7 +1526,7 @@ cuisine = "south-indian"
 courses = ["mains"]
 moods = ["tangy", "spicy"]
 also_known_as = ["vathal kuzhambu"]
-pairs_with = ["01a18b54-81b2-73c3-a493-d7534d850d9b", "01a188ea-3cb8-7efa-b715-9dacb5dc0100"]  # Paruppu usili, Beans poriyal
+pairs_with = ["01a18b54-81b2-73c3-a493-d7534d850d9b", "01a188ea-3cb8-7efa-b715-9dacb5dc0100"]  # Paruppu Usili, Beans Poriyal
 ingredients = [
   { id = "tamarind", amount = 2, unit = "tbsp" },
   { id = "shallot", amount = 10, unit = "piece" },
@@ -1558,7 +1558,7 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cee-73fc-8601-97ca471c4d6a"
-name = "Mor kuzhambu"
+name = "Mor Kuzhambu"
 serves = 4
 prep_minutes = 15
 cook_minutes = 25
@@ -1568,7 +1568,7 @@ cuisine = "south-indian"
 courses = ["mains"]
 moods = ["creamy", "tangy"]
 weather = ["cool-down"]
-pairs_with = ["01a18b54-81b2-73c3-a493-d7534d850d9b", "01a188ea-3cbf-7aa1-a5c0-abf9daed67f7"]  # Paruppu usili, Potato roast
+pairs_with = ["01a18b54-81b2-73c3-a493-d7534d850d9b", "01a188ea-3cbf-7aa1-a5c0-abf9daed67f7"]  # Paruppu Usili, Potato Roast
 ingredients = [
   { id = "curd", amount = 2, unit = "cup" },
   { id = "ash-gourd", amount = 250, unit = "g" },
@@ -1599,14 +1599,14 @@ steps = [
 
 [[recipe]]
 id = "01a188ea-3cf0-70ca-868f-023f55d47c2b"
-name = "Puli kuzhambu"
+name = "Puli Kuzhambu"
 serves = 4
 prep_minutes = 10
 cook_minutes = 35
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["tangy", "spicy"]
-pairs_with = ["01a18b54-81b2-73c3-a493-d7534d850d9b", "01a18bb3-7947-78e6-9c83-9d7a21edd445"]  # Paruppu usili, Cabbage poriyal
+pairs_with = ["01a18b54-81b2-73c3-a493-d7534d850d9b", "01a18bb3-7947-78e6-9c83-9d7a21edd445"]  # Paruppu Usili, Cabbage Poriyal
 ingredients = [
   { id = "tamarind", amount = 2, unit = "tbsp" },
   { id = "drumsticks", amount = 1, unit = "piece" },
@@ -1638,7 +1638,7 @@ steps = [
 
 [[recipe]]
 id = "01a18b54-81b2-73c3-a493-d7534d850d9b"
-name = "Paruppu usili"
+name = "Paruppu Usili"
 serves = 4
 prep_minutes = 20
 cook_minutes = 30
@@ -1647,7 +1647,7 @@ cuisine = "south-indian"
 courses = ["sides"]
 moods = ["savoury"]
 also_known_as = ["beans usili"]
-pairs_with = ["01a188ea-3cee-73fc-8601-97ca471c4d6a", "01a188ea-3cec-7210-ab93-705e0b4c0ba2", "01a188ea-3c9a-72ea-8684-721851036d44"]  # Mor kuzhambu, Vatha kuzhambu, Rasam
+pairs_with = ["01a188ea-3cee-73fc-8601-97ca471c4d6a", "01a188ea-3cec-7210-ab93-705e0b4c0ba2", "01a188ea-3c9a-72ea-8684-721851036d44"]  # Mor Kuzhambu, Vatha Kuzhambu, Rasam
 ingredients = [
   { id = "toor-dal", amount = 0.25, unit = "cup" },
   { id = "chana-dal", amount = 0.25, unit = "cup" },
@@ -1674,7 +1674,7 @@ steps = [
 
 [[recipe]]
 id = "01a18b54-81b6-7ef4-b48a-43469c6fbaff"
-name = "Gutti vankaya"
+name = "Gutti Vankaya"
 serves = 4
 prep_minutes = 20
 cook_minutes = 35
@@ -1682,7 +1682,7 @@ cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
 also_known_as = ["gutti vankaya kura", "stuffed brinjal curry"]
-pairs_with = ["01a18b54-81bf-717b-ba26-18dc1c50374c", "01a15175-3c12-7238-998a-d2b358a0c24e"]  # Tomato pappu, Curd rice
+pairs_with = ["01a18b54-81bf-717b-ba26-18dc1c50374c", "01a15175-3c12-7238-998a-d2b358a0c24e"]  # Tomato Pappu, Curd Rice
 ingredients = [
   { id = "small-brinjal", amount = 500, unit = "g" },
   { id = "peanuts", amount = 0.25, unit = "cup" },
@@ -1715,7 +1715,7 @@ steps = [
 
 [[recipe]]
 id = "01a18b54-81b8-7a60-85b4-7519966796a9"
-name = "Bagara baingan"
+name = "Bagara Baingan"
 serves = 4
 prep_minutes = 20
 cook_minutes = 45
@@ -1723,7 +1723,7 @@ cuisine = "south-indian"
 courses = ["mains"]
 moods = ["tangy", "spicy"]
 also_known_as = ["baghare baingan"]
-pairs_with = ["01a18b54-81d3-759d-859a-3a23caeaf910", "01a18bb5-de50-7373-9e6b-7e673c767eed"]  # Hyderabadi vegetable biryani, Bagara khana
+pairs_with = ["01a18b54-81d3-759d-859a-3a23caeaf910", "01a18bb5-de50-7373-9e6b-7e673c767eed"]  # Hyderabadi Vegetable Biryani, Bagara Khana
 ingredients = [
   { id = "small-brinjal", amount = 500, unit = "g" },
   { id = "peanuts", amount = 0.25, unit = "cup" },
@@ -1759,7 +1759,7 @@ steps = [
 
 [[recipe]]
 id = "01a18b54-81ba-79c9-9638-10695d0dc5d7"
-name = "Mirchi ka salan"
+name = "Mirchi ka Salan"
 serves = 4
 prep_minutes = 15
 cook_minutes = 35
@@ -1767,7 +1767,7 @@ image = { file = "01a18b54-81ba-79c9-9638-10695d0dc5d7.webp", sha256 = "c14bc769
 cuisine = "south-indian"
 courses = ["sides"]
 moods = ["tangy", "spicy"]
-pairs_with = ["01a18b54-81d3-759d-859a-3a23caeaf910", "01a18b54-81d1-7921-ad97-8f0eec6cba72", "01a18bb5-de57-7110-86a3-ee7f153ace2d", "01a18bb5-de50-7373-9e6b-7e673c767eed"]  # Hyderabadi vegetable biryani, Hyderabadi chicken biryani, Kacche gosht ki biryani, Bagara khana
+pairs_with = ["01a18b54-81d3-759d-859a-3a23caeaf910", "01a18b54-81d1-7921-ad97-8f0eec6cba72", "01a18bb5-de57-7110-86a3-ee7f153ace2d", "01a18bb5-de50-7373-9e6b-7e673c767eed"]  # Hyderabadi Vegetable Biryani, Hyderabadi Chicken Biryani, Kacche Gosht ki Biryani, Bagara Khana
 ingredients = [
   { id = "green-chillies", amount = 10, unit = "piece" },
   { id = "peanuts", amount = 0.25, unit = "cup" },
@@ -1801,14 +1801,14 @@ steps = [
 
 [[recipe]]
 id = "01a18b54-81bc-7a52-880f-c3f97db20b9e"
-name = "Pappu (Andhra dal)"
+name = "Pappu (Andhra Dal)"
 serves = 4
 prep_minutes = 10
 cook_minutes = 30
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["comforting", "light"]
-pairs_with = ["01a18bb3-7959-75a1-a207-927b44d38346", "01a18bb3-7956-7430-9253-1e115ae45157"]  # Andhra aloo fry, Bendakaya fry
+pairs_with = ["01a18bb3-7959-75a1-a207-927b44d38346", "01a18bb3-7956-7430-9253-1e115ae45157"]  # Andhra Aloo Fry, Bendakaya Fry
 ingredients = [
   { id = "toor-dal", amount = 1, unit = "cup" },
   { id = "spinach", amount = 1, unit = "bunch" },
@@ -1839,7 +1839,7 @@ steps = [
 
 [[recipe]]
 id = "01a18b54-81bf-717b-ba26-18dc1c50374c"
-name = "Tomato pappu"
+name = "Tomato Pappu"
 serves = 4
 prep_minutes = 10
 cook_minutes = 30
@@ -1847,7 +1847,7 @@ cuisine = "south-indian"
 courses = ["mains"]
 moods = ["tangy", "comforting"]
 also_known_as = ["tomato dal"]
-pairs_with = ["01a18bb3-7954-763c-a83a-726c712c5422", "01a18bb3-7959-75a1-a207-927b44d38346"]  # Dondakaya fry, Andhra aloo fry
+pairs_with = ["01a18bb3-7954-763c-a83a-726c712c5422", "01a18bb3-7959-75a1-a207-927b44d38346"]  # Dondakaya Fry, Andhra Aloo Fry
 ingredients = [
   { id = "toor-dal", amount = 1, unit = "cup" },
   { id = "tomato", amount = 3, unit = "medium" },
@@ -1877,7 +1877,7 @@ steps = [
 
 [[recipe]]
 id = "01a18b54-81c1-7126-ab7f-d0c7013944e5"
-name = "Majjige huli"
+name = "Majjige Huli"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
@@ -1885,7 +1885,7 @@ cuisine = "south-indian"
 courses = ["mains"]
 moods = ["tangy", "creamy"]
 weather = ["cool-down"]
-pairs_with = ["01a18bb3-7947-78e6-9c83-9d7a21edd445", "01a188ea-3c9a-72ea-8684-721851036d44"]  # Cabbage poriyal, Rasam
+pairs_with = ["01a18bb3-7947-78e6-9c83-9d7a21edd445", "01a188ea-3c9a-72ea-8684-721851036d44"]  # Cabbage Poriyal, Rasam
 ingredients = [
   { id = "curd", amount = 2, unit = "cup" },
   { id = "ash-gourd", amount = 250, unit = "g" },
@@ -1917,7 +1917,7 @@ steps = [
 
 [[recipe]]
 id = "01a18b54-81c3-7ff4-9f69-c14cf198bfb0"
-name = "Bisi bele bath"
+name = "Bisi Bele Bath"
 serves = 4
 prep_minutes = 20
 cook_minutes = 45
@@ -1927,7 +1927,7 @@ courses = ["mains"]
 moods = ["spicy", "tangy", "comforting"]
 weather = ["rainy-day-cosy"]
 also_known_as = ["bisibelebath"]
-pairs_with = ["01a188e4-2cd3-7853-8804-0034c2b6a9f7", "01a188ea-3cbf-7aa1-a5c0-abf9daed67f7"]  # Boondi raita, Potato roast
+pairs_with = ["01a188e4-2cd3-7853-8804-0034c2b6a9f7", "01a188ea-3cbf-7aa1-a5c0-abf9daed67f7"]  # Boondi Raita, Potato Roast
 ingredients = [
   { id = "rice", amount = 0.75, unit = "cup" },
   { id = "toor-dal", amount = 0.5, unit = "cup" },

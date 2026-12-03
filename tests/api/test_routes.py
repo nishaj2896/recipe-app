@@ -19,7 +19,7 @@ async def test_search_card_shape(client: AsyncClient) -> None:
     body = response.json()
     assert set(body) == {"results", "next_cursor", "ignored_ingredients"}
     first = body["results"][0]
-    assert first["name"] == "Aloo matar"
+    assert first["name"] == "Aloo Matar"
     assert first["tier"] == "scored"
     assert first["match_percentage"] == 100.0
     assert first["matched_ingredients"] == [

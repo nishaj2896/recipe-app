@@ -3,6 +3,7 @@
 - Status: Accepted
 - Date: 2026-10-29
 - Amended: 2026-10-29 (rule 4: the step matcher also accepts regular plurals)
+- Amended: 2026-12-03 (rule 9: names are stored in title case)
 - Amended by: ADR-0012 (rule 7: the recipe detail and search cards gain fields)
 - Deciders: Nisha
 - Amends: ADR-0001 rule 7 (quantities arrive in v1, not v2), ADR-0005 rule 2 (recipes are a directory of files)
@@ -92,6 +93,8 @@ The two ingredient checks share one matcher. It normalizes each step as the sear
 **7. The API adds the fields to the recipe detail only.** `GET /api/v1/recipes/{id}` gains `serves`, `ingredients[].amount` and `ingredients[].unit` (both `null` for to-taste ingredients), `steps` (a list of strings) and `image` (`{ "url", "alt" }` or `null`). The URL is a path on the web origin, `/dishes/<file>?v=<version>` (rule 6). Search cards do not change, so a deck stays small. The change only adds fields, so it stays in `/api/v1`. This amends ADR-0001 rule 7, which expected quantities in v2: its id-and-name objects are what let them arrive in v1 as added fields without breaking a client.
 
 **8. The recipe screen shows the photo, quantities and method.** Order: the photo (the drawn bowl when a recipe has none), the name and times, a servings stepper (1 to 12, starting at the recipe's `serves`), the three ingredient groups with each amount, then a numbered "Method" section. Changing the servings multiplies every amount by new servings ÷ `serves` in the app and shows it with the rounding in rule 2; to-taste ingredients say "to taste" at any size. The server always returns the written amounts, so the API stays cacheable and the scaling has one implementation, in the app, with its own unit tests. The chosen servings are not saved; each recipe opens at its written size.
+
+**9. Names are stored the way the apps show them.** A recipe's `name` is written in title case in the data file, and no app changes it at display time, so the web and mobile apps always show the same name. Every word starts with a capital, and so does each part of a hyphenated word ("Twice-Cooked Pork"). Short joining words stay lower case unless they open the name or a bracket: English ones ("Macaroni and Cheese", "Labneh with Za'atar"), the Italian, Spanish, Portuguese and French ones in dish names (a, al, alla, alle, au, con, de, e: "Pasta Aglio e Olio", "Coq au Vin", "Chilli con Carne") and the Hindi and Gujarati "of" (ka, ke, ki, ni, no, nu: "Gajar ka Halwa"). Letters after the first are kept as written, so "BLT" and "General Tso's Chicken" stay. `recipe_app.domain.names` holds the rule and the list of joining words, and a test fails on any name in `data/recipes/` that doesn't follow it, with the spelling it expects. Search is unaffected, since it normalizes case (ADR-0001). Ingredient names and `also_known_as` keep their own style.
 
 ## Consequences
 

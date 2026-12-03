@@ -35,7 +35,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1ba-71d5-a397-f131b301bc3c"
-name = "Pico de gallo"
+name = "Pico de Gallo"
 serves = 4
 prep_minutes = 15
 cook_minutes = 0
@@ -45,7 +45,7 @@ courses = ["sides"]
 moods = ["fresh-herby", "tangy", "light"]
 weather = ["cool-down"]
 also_known_as = ["salsa fresca"]
-pairs_with = ["01a18c16-b1bc-7bbc-91a7-36928f0fe539", "01a18c16-b1c1-7e5b-9ac6-e79c9ffcfbf1", "01a18c16-b1bf-7519-9fd0-abe8820a9743", "01a18c4f-8e63-7cd3-a190-7be2ee65327a"]  # Chicken tacos, Bean and cheese burrito, Fish tacos, Nachos
+pairs_with = ["01a18c16-b1bc-7bbc-91a7-36928f0fe539", "01a18c16-b1c1-7e5b-9ac6-e79c9ffcfbf1", "01a18c16-b1bf-7519-9fd0-abe8820a9743", "01a18c4f-8e63-7cd3-a190-7be2ee65327a"]  # Chicken Tacos, Bean and Cheese Burrito, Fish Tacos, Nachos
 ingredients = [
   { id = "tomato", amount = 4, unit = "medium" },
   { id = "onion", amount = 0.5, unit = "medium" },
@@ -65,7 +65,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1bc-7bbc-91a7-36928f0fe539"
-name = "Chicken tacos"
+name = "Chicken Tacos"
 serves = 4
 prep_minutes = 20
 cook_minutes = 15
@@ -73,7 +73,7 @@ image = { file = "01a18c16-b1bc-7bbc-91a7-36928f0fe539.webp", sha256 = "d0d59727
 cuisine = "mexican-latin"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
-pairs_with = ["01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1ba-71d5-a397-f131b301bc3c", "01a18c16-b1dc-7661-b3c5-f26b7b54eaab"]  # Guacamole, Pico de gallo, Refried beans
+pairs_with = ["01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1ba-71d5-a397-f131b301bc3c", "01a18c16-b1dc-7661-b3c5-f26b7b54eaab"]  # Guacamole, Pico de Gallo, Refried Beans
 ingredients = [
   { id = "chicken", amount = 600, unit = "g" },
   { id = "corn-tortillas", amount = 12, unit = "piece" },
@@ -100,7 +100,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1bf-7519-9fd0-abe8820a9743"
-name = "Fish tacos"
+name = "Fish Tacos"
 serves = 4
 prep_minutes = 20
 cook_minutes = 10
@@ -108,7 +108,7 @@ image = { file = "01a18c16-b1bf-7519-9fd0-abe8820a9743.webp", sha256 = "7c2c3239
 cuisine = "mexican-latin"
 courses = ["mains"]
 moods = ["fresh-herby", "savoury", "crispy"]
-pairs_with = ["01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1ba-71d5-a397-f131b301bc3c"]  # Guacamole, Pico de gallo
+pairs_with = ["01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1ba-71d5-a397-f131b301bc3c"]  # Guacamole, Pico de Gallo
 ingredients = [
   { id = "cod", amount = 500, unit = "g" },
   { id = "corn-tortillas", amount = 12, unit = "piece" },
@@ -136,14 +136,14 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1c1-7e5b-9ac6-e79c9ffcfbf1"
-name = "Bean and cheese burrito"
+name = "Bean and Cheese Burrito"
 serves = 4
 prep_minutes = 10
 cook_minutes = 15
 cuisine = "mexican-latin"
 courses = ["mains"]
 moods = ["savoury", "hearty"]
-pairs_with = ["01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1ba-71d5-a397-f131b301bc3c"]  # Guacamole, Pico de gallo
+pairs_with = ["01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1ba-71d5-a397-f131b301bc3c"]  # Guacamole, Pico de Gallo
 ingredients = [
   { id = "flour-tortillas", amount = 4, unit = "large" },
   { id = "pinto-beans", amount = 2, unit = "can" },
@@ -168,7 +168,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1c3-7473-926a-f06b64ca54fa"
-name = "Chicken burrito bowl"
+name = "Chicken Burrito Bowl"
 serves = 4
 prep_minutes = 20
 cook_minutes = 25
@@ -176,7 +176,7 @@ cuisine = "mexican-latin"
 courses = ["mains"]
 moods = ["savoury", "spicy", "hearty"]
 also_known_as = ["burrito bowl"]
-pairs_with = ["01a18c16-b1e0-7d3b-b9f3-01fe6b89235a", "01a18c16-b1e3-7190-97eb-a925b88fbe38"]  # Elote, Tortilla soup
+pairs_with = ["01a18c16-b1e0-7d3b-b9f3-01fe6b89235a", "01a18c16-b1e3-7190-97eb-a925b88fbe38"]  # Elote, Tortilla Soup
 ingredients = [
   { id = "rice", amount = 1.5, unit = "cup" },
   { id = "chicken", amount = 600, unit = "g" },
@@ -208,7 +208,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1c5-7f4d-8ead-a6d31cb5c333"
-name = "Chicken quesadilla"
+name = "Chicken Quesadilla"
 serves = 2
 prep_minutes = 15
 cook_minutes = 15
@@ -216,7 +216,7 @@ image = { file = "01a18c16-b1c5-7f4d-8ead-a6d31cb5c333.webp", sha256 = "996a2aeb
 cuisine = "mexican-latin"
 courses = ["snacks-starters", "mains"]
 moods = ["creamy", "savoury"]
-pairs_with = ["01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1ba-71d5-a397-f131b301bc3c", "01a18c16-b1de-73bd-83d6-265b83a49fbb"]  # Guacamole, Pico de gallo, Black bean soup
+pairs_with = ["01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1ba-71d5-a397-f131b301bc3c", "01a18c16-b1de-73bd-83d6-265b83a49fbb"]  # Guacamole, Pico de Gallo, Black Bean Soup
 ingredients = [
   { id = "flour-tortillas", amount = 4, unit = "medium" },
   { id = "chicken", amount = 250, unit = "g" },
@@ -241,7 +241,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1c8-7dc9-abcd-f837e31826be"
-name = "Cheese quesadilla"
+name = "Cheese Quesadilla"
 serves = 2
 prep_minutes = 5
 cook_minutes = 10
@@ -249,7 +249,7 @@ image = { file = "01a18c16-b1c8-7dc9-abcd-f837e31826be.webp", sha256 = "69f1e40c
 cuisine = "mexican-latin"
 courses = ["snacks-starters"]
 moods = ["creamy", "savoury"]
-pairs_with = ["01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1ba-71d5-a397-f131b301bc3c", "01a18c16-b1de-73bd-83d6-265b83a49fbb"]  # Guacamole, Pico de gallo, Black bean soup
+pairs_with = ["01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1ba-71d5-a397-f131b301bc3c", "01a18c16-b1de-73bd-83d6-265b83a49fbb"]  # Guacamole, Pico de Gallo, Black Bean Soup
 ingredients = [
   { id = "flour-tortillas", amount = 4, unit = "medium" },
   { id = "cheddar", amount = 1, unit = "cup" },
@@ -270,7 +270,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1ca-78fe-b3fe-a064097e22c9"
-name = "Chicken enchiladas"
+name = "Chicken Enchiladas"
 serves = 4
 prep_minutes = 25
 cook_minutes = 45
@@ -278,7 +278,7 @@ image = { file = "01a18c16-b1ca-78fe-b3fe-a064097e22c9.webp", sha256 = "75d36248
 cuisine = "mexican-latin"
 courses = ["mains"]
 moods = ["spicy", "creamy", "savoury"]
-pairs_with = ["01a18c16-b1da-75e9-9ce3-dc405ae494ae", "01a18c16-b1dc-7661-b3c5-f26b7b54eaab", "01a15175-3c25-7f40-bf4a-9042230e50c8"]  # Mexican rice, Refried beans, Guacamole
+pairs_with = ["01a18c16-b1da-75e9-9ce3-dc405ae494ae", "01a18c16-b1dc-7661-b3c5-f26b7b54eaab", "01a15175-3c25-7f40-bf4a-9042230e50c8"]  # Mexican Rice, Refried Beans, Guacamole
 ingredients = [
   { id = "corn-tortillas", amount = 8, unit = "piece" },
   { id = "chicken", amount = 500, unit = "g" },
@@ -308,7 +308,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1cc-7b35-81e9-492fe634f2dc"
-name = "Vegetable enchiladas"
+name = "Vegetable Enchiladas"
 serves = 4
 prep_minutes = 25
 cook_minutes = 40
@@ -316,7 +316,7 @@ cuisine = "mexican-latin"
 courses = ["mains"]
 moods = ["spicy", "creamy", "savoury"]
 also_known_as = ["veg enchiladas"]
-pairs_with = ["01a18c16-b1dc-7661-b3c5-f26b7b54eaab", "01a15175-3c25-7f40-bf4a-9042230e50c8"]  # Refried beans, Guacamole
+pairs_with = ["01a18c16-b1dc-7661-b3c5-f26b7b54eaab", "01a15175-3c25-7f40-bf4a-9042230e50c8"]  # Refried Beans, Guacamole
 ingredients = [
   { id = "corn-tortillas", amount = 8, unit = "piece" },
   { id = "zucchini", amount = 1, unit = "medium" },
@@ -379,7 +379,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1d1-7a28-b9cf-eeaa18d43c95"
-name = "Huevos rancheros"
+name = "Huevos Rancheros"
 serves = 2
 prep_minutes = 10
 cook_minutes = 20
@@ -414,7 +414,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1d3-7e3e-863a-992cc0c6d5c8"
-name = "Chicken fajitas"
+name = "Chicken Fajitas"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
@@ -423,7 +423,7 @@ cuisine = "mexican-latin"
 courses = ["mains"]
 moods = ["smoky", "spicy", "savoury"]
 also_known_as = ["fajitas"]
-pairs_with = ["01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1ba-71d5-a397-f131b301bc3c", "01a18c16-b1da-75e9-9ce3-dc405ae494ae"]  # Guacamole, Pico de gallo, Mexican rice
+pairs_with = ["01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1ba-71d5-a397-f131b301bc3c", "01a18c16-b1da-75e9-9ce3-dc405ae494ae"]  # Guacamole, Pico de Gallo, Mexican Rice
 ingredients = [
   { id = "chicken", amount = 600, unit = "g" },
   { id = "bell-pepper", amount = 3, unit = "medium" },
@@ -452,7 +452,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1d5-7f04-9135-65abc9fff371"
-name = "Chilli con carne"
+name = "Chilli con Carne"
 serves = 6
 prep_minutes = 15
 cook_minutes = 75
@@ -493,7 +493,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1d7-7a3a-a3c6-acade1bb6015"
-name = "Vegetarian chilli"
+name = "Vegetarian Chilli"
 serves = 6
 prep_minutes = 15
 cook_minutes = 50
@@ -503,7 +503,7 @@ courses = ["mains"]
 moods = ["spicy", "comforting", "hearty"]
 weather = ["cosy-night-in"]
 also_known_as = ["veggie chili", "bean chilli"]
-pairs_with = ["01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1ba-71d5-a397-f131b301bc3c"]  # Guacamole, Pico de gallo
+pairs_with = ["01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1ba-71d5-a397-f131b301bc3c"]  # Guacamole, Pico de Gallo
 ingredients = [
   { id = "kidney-beans", amount = 1, unit = "can" },
   { id = "black-beans", amount = 1, unit = "can" },
@@ -534,7 +534,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1da-75e9-9ce3-dc405ae494ae"
-name = "Mexican rice"
+name = "Mexican Rice"
 serves = 4
 prep_minutes = 10
 cook_minutes = 30
@@ -542,7 +542,7 @@ cuisine = "mexican-latin"
 courses = ["rice-breads", "sides"]
 moods = ["savoury"]
 also_known_as = ["spanish rice", "arroz rojo"]
-pairs_with = ["01a18c16-b1ca-78fe-b3fe-a064097e22c9", "01a18c16-b1cc-7b35-81e9-492fe634f2dc", "01a18c16-b1d3-7e3e-863a-992cc0c6d5c8"]  # Chicken enchiladas, Vegetable enchiladas, Chicken fajitas
+pairs_with = ["01a18c16-b1ca-78fe-b3fe-a064097e22c9", "01a18c16-b1cc-7b35-81e9-492fe634f2dc", "01a18c16-b1d3-7e3e-863a-992cc0c6d5c8"]  # Chicken Enchiladas, Vegetable Enchiladas, Chicken Fajitas
 ingredients = [
   { id = "rice", amount = 1.5, unit = "cup" },
   { id = "tomato", amount = 2, unit = "medium" },
@@ -567,7 +567,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1dc-7661-b3c5-f26b7b54eaab"
-name = "Refried beans"
+name = "Refried Beans"
 serves = 4
 prep_minutes = 5
 cook_minutes = 15
@@ -575,7 +575,7 @@ cuisine = "mexican-latin"
 courses = ["sides"]
 moods = ["savoury", "creamy", "comforting"]
 also_known_as = ["frijoles refritos"]
-pairs_with = ["01a18c16-b1bc-7bbc-91a7-36928f0fe539", "01a18c16-b1cc-7b35-81e9-492fe634f2dc", "01a18c16-b1c8-7dc9-abcd-f837e31826be"]  # Chicken tacos, Vegetable enchiladas, Cheese quesadilla
+pairs_with = ["01a18c16-b1bc-7bbc-91a7-36928f0fe539", "01a18c16-b1cc-7b35-81e9-492fe634f2dc", "01a18c16-b1c8-7dc9-abcd-f837e31826be"]  # Chicken Tacos, Vegetable Enchiladas, Cheese Quesadilla
 ingredients = [
   { id = "pinto-beans", amount = 2, unit = "can" },
   { id = "onion", amount = 0.5, unit = "medium" },
@@ -595,7 +595,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1de-73bd-83d6-265b83a49fbb"
-name = "Black bean soup"
+name = "Black Bean Soup"
 serves = 4
 prep_minutes = 10
 cook_minutes = 35
@@ -603,7 +603,7 @@ cuisine = "mexican-latin"
 courses = ["soups"]
 moods = ["savoury", "comforting", "hearty"]
 weather = ["rainy-day-cosy"]
-pairs_with = ["01a18c16-b1c8-7dc9-abcd-f837e31826be", "01a15175-3c25-7f40-bf4a-9042230e50c8"]  # Cheese quesadilla, Guacamole
+pairs_with = ["01a18c16-b1c8-7dc9-abcd-f837e31826be", "01a15175-3c25-7f40-bf4a-9042230e50c8"]  # Cheese Quesadilla, Guacamole
 ingredients = [
   { id = "black-beans", amount = 2, unit = "can" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -640,7 +640,7 @@ courses = ["snacks-starters"]
 moods = ["smoky", "creamy", "spicy"]
 weather = ["rainy-day-cosy"]
 also_known_as = ["mexican street corn"]
-pairs_with = ["01a18c16-b1c1-7e5b-9ac6-e79c9ffcfbf1", "01a18c16-b1cc-7b35-81e9-492fe634f2dc"]  # Bean and cheese burrito, Vegetable enchiladas
+pairs_with = ["01a18c16-b1c1-7e5b-9ac6-e79c9ffcfbf1", "01a18c16-b1cc-7b35-81e9-492fe634f2dc"]  # Bean and Cheese Burrito, Vegetable Enchiladas
 ingredients = [
   { id = "corn-on-the-cob", amount = 4, unit = "piece" },
   { id = "butter", amount = 2, unit = "tbsp" },
@@ -662,7 +662,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1e3-7190-97eb-a925b88fbe38"
-name = "Tortilla soup"
+name = "Tortilla Soup"
 serves = 4
 prep_minutes = 15
 cook_minutes = 35
@@ -671,7 +671,7 @@ courses = ["soups"]
 moods = ["spicy", "savoury", "comforting"]
 weather = ["under-the-weather"]
 also_known_as = ["sopa de tortilla"]
-pairs_with = ["01a18c16-b1c8-7dc9-abcd-f837e31826be", "01a18c16-b1e0-7d3b-b9f3-01fe6b89235a"]  # Cheese quesadilla, Elote
+pairs_with = ["01a18c16-b1c8-7dc9-abcd-f837e31826be", "01a18c16-b1e0-7d3b-b9f3-01fe6b89235a"]  # Cheese Quesadilla, Elote
 ingredients = [
   { id = "chicken", amount = 400, unit = "g" },
   { id = "chicken-stock", amount = 5, unit = "cup" },
@@ -709,7 +709,7 @@ courses = ["soups", "mains"]
 moods = ["spicy", "comforting", "hearty"]
 weather = ["cosy-night-in"]
 also_known_as = ["posole"]
-pairs_with = ["01a18c16-b1c8-7dc9-abcd-f837e31826be", "01a18c16-b1e0-7d3b-b9f3-01fe6b89235a"]  # Cheese quesadilla, Elote
+pairs_with = ["01a18c16-b1c8-7dc9-abcd-f837e31826be", "01a18c16-b1e0-7d3b-b9f3-01fe6b89235a"]  # Cheese Quesadilla, Elote
 ingredients = [
   { id = "pork", amount = 1, unit = "kg" },
   { id = "hominy", amount = 2, unit = "can" },
@@ -736,14 +736,14 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1e7-7713-875c-4155c7f744eb"
-name = "Arroz con pollo"
+name = "Arroz con Pollo"
 serves = 4
 prep_minutes = 15
 cook_minutes = 50
 cuisine = "mexican-latin"
 courses = ["mains"]
 moods = ["savoury", "comforting"]
-pairs_with = ["01a18c16-b1dc-7661-b3c5-f26b7b54eaab", "01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c4a-5fb3-7bd1-9db2-f8d7f9200fcb"]  # Refried beans, Guacamole, Fried plantains
+pairs_with = ["01a18c16-b1dc-7661-b3c5-f26b7b54eaab", "01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c4a-5fb3-7bd1-9db2-f8d7f9200fcb"]  # Refried Beans, Guacamole, Fried Plantains
 ingredients = [
   { id = "chicken", amount = 1, unit = "kg" },
   { id = "rice", amount = 1.5, unit = "cup" },
@@ -773,7 +773,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1e9-7a48-ba14-1a3179ba3f75"
-name = "Black beans and rice"
+name = "Black Beans and Rice"
 serves = 4
 prep_minutes = 10
 cook_minutes = 30
@@ -781,7 +781,7 @@ cuisine = "mexican-latin"
 courses = ["mains"]
 moods = ["savoury", "comforting"]
 also_known_as = ["moros y cristianos"]
-pairs_with = ["01a18c4a-5fb3-7bd1-9db2-f8d7f9200fcb", "01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1ba-71d5-a397-f131b301bc3c"]  # Fried plantains, Guacamole, Pico de gallo
+pairs_with = ["01a18c4a-5fb3-7bd1-9db2-f8d7f9200fcb", "01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1ba-71d5-a397-f131b301bc3c"]  # Fried Plantains, Guacamole, Pico de Gallo
 ingredients = [
   { id = "rice", amount = 1.5, unit = "cup" },
   { id = "black-beans", amount = 1, unit = "can" },
@@ -816,7 +816,7 @@ cuisine = "mexican-latin"
 courses = ["snacks-starters"]
 moods = ["savoury", "crispy"]
 also_known_as = ["empanada"]
-pairs_with = ["01a18c16-b1ba-71d5-a397-f131b301bc3c", "01a15175-3c25-7f40-bf4a-9042230e50c8"]  # Pico de gallo, Guacamole
+pairs_with = ["01a18c16-b1ba-71d5-a397-f131b301bc3c", "01a15175-3c25-7f40-bf4a-9042230e50c8"]  # Pico de Gallo, Guacamole
 ingredients = [
   { id = "all-purpose-flour", amount = 2.5, unit = "cup" },
   { id = "butter", amount = 0.5, unit = "cup" },
@@ -853,7 +853,7 @@ cuisine = "mexican-latin"
 courses = ["breakfast", "snacks-starters"]
 moods = ["savoury"]
 also_known_as = ["arepa"]
-pairs_with = ["01a18c16-b1de-73bd-83d6-265b83a49fbb", "01a15175-3c25-7f40-bf4a-9042230e50c8"]  # Black bean soup, Guacamole
+pairs_with = ["01a18c16-b1de-73bd-83d6-265b83a49fbb", "01a15175-3c25-7f40-bf4a-9042230e50c8"]  # Black Bean Soup, Guacamole
 ingredients = [
   { id = "precooked-cornmeal", amount = 2, unit = "cup" },
   { id = "black-beans", amount = 1, unit = "can" },
@@ -938,7 +938,7 @@ steps = [
 
 [[recipe]]
 id = "01a18c16-b1f5-73bb-948e-00616bf14b39"
-name = "Tres leches cake"
+name = "Tres Leches Cake"
 serves = 10
 prep_minutes = 20
 cook_minutes = 35

@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from recipe_app.domain.catalog import Diet, IngredientCatalog, IngredientClass
+from recipe_app.domain.names import name_problem
 from recipe_app.domain.recipe import Recipe
 from recipe_app.infra.data import load_catalog, load_recipe_book, load_recipes
 from tests.domain.factories import DATA_DIR
@@ -58,3 +59,10 @@ def test_every_photo_matches_its_recipe(real_catalog: IngredientCatalog) -> None
     }
 
     assert on_disk == images
+
+
+def test_every_name_is_in_the_stored_style(seed: tuple[Recipe, ...]) -> None:
+    """Names are stored the way the apps show them (ADR-0008 rule 9)."""
+    problems = [problem for recipe in seed if (problem := name_problem(recipe.name))]
+
+    assert problems == []

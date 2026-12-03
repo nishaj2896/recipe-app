@@ -7,7 +7,7 @@
 
 [[recipe]]
 id = "01a188aa-f1bb-7de8-bf53-445fbba68aca"
-name = "Tandoori chicken"
+name = "Tandoori Chicken"
 serves = 4
 prep_minutes = 20
 cook_minutes = 35
@@ -16,7 +16,7 @@ image = { file = "01a188aa-f1bb-7de8-bf53-445fbba68aca.webp", sha256 = "1ce654a4
 cuisine = "north-indian"
 courses = ["mains", "snacks-starters"]
 moods = ["smoky", "spicy"]
-pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188ac-05ad-7540-a452-90d483cf792b", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Mint chutney, Butter naan, Cucumber raita
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188ac-05ad-7540-a452-90d483cf792b", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Mint Chutney, Butter Naan, Cucumber Raita
 ingredients = [
   { id = "chicken", amount = 1, unit = "kg" },
   { id = "curd", amount = 0.75, unit = "cup" },
@@ -44,7 +44,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1be-73ed-a585-cf2dc55a06d0"
-name = "Chicken tikka"
+name = "Chicken Tikka"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
@@ -54,7 +54,7 @@ cuisine = "north-indian"
 courses = ["snacks-starters"]
 moods = ["smoky", "spicy"]
 also_known_as = ["murgh tikka"]
-pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint chutney, Laccha onion
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint Chutney, Laccha Onion
 ingredients = [
   { id = "chicken", amount = 600, unit = "g" },
   { id = "curd", amount = 0.5, unit = "cup" },
@@ -81,7 +81,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1c1-73fb-9543-fd72dee5304c"
-name = "Chicken malai tikka"
+name = "Chicken Malai Tikka"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
@@ -91,7 +91,7 @@ cuisine = "north-indian"
 courses = ["snacks-starters"]
 moods = ["creamy", "smoky"]
 also_known_as = ["malai tikka", "murgh malai tikka"]
-pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint chutney, Laccha onion
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint Chutney, Laccha Onion
 ingredients = [
   { id = "chicken", amount = 600, unit = "g" },
   { id = "hung-curd", amount = 0.5, unit = "cup" },
@@ -120,7 +120,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1c3-75fe-a474-6b5c552d8ff7"
-name = "Chicken seekh kebab"
+name = "Chicken Seekh Kebab"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
@@ -128,7 +128,7 @@ image = { file = "01a188aa-f1c3-75fe-a474-6b5c552d8ff7.webp", sha256 = "8838d877
 cuisine = "north-indian"
 courses = ["snacks-starters"]
 moods = ["smoky", "spicy"]
-pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint chutney, Laccha onion
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint Chutney, Laccha Onion
 ingredients = [
   { id = "chicken-mince", amount = 500, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -156,7 +156,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1c6-79e3-abfa-5caa9d08a92a"
-name = "Mutton seekh kebab"
+name = "Mutton Seekh Kebab"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
@@ -164,7 +164,7 @@ image = { file = "01a188aa-f1c6-79e3-abfa-5caa9d08a92a.webp", sha256 = "39ec43cc
 cuisine = "north-indian"
 courses = ["snacks-starters"]
 moods = ["smoky", "spicy"]
-pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint chutney, Laccha onion
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint Chutney, Laccha Onion
 ingredients = [
   { id = "lamb-mince", amount = 500, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -192,7 +192,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1c8-7e46-bac6-1c917b930b0f"
-name = "Galouti kebab"
+name = "Galouti Kebab"
 serves = 4
 prep_minutes = 25
 cook_minutes = 30
@@ -202,7 +202,7 @@ cuisine = "north-indian"
 courses = ["snacks-starters"]
 moods = ["creamy", "savoury"]
 also_known_as = ["galawati kebab"]
-pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b", "01a188ac-05a4-7d6b-8b51-b0183f72ee48"]  # Mint chutney, Laccha onion, Lachha paratha
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b", "01a188ac-05a4-7d6b-8b51-b0183f72ee48"]  # Mint Chutney, Laccha Onion, Lachha Paratha
 ingredients = [
   { id = "lamb-mince", amount = 500, unit = "g" },
   { id = "raw-papaya", amount = 2, unit = "tbsp" },
@@ -235,7 +235,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1ca-74c1-976b-a15fbbe73ec2"
-name = "Shami kebab"
+name = "Shami Kebab"
 serves = 4
 prep_minutes = 15
 cook_minutes = 60
@@ -243,7 +243,7 @@ cuisine = "north-indian"
 courses = ["snacks-starters"]
 moods = ["savoury", "crispy"]
 also_known_as = ["shami kabab"]
-pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint chutney, Laccha onion
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint Chutney, Laccha Onion
 ingredients = [
   { id = "lamb-mince", amount = 500, unit = "g" },
   { id = "chana-dal", amount = 0.25, unit = "cup" },
@@ -277,7 +277,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1cc-7900-a94f-6142775566e4"
-name = "Paneer tikka"
+name = "Paneer Tikka"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
@@ -285,7 +285,7 @@ image = { file = "01a188aa-f1cc-7900-a94f-6142775566e4.webp", sha256 = "929c00d1
 cuisine = "north-indian"
 courses = ["snacks-starters"]
 moods = ["smoky", "spicy"]
-pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint chutney, Laccha onion
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint Chutney, Laccha Onion
 ingredients = [
   { id = "paneer", amount = 400, unit = "g" },
   { id = "hung-curd", amount = 0.5, unit = "cup" },
@@ -313,7 +313,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1cf-7eed-a6b4-363efdcb5cc9"
-name = "Hara bhara kebab"
+name = "Hara Bhara Kebab"
 serves = 4
 prep_minutes = 20
 cook_minutes = 25
@@ -322,7 +322,7 @@ cuisine = "north-indian"
 courses = ["snacks-starters"]
 moods = ["fresh-herby", "crispy"]
 also_known_as = ["hara bhara kabab"]
-pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Mint chutney, Masala chai
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Mint Chutney, Masala Chai
 ingredients = [
   { id = "spinach", amount = 200, unit = "g" },
   { id = "peas", amount = 0.5, unit = "cup" },
@@ -353,14 +353,14 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1d1-74a3-83d0-414a5d541a1a"
-name = "Tandoori aloo"
+name = "Tandoori Aloo"
 serves = 4
 prep_minutes = 15
 cook_minutes = 25
 cuisine = "north-indian"
 courses = ["snacks-starters", "sides"]
 moods = ["smoky", "spicy"]
-pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint chutney, Laccha onion
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint Chutney, Laccha Onion
 ingredients = [
   { id = "potato", amount = 500, unit = "g" },
   { id = "hung-curd", amount = 0.5, unit = "cup" },
@@ -386,7 +386,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1d3-7d25-9b1d-fcf6dd348a28"
-name = "Tandoori gobi"
+name = "Tandoori Gobi"
 serves = 4
 prep_minutes = 15
 cook_minutes = 25
@@ -394,7 +394,7 @@ cuisine = "north-indian"
 courses = ["snacks-starters"]
 moods = ["smoky", "spicy"]
 also_known_as = ["tandoori cauliflower"]
-pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint chutney, Laccha onion
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint Chutney, Laccha Onion
 ingredients = [
   { id = "cauliflower", amount = 1, unit = "small-head" },
   { id = "hung-curd", amount = 0.5, unit = "cup" },
@@ -421,7 +421,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1d5-7f72-8c2e-8fccf033b963"
-name = "Amritsari fish fry"
+name = "Amritsari Fish Fry"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
@@ -430,7 +430,7 @@ cuisine = "north-indian"
 courses = ["snacks-starters"]
 moods = ["crispy", "spicy"]
 weather = ["rainy-day-cosy"]
-pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint chutney, Laccha onion
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint Chutney, Laccha Onion
 ingredients = [
   { id = "basa", amount = 500, unit = "g" },
   { id = "gram-flour", amount = 0.5, unit = "cup" },
@@ -467,7 +467,7 @@ courses = ["snacks-starters"]
 moods = ["crispy", "spicy"]
 weather = ["rainy-day-cosy"]
 also_known_as = ["samosas", "aloo samosa"]
-pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd7-70b5-a340-42122d9c8976", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Mint chutney, Imli chutney, Masala chai
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd7-70b5-a340-42122d9c8976", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Mint Chutney, Imli Chutney, Masala Chai
 ingredients = [
   { id = "all-purpose-flour", amount = 2, unit = "cup" },
   { id = "carom-seeds", amount = 0.5, unit = "tsp" },
@@ -501,7 +501,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1da-773c-b67e-c654f0ec5824"
-name = "Aloo tikki"
+name = "Aloo Tikki"
 serves = 4
 prep_minutes = 20
 cook_minutes = 25
@@ -511,7 +511,7 @@ courses = ["snacks-starters"]
 moods = ["crispy", "spicy"]
 weather = ["rainy-day-cosy"]
 also_known_as = ["alu tikki"]
-pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd7-70b5-a340-42122d9c8976"]  # Mint chutney, Imli chutney
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd7-70b5-a340-42122d9c8976"]  # Mint Chutney, Imli Chutney
 ingredients = [
   { id = "potato", amount = 4, unit = "medium" },
   { id = "peas", amount = 0.25, unit = "cup" },
@@ -537,7 +537,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1dd-7874-a4eb-9c6cc6e04957"
-name = "Pyaaz pakora"
+name = "Pyaaz Pakora"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
@@ -547,7 +547,7 @@ courses = ["snacks-starters"]
 moods = ["crispy", "spicy"]
 weather = ["rainy-day-cosy"]
 also_known_as = ["onion pakoda", "onion bhaji"]
-pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Mint chutney, Masala chai
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Mint Chutney, Masala Chai
 ingredients = [
   { id = "onion", amount = 3, unit = "medium" },
   { id = "gram-flour", amount = 1, unit = "cup" },
@@ -572,7 +572,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1df-7f86-8d0d-9e2ec2d74f6c"
-name = "Mixed pakora"
+name = "Mixed Pakora"
 serves = 4
 prep_minutes = 15
 cook_minutes = 25
@@ -580,7 +580,7 @@ cuisine = "street-food"
 courses = ["snacks-starters"]
 moods = ["crispy", "spicy"]
 weather = ["rainy-day-cosy"]
-pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Mint chutney, Masala chai
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Mint Chutney, Masala Chai
 ingredients = [
   { id = "gram-flour", amount = 1.5, unit = "cup" },
   { id = "potato", amount = 1, unit = "medium" },
@@ -608,7 +608,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1e1-7f08-9c22-03d8629a8f33"
-name = "Paneer pakora"
+name = "Paneer Pakora"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
@@ -617,7 +617,7 @@ courses = ["snacks-starters"]
 moods = ["crispy", "savoury"]
 weather = ["rainy-day-cosy"]
 also_known_as = ["paneer pakoda"]
-pairs_with = ["01a188e4-2cd7-70b5-a340-42122d9c8976", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Imli chutney, Masala chai
+pairs_with = ["01a188e4-2cd7-70b5-a340-42122d9c8976", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Imli Chutney, Masala Chai
 ingredients = [
   { id = "paneer", amount = 250, unit = "g" },
   { id = "gram-flour", amount = 1, unit = "cup" },
@@ -642,7 +642,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1e3-77ad-ac8b-74cb57af4709"
-name = "Bread pakora"
+name = "Bread Pakora"
 serves = 4
 prep_minutes = 15
 cook_minutes = 25
@@ -652,7 +652,7 @@ courses = ["snacks-starters"]
 moods = ["crispy", "spicy"]
 weather = ["rainy-day-cosy"]
 also_known_as = ["bread pakoda"]
-pairs_with = ["01a188e4-2cd7-70b5-a340-42122d9c8976", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Imli chutney, Masala chai
+pairs_with = ["01a188e4-2cd7-70b5-a340-42122d9c8976", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Imli Chutney, Masala Chai
 ingredients = [
   { id = "white-bread", amount = 8, unit = "slice" },
   { id = "potato", amount = 3, unit = "medium" },
@@ -681,7 +681,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1e6-7825-a419-b34dd6c20104"
-name = "Papdi chaat"
+name = "Papdi Chaat"
 serves = 4
 prep_minutes = 20
 cook_minutes = 25
@@ -724,7 +724,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1e8-75ef-947b-3b34f38d276e"
-name = "Aloo chaat"
+name = "Aloo Chaat"
 serves = 4
 prep_minutes = 15
 cook_minutes = 25
@@ -757,7 +757,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1ea-7c30-9f08-d4e9a514d6ab"
-name = "Dahi bhalla"
+name = "Dahi Bhalla"
 serves = 4
 prep_minutes = 20
 cook_minutes = 30
@@ -797,7 +797,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1ed-790d-ba6f-b70ded489d70"
-name = "Chole tikki chaat"
+name = "Chole Tikki Chaat"
 serves = 4
 prep_minutes = 30
 cook_minutes = 40
@@ -836,7 +836,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1ef-7af4-af63-473bbcc685b1"
-name = "Matar kulcha"
+name = "Matar Kulcha"
 serves = 4
 prep_minutes = 25
 cook_minutes = 60
@@ -846,7 +846,7 @@ cuisine = "street-food"
 courses = ["mains", "snacks-starters"]
 moods = ["tangy", "spicy"]
 also_known_as = ["matar kulche"]
-pairs_with = ["01a188e4-2cd9-7089-b3e0-c0fefca8075b", "01a188e4-2cf4-7621-bf6d-c0b7d6bd2ae4"]  # Laccha onion, Lassi
+pairs_with = ["01a188e4-2cd9-7089-b3e0-c0fefca8075b", "01a188e4-2cf4-7621-bf6d-c0b7d6bd2ae4"]  # Laccha Onion, Lassi
 ingredients = [
   { id = "dried-white-peas", amount = 1, unit = "cup" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -882,7 +882,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1f1-7c4b-9658-07a441bbf987"
-name = "Raj kachori"
+name = "Raj Kachori"
 serves = 4
 prep_minutes = 30
 cook_minutes = 45
@@ -924,7 +924,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1f3-79fb-9b99-1d1edd507e7d"
-name = "Moong dal chilla"
+name = "Moong Dal Chilla"
 serves = 4
 prep_minutes = 10
 cook_minutes = 25
@@ -960,7 +960,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1f6-7749-bc3e-d98e4a2b3a10"
-name = "Besan chilla"
+name = "Besan Chilla"
 serves = 4
 prep_minutes = 10
 cook_minutes = 20
@@ -992,7 +992,7 @@ steps = [
 
 [[recipe]]
 id = "01a188aa-f1f8-7392-b067-b7fa74c30949"
-name = "Paneer bhurji"
+name = "Paneer Bhurji"
 serves = 4
 prep_minutes = 10
 cook_minutes = 20
@@ -1000,7 +1000,7 @@ image = { file = "01a188aa-f1f8-7392-b067-b7fa74c30949.webp", sha256 = "f5ece057
 cuisine = "north-indian"
 courses = ["breakfast", "mains"]
 moods = ["savoury", "spicy"]
-pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a188ac-0597-7bfe-8ab8-24300d82453f", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Phulka, Plain paratha, Kachumber salad
+pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a188ac-0597-7bfe-8ab8-24300d82453f", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Phulka, Plain Paratha, Kachumber Salad
 ingredients = [
   { id = "paneer", amount = 300, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },

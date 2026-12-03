@@ -7,7 +7,7 @@
 
 [[recipe]]
 id = "01a15175-3c23-770c-afb9-16d99fa0592d"
-name = "Vegetable hakka noodles"
+name = "Vegetable Hakka Noodles"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
@@ -16,7 +16,7 @@ cuisine = "indo-chinese"
 courses = ["mains"]
 moods = ["savoury", "spicy"]
 also_known_as = ["veg hakka noodles", "veg noodles"]
-pairs_with = ["01a18ba9-fda7-7085-993c-3f33685f2bd0", "01a18ba9-fdc1-7b4e-ab76-379c6e5f963e"]  # Vegetable manchurian, Manchow soup
+pairs_with = ["01a18ba9-fda7-7085-993c-3f33685f2bd0", "01a18ba9-fdc1-7b4e-ab76-379c6e5f963e"]  # Vegetable Manchurian, Manchow Soup
 ingredients = [
   { id = "hakka-noodles", amount = 300, unit = "g" },
   { id = "cabbage", amount = 150, unit = "g" },
@@ -44,7 +44,7 @@ steps = [
 
 [[recipe]]
 id = "01a15175-3c2c-75c4-a0fb-92fed93ef6e7"
-name = "Egg fried rice"
+name = "Egg Fried Rice"
 serves = 4
 prep_minutes = 10
 cook_minutes = 10
@@ -53,7 +53,7 @@ image = { file = "01a15175-3c2c-75c4-a0fb-92fed93ef6e7.webp", sha256 = "b35ffa67
 cuisine = "indo-chinese"
 courses = ["rice-breads", "mains"]
 moods = ["savoury"]
-pairs_with = ["01a18ba9-fdab-7f88-b7ce-d7c9ec4c2f29", "01a18ba9-fda7-7085-993c-3f33685f2bd0", "01a18ba9-fda9-743f-9389-d41d9343ddd3"]  # Chilli chicken, Vegetable manchurian, Chilli paneer
+pairs_with = ["01a18ba9-fdab-7f88-b7ce-d7c9ec4c2f29", "01a18ba9-fda7-7085-993c-3f33685f2bd0", "01a18ba9-fda9-743f-9389-d41d9343ddd3"]  # Chilli Chicken, Vegetable Manchurian, Chilli Paneer
 ingredients = [
   { id = "egg", amount = 3, unit = "piece" },
   { id = "rice", amount = 250, unit = "g" },
@@ -76,7 +76,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fd9a-7c40-b6bc-1e62a8ec585c"
-name = "Chicken hakka noodles"
+name = "Chicken Hakka Noodles"
 serves = 3
 prep_minutes = 15
 cook_minutes = 15
@@ -84,7 +84,7 @@ image = { file = "01a18ba9-fd9a-7c40-b6bc-1e62a8ec585c.webp", sha256 = "bb1cfab9
 cuisine = "indo-chinese"
 courses = ["mains"]
 moods = ["savoury", "spicy"]
-pairs_with = ["01a18ba9-fdab-7f88-b7ce-d7c9ec4c2f29", "01a18ba9-fdbf-7184-9155-c47cc6706208"]  # Chilli chicken, Hot and sour soup
+pairs_with = ["01a18ba9-fdab-7f88-b7ce-d7c9ec4c2f29", "01a18ba9-fdbf-7184-9155-c47cc6706208"]  # Chilli Chicken, Hot and Sour Soup
 ingredients = [
   { id = "hakka-noodles", amount = 200, unit = "g" },
   { id = "chicken", amount = 250, unit = "g" },
@@ -114,7 +114,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fd9c-7f81-8dcc-96e4d31e45e9"
-name = "Schezwan noodles"
+name = "Schezwan Noodles"
 serves = 3
 prep_minutes = 15
 cook_minutes = 15
@@ -123,7 +123,7 @@ cuisine = "indo-chinese"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
 also_known_as = ["szechuan noodles", "schezuan noodles"]
-pairs_with = ["01a18ba9-fda9-743f-9389-d41d9343ddd3", "01a18ba9-fdc1-7b4e-ab76-379c6e5f963e"]  # Chilli paneer, Manchow soup
+pairs_with = ["01a18ba9-fda9-743f-9389-d41d9343ddd3", "01a18ba9-fdc1-7b4e-ab76-379c6e5f963e"]  # Chilli Paneer, Manchow Soup
 ingredients = [
   { id = "hakka-noodles", amount = 200, unit = "g" },
   { id = "cabbage", amount = 1, unit = "cup" },
@@ -151,7 +151,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7"
-name = "Vegetable fried rice"
+name = "Vegetable Fried Rice"
 serves = 3
 prep_minutes = 15
 cook_minutes = 10
@@ -160,7 +160,7 @@ cuisine = "indo-chinese"
 courses = ["rice-breads", "mains"]
 moods = ["savoury"]
 also_known_as = ["veg fried rice"]
-pairs_with = ["01a18ba9-fda7-7085-993c-3f33685f2bd0", "01a18ba9-fda9-743f-9389-d41d9343ddd3"]  # Vegetable manchurian, Chilli paneer
+pairs_with = ["01a18ba9-fda7-7085-993c-3f33685f2bd0", "01a18ba9-fda9-743f-9389-d41d9343ddd3"]  # Vegetable Manchurian, Chilli Paneer
 ingredients = [
   { id = "rice", amount = 1, unit = "cup" },
   { id = "carrot", amount = 1, unit = "medium" },
@@ -188,7 +188,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fda0-7088-9d35-66b6ea197a87"
-name = "Schezwan fried rice"
+name = "Schezwan Fried Rice"
 serves = 3
 prep_minutes = 15
 cook_minutes = 10
@@ -197,7 +197,7 @@ cuisine = "indo-chinese"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "savoury"]
 also_known_as = ["szechuan fried rice"]
-pairs_with = ["01a18ba9-fda9-743f-9389-d41d9343ddd3", "01a18ba9-fda5-7a51-ae40-a5af6d7795ce"]  # Chilli paneer, Gobi manchurian
+pairs_with = ["01a18ba9-fda9-743f-9389-d41d9343ddd3", "01a18ba9-fda5-7a51-ae40-a5af6d7795ce"]  # Chilli Paneer, Gobi Manchurian
 ingredients = [
   { id = "rice", amount = 1, unit = "cup" },
   { id = "carrot", amount = 1, unit = "medium" },
@@ -222,7 +222,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fda2-7f0b-a091-d063bc307813"
-name = "Chicken fried rice"
+name = "Chicken Fried Rice"
 serves = 3
 prep_minutes = 15
 cook_minutes = 15
@@ -230,7 +230,7 @@ image = { file = "01a18ba9-fda2-7f0b-a091-d063bc307813.webp", sha256 = "90cfddc4
 cuisine = "indo-chinese"
 courses = ["rice-breads", "mains"]
 moods = ["savoury"]
-pairs_with = ["01a18ba9-fdab-7f88-b7ce-d7c9ec4c2f29", "01a18ba9-fdc4-7a74-802c-e97f486d751a"]  # Chilli chicken, Sweetcorn soup
+pairs_with = ["01a18ba9-fdab-7f88-b7ce-d7c9ec4c2f29", "01a18ba9-fdc4-7a74-802c-e97f486d751a"]  # Chilli Chicken, Sweetcorn Soup
 ingredients = [
   { id = "rice", amount = 1, unit = "cup" },
   { id = "chicken", amount = 250, unit = "g" },
@@ -257,7 +257,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fda5-7a51-ae40-a5af6d7795ce"
-name = "Gobi manchurian"
+name = "Gobi Manchurian"
 serves = 4
 prep_minutes = 15
 cook_minutes = 25
@@ -267,7 +267,7 @@ courses = ["snacks-starters"]
 moods = ["spicy", "sweet-sour", "crispy"]
 weather = ["rainy-day-cosy"]
 also_known_as = ["cauliflower manchurian"]
-pairs_with = ["01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7", "01a18ba9-fdbf-7184-9155-c47cc6706208"]  # Vegetable fried rice, Hot and sour soup
+pairs_with = ["01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7", "01a18ba9-fdbf-7184-9155-c47cc6706208"]  # Vegetable Fried Rice, Hot and Sour Soup
 ingredients = [
   { id = "cauliflower", amount = 1, unit = "small-head" },
   { id = "cornflour", amount = 0.33, unit = "cup" },
@@ -298,7 +298,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fda7-7085-993c-3f33685f2bd0"
-name = "Vegetable manchurian"
+name = "Vegetable Manchurian"
 serves = 4
 prep_minutes = 20
 cook_minutes = 25
@@ -308,7 +308,7 @@ courses = ["snacks-starters", "mains"]
 moods = ["spicy", "savoury"]
 weather = ["rainy-day-cosy"]
 also_known_as = ["veg manchurian"]
-pairs_with = ["01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7", "01a15175-3c23-770c-afb9-16d99fa0592d"]  # Vegetable fried rice, Vegetable hakka noodles
+pairs_with = ["01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7", "01a15175-3c23-770c-afb9-16d99fa0592d"]  # Vegetable Fried Rice, Vegetable Hakka Noodles
 ingredients = [
   { id = "cabbage", amount = 2, unit = "cup" },
   { id = "carrot", amount = 1, unit = "medium" },
@@ -338,7 +338,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fda9-743f-9389-d41d9343ddd3"
-name = "Chilli paneer"
+name = "Chilli Paneer"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
@@ -348,7 +348,7 @@ courses = ["snacks-starters", "mains"]
 moods = ["spicy", "savoury"]
 weather = ["rainy-day-cosy"]
 also_known_as = ["paneer chilli"]
-pairs_with = ["01a15175-3c23-770c-afb9-16d99fa0592d", "01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7"]  # Vegetable hakka noodles, Vegetable fried rice
+pairs_with = ["01a15175-3c23-770c-afb9-16d99fa0592d", "01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7"]  # Vegetable Hakka Noodles, Vegetable Fried Rice
 ingredients = [
   { id = "paneer", amount = 250, unit = "g" },
   { id = "cornflour", amount = 3, unit = "tbsp" },
@@ -378,7 +378,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fdab-7f88-b7ce-d7c9ec4c2f29"
-name = "Chilli chicken"
+name = "Chilli Chicken"
 serves = 4
 prep_minutes = 20
 cook_minutes = 25
@@ -387,7 +387,7 @@ cuisine = "indo-chinese"
 courses = ["snacks-starters", "mains"]
 moods = ["spicy", "savoury"]
 weather = ["rainy-day-cosy"]
-pairs_with = ["01a18ba9-fda2-7f0b-a091-d063bc307813", "01a18ba9-fd9a-7c40-b6bc-1e62a8ec585c"]  # Chicken fried rice, Chicken hakka noodles
+pairs_with = ["01a18ba9-fda2-7f0b-a091-d063bc307813", "01a18ba9-fd9a-7c40-b6bc-1e62a8ec585c"]  # Chicken Fried Rice, Chicken Hakka Noodles
 ingredients = [
   { id = "chicken", amount = 500, unit = "g" },
   { id = "egg", amount = 1, unit = "large" },
@@ -428,7 +428,7 @@ cuisine = "south-indian"
 courses = ["snacks-starters"]
 moods = ["spicy", "crispy"]
 weather = ["rainy-day-cosy"]
-pairs_with = ["01a15175-3c12-7238-998a-d2b358a0c24e", "01a15175-3c11-7d06-89b9-1b9f415eeffd"]  # Curd rice, Lemon rice
+pairs_with = ["01a15175-3c12-7238-998a-d2b358a0c24e", "01a15175-3c11-7d06-89b9-1b9f415eeffd"]  # Curd Rice, Lemon Rice
 ingredients = [
   { id = "chicken", amount = 500, unit = "g" },
   { id = "curd", amount = 3, unit = "tbsp" },
@@ -465,7 +465,7 @@ courses = ["snacks-starters"]
 moods = ["spicy", "crispy"]
 weather = ["rainy-day-cosy"]
 also_known_as = ["cauliflower 65"]
-pairs_with = ["01a15175-3c12-7238-998a-d2b358a0c24e", "01a15175-3c11-7d06-89b9-1b9f415eeffd"]  # Curd rice, Lemon rice
+pairs_with = ["01a15175-3c12-7238-998a-d2b358a0c24e", "01a15175-3c11-7d06-89b9-1b9f415eeffd"]  # Curd Rice, Lemon Rice
 ingredients = [
   { id = "cauliflower", amount = 1, unit = "small-head" },
   { id = "curd", amount = 2, unit = "tbsp" },
@@ -491,7 +491,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fdb2-7b32-80d4-c95bb06bd71d"
-name = "Dragon chicken"
+name = "Dragon Chicken"
 serves = 4
 prep_minutes = 20
 cook_minutes = 25
@@ -499,7 +499,7 @@ image = { file = "01a18ba9-fdb2-7b32-80d4-c95bb06bd71d.webp", sha256 = "393cb1f5
 cuisine = "indo-chinese"
 courses = ["snacks-starters"]
 moods = ["spicy", "sweet", "crispy"]
-pairs_with = ["01a18ba9-fda2-7f0b-a091-d063bc307813", "01a18ba9-fd9a-7c40-b6bc-1e62a8ec585c"]  # Chicken fried rice, Chicken hakka noodles
+pairs_with = ["01a18ba9-fda2-7f0b-a091-d063bc307813", "01a18ba9-fd9a-7c40-b6bc-1e62a8ec585c"]  # Chicken Fried Rice, Chicken Hakka Noodles
 ingredients = [
   { id = "chicken", amount = 500, unit = "g" },
   { id = "egg", amount = 1, unit = "large" },
@@ -528,7 +528,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fdb4-70f4-b745-a6f112b1e9d1"
-name = "Honey chilli potato"
+name = "Honey Chilli Potato"
 serves = 4
 prep_minutes = 15
 cook_minutes = 25
@@ -537,7 +537,7 @@ courses = ["snacks-starters"]
 moods = ["sweet", "spicy", "crispy"]
 weather = ["rainy-day-cosy"]
 also_known_as = ["honey chilli potatoes"]
-pairs_with = ["01a18ba9-fdc4-7a74-802c-e97f486d751a", "01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7"]  # Sweetcorn soup, Vegetable fried rice
+pairs_with = ["01a18ba9-fdc4-7a74-802c-e97f486d751a", "01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7"]  # Sweetcorn Soup, Vegetable Fried Rice
 ingredients = [
   { id = "potato", amount = 3, unit = "medium" },
   { id = "cornflour", amount = 4, unit = "tbsp" },
@@ -565,7 +565,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fdb6-7f73-ac42-3bcb45916094"
-name = "Chilli mushroom"
+name = "Chilli Mushroom"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
@@ -573,7 +573,7 @@ image = { file = "01a18ba9-fdb6-7f73-ac42-3bcb45916094.webp", sha256 = "74b85b17
 cuisine = "indo-chinese"
 courses = ["snacks-starters"]
 moods = ["spicy", "savoury"]
-pairs_with = ["01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7", "01a15175-3c23-770c-afb9-16d99fa0592d"]  # Vegetable fried rice, Vegetable hakka noodles
+pairs_with = ["01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7", "01a15175-3c23-770c-afb9-16d99fa0592d"]  # Vegetable Fried Rice, Vegetable Hakka Noodles
 ingredients = [
   { id = "mushroom", amount = 300, unit = "g" },
   { id = "cornflour", amount = 4, unit = "tbsp" },
@@ -610,7 +610,7 @@ cuisine = "south-indian"
 courses = ["snacks-starters"]
 moods = ["spicy", "crispy"]
 weather = ["rainy-day-cosy"]
-pairs_with = ["01a15175-3c12-7238-998a-d2b358a0c24e", "01a15175-3c11-7d06-89b9-1b9f415eeffd"]  # Curd rice, Lemon rice
+pairs_with = ["01a15175-3c12-7238-998a-d2b358a0c24e", "01a15175-3c11-7d06-89b9-1b9f415eeffd"]  # Curd Rice, Lemon Rice
 ingredients = [
   { id = "paneer", amount = 250, unit = "g" },
   { id = "curd", amount = 2, unit = "tbsp" },
@@ -634,7 +634,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fdbb-7ec7-93b4-bb61edf302aa"
-name = "American chop suey"
+name = "American Chop Suey"
 serves = 3
 prep_minutes = 15
 cook_minutes = 25
@@ -643,7 +643,7 @@ cuisine = "indo-chinese"
 courses = ["mains"]
 moods = ["sweet-sour", "crispy"]
 also_known_as = ["chop suey"]
-pairs_with = ["01a18ba9-fdc4-7a74-802c-e97f486d751a", "01a18ba9-fdc8-7466-afa0-8148214eb406"]  # Sweetcorn soup, Crispy corn
+pairs_with = ["01a18ba9-fdc4-7a74-802c-e97f486d751a", "01a18ba9-fdc8-7466-afa0-8148214eb406"]  # Sweetcorn Soup, Crispy Corn
 ingredients = [
   { id = "hakka-noodles", amount = 150, unit = "g" },
   { id = "chicken", amount = 200, unit = "g" },
@@ -676,7 +676,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fdbd-7cb8-a034-c8d022f8c3d9"
-name = "Chicken lollipop"
+name = "Chicken Lollipop"
 serves = 4
 prep_minutes = 30
 cook_minutes = 25
@@ -684,7 +684,7 @@ image = { file = "01a18ba9-fdbd-7cb8-a034-c8d022f8c3d9.webp", sha256 = "8c5b699e
 cuisine = "indo-chinese"
 courses = ["snacks-starters"]
 moods = ["spicy", "crispy"]
-pairs_with = ["01a18ba9-fda2-7f0b-a091-d063bc307813", "01a18ba9-fda0-7088-9d35-66b6ea197a87"]  # Chicken fried rice, Schezwan fried rice
+pairs_with = ["01a18ba9-fda2-7f0b-a091-d063bc307813", "01a18ba9-fda0-7088-9d35-66b6ea197a87"]  # Chicken Fried Rice, Schezwan Fried Rice
 ingredients = [
   { id = "chicken", amount = 750, unit = "g" },
   { id = "egg", amount = 1, unit = "large" },
@@ -708,7 +708,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fdbf-7184-9155-c47cc6706208"
-name = "Hot and sour soup"
+name = "Hot and Sour Soup"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
@@ -717,7 +717,7 @@ cuisine = "indo-chinese"
 courses = ["soups"]
 moods = ["spicy", "tangy"]
 weather = ["rainy-day-cosy", "under-the-weather"]
-pairs_with = ["01a18ba9-fdc8-7466-afa0-8148214eb406", "01a18ba9-fdb4-70f4-b745-a6f112b1e9d1"]  # Crispy corn, Honey chilli potato
+pairs_with = ["01a18ba9-fdc8-7466-afa0-8148214eb406", "01a18ba9-fdb4-70f4-b745-a6f112b1e9d1"]  # Crispy Corn, Honey Chilli Potato
 ingredients = [
   { id = "cabbage", amount = 0.5, unit = "cup" },
   { id = "carrot", amount = 1, unit = "small" },
@@ -746,7 +746,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fdc1-7b4e-ab76-379c6e5f963e"
-name = "Manchow soup"
+name = "Manchow Soup"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
@@ -755,7 +755,7 @@ cuisine = "indo-chinese"
 courses = ["soups"]
 moods = ["spicy", "savoury", "crispy"]
 weather = ["rainy-day-cosy", "under-the-weather"]
-pairs_with = ["01a18ba9-fdc8-7466-afa0-8148214eb406", "01a18ba9-fdb6-7f73-ac42-3bcb45916094"]  # Crispy corn, Chilli mushroom
+pairs_with = ["01a18ba9-fdc8-7466-afa0-8148214eb406", "01a18ba9-fdb6-7f73-ac42-3bcb45916094"]  # Crispy Corn, Chilli Mushroom
 ingredients = [
   { id = "cabbage", amount = 0.5, unit = "cup" },
   { id = "carrot", amount = 1, unit = "small" },
@@ -787,7 +787,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fdc4-7a74-802c-e97f486d751a"
-name = "Sweetcorn soup"
+name = "Sweetcorn Soup"
 serves = 4
 prep_minutes = 10
 cook_minutes = 20
@@ -797,7 +797,7 @@ courses = ["soups"]
 moods = ["sweet", "comforting", "light"]
 weather = ["rainy-day-cosy", "under-the-weather"]
 also_known_as = ["sweet corn soup"]
-pairs_with = ["01a18ba9-fdc8-7466-afa0-8148214eb406", "01a18ba9-fdb4-70f4-b745-a6f112b1e9d1"]  # Crispy corn, Honey chilli potato
+pairs_with = ["01a18ba9-fdc8-7466-afa0-8148214eb406", "01a18ba9-fdb4-70f4-b745-a6f112b1e9d1"]  # Crispy Corn, Honey Chilli Potato
 ingredients = [
   { id = "sweetcorn", amount = 1.5, unit = "cup" },
   { id = "carrot", amount = 1, unit = "small" },
@@ -824,7 +824,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fdc6-7d5c-9f31-7a852bf6482c"
-name = "Chilli garlic noodles"
+name = "Chilli Garlic Noodles"
 serves = 3
 prep_minutes = 10
 cook_minutes = 15
@@ -832,7 +832,7 @@ image = { file = "01a18ba9-fdc6-7d5c-9f31-7a852bf6482c.webp", sha256 = "071cd7f2
 cuisine = "indo-chinese"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
-pairs_with = ["01a18ba9-fda9-743f-9389-d41d9343ddd3", "01a18ba9-fdc1-7b4e-ab76-379c6e5f963e"]  # Chilli paneer, Manchow soup
+pairs_with = ["01a18ba9-fda9-743f-9389-d41d9343ddd3", "01a18ba9-fdc1-7b4e-ab76-379c6e5f963e"]  # Chilli Paneer, Manchow Soup
 ingredients = [
   { id = "hakka-noodles", amount = 200, unit = "g" },
   { id = "garlic", amount = 10, unit = "clove" },
@@ -856,7 +856,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fdc8-7466-afa0-8148214eb406"
-name = "Crispy corn"
+name = "Crispy Corn"
 serves = 4
 prep_minutes = 10
 cook_minutes = 15
@@ -865,7 +865,7 @@ cuisine = "indo-chinese"
 courses = ["snacks-starters"]
 moods = ["crispy", "spicy"]
 weather = ["rainy-day-cosy"]
-pairs_with = ["01a18ba9-fdc4-7a74-802c-e97f486d751a", "01a18ba9-fdc1-7b4e-ab76-379c6e5f963e"]  # Sweetcorn soup, Manchow soup
+pairs_with = ["01a18ba9-fdc4-7a74-802c-e97f486d751a", "01a18ba9-fdc1-7b4e-ab76-379c6e5f963e"]  # Sweetcorn Soup, Manchow Soup
 ingredients = [
   { id = "sweetcorn", amount = 2, unit = "cup" },
   { id = "cornflour", amount = 3, unit = "tbsp" },
@@ -891,7 +891,7 @@ steps = [
 
 [[recipe]]
 id = "01a18ba9-fdca-7c7c-926d-f05ec4b04b3a"
-name = "Triple Schezwan rice"
+name = "Triple Schezwan Rice"
 serves = 3
 prep_minutes = 25
 cook_minutes = 30
@@ -900,7 +900,7 @@ cuisine = "indo-chinese"
 courses = ["mains", "rice-breads"]
 moods = ["spicy", "savoury", "hearty"]
 also_known_as = ["triple szechuan rice"]
-pairs_with = ["01a18ba9-fdc1-7b4e-ab76-379c6e5f963e", "01a18ba9-fdc8-7466-afa0-8148214eb406"]  # Manchow soup, Crispy corn
+pairs_with = ["01a18ba9-fdc1-7b4e-ab76-379c6e5f963e", "01a18ba9-fdc8-7466-afa0-8148214eb406"]  # Manchow Soup, Crispy Corn
 ingredients = [
   { id = "rice", amount = 1, unit = "cup" },
   { id = "hakka-noodles", amount = 100, unit = "g" },
