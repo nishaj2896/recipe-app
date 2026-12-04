@@ -132,6 +132,31 @@ def test_build_sizes_versions_and_lists_each_photo(
     assert [row["name"] for row in json.loads((out / "manifest.json").read_text())]
 
 
+def test_a_hand_crop_applies_to_a_dish_named_with_a_number(
+    photos: ModuleType, by_slug: Any, tmp_path: Path
+) -> None:
+    """chicken-65 is the dish's name, not a redo of "chicken"."""
+    source = tmp_path / "set"
+    source.mkdir()
+    picture(source / "chicken-65.png", (1408, 768), dish_at=704)
+
+    (entry,) = photos.build(source, tmp_path / "out", by_slug, {"chicken-65": 100})
+
+    assert entry.name == "Chicken 65"
+    assert entry.notes == ["crop x0=100 of 1408x768"]
+
+
+def test_a_hand_crop_for_no_picture_stops_the_build(
+    photos: ModuleType, by_slug: Any, tmp_path: Path
+) -> None:
+    source = tmp_path / "set"
+    source.mkdir()
+    picture(source / "jollof-rice.png", (300, 200), dish_at=150)
+
+    with pytest.raises(photos.PhotoError, match="chiken-65"):
+        photos.build(source, tmp_path / "out", by_slug, {"chiken-65": 100})
+
+
 def test_two_pictures_of_one_dish_stop_the_build(
     photos: ModuleType, by_slug: Any, tmp_path: Path
 ) -> None:
@@ -370,3 +395,28 @@ def test_r2_writes_are_conditional_and_cached_for_a_year(photos: ModuleType) -> 
         assert bucket.put_new(expected["Key"], b"webp", "image/webp") is True
         assert bucket.put_new(expected["Key"], b"webp", "image/webp") is False
         stub.assert_no_pending_responses()
+
+
+def test_r2_sends_checksums_only_when_required(
+    photos: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Cloudflare's boto3 settings: no default CRC checksums on R2 puts."""
+    monkeypatch.setattr(photos, "keychain", lambda service: "test")
+
+    buckets = photos.r2_buckets("0" * 32)
+
+    config = buckets[photos.PHOTOS_BUCKET]._client.meta.config
+    assert config.request_checksum_calculation == "when_required"
+    assert config.response_checksum_validation == "when_required"
+
+
+def test_an_unreachable_host_is_an_error_not_a_traceback(
+    photos: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def refuse(*args: object, **kwargs: object) -> None:
+        raise photos.urllib.error.URLError("name not resolved")
+
+    monkeypatch.setattr(photos.urllib.request, "urlopen", refuse)
+
+    with pytest.raises(photos.PhotoError, match="name not resolved"):
+        photos.http_fetch("https://images.example.test/x.webp")

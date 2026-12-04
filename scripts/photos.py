@@ -187,7 +187,11 @@ def build(
     by_slug: dict[str, Dish],
     offsets: dict[str, int] | None = None,
 ) -> list[Entry]:
-    """New pictures from the image tool: crop, size, and write a manifest."""
+    """New pictures from the image tool: crop, size, and write a manifest.
+
+    Each picture is versioned by its own hash, so it is always a new version:
+    ADR-0021 rule 2's case of an original found later for an existing photo is
+    not handled here."""
     offsets = offsets or {}
     entries: list[Entry] = []
     seen: dict[UUID, str] = {}
@@ -205,7 +209,8 @@ def build(
         version = hashlib.sha256(raw).hexdigest()[:12]
         with PILImage.open(io.BytesIO(raw)) as picture:
             picture.load()
-            box = crop_box(picture, offsets.get(REDO.sub("", slug(path.stem))))
+            # Keyed on the recipe, not the file: chicken-65 is a name, not a redo.
+            box = crop_box(picture, offsets.get(slug(dish.name)))
             square = picture.convert("RGB").crop(box)
             shape = f"{picture.width}x{picture.height}"
         original = f"original{path.suffix.lower()}"
@@ -225,6 +230,9 @@ def build(
         for width in entry.sizes:
             (folder / f"{width}.webp").write_bytes(encode(square, width))
         entries.append(entry)
+    unused = sorted(set(offsets) - {slug(e.name) for e in entries})
+    if unused:
+        raise PhotoError(f"--x0 for no picture in this set: {', '.join(unused)}")
     write_manifest(out, entries)
     return entries
 
@@ -425,6 +433,7 @@ def keychain(service: str) -> str:
 
 def r2_buckets(account_id: str) -> dict[str, Bucket]:
     import boto3
+    from botocore.config import Config
 
     if not re.fullmatch(r"[0-9a-f]{32}", account_id):
         raise PhotoError("--account-id must be 32 hex characters")
@@ -434,6 +443,13 @@ def r2_buckets(account_id: str) -> dict[str, Bucket]:
         aws_access_key_id=keychain(KEYCHAIN_KEY_ID),
         aws_secret_access_key=keychain(KEYCHAIN_SECRET),
         region_name="auto",
+        # botocore 1.36+ adds CRC checksums to every put by default; R2 has not
+        # always accepted them, and Cloudflare's boto3 example sends them only
+        # when an operation requires one.
+        config=Config(
+            request_checksum_calculation="when_required",
+            response_checksum_validation="when_required",
+        ),
     )
     return {name: R2Bucket(client, name) for name in (PHOTOS_BUCKET, ORIGINALS_BUCKET)}
 
@@ -447,6 +463,8 @@ def http_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
             return response.status, dict(response.headers), response.read()
     except urllib.error.HTTPError as error:
         return error.code, dict(error.headers), b""
+    except (urllib.error.URLError, TimeoutError) as error:
+        raise PhotoError(f"{url}: {error}") from error
 
 
 # --- apply -----------------------------------------------------------------
