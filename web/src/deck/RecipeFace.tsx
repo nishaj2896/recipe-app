@@ -1,8 +1,10 @@
 import type { RecipeCard } from "../api/client";
 import { DishPhoto } from "../art/DishPhoto";
 import { DishArt, IngredientArt } from "../art/IngredientArt";
+import { NutritionBadges } from "../nutrition/NutritionBadges";
+import { CARD_BADGES, cardLine } from "../nutrition/nutrition";
 import { MOODS } from "../rules/labels";
-import type { Mood } from "../store/device";
+import { type Mood, useDevice } from "../store/device";
 import { DIETS } from "./diets";
 import { listNames } from "./names";
 import styles from "./RecipeFace.module.css";
@@ -47,6 +49,7 @@ export function RecipeFace({
   /** The badge on a card that suits the weather picked. */
   weatherBadge?: string;
 }) {
+  const showCalories = useDevice((state) => state.showCalories);
   const fits = moods.filter((mood) => card.moods.includes(mood));
   // A few of the matched ingredients float over the dish, as garnish.
   const garnish = card.matched_ingredients.slice(0, 3);
@@ -86,11 +89,16 @@ export function RecipeFace({
       </div>
 
       <div className={styles.body}>
+        {card.nutrition && (
+          <NutritionBadges badges={card.nutrition.badges} only={CARD_BADGES} />
+        )}
         <h2 className={styles.name}>{card.name}</h2>
+        {/* Time, calories, protein and fibre (ADR-0020 rule 8). */}
+        <p className={styles.line}>
+          <span aria-hidden="true">⏱</span>{" "}
+          {cardLine(card.total_minutes, card.nutrition, showCalories)}
+        </p>
         <div className={styles.chips}>
-          <span className={styles.chip}>
-            <span aria-hidden="true">⏱</span> {card.total_minutes} min
-          </span>
           <span className={styles.chip} data-diet={card.diet}>
             <span className={styles.dot} aria-hidden="true" />
             {DIETS[card.diet]}

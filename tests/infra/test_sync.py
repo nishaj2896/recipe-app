@@ -14,6 +14,7 @@ from recipe_app.domain.recipe import Recipe
 from recipe_app.infra import tables
 from recipe_app.infra.database import create_engine
 from recipe_app.infra.sync import SYNC_LOCK_KEY, SyncError, sync
+from recipe_app.infra.tables import NUTRIENT_GRAMS
 from tests.domain.factories import catalog, category, ingredient
 
 pytestmark = pytest.mark.anyio
@@ -87,16 +88,14 @@ async def test_stored_nutrition_matches_the_domain(
             select(
                 tables.recipes.c.id,
                 tables.recipes.c.kcal,
-                tables.recipes.c.protein_g,
-                tables.recipes.c.fibre_g,
+                *(tables.recipes.c[name] for name in NUTRIENT_GRAMS),
                 tables.recipes.c.nutrition_badges,
             )
         )
         stored = {
             row.id: (
                 row.kcal,
-                float(row.protein_g),
-                float(row.fibre_g),
+                *(float(row._mapping[name]) for name in NUTRIENT_GRAMS),
                 row.nutrition_badges,
             )
             for row in rows
@@ -107,8 +106,7 @@ async def test_stored_nutrition_matches_the_domain(
         facts = recipe.nutrition
         expected[recipe.id] = (
             facts.kcal,
-            facts.protein_g,
-            facts.fibre_g,
+            *(getattr(facts, name) for name in NUTRIENT_GRAMS),
             [badge.value for badge in facts.badges],
         )
     assert stored == expected

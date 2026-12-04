@@ -22,13 +22,14 @@ export function FoodRulesScreen() {
 
 function FoodRulesForm() {
   const stored = useDevice.getState();
-  const { setFoodRules, markFoodRulesSeen } = stored;
+  const { setFoodRules, markFoodRulesSeen, setShowCalories } = stored;
   const firstTime = !stored.foodRulesSeen;
   const leave = useLeave();
   const ingredients = useIngredients();
   const [diet, setDiet] = useState(dietChoice(stored.diet, stored.jain));
   const [allergens, setAllergens] = useState<readonly Allergen[]>(stored.avoidAllergens);
   const [avoided, setAvoided] = useState<readonly string[]>(stored.avoidIngredients);
+  const [showCalories, setCalories] = useState(stored.showCalories);
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState("");
 
@@ -59,6 +60,7 @@ function FoodRulesForm() {
       avoidAllergens: [...allergens],
       avoidIngredients: avoided.slice(-MAX_AVOIDED_INGREDIENTS),
     });
+    setShowCalories(showCalories);
     leave();
   }
 
@@ -214,6 +216,29 @@ function FoodRulesForm() {
             labels too.
           </p>
         </section>
+
+        <fieldset className={styles.section}>
+          <legend className={styles.heading}>Nutrition</legend>
+          <div className={styles.rows}>
+            <label className={styles.row}>
+              <input
+                type="checkbox"
+                className={styles.input}
+                checked={showCalories}
+                onChange={(event) => {
+                  setCalories(event.target.checked);
+                }}
+              />
+              <span className={styles.rowText}>
+                <span className={styles.rowLabel}>Show calories</span>
+                <span className={styles.rowHint}>
+                  On cards and recipes. Protein, fibre and the rest always show.
+                </span>
+              </span>
+              <span className={styles.dot} aria-hidden="true" />
+            </label>
+          </div>
+        </fieldset>
       </div>
       <div className={styles.actions}>
         <button type="button" className={styles.primary} data-kind="save" onClick={save}>

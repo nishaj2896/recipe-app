@@ -62,6 +62,11 @@ export interface DeviceData {
   voiceNoticeSeen: boolean;
   /** Whether the user said "Not now" to adding the app to their home screen. */
   installNudgeDismissed: boolean;
+  /**
+   * Whether cards and the recipe screen show calories (ADR-0020 rule 8). Off
+   * hides calories only: protein, fibre, the rest and the badges stay.
+   */
+  showCalories: boolean;
 }
 
 /**
@@ -100,12 +105,13 @@ interface DeviceActions {
   markSwipeHintSeen: () => void;
   markVoiceNoticeSeen: () => void;
   dismissInstallNudge: () => void;
+  setShowCalories: (show: boolean) => void;
 }
 
 export type DeviceState = DeviceData & DeviceActions & { hydration: Hydration };
 
 export const DEVICE_STORE_NAME = "device";
-export const DEVICE_STORE_VERSION = 6;
+export const DEVICE_STORE_VERSION = 7;
 /** The most hidden ids the search API accepts (ADR-0006 rule 5). */
 export const MAX_HIDDEN = 200;
 
@@ -125,6 +131,7 @@ export const emptyDevice: DeviceData = {
   swipeHintSeen: false,
   voiceNoticeSeen: false,
   installNudgeDismissed: false,
+  showCalories: true,
 };
 
 /** Moves an id to the end of a list, so the list stays oldest first. */
@@ -142,6 +149,8 @@ const without = (list: readonly string[], id: string) =>
  */
 export function migrateDevice(stored: unknown, version: number): DeviceData {
   if (version === DEVICE_STORE_VERSION) return stored as DeviceData;
+  // v6 had no nutrition: calories show until the user turns them off.
+  if (version === 6) return { ...(stored as DeviceData), showCalories: true };
   // v5 had a time limit in minutes and no food rules. 15 and 30 keep their
   // value, 45 and 60 become "1 hr" (ADR-0012 rule 12). The food rules screen
   // is new to everyone, so it opens once.
@@ -156,6 +165,7 @@ export function migrateDevice(stored: unknown, version: number): DeviceData {
       avoidIngredients: [],
       foodRulesSeen: false,
       mood: { ...noMood, time: timeFromMinutes(maxTotalMinutes) },
+      showCalories: true,
     };
   }
   // v4 had no install nudge.
@@ -339,6 +349,9 @@ export const useDevice = create<DeviceState>()(
       dismissInstallNudge: () => {
         set({ installNudgeDismissed: true });
       },
+      setShowCalories: (show) => {
+        set({ showCalories: show });
+      },
     }),
     {
       name: DEVICE_STORE_NAME,
@@ -365,6 +378,7 @@ export const useDevice = create<DeviceState>()(
         swipeHintSeen,
         voiceNoticeSeen,
         installNudgeDismissed,
+        showCalories,
       }): DeviceData => ({
         pantry,
         outOfStaples,
@@ -379,6 +393,7 @@ export const useDevice = create<DeviceState>()(
         swipeHintSeen,
         voiceNoticeSeen,
         installNudgeDismissed,
+        showCalories,
       }),
       migrate: migrateDevice,
       onRehydrateStorage: () => (_state, error) => {

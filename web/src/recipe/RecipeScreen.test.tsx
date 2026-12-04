@@ -266,3 +266,47 @@ test("following a pairing opens that recipe at the top", async () => {
   expect(window.location.pathname).toBe("/recipe/00000000-0000-4000-8000-000000000010");
   expect(scrollTo).toHaveBeenCalledWith(0, 0);
 });
+
+const NUTRITION = {
+  kcal: 420,
+  protein_g: 26,
+  carbs_g: 30,
+  fat_g: 22,
+  fibre_g: 6.5,
+  sugar_g: 7.2,
+  badges: ["high-protein" as const, "source-of-fibre" as const],
+};
+
+test("the recipe shows nutrition per serving with % RI, badges and the note", async () => {
+  stubApi(undefined, (card) => ({ ...detailOf(card), nutrition: NUTRITION }));
+  open();
+
+  const panel = await screen.findByRole("region", { name: "Nutrition per serving" });
+  expect(panel).toHaveTextContent("Protein26 g52% RI");
+  expect(panel).toHaveTextContent("Fibre6.5 g22% RI");
+  expect(panel).toHaveTextContent("Calories420 kcal");
+  expect(panel).toHaveTextContent("Sugar7.2 g");
+  expect(within(panel).getByText("Source of fibre")).toBeVisible();
+  expect(panel).toHaveTextContent(
+    "Cooking oil not included; ghee and butter are. Not medical advice.",
+  );
+});
+
+test("with calories turned off the panel drops only the calories", async () => {
+  useDevice.setState({ showCalories: false });
+  stubApi(undefined, (card) => ({ ...detailOf(card), nutrition: NUTRITION }));
+  open();
+
+  const panel = await screen.findByRole("region", { name: "Nutrition per serving" });
+  expect(panel).not.toHaveTextContent("kcal");
+  expect(panel).toHaveTextContent("Protein26 g");
+  expect(within(panel).getByText("High protein")).toBeVisible();
+});
+
+test("a recipe without nutrition shows no panel", async () => {
+  written(false);
+  open();
+
+  expect(await screen.findByText("Cube the paneer.")).toBeVisible();
+  expect(screen.queryByRole("region", { name: "Nutrition per serving" })).toBeNull();
+});

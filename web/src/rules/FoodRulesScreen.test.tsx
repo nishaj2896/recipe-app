@@ -143,3 +143,19 @@ test("from the profile, the saved rules show and Back keeps them as they were", 
     await screen.findByRole("searchbox", { name: "Search recipes or ingredients" }),
   ).toBeInTheDocument();
 });
+
+test("Show calories is on by default and saves only with Save", async () => {
+  useDevice.setState({ foodRulesSeen: true });
+  window.history.pushState({}, "", "/food-rules");
+  const user = userEvent.setup();
+  render(<App />);
+
+  const toggle = await screen.findByRole("checkbox", { name: /^Show calories/ });
+  expect(toggle).toBeChecked();
+  await user.click(toggle);
+  expect(useDevice.getState().showCalories).toBe(true);
+
+  await user.click(screen.getByRole("button", { name: "Save" }));
+
+  expect(useDevice.getState().showCalories).toBe(false);
+});
