@@ -460,3 +460,39 @@ steps = [
   "Tear in most of the basil and leave off the heat for 10 minutes.",
   "Taste and add more salt or sugar if needed. Serve warm with the rest of the olive oil and basil and the black pepper on top.",
 ]
+
+[[recipe]]
+id = "01a24127-c9b7-7e06-a1e6-2a99e5cde7a0"
+name = "Doi Begun"
+serves = 4
+prep_minutes = 20
+cook_minutes = 25
+cuisine = "east-indian"
+courses = ["mains"]
+moods = ["creamy", "tangy", "sweet"]
+also_known_as = ["doi begun bengali", "begun doi"]
+pairs_with = ["01a18b6e-647d-7e64-8d07-9f5e19ad4398", "01a18bb1-05a1-73ca-961f-164794f6a53a"]  # Luchi, Modur Pulao
+ingredients = [
+  { id = "brinjal", amount = 1, unit = "large" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 4, unit = "tbsp" },
+  { id = "curd", amount = 1, unit = "cup" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "kashmiri-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "dry-ginger-powder", amount = 0.25, unit = "tsp" },
+  { id = "water", amount = 60, unit = "ml" },
+  { id = "panch-phoron", amount = 1, unit = "tsp" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+]
+steps = [
+  "Cut the brinjal into 1.5 cm rounds, rub them with half the turmeric and a little of the salt and leave for 10 minutes.",
+  "Fry the brinjal slices in most of the oil for 3 to 4 minutes per side, until golden and soft. Drain on paper.",
+  "Whisk the curd with the sugar, kashmiri chilli powder, cumin powder, coriander powder, dry ginger powder, the rest of the turmeric, the rest of the salt and the water until smooth.",
+  "Heat the rest of the oil in a pan, add the panch phoron and let it crackle for 15 seconds, then add the slit green chillies.",
+  "Lower the heat, add the curd mixture and stir all the time for 3 to 4 minutes, until it simmers gently and no longer tastes raw.",
+  "Slide in the brinjal slices and simmer for 2 to 3 minutes, until coated and warmed through.",
+  "Taste and add more salt or sugar if needed, and serve warm.",
+]
