@@ -3,6 +3,7 @@
 The recipe files are parsed in domain/book.py.
 """
 
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from uuid import UUID
@@ -87,6 +88,12 @@ class Image:
     alt: str
 
 
+# A plan-ahead wait that ferments a batter or sprouts pulses, which a Jain
+# kitchen leaves out (ADR-0012 rule 2). Every such wait of an hour or more
+# has a plan-ahead note (ADR-0009), so the note is where to look.
+NOT_JAIN_WAIT = re.compile(r"\b(ferment|sprout)", re.IGNORECASE)
+
+
 @dataclass(frozen=True, slots=True)
 class Recipe:
     """A recipe made only of real catalog ingredients; build it with build_recipe.
@@ -128,9 +135,15 @@ class Recipe:
 
     @property
     def jain(self) -> bool:
-        """Vegan or vegetarian, with no ingredient a Jain kitchen leaves out."""
-        return Diet.VEGETARIAN.allows(self.diet) and all(
-            ingredient.jain for ingredient in self.ingredients
+        """Vegan or vegetarian, with no ingredient a Jain kitchen leaves out,
+        and no wait that ferments a batter or sprouts pulses."""
+        fermented = self.plan_ahead is not None and bool(
+            NOT_JAIN_WAIT.search(self.plan_ahead.note)
+        )
+        return (
+            Diet.VEGETARIAN.allows(self.diet)
+            and all(ingredient.jain for ingredient in self.ingredients)
+            and not fermented
         )
 
     @property

@@ -1,0 +1,214 @@
+# Dishes made without onion, garlic or potato that are not Jain, because they
+# use yeast-leavened bread or sprouted pulses (ADR-0012 rule 2). Vegetarian or
+# vegan: the diet comes from the ingredients (data/recipes, ADR-0008 rules 2 and 3).
+#
+# Recipe ids are published: never change or reuse one. Prep and cook time count
+# hands-on work only; waiting such as soaking, sprouting and resting is not
+# counted (ADR-0003 rule 10). Steps never state an amount.
+
+[[recipe]]
+id = "01a240e7-19da-7e7a-8ddc-635937b95f53"
+name = "Raw Banana Pav Bhaji"
+serves = 4
+prep_minutes = 20
+cook_minutes = 40
+cuisine = "street-food"
+courses = ["mains", "snacks-starters"]
+moods = ["spicy", "comforting", "hearty"]
+weather = ["rainy-day-cosy", "cosy-night-in"]
+also_known_as = ["kacha kela pav bhaji", "no onion no garlic pav bhaji"]
+pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd3-7853-8804-0034c2b6a9f7", "01a188e4-2cf8-7c0a-8505-3c257a0d73d6"]  # Cucumber Raita, Boondi Raita, Jaljeera
+ingredients = [
+  { id = "raw-banana", amount = 2, unit = "medium" },
+  { id = "cauliflower", amount = 250, unit = "g" },
+  { id = "peas", amount = 0.5, unit = "cup" },
+  { id = "water", amount = 120, unit = "ml" },
+  { id = "bell-pepper", amount = 1, unit = "large" },
+  { id = "tomato", amount = 4, unit = "medium" },
+  { id = "butter", amount = 60, unit = "g" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "kashmiri-chilli-powder", amount = 2, unit = "tsp" },
+  { id = "pav-bhaji-masala", amount = 2, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "pav", amount = 8, unit = "piece" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 4, unit = "tbsp" },
+]
+steps = [
+  "Peel the raw bananas, cut them into 3 cm chunks and break the cauliflower into small florets.",
+  "Put the raw banana, cauliflower and peas in a pan of plenty of boiling water and cook for 12 to 15 minutes, until a knife slides easily through the raw banana.",
+  "Drain the vegetables and mash them roughly with a masher.",
+  "Finely chop the bell pepper and the tomatoes.",
+  "Melt half the butter in a wide, heavy pan over medium heat. Add the asafoetida, then the bell pepper, and cook for 4 minutes, until it softens.",
+  "Add the tomatoes, kashmiri chilli powder, pav bhaji masala and turmeric and cook for 6 to 8 minutes, mashing as you go, until the tomatoes break down and the butter shows at the edges.",
+  "Add the mashed vegetables and the salt, loosen with the water and cook for 10 minutes, mashing and stirring, until thick and glossy.",
+  "Split the pav and toast them cut side down on a hot griddle with the rest of the butter for 1 minute, until golden and crisp.",
+  "Squeeze the lemon over the bhaji and scatter over the chopped coriander leaves. Taste and add more salt if needed, and serve hot with the pav.",
+]
+
+[[recipe]]
+id = "01a240e7-19e1-7b0b-9b82-e46ce3c38549"
+name = "Sattvic Misal Pav"
+serves = 4
+prep_minutes = 20
+cook_minutes = 40
+plan_ahead = { wait_minutes = 1200, note = "soak and sprout the moth beans" }
+cuisine = "west-indian"
+courses = ["breakfast", "mains"]
+moods = ["spicy", "tangy", "hearty"]
+weather = ["rainy-day-cosy", "warming"]
+also_known_as = ["satvik misal", "no onion no garlic misal"]
+pairs_with = ["01a18bae-8f44-7c2a-a430-1b91b02ba245", "01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c2a-7329-8454-367648dbe421"]  # Kokum Sharbat, Cucumber Raita, Nimbu Pani
+ingredients = [
+  { id = "moth-beans", amount = 1, unit = "cup" },
+  { id = "water", amount = 1, unit = "l" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "dried-coconut", amount = 3, unit = "tbsp" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "curry-leaves", amount = 10, unit = "leaf" },
+  { id = "kashmiri-chilli-powder", amount = 2, unit = "tsp" },
+  { id = "goda-masala", amount = 2, unit = "tsp" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "pav", amount = 8, unit = "piece" },
+  { id = "sev", amount = 1, unit = "cup" },
+]
+steps = [
+  "Rinse the moth beans, cover them with plenty of water and soak for 8 hours.",
+  "Drain the moth beans, tie them loosely in a damp cloth and leave them in a warm spot for 12 hours, until short sprouts appear.",
+  "Put the sprouted moth beans in a pan with half the water, the turmeric and a little of the salt and simmer for 12 to 15 minutes, until tender but still whole.",
+  "Toast the dried coconut in a dry pan over medium-low heat for 3 minutes, until golden, then grind it with the tomatoes to a smooth paste.",
+  "Heat the oil in a deep pan over medium heat. Add the mustard seeds and let them pop for 20 seconds, then add the asafoetida and curry leaves.",
+  "Add the ground paste, the kashmiri chilli powder and the goda masala and cook for 6 to 8 minutes, until the masala darkens and the oil rises to the top.",
+  "Add the moth beans with their cooking liquid, the rest of the water and the rest of the salt, and simmer for 10 minutes, until the gravy is thin and fiery with a red layer floating on top.",
+  "Chop the coriander leaves and cut the lemon into wedges.",
+  "Toast the pav on a hot griddle for 1 minute, until warm and lightly crisp.",
+  "Ladle the misal into bowls and top with the sev and coriander leaves. Taste and add more salt if needed, and serve with the lemon wedges and pav.",
+]
+
+[[recipe]]
+id = "01a240e7-19e3-7c4c-bfa4-4765e12d9db6"
+name = "Raw Banana Dabeli"
+serves = 4
+prep_minutes = 25
+cook_minutes = 30
+cuisine = "street-food"
+courses = ["snacks-starters"]
+moods = ["sweet-sour", "spicy", "crispy"]
+also_known_as = ["no onion no garlic dabeli"]
+pairs_with = ["01a188e4-2cf8-7c0a-8505-3c257a0d73d6", "01a15175-3c2a-7329-8454-367648dbe421"]  # Jaljeera, Nimbu Pani
+ingredients = [
+  { id = "raw-banana", amount = 2, unit = "large" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "coriander-seeds", amount = 2, unit = "tsp" },
+  { id = "fennel-seeds", amount = 1, unit = "tsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "dried-red-chillies", amount = 3, unit = "piece" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "tamarind-chutney", amount = 6, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "peanuts", amount = 3, unit = "tbsp" },
+  { id = "pomegranate", amount = 4, unit = "tbsp" },
+  { id = "pav", amount = 8, unit = "piece" },
+  { id = "sev", amount = 1, unit = "cup" },
+  { id = "butter", amount = 30, unit = "g" },
+]
+steps = [
+  "Boil the raw bananas whole in their skins in the water for 15 minutes, until a knife slides in easily.",
+  "Peel the raw bananas while still warm and mash them smoothly.",
+  "Dry-roast the coriander seeds, fennel seeds, cumin seeds, dried red chillies and cinnamon in a small pan for 2 minutes, until fragrant, then grind them to a fine powder.",
+  "Heat the oil in a pan over medium heat. Add the asafoetida, the ground spices and half the tamarind chutney and stir for 1 minute, until bubbling.",
+  "Add the mashed raw banana, salt and sugar and cook for 4 to 5 minutes, stirring, until the filling is thick and leaves the pan.",
+  "Chop the coriander leaves.",
+  "Spread the filling on a plate and scatter the peanuts, pomegranate and coriander leaves over it.",
+  "Slit each pav on one side without cutting through, spread the inside with the rest of the tamarind chutney and stuff it with the filling.",
+  "Roll the open edges in the sev so it sticks to the filling.",
+  "Toast the stuffed pav in the butter on a hot griddle for 1 minute a side, until crisp. Taste and add more salt if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19e4-78cd-bef8-6aee9ad2bfd0"
+name = "Raw Banana Vada Pav"
+serves = 4
+prep_minutes = 25
+cook_minutes = 35
+cuisine = "street-food"
+courses = ["snacks-starters"]
+moods = ["spicy", "crispy", "comforting"]
+weather = ["rainy-day-cosy"]
+also_known_as = ["kacha kela vada pav", "no onion no garlic vada pav"]
+pairs_with = ["01a18bae-8f44-7c2a-a430-1b91b02ba245", "01a188e4-2cf8-7c0a-8505-3c257a0d73d6"]  # Kokum Sharbat, Jaljeera
+ingredients = [
+  { id = "raw-banana", amount = 3, unit = "medium" },
+  { id = "water", amount = 180, unit = "ml" },
+  { id = "green-chillies", amount = 6, unit = "piece" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "oil", amount = 500, unit = "ml" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "curry-leaves", amount = 8, unit = "leaf" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "gram-flour", amount = 1, unit = "cup" },
+  { id = "rice-flour", amount = 1, unit = "tbsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "baking-soda", amount = 1, unit = "pinch" },
+  { id = "dried-coconut", amount = 3, unit = "tbsp" },
+  { id = "pav", amount = 8, unit = "piece" },
+]
+steps = [
+  "Boil the raw bananas whole in their skins in plenty of water for 15 minutes, until a knife slides in easily.",
+  "Peel and coarsely mash the raw bananas, and finely chop half the green chillies and all the coriander leaves.",
+  "Heat a little of the oil in a pan over medium heat. Add the mustard seeds and let them pop for 20 seconds, then add the asafoetida, curry leaves, chopped green chillies and turmeric.",
+  "Add the mashed raw banana and salt and stir for 2 minutes, until well mixed and dry. Take off the heat, squeeze in the lemon and stir in the coriander leaves.",
+  "Shape the filling into balls about 4 cm across and flatten them slightly.",
+  "Whisk the gram flour, rice flour, most of the red chilli powder, the baking soda and a little salt adding the water a little at a time, to make a thick batter that coats a spoon.",
+  "Heat the rest of the oil in a deep pan to 180°C. Dip each ball in the batter and fry a few at a time for 3 to 4 minutes, until golden and crisp.",
+  "Fry the rest of the green chillies in the hot oil for 30 seconds, until blistered.",
+  "Toast the dried coconut with the rest of the red chilli powder in a dry pan for 2 minutes, until golden, to make a dry chutney.",
+  "Slit the pav, sprinkle in the dry chutney and tuck a hot vada inside each one. Taste and add more salt if needed, and serve with the blistered green chillies.",
+]
+
+[[recipe]]
+id = "01a240e7-19f3-7ed8-9289-136f959cd8fe"
+name = "Ricotta Tomato Toast"
+serves = 2
+prep_minutes = 15
+cook_minutes = 5
+cuisine = "italian"
+courses = ["breakfast"]
+moods = ["fresh-herby", "creamy", "light"]
+weather = ["just-pleasant"]
+also_known_as = ["ricotta and cherry tomato toast"]
+pairs_with = ["01a18c22-48d6-73e1-ad5e-9405ad8e716c", "01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4"]  # Iced Lemon Tea, Caprese Salad
+ingredients = [
+  { id = "cherry-tomatoes", amount = 150, unit = "g" },
+  { id = "salt", to_taste = true },
+  { id = "balsamic-vinegar", amount = 1, unit = "tsp" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "ricotta", amount = 120, unit = "g" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "sourdough", amount = 2, unit = "slice" },
+  { id = "basil", amount = 6, unit = "leaf" },
+  { id = "chilli-flakes", amount = 1, unit = "pinch" },
+]
+steps = [
+  "Halve the cherry tomatoes and toss them with a little of the salt, the balsamic vinegar and half the olive oil.",
+  "Leave the cherry tomatoes for 10 minutes so their juices run.",
+  "Finely grate the zest of the lemon.",
+  "Beat the ricotta with the lemon zest, a little of the salt and the black pepper until smooth.",
+  "Brush the sourdough with the rest of the olive oil and toast it in a hot griddle pan for 2 minutes a side, until charred in stripes.",
+  "Spread the ricotta thickly over the warm sourdough and spoon the cherry tomatoes and their juices on top.",
+  "Tear over the basil and sprinkle with the chilli flakes. Taste and add more salt if needed, and serve straight away.",
+]
