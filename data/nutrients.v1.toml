@@ -3581,6 +3581,18 @@ fibre_g = 1.3
 sugar_g = 0.1
 
 [[nutrients]]
+id = "rice-cooked"
+variant_of = "rice"
+fdc_id = 168878  # Rice, white, long-grain, regular, enriched, cooked
+state = "cooked"
+kcal = 130
+protein_g = 2.7
+carbs_g = 28.2
+fat_g = 0.3
+fibre_g = 0.4
+sugar_g = 0.1
+
+[[nutrients]]
 id = "rice-flour"
 fdc_id = 169714  # Rice flour, white, unenriched
 state = "dry"

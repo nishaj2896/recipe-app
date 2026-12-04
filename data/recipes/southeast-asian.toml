@@ -17,7 +17,7 @@ courses = ["mains", "rice-breads"]
 moods = ["spicy", "savoury", "sweet"]
 pairs_with = ["01a18c12-05c1-7817-a7a0-c3bcf90f7c81", "01a18c12-05cc-7f07-8dd1-2c174ad6bd82"]  # Chicken Satay (Malaysian), Gado-Gado
 ingredients = [
-  { id = "rice", amount = 2, unit = "cup" },
+  { id = "rice", amount = 2, unit = "cup", nutrients = "rice-cooked" },
   { id = "chicken", amount = 200, unit = "g" },
   { id = "shallot", amount = 3, unit = "piece" },
   { id = "garlic", amount = 2, unit = "clove" },
