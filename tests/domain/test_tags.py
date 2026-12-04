@@ -218,10 +218,14 @@ FLAGGED = parse_catalog(
 )
 
 
-def _recipe(*ingredient_ids: str) -> Recipe:
+def _recipe(*ingredient_ids: str, plan_ahead: str | None = None) -> Recipe:
+    fields: dict[str, object] = {}
+    if plan_ahead is not None:
+        fields["plan_ahead"] = {"wait_minutes": 480, "note": plan_ahead}
     table = recipe_table(
         ingredients=[{"id": i, "amount": 1, "unit": "cup"} for i in ingredient_ids],
         steps=[f"Cook the {i}." for i in ingredient_ids],
+        **fields,
     )
     return parse_recipe_book([("a.toml", table.encode())], FLAGGED).recipes[0]
 
@@ -238,6 +242,17 @@ def test_recipe_is_jain_when_every_ingredient_is() -> None:
 
 def test_one_non_jain_ingredient_makes_it_not_jain() -> None:
     assert _recipe("potato", "onion").jain is False
+
+
+@pytest.mark.parametrize(
+    "note", ["soak and ferment overnight", "ferment the batter", "soak and sprout"]
+)
+def test_a_fermenting_or_sprouting_wait_makes_it_not_jain(note: str) -> None:
+    assert _recipe("potato", "paneer", plan_ahead=note).jain is False
+
+
+def test_a_soaking_wait_keeps_it_jain() -> None:
+    assert _recipe("potato", "paneer", plan_ahead="soak overnight").jain is True
 
 
 def test_an_egg_recipe_is_never_jain() -> None:

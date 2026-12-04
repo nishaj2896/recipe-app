@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from recipe_app.domain.book import RecipeBook
 from recipe_app.domain.catalog import Diet, IngredientCatalog, IngredientClass
 from recipe_app.domain.names import name_problem
 from recipe_app.domain.recipe import Recipe
@@ -59,3 +60,15 @@ def test_every_recipe_in_the_jain_file_is_jain(seed: tuple[Recipe, ...]) -> None
 
     assert ids
     assert not_jain == []
+
+
+def test_no_jain_recipe_sprouts_its_pulses(seed_book: RecipeBook) -> None:
+    """Sprouted pulses are not Jain (ADR-0012 rule 2), even when a step sprouts them."""
+    sprouting = [
+        recipe.name
+        for recipe in seed_book.recipes
+        if recipe.jain
+        and any("sprout" in step.lower() for step in seed_book.content[recipe.id].steps)
+    ]
+
+    assert sprouting == []
