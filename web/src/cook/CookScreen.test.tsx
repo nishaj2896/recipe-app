@@ -206,8 +206,8 @@ test("a time in a step starts a timer, which rings when it ends", async () => {
   expect(screen.queryByRole("button", { name: /^Start \d/ })).not.toBeInTheDocument();
 
   await user.click(screen.getByRole("button", { name: "Next" }));
-  await user.click(screen.getByRole("button", { name: "Start 10 min" }));
-  expect(screen.getByRole("button", { name: "10 min timer on" })).toBeDisabled();
+  await user.click(screen.getByRole("button", { name: "Start 10 m" }));
+  expect(screen.getByRole("button", { name: "10 m timer on" })).toBeDisabled();
   const timers = screen.getByRole("list", { name: "Timers" });
   expect(timers).toHaveTextContent(`${matar.name} · step 2 · `);
   expect(timers).toHaveTextContent(/(10:00|9:59)/);
@@ -222,7 +222,7 @@ test("a time in a step starts a timer, which rings when it ends", async () => {
 
   await user.click(screen.getByRole("button", { name: "Dismiss" }));
   expect(screen.queryByRole("list", { name: "Timers" })).not.toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "Start 10 min" })).toBeEnabled();
+  expect(screen.getByRole("button", { name: "Start 10 m" })).toBeEnabled();
   Reflect.deleteProperty(navigator, "vibrate");
 });
 
@@ -230,7 +230,7 @@ test("a running timer can be stopped", async () => {
   const user = openAt(`/cook/${matar.id}`);
   await user.click(await screen.findByRole("button", { name: "Start" }));
   await user.click(screen.getByRole("button", { name: "Next" }));
-  await user.click(screen.getByRole("button", { name: "Start 10 min" }));
+  await user.click(screen.getByRole("button", { name: "Start 10 m" }));
   await user.click(
     screen.getByRole("button", { name: `Stop the ${matar.name} · step 2 timer` }),
   );
@@ -316,7 +316,7 @@ test("a rung timer says its name, then beeps again until dismissed", async () =>
   const user = openAt(`/cook/${matar.id}`);
   await user.click(await screen.findByRole("button", { name: "Start" }));
   await user.click(screen.getByRole("button", { name: "Next" }));
-  await user.click(screen.getByRole("button", { name: "Start 10 min" }));
+  await user.click(screen.getByRole("button", { name: "Start 10 m" }));
   // The tap speaks a silent, empty line, so iOS lets the name be said later.
   expect(said).toEqual([""]);
 
@@ -353,7 +353,7 @@ test("timers from another recipe show in the strip too", async () => {
       id: "other:3:0",
       recipeId: "other",
       step: 3,
-      label: "20 min",
+      label: "20 m",
       name: "Dal tadka · dal",
     },
     20 * 60,

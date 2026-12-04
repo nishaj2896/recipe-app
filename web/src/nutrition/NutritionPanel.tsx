@@ -15,10 +15,11 @@ import {
 
 /**
  * Nutrition on the recipe screen (ADR-0020 rule 8, amended 4 Dec 2026): one
- * line, "Per serving · 26 g protein · 6.5 g fibre · 420 kcal", that opens a
- * sheet with protein and fibre as % of reference intake, calories, carbs,
- * fat, sugar and the badges. The note sits behind the sheet's (i) as "About
- * these numbers", and the sheet always says the numbers are estimates. The
+ * line, "Per Serving · est." over "26 g protein · 6.5 g fibre · 420 kcal",
+ * that opens a sheet with protein and fibre as % of reference intake,
+ * calories, carbs, fat, sugar and the badges. The note sits behind the
+ * sheet's "About these numbers" toggle, and the sheet always says the
+ * numbers are estimates. The
  * servings stepper doesn't change these numbers.
  */
 export function NutritionPanel({ nutrition }: { nutrition: Nutrition }) {
@@ -81,13 +82,11 @@ export function NutritionPanel({ nutrition }: { nutrition: Nutrition }) {
           >
             <span aria-hidden="true">ⓘ</span> About these numbers
           </button>
-          {about && (
-            <ul id="about-numbers" className={styles.about}>
-              {ABOUT_NUMBERS.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-          )}
+          <ul id="about-numbers" className={styles.about} hidden={!about}>
+            {ABOUT_NUMBERS.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
           <dl className={styles.big}>
             <div>
               <dt>Protein</dt>

@@ -6,7 +6,7 @@ export function formatWait(minutes: number): string {
   const parts: string[] = [];
   if (days > 0) parts.push(`${String(days)} ${days === 1 ? "day" : "days"}`);
   if (hours > 0) parts.push(`${String(hours)} h`);
-  // Minutes only matter under a day: "1 day 20 min" is false precision.
-  if (rest > 0 && days === 0) parts.push(`${String(rest)} min`);
+  // Minutes only matter under a day: "1 day 20 m" is false precision.
+  if (rest > 0 && days === 0) parts.push(`${String(rest)} m`);
   return parts.join(" ");
 }

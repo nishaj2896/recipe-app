@@ -24,7 +24,7 @@ test("food rules and mood picks reach the API, deal only matching recipes and ar
 
   await openMood(page);
   await page.getByRole("button", { name: "Mains" }).click();
-  await page.getByRole("radio", { name: "1 hr", exact: true }).check();
+  await page.getByRole("radio", { name: "1 h", exact: true }).check();
   const [response] = await Promise.all([
     page.waitForResponse(isSearch),
     page.getByRole("button", { name: "Deal my cards · 2 picked" }).click(),
@@ -48,9 +48,7 @@ test("food rules and mood picks reach the API, deal only matching recipes and ar
   await expect(
     page.getByRole("link", { name: "Your food rules: Veg · No tree nuts" }),
   ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "Your picks: Mains · 1 hr" }),
-  ).toBeVisible();
+  await expect(page.getByRole("link", { name: "Your picks: Mains · 1 h" })).toBeVisible();
 
   // The next deck, after a reload, starts with the same rules and picks.
   const [again] = await Promise.all([page.waitForResponse(isSearch), page.reload()]);

@@ -177,10 +177,10 @@ export function RecipeDetail({
       <Name id="recipe-name" className={styles.name}>
         {detail.name}
       </Name>
-      <p
-        className={styles.times}
-        aria-label={`${String(detail.total_minutes)} minutes in all: ${String(detail.prep_minutes)} prep, ${String(detail.cook_minutes)} cooking. ${DIETS[detail.diet]}.`}
-      >
+      <p className={styles.times}>
+        <span className={styles.visuallyHidden}>
+          {`${String(detail.total_minutes)} minutes in all: ${String(detail.prep_minutes)} prep, ${String(detail.cook_minutes)} cooking. ${DIETS[detail.diet]}.`}
+        </span>
         <span aria-hidden="true">
           <span className={styles.clock}>◷</span>{" "}
           <strong>{detail.total_minutes} m</strong>

@@ -22,9 +22,9 @@ export const CARD_BADGES: readonly Badge[] = ["high-protein", "high-fibre"];
 export const REFERENCE_INTAKE_G = { protein: 50, fibre: 30 } as const;
 
 /**
- * "About these numbers", behind the (i) on the nutrition sheet (ADR-0009
- * rule 10, amending recipe-app ADR-0020 rule 8: the note moves off the
- * page, one tap away, and says more).
+ * "About these numbers", behind the (i) on the nutrition sheet (recipe-app
+ * ADR-0020 rule 8, amended 4 Dec 2026: the note moves off the page, one tap
+ * away, and says more).
  */
 export const ABOUT_NUMBERS: readonly string[] = [
   "Estimated from the recipe's main ingredients (USDA data).",

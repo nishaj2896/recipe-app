@@ -492,7 +492,7 @@ test("the food rules and mood picks are sent, and the chips name them", async ()
   ).toHaveAttribute("href", "/food-rules");
   expect(
     screen.getByRole("link", {
-      name: "Your picks: Snacks · 30 min · Spicy, Tangy · Rainy-day cosy",
+      name: "Your picks: Snacks · 30 m · Spicy, Tangy · Rainy-day cosy",
     }),
   ).toHaveAttribute("href", "/mood");
 });
@@ -543,7 +543,7 @@ test("a short first deck offers more: first without moods, then without courses"
   });
   // The chip says what this deck dealt; the saved picks stay as they were.
   expect(
-    screen.getByRole("link", { name: "Your picks: Mains · 15 min" }),
+    screen.getByRole("link", { name: "Your picks: Mains · 15 m" }),
   ).toBeInTheDocument();
   expect(useDevice.getState().mood.moods).toEqual(["spicy"]);
 
