@@ -592,6 +592,27 @@ test("the food rules are never widened: a time limit alone sends you to the pick
   expect(screen.queryByRole("button", { name: /Try/ })).not.toBeInTheDocument();
 });
 
+test("when a badge food rule leaves nothing to cook, the deck names it and links to the food rules", async () => {
+  useDevice.setState({
+    highProteinOnly: true,
+    mood: { courses: [], time: "15", moods: [], weather: [] },
+  });
+  await openDeck(() => ({ results: [], next_cursor: null, ignored_ingredients: [] }));
+
+  // The rule, not the pantry or the picks, is the likely reason.
+  expect(
+    screen.getByText("No recipe matches with High protein only."),
+  ).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Change food rules" })).toHaveAttribute(
+    "href",
+    "/food-rules",
+  );
+  expect(screen.queryByText(/Add a few more ingredients/)).not.toBeInTheDocument();
+  expect(
+    screen.queryByRole("link", { name: "Change your picks" }),
+  ).not.toBeInTheDocument();
+});
+
 test("a save is kept even if the user leaves before the card has flown off", async () => {
   const { user } = await openDeck();
 

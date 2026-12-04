@@ -312,6 +312,14 @@ export function DeckScreen() {
     (id) => names.get(id),
   );
   const picks = moodSummary(mood);
+  const badgeRule =
+    highProteinOnly && highFibreOnly
+      ? "High protein and High fibre only"
+      : highProteinOnly
+        ? "High protein only"
+        : highFibreOnly
+          ? "High fibre only"
+          : null;
   const weatherBadge =
     mood.weather.length === 1 && mood.weather[0]
       ? WEATHER_PICKS[mood.weather[0]]
@@ -577,7 +585,16 @@ export function DeckScreen() {
           ) : dealt.length === 0 && deckIndex === 0 ? (
             <div className={styles.empty}>
               <h2 className={styles.emptyTitle}>Nothing to cook yet</h2>
-              {wider ? (
+              {badgeRule ? (
+                // Few recipes earn a "High" badge, so the rule is the likelier
+                // reason than the pantry or the picks.
+                <>
+                  <p className={styles.muted}>No recipe matches with {badgeRule}.</p>
+                  <Link to="/food-rules" className={styles.primary}>
+                    Change food rules
+                  </Link>
+                </>
+              ) : wider ? (
                 <>
                   <p className={styles.muted}>
                     No recipe matches this pantry with these picks.
