@@ -102,7 +102,7 @@ cuisine = "korean"
 courses = ["mains", "sides"]
 moods = ["spicy", "savoury", "comforting"]
 also_known_as = ["korean braised tofu", "soy braised tofu"]
-pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b8-7ce9-be22-d87e34acc693", "01a23c28-3e9c-7a90-ae15-f1d392ec132e"]  # Kongnamul Muchim, Doenjang Jjigae, Smashed Cucumber Salad
+pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b8-7ce9-be22-d87e34acc693", "01a18c12-05a7-7b68-9f25-51ce04f8a789"]  # Kongnamul Muchim, Doenjang Jjigae, Kimchi Fried Rice
 ingredients = [
   { id = "tofu", amount = 450, unit = "g" },
   { id = "garlic", amount = 3, unit = "clove" },
@@ -136,7 +136,7 @@ cuisine = "southeast-asian"
 courses = ["snacks-starters"]
 moods = ["smoky", "savoury", "sweet-sour"]
 also_known_as = ["sate tempe", "tempeh skewers with peanut sauce"]
-pairs_with = ["01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a23c28-3e9c-7a90-ae15-f1d392ec132e"]  # Coconut Rice, Smashed Cucumber Salad
+pairs_with = ["01a18c12-05bc-7ee2-a97d-f619d0729c98", "01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a23c28-3e9c-7a90-ae15-f1d392ec132e"]  # Nasi Goreng, Coconut Rice, Smashed Cucumber Salad
 ingredients = [
   { id = "water", amount = 4, unit = "tbsp" },
   { id = "tempeh", amount = 400, unit = "g" },
@@ -237,7 +237,7 @@ id = "01a24098-bc2f-7152-aa3e-ff186750e360"
 name = "Meen Pollichathu"
 serves = 4
 prep_minutes = 30
-cook_minutes = 40
+cook_minutes = 50
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "tangy", "savoury"]
@@ -251,7 +251,7 @@ ingredients = [
   { id = "lemon", amount = 1, unit = "medium" },
   { id = "salt", amount = 1.5, unit = "tsp" },
   { id = "water", amount = 2, unit = "tbsp" },
-  { id = "shallot", amount = 150, unit = "g" },
+  { id = "shallot", amount = 6, unit = "piece" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "coconut-oil", amount = 3, unit = "tbsp" },
@@ -273,7 +273,7 @@ steps = [
   "Pass the banana leaves over a gas flame for a few seconds each, so they fold without tearing.",
   "Spread some masala on each of the banana leaves, lay a pomfret on top and cover with more masala.",
   "Fold the leaves over the fish into snug parcels and tie each one with kitchen string.",
-  "Cook the parcels in a dry heavy pan over medium-low heat for 8 minutes on each side, until the leaves are charred and the flesh flakes at the thickest part.",
+  "Cook the parcels in a dry heavy pan over medium-low heat, in batches if needed, for 8 minutes on each side, until the leaves are charred and the flesh flakes at the thickest part.",
   "Open one parcel, taste the masala and add more salt if needed. Serve hot in the leaves.",
 ]
 
@@ -353,7 +353,8 @@ steps = [
   "Stir in the rest of the ginger-garlic paste and green chillies and fry for 1 minute, until the raw smell goes.",
   "Add the turmeric, kashmiri chilli powder and coriander powder and stir for 30 seconds, until fragrant.",
   "Add the tomato and the rest of the salt and cook for 8 minutes, until thick and the oil separates.",
-  "Take the pan off the heat and stir in the hung curd a spoonful at a time, so it doesn't split. Stir in the water and bring back to a simmer.",
+  "Take the pan off the heat and stir in the hung curd a spoonful at a time, until smooth, so it doesn't split.",
+  "Stir in the water and bring back to a simmer over medium heat.",
   "Lower in the koftas, cover and simmer for 15 minutes without stirring, until they are firm and cooked through and the gravy has thickened. Shake the pan gently instead of stirring.",
   "Crumble in the dried fenugreek leaves and the rest of the garam masala and simmer for 1 minute, until fragrant.",
   "Taste and add more salt if needed. Scatter over the rest of the coriander leaves and serve hot.",
