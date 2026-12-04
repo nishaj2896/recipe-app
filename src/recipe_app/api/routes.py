@@ -108,6 +108,8 @@ async def search_recipes(request: SearchRequest, service: Service) -> SearchResp
             courses=frozenset(request.courses),
             moods=frozenset(request.moods),
             weather=frozenset(request.weather),
+            high_protein=request.high_protein,
+            high_fibre=request.high_fibre,
         )
     )
     return presenters.search_response(result)

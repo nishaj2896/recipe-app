@@ -97,6 +97,8 @@ export function DeckScreen() {
   const jain = useDevice((state) => state.jain);
   const avoidAllergens = useDevice((state) => state.avoidAllergens);
   const avoidIngredients = useDevice((state) => state.avoidIngredients);
+  const highProteinOnly = useDevice((state) => state.highProteinOnly);
+  const highFibreOnly = useDevice((state) => state.highFibreOnly);
   const swipeHintSeen = useDevice((state) => state.swipeHintSeen);
   const {
     saveRecipe,
@@ -305,10 +307,19 @@ export function DeckScreen() {
     wider !== null && firstPage !== undefined && firstPage.results.length < SHORT_DECK;
 
   const names = new Map((ingredients.data ?? []).map((item) => [item.id, item.name]));
-  const rules = foodRulesSummary({ diet, jain, avoidAllergens, avoidIngredients }, (id) =>
-    names.get(id),
+  const rules = foodRulesSummary(
+    { diet, jain, avoidAllergens, avoidIngredients, highProteinOnly, highFibreOnly },
+    (id) => names.get(id),
   );
   const picks = moodSummary(mood);
+  const badgeRule =
+    highProteinOnly && highFibreOnly
+      ? "High protein and High fibre only"
+      : highProteinOnly
+        ? "High protein only"
+        : highFibreOnly
+          ? "High fibre only"
+          : null;
   const weatherBadge =
     mood.weather.length === 1 && mood.weather[0]
       ? WEATHER_PICKS[mood.weather[0]]
@@ -574,7 +585,16 @@ export function DeckScreen() {
           ) : dealt.length === 0 && deckIndex === 0 ? (
             <div className={styles.empty}>
               <h2 className={styles.emptyTitle}>Nothing to cook yet</h2>
-              {wider ? (
+              {badgeRule ? (
+                // Few recipes earn a "High" badge, so the rule is the likelier
+                // reason than the pantry or the picks.
+                <>
+                  <p className={styles.muted}>No recipe matches with {badgeRule}.</p>
+                  <Link to="/food-rules" className={styles.primary}>
+                    Change food rules
+                  </Link>
+                </>
+              ) : wider ? (
                 <>
                   <p className={styles.muted}>
                     No recipe matches this pantry with these picks.

@@ -1069,6 +1069,18 @@
             "type": "array",
             "uniqueItems": true
           },
+          "high_fibre": {
+            "default": false,
+            "description": "Only recipes with the \"high-fibre\" badge (ADR-0020 rule 7).",
+            "title": "High Fibre",
+            "type": "boolean"
+          },
+          "high_protein": {
+            "default": false,
+            "description": "Only recipes with the \"high-protein\" badge (ADR-0020 rule 7).",
+            "title": "High Protein",
+            "type": "boolean"
+          },
           "ingredient_ids": {
             "items": {
               "maxLength": 64,

@@ -48,6 +48,8 @@ class SearchQuery:
     courses: frozenset[Course] = field(default_factory=frozenset)
     moods: frozenset[Mood] = field(default_factory=frozenset)
     weather: frozenset[Weather] = field(default_factory=frozenset)
+    high_protein: bool = False
+    high_fibre: bool = False
 
     def __post_init__(self) -> None:
         # Here, not in build_deck, so a bad limit fails before any I/O.
@@ -110,6 +112,8 @@ class RecipeService:
                 courses=query.courses,
                 moods=query.moods,
                 weather=query.weather,
+                high_protein=query.high_protein,
+                high_fibre=query.high_fibre,
             ),
         )
         # The cursor first: it is the cheapest check and the likeliest to fail.
@@ -143,6 +147,8 @@ class RecipeService:
             courses=query.courses,
             moods=query.moods,
             weather=query.weather,
+            high_protein=query.high_protein,
+            high_fibre=query.high_fibre,
         )
 
         # One more than a deck per tier: the extra one says whether a next deck exists.

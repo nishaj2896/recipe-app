@@ -697,6 +697,13 @@ def _filters(filters: SearchFilters) -> list[ColumnElement[bool]]:
         conditions.append(_overlaps(recipes.c.courses, "courses", filters.courses))
     if filters.moods:
         conditions.append(_overlaps(recipes.c.moods, "moods", filters.moods))
+    for on, badge in (
+        (filters.high_protein, Badge.HIGH_PROTEIN),
+        (filters.high_fibre, Badge.HIGH_FIBRE),
+    ):
+        if on:
+            wanted = bindparam(f"badge_{badge.name.lower()}", badge.value, type_=Text)
+            conditions.append(wanted == any_(recipes.c.nutrition_badges))
     return conditions
 
 

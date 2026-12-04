@@ -660,6 +660,18 @@ export interface components {
        * @default []
        */
       hidden_recipe_ids: string[];
+      /**
+       * High Fibre
+       * @description Only recipes with the "high-fibre" badge (ADR-0020 rule 7).
+       * @default false
+       */
+      high_fibre: boolean;
+      /**
+       * High Protein
+       * @description Only recipes with the "high-protein" badge (ADR-0020 rule 7).
+       * @default false
+       */
+      high_protein: boolean;
       /** Ingredient Ids */
       ingredient_ids: string[];
       /**

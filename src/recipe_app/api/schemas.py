@@ -127,6 +127,16 @@ class SearchRequest(BaseModel):
         ),
         AfterValidator(_unique),
     ] = []
+    high_protein: bool = Field(
+        False,
+        strict=True,
+        description='Only recipes with the "high-protein" badge (ADR-0020 rule 7).',
+    )
+    high_fibre: bool = Field(
+        False,
+        strict=True,
+        description='Only recipes with the "high-fibre" badge (ADR-0020 rule 7).',
+    )
 
     @field_validator("min_total_minutes")
     @classmethod

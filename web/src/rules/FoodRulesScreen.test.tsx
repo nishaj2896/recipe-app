@@ -144,7 +144,7 @@ test("from the profile, the saved rules show and Back keeps them as they were", 
   ).toBeInTheDocument();
 });
 
-test("Show calories is on by default and saves only with Save", async () => {
+test("Show calories and the badge rules save only with Save", async () => {
   useDevice.setState({ foodRulesSeen: true });
   window.history.pushState({}, "", "/food-rules");
   const user = userEvent.setup();
@@ -155,7 +155,12 @@ test("Show calories is on by default and saves only with Save", async () => {
   await user.click(toggle);
   expect(useDevice.getState().showCalories).toBe(true);
 
+  await user.click(screen.getByRole("checkbox", { name: /^High protein only/ }));
   await user.click(screen.getByRole("button", { name: "Save" }));
 
-  expect(useDevice.getState().showCalories).toBe(false);
+  expect(useDevice.getState()).toMatchObject({
+    showCalories: false,
+    highProteinOnly: true,
+    highFibreOnly: false,
+  });
 });

@@ -2,7 +2,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 
 import { api } from "../api/client";
 import { MAX_HIDDEN, useDevice } from "../store/device";
-import type { SearchRequest } from "./searchRequest";
+import type { FullSearchRequest, SearchRequest } from "./searchRequest";
 
 /** Cursor problems the API answers with 422: the deck starts over. */
 const CURSOR_PROBLEMS = new Set(["/problems/cursor-expired", "/problems/invalid-cursor"]);
@@ -55,11 +55,12 @@ export function useDeck(search: SearchRequest | null, round: number) {
     queryFn: async ({ pageParam }) => {
       if (!search) throw new SearchError(false);
       const { data, error, response } = await api.POST("/api/v1/recipes/search", {
+        // The badge filters are left out when off; the API defaults them to false.
         body: {
           ...search,
           hidden_recipe_ids: useDevice.getState().hidden.slice(-MAX_HIDDEN),
           cursor: pageParam,
-        },
+        } as FullSearchRequest,
       });
       if (data) return data;
       if (response.status === 503) {
