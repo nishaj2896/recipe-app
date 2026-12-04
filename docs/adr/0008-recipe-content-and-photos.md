@@ -64,8 +64,9 @@ image = { file = "01a15175-3c02-76b4-b315-57189e41c2d0.webp", sha256 = "9f2c…"
 
   - **Written amounts sit on the grid.** Rule 4 checks that every written amount equals its own displayed value, so the screen at the written servings shows exactly what the file says. Half a `piece` or `can` is not allowed; a half belongs to the produce units, or the recipe uses grams.
   - **Scaled amounts round to the nearest grid value, never below one grid step**: ¼ tsp, 5 g, 5 ml, ½ medium, 1 clove. The floor is intentional: 1 clove at serves 4 stays 1 clove at serves 1, because a recipe never needs none of an ingredient it lists.
-  - **The display keeps the written unit, with one switch each way for metric:** 1,000 g or more shows in kg and 1,000 ml or more in l (600 g × 3 shows "1.8 kg", 250 ml × 6 shows "1.5 l"). Spoons, cups and countable units never convert.
+  - **The display keeps the written unit, with one switch each way for metric:** 1,000 g or more shows in kg and 1,000 ml or more in l (600 g × 3 shows "1.8 kg", 250 ml × 6 shows "1.5 litres"). Spoons, cups and countable units never convert.
   - The domain table holds each unit's singular and plural forms; the screen shows the plural for amounts above 1.
+  - *Amended 4 Dec 2026:* the screen spells the litre out ("1 litre", "1.5 litres", "0.5 litres"), because "1 l" reads as "11". A spelt-out unit is singular only at exactly 1. The data files still write `l`.
 
   Adding a unit is a domain change with its forms and grid, never a free-text value. There is no `inch`: ginger and similar are weighed in `g`, so "1 inch" is never an amount. How an ingredient is cut or cooked belongs in the steps, not the unit.
 - `steps` is 2 to 20 plain sentences of at most 400 characters each, in cooking order. The file does not number them; the screen does. Steps never repeat an ingredient's amount ("add the water", not "add 2 cups of water"), because the steps don't scale. Times, temperatures and sizes are fine ("10 minutes", "180 °C", "2 cm cubes"); sizes are written in cm only.
