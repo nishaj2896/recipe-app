@@ -2420,7 +2420,7 @@ ingredients = [
 steps = [
   "Rinse the dried white peas and soak them overnight in plenty of water.",
   "Drain the dried white peas and simmer them in most of the water with a little of the salt for 35 to 40 minutes, until soft but holding their shape.",
-  "Ladle some of the hot cooking liquid over the soya chunks and leave for 10 minutes, until soft.",
+  "Pour plenty of boiling water over the soya chunks and leave for 10 minutes, until soft.",
   "Squeeze the soya chunks dry and chop them roughly.",
   "Peel and dice the potato, finely chop the onion, tomato and green chillies, and grate the ginger.",
   "Heat the mustard oil in a heavy pan over medium-high heat until it just smokes. Add the bay leaf and cumin seeds and fry for 30 seconds, until fragrant.",
@@ -2444,7 +2444,7 @@ also_known_as = ["hyderabadi soya dalcha", "soya chunks dalcha"]
 pairs_with = ["01a18b54-81cc-797d-9841-68d1b732760a", "01a188ea-3cb8-7efa-b715-9dacb5dc0100"]  # Ghee Rice, Beans Poriyal
 ingredients = [
   { id = "chana-dal", amount = 150, unit = "g" },
-  { id = "water", amount = 1.5, unit = "l" },
+  { id = "water", amount = 1.25, unit = "l" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "soya-chunks", amount = 100, unit = "g" },
   { id = "bottle-gourd", amount = 200, unit = "g" },
@@ -2467,7 +2467,7 @@ ingredients = [
 steps = [
   "Rinse the chana dal and soak it in plenty of water for 30 minutes, then drain.",
   "Simmer the dal in most of the water with the turmeric for 35 minutes, until soft, then mash it lightly.",
-  "Ladle some of the hot dal water over the soya chunks and leave for 10 minutes, until soft.",
+  "Pour plenty of boiling water over the soya chunks and leave for 10 minutes, until soft.",
   "Squeeze the soya chunks dry and chop them roughly.",
   "Peel and cube the bottle gourd.",
   "Soak the tamarind in a little of the rest of the water for 10 minutes, then squeeze out the juice and discard the pulp.",
@@ -2604,7 +2604,7 @@ courses = ["breakfast"]
 moods = ["sweet", "creamy", "fresh-herby"]
 weather = ["cool-down", "sticky-sluggish"]
 also_known_as = ["yogurt berry parfait", "hung curd parfait"]
-pairs_with = ["01a15175-3c27-73b4-819d-e09422b77b02", "01a18c22-48d6-73e1-ad5e-9405ad8e716c"]  # Masala Chai, Iced Lemon Tea
+pairs_with = ["01a18bae-8f4d-7d22-8881-78f6ecd7afee", "01a18c22-48d6-73e1-ad5e-9405ad8e716c"]  # Cold Coffee, Iced Lemon Tea
 ingredients = [
   { id = "rolled-oats", amount = 20, unit = "g" },
   { id = "pumpkin-seeds", amount = 1, unit = "tbsp" },
@@ -2676,7 +2676,7 @@ cuisine = "southeast-asian"
 courses = ["sides"]
 moods = ["sweet", "spicy", "crispy"]
 also_known_as = ["orek tempe", "sweet soy tempeh"]
-pairs_with = ["01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a24098-bc2c-7dd8-88ed-4a4ad89a9015"]  # Coconut Rice, Smashed Cucumber Salad, Tempeh Satay
+pairs_with = ["01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c12-05bc-7ee2-a97d-f619d0729c98"]  # Coconut Rice, Smashed Cucumber Salad, Nasi Goreng
 ingredients = [
   { id = "tempeh", amount = 300, unit = "g" },
   { id = "shallot", amount = 4, unit = "piece" },
@@ -2727,12 +2727,12 @@ ingredients = [
 ]
 steps = [
   "Wrap the tofu in kitchen paper and press it under a heavy board for 20 minutes.",
-  "Bring the water to the boil with the salt.",
+  "Bring the water to the boil.",
   "Blanch the spinach for 30 seconds, until bright green.",
   "Cool the spinach in cold water, squeeze it dry and cut it into short lengths.",
   "Cut the carrot into fine matchsticks and blanch them in the same water for 1 minute, until just tender, then drain and cool.",
   "Toast the sesame seeds in a dry pan for 2 minutes, until golden and popping, then grind them to a rough paste in a mortar.",
-  "Crumble the tofu into the mortar with the miso, soy sauce and sugar, and grind to a smooth, creamy dressing.",
+  "Crumble the tofu into the mortar with the miso, soy sauce, sugar and salt, and grind to a smooth, creamy dressing.",
   "Fold the spinach and carrot through the dressing.",
   "Taste and add a few drops more soy sauce if needed. Serve cool.",
 ]
@@ -3760,7 +3760,7 @@ ingredients = [
   { id = "barramundi", amount = 600, unit = "g" },
   { id = "lemongrass", amount = 2, unit = "piece" },
   { id = "makrut-lime-leaves", amount = 4, unit = "piece" },
-  { id = "water", amount = 1, unit = "l" },
+  { id = "water", amount = 2, unit = "tbsp" },
   { id = "garlic", amount = 6, unit = "clove" },
   { id = "green-chillies", amount = 4, unit = "piece" },
   { id = "coriander-leaves", amount = 15, unit = "g" },
@@ -3772,9 +3772,9 @@ steps = [
   "Clean the barramundi, cut three deep slashes on each side and pat dry.",
   "Bruise the lemongrass with the back of a knife and stuff it into the fish with the makrut lime leaves.",
   "Set the fish on a heatproof plate that fits in your steamer.",
-  "Bring the water to the boil in the steamer, then steam the fish for 12 to 15 minutes, until the flesh flakes at the thickest part.",
+  "Bring plenty of water to the boil in the steamer, then steam the fish for 12 to 15 minutes, until the flesh flakes at the thickest part.",
   "Meanwhile, pound the garlic, green chillies and coriander stems to a rough paste, keeping the coriander leaves for the end.",
-  "Stir in the lime juice, fish sauce, palm sugar and a splash of the hot steaming water until the palm sugar dissolves.",
+  "Stir in the lime juice, fish sauce, palm sugar and the water until the palm sugar dissolves.",
   "Pour the sauce over the fish as soon as it comes out of the steamer.",
   "Taste the sauce and add a little more lime juice or fish sauce if needed. Scatter over the coriander leaves and serve hot.",
 ]
@@ -3863,7 +3863,7 @@ cuisine = "mexican-latin"
 courses = ["mains"]
 moods = ["creamy", "tangy", "comforting"]
 also_known_as = ["moqueca de peixe", "brazilian fish stew"]
-pairs_with = ["01a18c16-b1da-75e9-9ce3-dc405ae494ae", "01a15175-3c25-7f40-bf4a-9042230e50c8"]  # Mexican Rice, Guacamole
+pairs_with = ["01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a23b82-9859-718c-8515-8fccbd9b683c"]  # Coconut Rice, Pao de Queijo
 ingredients = [
   { id = "cod", amount = 600, unit = "g" },
   { id = "lime", amount = 1, unit = "medium" },
