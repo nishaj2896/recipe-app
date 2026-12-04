@@ -439,3 +439,23 @@ def test_check_names_each_photo_served_wrong(photos: ModuleType) -> None:
         "https://h/d.webp: cache-control 'max-age=60'",
     ]
     assert len(pauses) == 4  # spaced out under the rate limit
+
+
+def test_check_retries_a_network_error_once(photos: ModuleType) -> None:
+    good = (200, {"Content-Type": "image/webp", "Cache-Control": "immutable"}, b"")
+    calls: dict[str, int] = {}
+
+    def head(url: str) -> Any:
+        calls[url] = calls.get(url, 0) + 1
+        if url == "https://h/blip.webp" and calls[url] == 1:
+            raise photos.PhotoError(f"{url}: timed out")
+        if url == "https://h/down.webp":
+            raise photos.PhotoError(f"{url}: name not resolved")
+        return good
+
+    problems = photos.check(
+        ["https://h/blip.webp", "https://h/down.webp"], head, lambda: None
+    )
+
+    assert problems == ["https://h/down.webp: name not resolved"]
+    assert calls == {"https://h/blip.webp": 2, "https://h/down.webp": 2}

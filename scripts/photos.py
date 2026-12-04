@@ -467,7 +467,16 @@ def check(
     """One line per URL the host serves wrongly; empty when all are fine."""
     problems = []
     for url in urls:
-        status, headers, _ = head(url)
+        try:
+            status, headers, _ = head(url)
+        except PhotoError:
+            pause()  # one retry: a network blip is not a missing photo
+            try:
+                status, headers, _ = head(url)
+            except PhotoError as error:
+                problems.append(str(error))
+                pause()
+                continue
         lower = {k.lower(): v for k, v in headers.items()}
         if status != 200:
             problems.append(f"{url}: status {status}")
