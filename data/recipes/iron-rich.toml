@@ -1,0 +1,1526 @@
+# Iron-rich dishes: each serving has at least 4.2 mg of iron (30% of the 14 mg
+# reference intake) and at least 1 mg per 100 kcal, counted from USDA SR Legacy
+# iron values for the same ingredients the nutrition badges use (ADR-0020). The
+# app does not track or show iron yet (data/recipes, ADR-0008 rules 2 and 3).
+#
+# Recipe ids are published: never change or reuse one. Prep and cook time count
+# hands-on work only; waiting such as soaking, fermenting, marinating, resting,
+# chilling or freezing is left out (ADR-0003 rule 10). Steps never state an
+# amount; the screen scales the ingredient amounts and the steps don't.
+
+[[recipe]]
+id = "01a2413c-eb9f-71cc-8af7-92fc0d71ae52"
+name = "Gongura Pappu"
+serves = 4
+prep_minutes = 20
+cook_minutes = 35
+cuisine = "south-indian"
+courses = ["mains"]
+moods = ["tangy", "spicy", "comforting"]
+weather = ["rainy-day-cosy"]
+also_known_as = ["gongura dal", "pulla gongura pappu"]
+pairs_with = ["01a18bb3-7956-7430-9253-1e115ae45157", "01a18b54-81cc-797d-9841-68d1b732760a", "01a18bb3-7954-763c-a83a-726c712c5422"]  # Bendakaya Fry, Ghee Rice, Dondakaya Fry
+ingredients = [
+  { id = "toor-dal", amount = 1, unit = "cup" },
+  { id = "water", amount = 750, unit = "ml" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "gongura", amount = 2.5, unit = "bunch" },
+  { id = "green-chillies", amount = 4, unit = "piece" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 5, unit = "clove" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 1, unit = "tsp" },
+  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
+  { id = "dried-red-chillies", amount = 2, unit = "piece" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+]
+steps = [
+  "Rinse the toor dal in several changes of water until the water runs almost clear.",
+  "Pressure-cook the toor dal with most of the water and the turmeric for 4 to 5 whistles, about 15 minutes, until it is completely soft.",
+  "Strip the gongura leaves off their stems, wash them well and chop them roughly. Slit the green chillies, slice the onion and slice the garlic.",
+  "Put the gongura, green chillies and onion in a pan with the rest of the water and cook over medium heat for 8 to 10 minutes, until the leaves collapse into a soft, dark mush.",
+  "Whisk the toor dal smooth, then stir in the gongura and the salt. Simmer for 5 minutes, until it is thick but still pours from a spoon.",
+  "Heat the oil in a small pan over medium heat, add the mustard seeds and let them pop for 30 seconds, until they stop crackling.",
+  "Add the cumin seeds, garlic, dried red chillies, curry leaves and asafoetida and fry for 1 minute, until the garlic turns golden.",
+  "Pour the tempering over the dal and stir it through.",
+  "Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-eba0-7263-981a-c0c5f7182d9c"
+name = "Bassaru"
+serves = 4
+prep_minutes = 25
+cook_minutes = 35
+cuisine = "south-indian"
+courses = ["mains"]
+moods = ["spicy", "tangy", "comforting"]
+weather = ["rainy-day-cosy", "under-the-weather"]
+also_known_as = ["soppu bassaru", "basaru"]
+pairs_with = ["01a188e6-a874-7436-afac-bc19d73fa001", "01a18b54-81cc-797d-9841-68d1b732760a", "01a188ea-3cb8-7efa-b715-9dacb5dc0100"]  # Ragi Mudde, Ghee Rice, Beans Poriyal
+ingredients = [
+  { id = "toor-dal", amount = 0.75, unit = "cup" },
+  { id = "spinach", amount = 1, unit = "bunch" },
+  { id = "amaranth-leaves", amount = 200, unit = "g" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "water", amount = 1, unit = "l" },
+  { id = "coriander-seeds", amount = 1, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "dried-red-chillies", amount = 4, unit = "piece" },
+  { id = "coconut", amount = 0.25, unit = "cup" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "tamarind", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 1, unit = "tsp" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+]
+steps = [
+  "Rinse the toor dal until the water runs almost clear.",
+  "Wash the spinach and amaranth leaves well and chop them roughly with their tender stems. Chop the tomato and the onion.",
+  "Pressure-cook the toor dal with the spinach, amaranth leaves, tomato, turmeric and most of the water for 3 whistles, about 12 minutes, until the dal is soft.",
+  "Dry-roast the coriander seeds, cumin seeds, black pepper and dried red chillies in a pan over low heat for 2 minutes, until fragrant.",
+  "Grind the roasted spices with the coconut, onion, garlic, tamarind and a splash of the rest of the water to a smooth paste.",
+  "Mash the dal and greens lightly, stir in the paste, the rest of the water and the salt, and simmer for 8 to 10 minutes, until the raw smell is gone and it thickens slightly.",
+  "Heat the oil in a small pan over medium heat, add the mustard seeds and curry leaves and fry for 30 seconds, until the seeds pop.",
+  "Pour the tempering over the bassaru and stir it in.",
+  "Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-eba1-78d8-8f8d-519fa9af91ab"
+name = "Soppu Ragi Rotti"
+serves = 3
+prep_minutes = 25
+cook_minutes = 30
+cuisine = "south-indian"
+courses = ["breakfast", "rice-breads"]
+moods = ["savoury", "hearty", "fresh-herby"]
+also_known_as = ["ragi rotti with greens", "soppina ragi rotti"]
+pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a18b54-81e0-7187-98c3-ce9d815f6f0f", "01a18b54-81de-7c22-a0d5-0f614ac75269"]  # Coconut Chutney, Peanut Chutney, Tomato Chutney
+ingredients = [
+  { id = "spinach", amount = 1, unit = "bunch" },
+  { id = "fenugreek-leaves", amount = 1, unit = "cup" },
+  { id = "dill", amount = 0.5, unit = "cup" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "finger-millet-flour", amount = 1.5, unit = "cup" },
+  { id = "coconut", amount = 2, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "water", amount = 150, unit = "ml" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+]
+steps = [
+  "Wash the spinach, fenugreek leaves and dill, then chop them finely with the onion and green chillies.",
+  "Mix the finger millet flour with the chopped greens, onion, green chillies, coconut, cumin seeds and salt.",
+  "Add the water a little at a time and knead to a soft dough that holds together without cracking.",
+  "Divide the dough into balls about 5 cm across and keep them covered.",
+  "Brush a cold tawa with a little of the oil and pat one ball straight onto it with wet fingers into a thin round about 15 cm across. Poke 3 or 4 holes in it.",
+  "Cook over medium heat for 3 to 4 minutes, drizzling a little oil into the holes and round the edge, until the underside is spotted brown.",
+  "Flip and cook for 2 minutes more, until crisp at the edges. Cool the tawa under running water before patting the next rotti.",
+  "Taste the first rotti and add more salt to the dough if needed, then cook the rest the same way, 5 to 6 minutes each, until crisp at the edges. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-eba2-78b1-8dca-afbeffa3bc53"
+name = "Keerai Quinoa Upma"
+serves = 3
+prep_minutes = 15
+cook_minutes = 25
+cuisine = "south-indian"
+courses = ["breakfast"]
+moods = ["savoury", "light", "comforting"]
+also_known_as = ["spinach quinoa upma", "palak quinoa upma"]
+pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a18b54-81fb-7b02-a01b-8336a10cf2c5"]  # Coconut Chutney, Filter Coffee
+ingredients = [
+  { id = "quinoa", amount = 1, unit = "cup" },
+  { id = "spinach", amount = 1, unit = "bunch" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "ginger", amount = 10, unit = "g" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 1, unit = "tsp" },
+  { id = "urad-dal", amount = 1, unit = "tbsp" },
+  { id = "chana-dal", amount = 1, unit = "tbsp" },
+  { id = "peanuts", amount = 2, unit = "tbsp" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "water", amount = 500, unit = "ml" },
+  { id = "salt", to_taste = true },
+  { id = "lemon", amount = 1, unit = "medium" },
+]
+steps = [
+  "Rinse the quinoa in a sieve under running water for 1 minute, rubbing it with your fingers, until the water stops foaming.",
+  "Wash the spinach and chop it finely. Finely chop the onion, green chillies and ginger.",
+  "Heat the oil in a wide pan over medium heat, add the mustard seeds and let them pop for 30 seconds, until they stop crackling.",
+  "Add the urad dal, chana dal, peanuts and curry leaves and fry for 1 to 2 minutes, until the dals turn golden.",
+  "Add the onion, green chillies and ginger and cook for 4 minutes, until the onion is soft.",
+  "Add the spinach and cook for 2 minutes, until it wilts.",
+  "Add the quinoa, water and salt and bring to the boil. Cover and simmer on low heat for 15 minutes, until the water is absorbed and the grains show little white tails.",
+  "Leave it covered off the heat for 5 minutes, then fluff it with a fork.",
+  "Squeeze over the lemon. Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-eba3-7c5f-b394-58314c1d8996"
+name = "Cherupayar Cheera Curry"
+serves = 4
+prep_minutes = 20
+cook_minutes = 35
+plan_ahead = { wait_minutes = 300, note = "soak the mung beans" }
+cuisine = "south-indian"
+courses = ["mains"]
+moods = ["comforting", "creamy", "savoury"]
+weather = ["rainy-day-cosy"]
+also_known_as = ["green gram and amaranth curry", "cherupayar curry with cheera"]
+pairs_with = ["01a188e6-a85e-7a81-95c3-da336c547c81", "01a188e6-a859-75ba-bfec-282fbe3f42b8", "01a188ea-3cb6-7424-9dce-c1297ddd5716"]  # Puttu, Appam, Thoran (Cabbage)
+ingredients = [
+  { id = "mung-beans", amount = 1, unit = "cup" },
+  { id = "water", amount = 600, unit = "ml" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "amaranth-leaves", amount = 250, unit = "g" },
+  { id = "shallot", amount = 4, unit = "piece" },
+  { id = "coconut", amount = 0.5, unit = "cup" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "salt", to_taste = true },
+  { id = "coconut-oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 1, unit = "tsp" },
+  { id = "dried-red-chillies", amount = 2, unit = "piece" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+]
+steps = [
+  "Rinse the mung beans and soak them in plenty of water for 5 hours.",
+  "Drain the mung beans and pressure-cook them with most of the water and the turmeric for 3 whistles, about 12 minutes, until soft but still whole.",
+  "Wash the amaranth leaves well and chop them with their tender stems. Slice the shallots.",
+  "Grind the coconut with the cumin seeds, garlic, green chillies and the rest of the water to a smooth paste.",
+  "Stir the amaranth leaves into the mung beans and simmer for 5 minutes, until they wilt.",
+  "Stir in the coconut paste and the salt and simmer for 5 minutes, until the curry thickens and the raw coconut smell is gone.",
+  "Heat the coconut oil in a small pan over medium heat, add the mustard seeds and let them pop for 30 seconds, until they stop crackling.",
+  "Add the shallots, dried red chillies and curry leaves and fry for 3 to 4 minutes, until the shallots are deep golden.",
+  "Pour the tempering over the curry and stir it in. Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-eba4-7b09-8250-26a462ff3176"
+name = "Lal Mathachi Bhaji"
+serves = 3
+prep_minutes = 20
+cook_minutes = 20
+cuisine = "west-indian"
+courses = ["sides"]
+moods = ["savoury", "fresh-herby", "light"]
+also_known_as = ["red amaranth bhaji", "lal math bhaji"]
+pairs_with = ["01a18b58-52f8-7dc1-aa5b-d45b61ab1754", "01a18b5a-d32d-7abf-acf8-0c6a378df2fa", "01a18b58-52fa-742f-b1e2-58aca6a96e01"]  # Varan Bhaat, Bajra Rotla, Masale Bhaat
+ingredients = [
+  { id = "moong-dal", amount = 3, unit = "tbsp" },
+  { id = "water", amount = 60, unit = "ml" },
+  { id = "amaranth-leaves", amount = 600, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "coconut", amount = 3, unit = "tbsp" },
+]
+steps = [
+  "Rinse the moong dal and soak it in plenty of water for 20 minutes.",
+  "Wash the amaranth leaves in several changes of water to get rid of any grit, then chop them finely with their tender stems. Chop the onion, garlic and green chillies.",
+  "Heat the oil in a wide pan over medium heat, add the mustard seeds and let them pop for 30 seconds, until they stop crackling.",
+  "Add the garlic and green chillies and fry for 1 minute, until the garlic turns golden.",
+  "Add the onion and cook for 4 minutes, until soft.",
+  "Drain the moong dal, add it with the turmeric and cook for 2 minutes, until the dal is coated.",
+  "Add the amaranth leaves, the water and the salt, cover and cook on low heat for 8 to 10 minutes, stirring now and then, until the leaves are soft and the dal is tender.",
+  "Uncover and cook for 2 minutes, until any liquid has dried up.",
+  "Stir in the coconut. Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-eba5-7354-b5f9-c4d6b18790e1"
+name = "Aluchi Patal Bhaji"
+serves = 3
+prep_minutes = 30
+cook_minutes = 35
+plan_ahead = { wait_minutes = 120, note = "soak the chana dal and peanuts" }
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["tangy", "sweet-sour", "comforting"]
+weather = ["rainy-day-cosy"]
+also_known_as = ["alu chi patal bhaji", "colocasia leaf bhaji", "aluchi bhaji"]
+pairs_with = ["01a18b58-52f8-7dc1-aa5b-d45b61ab1754", "01a18b58-52fa-742f-b1e2-58aca6a96e01", "01a18b5a-d32d-7abf-acf8-0c6a378df2fa"]  # Varan Bhaat, Masale Bhaat, Bajra Rotla
+ingredients = [
+  { id = "chana-dal", amount = 0.333, unit = "cup" },
+  { id = "peanuts", amount = 0.25, unit = "cup" },
+  { id = "water", amount = 750, unit = "ml" },
+  { id = "colocasia-leaves", amount = 24, unit = "piece" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "green-chillies", amount = 3, unit = "piece" },
+  { id = "tamarind", amount = 1, unit = "tbsp" },
+  { id = "gram-flour", amount = 2, unit = "tbsp" },
+  { id = "jaggery", amount = 1, unit = "tbsp" },
+  { id = "goda-masala", amount = 1, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 1, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+]
+steps = [
+  "Rinse the chana dal and peanuts and soak them in plenty of water for 2 hours.",
+  "Wash the colocasia leaves, cut out the thick central ribs and chop the leaves and tender stalks finely.",
+  "Slice the garlic and slit the green chillies.",
+  "Drain the chana dal and peanuts and pressure-cook them with the colocasia leaves, the tamarind and most of the water for 3 whistles, about 12 minutes, until the leaves melt and the dal is soft.",
+  "Whisk the gram flour with the rest of the water to a smooth slurry.",
+  "Stir the slurry, jaggery, goda masala, red chilli powder, turmeric and salt into the pot and simmer for 8 to 10 minutes, stirring often, until it thickens to a pourable stew.",
+  "Heat the oil in a small pan over medium heat, add the mustard seeds and let them pop for 30 seconds, until they stop crackling.",
+  "Add the garlic, green chillies and asafoetida and fry for 1 minute, until the garlic turns golden.",
+  "Pour the tempering over the bhaji and stir it in.",
+  "Taste and add more salt or jaggery if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-eba6-7836-9552-d7497fca1273"
+name = "Moth ki Dal"
+serves = 4
+prep_minutes = 15
+cook_minutes = 35
+plan_ahead = { wait_minutes = 480, note = "soak the moth beans overnight" }
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["spicy", "hearty", "comforting"]
+weather = ["warming"]
+also_known_as = ["rajasthani moth dal", "moth dal"]
+pairs_with = ["01a18b5a-d343-7c1d-a464-f1e946eea2e3", "01a18b5a-d33f-7442-990c-2210c905c9ea", "01a15175-3c10-76ca-bf43-23fffb096acd"]  # Bajre ki Roti, Ker Sangri, Jeera Rice
+ingredients = [
+  { id = "moth-beans", amount = 1, unit = "cup" },
+  { id = "water", amount = 750, unit = "ml" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "ginger", amount = 10, unit = "g" },
+  { id = "ghee", amount = 1, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Rinse the moth beans and soak them overnight in plenty of water.",
+  "Drain the moth beans and pressure-cook them with the water and the turmeric for 4 whistles, about 15 minutes, until soft.",
+  "Chop the tomatoes and green chillies and grate the ginger.",
+  "Heat the ghee in a heavy pan over medium heat, add the cumin seeds and asafoetida and let them sizzle for 20 seconds, until the seeds darken a shade.",
+  "Add the ginger and green chillies and cook for 1 minute, until fragrant.",
+  "Add the tomatoes, red chilli powder and coriander powder and cook for 5 to 6 minutes, until the tomatoes break down and the ghee shows at the edges.",
+  "Add the moth beans with their cooking water and the salt and simmer for 10 minutes, mashing a few beans against the pan, until the dal turns creamy.",
+  "Stir in the garam masala and chopped coriander leaves. Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-eba7-7310-abdb-a1ae82c80249"
+name = "Chavli Usal"
+serves = 4
+prep_minutes = 20
+cook_minutes = 35
+plan_ahead = { wait_minutes = 480, note = "soak the black-eyed peas overnight" }
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["spicy", "hearty", "savoury"]
+weather = ["rainy-day-cosy"]
+also_known_as = ["chawli usal", "black-eyed pea usal"]
+pairs_with = ["01a18b58-52fa-742f-b1e2-58aca6a96e01", "01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a18bae-8f44-7c2a-a430-1b91b02ba245"]  # Masale Bhaat, Phulka, Kokum Sharbat
+ingredients = [
+  { id = "black-eyed-peas", amount = 1.5, unit = "cup" },
+  { id = "water", amount = 600, unit = "ml" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "coconut", amount = 0.25, unit = "cup" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "ginger", amount = 5, unit = "g" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 1, unit = "tsp" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "goda-masala", amount = 2, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "jaggery", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Rinse the black-eyed peas and soak them overnight in plenty of water.",
+  "Drain the black-eyed peas and pressure-cook them with most of the water for 2 whistles, about 8 minutes, until tender but still whole.",
+  "Finely chop the onion and the tomato.",
+  "Dry-roast the coconut in a pan over medium-low heat for 3 to 4 minutes, until golden, then grind it with the garlic, ginger and the rest of the water to a paste.",
+  "Heat the oil in a heavy pan over medium heat, add the mustard seeds and curry leaves and fry for 30 seconds, until the seeds pop.",
+  "Add the onion and cook for 5 minutes, until golden.",
+  "Add the coconut paste, goda masala, red chilli powder and turmeric and cook for 3 minutes, until the oil shows at the edges.",
+  "Add the tomato and cook for 3 minutes, until soft.",
+  "Add the black-eyed peas with their cooking water, the jaggery and the salt, and simmer for 10 minutes, until the gravy is thick.",
+  "Stir in the chopped coriander leaves. Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-eba8-7b86-9883-ff6a24657ea3"
+name = "Hariyali Khichdi"
+serves = 4
+prep_minutes = 15
+cook_minutes = 30
+cuisine = "west-indian"
+courses = ["rice-breads", "mains"]
+moods = ["comforting", "savoury", "fresh-herby"]
+weather = ["under-the-weather", "cosy-night-in"]
+also_known_as = ["green khichdi", "palak methi khichdi"]
+pairs_with = ["01a18b5a-d324-72d0-9af6-abcbed788f48", "01a18b6c-22f9-7a57-91ea-b67fd75e931c", "01a18b5a-d322-74c9-9313-79da8e1c1998"]  # Gujarati Kadhi, Masala Chaas, Ringan no Olo
+ingredients = [
+  { id = "moong-dal", amount = 0.75, unit = "cup" },
+  { id = "rice", amount = 0.5, unit = "cup" },
+  { id = "spinach", amount = 1, unit = "bunch" },
+  { id = "fenugreek-leaves", amount = 1, unit = "cup" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "ginger", amount = 10, unit = "g" },
+  { id = "ghee", amount = 1, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "peas", amount = 0.5, unit = "cup" },
+  { id = "water", amount = 1, unit = "l" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Rinse the moong dal and rice together until the water runs clear, then soak them in plenty of water for 20 minutes.",
+  "Wash the spinach and fenugreek leaves and chop them finely. Chop the green chillies and grate the ginger.",
+  "Heat the ghee in a pressure cooker over medium heat, add the cumin seeds and asafoetida and let them sizzle for 20 seconds, until the seeds darken a shade.",
+  "Add the green chillies, ginger and turmeric and cook for 30 seconds, until fragrant.",
+  "Add the spinach and fenugreek leaves and cook for 3 minutes, until they collapse.",
+  "Drain the moong dal and rice and add them with the peas, water and salt.",
+  "Pressure-cook for 3 whistles, about 12 minutes, until the dal and rice are soft and porridge-like. Let the pressure drop on its own.",
+  "Stir well. Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-eba9-706a-8e1a-0b866cbed8f5"
+name = "Sprouted Moth Chaat"
+serves = 3
+prep_minutes = 20
+cook_minutes = 10
+plan_ahead = { wait_minutes = 1920, note = "soak overnight and sprout for a day" }
+cuisine = "street-food"
+courses = ["snacks-starters"]
+moods = ["tangy", "spicy", "fresh-herby"]
+weather = ["sticky-sluggish", "breezy-evening"]
+also_known_as = ["matki chaat", "moth sprout chaat"]
+pairs_with = ["01a18b6c-22f9-7a57-91ea-b67fd75e931c", "01a15175-3c2a-7329-8454-367648dbe421"]  # Masala Chaas, Nimbu Pani
+ingredients = [
+  { id = "moth-beans", amount = 0.75, unit = "cup" },
+  { id = "water", amount = 1, unit = "l" },
+  { id = "salt", to_taste = true },
+  { id = "peanuts", amount = 2, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "raw-mango", amount = 0.5, unit = "small" },
+  { id = "green-chillies", amount = 1, unit = "piece" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "mint", amount = 1, unit = "tbsp" },
+  { id = "chaat-masala", amount = 1, unit = "tsp" },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "black-salt", amount = 0.25, unit = "tsp" },
+  { id = "lemon", amount = 1, unit = "medium" },
+]
+steps = [
+  "Rinse the moth beans and soak them overnight in plenty of water.",
+  "Drain them, cover the bowl with a damp cloth and leave them in a warm spot for 24 hours, rinsing once, until short sprouts show.",
+  "Boil the sprouted moth beans in the water, salted, for 5 minutes, until just tender but still with a bite, then drain and cool.",
+  "Dry-roast the peanuts in a pan over medium heat for 4 to 5 minutes, until the skins blister, then rub off the skins.",
+  "Finely chop the onion, tomato, raw mango, green chilli, coriander leaves and mint.",
+  "Toss the sprouts with the peanuts, chopped vegetables and herbs, chaat masala, cumin powder, black salt and a little salt.",
+  "Squeeze over the lemon. Taste and add more salt or chaat masala if needed. Serve at once.",
+]
+
+[[recipe]]
+id = "01a2413c-ebaa-76e3-860e-52fb6b531131"
+name = "Chana Saag"
+serves = 4
+prep_minutes = 20
+cook_minutes = 40
+plan_ahead = { wait_minutes = 480, note = "soak the chickpeas overnight" }
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["hearty", "savoury", "comforting"]
+weather = ["warming", "cosy-night-in"]
+also_known_as = ["chole saag", "chickpeas with spinach"]
+pairs_with = ["01a15175-3c10-76ca-bf43-23fffb096acd", "01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a188e4-2cd3-7853-8804-0034c2b6a9f7"]  # Jeera Rice, Phulka, Boondi Raita
+ingredients = [
+  { id = "chickpeas", amount = 1, unit = "cup" },
+  { id = "water", amount = 700, unit = "ml" },
+  { id = "spinach", amount = 2, unit = "bunch" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "bay-leaves", amount = 1, unit = "piece" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "chole-masala", amount = 1, unit = "tsp" },
+  { id = "lemon", amount = 1, unit = "medium" },
+]
+steps = [
+  "Rinse the chickpeas and soak them overnight in plenty of water.",
+  "Drain the chickpeas and pressure-cook them with the water for 5 to 6 whistles, about 20 minutes, until they crush easily between two fingers. Keep the cooking water.",
+  "Wash the spinach and chop it finely. Finely chop the onion, tomatoes and green chillies.",
+  "Heat the oil in a heavy pan over medium heat, add the cumin seeds and bay leaf and let them sizzle for 20 seconds, until the seeds darken a shade.",
+  "Add the onion and green chillies and cook for 7 to 8 minutes, until deep golden.",
+  "Add the ginger garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the tomatoes, turmeric, coriander powder and red chilli powder and cook for 6 minutes, until the masala is thick and the oil separates.",
+  "Add the spinach and cook for 5 minutes, stirring, until it collapses into the masala.",
+  "Add the chickpeas with their cooking water, the salt and the chole masala and simmer for 10 minutes, until the gravy clings to the chickpeas.",
+  "Squeeze in the lemon. Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebab-74bd-8c84-bdf524657263"
+name = "Palak Paratha"
+serves = 3
+prep_minutes = 30
+cook_minutes = 25
+cuisine = "north-indian"
+courses = ["rice-breads", "breakfast"]
+moods = ["savoury", "hearty", "comforting"]
+also_known_as = ["spinach paratha"]
+pairs_with = ["01a188e4-2cd3-7853-8804-0034c2b6a9f7", "01a15175-3c07-7f8f-85c3-388e5af7e04a", "01a18814-ee9b-761b-81bc-3166d38759d3"]  # Boondi Raita, Dal Tadka, Shalgam ki Sabzi
+ingredients = [
+  { id = "spinach", amount = 1, unit = "bunch" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "ginger", amount = 10, unit = "g" },
+  { id = "whole-wheat-flour", amount = 2, unit = "cup" },
+  { id = "carom-seeds", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "water", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Blanch the spinach in plenty of boiling water for 1 minute, until bright green, then drain it and cool it in cold water.",
+  "Squeeze the spinach lightly and blend it with the green chillies and ginger to a smooth puree.",
+  "Mix the whole-wheat flour with the carom seeds, salt and a little of the oil, then add the spinach puree and knead for 5 minutes to a soft dough, adding the water only if it is needed.",
+  "Cover the dough and rest it for 20 minutes.",
+  "Divide the dough into balls about 5 cm across. Roll each into a 12 cm round, smear it with a little oil, fold it in half and in half again, and roll it out into a thin triangle.",
+  "Cook a paratha on a hot tawa over medium-high heat for 1 minute per side, until pale spots show.",
+  "Brush it with a little oil and cook for 30 seconds more on each side, pressing with a spatula, until golden and puffed in places.",
+  "Taste the first paratha and add more salt to the dough if needed, then cook the rest the same way, about 3 minutes each, until golden. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebac-743a-967a-04200cfe3df4"
+name = "Palak Shorba"
+serves = 3
+prep_minutes = 15
+cook_minutes = 25
+cuisine = "north-indian"
+courses = ["soups"]
+moods = ["light", "comforting", "fresh-herby"]
+weather = ["under-the-weather", "grey-gloomy", "warming"]
+also_known_as = ["spinach shorba", "palak ka shorba"]
+pairs_with = ["01a188ac-05ab-7173-ac6b-80a0e9101563", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Missi Roti, Kachumber Salad
+ingredients = [
+  { id = "moong-dal", amount = 2, unit = "tbsp" },
+  { id = "spinach", amount = 1.5, unit = "bunch" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "ginger", amount = 5, unit = "g" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "ghee", amount = 2, unit = "tsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "water", amount = 750, unit = "ml" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "lemon", amount = 1, unit = "medium" },
+]
+steps = [
+  "Rinse the moong dal until the water runs clear.",
+  "Wash the spinach and chop it roughly. Chop the onion, garlic, ginger and tomato.",
+  "Heat the ghee in a deep pan over medium heat, add the cumin seeds and let them sizzle for 20 seconds, until they darken a shade.",
+  "Add the onion, garlic and ginger and cook for 4 minutes, until soft.",
+  "Add the tomato, moong dal and water and simmer for 15 minutes, until the dal is soft.",
+  "Add the spinach and cook for 2 minutes, until it wilts and turns bright green.",
+  "Cool for 5 minutes, then blend until smooth.",
+  "Return the shorba to the pan with the black pepper and salt and heat for 2 minutes, until it steams.",
+  "Squeeze in the lemon. Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebad-758f-a5c6-c525c613a1a2"
+name = "Palak Soya"
+serves = 4
+prep_minutes = 20
+cook_minutes = 30
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["savoury", "hearty", "creamy"]
+weather = ["cosy-night-in"]
+also_known_as = ["soya chunks in spinach gravy", "soya palak"]
+pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c10-76ca-bf43-23fffb096acd", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Phulka, Jeera Rice, Laccha Onion
+ingredients = [
+  { id = "soya-chunks", amount = 1.5, unit = "cup" },
+  { id = "water", amount = 120, unit = "ml" },
+  { id = "salt", to_taste = true },
+  { id = "spinach", amount = 2, unit = "bunch" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "bay-leaves", amount = 1, unit = "piece" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "curd", amount = 0.25, unit = "cup" },
+  { id = "dried-fenugreek-leaves", amount = 1, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Soak the soya chunks in plenty of boiling salted water for 10 minutes, until soft. Squeeze them dry.",
+  "Blanch the spinach in plenty of boiling water for 1 minute, until bright green, then blend it to a coarse puree.",
+  "Finely chop the onion, tomatoes and green chillies.",
+  "Heat the oil in a heavy pan over medium heat, add the cumin seeds and bay leaf and let them sizzle for 20 seconds, until the seeds darken a shade.",
+  "Add the onion and green chillies and cook for 6 to 8 minutes, until golden.",
+  "Add the ginger garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the tomatoes, coriander powder, red chilli powder and turmeric and cook for 5 minutes, until jammy.",
+  "Lower the heat, stir in the whisked curd and cook for 2 minutes, until the masala turns glossy again.",
+  "Add the soya chunks, the water and the salt and simmer for 5 minutes, until the soya chunks take on the masala.",
+  "Stir in the spinach puree, crushed dried fenugreek leaves and garam masala and simmer for 3 minutes, until the gravy is deep green.",
+  "Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebae-7249-b04d-cfdc1ca58cfe"
+name = "Palong Shaak Ghonto"
+serves = 3
+prep_minutes = 20
+cook_minutes = 25
+cuisine = "east-indian"
+courses = ["sides"]
+moods = ["savoury", "comforting", "light"]
+also_known_as = ["palong shak ghonto", "bengali spinach ghonto"]
+pairs_with = ["01a18b6c-2318-7ce3-bf93-e93158d24747", "01a18b6c-2316-7333-944f-c7fb46467420", "01a18b6e-647d-7e64-8d07-9f5e19ad4398"]  # Moong Dal (Bengali), Cholar Dal, Luchi
+ingredients = [
+  { id = "spinach", amount = 2, unit = "bunch" },
+  { id = "pumpkin", amount = 150, unit = "g" },
+  { id = "brinjal", amount = 100, unit = "g" },
+  { id = "mustard-oil", amount = 1, unit = "tbsp" },
+  { id = "panch-phoron", amount = 1, unit = "tsp" },
+  { id = "dried-red-chillies", amount = 2, unit = "piece" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "salt", to_taste = true },
+  { id = "sugar", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Wash the spinach and chop it. Cut the pumpkin and brinjal into 2 cm cubes.",
+  "Heat the mustard oil in a wide pan over medium-high heat for 1 to 2 minutes, until it smokes lightly, then lower the heat.",
+  "Add the panch phoron and dried red chillies and fry for 30 seconds, until the seeds crackle.",
+  "Add the pumpkin, brinjal and turmeric, cover and cook for 6 to 8 minutes, until almost tender.",
+  "Add the spinach, slit green chillies and salt and cook uncovered for 6 to 8 minutes, stirring, until the spinach collapses and the liquid cooks off.",
+  "Sprinkle in the sugar and cook for 1 minute, until it melts in.",
+  "Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebaf-74d4-ac1a-03bab80449d2"
+name = "Espinacas con Garbanzos"
+serves = 4
+prep_minutes = 20
+cook_minutes = 40
+plan_ahead = { wait_minutes = 480, note = "soak the chickpeas overnight" }
+cuisine = "spanish-portuguese"
+courses = ["mains"]
+moods = ["smoky", "hearty", "savoury"]
+weather = ["cosy-night-in", "warming"]
+also_known_as = ["spinach with chickpeas", "seville spinach and chickpeas"]
+pairs_with = ["01a18c1a-e23e-7160-97b9-408aa2d7c024", "01a18c1a-e23c-70c8-a6e4-4dcbb7ff6477", "01a18c1a-e240-7717-ba70-99578e6fe513"]  # Gazpacho, Vegetable Paella, Patatas Bravas
+ingredients = [
+  { id = "chickpeas", amount = 1, unit = "cup" },
+  { id = "water", amount = 700, unit = "ml" },
+  { id = "spinach", amount = 2, unit = "bunch" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "white-bread", amount = 1, unit = "slice" },
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "smoked-paprika", amount = 1.5, unit = "tsp" },
+  { id = "red-wine-vinegar", amount = 1, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Rinse the chickpeas and soak them overnight in plenty of water.",
+  "Drain the chickpeas and pressure-cook them with the water for 5 to 6 whistles, about 20 minutes, until tender. Keep the cooking water.",
+  "Wash the spinach and chop it roughly. Slice the garlic and tear the white bread into pieces.",
+  "Heat half the olive oil in a frying pan over medium heat and fry the garlic and white bread for 3 minutes, until golden. Lift them out.",
+  "Pound or blend the garlic and bread with the ground cumin, smoked paprika, red wine vinegar and a little of the chickpea cooking water to a thick paste.",
+  "Heat the rest of the olive oil in a wide pan over medium heat, add the spinach and cook for 3 to 4 minutes, until it wilts.",
+  "Add the chickpeas, the rest of their cooking water, the paste and the salt and simmer for 10 minutes, until the sauce thickens and coats the chickpeas.",
+  "Grind over the black pepper. Taste and add more salt or vinegar if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebb0-7c21-89c8-76e2360e0658"
+name = "Texas Caviar"
+serves = 4
+prep_minutes = 25
+cook_minutes = 30
+plan_ahead = { wait_minutes = 480, note = "soak the black-eyed peas overnight" }
+cuisine = "american-british"
+courses = ["salads"]
+moods = ["tangy", "fresh-herby", "light"]
+weather = ["sticky-sluggish", "just-pleasant"]
+also_known_as = ["cowboy caviar", "black-eyed pea salad"]
+pairs_with = ["01a18c4f-8e77-7d63-aa40-1c3a3c016a05", "01a18c4f-8e75-7780-bfa6-e5bcdfe6c1c8", "01a18c1e-2c54-7f46-8356-de32c07c1a16"]  # Stuffed Sweet Potatoes, Roasted Cauliflower Steak, Cornbread
+ingredients = [
+  { id = "black-eyed-peas", amount = 1.5, unit = "cup" },
+  { id = "water", amount = 1, unit = "l" },
+  { id = "salt", to_taste = true },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "cherry-tomatoes", amount = 1, unit = "cup" },
+  { id = "jalapeno", amount = 1, unit = "piece" },
+  { id = "coriander-leaves", amount = 0.5, unit = "cup" },
+  { id = "olive-oil", amount = 1.5, unit = "tbsp" },
+  { id = "red-wine-vinegar", amount = 2, unit = "tbsp" },
+  { id = "lime", amount = 1, unit = "medium" },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Rinse the black-eyed peas and soak them overnight in plenty of water.",
+  "Drain the black-eyed peas, cover them with the water and a little salt and simmer for 20 to 25 minutes, until tender but holding their shape. Drain and cool.",
+  "Dice the red pepper and the onion, quarter the cherry tomatoes, and finely chop the jalapeno and coriander leaves.",
+  "Whisk the olive oil with the red wine vinegar, the juice of the lime, the ground cumin, black pepper and the rest of the salt.",
+  "Toss the black-eyed peas with the vegetables, coriander leaves and dressing.",
+  "Chill for 30 minutes so the black-eyed peas soak up the dressing.",
+  "Toss again. Taste and add more salt or lime juice if needed. Serve cold.",
+]
+
+[[recipe]]
+id = "01a2413c-ebb1-7b57-8798-d4ca756f81c9"
+name = "Sayur Bayam"
+serves = 3
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "southeast-asian"
+courses = ["soups"]
+moods = ["light", "comforting", "fresh-herby"]
+weather = ["under-the-weather", "sticky-sluggish"]
+also_known_as = ["indonesian spinach soup", "sayur bening bayam"]
+pairs_with = ["01a2413c-ebb6-78bd-b237-bb7a373777bf", "01a18c12-05cc-7f07-8dd1-2c174ad6bd82", "01a18b54-81c7-70ee-be9d-ec402bc962fd"]  # Sambal Goreng Tempeh, Gado-Gado, Coconut Rice
+ingredients = [
+  { id = "spinach", amount = 2, unit = "bunch" },
+  { id = "shallot", amount = 3, unit = "piece" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "sweetcorn", amount = 0.5, unit = "cup" },
+  { id = "water", amount = 1, unit = "l" },
+  { id = "palm-sugar", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Pick the spinach leaves off the thick stems and wash them well.",
+  "Slice the shallots and garlic, and cut the tomato into wedges.",
+  "Bring the water to the boil with the shallots and garlic and simmer for 5 minutes, until fragrant.",
+  "Add the sweetcorn and simmer for 4 minutes, until tender.",
+  "Add the spinach and tomato and cook for 2 minutes, until the leaves just wilt.",
+  "Stir in the palm sugar and salt until dissolved.",
+  "Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebb2-7b9b-a38b-d20882c88d3e"
+name = "Sigeumchi Namul"
+serves = 2
+prep_minutes = 10
+cook_minutes = 5
+cuisine = "korean"
+courses = ["sides"]
+moods = ["savoury", "light", "fresh-herby"]
+also_known_as = ["korean spinach side dish", "sigeumchi muchim"]
+pairs_with = ["01a18c12-05ac-7ede-bdd7-28382fdd8332", "01a18c12-05b8-7ce9-be22-d87e34acc693", "01a18c12-05ba-797e-a429-511c8aa7595c"]  # Bulgogi, Doenjang Jjigae, Kongnamul Muchim
+ingredients = [
+  { id = "spinach", amount = 1.5, unit = "bunch" },
+  { id = "water", amount = 2, unit = "l" },
+  { id = "salt", to_taste = true },
+  { id = "garlic", amount = 1, unit = "clove" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "soy-sauce", amount = 2, unit = "tsp" },
+  { id = "toasted-sesame-oil", amount = 1, unit = "tsp" },
+  { id = "sesame-seeds", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Wash the spinach well and trim off the roots, keeping the stems.",
+  "Bring the water to the boil with a little of the salt and blanch the spinach for 30 seconds, until just wilted and bright green.",
+  "Drain the spinach, rinse it in cold water and squeeze it firmly into a ball. Cut it into 5 cm lengths.",
+  "Crush the garlic and finely chop the spring onions.",
+  "Toss the spinach with the garlic, spring onions, soy sauce and toasted sesame oil, loosening the strands with your fingers.",
+  "Crush the sesame seeds between your fingers over the top and toss again.",
+  "Taste and add more salt if needed. Serve at room temperature.",
+]
+
+[[recipe]]
+id = "01a2413c-ebb3-70a8-94ab-9e4f93c4421f"
+name = "Spinaci alla Romana"
+serves = 2
+prep_minutes = 10
+cook_minutes = 10
+cuisine = "italian"
+courses = ["sides"]
+moods = ["savoury", "sweet-sour", "light"]
+also_known_as = ["roman spinach with raisins and pine nuts", "spinach roman style"]
+pairs_with = ["01a18c1a-e288-768d-bc77-b7c37f3da4d9", "01a15175-3c20-7774-8764-e8cf6dcf654a", "01a18bbd-3d08-74ec-bacd-7d6722e788df"]  # Saltimbocca, Pasta Aglio e Olio, Focaccia
+ingredients = [
+  { id = "raisins", amount = 2, unit = "tbsp" },
+  { id = "spinach", amount = 1.5, unit = "bunch" },
+  { id = "pine-nuts", amount = 1, unit = "tbsp" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "garlic", amount = 1, unit = "clove" },
+  { id = "salt", to_taste = true },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Wash the spinach well and shake it, leaving it just damp.",
+  "Toast the pine nuts in a dry pan over medium heat for 2 to 3 minutes, until golden. Tip them out.",
+  "Heat the olive oil in the same pan over medium heat and fry the lightly crushed garlic for 1 minute, until golden, then lift it out.",
+  "Add the damp spinach and cook for 3 to 4 minutes, turning, until wilted and the liquid has cooked off.",
+  "Stir in the raisins, pine nuts, salt and black pepper and cook for 1 minute, until hot.",
+  "Taste and add more salt if needed. Serve warm.",
+]
+
+[[recipe]]
+id = "01a2413c-ebb4-7b68-b5b9-3685f909019c"
+name = "Bissara"
+serves = 4
+prep_minutes = 10
+cook_minutes = 50
+plan_ahead = { wait_minutes = 480, note = "soak the fava beans overnight" }
+cuisine = "middle-eastern"
+courses = ["breakfast", "soups"]
+moods = ["creamy", "comforting", "hearty"]
+weather = ["warming", "rainy-day-cosy", "grey-gloomy"]
+also_known_as = ["moroccan fava bean soup", "bessara"]
+pairs_with = ["01a18c16-b222-7e60-9fe2-ea84a41abf4b", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e"]  # Manakish, Shirazi Salad
+ingredients = [
+  { id = "dried-fava-beans", amount = 2, unit = "cup" },
+  { id = "water", amount = 1, unit = "l" },
+  { id = "garlic", amount = 5, unit = "clove" },
+  { id = "salt", to_taste = true },
+  { id = "cumin-powder", amount = 1.5, unit = "tsp" },
+  { id = "paprika", amount = 1, unit = "tsp" },
+  { id = "olive-oil", amount = 1.5, unit = "tbsp" },
+  { id = "lemon", amount = 1, unit = "medium" },
+]
+steps = [
+  "Rinse the skinless dried fava beans and soak them overnight in plenty of water.",
+  "Drain the dried fava beans and put them in a pot with most of the water and the peeled garlic.",
+  "Bring to the boil and simmer for 40 minutes, stirring now and then, until the dried fava beans collapse.",
+  "Blend until smooth with the salt, most of the ground cumin and the paprika.",
+  "Return the bissara to the pot and simmer for 3 minutes, until thick but still pourable, adding the rest of the water, hot, if needed.",
+  "Ladle into bowls, drizzle with the olive oil and dust with the rest of the ground cumin.",
+  "Squeeze over the lemon. Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebb5-78fb-b8f2-729f00dde45a"
+name = "Azifa"
+serves = 3
+prep_minutes = 20
+cook_minutes = 25
+cuisine = "african-caribbean"
+courses = ["salads", "mains"]
+moods = ["tangy", "spicy", "fresh-herby"]
+weather = ["sticky-sluggish", "just-pleasant"]
+also_known_as = ["ethiopian lentil salad", "azifa lentil salad"]
+pairs_with = ["01a18c4a-5f9c-76aa-b08e-975f307ae259", "01a18c4a-5fa1-7e18-b603-388db5e762a7", "01a18c4a-5f9a-7afb-bf63-efbb88a1395d"]  # Misir Wot, Githeri, Doro Wat
+ingredients = [
+  { id = "green-lentils", amount = 1.5, unit = "cup" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 1, unit = "clove" },
+  { id = "lemon", amount = 2, unit = "medium" },
+  { id = "mustard-powder", amount = 1, unit = "tsp" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Rinse the green lentils and pick out any grit.",
+  "Simmer the green lentils in the water for 20 to 25 minutes, until tender but still holding their shape. Drain and cool.",
+  "Finely chop the onion, green chillies and tomato, and crush the garlic.",
+  "Whisk the juice of the lemons with the mustard powder, garlic, olive oil, salt and black pepper.",
+  "Toss the green lentils with the onion, green chillies, tomato and dressing.",
+  "Leave for 15 minutes so the green lentils take up the dressing.",
+  "Taste and add more salt or lemon juice if needed. Serve at room temperature.",
+]
+
+[[recipe]]
+id = "01a2413c-ebb6-78bd-b237-bb7a373777bf"
+name = "Sambal Goreng Tempeh"
+serves = 3
+prep_minutes = 25
+cook_minutes = 25
+cuisine = "southeast-asian"
+courses = ["mains"]
+moods = ["spicy", "sweet-sour", "crispy"]
+also_known_as = ["tempeh in sambal", "indonesian sambal tempeh"]
+pairs_with = ["01a2413c-ebb1-7b57-8798-d4ca756f81c9", "01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a18c12-05cc-7f07-8dd1-2c174ad6bd82"]  # Sayur Bayam, Coconut Rice, Gado-Gado
+ingredients = [
+  { id = "tempeh", amount = 500, unit = "g" },
+  { id = "dried-red-chillies", amount = 6, unit = "piece" },
+  { id = "water", amount = 150, unit = "ml" },
+  { id = "shallot", amount = 6, unit = "piece" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "birds-eye-chillies", amount = 3, unit = "piece" },
+  { id = "galangal", amount = 1, unit = "piece" },
+  { id = "french-beans", amount = 150, unit = "g" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "lemongrass", amount = 1, unit = "piece" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "makrut-lime-leaves", amount = 3, unit = "piece" },
+  { id = "kecap-manis", amount = 2, unit = "tbsp" },
+  { id = "tamarind", amount = 1, unit = "tsp" },
+  { id = "palm-sugar", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Cut the tempeh into batons about 1 cm thick and 4 cm long.",
+  "Soak the dried red chillies in the hot water for 15 minutes, until soft. Keep the water.",
+  "Blend the shallots, garlic, soaked chillies, thai chillies and galangal to a coarse paste with half the soaking water.",
+  "Cut the french beans into 3 cm lengths, slice the tomato and bruise the lemongrass.",
+  "Heat half the oil in a wok over medium-high heat and fry the tempeh for 6 to 8 minutes, turning, until golden and crisp. Lift it out.",
+  "Add the rest of the oil, the spice paste, lemongrass and makrut lime leaves and cook for 5 minutes, stirring, until the paste darkens and smells sweet.",
+  "Add the french beans and the rest of the soaking water and cook for 3 minutes, until bright green.",
+  "Add the tempeh, tomato, kecap manis, tamarind, palm sugar and salt and toss for 3 minutes, until the sauce turns sticky and coats everything.",
+  "Taste and add more salt or kecap manis if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebb7-7284-b929-695e1aca8c8f"
+name = "Palak Par Eedu"
+serves = 2
+prep_minutes = 15
+cook_minutes = 20
+cuisine = "west-indian"
+courses = ["breakfast", "mains"]
+moods = ["savoury", "comforting", "spicy"]
+also_known_as = ["bhaji par eedu", "spinach par eedu"]
+pairs_with = ["01a188ac-0597-7bfe-8ab8-24300d82453f", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Plain Paratha, Masala Chai
+ingredients = [
+  { id = "spinach", amount = 1, unit = "bunch" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "green-chillies", amount = 1, unit = "piece" },
+  { id = "tomato", amount = 1, unit = "small" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "egg", amount = 4, unit = "piece" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Wash the spinach and chop it finely. Finely chop the onion, garlic, green chilli and tomato.",
+  "Heat the oil in a wide frying pan with a lid over medium heat, add the onion and cook for 5 minutes, until soft and golden.",
+  "Add the garlic and green chilli and cook for 1 minute, until fragrant.",
+  "Add the tomato, ground cumin, red chilli powder and turmeric and cook for 3 minutes, until the tomato softens.",
+  "Add the spinach and salt and cook for 4 to 5 minutes, stirring, until the spinach wilts and the pan is almost dry.",
+  "Spread the spinach evenly, press 4 hollows into it and crack an egg into each.",
+  "Cover and cook over low heat for 5 to 6 minutes, until the whites are set and the yolks are still soft.",
+  "Grind over the black pepper and sprinkle a little salt on the eggs. Taste the spinach and add more salt if needed. Serve hot from the pan.",
+]
+
+[[recipe]]
+id = "01a2413c-ebb8-7970-9de6-4e3dc8962dbb"
+name = "Palak Anda Curry"
+serves = 3
+prep_minutes = 20
+cook_minutes = 35
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["savoury", "comforting", "hearty"]
+weather = ["cosy-night-in"]
+also_known_as = ["egg curry in spinach gravy", "palak egg curry"]
+pairs_with = ["01a15175-3c10-76ca-bf43-23fffb096acd", "01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Jeera Rice, Phulka, Laccha Onion
+ingredients = [
+  { id = "egg", amount = 6, unit = "piece" },
+  { id = "water", amount = 60, unit = "ml" },
+  { id = "spinach", amount = 1.5, unit = "bunch" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "bay-leaves", amount = 1, unit = "piece" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "kashmiri-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Lower the eggs into plenty of boiling water and boil them for 10 minutes, until hard, then cool them in cold water and peel them.",
+  "Blanch the spinach in plenty of boiling water for 1 minute, until bright green, then blend it to a coarse puree.",
+  "Finely chop the onion, tomatoes and green chillies.",
+  "Heat the oil in a heavy pan over medium heat, add the cumin seeds and bay leaf and let them sizzle for 20 seconds, until the seeds darken a shade.",
+  "Add the onion and green chillies and cook for 7 minutes, until golden.",
+  "Add the ginger garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the tomatoes, turmeric, coriander powder and kashmiri chilli powder and cook for 5 to 6 minutes, until jammy and the oil separates.",
+  "Stir in the spinach puree, salt and the water and simmer for 3 minutes, until the gravy thickens.",
+  "Halve the eggs, nestle them in the gravy with the garam masala and simmer for 2 minutes, until heated through.",
+  "Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebb9-74dc-b9a1-6758b83b9afe"
+name = "Spinach and Egg Stir-Fry"
+serves = 2
+prep_minutes = 10
+cook_minutes = 10
+cuisine = "chinese"
+courses = ["mains", "sides"]
+moods = ["savoury", "light", "comforting"]
+also_known_as = ["bocai chao jidan", "stir-fried spinach and eggs"]
+pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c0c-0c84-72c3-9cb7-30ec9cbf0399", "01a23c2f-3b29-740a-9710-200c198d0337"]  # Smashed Cucumber Salad, Egg Drop Soup, Steamed Bao Buns
+ingredients = [
+  { id = "egg", amount = 4, unit = "piece" },
+  { id = "salt", to_taste = true },
+  { id = "spinach", amount = 1.5, unit = "bunch" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tsp" },
+  { id = "white-pepper", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Beat the eggs with a little of the salt until smooth.",
+  "Wash the spinach, cut it into 5 cm lengths and keep the stems apart from the leaves. Slice the garlic.",
+  "Heat half the oil in a wok over high heat, pour in the eggs and stir for 1 minute, until just set in large, soft folds. Tip them out.",
+  "Add the rest of the oil and the garlic and stir-fry for 20 seconds, until fragrant.",
+  "Add the spinach stems and stir-fry for 1 minute, then add the leaves and stir-fry for 1 to 2 minutes more, until just wilted.",
+  "Return the eggs, add the soy sauce, white pepper and the rest of the salt and toss for 30 seconds, until hot.",
+  "Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebba-797d-8d54-dc1e3b7f3c6c"
+name = "Spinach Tamagotoji"
+serves = 2
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "japanese"
+courses = ["mains"]
+moods = ["comforting", "savoury", "light"]
+weather = ["under-the-weather", "cosy-night-in"]
+also_known_as = ["horenso tamagotoji", "spinach with egg in dashi"]
+pairs_with = ["01a18c12-059a-7721-81dd-7131e81407a3", "01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Onigiri, Miso Soup, Cucumber Sunomono
+ingredients = [
+  { id = "kombu", amount = 10, unit = "g" },
+  { id = "water", amount = 300, unit = "ml" },
+  { id = "spinach", amount = 1, unit = "bunch" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "soy-sauce", amount = 2, unit = "tbsp" },
+  { id = "mirin", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "egg", amount = 4, unit = "piece" },
+]
+steps = [
+  "Soak the kombu in the water for 30 minutes.",
+  "Heat the kombu and water over medium-low heat for 5 minutes, until tiny bubbles form, then lift out the kombu.",
+  "Blanch the spinach in plenty of boiling water for 30 seconds, until bright green, cool it in cold water, squeeze it dry and cut it into 4 cm lengths. Thinly slice the onion.",
+  "Add the onion, soy sauce, mirin and sugar to the broth and simmer for 5 minutes, until the onion is soft.",
+  "Add the spinach and simmer for 1 minute, until heated through.",
+  "Beat the eggs lightly so streaks of white remain and pour them over in a slow circle.",
+  "Cover and cook over low heat for 1 to 2 minutes, until the eggs are just set but still soft.",
+  "Taste the broth and add more soy sauce if needed. Serve at once.",
+]
+
+[[recipe]]
+id = "01a2413c-ebbb-72b9-b22e-c925bac12961"
+name = "Saag Gosht"
+serves = 4
+prep_minutes = 25
+cook_minutes = 60
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["hearty", "savoury", "spicy"]
+weather = ["warming", "cosy-night-in"]
+also_known_as = ["palak gosht", "mutton saag"]
+pairs_with = ["01a188ac-05a9-7419-8d55-e9c12cddd474", "01a15175-3c10-76ca-bf43-23fffb096acd", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Tandoori Roti, Jeera Rice, Laccha Onion
+ingredients = [
+  { id = "mutton", amount = 600, unit = "g" },
+  { id = "curd", amount = 0.25, unit = "cup" },
+  { id = "ginger-garlic-paste", amount = 1.5, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "spinach", amount = 2, unit = "bunch" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "green-chillies", amount = 3, unit = "piece" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "bay-leaves", amount = 1, unit = "piece" },
+  { id = "black-cardamom", amount = 1, unit = "piece" },
+  { id = "cloves", amount = 4, unit = "piece" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "water", amount = 400, unit = "ml" },
+  { id = "garam-masala", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Mix the mutton with the curd, half the ginger garlic paste, the turmeric and the red chilli powder and leave for 30 minutes.",
+  "Blanch the spinach in plenty of boiling water for 1 minute, until bright green, then blend it to a coarse puree.",
+  "Finely chop the onions, tomatoes and green chillies.",
+  "Heat the oil in a pressure cooker over medium heat, add the cumin seeds, bay leaf, black cardamom, cloves and cinnamon and fry for 30 seconds, until fragrant.",
+  "Add the onions and cook for 8 to 10 minutes, until deep golden.",
+  "Add the rest of the ginger garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the mutton and its marinade and cook for 8 to 10 minutes, stirring, until the meat is browned and the liquid has dried.",
+  "Add the tomatoes, green chillies, coriander powder and salt and cook for 5 minutes, until the tomatoes break down.",
+  "Add the water and pressure-cook for 6 whistles, about 25 minutes, until the mutton is tender.",
+  "Stir in the spinach puree and simmer uncovered for 5 minutes, until the gravy is thick and deep green.",
+  "Stir in the garam masala. Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebbc-78fa-8fa5-5b7da84d7e50"
+name = "Dal Gosht"
+serves = 4
+prep_minutes = 20
+cook_minutes = 60
+plan_ahead = { wait_minutes = 60, note = "soak the chana dal" }
+cuisine = "south-indian"
+courses = ["mains"]
+moods = ["hearty", "tangy", "comforting"]
+weather = ["warming", "rainy-day-cosy"]
+also_known_as = ["daal gosht", "mutton with chana dal"]
+pairs_with = ["01a18bb5-de50-7373-9e6b-7e673c767eed", "01a18b54-81cc-797d-9841-68d1b732760a", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Bagara Khana, Ghee Rice, Cucumber Raita
+ingredients = [
+  { id = "chana-dal", amount = 0.75, unit = "cup" },
+  { id = "water", amount = 1.25, unit = "l" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "green-chillies", amount = 3, unit = "piece" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "ginger-garlic-paste", amount = 1.5, unit = "tbsp" },
+  { id = "mutton", amount = 500, unit = "g" },
+  { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "tamarind", amount = 1, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "dried-red-chillies", amount = 2, unit = "piece" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "mint", amount = 2, unit = "tbsp" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Rinse the chana dal and soak it in plenty of water for 1 hour.",
+  "Drain the chana dal and pressure-cook it with half the water and the turmeric for 3 whistles, about 12 minutes, until soft. Mash it lightly.",
+  "Slice the onions, chop the tomatoes and slit the green chillies.",
+  "Heat most of the oil in a pressure cooker over medium heat, add the onions and cook for 8 minutes, until golden.",
+  "Add the ginger garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the mutton, red chilli powder and coriander powder and cook for 8 minutes, stirring, until the meat is browned.",
+  "Add the tomatoes and green chillies and cook for 5 minutes, until soft.",
+  "Add half the rest of the water and pressure-cook for 6 whistles, about 25 minutes, until the mutton is tender.",
+  "Stir in the chana dal, the tamarind, the salt and the rest of the water, and simmer for 10 minutes, until thick and creamy.",
+  "Heat the rest of the oil in a small pan, add the cumin seeds, dried red chillies and curry leaves and fry for 30 seconds, until they crackle, then pour the tempering over the dal gosht.",
+  "Stir in the garam masala, mint and coriander leaves. Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebbd-7b29-bf66-8f27257f51ba"
+name = "Boti Kebab"
+serves = 4
+prep_minutes = 30
+cook_minutes = 20
+plan_ahead = { wait_minutes = 240, note = "marinate for 4 hours" }
+cuisine = "north-indian"
+courses = ["snacks-starters"]
+moods = ["smoky", "spicy", "savoury"]
+weather = ["breezy-evening"]
+also_known_as = ["mutton boti kebab", "gosht boti"]
+pairs_with = ["01a188e4-2cd9-7089-b3e0-c0fefca8075b", "01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a18b6c-22f9-7a57-91ea-b67fd75e931c"]  # Laccha Onion, Kachumber Salad, Masala Chaas
+ingredients = [
+  { id = "mutton", amount = 700, unit = "g" },
+  { id = "raw-papaya", amount = 1, unit = "tbsp" },
+  { id = "curd", amount = 0.5, unit = "cup" },
+  { id = "ginger-garlic-paste", amount = 1.5, unit = "tbsp" },
+  { id = "kashmiri-chilli-powder", amount = 2, unit = "tsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "garam-masala", amount = 1, unit = "tsp" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "salt", to_taste = true },
+  { id = "mustard-oil", amount = 1, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "green-chutney", amount = 4, unit = "tbsp" },
+]
+steps = [
+  "Cut the boneless mutton into 3 cm cubes and finely grate the raw papaya.",
+  "Mix the curd with the raw papaya, ginger garlic paste, kashmiri chilli powder, ground cumin, garam masala, the juice of the lemon, the salt and half the mustard oil.",
+  "Coat the mutton in the marinade, cover and chill for 4 hours.",
+  "Thread the mutton onto skewers, leaving small gaps between the cubes.",
+  "Heat a griddle pan over medium-high heat and cook the skewers for 12 to 15 minutes, turning and brushing with the rest of the mustard oil, until charred at the edges and cooked through.",
+  "Slice the onion into thin rings.",
+  "Taste one cube and sprinkle over a little more salt if needed. Serve hot with the onion rings and green chutney.",
+]
+
+[[recipe]]
+id = "01a2413c-ebbe-74ac-9fa2-ba2dc495a4b6"
+name = "Seyal Gosht"
+serves = 4
+prep_minutes = 25
+cook_minutes = 50
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["fresh-herby", "spicy", "hearty"]
+weather = ["warming"]
+also_known_as = ["sindhi seyal gosht", "seyal mutton"]
+pairs_with = ["01a18bba-784a-74d6-b616-bc15656e4519", "01a15175-3c10-76ca-bf43-23fffb096acd", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Koki, Jeera Rice, Cucumber Raita
+ingredients = [
+  { id = "onion", amount = 3, unit = "medium" },
+  { id = "tomato", amount = 3, unit = "medium" },
+  { id = "green-chillies", amount = 4, unit = "piece" },
+  { id = "coriander-leaves", amount = 1, unit = "cup" },
+  { id = "mint", amount = 0.5, unit = "cup" },
+  { id = "mutton", amount = 750, unit = "g" },
+  { id = "curd", amount = 0.5, unit = "cup" },
+  { id = "ginger-garlic-paste", amount = 1.5, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "garam-masala", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Thinly slice the onions, chop the tomatoes, slit the green chillies and chop the coriander leaves and mint.",
+  "Put the mutton in a pressure cooker with the onions, tomatoes, curd, ginger garlic paste, green chillies, half the coriander leaves and mint, the turmeric, red chilli powder, coriander powder, salt and oil, and mix well.",
+  "Cover and cook over low heat for 15 minutes, stirring once, until the onions and tomatoes release their juices.",
+  "Close the lid and pressure-cook for 6 whistles, about 25 minutes, until the mutton is tender.",
+  "Open the cooker and cook uncovered over medium heat for 10 minutes, stirring often, until the juices reduce and the oil separates.",
+  "Add the rest of the coriander leaves and mint and the garam masala and cook for 2 minutes, until the herbs wilt.",
+  "Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebbf-72e7-a8ba-205fbbe9bf9b"
+name = "Jungli Maas"
+serves = 4
+prep_minutes = 15
+cook_minutes = 75
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["spicy", "smoky", "hearty"]
+weather = ["warming"]
+also_known_as = ["junglee maas", "rajasthani jungli mutton"]
+pairs_with = ["01a18b5a-d343-7c1d-a464-f1e946eea2e3", "01a18b5a-d32d-7abf-acf8-0c6a378df2fa", "01a18b5a-d33f-7442-990c-2210c905c9ea"]  # Bajre ki Roti, Bajra Rotla, Ker Sangri
+ingredients = [
+  { id = "mutton", amount = 800, unit = "g" },
+  { id = "garlic", amount = 6, unit = "clove" },
+  { id = "dried-red-chillies", amount = 15, unit = "piece" },
+  { id = "ghee", amount = 3, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "water", amount = 500, unit = "ml" },
+]
+steps = [
+  "Cut the mutton into 4 cm pieces and peel the garlic.",
+  "Break the dried red chillies in half and shake out some of the seeds if you want it milder.",
+  "Heat the ghee in a heavy pot over medium heat, add the dried red chillies and garlic and fry for 1 minute, until the chillies darken a shade. Don't let them burn.",
+  "Add the mutton and salt and cook for 10 minutes, stirring, until the meat is browned and its juices have dried.",
+  "Add half the water, cover and cook over low heat for 25 minutes, until it has almost dried up.",
+  "Add the rest of the water, cover and cook for 25 to 30 minutes more, until the mutton is tender and the ghee floats clear.",
+  "Uncover and cook for 3 to 4 minutes, stirring, until the ghee coats the meat.",
+  "Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebc0-741f-9fe9-e3177c09875c"
+name = "Shinanyo Sukhe"
+serves = 3
+prep_minutes = 25
+cook_minutes = 20
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["spicy", "savoury", "tangy"]
+also_known_as = ["goan mussels sukhe", "xinanyo sukhem", "mussel sukka"]
+pairs_with = ["01a18b58-530f-777a-b779-a17ca0df81c2", "01a18b54-81c7-70ee-be9d-ec402bc962fd"]  # Sol Kadhi, Coconut Rice
+ingredients = [
+  { id = "mussels", amount = 400, unit = "g" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "dried-red-chillies", amount = 6, unit = "piece" },
+  { id = "coriander-seeds", amount = 1, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "coconut", amount = 1, unit = "cup" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "ginger", amount = 10, unit = "g" },
+  { id = "tamarind", amount = 1, unit = "tsp" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "coconut-oil", amount = 1, unit = "tbsp" },
+  { id = "water", amount = 50, unit = "ml" },
+]
+steps = [
+  "Rinse the shelled mussels, rub them with the turmeric and a little of the salt and leave for 10 minutes.",
+  "Dry-roast the dried red chillies, coriander seeds, cumin seeds and black pepper in a pan over low heat for 2 minutes, until fragrant.",
+  "Grind the roasted spices with the coconut, garlic, ginger and tamarind to a coarse, damp masala without water.",
+  "Finely chop the onion and slit the green chillies.",
+  "Heat the coconut oil in a wide pan over medium heat, add the onion and green chillies and cook for 6 minutes, until golden.",
+  "Add the coconut masala and cook for 4 to 5 minutes, stirring, until it smells toasty and the coconut oil shows.",
+  "Add the mussels, the rest of the salt and the water and cook for 4 to 5 minutes, tossing, until the mussels are plump and firm and the masala clings to them.",
+  "Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebc1-7286-b327-9eb4af97dd80"
+name = "Thotakura Mamsam"
+serves = 4
+prep_minutes = 25
+cook_minutes = 55
+cuisine = "south-indian"
+courses = ["mains"]
+moods = ["spicy", "hearty", "savoury"]
+weather = ["warming"]
+also_known_as = ["mutton with amaranth leaves", "thotakura mutton curry"]
+pairs_with = ["01a18b54-81cc-797d-9841-68d1b732760a", "01a188ea-3c9f-74bf-ace5-568ea6e5dff0", "01a18bb3-7956-7430-9253-1e115ae45157"]  # Ghee Rice, Pepper Rasam, Bendakaya Fry
+ingredients = [
+  { id = "mutton", amount = 600, unit = "g" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "water", amount = 400, unit = "ml" },
+  { id = "amaranth-leaves", amount = 400, unit = "g" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 3, unit = "piece" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "cloves", amount = 3, unit = "piece" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "green-cardamom", amount = 2, unit = "piece" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "garam-masala", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Mix the mutton with the ginger garlic paste, turmeric, red chilli powder and a little of the salt and leave for 20 minutes.",
+  "Pressure-cook the mutton with the water for 6 whistles, about 25 minutes, until tender. Keep the stock.",
+  "Wash the amaranth leaves well and chop them. Finely chop the onions and tomato and slit the green chillies.",
+  "Heat the oil in a wide pan over medium heat, add the cloves, cinnamon, cardamom and curry leaves and fry for 30 seconds, until fragrant.",
+  "Add the onions and green chillies and cook for 7 minutes, until golden.",
+  "Add the tomato and coriander powder and cook for 4 minutes, until soft.",
+  "Add the amaranth leaves and cook for 5 minutes, stirring, until they wilt and their water cooks off.",
+  "Add the mutton with its stock and the rest of the salt and simmer for 10 minutes, until the gravy thickens and the greens cling to the meat.",
+  "Stir in the garam masala. Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebc2-7fb5-9e05-7d803eef2ce0"
+name = "Mutton Lai Xaak"
+serves = 4
+prep_minutes = 25
+cook_minutes = 50
+cuisine = "east-indian"
+courses = ["mains"]
+moods = ["savoury", "hearty", "comforting"]
+weather = ["rainy-day-cosy"]
+also_known_as = ["lai xaak diya mangxo", "assamese mutton with mustard greens"]
+pairs_with = ["01a18b6e-64ac-7fa1-a48f-95312700f1b0", "01a18b6e-64af-7f81-b561-631c3610580d", "01a18b6c-2318-7ce3-bf93-e93158d24747"]  # Aloo Pitika, Khar, Moong Dal (Bengali)
+ingredients = [
+  { id = "mutton", amount = 600, unit = "g" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "mustard-greens", amount = 400, unit = "g" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "ginger", amount = 15, unit = "g" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "green-chillies", amount = 3, unit = "piece" },
+  { id = "mustard-oil", amount = 2, unit = "tbsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "water", amount = 500, unit = "ml" },
+]
+steps = [
+  "Rub the mutton with the turmeric and a little of the salt.",
+  "Wash the mustard greens and chop them roughly. Slice the onions, crush the ginger and garlic together and slit the green chillies.",
+  "Heat the mustard oil in a pressure cooker over medium-high heat for 1 to 2 minutes, until it smokes lightly, then lower the heat.",
+  "Add the onions and cook for 6 minutes, until golden.",
+  "Add the ginger, garlic and green chillies and cook for 1 minute, until fragrant.",
+  "Add the mutton and ground cumin and cook for 8 to 10 minutes, stirring, until the meat is browned.",
+  "Add the mustard greens and the rest of the salt and cook for 3 minutes, until they wilt.",
+  "Add the water and pressure-cook for 6 whistles, about 25 minutes, until the mutton is tender.",
+  "Simmer uncovered for 5 minutes, until the gravy is light but full-flavoured.",
+  "Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebc3-704a-9836-40113c1c8bc0"
+name = "Ghormeh Sabzi"
+serves = 4
+prep_minutes = 30
+cook_minutes = 75
+plan_ahead = { wait_minutes = 480, note = "soak the kidney beans overnight" }
+cuisine = "middle-eastern"
+courses = ["mains"]
+moods = ["fresh-herby", "tangy", "hearty"]
+weather = ["cosy-night-in", "warming"]
+also_known_as = ["persian herb stew", "khoresh ghormeh sabzi"]
+pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e227-7ec3-9d05-d16f1fce345b", "01a18c16-b209-7d99-9c42-bc6502136fb5"]  # Shirazi Salad, Tzatziki, Mujadara
+ingredients = [
+  { id = "kidney-beans", amount = 0.5, unit = "cup" },
+  { id = "water", amount = 1, unit = "l" },
+  { id = "spinach", amount = 1, unit = "bunch" },
+  { id = "parsley", amount = 1, unit = "cup" },
+  { id = "coriander-leaves", amount = 1, unit = "cup" },
+  { id = "chives", amount = 0.5, unit = "cup" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "dried-fenugreek-leaves", amount = 2, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "large" },
+  { id = "mutton", amount = 600, unit = "g" },
+  { id = "turmeric", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "lemon", amount = 1, unit = "large" },
+]
+steps = [
+  "Rinse the kidney beans and soak them overnight in plenty of water.",
+  "Wash the spinach, parsley, coriander leaves and chives and chop them very finely.",
+  "Heat half the oil in a wide pan over medium heat, add the chopped greens and dried fenugreek leaves and fry for 10 to 12 minutes, stirring often, until they turn dark green and smell toasty. Tip them out.",
+  "Slice the onion. Heat the rest of the oil in a pressure cooker over medium heat and cook the onion for 8 minutes, until golden.",
+  "Add the mutton, turmeric and black pepper and cook for 8 minutes, stirring, until the meat is browned.",
+  "Add the drained kidney beans and the water and pressure-cook for 8 whistles, about 30 minutes, until the beans and mutton are tender.",
+  "Stir in the fried greens and the salt and simmer uncovered for 20 minutes, until the stew thickens and a dark green sheen of oil rises.",
+  "Squeeze in the lemon. Taste and add more salt or lemon if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebc4-73b4-b3b4-de2883f92173"
+name = "Ropa Vieja"
+serves = 4
+prep_minutes = 25
+cook_minutes = 70
+cuisine = "mexican-latin"
+courses = ["mains"]
+moods = ["savoury", "hearty", "tangy"]
+weather = ["cosy-night-in"]
+also_known_as = ["cuban shredded beef", "cuban ropa vieja"]
+pairs_with = ["01a18c16-b1e9-7a48-ba14-1a3179ba3f75", "01a18c4a-5fb3-7bd1-9db2-f8d7f9200fcb"]  # Black Beans and Rice, Fried Plantains
+ingredients = [
+  { id = "beef", amount = 700, unit = "g" },
+  { id = "water", amount = 750, unit = "ml" },
+  { id = "bay-leaves", amount = 2, unit = "piece" },
+  { id = "salt", to_taste = true },
+  { id = "onion", amount = 1, unit = "large" },
+  { id = "bell-pepper", amount = 2, unit = "medium" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "olive-oil", amount = 1.5, unit = "tbsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "dried-oregano", amount = 1, unit = "tsp" },
+  { id = "tomato-paste", amount = 2, unit = "tbsp" },
+  { id = "canned-tomatoes", amount = 1, unit = "can" },
+  { id = "olives", amount = 0.25, unit = "cup" },
+  { id = "capers", amount = 1, unit = "tbsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Cut the beef into large chunks and pressure-cook it with the water, bay leaves and a little of the salt for 8 whistles, about 35 minutes, until it falls apart. Keep the broth.",
+  "Cool the beef for 10 minutes, then shred it along the grain with two forks.",
+  "Slice the onion and the bell peppers into strips and slice the garlic.",
+  "Heat the olive oil in a wide pan over medium heat, add the onion and bell peppers and cook for 8 minutes, until soft.",
+  "Add the garlic, ground cumin and oregano and cook for 1 minute, until fragrant.",
+  "Add the tomato paste and cook for 2 minutes, stirring, until it darkens a shade.",
+  "Add the canned tomatoes and some of the broth and simmer for 5 minutes, until slightly thickened.",
+  "Add the beef, olives and capers and simmer for 15 minutes, until the sauce is thick and the beef has soaked it up.",
+  "Grind over the black pepper. Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-ebc5-70c5-9e06-5d79389a89b5"
+name = "Cozze alla Tarantina"
+serves = 3
+prep_minutes = 25
+cook_minutes = 20
+cuisine = "italian"
+courses = ["mains"]
+moods = ["spicy", "savoury", "tangy"]
+weather = ["breezy-evening"]
+also_known_as = ["mussels taranto style", "mussels in spicy tomato sauce"]
+pairs_with = ["01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a18bbd-3d0b-7ac3-b229-7b08b4010644"]  # Focaccia, Caprese Salad, Panzanella
+ingredients = [
+  { id = "mussels", amount = 1.2, unit = "kg" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "parsley", amount = 3, unit = "tbsp" },
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
+  { id = "passata", amount = 1, unit = "cup" },
+  { id = "salt", to_taste = true },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Scrub the mussels under the cold tap and pull off the beards. Throw away any that stay open when tapped.",
+  "Slice the garlic and chop the parsley.",
+  "Heat the olive oil in a wide pot over medium heat, add the garlic and chilli flakes and cook for 1 minute, until the garlic turns golden.",
+  "Add the passata and a little of the salt and simmer for 8 minutes, until it thickens.",
+  "Add the mussels, cover and cook over high heat for 5 to 6 minutes, shaking the pot, until the mussels open. Throw away any that stay shut.",
+  "Add the parsley and black pepper and toss for 1 minute, until the mussels are coated.",
+  "Taste the sauce and add more salt if needed. Serve hot in deep bowls.",
+]
+
+[[recipe]]
+id = "01a2413c-ebc6-7160-903a-26f7b39d0ffa"
+name = "Chalaca-Style Mussels"
+serves = 4
+prep_minutes = 30
+cook_minutes = 10
+cuisine = "mexican-latin"
+courses = ["snacks-starters"]
+moods = ["tangy", "fresh-herby", "light"]
+weather = ["sticky-sluggish", "just-pleasant"]
+also_known_as = ["choros a la chalaca", "peruvian mussels chalaca style", "choritos a la chalaca"]
+pairs_with = ["01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1e9-7a48-ba14-1a3179ba3f75"]  # Guacamole, Black Beans and Rice
+ingredients = [
+  { id = "mussels", amount = 1.6, unit = "kg" },
+  { id = "water", amount = 250, unit = "ml" },
+  { id = "sweetcorn", amount = 0.5, unit = "cup" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "jalapeno", amount = 1, unit = "piece" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "lime", amount = 3, unit = "medium" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Scrub the mussels under the cold tap and pull off the beards. Throw away any that stay open when tapped.",
+  "Bring the water to the boil in a wide pot, add the mussels, cover and steam them for 4 to 5 minutes, until they open. Throw away any that stay shut, and cool the rest.",
+  "Twist off and discard the empty top half of each mussel, loosen the meat so it sits free in the bottom half, and arrange them on a platter.",
+  "Blanch the sweetcorn in plenty of boiling water for 2 minutes, until tender, then drain and cool.",
+  "Finely dice the onion, tomato and jalapeno and chop the coriander leaves.",
+  "Mix the sweetcorn, onion, tomato, jalapeno and coriander leaves with the juice of the limes and the salt, and leave for 5 minutes.",
+  "Spoon the topping over the mussels.",
+  "Taste the topping and add more salt or lime juice if needed. Serve cold.",
+]
