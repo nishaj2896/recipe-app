@@ -1,5 +1,6 @@
 """The checked-in data files load with the startup checks (ADR-0002 rule 7)."""
 
+import tomllib
 from collections import Counter
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from recipe_app.domain.catalog import Diet, IngredientCatalog, IngredientClass
 from recipe_app.domain.names import name_problem
 from recipe_app.domain.recipe import Recipe
 from recipe_app.infra.data import load_catalog, load_recipes
+from tests.domain.factories import DATA_DIR
 
 
 def test_seed_file_loads(seed: tuple[Recipe, ...]) -> None:
@@ -45,3 +47,15 @@ def test_every_name_is_in_the_stored_style(seed: tuple[Recipe, ...]) -> None:
     problems = [problem for recipe in seed if (problem := name_problem(recipe.name))]
 
     assert problems == []
+
+
+def test_every_recipe_in_the_jain_file_is_jain(seed: tuple[Recipe, ...]) -> None:
+    """The Jain file only holds dishes the app marks Jain (ADR-0012 rule 2)."""
+    raw = tomllib.loads((DATA_DIR / "recipes" / "jain.toml").read_text("utf-8"))
+    ids = {row["id"] for row in raw["recipe"]}
+    not_jain = [
+        recipe.name for recipe in seed if str(recipe.id) in ids and not recipe.jain
+    ]
+
+    assert ids
+    assert not_jain == []

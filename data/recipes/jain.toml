@@ -1,0 +1,1884 @@
+# Jain dishes: every one is vegetarian or vegan and uses only ingredients without
+# jain = false, so the app marks it Jain (data/recipes, ADR-0008 rules 2 and 3;
+# ADR-0012 rule 2).
+#
+# Recipe ids are published: never change or reuse one. Prep and cook time count
+# hands-on work only; waiting such as soaking, sprouting and resting is not
+# counted (ADR-0003 rule 10). Steps never state an amount.
+
+[[recipe]]
+id = "01a240e7-19da-7e7a-8ddc-635937b95f53"
+name = "Jain Pav Bhaji"
+serves = 4
+prep_minutes = 20
+cook_minutes = 40
+cuisine = "street-food"
+courses = ["mains", "snacks-starters"]
+moods = ["spicy", "comforting", "hearty"]
+weather = ["rainy-day-cosy", "cosy-night-in"]
+also_known_as = ["jain bhaji pav", "kacha kela pav bhaji"]
+pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd3-7853-8804-0034c2b6a9f7", "01a188e4-2cf8-7c0a-8505-3c257a0d73d6"]  # Cucumber Raita, Boondi Raita, Jaljeera
+ingredients = [
+  { id = "raw-banana", amount = 2, unit = "medium" },
+  { id = "cauliflower", amount = 250, unit = "g" },
+  { id = "peas", amount = 0.5, unit = "cup" },
+  { id = "water", amount = 500, unit = "ml" },
+  { id = "bell-pepper", amount = 1, unit = "large" },
+  { id = "tomato", amount = 4, unit = "medium" },
+  { id = "butter", amount = 60, unit = "g" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "kashmiri-chilli-powder", amount = 2, unit = "tsp" },
+  { id = "pav-bhaji-masala", amount = 2, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "pav", amount = 8, unit = "piece" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 4, unit = "tbsp" },
+]
+steps = [
+  "Peel the raw bananas, cut them into 3 cm chunks and break the cauliflower into small florets.",
+  "Put the raw banana, cauliflower and peas in a pan with the water and boil for 12 to 15 minutes, until a knife slides easily through the raw banana.",
+  "Drain the vegetables, keeping the cooking liquid, and mash them roughly with a masher.",
+  "Finely chop the bell pepper and the tomatoes.",
+  "Melt half the butter in a wide, heavy pan over medium heat. Add the asafoetida, then the bell pepper, and cook for 4 minutes, until it softens.",
+  "Add the tomatoes, kashmiri chilli powder, pav bhaji masala and turmeric and cook for 6 to 8 minutes, mashing as you go, until the tomatoes break down and the butter shows at the edges.",
+  "Add the mashed vegetables and the salt, loosen with some of the cooking liquid and cook for 10 minutes, mashing and stirring, until thick and glossy.",
+  "Split the pav and toast them cut side down on a hot griddle with the rest of the butter for 1 minute, until golden and crisp.",
+  "Squeeze the lemon over the bhaji and scatter over the chopped coriander leaves. Taste and add more salt if needed, and serve hot with the pav.",
+]
+
+[[recipe]]
+id = "01a240e7-19db-7acc-b29a-a28b243bd9c1"
+name = "Jain Sev Tameta nu Shaak"
+serves = 3
+prep_minutes = 10
+cook_minutes = 20
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["tangy", "spicy", "comforting"]
+also_known_as = ["jain sev tamatar", "jain sev tameta"]
+pairs_with = ["01a18b5a-d32d-7abf-acf8-0c6a378df2fa", "01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Bajra Rotla, Phulka, Cucumber Raita
+ingredients = [
+  { id = "tomato", amount = 5, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "curry-leaves", amount = 8, unit = "leaf" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "jaggery", amount = 1, unit = "tbsp" },
+  { id = "water", amount = 120, unit = "ml" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "sev", amount = 1, unit = "cup" },
+]
+steps = [
+  "Chop the tomatoes into small pieces and slit the green chillies lengthways.",
+  "Heat the oil in a pan over medium heat. Add the mustard seeds and let them pop for 20 seconds, then add the cumin seeds.",
+  "Add the asafoetida, curry leaves and green chillies and stir for 30 seconds, until the leaves crackle.",
+  "Add the tomatoes, turmeric, red chilli powder, coriander powder and salt and cook for 6 to 8 minutes, until the tomatoes collapse into a soft, thick masala.",
+  "Stir in the jaggery and the water and simmer for 3 minutes, until the gravy turns glossy.",
+  "Finely chop the coriander leaves.",
+  "Just before serving, fold the sev into the hot gravy and scatter over the coriander leaves. Taste and add more salt if needed, and serve at once while the sev still has some bite.",
+]
+
+[[recipe]]
+id = "01a240e7-19dc-79ba-89a9-7c18b367c87f"
+name = "Jain Pithla Bhakri"
+serves = 4
+prep_minutes = 20
+cook_minutes = 45
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["comforting", "spicy", "hearty"]
+weather = ["rainy-day-cosy"]
+also_known_as = ["jain zunka bhakri style pithla"]
+pairs_with = ["01a18b5a-d31f-7cbf-aa46-53574c3a3ee7", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18bae-8f44-7c2a-a430-1b91b02ba245"]  # Bhindi Sambhariya, Cucumber Raita, Kokum Sharbat
+ingredients = [
+  { id = "sorghum-flour", amount = 2, unit = "cup" },
+  { id = "salt", to_taste = true },
+  { id = "water", amount = 750, unit = "ml" },
+  { id = "gram-flour", amount = 1, unit = "cup" },
+  { id = "green-chillies", amount = 3, unit = "piece" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 4, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "curry-leaves", amount = 10, unit = "leaf" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Mix the sorghum flour with a little of the salt, then knead in a third of the water, warmed, a little at a time until you have a soft, smooth dough that doesn't crack.",
+  "Divide the dough into balls about 6 cm across. Pat each one out on a floured board with wet palms into a round about 15 cm across and 5 mm thick.",
+  "Cook each bhakri on a hot griddle over medium heat for 2 minutes a side, brushing the top with a little of the rest of the water, until brown spots appear and it puffs slightly. Keep them warm in a cloth.",
+  "Whisk the gram flour with the rest of the water until there are no lumps.",
+  "Finely chop the green chillies, the tomato and the coriander leaves.",
+  "Heat the oil in a deep pan over medium heat. Add the mustard seeds and cumin seeds and let them crackle for 20 seconds, then add the asafoetida, curry leaves and green chillies.",
+  "Add the tomato and turmeric and cook for 2 minutes, until the tomato softens.",
+  "Pour in the gram flour mixture with the rest of the salt and cook for 8 to 10 minutes, stirring all the time, until it thickens, turns glossy and leaves the sides of the pan.",
+  "Stir in the coriander leaves. Taste and add more salt if needed, and serve hot with the bhakri.",
+]
+
+[[recipe]]
+id = "01a240e7-19dd-7d1c-b2b9-efa1175ac2ff"
+name = "Jain Rajasthani Kadhi"
+serves = 4
+prep_minutes = 10
+cook_minutes = 35
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["tangy", "comforting", "spicy"]
+weather = ["rainy-day-cosy", "under-the-weather"]
+also_known_as = ["jain marwari kadhi"]
+pairs_with = ["01a15175-3c10-76ca-bf43-23fffb096acd", "01a18b5a-d343-7c1d-a464-f1e946eea2e3", "01a18b5a-d33f-7442-990c-2210c905c9ea"]  # Jeera Rice, Bajre ki Roti, Ker Sangri
+ingredients = [
+  { id = "curd", amount = 2, unit = "cup" },
+  { id = "gram-flour", amount = 4, unit = "tbsp" },
+  { id = "water", amount = 750, unit = "ml" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "ghee", amount = 1.5, unit = "tbsp" },
+  { id = "fenugreek-seeds", amount = 0.25, unit = "tsp" },
+  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
+  { id = "dried-red-chillies", amount = 3, unit = "piece" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Whisk the curd, gram flour, water, turmeric, red chilli powder and salt in a deep pan until completely smooth.",
+  "Set the pan over medium heat and bring to the boil, stirring all the time, for 8 to 10 minutes, until it thickens slightly and no longer looks grainy.",
+  "Lower the heat and simmer for 15 to 20 minutes, stirring now and then, until it coats the back of a spoon and the raw gram flour taste has gone.",
+  "Heat the ghee in a small pan over medium heat. Add the fenugreek seeds and cumin seeds and fry for 20 seconds, until the fenugreek seeds turn golden.",
+  "Add the dried red chillies and asafoetida and fry for 10 seconds more, until the chillies darken.",
+  "Pour the hot tempering over the kadhi and cover the pan for 2 minutes so the aroma soaks in.",
+  "Chop the coriander leaves and stir them in. Taste and add more salt if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19de-78d5-8494-528a56f09ba5"
+name = "Jain Gatte ki Sabzi"
+serves = 4
+prep_minutes = 25
+cook_minutes = 40
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["spicy", "tangy", "hearty"]
+also_known_as = ["jain besan gatte", "jain gatte ka saag"]
+pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c10-76ca-bf43-23fffb096acd", "01a18b6c-22f0-7e80-ab0f-a1d83b9f1ab4"]  # Phulka, Jeera Rice, Panchkuta
+ingredients = [
+  { id = "gram-flour", amount = 1.5, unit = "cup" },
+  { id = "carom-seeds", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 2, unit = "tsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "curd", amount = 1.5, unit = "cup" },
+  { id = "water", amount = 300, unit = "ml" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "dried-fenugreek-leaves", amount = 1, unit = "tbsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Mix the gram flour with the carom seeds and a little each of the red chilli powder, turmeric, salt, oil and curd, and knead to a stiff dough, adding a few drops of the water only if needed.",
+  "Roll the dough into logs about 2 cm thick.",
+  "Bring plenty of water to the boil in a wide pan, slide in the logs and boil for 12 to 15 minutes, until they float and look slightly shiny.",
+  "Lift out the logs and leave them for 5 minutes. Slice them into 1.5 cm rounds; these are the gatte.",
+  "Whisk the rest of the curd with the coriander powder and the rest of the red chilli powder and turmeric until smooth.",
+  "Heat the rest of the oil in a pan over medium heat. Add the cumin seeds and asafoetida and let them sizzle for 20 seconds, until the seeds darken a shade.",
+  "Lower the heat, pour in the spiced curd and stir for 3 to 4 minutes, until it comes to a simmer without splitting.",
+  "Add the rest of the water, the gatte and the rest of the salt, and simmer for 8 to 10 minutes, until the gravy thickens and the gatte soak it up.",
+  "Crush the dried fenugreek leaves over the pan, stir in the garam masala and cook for 1 minute, until fragrant.",
+  "Chop the coriander leaves and scatter them over. Taste and add more salt if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19df-775c-9691-4514fda21a22"
+name = "Jain Vegetable Hakka Noodles"
+serves = 3
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "indo-chinese"
+courses = ["mains"]
+moods = ["savoury", "spicy"]
+also_known_as = ["jain hakka noodles", "jain veg hakka noodles"]
+pairs_with = ["01a240e7-19e5-72b3-9c17-b898920c8a78", "01a240e7-19f4-7a82-a7b2-8372da9d33c7"]  # Jain Vegetable Manchurian, Chilli Baby Corn
+ingredients = [
+  { id = "cabbage", amount = 2, unit = "cup" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "french-beans", amount = 100, unit = "g" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "hakka-noodles", amount = 200, unit = "g" },
+  { id = "water", amount = 2, unit = "l" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "soy-sauce", amount = 2, unit = "tbsp" },
+  { id = "white-vinegar", amount = 1, unit = "tbsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "sugar", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Shred the cabbage finely, cut the bell pepper into thin strips, slice the french beans thinly on the diagonal and slit the green chillies.",
+  "Boil the hakka noodles in the water with a little of the salt for 3 to 4 minutes, until just tender.",
+  "Drain the noodles, rinse them under cold running water, toss with a little of the oil and spread them out to dry.",
+  "Heat the rest of the oil in a wok over high heat until it shimmers. Add the asafoetida and green chillies and stir for 10 seconds.",
+  "Add the french beans and stir-fry for 2 minutes, then add the cabbage and bell pepper and stir-fry for 2 minutes more, until just wilted but still crunchy.",
+  "Add the hakka noodles, soy sauce, white vinegar, black pepper, sugar and the rest of the salt and toss over high heat for 2 minutes, until the noodles are hot and evenly coated.",
+  "Taste and add more soy sauce, white vinegar or salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19e0-7ce4-9320-d1fadc71ffa5"
+name = "Jain Penne Arrabbiata"
+serves = 4
+prep_minutes = 10
+cook_minutes = 25
+cuisine = "italian"
+courses = ["mains"]
+moods = ["spicy", "tangy"]
+also_known_as = ["jain pasta arrabbiata"]
+pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a240e7-19e6-798f-9854-b673c622abbf"]  # Caprese Salad, Focaccia, Jain Bruschetta
+ingredients = [
+  { id = "water", amount = 3, unit = "l" },
+  { id = "salt", to_taste = true },
+  { id = "extra-virgin-olive-oil", amount = 4, unit = "tbsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "chilli-flakes", amount = 1, unit = "tsp" },
+  { id = "tomato-paste", amount = 1, unit = "tbsp" },
+  { id = "canned-tomatoes", amount = 1, unit = "can" },
+  { id = "dried-oregano", amount = 1, unit = "tsp" },
+  { id = "sugar", amount = 0.5, unit = "tsp" },
+  { id = "pasta", amount = 400, unit = "g" },
+  { id = "basil", amount = 12, unit = "leaf" },
+]
+steps = [
+  "Bring a large pan of the water to the boil and add plenty of the salt.",
+  "Warm the extra virgin olive oil in a wide frying pan over medium-low heat. Add the asafoetida and chilli flakes and let them sizzle gently for 30 seconds, until fragrant and tinted red.",
+  "Add the tomato paste and stir for 1 minute, until it darkens a shade.",
+  "Tip in the canned tomatoes, crushing them with a spoon, then add the dried oregano and sugar. Simmer for 15 minutes, stirring now and then, until thick and glossy.",
+  "Meanwhile, cook the penne in the boiling water for 1 minute less than the packet says, until just al dente.",
+  "Scoop out some of the cooking water, then drain the pasta and add it to the sauce.",
+  "Toss over high heat for 1 to 2 minutes, adding a splash of the cooking water, until the sauce clings to the pasta.",
+  "Tear in the basil. Taste and add more salt or chilli flakes if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19e1-7b0b-9b82-e46ce3c38549"
+name = "Jain Misal Pav"
+serves = 4
+prep_minutes = 20
+cook_minutes = 40
+plan_ahead = { wait_minutes = 1200, note = "soak and sprout the moth beans" }
+cuisine = "west-indian"
+courses = ["breakfast", "mains"]
+moods = ["spicy", "tangy", "hearty"]
+weather = ["rainy-day-cosy", "warming"]
+also_known_as = ["jain matki misal"]
+pairs_with = ["01a18bae-8f44-7c2a-a430-1b91b02ba245", "01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c2a-7329-8454-367648dbe421"]  # Kokum Sharbat, Cucumber Raita, Nimbu Pani
+ingredients = [
+  { id = "moth-beans", amount = 1, unit = "cup" },
+  { id = "water", amount = 1, unit = "l" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "dried-coconut", amount = 3, unit = "tbsp" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "curry-leaves", amount = 10, unit = "leaf" },
+  { id = "kashmiri-chilli-powder", amount = 2, unit = "tsp" },
+  { id = "goda-masala", amount = 2, unit = "tsp" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "pav", amount = 8, unit = "piece" },
+  { id = "sev", amount = 1, unit = "cup" },
+]
+steps = [
+  "Rinse the moth beans, cover them with plenty of water and soak for 8 hours.",
+  "Drain the moth beans, tie them loosely in a damp cloth and leave them in a warm spot for 12 hours, until short sprouts appear.",
+  "Put the sprouted moth beans in a pan with half the water, the turmeric and a little of the salt and simmer for 12 to 15 minutes, until tender but still whole.",
+  "Toast the dried coconut in a dry pan over medium-low heat for 3 minutes, until golden, then grind it with the tomatoes to a smooth paste.",
+  "Heat the oil in a deep pan over medium heat. Add the mustard seeds and let them pop for 20 seconds, then add the asafoetida and curry leaves.",
+  "Add the ground paste, the kashmiri chilli powder and the goda masala and cook for 6 to 8 minutes, until the masala darkens and the oil rises to the top.",
+  "Add the moth beans with their cooking liquid, the rest of the water and the rest of the salt, and simmer for 10 minutes, until the gravy is thin and fiery with a red layer floating on top.",
+  "Chop the coriander leaves and cut the lemon into wedges.",
+  "Toast the pav on a hot griddle for 1 minute, until warm and lightly crisp.",
+  "Ladle the misal into bowls and top with the sev and coriander leaves. Taste and add more salt if needed, and serve with the lemon wedges and pav.",
+]
+
+[[recipe]]
+id = "01a240e7-19e2-7acf-b4cf-f58694acb1a7"
+name = "Jain Methi Thepla"
+serves = 4
+prep_minutes = 25
+cook_minutes = 25
+cuisine = "west-indian"
+courses = ["breakfast", "rice-breads"]
+moods = ["savoury", "fresh-herby"]
+also_known_as = ["jain methi na thepla"]
+pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a240e7-19db-7acc-b29a-a28b243bd9c1", "01a188e4-2cd3-7853-8804-0034c2b6a9f7"]  # Cucumber Raita, Jain Sev Tameta nu Shaak, Boondi Raita
+ingredients = [
+  { id = "fenugreek-leaves", amount = 1, unit = "cup" },
+  { id = "whole-wheat-flour", amount = 2, unit = "cup" },
+  { id = "gram-flour", amount = 2, unit = "tbsp" },
+  { id = "curd", amount = 0.5, unit = "cup" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "sesame-seeds", amount = 1, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "water", amount = 60, unit = "ml" },
+]
+steps = [
+  "Pick the fenugreek leaves off their stems, rinse them well and chop them finely.",
+  "Mix the fenugreek leaves with the whole wheat flour, gram flour, curd, turmeric, red chilli powder, sesame seeds, asafoetida, sugar, salt and a little of the oil.",
+  "Knead in the water a little at a time to a soft, smooth dough, then cover and rest it for 15 minutes.",
+  "Divide the dough into golf-ball-sized pieces and roll each one thinly into a round about 18 cm across, dusting with a little extra whole wheat flour.",
+  "Cook each thepla on a hot griddle over medium heat for 1 minute, until small bubbles appear, then flip it.",
+  "Brush the top with a little of the rest of the oil, flip again and cook for 1 minute more, pressing with a spatula, until golden spots cover both sides.",
+  "Taste the first thepla and work a little more salt into the rest of the dough if needed. Stack the cooked theplas in a cloth so they stay soft.",
+]
+
+[[recipe]]
+id = "01a240e7-19e3-7c4c-bfa4-4765e12d9db6"
+name = "Jain Dabeli"
+serves = 4
+prep_minutes = 25
+cook_minutes = 30
+cuisine = "street-food"
+courses = ["snacks-starters"]
+moods = ["sweet-sour", "spicy", "crispy"]
+also_known_as = ["jain kutchi dabeli"]
+pairs_with = ["01a188e4-2cf8-7c0a-8505-3c257a0d73d6", "01a15175-3c2a-7329-8454-367648dbe421"]  # Jaljeera, Nimbu Pani
+ingredients = [
+  { id = "raw-banana", amount = 2, unit = "large" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "coriander-seeds", amount = 2, unit = "tsp" },
+  { id = "fennel-seeds", amount = 1, unit = "tsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "dried-red-chillies", amount = 3, unit = "piece" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "tamarind-chutney", amount = 6, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "peanuts", amount = 3, unit = "tbsp" },
+  { id = "pomegranate", amount = 4, unit = "tbsp" },
+  { id = "pav", amount = 8, unit = "piece" },
+  { id = "sev", amount = 1, unit = "cup" },
+  { id = "butter", amount = 30, unit = "g" },
+]
+steps = [
+  "Boil the raw bananas whole in their skins in the water for 15 minutes, until a knife slides in easily.",
+  "Peel the raw bananas while still warm and mash them smoothly.",
+  "Dry-roast the coriander seeds, fennel seeds, cumin seeds, dried red chillies and cinnamon in a small pan for 2 minutes, until fragrant, then grind them to a fine powder.",
+  "Heat the oil in a pan over medium heat. Add the asafoetida, the ground spices and half the tamarind chutney and stir for 1 minute, until bubbling.",
+  "Add the mashed raw banana, salt and sugar and cook for 4 to 5 minutes, stirring, until the filling is thick and leaves the pan.",
+  "Chop the coriander leaves.",
+  "Spread the filling on a plate and scatter the peanuts, pomegranate and coriander leaves over it.",
+  "Slit each pav on one side without cutting through, spread the inside with the rest of the tamarind chutney and stuff it with the filling.",
+  "Roll the open edges in the sev so it sticks to the filling.",
+  "Toast the stuffed pav in the butter on a hot griddle for 1 minute a side, until crisp. Taste and add more salt if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19e4-78cd-bef8-6aee9ad2bfd0"
+name = "Jain Vada Pav"
+serves = 4
+prep_minutes = 25
+cook_minutes = 35
+cuisine = "street-food"
+courses = ["snacks-starters"]
+moods = ["spicy", "crispy", "comforting"]
+weather = ["rainy-day-cosy"]
+also_known_as = ["jain wada pav", "kacha kela vada pav"]
+pairs_with = ["01a18bae-8f44-7c2a-a430-1b91b02ba245", "01a188e4-2cf8-7c0a-8505-3c257a0d73d6"]  # Kokum Sharbat, Jaljeera
+ingredients = [
+  { id = "raw-banana", amount = 3, unit = "medium" },
+  { id = "water", amount = 180, unit = "ml" },
+  { id = "green-chillies", amount = 6, unit = "piece" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "oil", amount = 500, unit = "ml" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "curry-leaves", amount = 8, unit = "leaf" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "gram-flour", amount = 1, unit = "cup" },
+  { id = "rice-flour", amount = 1, unit = "tbsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "baking-soda", amount = 1, unit = "pinch" },
+  { id = "dried-coconut", amount = 3, unit = "tbsp" },
+  { id = "pav", amount = 8, unit = "piece" },
+]
+steps = [
+  "Boil the raw bananas whole in their skins in plenty of water for 15 minutes, until a knife slides in easily.",
+  "Peel and coarsely mash the raw bananas, and finely chop half the green chillies and all the coriander leaves.",
+  "Heat a little of the oil in a pan over medium heat. Add the mustard seeds and let them pop for 20 seconds, then add the asafoetida, curry leaves, chopped green chillies and turmeric.",
+  "Add the mashed raw banana and salt and stir for 2 minutes, until well mixed and dry. Take off the heat, squeeze in the lemon and stir in the coriander leaves.",
+  "Shape the filling into balls about 4 cm across and flatten them slightly.",
+  "Whisk the gram flour, rice flour, most of the red chilli powder, the baking soda and a little salt adding the water a little at a time, to make a thick batter that coats a spoon.",
+  "Heat the rest of the oil in a deep pan to 180°C. Dip each ball in the batter and fry a few at a time for 3 to 4 minutes, until golden and crisp.",
+  "Fry the rest of the green chillies in the hot oil for 30 seconds, until blistered.",
+  "Toast the dried coconut with the rest of the red chilli powder in a dry pan for 2 minutes, until golden, to make a dry chutney.",
+  "Slit the pav, sprinkle in the dry chutney and tuck a hot vada inside each one. Taste and add more salt if needed, and serve with the blistered green chillies.",
+]
+
+[[recipe]]
+id = "01a240e7-19e5-72b3-9c17-b898920c8a78"
+name = "Jain Vegetable Manchurian"
+serves = 4
+prep_minutes = 25
+cook_minutes = 30
+cuisine = "indo-chinese"
+courses = ["snacks-starters", "mains"]
+moods = ["spicy", "savoury", "sweet-sour"]
+also_known_as = ["jain veg manchurian", "jain cabbage manchurian"]
+pairs_with = ["01a240e7-19df-775c-9691-4514fda21a22", "01a240e7-19f4-7a82-a7b2-8372da9d33c7"]  # Jain Vegetable Hakka Noodles, Chilli Baby Corn
+ingredients = [
+  { id = "cabbage", amount = 3, unit = "cup" },
+  { id = "bell-pepper", amount = 1, unit = "small" },
+  { id = "french-beans", amount = 50, unit = "g" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "celery", amount = 1, unit = "piece" },
+  { id = "salt", to_taste = true },
+  { id = "cornflour", amount = 5, unit = "tbsp" },
+  { id = "all-purpose-flour", amount = 4, unit = "tbsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "oil", amount = 400, unit = "ml" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "soy-sauce", amount = 2, unit = "tbsp" },
+  { id = "white-vinegar", amount = 1, unit = "tbsp" },
+  { id = "kashmiri-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "water", amount = 250, unit = "ml" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Very finely chop the cabbage, bell pepper and french beans, and finely chop the green chillies and celery, keeping them separate.",
+  "Sprinkle a little of the salt over the chopped cabbage mixture and leave it for 10 minutes, then squeeze out the liquid with your hands and keep it.",
+  "Mix the squeezed vegetables with most of the cornflour, the all-purpose flour and the black pepper, and shape into balls about 3 cm across.",
+  "Heat the oil in a wok to 180°C and fry the balls a few at a time for 4 to 5 minutes, until deep golden. Drain them on paper.",
+  "Pour off all but a little of the oil. Add the asafoetida, green chillies and celery and stir-fry over high heat for 1 minute, until fragrant.",
+  "Add the soy sauce, white vinegar, kashmiri chilli powder, sugar, the vegetable liquid and half the water and bring to the boil.",
+  "Stir the rest of the cornflour into the rest of the water, pour it in and simmer for 1 to 2 minutes, until the sauce turns glossy and coats a spoon.",
+  "Add the fried balls and toss for 1 minute, until coated.",
+  "Chop the coriander leaves and scatter them over. Taste and add more soy sauce or salt if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19e6-798f-9854-b673c622abbf"
+name = "Jain Bruschetta"
+serves = 4
+prep_minutes = 20
+cook_minutes = 12
+cuisine = "italian"
+courses = ["snacks-starters"]
+moods = ["fresh-herby", "tangy", "crispy"]
+weather = ["just-pleasant"]
+also_known_as = ["jain tomato bruschetta"]
+pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a240e7-19e0-7ce4-9320-d1fadc71ffa5", "01a240e7-19f0-7cd6-87f5-74e258ae07ac"]  # Caprese Salad, Jain Penne Arrabbiata, Butternut Squash Risotto
+ingredients = [
+  { id = "tomato", amount = 3, unit = "medium" },
+  { id = "basil", amount = 10, unit = "leaf" },
+  { id = "salt", to_taste = true },
+  { id = "olive-oil", amount = 4, unit = "tbsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "baguette", amount = 1, unit = "piece" },
+  { id = "balsamic-vinegar", amount = 1, unit = "tsp" },
+  { id = "dried-oregano", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Heat the oven to 200°C.",
+  "Cut the tomatoes in half, scoop out the seeds and dice the flesh into 5 mm cubes. Tear the basil.",
+  "Put the tomatoes in a sieve with a little of the salt and leave them to drain for 10 minutes.",
+  "Warm half the olive oil with the asafoetida in a small pan over low heat for 30 seconds, until fragrant, then take it off the heat.",
+  "Slice the baguette on the diagonal about 1.5 cm thick and brush one side of each slice with the infused olive oil.",
+  "Bake the slices on a tray for 8 to 10 minutes, until crisp and golden at the edges.",
+  "Toss the drained tomatoes with the basil, the rest of the olive oil, the balsamic vinegar, the dried oregano and the black pepper.",
+  "Pile the tomato mixture onto the warm toasts. Taste and add more salt or black pepper if needed, and serve at once.",
+]
+
+[[recipe]]
+id = "01a240e7-19e7-7cd6-9f4a-0d3614915264"
+name = "Jain Tawa Pulao"
+serves = 3
+prep_minutes = 15
+cook_minutes = 30
+cuisine = "street-food"
+courses = ["rice-breads", "mains"]
+moods = ["spicy", "savoury", "comforting"]
+also_known_as = ["jain mumbai tawa pulao"]
+pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd3-7853-8804-0034c2b6a9f7"]  # Cucumber Raita, Boondi Raita
+ingredients = [
+  { id = "basmati-rice", amount = 1, unit = "cup" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "salt", to_taste = true },
+  { id = "bell-pepper", amount = 1, unit = "large" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "butter", amount = 40, unit = "g" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "peas", amount = 0.5, unit = "cup" },
+  { id = "pav-bhaji-masala", amount = 1.5, unit = "tbsp" },
+  { id = "kashmiri-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+]
+steps = [
+  "Rinse the basmati rice until the water runs clear, then leave it to soak for 20 minutes.",
+  "Boil the basmati rice in the water with a little of the salt for 8 to 10 minutes, until just cooked but still separate. Drain it and spread it out to cool.",
+  "Finely chop the bell pepper and the tomatoes.",
+  "Melt the butter on a large tawa or wide pan over medium heat. Add the cumin seeds and asafoetida and let them sizzle for 20 seconds, until the seeds darken a shade.",
+  "Add the bell pepper and peas and cook for 3 minutes, until the bell pepper softens.",
+  "Add the tomatoes, pav bhaji masala, kashmiri chilli powder, turmeric and the rest of the salt and cook for 4 to 5 minutes, mashing, until the tomatoes break down into a thick masala.",
+  "Add the basmati rice and toss gently over high heat for 2 to 3 minutes, until every grain is coated and hot.",
+  "Chop the coriander leaves and fold them in with the lemon juice. Taste and add more salt if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19e8-784b-b4bd-17065ab45c61"
+name = "Raw Banana Kofta Curry"
+serves = 4
+prep_minutes = 30
+cook_minutes = 45
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["creamy", "comforting", "hearty"]
+weather = ["cosy-night-in"]
+also_known_as = ["kache kele ke kofte", "kela kofta curry"]
+pairs_with = ["01a188ac-05ad-7540-a452-90d483cf792b", "01a15175-3c10-76ca-bf43-23fffb096acd", "01a188ac-05a4-7d6b-8b51-b0183f72ee48"]  # Butter Naan, Jeera Rice, Lachha Paratha
+ingredients = [
+  { id = "raw-banana", amount = 3, unit = "medium" },
+  { id = "water", amount = 500, unit = "ml" },
+  { id = "paneer", amount = 100, unit = "g" },
+  { id = "green-chillies", amount = 1, unit = "piece" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "cornflour", amount = 2, unit = "tbsp" },
+  { id = "garam-masala", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 400, unit = "ml" },
+  { id = "tomato", amount = 4, unit = "medium" },
+  { id = "cashews", amount = 20, unit = "g" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "bay-leaves", amount = 1, unit = "leaf" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "kashmiri-chilli-powder", amount = 1.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "sugar", amount = 0.5, unit = "tsp" },
+  { id = "cream", amount = 3, unit = "tbsp" },
+  { id = "dried-fenugreek-leaves", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Boil the raw bananas whole in their skins in plenty of water for 15 minutes, until a knife slides in easily.",
+  "Peel and finely mash the raw bananas, grate the paneer and finely chop the green chilli and the coriander leaves.",
+  "Mix the raw banana, paneer, green chilli, half the coriander leaves, the cornflour, half the garam masala and a little of the salt, and roll into 12 smooth balls.",
+  "Heat the oil in a deep pan to 175°C and fry the koftas a few at a time for 3 to 4 minutes, until golden brown. Drain them on paper.",
+  "Blend the tomatoes and cashews to a smooth puree with a little of the water.",
+  "Heat a little of the frying oil in a pan over medium heat. Add the cumin seeds, bay leaf and asafoetida and let them sizzle for 20 seconds.",
+  "Add the tomato and cashew puree, kashmiri chilli powder, coriander powder and turmeric and cook for 10 to 12 minutes, stirring often, until thick and the oil shows at the edges.",
+  "Pour in the rest of the water with the sugar and the rest of the salt, and simmer for 5 minutes, until the gravy pours easily but coats a spoon.",
+  "Stir in the cream, the rest of the garam masala and the dried fenugreek leaves, crushed between your palms, and simmer for 1 minute, until just bubbling.",
+  "Drop the koftas into the gravy just before serving and scatter over the rest of the coriander leaves. Taste and add more salt if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19e9-7d17-a420-660aa4f59290"
+name = "Tuver Totha"
+serves = 4
+prep_minutes = 15
+cook_minutes = 35
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["spicy", "hearty", "comforting"]
+weather = ["warming"]
+also_known_as = ["lilva totha", "tuvar totha"]
+pairs_with = ["01a18b5a-d32d-7abf-acf8-0c6a378df2fa", "01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Bajra Rotla, Phulka, Cucumber Raita
+ingredients = [
+  { id = "green-pigeon-peas", amount = 300, unit = "g" },
+  { id = "water", amount = 500, unit = "ml" },
+  { id = "salt", to_taste = true },
+  { id = "green-chillies", amount = 3, unit = "piece" },
+  { id = "tomato", amount = 3, unit = "medium" },
+  { id = "ghee", amount = 2, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "jaggery", amount = 1, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+]
+steps = [
+  "Rinse the green pigeon peas, then boil them in the water with a little of the salt for 12 to 15 minutes, until soft but still holding their shape.",
+  "Finely chop the green chillies and the tomatoes.",
+  "Heat the ghee in a heavy pan over medium heat, add the cumin seeds and let them sizzle for 20 seconds, then add the asafoetida and green chillies.",
+  "Add the tomatoes, red chilli powder, coriander powder and turmeric and cook for 7 to 8 minutes, until the masala is thick and the ghee separates.",
+  "Add the green pigeon peas with their cooking liquid, the jaggery and the rest of the salt, and simmer for 10 minutes, crushing some of them against the pan, until the gravy is thick.",
+  "Stir in the garam masala and cook for 1 minute, until fragrant.",
+  "Squeeze in the lemon juice, then chop the coriander leaves and stir them in. Taste and add more salt if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19ea-7af7-be93-153028f80455"
+name = "Kaju Tameta nu Shaak"
+serves = 4
+prep_minutes = 10
+cook_minutes = 25
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["sweet-sour", "spicy", "creamy"]
+also_known_as = ["kaju tameta", "kathiyawadi kaju tamatar"]
+pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a18b5a-d32d-7abf-acf8-0c6a378df2fa", "01a15175-3c10-76ca-bf43-23fffb096acd"]  # Phulka, Bajra Rotla, Jeera Rice
+ingredients = [
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "cashews", amount = 120, unit = "g" },
+  { id = "tomato", amount = 5, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "kashmiri-chilli-powder", amount = 2, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "water", amount = 120, unit = "ml" },
+  { id = "butter", amount = 15, unit = "g" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Heat the oil in a pan over medium-low heat and fry the cashews for 3 to 4 minutes, stirring, until golden. Lift them out.",
+  "Chop the tomatoes and slit the green chillies.",
+  "Put the pan back over medium heat, add the cumin seeds and let them sizzle for 20 seconds, then add the asafoetida and green chillies.",
+  "Add the tomatoes, kashmiri chilli powder, coriander powder, turmeric, sugar and salt and cook for 8 minutes, until the tomatoes collapse into a jammy masala.",
+  "Add the water and the cashews and simmer for 4 to 5 minutes, until the cashews soften slightly and the gravy clings to them.",
+  "Stir in the butter and garam masala and cook for 1 minute, until glossy.",
+  "Chop the coriander leaves and scatter them over. Taste and add more salt if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19eb-78e4-8ad9-b6271a4ff1b8"
+name = "Bhindi Kadhi"
+serves = 4
+prep_minutes = 15
+cook_minutes = 30
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["tangy", "comforting"]
+weather = ["under-the-weather"]
+also_known_as = ["bhinda ni kadhi", "okra kadhi"]
+pairs_with = ["01a15175-3c10-76ca-bf43-23fffb096acd", "01a18b5a-d32d-7abf-acf8-0c6a378df2fa", "01a188ac-05a7-7dde-b069-03b15b2dd2b3"]  # Jeera Rice, Bajra Rotla, Phulka
+ingredients = [
+  { id = "okra", amount = 200, unit = "g" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "curd", amount = 1.5, unit = "cup" },
+  { id = "gram-flour", amount = 3, unit = "tbsp" },
+  { id = "water", amount = 600, unit = "ml" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "sugar", amount = 2, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "ghee", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
+  { id = "fenugreek-seeds", amount = 0.25, unit = "tsp" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "curry-leaves", amount = 8, unit = "leaf" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Rinse and dry the okra completely, trim the ends and cut it into 2 cm lengths. Slit the green chillies.",
+  "Heat the oil in a frying pan over medium heat and fry the okra for 6 to 8 minutes, stirring now and then, until lightly browned and no longer sticky.",
+  "Whisk the curd, gram flour, water, turmeric, sugar and salt until smooth.",
+  "Heat the ghee in a deep pan over medium heat. Add the mustard seeds, cumin seeds, fenugreek seeds and cinnamon and let them crackle for 20 seconds.",
+  "Add the curry leaves, asafoetida and green chillies and stir for 10 seconds, until the leaves crackle.",
+  "Pour in the curd mixture and bring it to the boil over medium heat, stirring all the time so it doesn't split, for 6 to 8 minutes, until it thickens slightly.",
+  "Add the okra and simmer for 8 to 10 minutes, until the kadhi coats a spoon and the okra is tender.",
+  "Chop the coriander leaves and stir them in. Taste and add more salt or sugar if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19ec-7b88-b9a1-758a1229bf01"
+name = "Valor Muthia nu Shaak"
+serves = 4
+prep_minutes = 30
+cook_minutes = 35
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["valor muthia", "papdi muthia nu shaak"]
+pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a188ac-0597-7bfe-8ab8-24300d82453f", "01a188e4-2cd3-7853-8804-0034c2b6a9f7"]  # Phulka, Plain Paratha, Boondi Raita
+ingredients = [
+  { id = "fenugreek-leaves", amount = 0.5, unit = "cup" },
+  { id = "gram-flour", amount = 0.5, unit = "cup" },
+  { id = "whole-wheat-flour", amount = 0.25, unit = "cup" },
+  { id = "curd", amount = 2, unit = "tbsp" },
+  { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "flat-beans", amount = 300, unit = "g" },
+  { id = "carom-seeds", amount = 0.5, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "water", amount = 240, unit = "ml" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+]
+steps = [
+  "Pick the fenugreek leaves off their stems, rinse them and chop them finely.",
+  "Mix the fenugreek leaves, gram flour, whole wheat flour, curd, sugar, a little each of the red chilli powder, turmeric and salt, and a little of the oil into a firm dough.",
+  "Shape the dough into small dumplings about 3 cm long, squeezing each one in your fist.",
+  "String the flat beans and break them into 3 cm lengths.",
+  "Heat the rest of the oil in a wide pan over medium heat. Add the carom seeds and asafoetida and let them sizzle for 15 seconds.",
+  "Add the flat beans, the coriander powder and the rest of the red chilli powder, turmeric and salt, and stir for 2 minutes, until coated.",
+  "Pour in the water, lay the dumplings on top, cover and cook over low heat for 15 to 18 minutes, until the flat beans are tender and the dumplings are firm all the way through.",
+  "Uncover and stir gently for 2 minutes, until any liquid has dried up and the dumplings are lightly browned in places.",
+  "Squeeze over the lemon. Taste and add more salt if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19ed-7714-aa06-8792e240c1c5"
+name = "Khatta Moong"
+serves = 4
+prep_minutes = 10
+cook_minutes = 40
+plan_ahead = { wait_minutes = 360, note = "soak the mung beans" }
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["tangy", "comforting"]
+weather = ["under-the-weather", "rainy-day-cosy"]
+also_known_as = ["khatta mag", "gujarati khatta mung"]
+pairs_with = ["01a15175-3c10-76ca-bf43-23fffb096acd", "01a18b5a-d32d-7abf-acf8-0c6a378df2fa", "01a188ac-05a7-7dde-b069-03b15b2dd2b3"]  # Jeera Rice, Bajra Rotla, Phulka
+ingredients = [
+  { id = "mung-beans", amount = 1, unit = "cup" },
+  { id = "water", amount = 1, unit = "l" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "curd", amount = 1, unit = "cup" },
+  { id = "gram-flour", amount = 1, unit = "tbsp" },
+  { id = "jaggery", amount = 1, unit = "tsp" },
+  { id = "ghee", amount = 1.5, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "cloves", amount = 3, unit = "piece" },
+  { id = "dried-red-chillies", amount = 2, unit = "piece" },
+  { id = "curry-leaves", amount = 8, unit = "leaf" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Rinse the mung beans and soak them in plenty of water for 6 hours.",
+  "Drain the mung beans and simmer them in the water with the turmeric and a little of the salt for 20 to 25 minutes, until soft but still whole.",
+  "Whisk the curd with the gram flour, jaggery and some of the cooking liquid until smooth.",
+  "Heat the ghee in a deep pan over medium heat. Add the cumin seeds, cloves and dried red chillies and let them sizzle for 20 seconds.",
+  "Add the curry leaves, asafoetida and slit green chillies and stir for 10 seconds, until the leaves crackle.",
+  "Lower the heat, pour in the curd mixture and stir for 3 minutes, until it just comes to a simmer without splitting.",
+  "Add the mung beans with the rest of their cooking liquid and the rest of the salt, and simmer for 8 to 10 minutes, until thick and creamy.",
+  "Chop the coriander leaves and stir them in. Taste and add more salt or jaggery if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19ee-78d5-bd19-0d168fb4e28a"
+name = "Methi Moong Dal"
+serves = 4
+prep_minutes = 15
+cook_minutes = 35
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["comforting", "savoury", "fresh-herby"]
+weather = ["under-the-weather"]
+also_known_as = ["moong dal methi", "methi wali dal"]
+pairs_with = ["01a15175-3c10-76ca-bf43-23fffb096acd", "01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a18bae-8f75-7adb-a179-3994da4ce9da"]  # Jeera Rice, Phulka, Kundru Fry
+ingredients = [
+  { id = "moong-dal", amount = 1, unit = "cup" },
+  { id = "water", amount = 1, unit = "l" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "fenugreek-leaves", amount = 1, unit = "cup" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "ghee", amount = 2, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "dried-red-chillies", amount = 2, unit = "piece" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
+  { id = "dry-ginger-powder", amount = 0.25, unit = "tsp" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+]
+steps = [
+  "Rinse the moong dal until the water runs clear.",
+  "Simmer the moong dal in the water with the turmeric and a little of the salt for 20 to 25 minutes, skimming off any foam, until soft and falling apart.",
+  "Pick the fenugreek leaves off their stems, rinse them and chop them finely. Finely chop the tomato.",
+  "Heat the ghee in a pan over medium heat. Add the cumin seeds and dried red chillies and let them sizzle for 20 seconds, then add the asafoetida.",
+  "Add the fenugreek leaves and cook for 3 minutes, until wilted and darker.",
+  "Add the tomato, red chilli powder and dry ginger powder and cook for 3 minutes, until the tomato softens.",
+  "Tip in the cooked moong dal and the rest of the salt and simmer for 5 minutes, stirring, until it is creamy and pours slowly.",
+  "Squeeze in the lemon. Taste and add more salt if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19ef-75cc-873e-b4d852840c31"
+name = "Thai Pumpkin Red Curry"
+serves = 4
+prep_minutes = 30
+cook_minutes = 30
+cuisine = "thai"
+courses = ["mains"]
+moods = ["spicy", "creamy", "fresh-herby"]
+weather = ["cosy-night-in"]
+also_known_as = ["pumpkin tofu red curry", "gaeng phed fak thong jain style"]
+pairs_with = ["01a240e7-19fe-7097-a506-cf458d524eb5", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Thai Sweetcorn Fritters, Cucumber Sunomono
+ingredients = [
+  { id = "dried-red-chillies", amount = 8, unit = "piece" },
+  { id = "water", amount = 300, unit = "ml" },
+  { id = "coriander-seeds", amount = 1, unit = "tsp" },
+  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
+  { id = "lemongrass", amount = 2, unit = "piece" },
+  { id = "makrut-lime-leaves", amount = 4, unit = "leaf" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "lime", amount = 1, unit = "medium" },
+  { id = "pumpkin", amount = 400, unit = "g" },
+  { id = "tofu", amount = 200, unit = "g" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "coconut-milk", amount = 400, unit = "ml" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "palm-sugar", amount = 1, unit = "tbsp" },
+  { id = "thai-basil", amount = 12, unit = "leaf" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Soak the dried red chillies in plenty of hot water for 15 minutes, until soft.",
+  "Toast the coriander seeds and cumin seeds in a dry pan for 1 minute, until fragrant, then grind them to a powder.",
+  "Thinly slice the lemongrass, finely shred the makrut lime leaves, chop the coriander leaves with their stems and grate the zest of the lime.",
+  "Blend the drained chillies, ground spices, lemongrass, half the makrut lime leaves, the coriander leaves and the lime zest to a smooth red paste, adding a little of the water.",
+  "Cut the pumpkin into 2.5 cm cubes, the tofu into 2 cm cubes and the bell pepper into strips.",
+  "Heat the oil in a wok over medium heat, add the asafoetida and the red paste and fry for 3 to 4 minutes, until it smells toasty and starts to stick.",
+  "Pour in half the coconut milk and simmer for 2 minutes, until little pools of fat appear on the surface.",
+  "Add the pumpkin, the rest of the coconut milk and the rest of the water, and simmer for 10 to 12 minutes, until a knife slides easily into the pumpkin.",
+  "Add the tofu, bell pepper, soy sauce and palm sugar and simmer for 3 minutes, until the bell pepper is just tender.",
+  "Tear in the thai basil and the rest of the makrut lime leaves and squeeze in the lime juice. Taste and add more soy sauce, palm sugar or salt if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19f0-7cd6-87f5-74e258ae07ac"
+name = "Butternut Squash Risotto"
+serves = 4
+prep_minutes = 20
+cook_minutes = 45
+cuisine = "italian"
+courses = ["mains"]
+moods = ["creamy", "comforting"]
+weather = ["cosy-night-in", "grey-gloomy"]
+also_known_as = ["risotto alla zucca", "pumpkin risotto"]
+pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a240e7-19e6-798f-9854-b673c622abbf"]  # Caprese Salad, Focaccia, Jain Bruschetta
+ingredients = [
+  { id = "butternut-squash", amount = 500, unit = "g" },
+  { id = "celery", amount = 1, unit = "piece" },
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "water", amount = 1.2, unit = "l" },
+  { id = "butter", amount = 40, unit = "g" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "arborio-rice", amount = 300, unit = "g" },
+  { id = "sage", amount = 6, unit = "leaf" },
+  { id = "nutmeg", amount = 1, unit = "pinch" },
+  { id = "mascarpone", amount = 60, unit = "g" },
+]
+steps = [
+  "Heat the oven to 200°C.",
+  "Peel the butternut squash, scoop out the seeds and cut it into 2 cm cubes. Finely chop the celery.",
+  "Toss two thirds of the butternut squash with the olive oil, a little of the salt and the black pepper, and roast on a tray for 25 minutes, until soft and caramelised at the edges.",
+  "Put the rest of the butternut squash in a pan with the water and simmer for 10 minutes, until soft, then mash it into the liquid and keep this squash broth hot.",
+  "Melt half the butter in a wide pan over medium heat, add the asafoetida and celery and cook for 4 minutes, until soft but not coloured.",
+  "Add the arborio rice and stir for 2 minutes, until the edges of the grains turn translucent.",
+  "Add a ladle of the hot squash broth and stir until it is absorbed. Keep adding it a ladle at a time, stirring often, for 18 to 20 minutes, until the arborio rice is creamy and just tender.",
+  "Fold in the roasted butternut squash, tear in the sage, grate in the nutmeg and add the mascarpone and the rest of the butter. Stir for 1 minute, until glossy.",
+  "Cover and leave for 2 minutes. Taste and add more salt or black pepper if needed, and serve at once.",
+]
+
+[[recipe]]
+id = "01a240e7-19f1-7659-aebc-8317bab0b114"
+name = "Black Bean Tostadas"
+serves = 4
+prep_minutes = 25
+cook_minutes = 20
+cuisine = "mexican-latin"
+courses = ["mains", "snacks-starters"]
+moods = ["crispy", "tangy", "spicy"]
+weather = ["just-pleasant"]
+also_known_as = ["tostadas de frijoles negros"]
+pairs_with = ["01a240e7-1a03-7d6d-8e46-0ec613ed0b82", "01a18c4a-5fb3-7bd1-9db2-f8d7f9200fcb", "01a18c22-48d9-7217-90ea-1e9143c5f867"]  # Mexican Green Rice, Fried Plantains, Lemonade
+ingredients = [
+  { id = "corn-tortillas", amount = 8, unit = "piece" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "smoked-paprika", amount = 1, unit = "tsp" },
+  { id = "black-beans", amount = 2, unit = "can" },
+  { id = "water", amount = 60, unit = "ml" },
+  { id = "salt", to_taste = true },
+  { id = "red-cabbage", amount = 1, unit = "cup" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "jalapeno", amount = 1, unit = "piece" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "avocado", amount = 1, unit = "large" },
+  { id = "lime", amount = 2, unit = "medium" },
+  { id = "feta", amount = 60, unit = "g" },
+  { id = "sour-cream", amount = 60, unit = "ml" },
+]
+steps = [
+  "Heat the oven to 200°C.",
+  "Brush the corn tortillas on both sides with a little of the oil and bake them on trays for 8 to 10 minutes, turning once, until crisp and golden.",
+  "Heat the rest of the oil in a pan over medium heat, add the asafoetida, cumin powder and smoked paprika and stir for 20 seconds, until fragrant.",
+  "Add the drained black beans with the water and salt and cook for 6 to 8 minutes, mashing roughly, until thick and spreadable.",
+  "Finely shred the red cabbage, dice the tomatoes and finely chop the jalapeno and the coriander leaves.",
+  "Mash the avocado with half the lime juice and a little of the salt.",
+  "Spread each tostada with the black beans, then pile on the red cabbage, avocado, tomatoes and jalapeno.",
+  "Crumble over the feta and add a spoonful of the sour cream to each one.",
+  "Scatter over the coriander leaves and squeeze over the rest of the lime juice. Taste and add more salt if needed, and serve straight away.",
+]
+
+[[recipe]]
+id = "01a240e7-19f2-7d96-820d-9eb214a4214c"
+name = "Butter Bean and Spinach Stew"
+serves = 4
+prep_minutes = 15
+cook_minutes = 35
+cuisine = "mediterranean"
+courses = ["mains"]
+moods = ["hearty", "comforting", "tangy"]
+weather = ["grey-gloomy", "cosy-night-in"]
+also_known_as = ["greek style butter bean stew"]
+pairs_with = ["01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a23c2f-3b25-761e-a1fe-10054e6f6a4c", "01a240e7-19f5-78f5-a604-0b8f7796b896"]  # Focaccia, Ciabatta, Halloumi Skewers
+ingredients = [
+  { id = "celery", amount = 1, unit = "piece" },
+  { id = "bell-pepper", amount = 1, unit = "large" },
+  { id = "butter-beans", amount = 2, unit = "can" },
+  { id = "olive-oil", amount = 3, unit = "tbsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "smoked-paprika", amount = 1, unit = "tsp" },
+  { id = "dried-oregano", amount = 1, unit = "tsp" },
+  { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
+  { id = "canned-tomatoes", amount = 1, unit = "can" },
+  { id = "water", amount = 200, unit = "ml" },
+  { id = "salt", to_taste = true },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "spinach", amount = 150, unit = "g" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Finely chop the celery and the bell pepper, and drain and rinse the butter beans.",
+  "Warm most of the olive oil in a heavy pan over medium heat, add the asafoetida, celery and bell pepper and cook for 6 to 8 minutes, until soft and sweet.",
+  "Stir in the smoked paprika, dried oregano and chilli flakes and cook for 30 seconds, until fragrant.",
+  "Add the canned tomatoes, water, salt and black pepper and simmer for 10 minutes, until slightly thickened.",
+  "Add the butter beans and simmer for 10 minutes more, until the sauce clings to them.",
+  "Stir in the spinach a handful at a time and cook for 2 minutes, until just wilted.",
+  "Squeeze in the lemon and tear over the parsley. Taste and add more salt if needed, and serve hot with the rest of the olive oil drizzled over.",
+]
+
+[[recipe]]
+id = "01a240e7-19f3-7ed8-9289-136f959cd8fe"
+name = "Ricotta Tomato Toast"
+serves = 2
+prep_minutes = 15
+cook_minutes = 5
+cuisine = "italian"
+courses = ["breakfast"]
+moods = ["fresh-herby", "creamy", "light"]
+weather = ["just-pleasant"]
+also_known_as = ["ricotta and cherry tomato toast"]
+pairs_with = ["01a18c22-48d6-73e1-ad5e-9405ad8e716c", "01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4"]  # Iced Lemon Tea, Caprese Salad
+ingredients = [
+  { id = "cherry-tomatoes", amount = 150, unit = "g" },
+  { id = "salt", to_taste = true },
+  { id = "balsamic-vinegar", amount = 1, unit = "tsp" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "ricotta", amount = 120, unit = "g" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "sourdough", amount = 2, unit = "slice" },
+  { id = "basil", amount = 6, unit = "leaf" },
+  { id = "chilli-flakes", amount = 1, unit = "pinch" },
+]
+steps = [
+  "Halve the cherry tomatoes and toss them with a little of the salt, the balsamic vinegar and half the olive oil.",
+  "Leave the cherry tomatoes for 10 minutes so their juices run.",
+  "Finely grate the zest of the lemon.",
+  "Beat the ricotta with the lemon zest, a little of the salt and the black pepper until smooth.",
+  "Brush the sourdough with the rest of the olive oil and toast it in a hot griddle pan for 2 minutes a side, until charred in stripes.",
+  "Spread the ricotta thickly over the warm sourdough and spoon the cherry tomatoes and their juices on top.",
+  "Tear over the basil and sprinkle with the chilli flakes. Taste and add more salt if needed, and serve straight away.",
+]
+
+[[recipe]]
+id = "01a240e7-19f4-7a82-a7b2-8372da9d33c7"
+name = "Chilli Baby Corn"
+serves = 3
+prep_minutes = 15
+cook_minutes = 20
+cuisine = "indo-chinese"
+courses = ["snacks-starters"]
+moods = ["spicy", "crispy", "sweet-sour"]
+also_known_as = ["crispy chilli baby corn", "baby corn chilli dry"]
+pairs_with = ["01a240e7-19df-775c-9691-4514fda21a22", "01a240e7-19e5-72b3-9c17-b898920c8a78"]  # Jain Vegetable Hakka Noodles, Jain Vegetable Manchurian
+ingredients = [
+  { id = "baby-corn", amount = 200, unit = "g" },
+  { id = "green-chillies", amount = 3, unit = "piece" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "water", amount = 90, unit = "ml" },
+  { id = "salt", to_taste = true },
+  { id = "cornflour", amount = 4, unit = "tbsp" },
+  { id = "all-purpose-flour", amount = 2, unit = "tbsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "oil", amount = 400, unit = "ml" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "white-vinegar", amount = 1, unit = "tsp" },
+  { id = "kashmiri-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "sesame-seeds", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Cut the baby corn in half lengthways, slit the green chillies and cut the bell pepper into 2 cm squares.",
+  "Blanch the baby corn in plenty of boiling water with a little of the salt for 2 minutes, until just tender, then drain and pat dry.",
+  "Toss the baby corn with most of the cornflour, the all-purpose flour, the black pepper and a splash of the water until each one is thinly coated.",
+  "Heat the oil in a wok to 180°C and fry the baby corn in batches for 3 minutes, until crisp and golden. Drain on paper.",
+  "Pour off all but a little of the oil, add the asafoetida, green chillies and bell pepper and stir-fry over high heat for 1 minute, until the bell pepper blisters but stays crunchy.",
+  "Add the soy sauce, white vinegar, kashmiri chilli powder and sugar, then the rest of the cornflour mixed with the rest of the water, and stir for 1 minute, until the sauce is thick and glossy.",
+  "Toss in the crisp baby corn for 30 seconds, until coated, and sprinkle over the sesame seeds. Taste and add more soy sauce or salt if needed, and serve at once.",
+]
+
+[[recipe]]
+id = "01a240e7-19f5-78f5-a604-0b8f7796b896"
+name = "Halloumi Skewers"
+serves = 4
+prep_minutes = 25
+cook_minutes = 12
+cuisine = "mediterranean"
+courses = ["snacks-starters"]
+moods = ["smoky", "tangy", "fresh-herby"]
+weather = ["breezy-evening", "just-pleasant"]
+also_known_as = ["halloumi and vegetable kebabs"]
+pairs_with = ["01a18c16-b21f-7240-a280-85a631ce2371", "01a18c16-b222-7e60-9fe2-ea84a41abf4b", "01a240e7-1a07-7e8d-8c7b-20485dd4867f"]  # Labneh with Za'atar, Manakish, Orzo Feta Salad
+ingredients = [
+  { id = "halloumi", amount = 250, unit = "g" },
+  { id = "zucchini", amount = 1, unit = "medium" },
+  { id = "bell-pepper", amount = 1, unit = "large" },
+  { id = "olive-oil", amount = 3, unit = "tbsp" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "dried-oregano", amount = 1, unit = "tsp" },
+  { id = "smoked-paprika", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "cherry-tomatoes", amount = 12, unit = "piece" },
+  { id = "mint", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Cut the halloumi into 2.5 cm cubes, and the zucchini and bell pepper into chunks of about the same size.",
+  "Whisk the olive oil, lemon juice, dried oregano, smoked paprika and black pepper in a bowl.",
+  "Toss the halloumi, zucchini, bell pepper and cherry tomatoes in the dressing and leave for 15 minutes.",
+  "Thread everything onto metal skewers, alternating the halloumi and the vegetables.",
+  "Heat a griddle pan over high heat until it starts to smoke.",
+  "Grill the skewers for 2 to 3 minutes a side, brushing with the leftover dressing, until the halloumi is golden and charred in stripes.",
+  "Tear over the mint. Taste and add a little more lemon juice or black pepper if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19f6-790b-b458-9b91a9851d4a"
+name = "Bajra Methi Dhebra"
+serves = 4
+prep_minutes = 20
+cook_minutes = 25
+cuisine = "west-indian"
+courses = ["breakfast", "snacks-starters"]
+moods = ["savoury", "crispy", "fresh-herby"]
+weather = ["warming"]
+also_known_as = ["bajri methi na dhebra", "methi dhebra"]
+pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd3-7853-8804-0034c2b6a9f7", "01a188e4-2cd7-70b5-a340-42122d9c8976"]  # Cucumber Raita, Boondi Raita, Imli Chutney
+ingredients = [
+  { id = "fenugreek-leaves", amount = 1, unit = "cup" },
+  { id = "jaggery", amount = 1, unit = "tbsp" },
+  { id = "curd", amount = 0.5, unit = "cup" },
+  { id = "pearl-millet-flour", amount = 1.5, unit = "cup" },
+  { id = "whole-wheat-flour", amount = 0.25, unit = "cup" },
+  { id = "sesame-seeds", amount = 1, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "water", amount = 60, unit = "ml" },
+]
+steps = [
+  "Pick the fenugreek leaves off their stems, rinse them and chop them finely.",
+  "Stir the jaggery into the curd until it dissolves.",
+  "Mix the pearl millet flour, whole wheat flour, fenugreek leaves, sesame seeds, red chilli powder, turmeric, asafoetida, salt and a little of the oil, then add the sweetened curd.",
+  "Knead to a soft dough, adding the water a little at a time only if needed.",
+  "Divide the dough into pieces about 4 cm across and pat each one between damp palms into a disc about 8 cm across and 5 mm thick.",
+  "Heat a griddle over medium heat and cook the dhebra in batches with a little of the rest of the oil for 2 to 3 minutes a side, until crisp and browned in spots.",
+  "Taste the first one and work a little more salt into the rest of the dough if needed. Serve warm.",
+]
+
+[[recipe]]
+id = "01a240e7-19f7-7329-b624-42c369867a72"
+name = "Broken Wheat Upma"
+serves = 3
+prep_minutes = 10
+cook_minutes = 25
+cuisine = "south-indian"
+courses = ["breakfast"]
+moods = ["savoury", "comforting", "light"]
+also_known_as = ["godhuma rava upma", "dalia upma"]
+pairs_with = ["01a18b54-81e4-7c4f-bc3c-963a4f227de4", "01a18b54-81fb-7b02-a01b-8336a10cf2c5"]  # Gunpowder (Podi), Filter Coffee
+ingredients = [
+  { id = "french-beans", amount = 50, unit = "g" },
+  { id = "tomato", amount = 1, unit = "small" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "broken-wheat", amount = 1, unit = "cup" },
+  { id = "ghee", amount = 1.5, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "urad-dal", amount = 1, unit = "tsp" },
+  { id = "chana-dal", amount = 1, unit = "tsp" },
+  { id = "cashews", amount = 10, unit = "g" },
+  { id = "curry-leaves", amount = 8, unit = "leaf" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "peas", amount = 0.25, unit = "cup" },
+  { id = "water", amount = 750, unit = "ml" },
+  { id = "salt", to_taste = true },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+]
+steps = [
+  "Finely chop the french beans, tomato and green chillies.",
+  "Dry-roast the broken wheat in a heavy pan over medium heat for 5 to 6 minutes, stirring, until it smells nutty and turns a shade darker. Tip it onto a plate.",
+  "Heat the ghee in the same pan. Add the mustard seeds and let them pop for 20 seconds, then add the urad dal, chana dal and cashews and fry for 1 minute, until golden.",
+  "Add the curry leaves, asafoetida and green chillies, then the french beans, peas and tomato, and cook for 3 minutes, until the french beans turn bright green.",
+  "Pour in the water with the salt and bring it to the boil.",
+  "Stream in the broken wheat, stirring, then cover and cook over low heat for 10 to 12 minutes, until the water is absorbed and the grains are soft.",
+  "Chop the coriander leaves and fold them in with the lemon juice. Taste and add more salt if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19f8-72e6-bd18-709d185f1ebf"
+name = "Makai Dhokla"
+serves = 4
+prep_minutes = 20
+cook_minutes = 25
+cuisine = "west-indian"
+courses = ["breakfast", "snacks-starters"]
+moods = ["savoury", "light", "tangy"]
+also_known_as = ["sweetcorn dhokla", "corn dhokla"]
+pairs_with = ["01a188e4-2cd7-70b5-a340-42122d9c8976", "01a18bae-8f44-7c2a-a430-1b91b02ba245"]  # Imli Chutney, Kokum Sharbat
+ingredients = [
+  { id = "sweetcorn", amount = 1.5, unit = "cup" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "semolina", amount = 0.5, unit = "cup" },
+  { id = "curd", amount = 0.5, unit = "cup" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "turmeric", amount = 1, unit = "pinch" },
+  { id = "water", amount = 180, unit = "ml" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "fruit-salt", amount = 1, unit = "tsp" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "sesame-seeds", amount = 1, unit = "tsp" },
+  { id = "curry-leaves", amount = 8, unit = "leaf" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+]
+steps = [
+  "Blend the sweetcorn and green chillies to a coarse paste.",
+  "Mix the sweetcorn paste with the semolina, curd, sugar, salt, turmeric adding most of the water a little at a time, to make a thick batter that drops slowly from a spoon, then leave it for 15 minutes.",
+  "Bring plenty of water to the boil in a steamer and grease a 20 cm tin with a little of the oil.",
+  "Stir the fruit salt into the batter until it turns frothy, pour it straight into the tin and steam for 15 to 18 minutes, until a skewer comes out clean.",
+  "Let the dhokla cool for 5 minutes, then cut it into 4 cm squares.",
+  "Heat the rest of the oil in a small pan, add the mustard seeds and sesame seeds and let them pop for 20 seconds, then add the curry leaves and asafoetida.",
+  "Pour the tempering and the rest of the water over the dhokla.",
+  "Chop the coriander leaves and scatter them over with a squeeze of the lemon. Taste and add a little more salt if needed, and serve warm.",
+]
+
+[[recipe]]
+id = "01a240e7-19f9-7528-bce0-c529f4a16c92"
+name = "Lilva Poha"
+serves = 3
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "west-indian"
+courses = ["breakfast"]
+moods = ["savoury", "light", "tangy"]
+also_known_as = ["tuvar poha", "green pigeon pea poha"]
+pairs_with = ["01a18bae-8f44-7c2a-a430-1b91b02ba245", "01a18bb7-fed5-7569-8fc3-7ba1bb372983"]  # Kokum Sharbat, Fruit Chaat
+ingredients = [
+  { id = "flattened-rice", amount = 2, unit = "cup" },
+  { id = "water", amount = 60, unit = "ml" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "curry-leaves", amount = 8, unit = "leaf" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "green-pigeon-peas", amount = 0.5, unit = "cup" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "coconut", amount = 3, unit = "tbsp" },
+]
+steps = [
+  "Rinse the flattened rice in a sieve under running water for 30 seconds, until just softened, then leave it to drain.",
+  "Mix the turmeric, sugar and salt into the flattened rice with your fingers, taking care not to break the flakes.",
+  "Finely chop the green chillies and the coriander leaves.",
+  "Heat the oil in a wide pan over medium heat. Add the mustard seeds and let them pop for 20 seconds, then add the curry leaves, asafoetida and green chillies.",
+  "Add the green pigeon peas with a splash of the water, cover and cook for 5 to 6 minutes, until tender.",
+  "Add the flattened rice and toss gently over low heat for 3 minutes, until hot and evenly yellow.",
+  "Squeeze over the lemon and scatter with the coriander leaves and coconut. Taste and add more salt or lemon if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19fa-7aac-abb8-6f79c4bf949d"
+name = "Jain Adai"
+serves = 4
+prep_minutes = 25
+cook_minutes = 30
+plan_ahead = { wait_minutes = 240, note = "soak the rice and dals" }
+cuisine = "south-indian"
+courses = ["breakfast"]
+moods = ["crispy", "savoury", "spicy"]
+also_known_as = ["jain adai dosai"]
+pairs_with = ["01a18b54-81e4-7c4f-bc3c-963a4f227de4", "01a18b54-81fb-7b02-a01b-8336a10cf2c5", "01a18bb3-794b-7383-92b7-f7ab5bda72f3"]  # Gunpowder (Podi), Filter Coffee, Keerai Kootu
+ingredients = [
+  { id = "rice", amount = 0.5, unit = "cup" },
+  { id = "chana-dal", amount = 0.25, unit = "cup" },
+  { id = "toor-dal", amount = 0.25, unit = "cup" },
+  { id = "urad-dal", amount = 2, unit = "tbsp" },
+  { id = "moong-dal", amount = 2, unit = "tbsp" },
+  { id = "dried-red-chillies", amount = 4, unit = "piece" },
+  { id = "water", amount = 180, unit = "ml" },
+  { id = "cabbage", amount = 1, unit = "cup" },
+  { id = "curry-leaves", amount = 10, unit = "leaf" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "salt", to_taste = true },
+  { id = "ghee", amount = 3, unit = "tbsp" },
+]
+steps = [
+  "Rinse the rice, chana dal, toor dal, urad dal and moong dal together and soak them with the dried red chillies in plenty of water for 4 hours.",
+  "Drain, then grind everything to a thick, slightly coarse batter, adding the water a little at a time.",
+  "Finely shred the cabbage and chop the curry leaves and coriander leaves.",
+  "Stir the cabbage, curry leaves, coriander leaves, asafoetida and salt into the batter.",
+  "Heat a griddle over medium heat and grease it lightly with a little of the ghee.",
+  "Spread a ladle of the batter into a round about 15 cm across and 5 mm thick, make a small hole in the centre and drizzle a little of the ghee around the edge and into the hole.",
+  "Cook for 3 minutes, until the underside is golden and crisp, then flip and cook for 2 minutes more, until cooked through.",
+  "Taste the first adai and add more salt to the batter if needed, then make the rest the same way and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19fb-77d2-8e4d-5e8a7e457df0"
+name = "Methi Gota"
+serves = 4
+prep_minutes = 15
+cook_minutes = 20
+cuisine = "west-indian"
+courses = ["snacks-starters"]
+moods = ["crispy", "spicy", "fresh-herby"]
+weather = ["rainy-day-cosy"]
+also_known_as = ["methi na gota", "dakor na gota"]
+pairs_with = ["01a188e4-2cd7-70b5-a340-42122d9c8976", "01a18bae-8f44-7c2a-a430-1b91b02ba245"]  # Imli Chutney, Kokum Sharbat
+ingredients = [
+  { id = "fenugreek-leaves", amount = 1, unit = "cup" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "green-chillies", amount = 3, unit = "piece" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "coriander-seeds", amount = 1, unit = "tsp" },
+  { id = "gram-flour", amount = 1.5, unit = "cup" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "salt", to_taste = true },
+  { id = "water", amount = 120, unit = "ml" },
+  { id = "oil", amount = 500, unit = "ml" },
+  { id = "baking-soda", amount = 1, unit = "pinch" },
+]
+steps = [
+  "Pick the fenugreek leaves off their stems, rinse them and chop them finely, and finely chop the coriander leaves and green chillies.",
+  "Crush the black pepper and coriander seeds coarsely in a mortar.",
+  "Mix the gram flour, fenugreek leaves, coriander leaves, green chillies, crushed spices, sugar, asafoetida and salt.",
+  "Whisk in the water a little at a time to make a thick batter that drops in blobs from a spoon.",
+  "Heat the oil in a deep pan to 175°C, then stir a little of the hot oil and the baking soda into the batter.",
+  "Drop small spoonfuls of the batter into the oil and fry for 4 to 5 minutes, turning, until deep golden and crisp.",
+  "Drain on paper. Taste one and sprinkle over a little more salt if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-19fc-74ff-8904-e510a50ee6fa"
+name = "Moong Dal Kachori"
+serves = 6
+prep_minutes = 40
+cook_minutes = 40
+plan_ahead = { wait_minutes = 120, note = "soak the moong dal" }
+cuisine = "west-indian"
+courses = ["snacks-starters"]
+moods = ["crispy", "spicy", "savoury"]
+also_known_as = ["rajasthani moong kachori", "khasta kachori"]
+pairs_with = ["01a188e4-2cd7-70b5-a340-42122d9c8976", "01a188e4-2cf8-7c0a-8505-3c257a0d73d6"]  # Imli Chutney, Jaljeera
+ingredients = [
+  { id = "moong-dal", amount = 0.5, unit = "cup" },
+  { id = "water", amount = 150, unit = "ml" },
+  { id = "all-purpose-flour", amount = 2, unit = "cup" },
+  { id = "salt", to_taste = true },
+  { id = "ghee", amount = 3, unit = "tbsp" },
+  { id = "oil", amount = 500, unit = "ml" },
+  { id = "fennel-seeds", amount = 1, unit = "tsp" },
+  { id = "coriander-seeds", amount = 1, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "gram-flour", amount = 2, unit = "tbsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "dry-mango-powder", amount = 1, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Rinse the moong dal and soak it in plenty of water for 2 hours.",
+  "Rub the all-purpose flour with a little of the salt and the ghee until it holds together when pressed, then knead in the water a little at a time to a soft dough. Cover and rest it for 20 minutes.",
+  "Drain the moong dal and grind it coarsely without adding any water.",
+  "Crush the fennel seeds and coriander seeds coarsely.",
+  "Heat a little of the oil in a pan over low heat, add the asafoetida, crushed seeds and gram flour and roast for 2 minutes, until fragrant.",
+  "Add the ground moong dal, red chilli powder, dry mango powder, garam masala and the rest of the salt and cook for 6 to 8 minutes, stirring, until dry and crumbly. Let it cool.",
+  "Divide the dough into golf-ball-sized pieces and the filling into the same number of portions. Flatten each piece of dough, fill it, pinch it shut and press it gently into a 7 cm disc.",
+  "Heat the rest of the oil in a deep pan to 150°C and fry the kachoris a few at a time for 10 to 12 minutes, turning, until they puff up and turn golden and crisp.",
+  "Drain on paper and leave for 5 minutes so the crust firms up. Taste one and sprinkle over a little more salt if needed, and serve warm.",
+]
+
+[[recipe]]
+id = "01a240e7-19fd-745d-aec1-86b60ebffbca"
+name = "Peanut Chaat"
+serves = 3
+prep_minutes = 15
+cook_minutes = 25
+cuisine = "street-food"
+courses = ["snacks-starters"]
+moods = ["tangy", "spicy", "fresh-herby"]
+weather = ["sticky-sluggish", "breezy-evening"]
+also_known_as = ["sing chaat", "boiled peanut chaat"]
+pairs_with = ["01a188e4-2cf8-7c0a-8505-3c257a0d73d6", "01a15175-3c2a-7329-8454-367648dbe421"]  # Jaljeera, Nimbu Pani
+ingredients = [
+  { id = "peanuts", amount = 1.5, unit = "cup" },
+  { id = "water", amount = 1, unit = "l" },
+  { id = "salt", to_taste = true },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "cucumber", amount = 1, unit = "small" },
+  { id = "green-chillies", amount = 1, unit = "piece" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "chaat-masala", amount = 1, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "pomegranate", amount = 4, unit = "tbsp" },
+  { id = "sev", amount = 0.5, unit = "cup" },
+]
+steps = [
+  "Rinse the peanuts and boil them in the water with a little of the salt for 20 to 25 minutes, until tender but still with a little bite.",
+  "Drain the peanuts and leave them to cool for 10 minutes.",
+  "Finely dice the tomato and cucumber, and finely chop the green chilli and coriander leaves.",
+  "Toss the peanuts with the tomato, cucumber, green chilli, chaat masala, red chilli powder, cumin powder and the rest of the salt.",
+  "Squeeze over the lemon and toss again.",
+  "Scatter over the pomegranate, coriander leaves and sev just before serving.",
+  "Taste and add more salt, lemon or chaat masala if needed, and serve at once while the sev is crisp.",
+]
+
+[[recipe]]
+id = "01a240e7-19fe-7097-a506-cf458d524eb5"
+name = "Thai Sweetcorn Fritters"
+serves = 4
+prep_minutes = 15
+cook_minutes = 20
+cuisine = "thai"
+courses = ["snacks-starters"]
+moods = ["crispy", "fresh-herby", "spicy"]
+also_known_as = ["tod man khao pod", "thai corn cakes"]
+pairs_with = ["01a240e7-19ef-75cc-873e-b4d852840c31", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Thai Pumpkin Red Curry, Cucumber Sunomono
+ingredients = [
+  { id = "makrut-lime-leaves", amount = 4, unit = "leaf" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "birds-eye-chillies", amount = 2, unit = "piece" },
+  { id = "sweetcorn", amount = 2, unit = "cup" },
+  { id = "rice-flour", amount = 0.5, unit = "cup" },
+  { id = "cornflour", amount = 2, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "white-pepper", amount = 0.25, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "water", amount = 30, unit = "ml" },
+  { id = "oil", amount = 300, unit = "ml" },
+  { id = "lime", amount = 1, unit = "medium" },
+]
+steps = [
+  "Finely shred the makrut lime leaves and finely chop the coriander leaves and thai chillies.",
+  "Blend half the sweetcorn to a coarse paste and tip it into a bowl with the rest of the sweetcorn.",
+  "Mix in the makrut lime leaves, coriander leaves, thai chillies, rice flour, cornflour, soy sauce, sugar, white pepper and salt, adding a splash of the water if needed to make a thick, sticky batter.",
+  "Heat the oil in a wide frying pan over medium-high heat until a drop of batter sizzles at once.",
+  "Drop in spoonfuls of the batter, flatten them slightly and fry for 2 to 3 minutes a side, until golden and crisp at the edges.",
+  "Drain the fritters on paper and cut the lime into wedges.",
+  "Taste one and sprinkle over a little more salt if needed, and serve hot with the lime wedges.",
+]
+
+[[recipe]]
+id = "01a240e7-19ff-710e-87ff-835a90eab97a"
+name = "Masala Bhakri"
+serves = 4
+prep_minutes = 20
+cook_minutes = 40
+cuisine = "west-indian"
+courses = ["rice-breads", "breakfast"]
+moods = ["crispy", "savoury"]
+also_known_as = ["masala bhakhri", "gujarati masala bhakri"]
+pairs_with = ["01a240e7-19db-7acc-b29a-a28b243bd9c1", "01a240e7-19ea-7af7-be93-153028f80455", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Jain Sev Tameta nu Shaak, Kaju Tameta nu Shaak, Cucumber Raita
+ingredients = [
+  { id = "whole-wheat-flour", amount = 2, unit = "cup" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "sesame-seeds", amount = 1, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "ghee", amount = 4, unit = "tbsp" },
+  { id = "water", amount = 150, unit = "ml" },
+]
+steps = [
+  "Mix the whole wheat flour with the cumin seeds, sesame seeds, red chilli powder, turmeric and salt.",
+  "Rub in most of the ghee with your fingertips until the mixture looks like coarse crumbs and holds together when squeezed.",
+  "Knead in the water a little at a time to make a stiff dough, then cover and rest it for 15 minutes.",
+  "Divide the dough into pieces about 5 cm across and roll each one into a thick round about 12 cm across. Prick each round all over with a fork.",
+  "Cook each bhakri on a griddle over low heat for 4 to 5 minutes a side, pressing down with a folded cloth, until crisp, firm and browned in spots.",
+  "Brush the hot bhakris with the rest of the ghee.",
+  "Taste the first bhakri and work a little more salt into the rest of the dough if needed. Serve warm.",
+]
+
+[[recipe]]
+id = "01a240e7-1a00-7d6b-8ccf-c261c0dd455f"
+name = "Methi Puri"
+serves = 4
+prep_minutes = 25
+cook_minutes = 20
+cuisine = "west-indian"
+courses = ["rice-breads", "snacks-starters"]
+moods = ["crispy", "savoury"]
+also_known_as = ["methi poori", "methi ni puri"]
+pairs_with = ["01a18b58-5313-7540-adcf-351582aaba38", "01a18b5a-d338-7787-a9b6-5894c2da6db3", "01a240e7-19db-7acc-b29a-a28b243bd9c1"]  # Shrikhand, Aamras, Jain Sev Tameta nu Shaak
+ingredients = [
+  { id = "fenugreek-leaves", amount = 0.5, unit = "cup" },
+  { id = "whole-wheat-flour", amount = 2, unit = "cup" },
+  { id = "semolina", amount = 2, unit = "tbsp" },
+  { id = "curd", amount = 3, unit = "tbsp" },
+  { id = "carom-seeds", amount = 0.5, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 500, unit = "ml" },
+  { id = "water", amount = 90, unit = "ml" },
+]
+steps = [
+  "Pick the fenugreek leaves off their stems, rinse them and chop them finely.",
+  "Mix the fenugreek leaves with the whole wheat flour, semolina, curd, carom seeds, turmeric, red chilli powder, salt and a little of the oil.",
+  "Knead in the water a little at a time to a stiff, smooth dough, then cover and rest it for 15 minutes.",
+  "Divide the dough into pieces about 3 cm across and roll each one into a round about 10 cm across.",
+  "Heat the rest of the oil in a deep pan to 180°C.",
+  "Slide in the puris one at a time and press gently with a slotted spoon for 30 seconds, until they puff up, then turn and fry for 20 seconds more, until golden.",
+  "Drain on paper. Taste one and work a little more salt into the rest of the dough if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-1a01-7763-b2af-e82114a640d2"
+name = "Gatta Pulao"
+serves = 4
+prep_minutes = 25
+cook_minutes = 45
+cuisine = "west-indian"
+courses = ["rice-breads", "mains"]
+moods = ["savoury", "hearty", "comforting"]
+also_known_as = ["gatte ka pulao", "rajasthani gatte ki khichdi"]
+pairs_with = ["01a240e7-19dd-7d1c-b2b9-efa1175ac2ff", "01a188e4-2cd3-7853-8804-0034c2b6a9f7", "01a18b5a-d341-7472-a13b-3f105ba46983"]  # Jain Rajasthani Kadhi, Boondi Raita, Papad ki Sabzi
+ingredients = [
+  { id = "basmati-rice", amount = 1.5, unit = "cup" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "gram-flour", amount = 0.75, unit = "cup" },
+  { id = "carom-seeds", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "curd", amount = 2, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "ghee", amount = 3, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "bay-leaves", amount = 2, unit = "leaf" },
+  { id = "cloves", amount = 4, unit = "piece" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "green-cardamom", amount = 3, unit = "piece" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Rinse the basmati rice until the water runs clear, then leave it to soak for 20 minutes.",
+  "Mix the gram flour with the carom seeds, red chilli powder, turmeric, curd, a little of the salt and a little of the ghee, and knead to a stiff dough.",
+  "Roll the dough into logs about 1.5 cm thick, then boil them in the rest of the water for 10 to 12 minutes, until they float.",
+  "Lift out the logs, keeping the cooking water, and slice them into 1 cm rounds; these are the gatte.",
+  "Heat the rest of the ghee in a heavy pan over medium heat. Add the cumin seeds, bay leaves, cloves, cinnamon and cardamom and let them sizzle for 30 seconds, until fragrant.",
+  "Add the gatte and fry for 3 minutes, until lightly golden.",
+  "Add the drained basmati rice and stir gently for 1 minute, until coated in the ghee.",
+  "Pour in enough of the gatte cooking water to cover the basmati rice by 1.5 cm, add the garam masala and the rest of the salt and bring to the boil. Cover and cook over very low heat for 12 to 15 minutes, until the water is absorbed and the grains are tender.",
+  "Leave the pan covered for 5 minutes, then fluff the basmati rice gently with a fork.",
+  "Chop the coriander leaves and scatter them over. Taste and add more salt if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-1a02-7044-8873-f3567f6c394f"
+name = "Pudina Pulao"
+serves = 4
+prep_minutes = 15
+cook_minutes = 25
+cuisine = "north-indian"
+courses = ["rice-breads"]
+moods = ["fresh-herby", "savoury"]
+also_known_as = ["mint pulao", "pudina rice"]
+pairs_with = ["01a188e4-2cd3-7853-8804-0034c2b6a9f7", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18bb1-059b-75c8-9915-6cfb22b09272"]  # Boondi Raita, Cucumber Raita, Kashmiri Rajma
+ingredients = [
+  { id = "basmati-rice", amount = 1.5, unit = "cup" },
+  { id = "water", amount = 800, unit = "ml" },
+  { id = "mint", amount = 1, unit = "cup" },
+  { id = "coriander-leaves", amount = 0.5, unit = "cup" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "ghee", amount = 2, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "bay-leaves", amount = 1, unit = "leaf" },
+  { id = "cloves", amount = 3, unit = "piece" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "green-cardamom", amount = 2, unit = "piece" },
+  { id = "peas", amount = 0.5, unit = "cup" },
+  { id = "salt", to_taste = true },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+]
+steps = [
+  "Rinse the basmati rice until the water runs clear, then leave it to soak for 20 minutes.",
+  "Blend the mint, coriander leaves and green chillies with a splash of the water to a smooth green paste.",
+  "Heat the ghee in a heavy pan over medium heat. Add the cumin seeds, bay leaf, cloves, cinnamon and cardamom and let them sizzle for 30 seconds, until fragrant.",
+  "Add the green paste and cook for 2 to 3 minutes, until it darkens slightly and smells fresh.",
+  "Add the peas and the drained basmati rice and stir gently for 1 minute, until every grain is coated.",
+  "Pour in the rest of the water with the salt and lemon juice and bring to the boil. Cover and cook over very low heat for 12 to 15 minutes, until the water is absorbed.",
+  "Leave covered for 5 minutes, then fluff gently with a fork. Taste and add more salt if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-1a03-7d6d-8e46-0ec613ed0b82"
+name = "Mexican Green Rice"
+serves = 4
+prep_minutes = 15
+cook_minutes = 25
+cuisine = "mexican-latin"
+courses = ["rice-breads"]
+moods = ["fresh-herby", "savoury"]
+also_known_as = ["arroz verde"]
+pairs_with = ["01a240e7-19f1-7659-aebc-8317bab0b114", "01a18c4a-5fb3-7bd1-9db2-f8d7f9200fcb"]  # Black Bean Tostadas, Fried Plantains
+ingredients = [
+  { id = "rice", amount = 1.5, unit = "cup" },
+  { id = "water", amount = 750, unit = "ml" },
+  { id = "jalapeno", amount = 1, unit = "piece" },
+  { id = "bell-pepper", amount = 1, unit = "small" },
+  { id = "coriander-leaves", amount = 1, unit = "cup" },
+  { id = "spinach", amount = 1, unit = "cup" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "salt", to_taste = true },
+  { id = "lime", amount = 1, unit = "medium" },
+]
+steps = [
+  "Rinse the rice until the water runs clear and drain it well.",
+  "Roughly chop the jalapeno and the bell pepper, removing the seeds.",
+  "Blend the jalapeno, bell pepper, coriander leaves and spinach with the rest of the water until completely smooth.",
+  "Heat the oil in a heavy pan over medium heat, add the asafoetida and the rice and fry for 4 to 5 minutes, stirring, until the grains turn opaque and smell toasty.",
+  "Pour in the green liquid with the salt and bring to the boil. Cover and cook over very low heat for 15 to 18 minutes, until the liquid is absorbed and the rice is tender.",
+  "Take the pan off the heat and leave it covered for 10 minutes.",
+  "Fluff the rice with a fork and squeeze over the lime. Taste and add more salt if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-1a04-7d50-9a78-27bf9e39a91e"
+name = "Cabbage Sambharo"
+serves = 4
+prep_minutes = 10
+cook_minutes = 10
+cuisine = "west-indian"
+courses = ["sides"]
+moods = ["tangy", "fresh-herby", "light"]
+also_known_as = ["kobi sambharo", "kobi no sambharo"]
+pairs_with = ["01a240e7-19ed-7714-aa06-8792e240c1c5", "01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c10-76ca-bf43-23fffb096acd"]  # Khatta Moong, Phulka, Jeera Rice
+ingredients = [
+  { id = "cabbage", amount = 3, unit = "cup" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "curry-leaves", amount = 8, unit = "leaf" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "sugar", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Shred the cabbage finely, cut the bell pepper into thin strips and slit the green chillies.",
+  "Heat the oil in a wide pan over medium-high heat. Add the mustard seeds and let them pop for 20 seconds.",
+  "Add the asafoetida, curry leaves and green chillies and stir for 10 seconds, until the leaves crackle.",
+  "Add the cabbage, bell pepper and turmeric and stir-fry over high heat for 2 to 3 minutes, until just wilted but still crunchy.",
+  "Sprinkle over the sugar and salt and toss for 30 seconds, until evenly seasoned.",
+  "Take the pan off the heat, squeeze over the lemon and toss again.",
+  "Chop the coriander leaves and scatter them over. Taste and add more salt or lemon if needed, and serve warm or at room temperature.",
+]
+
+[[recipe]]
+id = "01a240e7-1a05-7120-bf74-4bbd01fea9fb"
+name = "Kakdi Koshimbir"
+serves = 4
+prep_minutes = 15
+cook_minutes = 8
+cuisine = "west-indian"
+courses = ["salads", "sides"]
+moods = ["fresh-herby", "light", "creamy"]
+weather = ["cool-down", "sticky-sluggish"]
+also_known_as = ["cucumber koshimbir", "khamang kakdi"]
+pairs_with = ["01a18b58-52f8-7dc1-aa5b-d45b61ab1754", "01a18b58-52f6-7b8b-b0da-a2c38c50da7b", "01a240e7-19dc-79ba-89a9-7c18b367c87f"]  # Varan Bhaat, Amti, Jain Pithla Bhakri
+ingredients = [
+  { id = "peanuts", amount = 3, unit = "tbsp" },
+  { id = "cucumber", amount = 2, unit = "medium" },
+  { id = "green-chillies", amount = 1, unit = "piece" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "curd", amount = 0.5, unit = "cup" },
+  { id = "sugar", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tsp" },
+  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+]
+steps = [
+  "Toast the peanuts in a dry pan over medium heat for 4 to 5 minutes, until browned in spots. Let them cool, then crush them coarsely.",
+  "Peel the cucumbers and dice them finely, and finely chop the green chilli and the coriander leaves.",
+  "Mix the cucumber with the green chilli, coriander leaves, curd, sugar and salt.",
+  "Heat the oil in a small pan, add the cumin seeds and let them sizzle for 20 seconds, then add the asafoetida.",
+  "Pour the tempering over the cucumber mixture.",
+  "Fold in the crushed peanuts just before serving so they stay crunchy.",
+  "Squeeze over the lemon. Taste and add more salt or sugar if needed, and serve cold.",
+]
+
+[[recipe]]
+id = "01a240e7-1a06-7837-82e1-a93e72f1e749"
+name = "Roasted Red Pepper Soup"
+serves = 4
+prep_minutes = 15
+cook_minutes = 45
+cuisine = "mediterranean"
+courses = ["soups"]
+moods = ["smoky", "creamy", "comforting"]
+weather = ["grey-gloomy", "under-the-weather"]
+also_known_as = ["roasted pepper and tomato soup"]
+pairs_with = ["01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a18c1e-2c1d-79cb-bab9-f3536cfb8fde", "01a23c2f-3b25-761e-a1fe-10054e6f6a4c"]  # Focaccia, Grilled Cheese Sandwich, Ciabatta
+ingredients = [
+  { id = "bell-pepper", amount = 4, unit = "large" },
+  { id = "tomato", amount = 3, unit = "medium" },
+  { id = "celery", amount = 1, unit = "piece" },
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "smoked-paprika", amount = 1, unit = "tsp" },
+  { id = "dried-thyme", amount = 0.5, unit = "tsp" },
+  { id = "water", amount = 600, unit = "ml" },
+  { id = "salt", to_taste = true },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "cream", amount = 4, unit = "tbsp" },
+  { id = "basil", amount = 8, unit = "leaf" },
+]
+steps = [
+  "Heat the oven to 220°C.",
+  "Halve the bell peppers and remove the seeds, halve the tomatoes and chop the celery.",
+  "Toss the bell peppers and tomatoes with half the olive oil and roast them on a tray for 25 to 30 minutes, until the skins blacken in places and the flesh is soft.",
+  "Heat the rest of the olive oil in a pan over medium heat, add the asafoetida and celery and cook for 5 minutes, until soft.",
+  "Add the roasted bell peppers and tomatoes, the smoked paprika, dried thyme, water, salt and black pepper and simmer for 10 minutes, until the flavours come together.",
+  "Blend the soup until completely smooth.",
+  "Stir in the cream and warm through for 1 minute, until just steaming.",
+  "Tear over the basil. Taste and add more salt or black pepper if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a240e7-1a07-7e8d-8c7b-20485dd4867f"
+name = "Orzo Feta Salad"
+serves = 4
+prep_minutes = 15
+cook_minutes = 10
+cuisine = "mediterranean"
+courses = ["salads"]
+moods = ["fresh-herby", "tangy", "light"]
+weather = ["just-pleasant", "cool-down"]
+also_known_as = ["greek orzo salad"]
+pairs_with = ["01a240e7-19f5-78f5-a604-0b8f7796b896", "01a240e7-19f2-7d96-820d-9eb214a4214c", "01a18bbd-3d08-74ec-bacd-7d6722e788df"]  # Halloumi Skewers, Butter Bean and Spinach Stew, Focaccia
+ingredients = [
+  { id = "orzo", amount = 200, unit = "g" },
+  { id = "water", amount = 2, unit = "l" },
+  { id = "salt", to_taste = true },
+  { id = "olive-oil", amount = 3, unit = "tbsp" },
+  { id = "cucumber", amount = 1, unit = "medium" },
+  { id = "cherry-tomatoes", amount = 200, unit = "g" },
+  { id = "olives", amount = 70, unit = "g" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "dried-oregano", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "feta", amount = 100, unit = "g" },
+  { id = "mint", amount = 2, unit = "tbsp" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Boil the orzo in the water with a little of the salt for 8 to 9 minutes, until just tender.",
+  "Drain the orzo, rinse it under cold running water and toss it with a little of the olive oil.",
+  "Dice the cucumber, halve the cherry tomatoes and slice the olives.",
+  "Whisk the rest of the olive oil with the lemon juice, dried oregano, black pepper and the rest of the salt.",
+  "Toss the orzo with the cucumber, cherry tomatoes, olives and the dressing.",
+  "Crumble over the feta and tear over the mint and parsley.",
+  "Taste and add more salt or lemon juice if needed, and serve at room temperature.",
+]
+
+[[recipe]]
+id = "01a240e7-1a08-70f4-9d4d-73242f9935fc"
+name = "Lapsi"
+serves = 4
+prep_minutes = 10
+cook_minutes = 30
+cuisine = "west-indian"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+weather = ["warming", "cosy-night-in"]
+also_known_as = ["fada lapsi", "gujarati lapsi"]
+ingredients = [
+  { id = "ghee", amount = 4, unit = "tbsp" },
+  { id = "broken-wheat", amount = 1, unit = "cup" },
+  { id = "water", amount = 500, unit = "ml" },
+  { id = "jaggery", amount = 0.5, unit = "cup" },
+  { id = "almonds", amount = 15, unit = "g" },
+  { id = "green-cardamom", amount = 4, unit = "piece" },
+  { id = "raisins", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Heat the ghee in a heavy pan over medium-low heat, add the broken wheat and roast for 8 to 10 minutes, stirring often, until deep golden and nutty.",
+  "Meanwhile, warm the water with the jaggery in another pan for 3 minutes, until the jaggery dissolves.",
+  "Carefully pour the hot jaggery water into the broken wheat, stirring, as it will splutter.",
+  "Cover and cook over low heat for 10 to 12 minutes, until the liquid is absorbed and the grains are soft.",
+  "Slice the almonds and crush the seeds from the cardamom pods.",
+  "Stir in the cardamom, raisins and most of the almonds and cook for 2 minutes, until the ghee glistens at the edges.",
+  "Scatter over the rest of the almonds and serve warm.",
+]
+
+[[recipe]]
+id = "01a240e7-1a09-70b3-b863-1205ea1c1240"
+name = "Sukhdi"
+serves = 8
+prep_minutes = 10
+cook_minutes = 20
+cuisine = "west-indian"
+courses = ["desserts"]
+moods = ["sweet"]
+also_known_as = ["gol papdi", "gur papdi"]
+ingredients = [
+  { id = "ghee", amount = 120, unit = "g" },
+  { id = "jaggery", amount = 0.75, unit = "cup" },
+  { id = "almonds", amount = 15, unit = "g" },
+  { id = "whole-wheat-flour", amount = 1, unit = "cup" },
+  { id = "green-cardamom", amount = 4, unit = "piece" },
+]
+steps = [
+  "Grease a 20 cm tray with a little of the ghee.",
+  "Grate the jaggery and thinly slice the almonds.",
+  "Melt the rest of the ghee in a heavy pan over low heat, add the whole wheat flour and roast for 10 to 12 minutes, stirring constantly, until it turns golden brown and smells nutty.",
+  "Take the pan off the heat and leave it for 1 minute so the jaggery won't scorch.",
+  "Crush the seeds from the cardamom pods and stir them in with the jaggery, working quickly, until the jaggery melts and the mixture turns glossy.",
+  "Spread the mixture evenly in the tray, press it flat, scatter over the almonds and cut it into diamonds while still warm.",
+  "Leave to set for 30 minutes before separating the diamonds.",
+]
+
+[[recipe]]
+id = "01a240e7-1a0a-76d5-85c1-aa25f7b0d4d2"
+name = "Churma Ladoo"
+serves = 8
+prep_minutes = 25
+cook_minutes = 30
+cuisine = "west-indian"
+courses = ["desserts"]
+moods = ["sweet", "comforting"]
+also_known_as = ["churma laddu", "rajasthani churma ladoo"]
+ingredients = [
+  { id = "whole-wheat-flour", amount = 2, unit = "cup" },
+  { id = "semolina", amount = 2, unit = "tbsp" },
+  { id = "ghee", amount = 150, unit = "g" },
+  { id = "water", amount = 120, unit = "ml" },
+  { id = "almonds", amount = 20, unit = "g" },
+  { id = "green-cardamom", amount = 5, unit = "piece" },
+  { id = "jaggery", amount = 0.75, unit = "cup" },
+  { id = "poppy-seeds", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Mix the whole wheat flour and semolina, rub in a little of the ghee and knead with the water to a stiff dough.",
+  "Shape the dough into logs about 8 cm long, squeezing each one in your fist.",
+  "Heat most of the rest of the ghee in a pan over low heat and fry the logs for 12 to 15 minutes, turning, until deep golden and cooked through.",
+  "Let the logs cool for 10 minutes, then break them up and grind them to a coarse powder.",
+  "Chop the almonds and crush the seeds from the cardamom pods.",
+  "Melt the jaggery with the last of the ghee over low heat for 2 minutes, until just liquid.",
+  "Mix the melted jaggery into the powder with the cardamom and almonds.",
+  "While still warm, press the mixture into balls about 4 cm across and roll them in the poppy seeds.",
+]
+
+[[recipe]]
+id = "01a240e7-1a0b-7d42-978c-58c05b290078"
+name = "Variyali Sharbat"
+serves = 4
+prep_minutes = 15
+cook_minutes = 0
+plan_ahead = { wait_minutes = 120, note = "soak the fennel seeds" }
+cuisine = "west-indian"
+courses = ["drinks"]
+moods = ["fresh-herby", "sweet", "light"]
+weather = ["cool-down", "sticky-sluggish"]
+also_known_as = ["variyali nu sharbat", "fennel sharbat", "saunf sharbat"]
+ingredients = [
+  { id = "fennel-seeds", amount = 3, unit = "tbsp" },
+  { id = "water", amount = 1, unit = "l" },
+  { id = "sugar", amount = 4, unit = "tbsp" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "black-salt", amount = 0.25, unit = "tsp" },
+  { id = "mint", amount = 8, unit = "leaf" },
+]
+steps = [
+  "Soak the fennel seeds in half the water for 2 hours.",
+  "Blend the fennel seeds with their soaking water and the sugar until as smooth as possible.",
+  "Strain through a fine sieve, pressing hard on the pulp.",
+  "Stir in the rest of the water, the lemon juice and the black salt until the sugar dissolves.",
+  "Taste and add more sugar or lemon juice if needed.",
+  "Chill the sharbat for 30 minutes.",
+  "Pour into glasses and tear in the mint just before serving.",
+]
