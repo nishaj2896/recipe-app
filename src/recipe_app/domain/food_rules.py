@@ -23,15 +23,16 @@ ALLIUMS: frozenset[str] = frozenset(
     }
 )
 
-# Ready-made sauces, seasonings and stocks that usually carry onion or garlic,
-# though their names don't say so. Best-effort, like allergens: a brand can
-# differ, and a seed test makes every new Jain-unsafe sauce or seasoning take
-# a side.
+# Ready-made sauces, seasonings, stocks and pickles that usually carry onion
+# or garlic, though their names don't say so. Best-effort, like allergens: a
+# brand can differ. A seed test makes every new Jain-unsafe sauce or
+# seasoning take a side; Jain-flagged ones (pesto, kimchi) are listed by hand.
 READY_MADE_WITH_ALLIUMS: frozenset[str] = frozenset(
     {
         "barbecue-sauce",
         "black-bean-sauce",
         "cajun-seasoning",
+        "chicken-stock",
         "chilli-oil",
         "everything-bagel-seasoning",
         "green-chutney",
@@ -40,10 +41,12 @@ READY_MADE_WITH_ALLIUMS: frozenset[str] = frozenset(
         "instant-noodles",
         "jerk-seasoning",
         "ketchup",
+        "kimchi",
         "kitchen-king-masala",
         "lemon-pepper",
         "meat-masala",
         "pasta-sauce",
+        "pesto",
         "pizza-sauce",
         "salsa",
         "schezwan-sauce",
@@ -51,8 +54,11 @@ READY_MADE_WITH_ALLIUMS: frozenset[str] = frozenset(
         "sweet-chilli-sauce",
         "taco-seasoning",
         "tandoori-masala",
+        "tartar-sauce",
         "teriyaki-sauce",
+        "thai-curry-paste",
         "vegetable-stock",
+        "worcestershire-sauce",
     }
 )
 
