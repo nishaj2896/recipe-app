@@ -10,6 +10,7 @@ import { PHONE } from "./e2e/app";
 const CI = Boolean(process.env["CI"]);
 const WEB_URL = "http://localhost:4173";
 const API_URL = "http://localhost:8000";
+const PHOTO_HOST = "http://127.0.0.1:4174";
 
 // A throwaway cursor key, so a run needs no secrets.
 const cursorKey = randomBytes(32).toString("base64url");
@@ -28,15 +29,19 @@ export default defineConfig({
   },
   webServer: [
     {
+      command: "node e2e/photo-host.mjs",
+      url: `${PHOTO_HOST}/up`,
+      reuseExistingServer: !CI,
+    },
+    {
       command: "uv run --frozen recipe-app",
       cwd: "..",
       url: `${API_URL}/api/v1/staples`,
       env: {
         CURSOR_ACTIVE_KID: "e2e",
         CURSOR_SIGNING_KEYS: JSON.stringify({ e2e: cursorKey }),
-        // Never the live photo host (ADR-0021 rule 11): nothing listens
-        // here, so every card shows the drawn bowl.
-        RECIPE_APP_MEDIA_URL: "http://127.0.0.1:9",
+        // Never the live photo host (ADR-0021 rule 11): the stand-in below.
+        RECIPE_APP_MEDIA_URL: PHOTO_HOST,
       },
       reuseExistingServer: !CI,
       stdout: "pipe",
