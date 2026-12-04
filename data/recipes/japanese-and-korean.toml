@@ -674,7 +674,7 @@ moods = ["spicy", "tangy", "savoury"]
 also_known_as = ["kimchi bokkeumbap"]
 pairs_with = ["01a18c12-05b6-76f0-b1d1-fa24c33911e9", "01a18c12-05ba-797e-a429-511c8aa7595c"]  # Gyeran Mari, Kongnamul Muchim
 ingredients = [
-  { id = "rice", amount = 2, unit = "cup" },
+  { id = "rice", amount = 2, unit = "cup", nutrients = "rice-cooked" },
   { id = "kimchi", amount = 1, unit = "cup" },
   { id = "pork-belly", amount = 150, unit = "g" },
   { id = "gochujang", amount = 1, unit = "tbsp" },
