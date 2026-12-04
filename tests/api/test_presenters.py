@@ -18,6 +18,7 @@ from recipe_app.domain.units import Unit
 from tests.domain.factories import catalog, category, ingredient
 
 PHOTOS = PhotoLinks()
+FOLDER = f"https://images.stovekin.app/dishes/{UUID(int=3)}/0123456789ab"
 CATALOG = parse_catalog(catalog(category(), ingredient()))
 RECIPE = build_recipe(
     id=UUID(int=3),
@@ -42,7 +43,7 @@ def test_photo_url_is_versioned() -> None:
     detail = recipe_detail(RecipeWithContent(recipe=RECIPE, content=content), PHOTOS)
 
     assert detail.image is not None
-    assert detail.image.url == f"/dishes/{RECIPE.id}.webp?v=0123456789ab"
+    assert detail.image.url == f"{FOLDER}/800.webp"
     assert detail.serves == 2
     assert (detail.ingredients[0].amount, detail.ingredients[0].unit) == (
         4,
@@ -73,38 +74,35 @@ def test_the_card_carries_the_photo_with_the_same_versioned_url() -> None:
     card, bare = _scored_card(match, PHOTOS), _scored_card(plain, PHOTOS)
 
     assert card.image is not None
-    assert card.image.url == f"/dishes/{RECIPE.id}.webp?v=0123456789ab"
+    assert card.image.url == f"{FOLDER}/800.webp"
     assert card.image.alt == "x"
     assert bare.image is None
 
 
-def test_before_the_switch_only_the_800_px_file_exists_at_its_old_path() -> None:
-    """ADR-0021 rule 5: without RECIPE_APP_MEDIA_URL, sizes has one entry."""
+def test_a_local_stand_in_replaces_the_host() -> None:
+    """ADR-0021 rule 11: tests point RECIPE_APP_MEDIA_URL away from the host."""
+    photos = PhotoLinks("http://127.0.0.1:9")
+    photo = Image(version="0123456789ab", sizes=(400, 800), alt="x")
+
+    image = photos.image(RECIPE.id, photo)
+
+    assert image is not None
+    assert image.url == f"http://127.0.0.1:9/dishes/{RECIPE.id}/0123456789ab/800.webp"
+
+
+def test_on_the_photo_host_every_size_has_a_full_url() -> None:
+    """ADR-0021 rules 2 and 5: <host>/dishes/<id>/<version>/<width>.webp,
+    smallest first, and url is always the 800 px one."""
     photo = Image(version="0123456789ab", sizes=(400, 800, 1200), alt="x")
 
     image = PHOTOS.image(RECIPE.id, photo)
 
     assert image is not None
-    old = f"/dishes/{RECIPE.id}.webp?v=0123456789ab"
-    assert image.url == old
-    assert [(s.width, s.url) for s in image.sizes] == [(800, old)]
-
-
-def test_on_the_media_host_every_size_has_a_full_url() -> None:
-    """ADR-0021 rules 2 and 5: <host>/dishes/<id>/<version>/<width>.webp,
-    smallest first, and url is always the 800 px one."""
-    photos = PhotoLinks("https://images.stovekin.app")
-    photo = Image(version="0123456789ab", sizes=(400, 800, 1200), alt="x")
-
-    image = photos.image(RECIPE.id, photo)
-
-    assert image is not None
-    folder = f"https://images.stovekin.app/dishes/{RECIPE.id}/0123456789ab"
-    assert image.url == f"{folder}/800.webp"
+    assert image.url == f"{FOLDER}/800.webp"
     assert [(s.width, s.url) for s in image.sizes] == [
-        (400, f"{folder}/400.webp"),
-        (800, f"{folder}/800.webp"),
-        (1200, f"{folder}/1200.webp"),
+        (400, f"{FOLDER}/400.webp"),
+        (800, f"{FOLDER}/800.webp"),
+        (1200, f"{FOLDER}/1200.webp"),
     ]
     assert image.alt == "x"
 

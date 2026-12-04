@@ -454,15 +454,15 @@ def test_an_empty_endpoint_is_off(environ: pytest.MonkeyPatch) -> None:
 # RECIPE_APP_MEDIA_URL (ADR-0021 rule 5)
 
 
-def test_photos_stay_on_the_web_origin_by_default(
+def test_photos_are_on_the_photo_host_by_default(
     environ: pytest.MonkeyPatch,
 ) -> None:
     set_api(environ)
 
     settings = ApiSettings.from_env()
 
-    assert settings.media_url is None
-    assert settings.summary()["RECIPE_APP_MEDIA_URL"] == "(photos on the web origin)"
+    assert settings.media_url == "https://images.stovekin.app"
+    assert settings.summary()["RECIPE_APP_MEDIA_URL"] == "https://images.stovekin.app"
 
 
 @pytest.mark.parametrize(
@@ -483,8 +483,8 @@ def test_media_url_loads(environ: pytest.MonkeyPatch, value: str) -> None:
     assert settings.summary()["RECIPE_APP_MEDIA_URL"] == value.strip()
 
 
-def test_an_empty_media_url_is_the_web_origin(environ: pytest.MonkeyPatch) -> None:
+def test_an_empty_media_url_is_the_photo_host(environ: pytest.MonkeyPatch) -> None:
     set_api(environ)
     environ.setenv("RECIPE_APP_MEDIA_URL", " ")
 
-    assert ApiSettings.from_env().media_url is None
+    assert ApiSettings.from_env().media_url == "https://images.stovekin.app"

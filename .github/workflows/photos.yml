@@ -1,0 +1,32 @@
+name: Photos
+# ADR-0021 rule 9: every night, ask the photo host for every photo the API
+# hands out. It needs no key; a red run means a photo is missing or served
+# wrongly, so a person looks before users notice the drawn bowl.
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+jobs:
+  check:
+    name: every photo is on images.stovekin.app
+    runs-on: ubuntu-latest
+    # About 1,400 requests spaced 0.15 s apart, to stay under the rate limit.
+    timeout-minutes: 15
+    steps:
+      # Actions are pinned to a full commit SHA, because a tag can be moved to different code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: "0.13.1"
+          enable-cache: true
+      - name: Install dependencies exactly as locked
+        run: uv sync --locked
+      - name: Check every photo
+        run: uv run --frozen python scripts/photos.py check
