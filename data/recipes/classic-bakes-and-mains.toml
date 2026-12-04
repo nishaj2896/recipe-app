@@ -14,6 +14,7 @@ cook_minutes = 20
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
+image = { version = "51f04e867902", sizes = [400, 800], alt = "Snickerdoodle cookies coated in cinnamon sugar" }
 ingredients = [
   { id = "butter", amount = 8, unit = "tbsp" },
   { id = "sugar", amount = 180, unit = "g" },
@@ -48,6 +49,7 @@ cook_minutes = 12
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
+image = { version = "8b477777eab8", sizes = [400, 800], alt = "Peanut butter cookies with a crisscross pattern" }
 ingredients = [
   { id = "peanut-butter", amount = 250, unit = "g" },
   { id = "sugar", amount = 100, unit = "g" },
@@ -78,6 +80,7 @@ plan_ahead = { wait_minutes = 60, note = "chill the dough" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet"]
+image = { version = "ff6b050e024f", sizes = [400, 800], alt = "Plain sugar cookies in round, star and heart shapes" }
 ingredients = [
   { id = "butter", amount = 230, unit = "g" },
   { id = "sugar", amount = 200, unit = "g" },
@@ -109,6 +112,7 @@ cook_minutes = 32
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "creamy"]
+image = { version = "851d54c2f42a", sizes = [400, 800], alt = "Red velvet cake with cream cheese frosting, a slice cut" }
 ingredients = [
   { id = "all-purpose-flour", amount = 300, unit = "g" },
   { id = "sugar", amount = 300, unit = "g" },
@@ -148,6 +152,7 @@ cook_minutes = 65
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
+image = { version = "bb6f2c7cc271", sizes = [400, 800], alt = "Pound cake loaf with slices cut" }
 ingredients = [
   { id = "butter", amount = 230, unit = "g" },
   { id = "sugar", amount = 230, unit = "g" },
@@ -181,6 +186,7 @@ cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "light"]
 also_known_as = ["victoria sandwich"]
+image = { version = "2ecb7a4de5eb", sizes = [400, 800], alt = "Victoria sponge with jam and cream, dusted with icing sugar" }
 ingredients = [
   { id = "butter", amount = 230, unit = "g" },
   { id = "sugar", amount = 230, unit = "g" },
@@ -217,6 +223,7 @@ plan_ahead = { wait_minutes = 180, note = "chill for 3 hours" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["tangy", "creamy"]
+image = { version = "45f306f2e565", sizes = [400, 800], alt = "Key lime pie with whipped cream, a slice cut" }
 ingredients = [
   { id = "graham-crackers", amount = 150, unit = "g" },
   { id = "butter", amount = 6, unit = "tbsp" },
@@ -251,6 +258,7 @@ cook_minutes = 45
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["tangy", "sweet"]
+image = { version = "03eea93b41ba", sizes = [400, 800], alt = "Lemon bars dusted with icing sugar" }
 ingredients = [
   { id = "butter", amount = 8, unit = "tbsp" },
   { id = "all-purpose-flour", amount = 180, unit = "g" },
@@ -283,6 +291,7 @@ plan_ahead = { wait_minutes = 120, note = "cool for 2 hours" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
+image = { version = "b02306e75a25", sizes = [400, 800], alt = "Pecan pie with a slice on a plate" }
 ingredients = [
   { id = "shortcrust-pastry", amount = 300, unit = "g" },
   { id = "pecans", amount = 200, unit = "g" },
@@ -315,6 +324,7 @@ cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
 also_known_as = ["apple crisp"]
+image = { version = "88324990293f", sizes = [400, 800], alt = "Apple crumble with a golden oat topping in a baking dish" }
 ingredients = [
   { id = "apple", amount = 5, unit = "medium" },
   { id = "lemon", amount = 0.5, unit = "medium" },
@@ -346,6 +356,7 @@ cook_minutes = 50
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
+image = { version = "45fb60d7f46c", sizes = [400, 800], alt = "Peach cobbler with a golden topping in a baking dish" }
 ingredients = [
   { id = "peach", amount = 6, unit = "medium" },
   { id = "sugar", amount = 200, unit = "g" },
@@ -380,6 +391,7 @@ plan_ahead = { wait_minutes = 60, note = "cool in the switched-off oven" }
 cuisine = "european"
 courses = ["desserts"]
 moods = ["sweet", "light"]
+image = { version = "13caa80d99b2", sizes = [400, 800], alt = "Pavlova topped with whipped cream, strawberries and passion fruit" }
 ingredients = [
   { id = "egg", amount = 4, unit = "large" },
   { id = "sugar", amount = 220, unit = "g" },
@@ -412,6 +424,7 @@ cook_minutes = 90
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "light"]
+image = { version = "c89b090a0502", sizes = [400, 800], alt = "Eton mess with meringue, cream and strawberries in a glass" }
 ingredients = [
   { id = "egg", amount = 3, unit = "large" },
   { id = "sugar", amount = 170, unit = "g" },
@@ -443,6 +456,7 @@ cuisine = "french"
 courses = ["desserts"]
 moods = ["sweet", "creamy"]
 also_known_as = ["molten chocolate cake"]
+image = { version = "f0f582c7509d", sizes = [400, 800], alt = "Chocolate lava cake with molten chocolate flowing from the middle" }
 ingredients = [
   { id = "dark-chocolate", amount = 120, unit = "g" },
   { id = "butter", amount = 100, unit = "g" },
@@ -473,6 +487,7 @@ cook_minutes = 40
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
+image = { version = "3a4a542ddaca", sizes = [400, 800], alt = "Bread and butter pudding with raisins in a baking dish" }
 ingredients = [
   { id = "white-bread", amount = 8, unit = "slice" },
   { id = "butter", amount = 4, unit = "tbsp" },
@@ -506,6 +521,7 @@ cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
 also_known_as = ["creamy rice pudding"]
+image = { version = "13806dce720d", sizes = [400, 800], alt = "Creamy rice pudding dusted with nutmeg" }
 ingredients = [
   { id = "rice", amount = 100, unit = "g" },
   { id = "milk", amount = 1, unit = "l" },
@@ -536,6 +552,7 @@ plan_ahead = { wait_minutes = 60, note = "chill the batter" }
 cuisine = "french"
 courses = ["desserts"]
 moods = ["sweet", "light"]
+image = { version = "a070a4ad0d4d", sizes = [400, 800], alt = "Shell-shaped golden madeleines" }
 ingredients = [
   { id = "butter", amount = 8, unit = "tbsp" },
   { id = "egg", amount = 3, unit = "large" },
@@ -569,6 +586,7 @@ cuisine = "american-british"
 courses = ["breakfast", "desserts"]
 moods = ["sweet", "comforting"]
 also_known_as = ["courgette bread"]
+image = { version = "7113f5cafb62", sizes = [400, 800], alt = "Zucchini bread loaf with slices cut" }
 ingredients = [
   { id = "zucchini", amount = 300, unit = "g" },
   { id = "all-purpose-flour", amount = 250, unit = "g" },
@@ -605,6 +623,7 @@ courses = ["breakfast", "rice-breads"]
 moods = ["comforting"]
 also_known_as = ["soda bread"]
 pairs_with = ["01a18c1a-e262-7e5c-b443-f2989481b98a", "01a23c26-cf79-7282-8a07-17f3b0d6a5a3", "01a23c26-cf77-7eb0-85dc-91875e3c45e3", "01a18c22-48a9-7d28-bc67-5de769d392c2"]  # Potato Leek Soup, Beef and Barley Soup, Scotch Broth, Mushroom Soup
+image = { version = "23dd22b3487e", sizes = [400, 800], alt = "Irish soda bread loaf with a slice cut" }
 ingredients = [
   { id = "all-purpose-flour", amount = 450, unit = "g" },
   { id = "baking-soda", amount = 1, unit = "tsp" },
@@ -634,6 +653,7 @@ cuisine = "european"
 courses = ["snacks-starters"]
 moods = ["savoury", "comforting"]
 pairs_with = ["01a15175-3c28-7e20-acbd-34fc9479bf29", "01a23c29-6178-76f7-b696-be46679aaa96", "01a18c1a-e262-7e5c-b443-f2989481b98a"]  # Tomato Soup, Spinach Artichoke Dip, Potato Leek Soup
+image = { version = "7d2c3a1ef01b", sizes = [400, 800], alt = "Soft pretzels sprinkled with salt" }
 ingredients = [
   { id = "bread-flour", amount = 500, unit = "g" },
   { id = "active-dry-yeast", amount = 2, unit = "tsp" },
@@ -669,6 +689,7 @@ cuisine = "european"
 courses = ["rice-breads", "breakfast"]
 moods = ["sweet", "comforting"]
 pairs_with = ["01a18c1e-2c3e-7307-b37a-a3756c335821", "01a15175-3c2d-7620-b329-81eec06563fc", "01a18c22-48a7-7e7c-8eb5-069a3ed8724b"]  # Chicken Noodle Soup, Shakshuka, Roasted Pumpkin Soup
+image = { version = "a524819a4709", sizes = [400, 800], alt = "A braided challah loaf topped with poppy seeds" }
 ingredients = [
   { id = "bread-flour", amount = 500, unit = "g" },
   { id = "active-dry-yeast", amount = 2, unit = "tsp" },
@@ -703,6 +724,7 @@ cuisine = "american-british"
 courses = ["sides", "snacks-starters"]
 moods = ["savoury", "comforting"]
 pairs_with = ["01a18bbd-3cd2-7037-a970-caa33cd9c967", "01a18bbd-3ce2-7a5b-b957-059ee79f0139", "01a15175-3c21-75ea-9433-d3744b9ac581", "01a15175-3c28-7e20-acbd-34fc9479bf29"]  # Spaghetti Bolognese, Lasagne, Penne Arrabbiata, Tomato Soup
+image = { version = "4b49b9e54a79", sizes = [400, 800], alt = "Garlic bread baguette with garlic and parsley butter" }
 ingredients = [
   { id = "baguette", amount = 1, unit = "piece" },
   { id = "butter", amount = 8, unit = "tbsp" },
@@ -732,6 +754,7 @@ courses = ["snacks-starters"]
 moods = ["savoury", "comforting"]
 also_known_as = ["welsh rabbit"]
 pairs_with = ["01a15175-3c28-7e20-acbd-34fc9479bf29", "01a18c1e-2c49-7734-b225-6ad66cd5966a"]  # Tomato Soup, Coleslaw
+image = { version = "75217f11eabe", sizes = [400, 800], alt = "Welsh rarebit, toast with a bubbling golden cheese topping" }
 ingredients = [
   { id = "white-bread", amount = 4, unit = "slice" },
   { id = "butter", amount = 2, unit = "tbsp" },
@@ -765,6 +788,7 @@ cuisine = "american-british"
 courses = ["sides"]
 moods = ["savoury", "comforting"]
 pairs_with = ["01a23b82-9847-71c9-9ef4-d0529c4f5b00", "01a23c29-6171-7a2a-bd16-3af3f7f2a201", "01a23c29-6173-75f4-9a7d-8893db504cfb"]  # Pot Roast, Roast Potatoes, Honey Glazed Carrots
+image = { version = "0f74ac4a91f7", sizes = [400, 800], alt = "Three puffed golden Yorkshire puddings" }
 ingredients = [
   { id = "all-purpose-flour", amount = 140, unit = "g" },
   { id = "egg", amount = 4, unit = "large" },
@@ -792,6 +816,7 @@ cuisine = "american-british"
 courses = ["mains"]
 moods = ["savoury", "hearty"]
 pairs_with = ["01a23b82-984b-72a6-80ef-9381954bc6d3", "01a23c29-6173-75f4-9a7d-8893db504cfb", "01a23c29-6172-7924-90b7-36f2dbc777f9"]  # Mashed Potatoes, Honey Glazed Carrots, Creamed Spinach
+image = { version = "953f6d1eb2e6", sizes = [400, 800], alt = "Toad in the hole, sausages in puffed batter" }
 ingredients = [
   { id = "sausages", amount = 8, unit = "piece" },
   { id = "oil", amount = 3, unit = "tbsp" },
@@ -821,6 +846,7 @@ cuisine = "american-british"
 courses = ["snacks-starters", "mains"]
 moods = ["savoury", "hearty"]
 pairs_with = ["01a18c1e-2c4b-7dfc-a7c9-42e2549bc691", "01a18c1e-2c49-7734-b225-6ad66cd5966a"]  # Potato Salad, Coleslaw
+image = { version = "6debb479d18c", sizes = [400, 800], alt = "Scotch eggs, one halved to show a soft yolk" }
 ingredients = [
   { id = "egg", amount = 7, unit = "large" },
   { id = "sausages", amount = 450, unit = "g" },
@@ -855,6 +881,7 @@ cuisine = "american-british"
 courses = ["mains"]
 moods = ["savoury", "hearty"]
 pairs_with = ["01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a15175-3c28-7e20-acbd-34fc9479bf29"]  # Coleslaw, Tomato Soup
+image = { version = "aedd94f8d1cc", sizes = [400, 800], alt = "Cornish pasties, one cut open to show beef, potato and turnip" }
 ingredients = [
   { id = "shortcrust-pastry", amount = 500, unit = "g" },
   { id = "beef", amount = 300, unit = "g" },
@@ -892,6 +919,7 @@ cuisine = "american-british"
 courses = ["mains"]
 moods = ["savoury", "hearty", "comforting"]
 pairs_with = ["01a23c29-6173-75f4-9a7d-8893db504cfb", "01a23c29-6172-7924-90b7-36f2dbc777f9"]  # Honey Glazed Carrots, Creamed Spinach
+image = { version = "41c197c3086e", sizes = [400, 800], alt = "Lancashire hotpot with crisp sliced potatoes over lamb stew" }
 ingredients = [
   { id = "lamb", amount = 800, unit = "g" },
   { id = "onion", amount = 2, unit = "medium" },
@@ -929,6 +957,7 @@ cuisine = "american-british"
 courses = ["mains"]
 moods = ["savoury", "hearty", "comforting"]
 pairs_with = ["01a23b82-984b-72a6-80ef-9381954bc6d3", "01a23b82-9842-765e-9109-54242f38efec", "01a23c29-6173-75f4-9a7d-8893db504cfb"]  # Mashed Potatoes, Yorkshire Pudding, Honey Glazed Carrots
+image = { version = "03be1d928d34", sizes = [400, 800], alt = "Pot roast beef sliced with carrots and potatoes in gravy" }
 ingredients = [
   { id = "beef", amount = 1.4, unit = "kg" },
   { id = "oil", amount = 2, unit = "tbsp" },
@@ -969,6 +998,7 @@ cuisine = "american-british"
 courses = ["breakfast", "sides"]
 moods = ["crispy", "savoury"]
 pairs_with = ["01a23c25-4489-7359-b370-f32fc09123bf", "01a15175-3c2d-7620-b329-81eec06563fc", "01a18c1e-2c1b-7471-85fe-d890bb9e9534"]  # Denver Omelette, Shakshuka, Veggie Burger
+image = { version = "311fd0434719", sizes = [400, 800], alt = "A crisp, golden hash brown cut into wedges" }
 ingredients = [
   { id = "potato", amount = 600, unit = "g" },
   { id = "onion", amount = 0.5, unit = "medium" },
@@ -1101,6 +1131,7 @@ courses = ["snacks-starters"]
 moods = ["savoury", "creamy"]
 also_known_as = ["devilled eggs"]
 pairs_with = ["01a18c1e-2c4b-7dfc-a7c9-42e2549bc691", "01a18c1e-2c49-7734-b225-6ad66cd5966a"]  # Potato Salad, Coleslaw
+image = { version = "f1e08055156a", sizes = [400, 800], alt = "Deviled eggs dusted with paprika" }
 ingredients = [
   { id = "egg", amount = 6, unit = "large" },
   { id = "mayonnaise", amount = 3, unit = "tbsp" },
@@ -1132,6 +1163,7 @@ cuisine = "european"
 courses = ["mains"]
 moods = ["savoury", "crispy"]
 pairs_with = ["01a23b82-984b-72a6-80ef-9381954bc6d3", "01a23c29-6179-7ac9-b848-9fd928dec7ab", "01a23c29-6172-7924-90b7-36f2dbc777f9"]  # Mashed Potatoes, Hasselback Potatoes, Creamed Spinach
+image = { version = "7c56618aca41", sizes = [400, 800], alt = "Chicken kiev cut open with garlic and herb butter running out" }
 ingredients = [
   { id = "butter", amount = 100, unit = "g" },
   { id = "garlic", amount = 2, unit = "clove" },
@@ -1172,6 +1204,7 @@ courses = ["breakfast", "sides"]
 moods = ["crispy", "savoury"]
 also_known_as = ["swiss rosti"]
 pairs_with = ["01a18c4f-8e43-75c6-8647-fe98c8b15ce7", "01a18c22-48c6-7ff9-93cf-4d1fe32b816f", "01a18c4f-8e7c-7950-bcb5-1169c9b59a47"]  # Schnitzel, Garlic Butter Mushrooms, Mushroom Stroganoff
+image = { version = "82a38841ed07", sizes = [400, 800], alt = "Golden potato rosti cut into wedges" }
 ingredients = [
   { id = "potato", amount = 700, unit = "g" },
   { id = "butter", amount = 3, unit = "tbsp" },
@@ -1232,6 +1265,7 @@ cuisine = "european"
 courses = ["desserts", "breakfast"]
 moods = ["sweet", "comforting"]
 also_known_as = ["emperor's pancake"]
+image = { version = "06219ab6e4ca", sizes = [400, 800], alt = "Kaiserschmarrn, torn pancake with raisins dusted with icing sugar in a pan" }
 ingredients = [
   { id = "egg", amount = 4, unit = "large" },
   { id = "milk", amount = 250, unit = "ml" },
@@ -1265,6 +1299,7 @@ cuisine = "french"
 courses = ["mains"]
 moods = ["savoury", "creamy"]
 pairs_with = ["01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a18c1a-e21f-7a45-9042-2fc871e11814"]  # Carottes Rapees, Greek Salad
+image = { version = "2bbfbd02ac45", sizes = [400, 800], alt = "Cheese souffle risen high and golden in a white dish" }
 ingredients = [
   { id = "butter", amount = 4, unit = "tbsp" },
   { id = "parmesan", amount = 20, unit = "g" },
@@ -1303,6 +1338,7 @@ cuisine = "european"
 courses = ["snacks-starters", "breakfast"]
 moods = ["savoury", "light"]
 pairs_with = ["01a18c4f-8e3f-75c2-bb6a-2fea6fbd422c", "01a23c28-3e96-7d3b-8ca5-5ca135fe7206"]  # Borscht, Olivier Salad
+image = { version = "d540856c4c94", sizes = [400, 800], alt = "Buckwheat blini topped with sour cream, smoked salmon and dill" }
 ingredients = [
   { id = "buckwheat-flour", amount = 100, unit = "g" },
   { id = "all-purpose-flour", amount = 100, unit = "g" },
@@ -1338,6 +1374,7 @@ cuisine = "european"
 courses = ["breakfast", "desserts"]
 moods = ["sweet", "comforting"]
 also_known_as = ["russian cottage cheese pancakes"]
+image = { version = "8475c0143a76", sizes = [400, 800], alt = "Syrniki, golden cottage cheese pancakes with sour cream and jam" }
 ingredients = [
   { id = "cottage-cheese", amount = 400, unit = "g" },
   { id = "egg", amount = 1, unit = "large" },
@@ -1370,6 +1407,7 @@ cuisine = "japanese"
 courses = ["mains"]
 moods = ["crispy", "savoury"]
 pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Miso Soup, Cucumber Sunomono
+image = { version = "6f6abc86c350", sizes = [400, 800], alt = "Sliced tonkatsu pork cutlet on shredded cabbage with sauce" }
 ingredients = [
   { id = "pork", amount = 500, unit = "g" },
   { id = "salt", amount = 0.5, unit = "tsp" },
@@ -1407,6 +1445,7 @@ cuisine = "japanese"
 courses = ["mains"]
 moods = ["savoury", "comforting"]
 pairs_with = ["01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-0597-7e5e-ac40-cfb172a0404a"]  # Cucumber Sunomono, Tamagoyaki
+image = { version = "3eeb3af96ddb", sizes = [400, 800], alt = "Sukiyaki, beef, tofu, noodles, mushrooms and spring onions in a pan, with egg for dipping" }
 ingredients = [
   { id = "beef", amount = 400, unit = "g" },
   { id = "tofu", amount = 200, unit = "g" },
@@ -1474,6 +1513,7 @@ cuisine = "mexican-latin"
 courses = ["mains"]
 moods = ["savoury", "hearty"]
 pairs_with = ["01a18c16-b1da-75e9-9ce3-dc405ae494ae", "01a18c16-b1dc-7661-b3c5-f26b7b54eaab", "01a18c4a-5fb3-7bd1-9db2-f8d7f9200fcb"]  # Mexican Rice, Refried Beans, Fried Plantains
+image = { version = "a9e50ece8c74", sizes = [400, 800], alt = "Picadillo, beef mince with peppers, potato, olives and raisins" }
 ingredients = [
   { id = "oil", amount = 2, unit = "tbsp" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -1513,6 +1553,7 @@ cuisine = "mexican-latin"
 courses = ["mains"]
 moods = ["savoury", "crispy", "hearty"]
 pairs_with = ["01a18c16-b1ba-71d5-a397-f131b301bc3c", "01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1dc-7661-b3c5-f26b7b54eaab", "01a18c16-b1da-75e9-9ce3-dc405ae494ae"]  # Pico de Gallo, Guacamole, Refried Beans, Mexican Rice
+image = { version = "c09b934f6a68", sizes = [400, 800], alt = "Carnitas, shredded pork in corn tortillas with lime wedges" }
 ingredients = [
   { id = "pork", amount = 1.5, unit = "kg" },
   { id = "orange", amount = 2, unit = "medium" },
@@ -1550,6 +1591,7 @@ courses = ["snacks-starters", "breakfast"]
 moods = ["savoury", "creamy"]
 also_known_as = ["brazilian cheese bread"]
 pairs_with = ["01a18c16-b1de-73bd-83d6-265b83a49fbb", "01a18c16-b1e7-7713-875c-4155c7f744eb"]  # Black Bean Soup, Arroz con Pollo
+image = { version = "c3b3be49dc1f", sizes = [400, 800], alt = "Pao de queijo, cheese bread balls, one pulled open" }
 ingredients = [
   { id = "tapioca-starch", amount = 250, unit = "g" },
   { id = "milk", amount = 120, unit = "ml" },
@@ -1580,6 +1622,7 @@ cook_minutes = 12
 cuisine = "mexican-latin"
 courses = ["desserts"]
 moods = ["sweet", "creamy"]
+image = { version = "07509c340bc5", sizes = [400, 800], alt = "Brigadeiros, chocolate truffles rolled in sprinkles, in paper cases" }
 ingredients = [
   { id = "condensed-milk", amount = 1, unit = "can" },
   { id = "cocoa-powder", amount = 3, unit = "tbsp" },
@@ -1606,6 +1649,7 @@ courses = ["snacks-starters", "mains"]
 moods = ["savoury", "crispy"]
 also_known_as = ["spinach borek", "ispanakli borek"]
 pairs_with = ["01a18c16-b20b-7687-a8d0-61a4d7a722dc", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e227-7ec3-9d05-d16f1fce345b"]  # Lentil Soup (Middle Eastern), Shirazi Salad, Tzatziki
+image = { version = "0837e1a9d933", sizes = [400, 800], alt = "Spinach and feta borek with crisp filo layers, a piece lifted" }
 ingredients = [
   { id = "spinach", amount = 300, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
