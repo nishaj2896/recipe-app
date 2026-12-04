@@ -206,14 +206,17 @@ def nutrition_facts(
     oil_g, oil_kcal = oil_g / serves, oil_kcal / serves
     if oil_g > 0:
         oil_kcal *= _absorbed(oil_g) / oil_g
+    shown_kcal = _round_kcal(kcal)
+    iron = iron_mg(ingredients, amounts, serves, tables)
     return NutritionFacts(
-        kcal=_round_kcal(kcal),
+        kcal=shown_kcal,
         protein_g=_round_grams(protein),
         carbs_g=_round_grams(carbs),
         fat_g=_round_grams(fat),
         fibre_g=_round_grams(fibre),
         sugar_g=_round_grams(sugar),
         badges=badges(protein, fibre, kcal + oil_kcal),
+        iron_rich=iron is not None and is_iron_rich(iron, shown_kcal),
     )
 
 

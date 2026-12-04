@@ -26,3 +26,6 @@ class NutritionFacts:
     fibre_g: float
     sugar_g: float
     badges: tuple[Badge, ...]
+    # At least 4.2 mg of iron a serving and 1 mg per 100 kcal (rule 9). Only
+    # the "Iron-rich" food rule reads it; the amount itself is never shown.
+    iron_rich: bool = False

@@ -47,6 +47,7 @@ from sqlalchemy.sql.elements import CollectionAggregate, Grouping
 from recipe_app.domain.catalog import Diet, IngredientCatalog
 from recipe_app.domain.content import Amount, RecipeContent, RecipeWithContent
 from recipe_app.domain.cursor import AllStaplesKey, Position, ScoredKey
+from recipe_app.domain.food_rules import LIGHTER_CARBS_BELOW_G, ONION_GARLIC_IDS
 from recipe_app.domain.matching import (
     AllStaplesMatch,
     Pantry,
@@ -122,6 +123,7 @@ _RECIPE = select(
     recipes.c.kcal,
     *(recipes.c[name] for name in NUTRIENT_GRAMS),
     recipes.c.nutrition_badges,
+    recipes.c.iron_rich,
     _INGREDIENT_IDS,
     _PAIRS,
 )
@@ -590,6 +592,7 @@ def _nutrition(row: RowMapping) -> NutritionFacts | None:
         fibre_g=fibre,
         sugar_g=sugar,
         badges=tuple(Badge(value) for value in row["nutrition_badges"]),
+        iron_rich=row["iron_rich"],
     )
 
 
@@ -690,12 +693,15 @@ def _filters(filters: SearchFilters) -> list[ColumnElement[bool]]:
         conditions.append(
             ~_overlaps(recipes.c.allergens, "avoid_allergens", filters.avoid_allergens)
         )
-    if filters.avoid_ingredient_ids:
+    avoided = filters.avoid_ingredient_ids | (
+        ONION_GARLIC_IDS if filters.no_onion_garlic else frozenset()
+    )
+    if avoided:
         conditions.append(
             ~exists().where(
                 recipe_ingredients.c.recipe_id == recipes.c.id,
                 recipe_ingredients.c.ingredient_id
-                == _any_text("avoid_ingredients", filters.avoid_ingredient_ids),
+                == _any_text("avoid_ingredients", avoided),
             )
         )
     if filters.courses:
@@ -709,6 +715,14 @@ def _filters(filters: SearchFilters) -> list[ColumnElement[bool]]:
         if on:
             wanted = bindparam(f"badge_{badge.name.lower()}", badge.value, type_=Text)
             conditions.append(wanted == any_(recipes.c.nutrition_badges))
+    if filters.lighter_carbs:
+        # NULL carbs (no nutrition yet) fails the comparison, as in the domain.
+        conditions.append(
+            recipes.c.carbs_g
+            < bindparam("carbs_below", LIGHTER_CARBS_BELOW_G, type_=Integer)
+        )
+    if filters.iron_rich:
+        conditions.append(recipes.c.iron_rich)
     return conditions
 
 
