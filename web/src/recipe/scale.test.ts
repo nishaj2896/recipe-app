@@ -28,16 +28,22 @@ describe("scaledAmount", () => {
 
   it("switches to kg and l from 1,000", () => {
     expect(at(600, "g", 4, 12)).toBe("1.8 kg");
-    expect(at(250, "ml", 2, 12)).toBe("1.5 l");
+    expect(at(250, "ml", 2, 12)).toBe("1.5 litres");
     expect(at(500, "g", 4, 8)).toBe("1 kg");
     expect(at(910, "g", 2, 4)).toBe("1.8 kg"); // 1,820 g, on the kg grid
-    expect(at(450, "ml", 4, 10)).toBe("1.15 l"); // 1,125 ml is 1,130 ml, then 1.15 l
+    expect(at(450, "ml", 4, 10)).toBe("1.15 litres"); // 1,125 ml is 1,130 ml, then 1.15 l
     expect(at(330, "ml", 4, 3)).toBe("250 ml"); // 247.5, so it stays in ml
+  });
+
+  it("spells out litres, so 1 l can't be read as 11", () => {
+    expect(at(1, "l", 4, 4)).toBe("1 litre");
+    expect(at(250, "ml", 1, 4)).toBe("1 litre");
+    expect(at(1, "l", 4, 8)).toBe("2 litres");
   });
 
   it("keeps kg and l in steps of 0.05", () => {
     expect(at(1, "kg", 4, 3)).toBe("0.75 kg");
-    expect(at(0.5, "l", 4, 1)).toBe("0.15 l"); // 0.125 is halfway, so up
+    expect(at(0.5, "l", 4, 1)).toBe("0.15 litres"); // 0.125 is halfway, so up
   });
 
   it("picks the nearer of quarters and thirds for spoons and cups", () => {
