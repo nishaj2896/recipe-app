@@ -1,5 +1,6 @@
 """scripts/photos.py: publishing dish photos to R2 (ADR-0021 rules 2, 3, 8 and 11)."""
 
+import dataclasses
 import hashlib
 import importlib.util
 import io
@@ -20,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "scripts" / "photos.py"
 DATA = ROOT / "data"
 JOLLOF = "01a18c4a-5f8e-7c60-acaf-8a4fe25a35f2"  # has a photo
-BOBOTIE = "01a18c4a-5f93-7445-b9e5-2ace755af2f9"  # has none
+BOBOTIE = "01a18c4a-5f93-7445-b9e5-2ace755af2f9"
 AFRICAN = "african-and-caribbean.toml"
 
 
@@ -113,7 +114,9 @@ def test_build_sizes_versions_and_lists_each_photo(
     (source / "notes.txt").write_text("not a picture")
     picture(source / "not-a-dish.png", (100, 100), dish_at=50)
 
-    entries = photos.build(source, out, by_slug)
+    # Treat bobotie as a dish with no photo yet, whatever data/ holds today.
+    no_photo = dataclasses.replace(by_slug["bobotie"], alt=None)
+    entries = photos.build(source, out, {**by_slug, "bobotie": no_photo})
 
     jollof, bobotie = sorted(entries, key=lambda e: e.name, reverse=True)
     assert jollof.recipe_id == JOLLOF
