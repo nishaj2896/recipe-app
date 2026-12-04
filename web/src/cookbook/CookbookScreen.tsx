@@ -161,7 +161,7 @@ export function CookbookScreen() {
                     <>
                       <span className={styles.name}>{recipe.name}</span>
                       <span className={styles.meta}>
-                        {recipe.total_minutes} min · {DIETS[recipe.diet]}
+                        {recipe.total_minutes} m · {DIETS[recipe.diet]}
                       </span>
                     </>
                   ) : recipe === null ? (
