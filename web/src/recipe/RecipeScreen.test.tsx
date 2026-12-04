@@ -286,6 +286,10 @@ test("the recipe shows nutrition per serving with % RI, badges and the note", as
   open();
 
   const panel = await screen.findByRole("region", { name: "Nutrition per serving" });
+  // The times line, in words for screen readers.
+  expect(
+    screen.getByText(/^\d+ minutes in all: \d+ prep, \d+ cooking\./),
+  ).toBeInTheDocument();
   const strip = within(panel).getByRole("button", { name: /Per Serving · est\./ });
   expect(strip).toHaveTextContent("26 g protein · 6.5 g fibre · 420 kcal");
 

@@ -119,3 +119,17 @@ export function timerLabel({ seconds, maxSeconds }: StepDuration): string {
   const lowNumber = sameUnit ? low.split(" ")[0] : low;
   return `Start ${lowNumber} to ${high}, starts at ${lowNumber}`;
 }
+
+/**
+ * A time written short ("15 m", "1 h 30 m", "45 sec") said in words, for
+ * screen readers and the phone's voice, which read "15 m" as "15 metres".
+ */
+export function spokenTime(text: string): string {
+  const word = (n: string, one: string) => `${n} ${one}${n === "1" ? "" : "s"}`;
+  return text
+    .replace(/\b(\d+) h\b(\+?)/g, (_, n: string, plus: string) =>
+      plus ? `over ${word(n, "hour")}` : word(n, "hour"),
+    )
+    .replace(/\b(\d+) m\b/g, (_, n: string) => word(n, "minute"))
+    .replace(/\b(\d+) sec\b/g, (_, n: string) => word(n, "second"));
+}

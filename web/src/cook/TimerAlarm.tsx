@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 
 import { soundAlarm } from "./alarm";
+import { spokenTime } from "./durations";
 import { speak } from "./speak";
 import { timersNeedChecking, useTimers } from "./timers";
 
@@ -30,9 +31,11 @@ export function TimerAlarm() {
         // Read "Jollof rice · step 4" as "Jollof rice, step 4": some voices
         // say the middle dot out loud.
         speak(
-          ended
-            .map((timer) => `${timer.name.replaceAll(" · ", ", ")} is done.`)
-            .join(" "),
+          spokenTime(
+            ended
+              .map((timer) => `${timer.name.replaceAll(" · ", ", ")} is done.`)
+              .join(" "),
+          ),
         );
     };
     const every = setInterval(check, CHECK);

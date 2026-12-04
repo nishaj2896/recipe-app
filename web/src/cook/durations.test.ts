@@ -2,6 +2,7 @@ import {
   findDurations,
   formatClock,
   formatSpan,
+  spokenTime,
   type StepDuration,
   timerLabel,
 } from "./durations";
@@ -80,4 +81,14 @@ test("an ordinal 'a second' is not a time, and hours with minutes are one timer"
 test("a seconds range reads like a minutes range", () => {
   const [range] = findDurations("Blend for 20 to 30 seconds.");
   expect(timerLabel(range as StepDuration)).toBe("Start 20 to 30 sec, starts at 20");
+});
+
+test("spokenTime says short times in words", () => {
+  expect(spokenTime("Start 15 m")).toBe("Start 15 minutes");
+  expect(spokenTime("1 h 30 m")).toBe("1 hour 30 minutes");
+  expect(spokenTime("Start 1 m to 2 h, starts at 1 m")).toBe(
+    "Start 1 minute to 2 hours, starts at 1 minute",
+  );
+  expect(spokenTime("45 sec")).toBe("45 seconds");
+  expect(spokenTime("1 h+")).toBe("over 1 hour");
 });

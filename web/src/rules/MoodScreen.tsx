@@ -7,6 +7,7 @@ import { type MoodPicks, noMood, useDevice } from "../store/device";
 import styles from "./Choices.module.css";
 import { COURSES, keysOf, MOODS, TIME_CHOICES, TIMES, WEATHER } from "./labels";
 import { pickedCount } from "./summary";
+import { spokenTime } from "../cook/durations";
 
 /** Set by the deck's mood chip, so a new deal replaces the mood screen. */
 export interface MoodScreenState {
@@ -99,6 +100,7 @@ function MoodForm() {
                   type="radio"
                   name="time"
                   className={styles.input}
+                  aria-label={spokenTime(TIMES[time])}
                   checked={picks.time === time}
                   onChange={() => {
                     setPicks((current) => ({ ...current, time }));
