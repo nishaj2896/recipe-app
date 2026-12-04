@@ -9,6 +9,8 @@ from recipe_app.domain.nutrition import (
     badges,
     counts,
     grams,
+    iron_mg,
+    is_iron_rich,
     missing_data,
     nutrition_facts,
     parse_nutrition,
@@ -41,6 +43,7 @@ carbs_g = 60
 fat_g = 1.5
 fibre_g = 15
 sugar_g = 2
+iron_mg = 7
 
 [[nutrients]]
 id = "oil"
@@ -65,6 +68,7 @@ protein_g = 20
 carbs_g = 0
 fat_g = 13
 edible = 0.5
+iron_mg = 1
 
 [[nutrients]]
 id = "chicken-breast"
@@ -289,3 +293,49 @@ def test_bad_rows_are_reported(nutrients: bytes, weights: bytes, problem: str) -
     with pytest.raises(NutritionError) as error:
         parse_nutrition(nutrients, weights)
     assert any(problem in message for message in error.value.problems)
+
+
+def test_iron_per_serving_counts_the_main_ingredients() -> None:
+    # 1 cup dal (200 g x 7 mg) and 1 piece chicken (150 g x 0.5 edible x 1 mg),
+    # over 2 servings; the oil and the hing don't count.
+    iron = iron_mg(
+        [DAL, CHICKEN, OIL, HING],
+        [
+            Amount(1, Unit.CUP),
+            Amount(1, Unit.PIECE),
+            Amount(1, Unit.TBSP),
+            Amount(1, Unit.PINCH),
+        ],
+        2,
+        TABLES,
+    )
+
+    assert iron == pytest.approx((14 + 0.75) / 2)
+
+
+def test_iron_is_unknown_when_a_counted_entry_has_none() -> None:
+    assert iron_mg([BUTTER], [Amount(1, Unit.TBSP)], 1, TABLES) is None
+
+
+@pytest.mark.parametrize(
+    ("iron", "kcal", "rich"),
+    [
+        (4.2, 420, True),
+        (4.1, 200, False),
+        (5.0, 501, False),
+        (5.0, 0, False),
+    ],
+)
+def test_iron_rich_needs_both_the_amount_and_the_density(
+    iron: float, kcal: float, rich: bool
+) -> None:
+    assert is_iron_rich(iron, kcal) is rich
+
+
+def test_iron_must_not_be_negative() -> None:
+    nutrients = (
+        b'[[nutrients]]\nid = "x"\nfdc_id = 1\nstate = "raw"\nkcal = 1\niron_mg = -1\n'
+    )
+    with pytest.raises(NutritionError) as error:
+        parse_nutrition(nutrients, b"")
+    assert any("iron_mg must be" in message for message in error.value.problems)

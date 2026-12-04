@@ -54,7 +54,16 @@ MASS_GRAMS = {Unit.G: 1.0, Unit.KG: 1000.0}
 STATES = frozenset({"dry", "raw", "cooked", "as-sold"})
 NUTRIENT_FIELDS = ("kcal", "protein_g", "carbs_g", "fat_g", "fibre_g", "sugar_g")
 NUTRIENTS_ENTRY_FIELDS = frozenset(
-    {"id", "fdc_id", "state", "proxy", "edible", "variant_of", *NUTRIENT_FIELDS}
+    {
+        "id",
+        "fdc_id",
+        "state",
+        "proxy",
+        "edible",
+        "variant_of",
+        "iron_mg",
+        *NUTRIENT_FIELDS,
+    }
 )
 WEIGHT_ENTRY_FIELDS = frozenset({"id", "unit", "grams"})
 
@@ -68,6 +77,11 @@ KCAL_PER_G_PROTEIN = 4
 # chutney or a salad never earns a badge on a handful of calories.
 MIN_PROTEIN_G = {"high": 10.0, "source": 5.0}
 MIN_FIBRE_G = {"high": 6.0, "source": 3.0}
+# Rule 9: the bar every recipe in data/recipes/iron-rich.toml clears. 4.2 mg
+# is 30% of the 14 mg reference intake (EU Regulation 1169/2011), and the
+# density test keeps a large portion from passing on size alone.
+IRON_RICH_MG = 4.2
+IRON_RICH_MG_PER_100_KCAL = 1.0
 
 
 class NutritionError(ValueError):
@@ -93,6 +107,8 @@ class Nutrients:
     sugar_g: float
     edible: float = 1.0
     variant_of: str | None = None
+    # Rule 9: iron is recorded, not shown. None when the entry doesn't say.
+    iron_mg: float | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -201,6 +217,38 @@ def nutrition_facts(
     )
 
 
+def iron_mg(
+    ingredients: Sequence[Ingredient],
+    amounts: Sequence[Amount | None],
+    serves: int,
+    tables: NutritionTables,
+) -> float | None:
+    """Iron per serving from the counted ingredients (rule 9), unrounded.
+
+    None when a counted ingredient's entry records no iron, so a gap in the
+    data never passes for a low number.
+    """
+    total = 0.0
+    for ingredient, amount in zip(ingredients, amounts, strict=True):
+        if amount is None or not counts(ingredient):
+            continue
+        weight = _grams(ingredient, amount, tables.weights)
+        per_100 = tables.nutrients.get(_key(ingredient, amount))
+        if weight is None or per_100 is None or per_100.iron_mg is None:
+            return None
+        total += weight * per_100.edible * per_100.iron_mg / 100
+    return total / serves
+
+
+def is_iron_rich(iron_mg_per_serving: float, kcal_per_serving: float) -> bool:
+    """At least 4.2 mg a serving and 1 mg per 100 kcal (rule 9)."""
+    return (
+        iron_mg_per_serving >= IRON_RICH_MG
+        and kcal_per_serving > 0
+        and iron_mg_per_serving * 100 / kcal_per_serving >= IRON_RICH_MG_PER_100_KCAL
+    )
+
+
 def with_nutrition(book: RecipeBook, tables: NutritionTables) -> RecipeBook:
     """Every recipe in the book with its per-serving nutrition attached."""
     recipes = []
@@ -306,6 +354,10 @@ def _parse_nutrients(raw: bytes, problems: list[str]) -> dict[str, Nutrients]:
         ):
             problems.append(f"{where}: variant_of must be text")
             variant_of = None
+        iron = row.get("iron_mg")
+        if iron is not None and (type(iron) not in {int, float} or iron < 0):  # type: ignore[operator]
+            problems.append(f"{where}: iron_mg must be a number of 0 or more")
+            iron = None
         found[ingredient_id] = Nutrients(
             kcal,
             protein,
@@ -315,6 +367,7 @@ def _parse_nutrients(raw: bytes, problems: list[str]) -> dict[str, Nutrients]:
             sugar,
             float(edible),  # type: ignore[arg-type]
             variant_of,
+            None if iron is None else float(iron),  # type: ignore[arg-type]
         )
     return found
 
