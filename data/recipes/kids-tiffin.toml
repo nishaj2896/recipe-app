@@ -385,7 +385,7 @@ name = "Paneer Dosa"
 serves = 3
 prep_minutes = 15
 cook_minutes = 15
-plan_ahead = { wait_minutes = 720, note = "make the dosa batter the day before" }
+plan_ahead = { wait_minutes = 720, note = "ferment the dosa batter overnight" }
 cuisine = "south-indian"
 courses = ["breakfast", "mains"]
 moods = ["savoury", "comforting"]
@@ -635,7 +635,7 @@ name = "Mini Masala Idli"
 serves = 3
 prep_minutes = 10
 cook_minutes = 20
-plan_ahead = { wait_minutes = 720, note = "make the idli batter the day before" }
+plan_ahead = { wait_minutes = 720, note = "ferment the idli batter overnight" }
 cuisine = "south-indian"
 courses = ["breakfast", "snacks-starters"]
 moods = ["savoury", "comforting", "light"]
@@ -785,7 +785,7 @@ name = "Amboli"
 serves = 2
 prep_minutes = 10
 cook_minutes = 15
-plan_ahead = { wait_minutes = 780, note = "make the batter the day before" }
+plan_ahead = { wait_minutes = 780, note = "ferment the batter overnight" }
 cuisine = "west-indian"
 courses = ["breakfast", "rice-breads"]
 moods = ["savoury", "light", "comforting"]
@@ -817,7 +817,7 @@ name = "Sandwich Dhokla"
 serves = 2
 prep_minutes = 12
 cook_minutes = 18
-plan_ahead = { wait_minutes = 780, note = "make the batter the day before" }
+plan_ahead = { wait_minutes = 780, note = "ferment the batter overnight" }
 cuisine = "west-indian"
 courses = ["snacks-starters", "breakfast"]
 moods = ["savoury", "fresh-herby", "tangy"]
@@ -863,7 +863,7 @@ also_known_as = ["chirer pulav", "bengali poha pulao"]
 pairs_with = ["01a18b6c-2314-7050-bfd8-e8715f0078ad", "01a18b6c-230f-778c-af4b-21c7e55dd3ec"]  # Begun Bhaja, Aloo Posto
 ingredients = [
   { id = "flattened-rice", amount = 1, unit = "cup" },
-  { id = "water", amount = 200, unit = "ml" },
+  { id = "water", to_taste = true },
   { id = "onion", amount = 1, unit = "small" },
   { id = "ginger", amount = 1, unit = "tsp" },
   { id = "paneer", amount = 80, unit = "g" },
@@ -877,7 +877,7 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the flattened rice in a sieve under the water until soft, then leave it to drain for 5 minutes.",
+  "Rinse the flattened rice in a sieve under running water until soft, then leave it to drain for 5 minutes.",
   "Finely chop the onion, grate the ginger and cut the paneer into 1 cm cubes.",
   "Heat the ghee in a wide pan over medium heat, add the bay leaf and cumin seeds and let them sizzle for 20 seconds.",
   "Add the paneer and cook for 2 minutes, until lightly golden. Lift it out onto a plate.",
@@ -1490,7 +1490,7 @@ also_known_as = ["anda poha", "egg pohe"]
 pairs_with = ["01a18b6c-22f9-7a57-91ea-b67fd75e931c", "01a240e7-1a05-7120-bf74-4bbd01fea9fb"]  # Masala Chaas, Kakdi Koshimbir
 ingredients = [
   { id = "flattened-rice", amount = 1, unit = "cup" },
-  { id = "water", amount = 200, unit = "ml" },
+  { id = "water", to_taste = true },
   { id = "onion", amount = 1, unit = "small" },
   { id = "curry-leaves", amount = 1, unit = "sprig" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
@@ -1503,7 +1503,7 @@ ingredients = [
   { id = "lemon", amount = 0.5, unit = "small" },
 ]
 steps = [
-  "Rinse the flattened rice in a sieve under the water until soft, then leave it to drain for 5 minutes.",
+  "Rinse the flattened rice in a sieve under running water until soft, then leave it to drain for 5 minutes.",
   "Finely chop the onion, curry leaves and coriander leaves. Beat the eggs with a little of the salt.",
   "Heat half the oil in a wide pan over medium heat, pour in the eggs and scramble for 2 minutes, until fully set. Tip them onto a plate.",
   "Heat the rest of the oil, add the mustard seeds and curry leaves and let them crackle for 20 seconds. Add the onion and cook for 3 minutes, until soft.",
@@ -1997,7 +1997,7 @@ name = "Pogaca"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
-plan_ahead = { wait_minutes = 480, note = "shape the rolls the night before" }
+plan_ahead = { wait_minutes = 480, note = "shape and ferment the rolls overnight" }
 cuisine = "middle-eastern"
 courses = ["snacks-starters", "breakfast"]
 moods = ["savoury", "comforting"]
@@ -2102,7 +2102,7 @@ name = "Pizza Scrolls"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
-plan_ahead = { wait_minutes = 480, note = "shape the scrolls the night before" }
+plan_ahead = { wait_minutes = 480, note = "shape and ferment the scrolls overnight" }
 cuisine = "american-british"
 courses = ["snacks-starters", "mains"]
 moods = ["savoury", "comforting"]
