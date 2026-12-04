@@ -1,0 +1,13 @@
+# Accepted findings (ADR-0015 rule 3). Each entry says why it is safe for
+# now and expires, so the scan raises it again instead of hiding it forever.
+vulnerabilities:
+  # OpenSSL QUIC denial of service in libssl3t64 3.5.9-1~deb13u1, fixed in
+  # 3.5.10-1~deb13u1, which the distroless base had not shipped on 4 Dec 2026.
+  # The API never uses OpenSSL's QUIC stack: CPython 3.12's ssl module does
+  # TLS over TCP only. Remove once the base digest is bumped past the fix.
+  - id: CVE-2026-107494
+    statement: QUIC only; the API does not use OpenSSL QUIC. Waiting on distroless.
+    expired_at: 2026-12-11
+  - id: CVE-2026-124709
+    statement: QUIC only; the API does not use OpenSSL QUIC. Waiting on distroless.
+    expired_at: 2026-12-11
