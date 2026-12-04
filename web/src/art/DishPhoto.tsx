@@ -47,9 +47,7 @@ export function DishPhoto({
 }
 
 /** "a.webp 400w, b.webp 800w", or undefined when there is only one file. */
-function srcSet(
-  sizes: readonly { width: number; url: string }[],
-): string | undefined {
+function srcSet(sizes: readonly { width: number; url: string }[]): string | undefined {
   if (sizes.length < 2) return undefined;
   return sizes.map((size) => `${size.url} ${size.width}w`).join(", ");
 }
