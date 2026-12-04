@@ -12,11 +12,12 @@ type Kind = "mass" | "volume" | "spoon" | "produce" | "count";
  * A unit added there needs its forms and grid here too; the Record type
  * makes tsc catch one missing after `npm run api:generate`.
  */
-const UNITS: Record<Unit, { kind: Kind; plural: string }> = {
+const UNITS: Record<Unit, { kind: Kind; plural: string; one?: string }> = {
   g: { kind: "mass", plural: "g" },
   kg: { kind: "mass", plural: "kg" },
   ml: { kind: "volume", plural: "ml" },
-  l: { kind: "volume", plural: "l" },
+  // Spelt out: "1 l" reads as "11" (ADR-0008 rule 2).
+  l: { kind: "volume", plural: "litres", one: "litre" },
   tsp: { kind: "spoon", plural: "tsp" },
   tbsp: { kind: "spoon", plural: "tbsp" },
   cup: { kind: "spoon", plural: "cups" },
@@ -110,6 +111,13 @@ export function scaledAmount(
       break;
   }
   const forms = UNITS[shownUnit];
-  const word = shown > 1 + EPSILON ? forms.plural : shownUnit.replace("-", " ");
+  // A spelt-out unit is singular only at exactly 1: "0.5 litres", "1 litre".
+  const word = forms.one
+    ? Math.abs(shown - 1) < EPSILON
+      ? forms.one
+      : forms.plural
+    : shown > 1 + EPSILON
+      ? forms.plural
+      : shownUnit.replace("-", " ");
   return `${text} ${word}`;
 }
