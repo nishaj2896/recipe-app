@@ -1,0 +1,570 @@
+#!/usr/bin/env python3
+"""Publishes dish photos to Cloudflare R2 (ADR-0021).
+
+Three steps, each safe to run again:
+
+    uv run python scripts/photos.py build ~/Downloads/"Set 7" --out /tmp/set7
+    uv run python scripts/photos.py upload /tmp/set7 --account-id <id>
+    uv run python scripts/photos.py apply /tmp/set7
+
+`build` matches each picture to its recipe by file name (`paneer-bhurji.png`,
+or `paneer-bhurji-2.png` for a redo), crops a square that leaves out the
+image tool's watermark corner, and writes the sizes as WebP under the
+output folder with a `manifest.json`. Nothing leaves the computer. Look
+through the folder before uploading. `--x0 slug=326` moves one crop's left
+edge by hand. `build --from-repo` does the same for the photos already in
+`web/public/dishes/`: their 800 px file is kept byte for byte, so their
+version and URL carry over (ADR-0021 rules 2 and 11).
+
+`upload` puts each original in `stovekin-photo-originals` and each size in
+`stovekin-photos` with a one-year immutable cache header. Every write is
+conditional (`If-None-Match: *`), so nothing is ever overwritten: a file
+already there with the same bytes is skipped, a different one stops the
+run. It then downloads every new URL from the photo host once and checks
+it. The key is read from the macOS Keychain (`security`), never from a file
+or the command line. `--dry-run` shows what would happen and uploads nothing.
+
+`apply` writes `image = { version, sizes, alt }` into each recipe in
+`data/recipes/`. A recipe that had no photo gets the alt text from the
+manifest, which `build` leaves empty for you to fill in.
+"""
+
+import argparse
+import hashlib
+import io
+import json
+import re
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+from collections.abc import Callable, Sequence
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any, Protocol
+from uuid import UUID
+
+from PIL import Image as PILImage
+
+from recipe_app.domain.normalization import search_key
+from recipe_app.infra.data import load_catalog, load_recipe_book
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+REPO_DISHES = ROOT / "web" / "public" / "dishes"
+MANIFEST = "manifest.json"
+
+PHOTOS_BUCKET = "stovekin-photos"
+ORIGINALS_BUCKET = "stovekin-photo-originals"
+MEDIA_URL = "https://images.stovekin.app"
+CACHE_CONTROL = "public, max-age=31536000, immutable"
+KEYCHAIN_ACCOUNT = "stovekin"
+KEYCHAIN_KEY_ID = "stovekin-r2-photos-access-key-id"
+KEYCHAIN_SECRET = "stovekin-r2-photos-secret-access-key"  # noqa: S105  a Keychain item name, not a secret
+
+# ADR-0021 rule 3: width -> largest file in bytes.
+BUDGETS = {400: 60_000, 800: 150_000, 1200: 300_000}
+REQUIRED = (400, 800)
+QUALITIES = range(90, 55, -5)
+SOURCE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp"}
+CONTENT_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
+CONTENT_TYPES[".webp"] = "image/webp"
+# The image tool's sparkle sits in the bottom-right corner, about 144 px in
+# from the right edge of a 1408 px wide picture: a landscape crop keeps its
+# right edge at least this share of the width away from it.
+WATERMARK_SHARE = 156 / 1408
+REDO = re.compile(r"-\d+$")
+
+
+class PhotoError(Exception):
+    """A problem a person must fix; the run stops with this message."""
+
+
+# --- build -----------------------------------------------------------------
+
+
+@dataclass
+class Entry:
+    """One photo in a manifest: its recipe, version and files."""
+
+    recipe_id: str
+    name: str
+    source: str
+    version: str
+    sizes: list[int]
+    alt: str
+    original: str | None = None
+    notes: list[str] = field(default_factory=list)
+
+    def folder(self) -> str:
+        return f"dishes/{self.recipe_id}/{self.version}"
+
+
+def slug(name: str) -> str:
+    """The `save as` name a prompt gives a dish: "Momos (chicken)" -> momos-chicken."""
+    return search_key(name).replace(" ", "-")
+
+
+@dataclass(frozen=True)
+class Dish:
+    id: UUID
+    name: str
+    alt: str | None
+
+
+def dishes(data_dir: Path = DATA_DIR) -> dict[str, Dish]:
+    """Every recipe by slug, with the alt text of the photo it has now."""
+    book = load_recipe_book(load_catalog(data_dir), data_dir)
+    found: dict[str, Dish] = {}
+    for recipe in book.recipes:
+        content = book.content.get(recipe.id)
+        image = content.image if content else None
+        found[slug(recipe.name)] = Dish(
+            recipe.id, recipe.name, image.alt if image else None
+        )
+    return found
+
+
+def match(stem: str, by_slug: dict[str, Dish]) -> Dish | None:
+    """paneer-bhurji, or paneer-bhurji-2 for a redo; None if no recipe fits."""
+    name = slug(stem.replace("_", " "))
+    if name in by_slug:
+        return by_slug[name]
+    return by_slug.get(REDO.sub("", name))
+
+
+def crop_box(
+    picture: PILImage.Image, x0: int | None = None
+) -> tuple[int, int, int, int]:
+    """The square to keep: as tall as the picture, centred on the colourful
+    part (the dish, not the plain table), and clear of the watermark."""
+    width, height = picture.size
+    side = min(width, height)
+    if width <= height:
+        top = (height - side) // 2
+        return (0, top, side, top + side)
+    limit = max(0, min(width - side, int(width * (1 - WATERMARK_SHARE)) - side))
+    if x0 is None:
+        x0 = round(_colour_centre(picture) - side / 2)
+    x0 = max(0, min(x0, limit))
+    return (x0, 0, x0 + side, side)
+
+
+def _colour_centre(picture: PILImage.Image) -> float:
+    """x of the saturation-weighted centre: the dish is colourful, the table
+    and background mostly are not."""
+    width = 128
+    height = max(1, width * picture.height // picture.width)
+    small = picture.convert("RGB").resize((width, height)).convert("HSV")
+    saturation = small.getchannel("S").tobytes()
+    weights = [sum(saturation[x::width]) for x in range(width)]
+    total = sum(weights)
+    if total == 0:
+        return picture.width / 2
+    centre = sum(x * w for x, w in enumerate(weights)) / total
+    return (centre + 0.5) * picture.width / width
+
+
+def encode(square: PILImage.Image, width: int) -> bytes:
+    """A width x width WebP under its budget, at the best quality that fits."""
+    resized = square.resize((width, width), PILImage.Resampling.LANCZOS)
+    for quality in QUALITIES:
+        out = io.BytesIO()
+        resized.save(out, "WEBP", quality=quality, method=6)
+        if out.tell() <= BUDGETS[width]:
+            return out.getvalue()
+    raise PhotoError(f"cannot fit {width} px under {BUDGETS[width]} bytes")
+
+
+def widths_for(side: int) -> list[int]:
+    """400 and 800 always; 1200 only from a source that tall (ADR-0021 rule 3)."""
+    return [w for w in BUDGETS if w in REQUIRED or side >= w]
+
+
+def build(
+    source_dir: Path,
+    out: Path,
+    by_slug: dict[str, Dish],
+    offsets: dict[str, int] | None = None,
+) -> list[Entry]:
+    """New pictures from the image tool: crop, size, and write a manifest.
+
+    Each picture is versioned by its own hash, so it is always a new version:
+    ADR-0021 rule 2's case of an original found later for an existing photo is
+    not handled here."""
+    offsets = offsets or {}
+    entries: list[Entry] = []
+    seen: dict[UUID, str] = {}
+    for path in sorted(source_dir.iterdir()):
+        if path.suffix.lower() not in SOURCE_SUFFIXES:
+            continue
+        dish = match(path.stem, by_slug)
+        if dish is None:
+            print(f"SKIP {path.name}: no recipe with this name", file=sys.stderr)
+            continue
+        if dish.id in seen:
+            raise PhotoError(f"{path.name} and {seen[dish.id]} are both {dish.name}")
+        seen[dish.id] = path.name
+        raw = path.read_bytes()
+        version = hashlib.sha256(raw).hexdigest()[:12]
+        with PILImage.open(io.BytesIO(raw)) as picture:
+            picture.load()
+            # Keyed on the recipe, not the file: chicken-65 is a name, not a redo.
+            box = crop_box(picture, offsets.get(slug(dish.name)))
+            square = picture.convert("RGB").crop(box)
+            shape = f"{picture.width}x{picture.height}"
+        original = f"original{path.suffix.lower()}"
+        entry = Entry(
+            recipe_id=str(dish.id),
+            name=dish.name,
+            source=str(path),
+            version=version,
+            sizes=widths_for(square.width),
+            alt=dish.alt or "",
+            original=original,
+            notes=[f"crop x0={box[0]} of {shape}"],
+        )
+        folder = out / entry.folder()
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / original).write_bytes(raw)
+        for width in entry.sizes:
+            (folder / f"{width}.webp").write_bytes(encode(square, width))
+        entries.append(entry)
+    unused = sorted(set(offsets) - {slug(e.name) for e in entries})
+    if unused:
+        raise PhotoError(f"--x0 for no picture in this set: {', '.join(unused)}")
+    write_manifest(out, entries)
+    return entries
+
+
+def build_from_repo(out: Path, data_dir: Path = DATA_DIR) -> list[Entry]:
+    """The photos already in the repository (ADR-0021 rule 11): the 800 px
+    file byte for byte, so its version is unchanged, plus a 400 px one."""
+    book = load_recipe_book(load_catalog(data_dir), data_dir)
+    names = {recipe.id: recipe.name for recipe in book.recipes}
+    entries: list[Entry] = []
+    for recipe_id, content in book.content.items():
+        image = content.image
+        path = REPO_DISHES / f"{recipe_id}.webp"
+        if image is None or not path.exists():
+            continue
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest()[:12] != image.version:
+            raise PhotoError(f"{path.name} does not match its version {image.version}")
+        entry = Entry(
+            recipe_id=str(recipe_id),
+            name=names[recipe_id],
+            source=str(path),
+            version=image.version,
+            sizes=list(REQUIRED),
+            alt=image.alt,
+        )
+        folder = out / entry.folder()
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "800.webp").write_bytes(raw)
+        with PILImage.open(io.BytesIO(raw)) as picture:
+            (folder / "400.webp").write_bytes(encode(picture.convert("RGB"), 400))
+        entries.append(entry)
+    entries.sort(key=lambda e: e.name)
+    write_manifest(out, entries)
+    return entries
+
+
+def write_manifest(out: Path, entries: Sequence[Entry]) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    body = json.dumps([asdict(e) for e in entries], indent=2, ensure_ascii=False)
+    (out / MANIFEST).write_text(body + "\n")
+
+
+def read_manifest(out: Path) -> list[Entry]:
+    return [Entry(**row) for row in json.loads((out / MANIFEST).read_text())]
+
+
+# --- upload ----------------------------------------------------------------
+
+
+class Bucket(Protocol):
+    """The two calls upload needs; R2 in real runs, a dict in tests."""
+
+    def put_new(self, key: str, body: bytes, content_type: str) -> bool:
+        """Write only if the name is free; False if it was taken."""
+        ...
+
+    def read(self, key: str) -> bytes: ...
+
+
+@dataclass(frozen=True)
+class Upload:
+    bucket: str
+    key: str
+    path: Path
+    content_type: str
+
+
+def planned(out: Path, entries: Sequence[Entry]) -> list[Upload]:
+    uploads: list[Upload] = []
+    for entry in entries:
+        folder = out / entry.folder()
+        if entry.original:
+            uploads.append(
+                Upload(
+                    ORIGINALS_BUCKET,
+                    f"{entry.folder()}/{entry.original}",
+                    folder / entry.original,
+                    CONTENT_TYPES[Path(entry.original).suffix],
+                )
+            )
+        uploads.extend(
+            Upload(
+                PHOTOS_BUCKET,
+                f"{entry.folder()}/{width}.webp",
+                folder / f"{width}.webp",
+                "image/webp",
+            )
+            for width in entry.sizes
+        )
+    return uploads
+
+
+def upload(
+    out: Path,
+    buckets: dict[str, Bucket],
+    fetch: Callable[[str], tuple[int, dict[str, str], bytes]],
+    media_url: str = MEDIA_URL,
+    dry_run: bool = False,
+) -> tuple[int, int]:
+    """Upload every file in the manifest; (written, already there)."""
+    entries = read_manifest(out)
+    written = skipped = 0
+    for item in planned(out, entries):
+        body = item.path.read_bytes()
+        if dry_run:
+            print(f"would put {item.bucket}/{item.key} ({len(body)} bytes)")
+            continue
+        if buckets[item.bucket].put_new(item.key, body, item.content_type):
+            written += 1
+            print(f"put {item.bucket}/{item.key}")
+        elif buckets[item.bucket].read(item.key) == body:
+            skipped += 1
+        else:
+            raise PhotoError(
+                f"{item.bucket}/{item.key} already holds a different file; "
+                "a new picture needs a new version (ADR-0021 rule 2)"
+            )
+        if item.bucket == PHOTOS_BUCKET:
+            check_live(f"{media_url}/{item.key}", body, fetch)
+    return written, skipped
+
+
+def check_live(
+    url: str, body: bytes, fetch: Callable[[str], tuple[int, dict[str, str], bytes]]
+) -> None:
+    status, headers, got = fetch(url)
+    lower = {k.lower(): v for k, v in headers.items()}
+    problems = []
+    if status != 200:
+        problems.append(f"status {status}")
+    if lower.get("content-type") != "image/webp":
+        problems.append(f"content-type {lower.get('content-type')!r}")
+    if "immutable" not in lower.get("cache-control", ""):
+        problems.append(f"cache-control {lower.get('cache-control')!r}")
+    if status == 200 and got != body:
+        problems.append("bytes differ from the upload")
+    if problems:
+        raise PhotoError(f"{url}: " + ", ".join(problems))
+
+
+class R2Bucket:
+    """One R2 bucket through its S3 API (boto3, imported only for real runs)."""
+
+    def __init__(self, client: Any, name: str) -> None:
+        self._client, self._name = client, name
+
+    def put_new(self, key: str, body: bytes, content_type: str) -> bool:
+        from botocore.exceptions import ClientError
+
+        try:
+            self._client.put_object(
+                Bucket=self._name,
+                Key=key,
+                Body=body,
+                ContentType=content_type,
+                CacheControl=CACHE_CONTROL,
+                IfNoneMatch="*",
+            )
+        except ClientError as error:
+            if error.response.get("Error", {}).get("Code") in (
+                "PreconditionFailed",
+                "412",
+            ):
+                return False
+            raise
+        return True
+
+    def read(self, key: str) -> bytes:
+        response = self._client.get_object(Bucket=self._name, Key=key)
+        data: bytes = response["Body"].read()
+        return data
+
+
+def keychain(service: str) -> str:
+    """A secret from the macOS Keychain, saved as the set-up guide says."""
+    try:
+        result = subprocess.run(  # noqa: S603  fixed program, no shell
+            [
+                "/usr/bin/security",
+                "find-generic-password",
+                "-a",
+                KEYCHAIN_ACCOUNT,
+                "-s",
+                service,
+                "-w",
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        raise PhotoError(
+            f"no Keychain item {service!r}; see the R2 photos set-up guide, step 7"
+        ) from None
+    return result.stdout.strip()
+
+
+def r2_buckets(account_id: str) -> dict[str, Bucket]:
+    import boto3
+    from botocore.config import Config
+
+    if not re.fullmatch(r"[0-9a-f]{32}", account_id):
+        raise PhotoError("--account-id must be 32 hex characters")
+    client = boto3.client(
+        "s3",
+        endpoint_url=f"https://{account_id}.r2.cloudflarestorage.com",
+        aws_access_key_id=keychain(KEYCHAIN_KEY_ID),
+        aws_secret_access_key=keychain(KEYCHAIN_SECRET),
+        region_name="auto",
+        # botocore 1.36+ adds CRC checksums to every put by default; R2 has not
+        # always accepted them, and Cloudflare's boto3 example sends them only
+        # when an operation requires one.
+        config=Config(
+            request_checksum_calculation="when_required",
+            response_checksum_validation="when_required",
+        ),
+    )
+    return {name: R2Bucket(client, name) for name in (PHOTOS_BUCKET, ORIGINALS_BUCKET)}
+
+
+def http_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
+    if not url.startswith("https://"):
+        raise PhotoError(f"refusing to fetch {url}: https only")
+    request = urllib.request.Request(url, headers={"User-Agent": "photos.py"})  # noqa: S310
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:  # noqa: S310
+            return response.status, dict(response.headers), response.read()
+    except urllib.error.HTTPError as error:
+        return error.code, dict(error.headers), b""
+    except (urllib.error.URLError, TimeoutError) as error:
+        raise PhotoError(f"{url}: {error}") from error
+
+
+# --- apply -----------------------------------------------------------------
+
+
+def image_line(entry: Entry) -> str:
+    sizes = ", ".join(str(w) for w in entry.sizes)
+    alt = json.dumps(entry.alt, ensure_ascii=False)
+    return f'image = {{ version = "{entry.version}", sizes = [{sizes}], alt = {alt} }}'
+
+
+def apply(out: Path, recipes_dir: Path = DATA_DIR / "recipes") -> int:
+    """Write each manifest entry's image line into its recipe; the count."""
+    entries = read_manifest(out)
+    if missing := [e.name for e in entries if not e.alt.strip()]:
+        raise PhotoError("fill in alt in the manifest for: " + ", ".join(missing))
+    wanted = {e.recipe_id: image_line(e) for e in entries}
+    done: set[str] = set()
+    for path in sorted(recipes_dir.glob("*.toml")):
+        lines = path.read_text().split("\n")
+        changed = _apply_lines(lines, wanted, done)
+        if changed:
+            path.write_text("\n".join(lines))
+    if left := set(wanted) - done:
+        raise PhotoError(f"no recipe found for {sorted(left)}")
+    return len(done)
+
+
+def _apply_lines(lines: list[str], wanted: dict[str, str], done: set[str]) -> bool:
+    changed = False
+    current: str | None = None
+    placed = False
+    for index, line in enumerate(lines):
+        if line.startswith("[[recipe]]"):
+            current, placed = None, False
+        elif line.startswith("id = ") and current is None:
+            current = line.split('"')[1]
+        elif current in wanted and not placed:
+            if line.startswith("image = "):
+                lines[index] = wanted[current]
+            elif line.startswith("ingredients = "):
+                lines.insert(index, wanted[current])
+            else:
+                continue
+            placed, changed = True, True
+            done.add(current)
+    return changed
+
+
+# --- command line ----------------------------------------------------------
+
+
+def _offsets(values: Sequence[str]) -> dict[str, int]:
+    offsets: dict[str, int] = {}
+    for value in values:
+        name, _, number = value.partition("=")
+        if not number.isdigit():
+            raise PhotoError(f"--x0 takes slug=pixels, got {value!r}")
+        offsets[name] = int(number)
+    return offsets
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    commands = parser.add_subparsers(dest="command", required=True)
+    make = commands.add_parser("build", help="crop and size pictures locally")
+    make.add_argument("source", type=Path, nargs="?")
+    make.add_argument("--out", type=Path, required=True)
+    make.add_argument("--from-repo", action="store_true")
+    make.add_argument("--x0", action="append", default=[], metavar="SLUG=PX")
+    send = commands.add_parser("upload", help="upload a built folder to R2")
+    send.add_argument("out", type=Path)
+    send.add_argument("--account-id", required=True)
+    send.add_argument("--media-url", default=MEDIA_URL)
+    send.add_argument("--dry-run", action="store_true")
+    write = commands.add_parser("apply", help="write the image lines")
+    write.add_argument("out", type=Path)
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "build":
+            if args.from_repo:
+                entries = build_from_repo(args.out)
+            elif args.source is None:
+                raise PhotoError("build needs a source folder, or --from-repo")
+            else:
+                entries = build(args.source, args.out, dishes(), _offsets(args.x0))
+            print(f"built {len(entries)} photos into {args.out}")
+        elif args.command == "upload":
+            buckets = {} if args.dry_run else r2_buckets(args.account_id)
+            written, skipped = upload(
+                args.out, buckets, http_fetch, args.media_url, args.dry_run
+            )
+            print(f"uploaded {written} files, {skipped} already there")
+        else:
+            print(f"wrote {apply(args.out)} image lines")
+    except PhotoError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
