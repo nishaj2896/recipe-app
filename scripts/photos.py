@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
 """Publishes dish photos to Cloudflare R2 (ADR-0021).
 
-Three steps, each safe to run again:
+Three steps, each safe to run again, and a check:
 
     uv run python scripts/photos.py build ~/Downloads/"Set 7" --out /tmp/set7
     uv run python scripts/photos.py upload /tmp/set7 --account-id <id>
     uv run python scripts/photos.py apply /tmp/set7
+    uv run python scripts/photos.py check
 
 `build` matches each picture to its recipe by file name (`paneer-bhurji.png`,
 or `paneer-bhurji-2.png` for a redo), crops a square that leaves out the
 image tool's watermark corner, and writes the sizes as WebP under the
 output folder with a `manifest.json`. Nothing leaves the computer. Look
 through the folder before uploading. `--x0 slug=326` moves one crop's left
-edge by hand. `build --from-repo` does the same for the photos already in
-`web/public/dishes/`: their 800 px file is kept byte for byte, so their
-version and URL carry over (ADR-0021 rules 2 and 11).
+edge by hand.
 
 `upload` puts each original in `stovekin-photo-originals` and each size in
 `stovekin-photos` with a one-year immutable cache header. Every write is
@@ -27,6 +26,12 @@ or the command line. `--dry-run` shows what would happen and uploads nothing.
 `apply` writes `image = { version, sizes, alt }` into each recipe in
 `data/recipes/`. A recipe that had no photo gets the alt text from the
 manifest, which `build` leaves empty for you to fill in.
+
+`check` asks the photo host for every size of every recipe's photo (a HEAD
+request, so nothing is downloaded) and lists each one that is missing, is
+not WebP, or lacks the one-year immutable cache header. It needs no key, so
+CI runs it every night (ADR-0021 rule 9). Requests are spaced out to stay
+under the host's rate limit.
 """
 
 import argparse
@@ -36,6 +41,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable, Sequence
@@ -51,7 +57,6 @@ from recipe_app.infra.data import load_catalog, load_recipe_book
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
-REPO_DISHES = ROOT / "web" / "public" / "dishes"
 MANIFEST = "manifest.json"
 
 PHOTOS_BUCKET = "stovekin-photos"
@@ -233,39 +238,6 @@ def build(
     unused = sorted(set(offsets) - {slug(e.name) for e in entries})
     if unused:
         raise PhotoError(f"--x0 for no picture in this set: {', '.join(unused)}")
-    write_manifest(out, entries)
-    return entries
-
-
-def build_from_repo(out: Path, data_dir: Path = DATA_DIR) -> list[Entry]:
-    """The photos already in the repository (ADR-0021 rule 11): the 800 px
-    file byte for byte, so its version is unchanged, plus a 400 px one."""
-    book = load_recipe_book(load_catalog(data_dir), data_dir)
-    names = {recipe.id: recipe.name for recipe in book.recipes}
-    entries: list[Entry] = []
-    for recipe_id, content in book.content.items():
-        image = content.image
-        path = REPO_DISHES / f"{recipe_id}.webp"
-        if image is None or not path.exists():
-            continue
-        raw = path.read_bytes()
-        if hashlib.sha256(raw).hexdigest()[:12] != image.version:
-            raise PhotoError(f"{path.name} does not match its version {image.version}")
-        entry = Entry(
-            recipe_id=str(recipe_id),
-            name=names[recipe_id],
-            source=str(path),
-            version=image.version,
-            sizes=list(REQUIRED),
-            alt=image.alt,
-        )
-        folder = out / entry.folder()
-        folder.mkdir(parents=True, exist_ok=True)
-        (folder / "800.webp").write_bytes(raw)
-        with PILImage.open(io.BytesIO(raw)) as picture:
-            (folder / "400.webp").write_bytes(encode(picture.convert("RGB"), 400))
-        entries.append(entry)
-    entries.sort(key=lambda e: e.name)
     write_manifest(out, entries)
     return entries
 
@@ -454,10 +426,12 @@ def r2_buckets(account_id: str) -> dict[str, Bucket]:
     return {name: R2Bucket(client, name) for name in (PHOTOS_BUCKET, ORIGINALS_BUCKET)}
 
 
-def http_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
+def http_fetch(url: str, method: str = "GET") -> tuple[int, dict[str, str], bytes]:
     if not url.startswith("https://"):
         raise PhotoError(f"refusing to fetch {url}: https only")
-    request = urllib.request.Request(url, headers={"User-Agent": "photos.py"})  # noqa: S310
+    request = urllib.request.Request(  # noqa: S310
+        url, headers={"User-Agent": "photos.py"}, method=method
+    )
     try:
         with urllib.request.urlopen(request, timeout=30) as response:  # noqa: S310
             return response.status, dict(response.headers), response.read()
@@ -465,6 +439,44 @@ def http_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
         return error.code, dict(error.headers), b""
     except (urllib.error.URLError, TimeoutError) as error:
         raise PhotoError(f"{url}: {error}") from error
+
+
+# --- check -----------------------------------------------------------------
+
+# The free plan's rate limit allows 100 requests in 10 s from one address;
+# this keeps a run near 65.
+CHECK_SPACING = 0.15
+
+
+def published(media_url: str = MEDIA_URL, data_dir: Path = DATA_DIR) -> list[str]:
+    """Every photo URL the API hands out, from the recipe files."""
+    book = load_recipe_book(load_catalog(data_dir), data_dir)
+    return [
+        f"{media_url}/dishes/{recipe_id}/{content.image.version}/{width}.webp"
+        for recipe_id, content in sorted(book.content.items())
+        if content.image is not None
+        for width in content.image.sizes
+    ]
+
+
+def check(
+    urls: Sequence[str],
+    head: Callable[[str], tuple[int, dict[str, str], bytes]],
+    pause: Callable[[], None] = lambda: time.sleep(CHECK_SPACING),
+) -> list[str]:
+    """One line per URL the host serves wrongly; empty when all are fine."""
+    problems = []
+    for url in urls:
+        status, headers, _ = head(url)
+        lower = {k.lower(): v for k, v in headers.items()}
+        if status != 200:
+            problems.append(f"{url}: status {status}")
+        elif lower.get("content-type") != "image/webp":
+            problems.append(f"{url}: content-type {lower.get('content-type')!r}")
+        elif "immutable" not in lower.get("cache-control", ""):
+            problems.append(f"{url}: cache-control {lower.get('cache-control')!r}")
+        pause()
+    return problems
 
 
 # --- apply -----------------------------------------------------------------
@@ -531,9 +543,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
     make = commands.add_parser("build", help="crop and size pictures locally")
-    make.add_argument("source", type=Path, nargs="?")
+    make.add_argument("source", type=Path)
     make.add_argument("--out", type=Path, required=True)
-    make.add_argument("--from-repo", action="store_true")
     make.add_argument("--x0", action="append", default=[], metavar="SLUG=PX")
     send = commands.add_parser("upload", help="upload a built folder to R2")
     send.add_argument("out", type=Path)
@@ -542,15 +553,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     send.add_argument("--dry-run", action="store_true")
     write = commands.add_parser("apply", help="write the image lines")
     write.add_argument("out", type=Path)
+    look = commands.add_parser("check", help="check every photo on the host")
+    look.add_argument("--media-url", default=MEDIA_URL)
     args = parser.parse_args(argv)
     try:
         if args.command == "build":
-            if args.from_repo:
-                entries = build_from_repo(args.out)
-            elif args.source is None:
-                raise PhotoError("build needs a source folder, or --from-repo")
-            else:
-                entries = build(args.source, args.out, dishes(), _offsets(args.x0))
+            entries = build(args.source, args.out, dishes(), _offsets(args.x0))
             print(f"built {len(entries)} photos into {args.out}")
         elif args.command == "upload":
             buckets = {} if args.dry_run else r2_buckets(args.account_id)
@@ -558,8 +566,16 @@ def main(argv: Sequence[str] | None = None) -> int:
                 args.out, buckets, http_fetch, args.media_url, args.dry_run
             )
             print(f"uploaded {written} files, {skipped} already there")
-        else:
+        elif args.command == "apply":
             print(f"wrote {apply(args.out)} image lines")
+        else:
+            urls = published(args.media_url)
+            problems = check(urls, lambda url: http_fetch(url, "HEAD"))
+            for line in problems:
+                print(line, file=sys.stderr)
+            if problems:
+                raise PhotoError(f"{len(problems)} of {len(urls)} photos are wrong")
+            print(f"all {len(urls)} photos are served correctly")
     except PhotoError as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1

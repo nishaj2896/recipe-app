@@ -40,8 +40,8 @@ from recipe_app.services.search import RecipeService
 logger = logging.getLogger(__name__)
 
 API_VERSION = "1.0.0"
-# Photos at their old path on the web origin (ADR-0021 rule 5).
-NO_MEDIA_HOST = PhotoLinks()
+# Photos on the photo host (ADR-0021 rule 5).
+PHOTO_HOST = PhotoLinks()
 DEFAULT_GUARDS = Guards()
 
 
@@ -73,7 +73,7 @@ def create_app(
     docs: bool = False,
     guards: Guards = DEFAULT_GUARDS,
     tracing: Tracing | None = None,
-    photos: PhotoLinks = NO_MEDIA_HOST,
+    photos: PhotoLinks = PHOTO_HOST,
 ) -> FastAPI:
     """Build the app around ready parts; tests call this with their own."""
     app = _new_app(docs=docs, guards=guards, tracing=tracing)

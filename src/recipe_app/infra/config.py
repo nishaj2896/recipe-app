@@ -41,6 +41,8 @@ DATABASE_URL_VARIABLE = "DATABASE_URL"
 DATABASE_SCHEME = "postgresql+asyncpg"
 DOCS_VARIABLE = "API_DOCS"
 MEDIA_URL_VARIABLE = "RECIPE_APP_MEDIA_URL"
+# The photo host (ADR-0021): Cloudflare R2 behind this name.
+MEDIA_URL = "https://images.stovekin.app"
 # The one sampler the app builds (ADR-0014 rule 8); any other is refused,
 # not silently ignored.
 SAMPLER = "parentbased_traceidratio"
@@ -161,9 +163,9 @@ class ApiSettings(DatabaseSettings):
     )
     sampler: str | None = Field(None, validation_alias="OTEL_TRACES_SAMPLER")
     trust_incoming: bool = Field(False, validation_alias="TRACE_TRUST_INCOMING")
-    # Where the photos are served (ADR-0021 rule 5). Unset: their old path on
-    # the web origin.
-    media_url: str | None = Field(None, validation_alias="RECIPE_APP_MEDIA_URL")
+    # Where the photos are served (ADR-0021 rule 5): the photo host unless
+    # set, such as to a local stand-in in tests.
+    media_url: str = Field(MEDIA_URL, validation_alias="RECIPE_APP_MEDIA_URL")
     _keys: SigningKeys = PrivateAttr()
 
     @field_validator("api_docs", "trust_incoming", mode="before")
@@ -196,11 +198,11 @@ class ApiSettings(DatabaseSettings):
 
     @field_validator("media_url", mode="before")
     @classmethod
-    def _check_media_url(cls, value: Any) -> str | None:
-        """Unset or empty is off; otherwise an https origin, such as
-        https://images.stovekin.app. http only for a local stand-in."""
+    def _check_media_url(cls, value: Any) -> str:
+        """Unset or empty is the photo host; otherwise an https origin, such
+        as https://images.stovekin.app. http only for a local stand-in."""
         if value is None or not str(value).strip():
-            return None
+            return MEDIA_URL
         text = str(value).strip()
         parts = urlsplit(text)
         local = parts.hostname in ("localhost", "127.0.0.1")
@@ -309,7 +311,7 @@ class ApiSettings(DatabaseSettings):
             "OTEL_SERVICE_NAME": self.service_name,
             "OTEL_TRACES_SAMPLER_ARG": f"{self.sample_ratio:g}",
             "TRACE_TRUST_INCOMING": str(self.trust_incoming).lower(),
-            MEDIA_URL_VARIABLE: self.media_url or "(photos on the web origin)",
+            MEDIA_URL_VARIABLE: self.media_url,
         }
 
 

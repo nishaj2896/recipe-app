@@ -123,7 +123,7 @@ Then open <http://127.0.0.1:8000/docs> and try `POST /api/v1/recipes/search` wit
 | `SHUTDOWN_GRACE_SECONDS` | After that, how long in-flight requests may finish (whole seconds, default 20). With the 5 s above, 25 s: under Kubernetes's 30 s |
 | `KEEP_ALIVE_TIMEOUT_SECONDS` | Idle keep-alive connections close after this; keep it above the load balancer's idle timeout (whole seconds, default 75) |
 | `API_HOST`, `API_PORT` | Where `recipe-app serve` listens (defaults `127.0.0.1`, `8000`; the image sets `0.0.0.0`) |
-| `RECIPE_APP_MEDIA_URL` | Origin the dish photos are served from, such as `https://images.stovekin.app`: https, no path or trailing slash (`http://localhost` allowed for a local stand-in). Photo URLs become `<origin>/dishes/<recipe id>/<version>/<width>.webp`. Unset (default): the 800 px file at its old `/dishes/` path on the web origin (ADR-0021 rule 5) |
+| `RECIPE_APP_MEDIA_URL` | Origin the dish photos are served from, such as `https://images.stovekin.app`: https, no path or trailing slash (`http://localhost` allowed for a local stand-in). Photo URLs become `<origin>/dishes/<recipe id>/<version>/<width>.webp`. Unset (default): `https://images.stovekin.app`, for local development too; tests use a local stand-in (ADR-0021 rules 5 and 11) |
 | `RECIPE_APP_DATA_DIR` | Folder with `ingredients.v1.toml` and the `recipes/` folder of `*.toml` files (default `./data`); only `recipe-app db sync` reads it |
 
 The app refuses to start if a key is missing or too short, if `API_DOCS` is anything but `true` or `false`, if `DATABASE_URL` is missing, or if the database has never been synced. A bad setting stops it with one message that names every variable at fault, never their values. Its first log line lists the settings it started with, the password and keys hidden (ADR-0013 rule 8). It loads the catalog once at startup, so after a sync, restart the app to pick up the new catalog. In production the keys come from the secret store, never from the repo or the logs.
@@ -178,7 +178,7 @@ Every error is an [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) `applicatio
 | Stop it (keeps the data) | `docker compose down` |
 | Wipe it | `docker compose down -v` |
 | Apply migrations | `uv run recipe-app db migrate` (needs `DATABASE_URL`; does what `uv run alembic upgrade head` does; compose and the image use it, since the image has no shell (ADR-0015 rule 6)) |
-| Publish dish photos to R2 (ADR-0021) | `uv run python scripts/photos.py build <folder> --out <dir>`, then `upload <dir> --account-id <id>` (reads the key from the macOS Keychain; `--dry-run` uploads nothing), then `apply <dir>`. `build --from-repo` prepares the photos already in `web/public/dishes/` |
+| Publish dish photos to R2 (ADR-0021) | `uv run python scripts/photos.py build <folder> --out <dir>`, then `upload <dir> --account-id <id>` (reads the key from the macOS Keychain; `--dry-run` uploads nothing), then `apply <dir>`. `check` asks the photo host for every photo, as the nightly job does |
 | Check the API image as CI does: size under 150 MB, Trivy, a read-only smoke test | `scripts/image-build.sh && scripts/image-check.sh` (needs Docker; ADR-0015 rules 1, 3, 4, 5 and 7) |
 | Load the data files into the database | `uv run recipe-app db sync` (needs `DATABASE_URL`) |
 | New migration (a draft: read it before committing) | `uv run alembic revision --autogenerate -m "<what changed>"` |

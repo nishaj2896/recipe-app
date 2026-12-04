@@ -34,6 +34,9 @@ export default defineConfig({
       env: {
         CURSOR_ACTIVE_KID: "e2e",
         CURSOR_SIGNING_KEYS: JSON.stringify({ e2e: cursorKey }),
+        // Never the live photo host (ADR-0021 rule 11): nothing listens
+        // here, so every card shows the drawn bowl.
+        RECIPE_APP_MEDIA_URL: "http://127.0.0.1:9",
       },
       reuseExistingServer: !CI,
       stdout: "pipe",

@@ -172,26 +172,6 @@ def test_two_pictures_of_one_dish_stop_the_build(
         photos.build(source, tmp_path / "out", by_slug)
 
 
-def test_photos_from_the_repo_keep_their_800_px_file_and_version(
-    photos: ModuleType, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """ADR-0021 rule 11: today's URL and bytes carry over unchanged."""
-    dishes = tmp_path / "dishes"
-    dishes.mkdir()
-    shutil.copy(photos.REPO_DISHES / f"{JOLLOF}.webp", dishes)
-    monkeypatch.setattr(photos, "REPO_DISHES", dishes)
-
-    (entry,) = photos.build_from_repo(tmp_path / "out", DATA)
-
-    original = (dishes / f"{JOLLOF}.webp").read_bytes()
-    assert entry.version == hashlib.sha256(original).hexdigest()[:12]
-    assert entry.sizes == [400, 800]
-    assert entry.original is None
-    folder = tmp_path / "out" / "dishes" / JOLLOF / entry.version
-    assert (folder / "800.webp").read_bytes() == original
-    assert len((folder / "400.webp").read_bytes()) <= photos.BUDGETS[400]
-
-
 # --- upload ---------------------------------------------------------------
 
 
@@ -423,3 +403,39 @@ def test_an_unreachable_host_is_an_error_not_a_traceback(
 
     with pytest.raises(photos.PhotoError, match="name not resolved"):
         photos.http_fetch("https://images.example.test/x.webp")
+
+
+# --- check ----------------------------------------------------------------
+
+
+def test_check_lists_every_size_of_every_photo(photos: ModuleType) -> None:
+    urls = photos.published("https://img.example.test", DATA)
+
+    folder = next(u for u in urls if f"/dishes/{JOLLOF}/" in u).rsplit("/", 1)[0]
+    assert [u for u in urls if u.startswith(f"{folder}/")] == [
+        f"{folder}/400.webp",
+        f"{folder}/800.webp",
+    ]
+    assert len(urls) == len(set(urls))
+
+
+def test_check_names_each_photo_served_wrong(photos: ModuleType) -> None:
+    good = {"Content-Type": "image/webp", "Cache-Control": photos.CACHE_CONTROL}
+    answers = {
+        "https://h/a.webp": (200, good, b""),
+        "https://h/b.webp": (404, {}, b""),
+        "https://h/c.webp": (200, {**good, "Content-Type": "text/html"}, b""),
+        "https://h/d.webp": (200, {**good, "Cache-Control": "max-age=60"}, b""),
+    }
+    pauses = []
+
+    problems = photos.check(
+        list(answers), answers.__getitem__, lambda: pauses.append(1)
+    )
+
+    assert problems == [
+        "https://h/b.webp: status 404",
+        "https://h/c.webp: content-type 'text/html'",
+        "https://h/d.webp: cache-control 'max-age=60'",
+    ]
+    assert len(pauses) == 4  # spaced out under the rate limit
