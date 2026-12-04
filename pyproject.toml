@@ -28,9 +28,11 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "boto3>=1.44.18",
     "httpx>=0.28.1",
     "hypothesis>=6.170.0",
     "mypy>=2.4.0",
+    "pillow>=13.0.0",
     "pre-commit>=4.7.0",
     "pytest>=9.1.1",
     "ruff>=0.17.0",
@@ -70,6 +72,12 @@ strict = true
 plugins = ["pydantic.mypy"]
 files = ["src", "tests", "migrations"]
 warn_unreachable = true
+
+
+# boto3 ships no types; only scripts/photos.py and its tests use it.
+[[tool.mypy.overrides]]
+module = ["boto3", "botocore.*"]
+ignore_missing_imports = true
 
 
 [[tool.mypy.overrides]]

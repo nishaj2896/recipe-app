@@ -1,0 +1,372 @@
+"""scripts/photos.py: publishing dish photos to R2 (ADR-0021 rules 2, 3, 8 and 11)."""
+
+import hashlib
+import importlib.util
+import io
+import json
+import shutil
+import tomllib
+from pathlib import Path
+from types import ModuleType
+from typing import Any
+from uuid import UUID
+
+import pytest
+from PIL import Image
+
+from recipe_app.infra.data import load_catalog, load_recipe_book
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPT = ROOT / "scripts" / "photos.py"
+DATA = ROOT / "data"
+JOLLOF = "01a18c4a-5f8e-7c60-acaf-8a4fe25a35f2"  # has a photo
+BOBOTIE = "01a18c4a-5f93-7445-b9e5-2ace755af2f9"  # has none
+AFRICAN = "african-and-caribbean.toml"
+
+
+@pytest.fixture(scope="module")
+def photos() -> ModuleType:
+    spec = importlib.util.spec_from_file_location("photos", SCRIPT)
+    assert spec is not None
+    assert spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.fixture(scope="module")
+def by_slug(photos: ModuleType) -> Any:
+    return photos.dishes(DATA)
+
+
+def picture(path: Path, size: tuple[int, int], dish_at: int) -> bytes:
+    """A grey table with a red dish centred at x = dish_at."""
+    image = Image.new("RGB", size, (200, 200, 200))
+    height = size[1]
+    for x in range(max(0, dish_at - height // 4), min(size[0], dish_at + height // 4)):
+        for y in range(height // 4, 3 * height // 4):
+            image.putpixel((x, y), (220, 40, 30))
+    out = io.BytesIO()
+    image.save(out, "PNG")
+    path.write_bytes(out.getvalue())
+    return out.getvalue()
+
+
+# --- names ----------------------------------------------------------------
+
+
+def test_the_slug_is_the_prompts_save_as_name(photos: ModuleType) -> None:
+    assert photos.slug("Momos (Chicken)") == "momos-chicken"
+    assert photos.slug("Crème Brûlée") == "creme-brulee"
+
+
+def test_a_redo_matches_its_recipe(photos: ModuleType, by_slug: Any) -> None:
+    assert photos.match("jollof-rice", by_slug).name == "Jollof Rice"
+    assert photos.match("jollof-rice-2", by_slug).name == "Jollof Rice"
+    assert photos.match("not-a-dish", by_slug) is None
+
+
+# --- crop -----------------------------------------------------------------
+
+
+def test_the_crop_follows_the_dish(photos: ModuleType, tmp_path: Path) -> None:
+    picture(tmp_path / "a.png", (1408, 768), dish_at=300)
+    with Image.open(tmp_path / "a.png") as image:
+        x0, y0, x1, y1 = photos.crop_box(image)
+
+    assert (y0, y1, x1 - x0) == (0, 768, 768)
+    assert x0 == 0  # the dish is left of centre; the crop stops at the edge
+
+
+def test_the_crop_never_reaches_the_watermark(
+    photos: ModuleType, tmp_path: Path
+) -> None:
+    """A dish far right still leaves the bottom-right sparkle out (x 1264+)."""
+    picture(tmp_path / "a.png", (1408, 768), dish_at=1300)
+    with Image.open(tmp_path / "a.png") as image:
+        x0, _, x1, _ = photos.crop_box(image)
+        by_hand = photos.crop_box(image, x0=900)
+
+    assert x0 == 484
+    assert x1 <= 1264
+    assert by_hand[0] == 484
+
+
+def test_a_tall_picture_is_cropped_in_the_middle(
+    photos: ModuleType, tmp_path: Path
+) -> None:
+    picture(tmp_path / "a.png", (600, 1000), dish_at=300)
+    with Image.open(tmp_path / "a.png") as image:
+        assert photos.crop_box(image) == (0, 200, 600, 800)
+
+
+# --- build ----------------------------------------------------------------
+
+
+def test_build_sizes_versions_and_lists_each_photo(
+    photos: ModuleType, by_slug: Any, tmp_path: Path
+) -> None:
+    source, out = tmp_path / "set", tmp_path / "out"
+    source.mkdir()
+    raw = picture(source / "jollof-rice-2.png", (1408, 768), dish_at=704)
+    picture(source / "bobotie.png", (2400, 1300), dish_at=1200)
+    (source / "notes.txt").write_text("not a picture")
+    picture(source / "not-a-dish.png", (100, 100), dish_at=50)
+
+    entries = photos.build(source, out, by_slug)
+
+    jollof, bobotie = sorted(entries, key=lambda e: e.name, reverse=True)
+    assert jollof.recipe_id == JOLLOF
+    assert jollof.version == hashlib.sha256(raw).hexdigest()[:12]
+    assert jollof.sizes == [400, 800]  # 768 px tall: no 1200
+    assert jollof.alt.startswith("Jollof rice")  # kept from the current photo
+    assert bobotie.sizes == [400, 800, 1200]
+    assert bobotie.alt == ""  # to write before apply
+    folder = out / "dishes" / JOLLOF / jollof.version
+    assert (folder / "original.png").read_bytes() == raw
+    for width in (400, 800):
+        data = (folder / f"{width}.webp").read_bytes()
+        assert len(data) <= photos.BUDGETS[width]
+        with Image.open(io.BytesIO(data)) as image:
+            assert (image.format, image.size) == ("WEBP", (width, width))
+    assert [row["name"] for row in json.loads((out / "manifest.json").read_text())]
+
+
+def test_two_pictures_of_one_dish_stop_the_build(
+    photos: ModuleType, by_slug: Any, tmp_path: Path
+) -> None:
+    source = tmp_path / "set"
+    source.mkdir()
+    picture(source / "jollof-rice.png", (300, 200), dish_at=150)
+    picture(source / "jollof-rice-2.png", (300, 200), dish_at=150)
+
+    with pytest.raises(photos.PhotoError, match="both Jollof Rice"):
+        photos.build(source, tmp_path / "out", by_slug)
+
+
+def test_photos_from_the_repo_keep_their_800_px_file_and_version(
+    photos: ModuleType, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ADR-0021 rule 11: today's URL and bytes carry over unchanged."""
+    dishes = tmp_path / "dishes"
+    dishes.mkdir()
+    shutil.copy(photos.REPO_DISHES / f"{JOLLOF}.webp", dishes)
+    monkeypatch.setattr(photos, "REPO_DISHES", dishes)
+
+    (entry,) = photos.build_from_repo(tmp_path / "out", DATA)
+
+    original = (dishes / f"{JOLLOF}.webp").read_bytes()
+    assert entry.version == hashlib.sha256(original).hexdigest()[:12]
+    assert entry.sizes == [400, 800]
+    assert entry.original is None
+    folder = tmp_path / "out" / "dishes" / JOLLOF / entry.version
+    assert (folder / "800.webp").read_bytes() == original
+    assert len((folder / "400.webp").read_bytes()) <= photos.BUDGETS[400]
+
+
+# --- upload ---------------------------------------------------------------
+
+
+class FakeBucket:
+    def __init__(self) -> None:
+        self.objects: dict[str, tuple[bytes, str]] = {}
+
+    def put_new(self, key: str, body: bytes, content_type: str) -> bool:
+        if key in self.objects:
+            return False
+        self.objects[key] = (body, content_type)
+        return True
+
+    def read(self, key: str) -> bytes:
+        return self.objects[key][0]
+
+
+@pytest.fixture
+def built(photos: ModuleType, by_slug: Any, tmp_path: Path) -> Path:
+    source, out = tmp_path / "set", tmp_path / "out"
+    source.mkdir()
+    picture(source / "bobotie.png", (1408, 768), dish_at=704)
+    photos.build(source, out, by_slug)
+    return out
+
+
+def served(buckets: dict[str, FakeBucket], photos: ModuleType) -> Any:
+    def fetch(url: str) -> tuple[int, dict[str, str], bytes]:
+        key = url.removeprefix(f"{photos.MEDIA_URL}/")
+        found = buckets[photos.PHOTOS_BUCKET].objects.get(key)
+        if found is None:
+            return 404, {}, b""
+        return (
+            200,
+            {"Content-Type": found[1], "Cache-Control": photos.CACHE_CONTROL},
+            found[0],
+        )
+
+    return fetch
+
+
+def test_upload_puts_originals_privately_and_sizes_publicly(
+    photos: ModuleType, built: Path
+) -> None:
+    buckets = {
+        photos.PHOTOS_BUCKET: FakeBucket(),
+        photos.ORIGINALS_BUCKET: FakeBucket(),
+    }
+
+    assert photos.upload(built, buckets, served(buckets, photos)) == (3, 0)
+
+    (entry,) = photos.read_manifest(built)
+    folder = f"dishes/{BOBOTIE}/{entry.version}"
+    assert set(buckets[photos.PHOTOS_BUCKET].objects) == {
+        f"{folder}/400.webp",
+        f"{folder}/800.webp",
+    }
+    assert buckets[photos.ORIGINALS_BUCKET].objects[f"{folder}/original.png"][1] == (
+        "image/png"
+    )
+
+
+def test_upload_again_skips_what_is_there(photos: ModuleType, built: Path) -> None:
+    buckets = {
+        photos.PHOTOS_BUCKET: FakeBucket(),
+        photos.ORIGINALS_BUCKET: FakeBucket(),
+    }
+    photos.upload(built, buckets, served(buckets, photos))
+
+    assert photos.upload(built, buckets, served(buckets, photos)) == (0, 3)
+
+
+def test_upload_never_overwrites_a_different_file(
+    photos: ModuleType, built: Path
+) -> None:
+    """ADR-0021 rule 2: a name, once written, always means the same bytes."""
+    buckets = {
+        photos.PHOTOS_BUCKET: FakeBucket(),
+        photos.ORIGINALS_BUCKET: FakeBucket(),
+    }
+    (entry,) = photos.read_manifest(built)
+    key = f"dishes/{BOBOTIE}/{entry.version}/400.webp"
+    buckets[photos.PHOTOS_BUCKET].objects[key] = (b"other", "image/webp")
+
+    with pytest.raises(photos.PhotoError, match="different file"):
+        photos.upload(built, buckets, served(buckets, photos))
+
+    assert buckets[photos.PHOTOS_BUCKET].objects[key] == (b"other", "image/webp")
+
+
+def test_upload_stops_when_the_photo_host_serves_it_wrong(
+    photos: ModuleType, built: Path
+) -> None:
+    buckets = {
+        photos.PHOTOS_BUCKET: FakeBucket(),
+        photos.ORIGINALS_BUCKET: FakeBucket(),
+    }
+
+    def no_cache_header(url: str) -> tuple[int, dict[str, str], bytes]:
+        status, headers, body = served(buckets, photos)(url)
+        return status, {"Content-Type": headers["Content-Type"]}, body
+
+    with pytest.raises(photos.PhotoError, match="cache-control"):
+        photos.upload(built, buckets, no_cache_header)
+
+
+def test_a_dry_run_uploads_nothing(
+    photos: ModuleType, built: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert photos.upload(built, {}, lambda url: pytest.fail(url), dry_run=True) == (
+        0,
+        0,
+    )
+    assert capsys.readouterr().out.count("would put") == 3
+
+
+# --- apply ----------------------------------------------------------------
+
+
+@pytest.fixture
+def recipes_dir(tmp_path: Path) -> Path:
+    folder = tmp_path / "data" / "recipes"
+    shutil.copytree(DATA / "recipes", folder)
+    for name in ("ingredients.v1.toml", "nutrients.v1.toml", "unit-weights.v1.toml"):
+        shutil.copy(DATA / name, tmp_path / "data")
+    return folder
+
+
+def test_apply_writes_the_image_lines(
+    photos: ModuleType, recipes_dir: Path, tmp_path: Path
+) -> None:
+    out = tmp_path / "out"
+    photos.write_manifest(
+        out,
+        [
+            photos.Entry(
+                JOLLOF, "Jollof Rice", "x", "0123456789ab", [400, 800], 'A "red" rice'
+            ),
+            photos.Entry(
+                BOBOTIE, "Bobotie", "x", "abcdef012345", [400, 800, 1200], "Bobotie"
+            ),
+        ],
+    )
+
+    assert photos.apply(out, recipes_dir) == 2
+
+    raw = (recipes_dir / AFRICAN).read_text()
+    rows = {row["id"]: row for row in tomllib.loads(raw)["recipe"]}
+    assert rows[JOLLOF]["image"] == {
+        "version": "0123456789ab",
+        "sizes": [400, 800],
+        "alt": 'A "red" rice',
+    }
+    assert rows[BOBOTIE]["image"]["sizes"] == [400, 800, 1200]
+    # The loader accepts every file as written.
+    book = load_recipe_book(load_catalog(tmp_path / "data"), tmp_path / "data")
+    image = book.content[UUID(BOBOTIE)].image
+    assert image is not None
+    assert image.version == "abcdef012345"
+
+
+def test_apply_needs_alt_text(
+    photos: ModuleType, recipes_dir: Path, tmp_path: Path
+) -> None:
+    out = tmp_path / "out"
+    photos.write_manifest(
+        out, [photos.Entry(BOBOTIE, "Bobotie", "x", "abcdef012345", [400, 800], " ")]
+    )
+
+    with pytest.raises(photos.PhotoError, match=r"alt.*Bobotie"):
+        photos.apply(out, recipes_dir)
+
+
+def test_r2_writes_are_conditional_and_cached_for_a_year(photos: ModuleType) -> None:
+    """ADR-0021 rule 2: If-None-Match: * on every put; 412 means the name is taken."""
+    import boto3
+    from botocore.stub import Stubber
+
+    client = boto3.client(
+        "s3",
+        endpoint_url="https://example.r2.cloudflarestorage.com",
+        aws_access_key_id="id",
+        aws_secret_access_key="secret",  # noqa: S106  a stub, never sent
+        region_name="auto",
+    )
+    bucket = photos.R2Bucket(client, photos.PHOTOS_BUCKET)
+    expected = {
+        "Bucket": photos.PHOTOS_BUCKET,
+        "Key": "dishes/x/0123456789ab/400.webp",
+        "Body": b"webp",
+        "ContentType": "image/webp",
+        "CacheControl": "public, max-age=31536000, immutable",
+        "IfNoneMatch": "*",
+    }
+    with Stubber(client) as stub:
+        stub.add_response("put_object", {}, expected)
+        stub.add_client_error(
+            "put_object",
+            service_error_code="PreconditionFailed",
+            http_status_code=412,
+            expected_params=expected,
+        )
+
+        assert bucket.put_new(expected["Key"], b"webp", "image/webp") is True
+        assert bucket.put_new(expected["Key"], b"webp", "image/webp") is False
+        stub.assert_no_pending_responses()

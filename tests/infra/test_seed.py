@@ -47,8 +47,9 @@ def test_missing_data_directory_names_the_file(
 def test_every_photo_matches_its_recipe(real_catalog: IngredientCatalog) -> None:
     """ADR-0008 rule 4 until the photos leave the repository (ADR-0021 rule 4):
     each photo still here is its recipe's 800 px file at its version, and no
-    file is orphaned. Recipes published straight to the media host have no
-    file here."""
+    file is orphaned. A recipe with an image but no file here is expected only
+    after the switch to RECIPE_APP_MEDIA_URL (rule 11): before it, such a
+    recipe would show the drawn bowl, so a photo data PR must not land early."""
     book = load_recipe_book(real_catalog, DATA_DIR)
     versions = {
         f"{recipe_id}.webp": content.image.version
