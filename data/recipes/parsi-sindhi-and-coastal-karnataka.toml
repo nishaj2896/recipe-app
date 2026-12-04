@@ -11,7 +11,7 @@ name = "Dhansak"
 serves = 6
 prep_minutes = 20
 cook_minutes = 100
-image = { file = "01a18bba-7837-7a19-8c57-dc1766a2eb87.webp", sha256 = "ee436718e3538db20f9534dd0b3b2e99985d619cee12d63a8c29834b8e6b5b9f", alt = "Dhansak, mutton in a thick lentil and vegetable curry with mint and coriander" }
+image = { version = "ee436718e353", sizes = [400, 800], alt = "Dhansak, mutton in a thick lentil and vegetable curry with mint and coriander" }
 cuisine = "west-indian"
 courses = ["mains"]
 moods = ["spicy", "tangy", "comforting"]
@@ -58,7 +58,7 @@ name = "Sali Boti"
 serves = 4
 prep_minutes = 15
 cook_minutes = 90
-image = { file = "01a18bba-783a-7f89-9156-96d4c76b0195.webp", sha256 = "ef1547b0114fe4d1c6e1e801583f9f453e52bef4a0c95bd1f9d2f1399871ecc9", alt = "Sali boti, mutton in red-brown gravy piled with crisp potato straws" }
+image = { version = "ef1547b0114f", sizes = [400, 800], alt = "Sali boti, mutton in red-brown gravy piled with crisp potato straws" }
 cuisine = "west-indian"
 courses = ["mains"]
 moods = ["sweet", "tangy", "crispy"]
@@ -130,7 +130,7 @@ name = "Akuri"
 serves = 2
 prep_minutes = 5
 cook_minutes = 10
-image = { file = "01a18bba-783e-776a-a2d5-218668bd63db.webp", sha256 = "84040b7d655239af50ee44671e3e040c683d788c429a82910e7c2ea8867dd4bd", alt = "Akuri, spiced Parsi scrambled eggs with onion, tomato and coriander" }
+image = { version = "84040b7d6552", sizes = [400, 800], alt = "Akuri, spiced Parsi scrambled eggs with onion, tomato and coriander" }
 cuisine = "west-indian"
 courses = ["breakfast"]
 moods = ["spicy", "creamy"]
@@ -196,7 +196,7 @@ name = "Sindhi Kadhi"
 serves = 4
 prep_minutes = 15
 cook_minutes = 40
-image = { file = "01a18bba-7843-7da8-9065-2ad4a677f1b5.webp", sha256 = "03fa7590b99ffc33848e5fa2f9899ce0a267ad4313403b6e4ee8e12e2224478a", alt = "Sindhi kadhi with drumstick, okra and potato" }
+image = { version = "03fa7590b99f", sizes = [400, 800], alt = "Sindhi kadhi with drumstick, okra and potato" }
 cuisine = "west-indian"
 courses = ["mains"]
 moods = ["tangy", "savoury", "comforting"]
@@ -348,7 +348,7 @@ name = "Sindhi Biryani"
 serves = 6
 prep_minutes = 30
 cook_minutes = 75
-image = { file = "01a18bba-784c-7106-a51f-b79ab68de48c.webp", sha256 = "483f823014f21ee41309037abaef5bd38c1f70d74cac5d6cf0842f41a2da0fc0", alt = "Sindhi biryani with chicken, potato and prunes" }
+image = { version = "483f823014f2", sizes = [400, 800], alt = "Sindhi biryani with chicken, potato and prunes" }
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "tangy", "hearty"]
@@ -473,7 +473,7 @@ name = "Kundapur Chicken"
 serves = 4
 prep_minutes = 15
 cook_minutes = 40
-image = { file = "01a18bba-7853-74cc-8240-1f2f01fdd32c.webp", sha256 = "9b93c372d5190c5697dd1b45659104cf41f99b085dc127d5e1b498626402edd5", alt = "Kundapur chicken curry in a deep red coconut gravy" }
+image = { version = "9b93c372d519", sizes = [400, 800], alt = "Kundapur chicken curry in a deep red coconut gravy" }
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury"]

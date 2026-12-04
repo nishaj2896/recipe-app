@@ -11,7 +11,7 @@ name = "French Omelette"
 serves = 1
 prep_minutes = 2
 cook_minutes = 3
-image = { file = "01a18c1a-e24e-7cc2-9c2e-67a17a5c8ba9.webp", sha256 = "f91591eaa27524286080cb6abe3fa5a61c794eb948d690fbeff029355ef4f38b", alt = "Pale rolled French omelette with chives" }
+image = { version = "f91591eaa275", sizes = [400, 800], alt = "Pale rolled French omelette with chives" }
 cuisine = "french"
 courses = ["breakfast"]
 moods = ["creamy", "savoury", "light"]
@@ -37,7 +37,7 @@ name = "Croque Monsieur"
 serves = 2
 prep_minutes = 10
 cook_minutes = 15
-image = { file = "01a18c1a-e250-74b1-966c-5ae1ee0ad31c.webp", sha256 = "8b7de92c3bed4a35e526e06d34bade43cbe5b988914236afb23ed83f321a0ccb", alt = "Croque monsieur with ham and a browned cheese sauce top" }
+image = { version = "8b7de92c3bed", sizes = [400, 800], alt = "Croque monsieur with ham and a browned cheese sauce top" }
 cuisine = "french"
 courses = ["snacks-starters", "breakfast"]
 moods = ["creamy", "savoury", "comforting"]
@@ -69,7 +69,7 @@ name = "Quiche Lorraine"
 serves = 8
 prep_minutes = 20
 cook_minutes = 55
-image = { file = "01a18c1a-e252-7f62-a590-359eefff3fae.webp", sha256 = "f473d49795e0acd371584d68b80e62d2148c7804ef1a31cd3de068f88d9a471a", alt = "A slice of quiche Lorraine with bacon" }
+image = { version = "f473d49795e0", sizes = [400, 800], alt = "A slice of quiche Lorraine with bacon" }
 cuisine = "french"
 courses = ["mains"]
 moods = ["creamy", "savoury"]
@@ -134,7 +134,7 @@ name = "French Onion Soup"
 serves = 4
 prep_minutes = 15
 cook_minutes = 80
-image = { file = "01a18c1a-e257-7ace-9f3e-2795b3093cb1.webp", sha256 = "0c36a4b768f5aee27cdfd8ff9704fff2a63ffda3cd1ca3e5b7352dbc96b86f7e", alt = "French onion soup with a gruyere crouton, in a white pot" }
+image = { version = "0c36a4b768f5", sizes = [400, 800], alt = "French onion soup with a gruyere crouton, in a white pot" }
 cuisine = "french"
 courses = ["soups"]
 moods = ["savoury", "comforting", "hearty"]
@@ -171,7 +171,7 @@ name = "Coq au Vin"
 serves = 6
 prep_minutes = 30
 cook_minutes = 105
-image = { file = "01a18c1a-e259-7a4a-8d66-0e670d7dceaf.webp", sha256 = "b53280aed2d7846bbce972ad0e668155260e4fcecd557641ac330c4386d11ee7", alt = "Coq au vin with bacon, mushrooms, shallots, carrots and parsley" }
+image = { version = "b53280aed2d7", sizes = [400, 800], alt = "Coq au vin with bacon, mushrooms, shallots, carrots and parsley" }
 cuisine = "french"
 courses = ["mains"]
 moods = ["savoury", "comforting", "hearty"]
@@ -249,7 +249,7 @@ name = "Beef Bourguignon"
 serves = 6
 prep_minutes = 30
 cook_minutes = 180
-image = { file = "01a18c1a-e25e-743c-b81e-5a37d3b511fb.webp", sha256 = "e83ddad8bce7c024b85a2bcef8d011e57b9bf30a513599b15df1431621c20bda", alt = "Beef bourguignon with bacon, mushrooms, pearl onions and carrots in a stoneware bowl" }
+image = { version = "e83ddad8bce7", sizes = [400, 800], alt = "Beef bourguignon with bacon, mushrooms, pearl onions and carrots in a stoneware bowl" }
 cuisine = "french"
 courses = ["mains"]
 moods = ["savoury", "comforting", "hearty"]
@@ -324,7 +324,7 @@ name = "Potato Leek Soup"
 serves = 4
 prep_minutes = 15
 cook_minutes = 35
-image = { file = "01a18c1a-e262-7e5c-b443-f2989481b98a.webp", sha256 = "eb3738e1d507d261994472be95cb4d8076cf0c1ffc05f4240fafe64e0738b7d5", alt = "Potato and leek soup with chives" }
+image = { version = "eb3738e1d507", sizes = [400, 800], alt = "Potato and leek soup with chives" }
 cuisine = "french"
 courses = ["soups"]
 moods = ["creamy", "comforting"]
@@ -392,7 +392,7 @@ name = "Crepes"
 serves = 4
 prep_minutes = 5
 cook_minutes = 25
-image = { file = "01a18c1a-e267-73ed-b982-a8f8d5e90ab5.webp", sha256 = "75d9f0770727a50d358e699fce6f2a26d5ef91b4c401cd9f62f1ce3f1af80972", alt = "Folded crepes with sugar and lemon wedges" }
+image = { version = "75d9f0770727", sizes = [400, 800], alt = "Folded crepes with sugar and lemon wedges" }
 cuisine = "french"
 courses = ["desserts", "breakfast"]
 moods = ["sweet", "light"]
@@ -482,7 +482,7 @@ name = "Sole Meuniere"
 serves = 2
 prep_minutes = 10
 cook_minutes = 8
-image = { file = "01a18c1a-e26d-799b-9ae5-f798cfc8888e.webp", sha256 = "b07fcca23b9237bb61682b40c108258a1ab7f008a0afe7658f746a1f4f536d5a", alt = "Sole meuniere with brown butter and parsley" }
+image = { version = "b07fcca23b92", sizes = [400, 800], alt = "Sole meuniere with brown butter and parsley" }
 cuisine = "french"
 courses = ["mains"]
 moods = ["savoury", "light"]
@@ -512,7 +512,7 @@ serves = 6
 prep_minutes = 20
 cook_minutes = 5
 plan_ahead = { wait_minutes = 240, note = "chill for 4 hours" }
-image = { file = "01a18c1a-e26f-7acd-8683-24e7da24f6d1.webp", sha256 = "7e8a2ee1aaf34d124b4814cc159d57e5846a58473579a74c23bbc6a8d7ce2afa", alt = "Two glasses of chocolate mousse" }
+image = { version = "7e8a2ee1aaf3", sizes = [400, 800], alt = "Two glasses of chocolate mousse" }
 cuisine = "french"
 courses = ["desserts"]
 moods = ["sweet", "creamy"]
@@ -541,7 +541,7 @@ serves = 6
 prep_minutes = 15
 cook_minutes = 45
 plan_ahead = { wait_minutes = 240, note = "chill for 4 hours" }
-image = { file = "01a18c1a-e272-73e1-a7c9-d766e23e8c6c.webp", sha256 = "4671f503081f0be2e05df61c6bef258f3fd4dd67024953a2e3da11916ec53fca", alt = "Crème brûlée in a white ramekin with a caramelised sugar top" }
+image = { version = "4671f503081f", sizes = [400, 800], alt = "Crème brûlée in a white ramekin with a caramelised sugar top" }
 cuisine = "french"
 courses = ["desserts"]
 moods = ["sweet", "creamy"]
@@ -569,7 +569,7 @@ name = "Tarte Tatin"
 serves = 8
 prep_minutes = 20
 cook_minutes = 50
-image = { file = "01a18c1a-e274-71eb-abbf-f561ec0bfebe.webp", sha256 = "93152b74559b6c2ae01da37cec12085991a73e8dc3b59f507f42f5432bacaab7", alt = "Tarte tatin with a spoon of crème fraîche" }
+image = { version = "93152b74559b", sizes = [400, 800], alt = "Tarte tatin with a spoon of crème fraîche" }
 cuisine = "french"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
@@ -598,7 +598,7 @@ name = "Clafoutis"
 serves = 6
 prep_minutes = 15
 cook_minutes = 40
-image = { file = "01a18c1a-e276-70f6-9c90-7482fa8cd145.webp", sha256 = "6b05af48ea6880dab1a2a8ec5ae08f51a6d8ed0e5d77ab67109793fb160028f1", alt = "Cherry clafoutis dusted with icing sugar" }
+image = { version = "6b05af48ea68", sizes = [400, 800], alt = "Cherry clafoutis dusted with icing sugar" }
 cuisine = "french"
 courses = ["desserts"]
 moods = ["sweet"]
@@ -629,7 +629,7 @@ name = "Pain Perdu"
 serves = 2
 prep_minutes = 5
 cook_minutes = 10
-image = { file = "01a18c1a-e279-7e60-ab6c-6f57abcd4c82.webp", sha256 = "d6774e5b83a3e52779368a777ec61adfd01c48eeeeed7d011b3b061258800431", alt = "Pain perdu dusted with icing sugar" }
+image = { version = "d6774e5b83a3", sizes = [400, 800], alt = "Pain perdu dusted with icing sugar" }
 cuisine = "french"
 courses = ["breakfast", "desserts"]
 moods = ["sweet", "comforting"]

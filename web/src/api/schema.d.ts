@@ -599,10 +599,25 @@ export interface components {
       /** Alt */
       alt: string;
       /**
+       * Sizes
+       * @description Every width the photo exists in, smallest first, for srcset or for picking the smallest that fills the screen.
+       */
+      sizes: components["schemas"]["RecipeImageSize"][];
+      /**
        * Url
-       * @description A path on the web origin, versioned by content.
+       * @description The 800 px photo: a full URL, or before the photos moved to their own host, a path on the web origin. Never reused for another picture, so it can be cached for a year (ADR-0021).
        */
       url: string;
+    };
+    /** RecipeImageSize */
+    RecipeImageSize: {
+      /** Url */
+      url: string;
+      /**
+       * Width
+       * @description Square, in px.
+       */
+      width: number;
     };
     /** RecipeIngredient */
     RecipeIngredient: {

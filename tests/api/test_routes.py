@@ -30,7 +30,7 @@ async def test_search_card_shape(client: AsyncClient) -> None:
     assert first["total_minutes"] == first["prep_minutes"] + first["cook_minutes"]
     assert first["diet"] == "vegetarian"
     assert first["plan_ahead"] is None
-    assert first["image"] is None or set(first["image"]) == {"url", "alt"}
+    assert first["image"] is None or set(first["image"]) == {"url", "alt", "sizes"}
 
 
 async def test_mood_picks_lead_the_deck_and_mark_the_weather(
@@ -203,7 +203,7 @@ async def test_recipe_detail(client: AsyncClient) -> None:
     assert potato["amount"] > 0
     assert 1 <= detail["serves"] <= 12
     assert len(detail["steps"]) >= 2
-    assert detail["image"] is None or set(detail["image"]) == {"url", "alt"}
+    assert detail["image"] is None or set(detail["image"]) == {"url", "alt", "sizes"}
     # ADR-0020 rule 7: the whole panel on the detail, the line on the card.
     nutrition = detail["nutrition"]
     assert set(nutrition) == {

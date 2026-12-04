@@ -79,10 +79,11 @@ NO_TAGS = RecipeTags()
 
 @dataclass(frozen=True, slots=True)
 class Image:
-    """A recipe's photo: a file in web/public/dishes/, its hash, and its alt text."""
+    """A recipe's photo (ADR-0021 rules 2 and 4): the version fixed when it was
+    first published, the square widths it exists in, and its alt text."""
 
-    file: str
-    sha256: str
+    version: str
+    sizes: tuple[int, ...]
     alt: str
 
 

@@ -27,6 +27,16 @@ test("a card without a wait shows no plan ahead chip", () => {
 const photo = {
   url: "/dishes/x.webp?v=0123456789ab",
   alt: "Idli on a plate",
+  sizes: [{ width: 800, url: "/dishes/x.webp?v=0123456789ab" }],
+};
+
+const hosted = {
+  url: "https://images.stovekin.app/dishes/x/0123456789ab/800.webp",
+  alt: "Idli on a plate",
+  sizes: [
+    { width: 400, url: "https://images.stovekin.app/dishes/x/0123456789ab/400.webp" },
+    { width: 800, url: "https://images.stovekin.app/dishes/x/0123456789ab/800.webp" },
+  ],
 };
 
 test("a card with a photo shows it in place of the drawn bowl, under the garnish", () => {
@@ -38,6 +48,28 @@ test("a card with a photo shows it in place of the drawn bowl, under the garnish
   expect(image).toHaveAttribute("draggable", "false");
   expect(document.querySelector(BOWL)).toBeNull();
   expect(screen.getByRole("img", { name: /% match/ })).toBeInTheDocument();
+});
+
+test("before the photos move, a card's photo is one file with no srcset", () => {
+  const card = { ...recipe(1, "Idli", ["rice"]), image: photo };
+  render(<RecipeFace card={card} categories={categories} />);
+
+  const image = screen.getByRole("img", { name: "Idli on a plate" });
+  expect(image).not.toHaveAttribute("srcset");
+});
+
+test("a hosted photo offers every size, so the browser picks the one for the card", () => {
+  const card = { ...recipe(1, "Idli", ["rice"]), image: hosted };
+  render(<RecipeFace card={card} categories={categories} />);
+
+  const image = screen.getByRole("img", { name: "Idli on a plate" });
+  expect(image).toHaveAttribute("src", hosted.url);
+  expect(image).toHaveAttribute(
+    "srcset",
+    "https://images.stovekin.app/dishes/x/0123456789ab/400.webp 400w, " +
+      "https://images.stovekin.app/dishes/x/0123456789ab/800.webp 800w",
+  );
+  expect(image).toHaveAttribute("sizes", "250px");
 });
 
 test("the drawn bowl stands in when a card's photo doesn't load", () => {

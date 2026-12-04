@@ -45,20 +45,23 @@ def test_missing_data_directory_names_the_file(
 
 
 def test_every_photo_matches_its_recipe(real_catalog: IngredientCatalog) -> None:
-    """ADR-0008 rule 4: each photo exists with its hash, and no file is orphaned."""
+    """ADR-0008 rule 4 until the photos leave the repository (ADR-0021 rule 4):
+    each photo still here is its recipe's 800 px file at its version, and no
+    file is orphaned. Recipes published straight to the media host have no
+    file here."""
     book = load_recipe_book(real_catalog, DATA_DIR)
-    images = {
-        content.image.file: content.image.sha256
-        for content in book.content.values()
+    versions = {
+        f"{recipe_id}.webp": content.image.version
+        for recipe_id, content in book.content.items()
         if content.image is not None
     }
     on_disk = {
-        path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+        path.name: hashlib.sha256(path.read_bytes()).hexdigest()[:12]
         for path in DISHES_DIR.glob("*")
         if path.is_file()
     }
 
-    assert on_disk == images
+    assert {name: versions.get(name) for name in on_disk} == on_disk
 
 
 def test_every_name_is_in_the_stored_style(seed: tuple[Recipe, ...]) -> None:

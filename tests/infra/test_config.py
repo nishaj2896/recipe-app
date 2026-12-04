@@ -38,6 +38,7 @@ VARIABLES = (
     "OTEL_TRACES_SAMPLER_ARG",
     "OTEL_TRACES_SAMPLER",
     "TRACE_TRUST_INCOMING",
+    "RECIPE_APP_MEDIA_URL",
 )
 
 
@@ -392,6 +393,13 @@ def test_server_settings_load(environ: pytest.MonkeyPatch) -> None:
         ("OTEL_TRACES_SAMPLER", "always_on"),
         ("TRACE_TRUST_INCOMING", "yes"),
         ("METRICS_PORT", "8000"),
+        ("RECIPE_APP_MEDIA_URL", "images.stovekin.app"),
+        ("RECIPE_APP_MEDIA_URL", "http://images.stovekin.app"),
+        ("RECIPE_APP_MEDIA_URL", "https://images.stovekin.app/"),
+        ("RECIPE_APP_MEDIA_URL", "https://images.stovekin.app/dishes"),
+        ("RECIPE_APP_MEDIA_URL", "https://images.stovekin.app?v=1"),
+        ("RECIPE_APP_MEDIA_URL", "https://user:pw@images.stovekin.app"),
+        ("RECIPE_APP_MEDIA_URL", "ftp://images.stovekin.app"),
     ],
 )
 def test_bad_server_settings_refuse_to_start(
@@ -441,3 +449,42 @@ def test_an_empty_endpoint_is_off(environ: pytest.MonkeyPatch) -> None:
     environ.setenv("OTEL_EXPORTER_OTLP_ENDPOINT", " ")
 
     assert ApiSettings.from_env().tracing.endpoint is None
+
+
+# RECIPE_APP_MEDIA_URL (ADR-0021 rule 5)
+
+
+def test_photos_stay_on_the_web_origin_by_default(
+    environ: pytest.MonkeyPatch,
+) -> None:
+    set_api(environ)
+
+    settings = ApiSettings.from_env()
+
+    assert settings.media_url is None
+    assert settings.summary()["RECIPE_APP_MEDIA_URL"] == "(photos on the web origin)"
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "https://images.stovekin.app",
+        " https://images.stovekin.app ",
+        "http://localhost:9000",
+    ],
+)
+def test_media_url_loads(environ: pytest.MonkeyPatch, value: str) -> None:
+    set_api(environ)
+    environ.setenv("RECIPE_APP_MEDIA_URL", value)
+
+    settings = ApiSettings.from_env()
+
+    assert settings.media_url == value.strip()
+    assert settings.summary()["RECIPE_APP_MEDIA_URL"] == value.strip()
+
+
+def test_an_empty_media_url_is_the_web_origin(environ: pytest.MonkeyPatch) -> None:
+    set_api(environ)
+    environ.setenv("RECIPE_APP_MEDIA_URL", " ")
+
+    assert ApiSettings.from_env().media_url is None

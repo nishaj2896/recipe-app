@@ -11,7 +11,7 @@ name = "Macaroni and Cheese"
 serves = 4
 prep_minutes = 5
 cook_minutes = 20
-image = { file = "01a15175-3c22-7b07-abf6-87ad9705c184.webp", sha256 = "49a9a64f79180cdc1c58fe33f104a9fc3fd6ca33ad82c8f105d77b59f37b68fb", alt = "Macaroni and cheese in a dark bowl" }
+image = { version = "49a9a64f7918", sizes = [400, 800], alt = "Macaroni and cheese in a dark bowl" }
 cuisine = "american-british"
 courses = ["mains"]
 moods = ["creamy", "comforting", "hearty"]
@@ -43,7 +43,7 @@ name = "Classic Cheeseburger"
 serves = 4
 prep_minutes = 15
 cook_minutes = 10
-image = { file = "01a18c1e-2c18-7153-810a-f7fcdbe62089.webp", sha256 = "f8c12bfe8cf4e004f9b2691fe8fdebf20d98fb594ec70b46c2cf1a83d11ec16a", alt = "Classic cheeseburger with lettuce, tomato, onion and gherkins" }
+image = { version = "f8c12bfe8cf4", sizes = [400, 800], alt = "Classic cheeseburger with lettuce, tomato, onion and gherkins" }
 cuisine = "american-british"
 courses = ["mains"]
 moods = ["savoury", "hearty"]
@@ -81,7 +81,7 @@ name = "Veggie Burger"
 serves = 4
 prep_minutes = 20
 cook_minutes = 15
-image = { file = "01a18c1e-2c1b-7471-85fe-d890bb9e9534.webp", sha256 = "e53be62c9c27cbb0b28cd86ed6e324a9f4badf310a60b9e8c69dde700435df82", alt = "Chickpea veggie burger with lettuce and tomato" }
+image = { version = "e53be62c9c27", sizes = [400, 800], alt = "Chickpea veggie burger with lettuce and tomato" }
 cuisine = "american-british"
 courses = ["mains"]
 moods = ["savoury", "hearty"]
@@ -119,7 +119,7 @@ name = "Grilled Cheese Sandwich"
 serves = 1
 prep_minutes = 3
 cook_minutes = 8
-image = { file = "01a18c1e-2c1d-79cb-bab9-f3536cfb8fde.webp", sha256 = "fb93f5868a9935485bbd45f495d8acc0f93d9402fa394877e789a40468e00528", alt = "Grilled cheese sandwich cut in half with melted cheddar" }
+image = { version = "fb93f5868a99", sizes = [400, 800], alt = "Grilled cheese sandwich cut in half with melted cheddar" }
 cuisine = "american-british"
 courses = ["snacks-starters", "breakfast"]
 moods = ["savoury", "creamy", "comforting"]
@@ -146,7 +146,7 @@ name = "Club Sandwich"
 serves = 2
 prep_minutes = 15
 cook_minutes = 15
-image = { file = "01a18c1e-2c1f-7a26-a465-c9f9783f9425.webp", sha256 = "0af6ece96605a8939359e33abbd7b3a0684df4db9d5d0ca9b763fe7cd461cbf7", alt = "Club sandwich with chicken, bacon, lettuce and tomato, cut in quarters" }
+image = { version = "0af6ece96605", sizes = [400, 800], alt = "Club sandwich with chicken, bacon, lettuce and tomato, cut in quarters" }
 cuisine = "american-british"
 courses = ["snacks-starters"]
 moods = ["savoury", "hearty"]
@@ -177,7 +177,7 @@ name = "BLT"
 serves = 2
 prep_minutes = 5
 cook_minutes = 10
-image = { file = "01a18c1e-2c21-7ce1-8dcc-e12e823755ce.webp", sha256 = "c2816594cf62406d1f1ebd2e89cbe1e1f69cafd43f7f769f030df9d42c4eab1a", alt = "BLT on toasted sourdough with bacon, lettuce and tomato" }
+image = { version = "c2816594cf62", sizes = [400, 800], alt = "BLT on toasted sourdough with bacon, lettuce and tomato" }
 cuisine = "american-british"
 courses = ["snacks-starters", "breakfast"]
 moods = ["savoury", "crispy"]
@@ -207,7 +207,7 @@ name = "Buffalo Chicken Wings"
 serves = 4
 prep_minutes = 15
 cook_minutes = 50
-image = { file = "01a18c1e-2c23-72f6-82d2-c21de41d22ab.webp", sha256 = "a5c1945c14530ff17cf41146a13f4659ec80352ecd6ff6694f6d9e21c6d5e291", alt = "Buffalo chicken wings with blue cheese dip, celery and carrot sticks" }
+image = { version = "a5c1945c1453", sizes = [400, 800], alt = "Buffalo chicken wings with blue cheese dip, celery and carrot sticks" }
 cuisine = "american-british"
 courses = ["snacks-starters"]
 moods = ["spicy", "tangy", "savoury"]
@@ -243,7 +243,7 @@ serves = 4
 prep_minutes = 20
 cook_minutes = 30
 plan_ahead = { wait_minutes = 240, note = "marinate for 4 hours" }
-image = { file = "01a18c1e-2c26-7602-b476-32b344331bf7.webp", sha256 = "c443f86a106bc8ecbd1941d0b154af25147aefa7d34e6567e8f2d67d816cb712", alt = "Two pieces of crisp fried chicken" }
+image = { version = "c443f86a106b", sizes = [400, 800], alt = "Two pieces of crisp fried chicken" }
 cuisine = "american-british"
 courses = ["mains"]
 moods = ["crispy", "savoury", "hearty"]
@@ -278,7 +278,7 @@ name = "Barbecue Pulled Chicken"
 serves = 4
 prep_minutes = 10
 cook_minutes = 35
-image = { file = "01a18c1e-2c28-7f4b-8261-947820124c97.webp", sha256 = "14e91ccdcca74abf2d476a9e3bcf0f0f72299dbda6f25c5396c7abe0287374bd", alt = "Barbecue pulled chicken in a toasted bun" }
+image = { version = "14e91ccdcca7", sizes = [400, 800], alt = "Barbecue pulled chicken in a toasted bun" }
 cuisine = "american-british"
 courses = ["mains"]
 moods = ["smoky", "sweet", "savoury"]
@@ -313,7 +313,7 @@ name = "Meatloaf"
 serves = 6
 prep_minutes = 15
 cook_minutes = 65
-image = { file = "01a18c1e-2c2a-7bcb-8d05-73263c3cdc7b.webp", sha256 = "34e3b29ddaa5cffde4333f05abea471173a342164cb68228a4fe1afd8b0ca9c4", alt = "Glazed meatloaf slices" }
+image = { version = "34e3b29ddaa5", sizes = [400, 800], alt = "Glazed meatloaf slices" }
 cuisine = "american-british"
 courses = ["mains"]
 moods = ["savoury", "comforting", "hearty"]
@@ -351,7 +351,7 @@ name = "Chicken Pot Pie"
 serves = 6
 prep_minutes = 25
 cook_minutes = 55
-image = { file = "01a18c1e-2c2c-712e-adff-f0ebcb7aebfe.webp", sha256 = "5e22cccb87fe7a9864a8ff3b43b98b02aed0b0548ae17b85e09234000b34e77b", alt = "Chicken pot pie with a puff pastry lid cut open to show the filling" }
+image = { version = "5e22cccb87fe", sizes = [400, 800], alt = "Chicken pot pie with a puff pastry lid cut open to show the filling" }
 cuisine = "american-british"
 courses = ["mains"]
 moods = ["creamy", "comforting", "hearty"]
@@ -389,7 +389,7 @@ name = "Shepherd's Pie"
 serves = 6
 prep_minutes = 25
 cook_minutes = 75
-image = { file = "01a18c1e-2c2e-7fff-847b-aa6cc5b2c8a5.webp", sha256 = "92d3ea696010a5c58334b8c0055aa21db5eeb027a3e3de1bce3e7955710ba2a4", alt = "Shepherd's pie with browned mash over a lamb, carrot and pea filling" }
+image = { version = "92d3ea696010", sizes = [400, 800], alt = "Shepherd's pie with browned mash over a lamb, carrot and pea filling" }
 cuisine = "american-british"
 courses = ["mains"]
 moods = ["savoury", "comforting", "hearty"]
@@ -472,7 +472,7 @@ name = "Fish and Chips"
 serves = 4
 prep_minutes = 20
 cook_minutes = 35
-image = { file = "01a18c1e-2c33-789b-8049-74cd10b23778.webp", sha256 = "dc221df3c731778305560946f2a168c7f700c0e33340ca291a14e18a60e5ceae", alt = "Battered fish with thick chips, tartare sauce and a lemon wedge" }
+image = { version = "dc221df3c731", sizes = [400, 800], alt = "Battered fish with thick chips, tartare sauce and a lemon wedge" }
 cuisine = "american-british"
 courses = ["mains"]
 moods = ["crispy", "savoury", "hearty"]
@@ -506,7 +506,7 @@ name = "Bangers and Mash"
 serves = 4
 prep_minutes = 15
 cook_minutes = 40
-image = { file = "01a18c1e-2c35-7b45-ac27-4a7522d2376a.webp", sha256 = "f868062ada4964f4fd455a8ea4a500a0a2834a27f092dcd6b49e5b8754851780", alt = "Sausages on mashed potato with onion gravy" }
+image = { version = "f868062ada49", sizes = [400, 800], alt = "Sausages on mashed potato with onion gravy" }
 cuisine = "american-british"
 courses = ["mains"]
 moods = ["savoury", "comforting", "hearty"]
@@ -542,7 +542,7 @@ name = "Full English Breakfast"
 serves = 2
 prep_minutes = 10
 cook_minutes = 25
-image = { file = "01a18c1e-2c37-7643-ad0f-a16fdffaaf04.webp", sha256 = "a0e9ec3e85ae1d3bf23206822c6ebdeb50a46afe270015eb6143ed169e238197", alt = "Full English breakfast with sausages, bacon, egg, mushrooms, tomato, beans and toast" }
+image = { version = "a0e9ec3e85ae", sizes = [400, 800], alt = "Full English breakfast with sausages, bacon, egg, mushrooms, tomato, beans and toast" }
 cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["savoury", "hearty"]
@@ -576,7 +576,7 @@ name = "Beans on Toast"
 serves = 2
 prep_minutes = 3
 cook_minutes = 7
-image = { file = "01a18c1e-2c39-7c33-ac5f-b66eb4710ee0.webp", sha256 = "230be455e7e5920e76d2491c1bcb73b62107bcaf476ddfb2049ba71096da7ee6", alt = "Beans on toast with melted cheddar" }
+image = { version = "230be455e7e5", sizes = [400, 800], alt = "Beans on toast with melted cheddar" }
 cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["savoury", "comforting"]
@@ -602,7 +602,7 @@ name = "Jacket Potato with Beans and Cheese"
 serves = 2
 prep_minutes = 5
 cook_minutes = 75
-image = { file = "01a18c1e-2c3c-7654-8b7b-2e17dd08e871.webp", sha256 = "3b86a5ec0c1db2d7b0641c7c949f841333c1e748ec56f9f8cff2a65f68b8c93f", alt = "Jacket potato with butter, baked beans and cheddar" }
+image = { version = "3b86a5ec0c1d", sizes = [400, 800], alt = "Jacket potato with butter, baked beans and cheddar" }
 cuisine = "american-british"
 courses = ["mains"]
 moods = ["savoury", "comforting", "hearty"]
@@ -633,7 +633,7 @@ name = "Chicken Noodle Soup"
 serves = 4
 prep_minutes = 15
 cook_minutes = 40
-image = { file = "01a18c1e-2c3e-7307-b37a-a3756c335821.webp", sha256 = "cad31e5fc759e04c62381a6c43f0d83bea48dc0efab370c20e6ab19eb56b5914", alt = "Chicken noodle soup with carrot, celery and parsley" }
+image = { version = "cad31e5fc759", sizes = [400, 800], alt = "Chicken noodle soup with carrot, celery and parsley" }
 cuisine = "american-british"
 courses = ["soups"]
 moods = ["savoury", "comforting", "light"]
@@ -670,7 +670,7 @@ name = "Clam Chowder"
 serves = 4
 prep_minutes = 20
 cook_minutes = 40
-image = { file = "01a18c1e-2c40-75e0-8eba-f1c31a55564e.webp", sha256 = "c1811b49d396c83f98704b8cca2a2850c4d54f510f397ddaa3ebf6f220b67a4a", alt = "Clam chowder with potato and crisp bacon" }
+image = { version = "c1811b49d396", sizes = [400, 800], alt = "Clam chowder with potato and crisp bacon" }
 cuisine = "american-british"
 courses = ["soups"]
 moods = ["creamy", "comforting", "hearty"]
@@ -709,7 +709,7 @@ name = "Corn Chowder"
 serves = 4
 prep_minutes = 15
 cook_minutes = 35
-image = { file = "01a18c1e-2c42-74c3-bbf2-53e1786b026a.webp", sha256 = "26c3cab83174b34046e4bb843e21dd857c83a51a1fffbfad3ef05791a7969c69", alt = "Corn chowder topped with bacon and chives" }
+image = { version = "26c3cab83174", sizes = [400, 800], alt = "Corn chowder topped with bacon and chives" }
 cuisine = "american-british"
 courses = ["soups"]
 moods = ["creamy", "comforting", "sweet"]
@@ -745,7 +745,7 @@ name = "Caesar Salad"
 serves = 4
 prep_minutes = 15
 cook_minutes = 10
-image = { file = "01a18c1e-2c45-70d5-872a-680de59f4bec.webp", sha256 = "8b975d980aa42330b543dfe6f16bbb0c7dd859ae8b99d8f25ad05923b8464558", alt = "Caesar salad of little gem leaves with croutons, parmesan shavings and anchovies" }
+image = { version = "8b975d980aa4", sizes = [400, 800], alt = "Caesar salad of little gem leaves with croutons, parmesan shavings and anchovies" }
 cuisine = "american-british"
 courses = ["salads"]
 moods = ["savoury", "fresh-herby", "crispy"]
@@ -779,7 +779,7 @@ name = "Cobb Salad"
 serves = 4
 prep_minutes = 20
 cook_minutes = 20
-image = { file = "01a18c1e-2c47-7cbd-8480-1d9e29512b63.webp", sha256 = "38f337d79ce85bd2f7ed31c5424ac8eb7a45ce4778ab63fecb8dc2ad3b4b2772", alt = "Cobb salad in rows of chicken, bacon, egg, avocado, tomato and blue cheese" }
+image = { version = "38f337d79ce8", sizes = [400, 800], alt = "Cobb salad in rows of chicken, bacon, egg, avocado, tomato and blue cheese" }
 cuisine = "american-british"
 courses = ["salads"]
 moods = ["savoury", "hearty"]
@@ -815,7 +815,7 @@ name = "Coleslaw"
 serves = 6
 prep_minutes = 15
 cook_minutes = 0
-image = { file = "01a18c1e-2c49-7734-b225-6ad66cd5966a.webp", sha256 = "e8582d3ed5e2af068da3417e1dbccbba80b2ca6b8dd294f824dfe97ab158898f", alt = "Bowl of creamy coleslaw with red and white cabbage and carrot" }
+image = { version = "e8582d3ed5e2", sizes = [400, 800], alt = "Bowl of creamy coleslaw with red and white cabbage and carrot" }
 cuisine = "american-british"
 courses = ["sides", "salads"]
 moods = ["creamy", "tangy", "fresh-herby"]
@@ -847,7 +847,7 @@ name = "Potato Salad"
 serves = 6
 prep_minutes = 15
 cook_minutes = 20
-image = { file = "01a18c1e-2c4b-7dfc-a7c9-42e2549bc691.webp", sha256 = "548257aa02a84c74e348fed92132b8571f3316764d1bfff299d14e160de68ab0", alt = "Potato salad with egg, celery and dill" }
+image = { version = "548257aa02a8", sizes = [400, 800], alt = "Potato salad with egg, celery and dill" }
 cuisine = "american-british"
 courses = ["sides", "salads"]
 moods = ["creamy", "tangy"]
@@ -879,7 +879,7 @@ name = "Sloppy Joes"
 serves = 4
 prep_minutes = 10
 cook_minutes = 25
-image = { file = "01a18c1e-2c4e-7bdf-9eca-a5a35480b940.webp", sha256 = "1da13063f3500dd582aafcc271801fc8a8c025c9a3ca6051d89ec865fa7495df", alt = "Sloppy joe in a toasted bun" }
+image = { version = "1da13063f350", sizes = [400, 800], alt = "Sloppy joe in a toasted bun" }
 cuisine = "american-british"
 courses = ["mains"]
 moods = ["savoury", "sweet", "comforting"]
@@ -916,7 +916,7 @@ serves = 4
 prep_minutes = 25
 cook_minutes = 40
 plan_ahead = { wait_minutes = 120, note = "marinate for 2 hours" }
-image = { file = "01a18c1e-2c50-70ae-b308-15955fa8465d.webp", sha256 = "a34f935cdb04eea5b98e5dee99f14b6810b4cc3e7faf1f9c61f7671bd33bcbf0", alt = "Fried chicken on a waffle with spicy maple syrup" }
+image = { version = "a34f935cdb04", sizes = [400, 800], alt = "Fried chicken on a waffle with spicy maple syrup" }
 cuisine = "american-british"
 courses = ["mains", "breakfast"]
 moods = ["savoury", "sweet", "crispy"]
@@ -954,7 +954,7 @@ name = "Biscuits and Gravy"
 serves = 4
 prep_minutes = 20
 cook_minutes = 30
-image = { file = "01a18c1e-2c52-7def-8eef-dd4df039aaf2.webp", sha256 = "c5de1e21555a93f35fa12f5bfecc6ebaad9256553d7376c8cb057996b6652714", alt = "Split biscuits covered in peppery white sausage gravy" }
+image = { version = "c5de1e21555a", sizes = [400, 800], alt = "Split biscuits covered in peppery white sausage gravy" }
 cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["savoury", "creamy", "comforting"]
@@ -985,7 +985,7 @@ name = "Cornbread"
 serves = 8
 prep_minutes = 10
 cook_minutes = 25
-image = { file = "01a18c1e-2c54-7f46-8356-de32c07c1a16.webp", sha256 = "5700107879c76c7d4c48577ac7982b78262741046674e368319a170402eac2fb", alt = "Cornbread cut into wedges in a cast iron pan" }
+image = { version = "5700107879c7", sizes = [400, 800], alt = "Cornbread cut into wedges in a cast iron pan" }
 cuisine = "american-british"
 courses = ["sides", "rice-breads"]
 moods = ["sweet", "savoury"]
@@ -1019,7 +1019,7 @@ serves = 8
 prep_minutes = 30
 cook_minutes = 60
 plan_ahead = { wait_minutes = 120, note = "cool for 2 hours" }
-image = { file = "01a18c1e-2c57-7240-8e29-fc1b83b88212.webp", sha256 = "326ad003c0237903f2a31b348c621ba6d0c56fc739ef1f0472f3a1f98475387d", alt = "Slice of apple pie with a golden lattice-slit crust" }
+image = { version = "326ad003c023", sizes = [400, 800], alt = "Slice of apple pie with a golden lattice-slit crust" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
@@ -1053,7 +1053,7 @@ name = "Brownies"
 serves = 12
 prep_minutes = 15
 cook_minutes = 30
-image = { file = "01a18c1e-2c59-7b08-9eaa-6c2b7e7344e9.webp", sha256 = "8b681498f3eecf3df7d9f088eb2b30e9ffb754972cbd52787bfc17d4f729748e", alt = "Two stacked chocolate brownies on a dark plate" }
+image = { version = "8b681498f3ee", sizes = [400, 800], alt = "Two stacked chocolate brownies on a dark plate" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
@@ -1083,7 +1083,7 @@ name = "Chocolate Chip Cookies"
 serves = 12
 prep_minutes = 15
 cook_minutes = 12
-image = { file = "01a18c1e-2c5b-7243-93f9-c58258a88765.webp", sha256 = "6befc6bc994b6ffc89d5ea0625e5526a38af4b10ef3fc969f5eaa7a18a2c138e", alt = "Chocolate chip cookies, one broken open" }
+image = { version = "6befc6bc994b", sizes = [400, 800], alt = "Chocolate chip cookies, one broken open" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "crispy"]
@@ -1115,7 +1115,7 @@ name = "Banana Bread"
 serves = 10
 prep_minutes = 15
 cook_minutes = 60
-image = { file = "01a18c1e-2c5d-7a15-ad15-224d4e7b6b4a.webp", sha256 = "882f27eaa17e2c6b15e3579353093b9d4a0169972b3f527718b407a44f68af0c", alt = "A loaf of banana bread with two thick slices" }
+image = { version = "882f27eaa17e", sizes = [400, 800], alt = "A loaf of banana bread with two thick slices" }
 cuisine = "american-british"
 courses = ["desserts", "breakfast"]
 moods = ["sweet", "comforting"]
@@ -1147,7 +1147,7 @@ name = "Scones"
 serves = 8
 prep_minutes = 15
 cook_minutes = 15
-image = { file = "01a18c1e-2c60-7e3c-a1f5-02288ef083eb.webp", sha256 = "0947c25e9c2676a7d1936e90bc17ed1ab06889333fac73518caec8ef47684874", alt = "Scones, one split with jam and whipped cream" }
+image = { version = "0947c25e9c26", sizes = [400, 800], alt = "Scones, one split with jam and whipped cream" }
 cuisine = "american-british"
 courses = ["desserts", "breakfast"]
 moods = ["sweet", "savoury"]
@@ -1179,7 +1179,7 @@ name = "Sticky Toffee Pudding"
 serves = 8
 prep_minutes = 20
 cook_minutes = 40
-image = { file = "01a18c1e-2c62-7dfa-8781-22ef6d936677.webp", sha256 = "60ebf7ed5d06deedd597296e57caa3c9aae52ca8d73dac57a70a256f2bf36aef", alt = "Sticky toffee pudding with toffee sauce and pouring cream" }
+image = { version = "60ebf7ed5d06", sizes = [400, 800], alt = "Sticky toffee pudding with toffee sauce and pouring cream" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]

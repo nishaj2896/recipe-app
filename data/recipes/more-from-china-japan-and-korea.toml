@@ -11,7 +11,7 @@ name = "General Tso's Chicken"
 serves = 4
 prep_minutes = 20
 cook_minutes = 20
-image = { file = "01a18c22-48df-729b-a291-7629aa4f0dec.webp", sha256 = "73fb493e45c0a6db8354e8766044a6cfd506b3c8b72e1a9bb882b8fe144d56ce", alt = "General Tso's chicken with dried chillies, sesame and spring onion" }
+image = { version = "73fb493e45c0", sizes = [400, 800], alt = "General Tso's chicken with dried chillies, sesame and spring onion" }
 cuisine = "chinese"
 courses = ["mains"]
 moods = ["sweet", "spicy", "crispy"]
@@ -153,7 +153,7 @@ name = "Chinese Chicken Corn Soup"
 serves = 4
 prep_minutes = 10
 cook_minutes = 20
-image = { file = "01a18c22-48e8-70c1-acce-651beee65d3f.webp", sha256 = "a81fb5c223c165cae32f0058f4df60113ac91f7fedbad36c0a4c986108251a83", alt = "Chicken and sweetcorn soup with egg ribbons and spring onion" }
+image = { version = "a81fb5c223c1", sizes = [400, 800], alt = "Chicken and sweetcorn soup with egg ribbons and spring onion" }
 cuisine = "chinese"
 courses = ["soups"]
 moods = ["comforting", "light", "sweet"]
@@ -247,7 +247,7 @@ name = "Chicken Karaage"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
-image = { file = "01a18c22-48ef-7fe4-ac78-0212b5b74231.webp", sha256 = "c37a7054dd13b814fb6bf4b23bd9c08131c438d047133746517038e071a19547", alt = "Chicken karaage with lemon wedges and Japanese mayonnaise" }
+image = { version = "c37a7054dd13", sizes = [400, 800], alt = "Chicken karaage with lemon wedges and Japanese mayonnaise" }
 cuisine = "japanese"
 courses = ["snacks-starters", "mains"]
 moods = ["crispy", "savoury"]
@@ -312,7 +312,7 @@ name = "Zaru Soba"
 serves = 2
 prep_minutes = 10
 cook_minutes = 15
-image = { file = "01a18c22-48f3-7f62-9b64-c108b0578897.webp", sha256 = "0d7ad7785b9ab3d9b7f4a01c054425c480d5082da623d982eede49c33bc7ae80", alt = "Zaru soba on a bamboo tray with dipping sauce, spring onion and radish" }
+image = { version = "0d7ad7785b9a", sizes = [400, 800], alt = "Zaru soba on a bamboo tray with dipping sauce, spring onion and radish" }
 cuisine = "japanese"
 courses = ["mains"]
 moods = ["light", "savoury"]
@@ -461,7 +461,7 @@ name = "Sundubu Jjigae"
 serves = 2
 prep_minutes = 10
 cook_minutes = 20
-image = { file = "01a18c22-48fc-725d-b53c-0812a4a82db8.webp", sha256 = "a171eafbc85e18ffc7bd08422cd9bb75f078a7e14a8cf00e667f0169c52d7e61", alt = "Sundubu jjigae, bubbling soft tofu stew with clams, pork, egg and spring onions" }
+image = { version = "a171eafbc85e", sizes = [400, 800], alt = "Sundubu jjigae, bubbling soft tofu stew with clams, pork, egg and spring onions" }
 cuisine = "korean"
 courses = ["soups", "mains"]
 moods = ["spicy", "comforting"]

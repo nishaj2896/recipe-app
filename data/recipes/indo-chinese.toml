@@ -11,7 +11,7 @@ name = "Vegetable Hakka Noodles"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
-image = { file = "01a15175-3c23-770c-afb9-16d99fa0592d.webp", sha256 = "b89b3d5068f83bdd790c8a43c1c498924b9f1e3b686064774ee0e9047fb987ea", alt = "Vegetable hakka noodles with spring onion greens" }
+image = { version = "b89b3d5068f8", sizes = [400, 800], alt = "Vegetable hakka noodles with spring onion greens" }
 cuisine = "indo-chinese"
 courses = ["mains"]
 moods = ["savoury", "spicy"]
@@ -49,7 +49,7 @@ serves = 4
 prep_minutes = 10
 cook_minutes = 10
 plan_ahead = { wait_minutes = 480, note = "chill the rice overnight" }
-image = { file = "01a15175-3c2c-75c4-a0fb-92fed93ef6e7.webp", sha256 = "b35ffa676085ba6412635841bdd2c54c74acae1d2711256f52e51f1dc198b762", alt = "Egg fried rice with spring onion" }
+image = { version = "b35ffa676085", sizes = [400, 800], alt = "Egg fried rice with spring onion" }
 cuisine = "indo-chinese"
 courses = ["rice-breads", "mains"]
 moods = ["savoury"]
@@ -80,7 +80,7 @@ name = "Chicken Hakka Noodles"
 serves = 3
 prep_minutes = 15
 cook_minutes = 15
-image = { file = "01a18ba9-fd9a-7c40-b6bc-1e62a8ec585c.webp", sha256 = "bb1cfab9c534e7f39aa6e022a63895b46b1f4a5e943860588215d9e8c2164a08", alt = "Chicken hakka noodles with carrot, bell pepper and spring onion" }
+image = { version = "bb1cfab9c534", sizes = [400, 800], alt = "Chicken hakka noodles with carrot, bell pepper and spring onion" }
 cuisine = "indo-chinese"
 courses = ["mains"]
 moods = ["savoury", "spicy"]
@@ -118,7 +118,7 @@ name = "Schezwan Noodles"
 serves = 3
 prep_minutes = 15
 cook_minutes = 15
-image = { file = "01a18ba9-fd9c-7f81-8dcc-96e4d31e45e9.webp", sha256 = "c9de95f8e50c471155be6358dc4146e2be880e1f1aee883aa4c1d4208be08626", alt = "Schezwan noodles with cabbage, carrot and spring onion" }
+image = { version = "c9de95f8e50c", sizes = [400, 800], alt = "Schezwan noodles with cabbage, carrot and spring onion" }
 cuisine = "indo-chinese"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
@@ -155,7 +155,7 @@ name = "Vegetable Fried Rice"
 serves = 3
 prep_minutes = 15
 cook_minutes = 10
-image = { file = "01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7.webp", sha256 = "0b48e8721c4f64ca525b26c80c26e6e43ad21db04196fbf77ab178045e431f88", alt = "Vegetable fried rice with spring onion greens" }
+image = { version = "0b48e8721c4f", sizes = [400, 800], alt = "Vegetable fried rice with spring onion greens" }
 cuisine = "indo-chinese"
 courses = ["rice-breads", "mains"]
 moods = ["savoury"]
@@ -192,7 +192,7 @@ name = "Schezwan Fried Rice"
 serves = 3
 prep_minutes = 15
 cook_minutes = 10
-image = { file = "01a18ba9-fda0-7088-9d35-66b6ea197a87.webp", sha256 = "2ff577fd3caf8054a73f814a5e6524ae88439f269f062da3638d132ca6c3ec4d", alt = "Schezwan fried rice with vegetables and spring onion" }
+image = { version = "2ff577fd3caf", sizes = [400, 800], alt = "Schezwan fried rice with vegetables and spring onion" }
 cuisine = "indo-chinese"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "savoury"]
@@ -226,7 +226,7 @@ name = "Chicken Fried Rice"
 serves = 3
 prep_minutes = 15
 cook_minutes = 15
-image = { file = "01a18ba9-fda2-7f0b-a091-d063bc307813.webp", sha256 = "90cfddc46ed8db00bed332f0a3643a95ce992484bab9dac9dcf051466fc19a15", alt = "Chicken fried rice with egg, carrot and spring onion" }
+image = { version = "90cfddc46ed8", sizes = [400, 800], alt = "Chicken fried rice with egg, carrot and spring onion" }
 cuisine = "indo-chinese"
 courses = ["rice-breads", "mains"]
 moods = ["savoury"]
@@ -261,7 +261,7 @@ name = "Gobi Manchurian"
 serves = 4
 prep_minutes = 15
 cook_minutes = 25
-image = { file = "01a18ba9-fda5-7a51-ae40-a5af6d7795ce.webp", sha256 = "a2a0c779c4362a4fdbb051c2fec253f631c5c0411f5397af1e09b332d4acc98e", alt = "Gobi manchurian glazed in sauce and scattered with spring onions" }
+image = { version = "a2a0c779c436", sizes = [400, 800], alt = "Gobi manchurian glazed in sauce and scattered with spring onions" }
 cuisine = "indo-chinese"
 courses = ["snacks-starters"]
 moods = ["spicy", "sweet-sour", "crispy"]
@@ -302,7 +302,7 @@ name = "Vegetable Manchurian"
 serves = 4
 prep_minutes = 20
 cook_minutes = 25
-image = { file = "01a18ba9-fda7-7085-993c-3f33685f2bd0.webp", sha256 = "2d2da39da1c4580693ca8c7561b01a7cf9792d78b5691073e74c686ae74966b7", alt = "Vegetable manchurian balls in a dark sauce with spring onion" }
+image = { version = "2d2da39da1c4", sizes = [400, 800], alt = "Vegetable manchurian balls in a dark sauce with spring onion" }
 cuisine = "indo-chinese"
 courses = ["snacks-starters", "mains"]
 moods = ["spicy", "savoury"]
@@ -342,7 +342,7 @@ name = "Chilli Paneer"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
-image = { file = "01a18ba9-fda9-743f-9389-d41d9343ddd3.webp", sha256 = "662b7605a37a2e502a359055045e77eea5feb85fbad962529bcdf792715767f6", alt = "Chilli paneer with onion and peppers, topped with spring onion" }
+image = { version = "662b7605a37a", sizes = [400, 800], alt = "Chilli paneer with onion and peppers, topped with spring onion" }
 cuisine = "indo-chinese"
 courses = ["snacks-starters", "mains"]
 moods = ["spicy", "savoury"]
@@ -382,7 +382,7 @@ name = "Chilli Chicken"
 serves = 4
 prep_minutes = 20
 cook_minutes = 25
-image = { file = "01a18ba9-fdab-7f88-b7ce-d7c9ec4c2f29.webp", sha256 = "8e8f7d6878e5d661961776439c8e8d57b542ba21603f43d60d8c3b9122f7ea0e", alt = "Chilli chicken with bell pepper, onion and spring onion" }
+image = { version = "8e8f7d6878e5", sizes = [400, 800], alt = "Chilli chicken with bell pepper, onion and spring onion" }
 cuisine = "indo-chinese"
 courses = ["snacks-starters", "mains"]
 moods = ["spicy", "savoury"]
@@ -423,7 +423,7 @@ serves = 4
 prep_minutes = 15
 cook_minutes = 20
 plan_ahead = { wait_minutes = 60, note = "marinate for 1 hour" }
-image = { file = "01a18ba9-fdad-7151-92ab-02f89a09a8f9.webp", sha256 = "0647763de2e4167081f5c45caf8d31901458133321ae6f0776ee3b76743a5dd7", alt = "Chicken 65 with curry leaves and green chillies" }
+image = { version = "0647763de2e4", sizes = [400, 800], alt = "Chicken 65 with curry leaves and green chillies" }
 cuisine = "south-indian"
 courses = ["snacks-starters"]
 moods = ["spicy", "crispy"]
@@ -459,7 +459,7 @@ name = "Gobi 65"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
-image = { file = "01a18ba9-fdb0-710a-86f5-d04c90f88899.webp", sha256 = "bdc32cecd24b814cbac5f60d31c0c853877468da31438a04e8daf21c1e2a6e34", alt = "Gobi 65, red fried cauliflower with curry leaves and green chillies" }
+image = { version = "bdc32cecd24b", sizes = [400, 800], alt = "Gobi 65, red fried cauliflower with curry leaves and green chillies" }
 cuisine = "south-indian"
 courses = ["snacks-starters"]
 moods = ["spicy", "crispy"]
@@ -495,7 +495,7 @@ name = "Dragon Chicken"
 serves = 4
 prep_minutes = 20
 cook_minutes = 25
-image = { file = "01a18ba9-fdb2-7b32-80d4-c95bb06bd71d.webp", sha256 = "393cb1f50758a3afe662bd49175d8c41aa7a6fe612cf610e61501b2a6640e870", alt = "Dragon chicken with cashews, peppers and dried red chillies" }
+image = { version = "393cb1f50758", sizes = [400, 800], alt = "Dragon chicken with cashews, peppers and dried red chillies" }
 cuisine = "indo-chinese"
 courses = ["snacks-starters"]
 moods = ["spicy", "sweet", "crispy"]
@@ -569,7 +569,7 @@ name = "Chilli Mushroom"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
-image = { file = "01a18ba9-fdb6-7f73-ac42-3bcb45916094.webp", sha256 = "74b85b17843b2e9858d7f7144ecdcadf441b890daaf7f900a39d915e690b2be4", alt = "Chilli mushroom with onion and peppers, topped with spring onion" }
+image = { version = "74b85b17843b", sizes = [400, 800], alt = "Chilli mushroom with onion and peppers, topped with spring onion" }
 cuisine = "indo-chinese"
 courses = ["snacks-starters"]
 moods = ["spicy", "savoury"]
@@ -605,7 +605,7 @@ name = "Paneer 65"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
-image = { file = "01a18ba9-fdb8-7816-80d3-f8db752846db.webp", sha256 = "331df3fc1ec1c2961b12ced2e54b3c833efd8bcdeb2b0f33fab90e5619bccb85", alt = "Paneer 65, red fried paneer with curry leaves and green chillies" }
+image = { version = "331df3fc1ec1", sizes = [400, 800], alt = "Paneer 65, red fried paneer with curry leaves and green chillies" }
 cuisine = "south-indian"
 courses = ["snacks-starters"]
 moods = ["spicy", "crispy"]
@@ -638,7 +638,7 @@ name = "American Chop Suey"
 serves = 3
 prep_minutes = 15
 cook_minutes = 25
-image = { file = "01a18ba9-fdbb-7ec7-93b4-bb61edf302aa.webp", sha256 = "aebfd0a40066911a9717cf5ef65804f772e76c1863cbf747d4e8cb306586f307", alt = "American chop suey on crisp noodles, topped with a fried egg" }
+image = { version = "aebfd0a40066", sizes = [400, 800], alt = "American chop suey on crisp noodles, topped with a fried egg" }
 cuisine = "indo-chinese"
 courses = ["mains"]
 moods = ["sweet-sour", "crispy"]
@@ -680,7 +680,7 @@ name = "Chicken Lollipop"
 serves = 4
 prep_minutes = 30
 cook_minutes = 25
-image = { file = "01a18ba9-fdbd-7cb8-a034-c8d022f8c3d9.webp", sha256 = "8c5b699e912365002073101f17d15f1d8fefb34839403eb935fb6c25473c98df", alt = "Seven deep red chicken lollipops on a plate" }
+image = { version = "8c5b699e9123", sizes = [400, 800], alt = "Seven deep red chicken lollipops on a plate" }
 cuisine = "indo-chinese"
 courses = ["snacks-starters"]
 moods = ["spicy", "crispy"]
@@ -712,7 +712,7 @@ name = "Hot and Sour Soup"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
-image = { file = "01a18ba9-fdbf-7184-9155-c47cc6706208.webp", sha256 = "206df66ee0aace4b097888da9d17036179f687fc451c9067881e1f554cdc83ae", alt = "Hot and sour soup topped with spring onions" }
+image = { version = "206df66ee0aa", sizes = [400, 800], alt = "Hot and sour soup topped with spring onions" }
 cuisine = "indo-chinese"
 courses = ["soups"]
 moods = ["spicy", "tangy"]
@@ -750,7 +750,7 @@ name = "Manchow Soup"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
-image = { file = "01a18ba9-fdc1-7b4e-ab76-379c6e5f963e.webp", sha256 = "0d4b8f88fc332e010c9d96d866dbdf3abd4a40c20528e91e4ad64ac2d681830d", alt = "Manchow soup topped with spring onion and crisp fried noodles" }
+image = { version = "0d4b8f88fc33", sizes = [400, 800], alt = "Manchow soup topped with spring onion and crisp fried noodles" }
 cuisine = "indo-chinese"
 courses = ["soups"]
 moods = ["spicy", "savoury", "crispy"]
@@ -791,7 +791,7 @@ name = "Sweetcorn Soup"
 serves = 4
 prep_minutes = 10
 cook_minutes = 20
-image = { file = "01a18ba9-fdc4-7a74-802c-e97f486d751a.webp", sha256 = "b261d1a1d30421e3f7dc88e51082f5bc7885511a3b0b93a2d0f376afd158c4e7", alt = "Sweetcorn soup with carrot, beans and spring onion" }
+image = { version = "b261d1a1d304", sizes = [400, 800], alt = "Sweetcorn soup with carrot, beans and spring onion" }
 cuisine = "indo-chinese"
 courses = ["soups"]
 moods = ["sweet", "comforting", "light"]
@@ -828,7 +828,7 @@ name = "Chilli Garlic Noodles"
 serves = 3
 prep_minutes = 10
 cook_minutes = 15
-image = { file = "01a18ba9-fdc6-7d5c-9f31-7a852bf6482c.webp", sha256 = "071cd7f26cb27ccdb0efb56a2573493f193331996a36a0748e5c5689eabfe045", alt = "Chilli garlic noodles with fried garlic and spring onion" }
+image = { version = "071cd7f26cb2", sizes = [400, 800], alt = "Chilli garlic noodles with fried garlic and spring onion" }
 cuisine = "indo-chinese"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
@@ -860,7 +860,7 @@ name = "Crispy Corn"
 serves = 4
 prep_minutes = 10
 cook_minutes = 15
-image = { file = "01a18ba9-fdc8-7466-afa0-8148214eb406.webp", sha256 = "7482cdc04488cbaa58e35bf36433615264060b3d766e2e855c05d77980c6969b", alt = "Crispy corn tossed with onion, pepper and green chilli" }
+image = { version = "7482cdc04488", sizes = [400, 800], alt = "Crispy corn tossed with onion, pepper and green chilli" }
 cuisine = "indo-chinese"
 courses = ["snacks-starters"]
 moods = ["crispy", "spicy"]
@@ -895,7 +895,7 @@ name = "Triple Schezwan Rice"
 serves = 3
 prep_minutes = 25
 cook_minutes = 30
-image = { file = "01a18ba9-fdca-7c7c-926d-f05ec4b04b3a.webp", sha256 = "27e30742367e7f8262f1383bc0ebc1a5e64f4afd997f150e75586f07beaecba3", alt = "Triple Schezwan rice with noodles, red gravy and a fried egg" }
+image = { version = "27e30742367e", sizes = [400, 800], alt = "Triple Schezwan rice with noodles, red gravy and a fried egg" }
 cuisine = "indo-chinese"
 courses = ["mains", "rice-breads"]
 moods = ["spicy", "savoury", "hearty"]

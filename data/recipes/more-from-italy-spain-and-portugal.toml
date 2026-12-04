@@ -309,7 +309,7 @@ name = "Pollo al Ajillo"
 serves = 4
 prep_minutes = 10
 cook_minutes = 40
-image = { file = "01a18c1a-e28f-71b2-a822-3142aee883aa.webp", sha256 = "31d85a4815187dea6283548ad8a6cc4b356bc8ee289e8087b73b1f4f19392818", alt = "Pollo al ajillo with whole garlic cloves, a bay leaf and parsley" }
+image = { version = "31d85a481518", sizes = [400, 800], alt = "Pollo al ajillo with whole garlic cloves, a bay leaf and parsley" }
 cuisine = "spanish-portuguese"
 courses = ["mains"]
 moods = ["savoury", "fresh-herby"]
@@ -406,7 +406,7 @@ name = "Pastel de Nata"
 serves = 12
 prep_minutes = 30
 cook_minutes = 25
-image = { file = "01a18c1a-e295-7c65-a793-e4566d8fd6bc.webp", sha256 = "f362ca4abba19ecea5bc44284a1e77121d27083b41fe54e9880dc11d8b5cf4a1", alt = "Three Portuguese custard tarts with blistered tops" }
+image = { version = "f362ca4abba1", sizes = [400, 800], alt = "Three Portuguese custard tarts with blistered tops" }
 cuisine = "spanish-portuguese"
 courses = ["desserts"]
 moods = ["sweet", "creamy", "crispy"]

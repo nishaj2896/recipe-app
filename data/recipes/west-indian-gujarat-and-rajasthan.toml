@@ -12,7 +12,7 @@ serves = 4
 prep_minutes = 15
 cook_minutes = 20
 plan_ahead = { wait_minutes = 780, note = "soak and ferment overnight" }
-image = { file = "01a18b5a-d309-7a45-94ad-a3bc8b578eae.webp", sha256 = "5c0e9878c7651ca45874a0789f494e8b30c3f4a7b63330fe8360c10411d0900d", alt = "Dhokla squares with mustard seeds, sesame seeds and coriander" }
+image = { version = "5c0e9878c765", sizes = [400, 800], alt = "Dhokla squares with mustard seeds, sesame seeds and coriander" }
 cuisine = "west-indian"
 courses = ["snacks-starters", "breakfast"]
 moods = ["light", "tangy"]
@@ -52,7 +52,7 @@ name = "Khaman"
 serves = 4
 prep_minutes = 10
 cook_minutes = 20
-image = { file = "01a18b5a-d30b-7253-9386-da2dbe57c1bf.webp", sha256 = "13cf870fe2c53f0218cd0152bc84c62cc28f576d6a0bae29cff418e9de6a9662", alt = "Khaman squares with mustard seeds, green chillies, coriander and coconut" }
+image = { version = "13cf870fe2c5", sizes = [400, 800], alt = "Khaman squares with mustard seeds, green chillies, coriander and coconut" }
 cuisine = "west-indian"
 courses = ["snacks-starters", "breakfast"]
 moods = ["light", "sweet-sour"]
@@ -94,7 +94,7 @@ name = "Khandvi"
 serves = 4
 prep_minutes = 10
 cook_minutes = 20
-image = { file = "01a18b5a-d30e-73db-bf94-a416b22a5d03.webp", sha256 = "fe573fdd357da1339bde149dafe4169f1dcf2985f8593385f0a84652956263b4", alt = "Khandvi rolls with a mustard seed tempering, grated coconut and curry leaves" }
+image = { version = "fe573fdd357d", sizes = [400, 800], alt = "Khandvi rolls with a mustard seed tempering, grated coconut and curry leaves" }
 cuisine = "west-indian"
 courses = ["snacks-starters"]
 moods = ["light", "savoury"]
@@ -133,7 +133,7 @@ serves = 6
 prep_minutes = 20
 cook_minutes = 50
 plan_ahead = { wait_minutes = 780, note = "soak and ferment overnight" }
-image = { file = "01a18b5a-d310-7929-af02-f0bb00d619e7.webp", sha256 = "7e050af4597297b4fb452c0b133f8d19f96faa95ffbc47a9f966c382161358a3", alt = "Four squares of baked handvo with sesame and mustard seeds" }
+image = { version = "7e050af45972", sizes = [400, 800], alt = "Four squares of baked handvo with sesame and mustard seeds" }
 cuisine = "west-indian"
 courses = ["snacks-starters"]
 moods = ["savoury", "crispy"]
@@ -177,7 +177,7 @@ name = "Thepla"
 serves = 4
 prep_minutes = 15
 cook_minutes = 25
-image = { file = "01a18b5a-d312-74eb-9175-6a54dc96f32c.webp", sha256 = "9e551c03e89137d372110fdbfaf28e21a0cc8283df62663de9f69997dcaf135c", alt = "A stack of thepla with sesame seeds" }
+image = { version = "9e551c03e891", sizes = [400, 800], alt = "A stack of thepla with sesame seeds" }
 cuisine = "west-indian"
 courses = ["breakfast", "rice-breads"]
 moods = ["savoury"]
@@ -280,7 +280,7 @@ name = "Muthia"
 serves = 4
 prep_minutes = 15
 cook_minutes = 30
-image = { file = "01a18b5a-d319-7a8c-8276-6b119c6fb0d7.webp", sha256 = "5c85a15240f5067bee53673310fb0d6a9b2ad308a801dda47ab5fb307734d8b3", alt = "Fried muthia slices with sesame seeds and curry leaves" }
+image = { version = "5c85a15240f5", sizes = [400, 800], alt = "Fried muthia slices with sesame seeds and curry leaves" }
 cuisine = "west-indian"
 courses = ["snacks-starters"]
 moods = ["savoury", "light"]
@@ -489,7 +489,7 @@ name = "Gujarati Kadhi"
 serves = 4
 prep_minutes = 5
 cook_minutes = 20
-image = { file = "01a18b5a-d324-72d0-9af6-abcbed788f48.webp", sha256 = "2fa15ec0a98f3125531f90641a66d8911f09ada3ad9407b4c944bfac7555f8f5", alt = "Gujarati kadhi with a tempering of whole spices and curry leaves" }
+image = { version = "2fa15ec0a98f", sizes = [400, 800], alt = "Gujarati kadhi with a tempering of whole spices and curry leaves" }
 cuisine = "west-indian"
 courses = ["mains"]
 moods = ["sweet", "tangy", "creamy"]
@@ -621,7 +621,7 @@ name = "Khichu"
 serves = 3
 prep_minutes = 5
 cook_minutes = 15
-image = { file = "01a18b5a-d32b-71be-800f-5b1668950293.webp", sha256 = "e1c975d9d8cebe87574990fcdb262c03b4613257631a4db974b32e91a3fdd474", alt = "Khichu, soft rice flour dough with sesame oil and chilli powder" }
+image = { version = "e1c975d9d8ce", sizes = [400, 800], alt = "Khichu, soft rice flour dough with sesame oil and chilli powder" }
 cuisine = "west-indian"
 courses = ["snacks-starters"]
 moods = ["savoury", "light"]
@@ -651,7 +651,7 @@ name = "Bajra Rotla"
 serves = 4
 prep_minutes = 10
 cook_minutes = 25
-image = { file = "01a18b5a-d32d-7abf-acf8-0c6a378df2fa.webp", sha256 = "15a749df23ac478dc6d3052159e2e16b1ca1e14ae777080c9b06e5bded1e7340", alt = "Two stacked bajra rotlas glossy with ghee" }
+image = { version = "15a749df23ac", sizes = [400, 800], alt = "Two stacked bajra rotlas glossy with ghee" }
 cuisine = "west-indian"
 courses = ["rice-breads"]
 moods = ["savoury", "hearty"]
@@ -679,7 +679,7 @@ name = "Lilva Kachori"
 serves = 6
 prep_minutes = 40
 cook_minutes = 30
-image = { file = "01a18b5a-d32f-79e3-a8e1-428093f3694d.webp", sha256 = "e1870e594c6abbdcec52d25c40d021070b71dc00df650ac3f9ec1ca7f0bf3f7d", alt = "Lilva kachori, one broken open to show the green pigeon pea filling" }
+image = { version = "e1870e594c6a", sizes = [400, 800], alt = "Lilva kachori, one broken open to show the green pigeon pea filling" }
 cuisine = "west-indian"
 courses = ["snacks-starters"]
 moods = ["crispy", "savoury"]
@@ -720,7 +720,7 @@ serves = 4
 prep_minutes = 10
 cook_minutes = 20
 plan_ahead = { wait_minutes = 240, note = "soak for 4 hours" }
-image = { file = "01a18b5a-d331-77b9-9634-59f424560b1f.webp", sha256 = "9aca81f7ec14b820b8534c01c4fca6935b17ea8daa54ba71b92e6786be83875b", alt = "Sev khamani topped with sev, pomegranate, coconut and coriander" }
+image = { version = "9aca81f7ec14", sizes = [400, 800], alt = "Sev khamani topped with sev, pomegranate, coconut and coriander" }
 cuisine = "west-indian"
 courses = ["snacks-starters"]
 moods = ["sweet-sour", "savoury"]
@@ -758,7 +758,7 @@ name = "Basundi"
 serves = 6
 prep_minutes = 5
 cook_minutes = 75
-image = { file = "01a18b5a-d334-7005-83e2-f16bb22dae58.webp", sha256 = "d5bda656fdb91387fab9b93bd8d74c0642ab6cd038db9d7a14904a785d68da77", alt = "Basundi with almonds, pistachios and a few saffron strands" }
+image = { version = "d5bda656fdb9", sizes = [400, 800], alt = "Basundi with almonds, pistachios and a few saffron strands" }
 cuisine = "west-indian"
 courses = ["desserts"]
 moods = ["sweet", "creamy"]
@@ -788,7 +788,7 @@ serves = 12
 prep_minutes = 15
 cook_minutes = 30
 plan_ahead = { wait_minutes = 120, note = "let it set for 2 hours" }
-image = { file = "01a18b5a-d336-7ed8-bf32-09ca1c59aefb.webp", sha256 = "66306514488fd3b74b925ca01fbaaa0007ad951b7f2e5e5bd5214c84dd63217b", alt = "Squares of mohanthal topped with almonds and pistachios" }
+image = { version = "66306514488f", sizes = [400, 800], alt = "Squares of mohanthal topped with almonds and pistachios" }
 cuisine = "west-indian"
 courses = ["desserts"]
 moods = ["sweet"]
@@ -821,7 +821,7 @@ name = "Aamras"
 serves = 4
 prep_minutes = 15
 cook_minutes = 0
-image = { file = "01a18b5a-d338-7787-a9b6-5894c2da6db3.webp", sha256 = "20091648795bb80dffedaa9a06a049d5418953c4e184f09555bd2beb649d8f93", alt = "Aamras, smooth orange mango pulp in a dark bowl" }
+image = { version = "20091648795b", sizes = [400, 800], alt = "Aamras, smooth orange mango pulp in a dark bowl" }
 cuisine = "west-indian"
 courses = ["desserts"]
 moods = ["sweet"]
@@ -849,7 +849,7 @@ name = "Dal Baati Churma"
 serves = 4
 prep_minutes = 40
 cook_minutes = 60
-image = { file = "01a18b5a-d33a-7189-9626-3d0cccf33709.webp", sha256 = "4713b07bbc1c8df11af1942b23b9e3b39055ebb77b39ea237ec272fca2ee2390", alt = "Dal baati churma with baati, dal and sweet churma" }
+image = { version = "4713b07bbc1c", sizes = [400, 800], alt = "Dal baati churma with baati, dal and sweet churma" }
 cuisine = "west-indian"
 courses = ["mains"]
 moods = ["savoury", "hearty", "comforting"]
@@ -898,7 +898,7 @@ name = "Gatte ki Sabzi"
 serves = 4
 prep_minutes = 20
 cook_minutes = 35
-image = { file = "01a18b5a-d33d-7fa0-8fc0-a3761af37506.webp", sha256 = "a1df6ee580c7851b84e40f59b777cafe255bfa1fd1ab3349b38620e0e6715677", alt = "Gatte ki sabzi, gram flour dumplings in a curd gravy" }
+image = { version = "a1df6ee580c7", sizes = [400, 800], alt = "Gatte ki sabzi, gram flour dumplings in a curd gravy" }
 cuisine = "west-indian"
 courses = ["mains"]
 moods = ["tangy", "spicy"]
@@ -939,7 +939,7 @@ serves = 4
 prep_minutes = 15
 cook_minutes = 25
 plan_ahead = { wait_minutes = 480, note = "soak overnight" }
-image = { file = "01a18b5a-d33f-7442-990c-2210c905c9ea.webp", sha256 = "2b4edd1a07a710a862ea9f876dab55c5bd8f0ab034806af88b85d06c5cbcf971", alt = "Ker sangri with raisins and dried red chillies" }
+image = { version = "2b4edd1a07a7", sizes = [400, 800], alt = "Ker sangri with raisins and dried red chillies" }
 cuisine = "west-indian"
 courses = ["sides"]
 moods = ["tangy", "spicy"]
@@ -977,7 +977,7 @@ name = "Papad ki Sabzi"
 serves = 4
 prep_minutes = 5
 cook_minutes = 15
-image = { file = "01a18b5a-d341-7472-a13b-3f105ba46983.webp", sha256 = "b6c0933b70fa4a480b5d819a4f6992aacb8e2470956eee04625ed9a7630f0d05", alt = "Papad ki sabzi, broken papad in an orange curd gravy with coriander" }
+image = { version = "b6c0933b70fa", sizes = [400, 800], alt = "Papad ki sabzi, broken papad in an orange curd gravy with coriander" }
 cuisine = "west-indian"
 courses = ["sides"]
 moods = ["tangy", "spicy"]
@@ -1012,7 +1012,7 @@ name = "Bajre ki Roti"
 serves = 4
 prep_minutes = 10
 cook_minutes = 25
-image = { file = "01a18b5a-d343-7c1d-a464-f1e946eea2e3.webp", sha256 = "2f185e981b6ed311bdcba1e52da7eddcb148b6271a0bf534d1c0973c1ad1ddb6", alt = "Bajre ki roti glossy with ghee, with crumbled jaggery beside it" }
+image = { version = "2f185e981b6e", sizes = [400, 800], alt = "Bajre ki roti glossy with ghee, with crumbled jaggery beside it" }
 cuisine = "west-indian"
 courses = ["rice-breads"]
 moods = ["savoury"]
@@ -1040,7 +1040,7 @@ name = "Pyaaz Kachori"
 serves = 6
 prep_minutes = 40
 cook_minutes = 30
-image = { file = "01a18b5a-d346-7a42-99b1-439ffb638573.webp", sha256 = "a7a271761b33a5c0af3cbc492a3c224add2f2a2b8659876a7d1b83d542303b1c", alt = "Three pyaaz kachoris, one broken open to show the onion filling" }
+image = { version = "a7a271761b33", sizes = [400, 800], alt = "Three pyaaz kachoris, one broken open to show the onion filling" }
 cuisine = "west-indian"
 courses = ["snacks-starters"]
 moods = ["crispy", "spicy"]
@@ -1083,7 +1083,7 @@ name = "Mirchi Vada"
 serves = 4
 prep_minutes = 25
 cook_minutes = 25
-image = { file = "01a18b6c-22eb-7724-bab0-860096ffe397.webp", sha256 = "b8f625e21b7947538e95daebdf13944d26f61119945bd1e8a66b0ff64922de7c", alt = "Mirchi vada, battered green chillies, one cut open to show the potato filling" }
+image = { version = "b8f625e21b79", sizes = [400, 800], alt = "Mirchi vada, battered green chillies, one cut open to show the potato filling" }
 cuisine = "west-indian"
 courses = ["snacks-starters"]
 moods = ["crispy", "spicy"]
@@ -1123,7 +1123,7 @@ name = "Rajasthani Kadhi"
 serves = 4
 prep_minutes = 5
 cook_minutes = 25
-image = { file = "01a18b6c-22ee-78fe-a0d5-b0792dc53b5e.webp", sha256 = "7ab53ba0ee0240cb1cc447d58105f55e0c04da2df8d243af7aa125ccfef4e210", alt = "Rajasthani kadhi dusted with red chilli and coriander" }
+image = { version = "7ab53ba0ee02", sizes = [400, 800], alt = "Rajasthani kadhi dusted with red chilli and coriander" }
 cuisine = "west-indian"
 courses = ["mains"]
 moods = ["tangy", "spicy"]
@@ -1159,7 +1159,7 @@ serves = 4
 prep_minutes = 15
 cook_minutes = 30
 plan_ahead = { wait_minutes = 480, note = "soak overnight" }
-image = { file = "01a18b6c-22f0-7e80-ab0f-a1d83b9f1ab4.webp", sha256 = "940335e2005e06ec7efef9bc4e47698d88e4d23a7976f835cf97476d068e572a", alt = "Panchkuta, a dark glossy mix of desert beans, berries and raisins" }
+image = { version = "940335e2005e", sizes = [400, 800], alt = "Panchkuta, a dark glossy mix of desert beans, berries and raisins" }
 cuisine = "west-indian"
 courses = ["sides"]
 moods = ["tangy", "spicy"]
@@ -1230,7 +1230,7 @@ name = "Malpua"
 serves = 6
 prep_minutes = 15
 cook_minutes = 30
-image = { file = "01a18b6c-22f5-7142-805d-728be34ed8bc.webp", sha256 = "858b0f193959c0cc0d2969f5720a90fbb366a936184b132aad51f9c72748bbf9", alt = "Three malpuas glistening with syrup, topped with pistachios" }
+image = { version = "858b0f193959", sizes = [400, 800], alt = "Three malpuas glistening with syrup, topped with pistachios" }
 cuisine = "north-indian"
 courses = ["desserts"]
 moods = ["sweet", "crispy"]
@@ -1262,7 +1262,7 @@ name = "Ghevar"
 serves = 8
 prep_minutes = 30
 cook_minutes = 45
-image = { file = "01a18b6c-22f7-7757-9b55-f7d984bd4268.webp", sha256 = "1624f04143ad5805eb5b7f6e2db736558eaeb9894c4b7b7cbf608c758cc309cb", alt = "Ghevar topped with khoa, almonds and pistachios" }
+image = { version = "1624f04143ad", sizes = [400, 800], alt = "Ghevar topped with khoa, almonds and pistachios" }
 cuisine = "west-indian"
 courses = ["desserts"]
 moods = ["sweet", "crispy"]
@@ -1295,7 +1295,7 @@ name = "Masala Chaas"
 serves = 4
 prep_minutes = 10
 cook_minutes = 0
-image = { file = "01a18b6c-22f9-7a57-91ea-b67fd75e931c.webp", sha256 = "ac722f9db605e3c89ac5c33aafe1d68547e0c079b6bfdeb35d93a618375077c4", alt = "A tall glass of masala chaas with roasted cumin on top" }
+image = { version = "ac722f9db605", sizes = [400, 800], alt = "A tall glass of masala chaas with roasted cumin on top" }
 cuisine = "west-indian"
 courses = ["drinks"]
 moods = ["tangy", "fresh-herby", "light"]

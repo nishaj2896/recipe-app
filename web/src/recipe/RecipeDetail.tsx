@@ -167,6 +167,7 @@ export function RecipeDetail({
             {...detail.image}
             recipeId={detail.id}
             className={styles.photo}
+            displayWidth={360}
             artSize={220}
           />
         ) : (
@@ -434,6 +435,7 @@ function PairLink({ pair }: { pair: PairCard }) {
           alt=""
           recipeId={pair.id}
           className={styles.pairPhoto}
+          displayWidth={118}
           artSize={96}
         />
       ) : (

@@ -2,6 +2,7 @@
 
 from collections.abc import Sequence
 
+from recipe_app.api.photos import PhotoLinks
 from recipe_app.api.schemas import (
     AllergenSource,
     CardNutrition,
@@ -17,7 +18,6 @@ from recipe_app.api.schemas import (
     PlanAhead,
     RecipeCard,
     RecipeDetail,
-    RecipeImage,
     RecipeIngredient,
     RecipeSummaries,
     SearchResponse,
@@ -29,16 +29,16 @@ from recipe_app.api.schemas import (
 from recipe_app.domain.catalog import Ingredient, IngredientCatalog
 from recipe_app.domain.content import RecipeWithContent
 from recipe_app.domain.matching import AllStaplesMatch, ScoredMatch
-from recipe_app.domain.recipe import Image, Recipe
+from recipe_app.domain.recipe import Recipe
 from recipe_app.domain.recipe_search import Found
 from recipe_app.services.catalog import listed_ingredients, staple_groups
 from recipe_app.services.search import SearchResult
 
 
-def search_response(result: SearchResult) -> SearchResponse:
+def search_response(result: SearchResult, photos: PhotoLinks) -> SearchResponse:
     return SearchResponse(
-        results=[_scored_card(m) for m in result.deck.scored]
-        + [_all_staples_card(m) for m in result.deck.all_staples],
+        results=[_scored_card(m, photos) for m in result.deck.scored]
+        + [_all_staples_card(m, photos) for m in result.deck.all_staples],
         next_cursor=result.next_cursor,
         ignored_ingredients=[
             IgnoredIngredient(
@@ -49,12 +49,7 @@ def search_response(result: SearchResult) -> SearchResponse:
     )
 
 
-# Photos are served by the web app (ADR-0008 rule 6).
-DISHES_PATH = "/dishes"
-IMAGE_VERSION_LENGTH = 12
-
-
-def recipe_detail(detail: RecipeWithContent) -> RecipeDetail:
+def recipe_detail(detail: RecipeWithContent, photos: PhotoLinks) -> RecipeDetail:
     recipe, content = detail.recipe, detail.content
     amounts = content.amounts if content else (None,) * len(recipe.ingredients)
     return RecipeDetail(
@@ -76,7 +71,7 @@ def recipe_detail(detail: RecipeWithContent) -> RecipeDetail:
             for item, amount in zip(recipe.ingredients, amounts, strict=True)
         ],
         steps=list(content.steps) if content else [],
-        image=_image(content.image if content else None),
+        image=photos.image(recipe.id, content.image if content else None),
         cuisine=recipe.tags.cuisine,
         courses=list(recipe.tags.courses),
         moods=list(recipe.tags.moods),
@@ -90,12 +85,12 @@ def recipe_detail(detail: RecipeWithContent) -> RecipeDetail:
             )
             for allergen in recipe.allergens
         ],
-        pairs_with=[_pair(pair) for pair in detail.pairs],
+        pairs_with=[_pair(pair, photos) for pair in detail.pairs],
         nutrition=_nutrition(recipe),
     )
 
 
-def found_recipes(found: Found) -> FoundRecipes:
+def found_recipes(found: Found, photos: PhotoLinks) -> FoundRecipes:
     return FoundRecipes(
         results=[
             FoundRecipe(
@@ -105,7 +100,7 @@ def found_recipes(found: Found) -> FoundRecipes:
                 total_minutes=recipe.total_minutes,
                 diet=recipe.diet,
                 jain=recipe.jain,
-                image=_image(recipe.image),
+                image=photos.image(recipe.id, recipe.image),
                 allergens=list(recipe.allergens),
                 ingredient_ids=[item.id for item in recipe.ingredients],
                 nutrition=_card_nutrition(recipe),
@@ -116,11 +111,11 @@ def found_recipes(found: Found) -> FoundRecipes:
     )
 
 
-def recipe_summaries(recipes: Sequence[Recipe]) -> RecipeSummaries:
-    return RecipeSummaries(results=[_pair(recipe) for recipe in recipes])
+def recipe_summaries(recipes: Sequence[Recipe], photos: PhotoLinks) -> RecipeSummaries:
+    return RecipeSummaries(results=[_pair(recipe, photos) for recipe in recipes])
 
 
-def _pair(recipe: Recipe) -> PairCard:
+def _pair(recipe: Recipe, photos: PhotoLinks) -> PairCard:
     return PairCard(
         id=recipe.id,
         name=recipe.name,
@@ -130,17 +125,8 @@ def _pair(recipe: Recipe) -> PairCard:
         jain=recipe.jain,
         allergens=list(recipe.allergens),
         ingredient_ids=[item.id for item in recipe.ingredients],
-        image=_image(recipe.image),
+        image=photos.image(recipe.id, recipe.image),
         plan_ahead=_plan_ahead(recipe),
-    )
-
-
-def _image(image: Image | None) -> RecipeImage | None:
-    if image is None:
-        return None
-    return RecipeImage(
-        url=f"{DISHES_PATH}/{image.file}?v={image.sha256[:IMAGE_VERSION_LENGTH]}",
-        alt=image.alt,
     )
 
 
@@ -182,10 +168,11 @@ def staples_response(catalog: IngredientCatalog) -> StaplesResponse:
     )
 
 
-def _scored_card(match: ScoredMatch) -> RecipeCard:
+def _scored_card(match: ScoredMatch, photos: PhotoLinks) -> RecipeCard:
     return _card(
         match.recipe,
         Tier.SCORED,
+        photos,
         # The only division by 10 for the percentage (ADR-0003 rule 8).
         match_percentage=match.match_tenths / 10,
         matched=match.matched,
@@ -195,10 +182,11 @@ def _scored_card(match: ScoredMatch) -> RecipeCard:
     )
 
 
-def _all_staples_card(match: AllStaplesMatch) -> RecipeCard:
+def _all_staples_card(match: AllStaplesMatch, photos: PhotoLinks) -> RecipeCard:
     return _card(
         match.recipe,
         Tier.ALL_STAPLES,
+        photos,
         match_percentage=None,
         matched=(),
         missing=(),
@@ -210,6 +198,7 @@ def _all_staples_card(match: AllStaplesMatch) -> RecipeCard:
 def _card(
     recipe: Recipe,
     tier: Tier,
+    photos: PhotoLinks,
     *,
     match_percentage: float | None,
     matched: tuple[Ingredient, ...],
@@ -230,7 +219,7 @@ def _card(
         total_minutes=recipe.total_minutes,
         diet=recipe.diet,
         plan_ahead=_plan_ahead(recipe),
-        image=_image(recipe.image),
+        image=photos.image(recipe.id, recipe.image),
         cuisine=recipe.tags.cuisine,
         courses=list(recipe.tags.courses),
         moods=list(recipe.tags.moods),

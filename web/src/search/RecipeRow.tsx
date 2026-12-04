@@ -48,6 +48,7 @@ export function RecipeRow({
           alt=""
           recipeId={recipe.id}
           className={styles.photo}
+          displayWidth={52}
           artSize={52}
         />
       ) : (

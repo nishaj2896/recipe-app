@@ -11,7 +11,7 @@ name = "Kozhi Varutha Curry"
 serves = 4
 prep_minutes = 15
 cook_minutes = 45
-image = { file = "01a18bb1-05ba-7a1d-a500-a643e4a781db.webp", sha256 = "eef4056dba1e3d809ccff705ca8d22254e1514c591adc205b76f6f1f5d9d65a2", alt = "Kozhi varutha curry in a dark roasted coconut gravy" }
+image = { version = "eef4056dba1e", sizes = [400, 800], alt = "Kozhi varutha curry in a dark roasted coconut gravy" }
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury", "hearty"]
@@ -50,7 +50,7 @@ name = "Kerala Beef Fry"
 serves = 4
 prep_minutes = 15
 cook_minutes = 85
-image = { file = "01a18bb1-05bc-726c-a26b-6de1ffd7076c.webp", sha256 = "e91c542fc35c314bfb34717bb82dc9c58e8da8e7dc1c73dbae3ee4dc52f42f78", alt = "Kerala beef fry with shallots, coconut slivers and curry leaves" }
+image = { version = "e91c542fc35c", sizes = [400, 800], alt = "Kerala beef fry with shallots, coconut slivers and curry leaves" }
 cuisine = "south-indian"
 courses = ["mains", "snacks-starters"]
 moods = ["spicy", "savoury"]
@@ -90,7 +90,7 @@ name = "Kerala Prawn Curry"
 serves = 4
 prep_minutes = 15
 cook_minutes = 25
-image = { file = "01a18bb1-05be-7f65-8d7e-59ff79c0d94f.webp", sha256 = "83c116026c16ea577bea848ec467b79196a6494311efc8321d3eab55292bb5ae", alt = "Kerala prawn curry in a coconut milk gravy with green chillies and curry leaves" }
+image = { version = "83c116026c16", sizes = [400, 800], alt = "Kerala prawn curry in a coconut milk gravy with green chillies and curry leaves" }
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "tangy", "creamy"]
@@ -131,7 +131,7 @@ name = "Kappa Puzhukku"
 serves = 4
 prep_minutes = 20
 cook_minutes = 35
-image = { file = "01a18bb1-05c1-7a32-9511-2d06fe5eb8aa.webp", sha256 = "5db72c13fb5f3cb6debbcc5c9e1e5074053e1c44784c0058d055e79f222d72af", alt = "Kappa puzhukku, mashed cassava with coconut, chillies and curry leaves" }
+image = { version = "5db72c13fb5f", sizes = [400, 800], alt = "Kappa puzhukku, mashed cassava with coconut, chillies and curry leaves" }
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["savoury", "comforting"]
@@ -167,7 +167,7 @@ name = "Kerala Vegetable Stew"
 serves = 4
 prep_minutes = 15
 cook_minutes = 25
-image = { file = "01a18bb1-05c3-79ba-b92b-2119c286d751.webp", sha256 = "631892c3219fb6799198261b491e4d1c36068577991bf798cbbdadeb1e09e4c9", alt = "Kerala vegetable stew in coconut milk with whole spices and curry leaves" }
+image = { version = "631892c3219f", sizes = [400, 800], alt = "Kerala vegetable stew in coconut milk with whole spices and curry leaves" }
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["creamy", "light"]
@@ -209,7 +209,7 @@ serves = 4
 prep_minutes = 15
 cook_minutes = 70
 plan_ahead = { wait_minutes = 480, note = "soak overnight" }
-image = { file = "01a18bb1-05c5-7f08-9a8a-78805b0d5863.webp", sha256 = "2e8fcd090012297171063268a1a48d5c7663c200190d2baa6405e7d754241cb4", alt = "Kadala curry, black chickpeas in a coconut gravy with fried shallots and curry leaves" }
+image = { version = "2e8fcd090012", sizes = [400, 800], alt = "Kadala curry, black chickpeas in a coconut gravy with fried shallots and curry leaves" }
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury", "hearty"]
@@ -249,7 +249,7 @@ name = "Kerala Parippu Curry"
 serves = 4
 prep_minutes = 10
 cook_minutes = 30
-image = { file = "01a18bb3-793b-75c4-8d52-015913570d99.webp", sha256 = "e6652765a45f534736501ca897745db8747b08c17457fc84e3807db25cccde04", alt = "Kerala parippu curry with fried shallots, chillies and curry leaves" }
+image = { version = "e6652765a45f", sizes = [400, 800], alt = "Kerala parippu curry with fried shallots, chillies and curry leaves" }
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["creamy", "comforting", "light"]
@@ -284,7 +284,7 @@ name = "Pulissery"
 serves = 4
 prep_minutes = 10
 cook_minutes = 20
-image = { file = "01a18bb3-793e-7973-9268-9a1926287bf2.webp", sha256 = "53ae2cca888fa28c22fc08f1c81902b831145bf63f68d7cb67e298296798d38f", alt = "Pulissery, ash gourd in a yellow curd curry with a tempering" }
+image = { version = "53ae2cca888f", sizes = [400, 800], alt = "Pulissery, ash gourd in a yellow curd curry with a tempering" }
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["tangy", "creamy"]
@@ -322,7 +322,7 @@ name = "Mambazha Pulissery"
 serves = 4
 prep_minutes = 10
 cook_minutes = 20
-image = { file = "01a18bb3-7940-7ff5-9eac-98f33926f854.webp", sha256 = "b3500809fd9f3019ffbe2accd066bd19f4d393ac4a353f8376a0760ebccc44d2", alt = "Mambazha pulissery, small mangoes in a yellow curd and coconut curry" }
+image = { version = "b3500809fd9f", sizes = [400, 800], alt = "Mambazha pulissery, small mangoes in a yellow curd and coconut curry" }
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["sweet-sour", "creamy"]
@@ -360,7 +360,7 @@ name = "Ulli Theeyal"
 serves = 4
 prep_minutes = 15
 cook_minutes = 35
-image = { file = "01a18bb3-7942-70c6-8df8-49a3881de224.webp", sha256 = "bf142dafdb20fe01d5ecb27271a22c173050953c63ed745719e0f587a4788e6d", alt = "Ulli theeyal, shallots in a dark roasted coconut gravy" }
+image = { version = "bf142dafdb20", sizes = [400, 800], alt = "Ulli theeyal, shallots in a dark roasted coconut gravy" }
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["tangy", "spicy"]
@@ -397,7 +397,7 @@ name = "Beans Mezhukkupuratti"
 serves = 4
 prep_minutes = 10
 cook_minutes = 15
-image = { file = "01a18bb3-7944-7d4c-9de4-2e51067a846f.webp", sha256 = "a445aea16700a2cd488f49709266029bca2c91065b372e727e1482427c20020c", alt = "Beans mezhukkupuratti with shallots and curry leaves" }
+image = { version = "a445aea16700", sizes = [400, 800], alt = "Beans mezhukkupuratti with shallots and curry leaves" }
 cuisine = "south-indian"
 courses = ["sides"]
 moods = ["savoury", "light"]
@@ -428,7 +428,7 @@ name = "Cabbage Poriyal"
 serves = 4
 prep_minutes = 10
 cook_minutes = 12
-image = { file = "01a18bb3-7947-78e6-9c83-9d7a21edd445.webp", sha256 = "7bcd58a8b54c7342e030c3e682daa8a909dc2f070f71ded56b402914f596672f", alt = "Cabbage poriyal with coconut, curry leaves and a dried red chilli" }
+image = { version = "7bcd58a8b54c", sizes = [400, 800], alt = "Cabbage poriyal with coconut, curry leaves and a dried red chilli" }
 cuisine = "south-indian"
 courses = ["sides"]
 moods = ["light", "savoury"]
@@ -460,7 +460,7 @@ name = "Keerai Masiyal"
 serves = 4
 prep_minutes = 10
 cook_minutes = 15
-image = { file = "01a18bb3-7949-7c9d-8955-209ea24d904d.webp", sha256 = "9e94486239e44a970f2df8bc54d1cd127a0843b723af13b3dc19eaee9df6f033", alt = "Keerai masiyal, mashed amaranth leaves with a tempering on top" }
+image = { version = "9e94486239e4", sizes = [400, 800], alt = "Keerai masiyal, mashed amaranth leaves with a tempering on top" }
 cuisine = "south-indian"
 courses = ["sides"]
 moods = ["light", "fresh-herby"]
@@ -493,7 +493,7 @@ name = "Keerai Kootu"
 serves = 4
 prep_minutes = 10
 cook_minutes = 30
-image = { file = "01a18bb3-794b-7383-92b7-f7ab5bda72f3.webp", sha256 = "4f5f13a7f1bfa401a1e3b1b8297844481d7533464bc7be46013af97d987ef062", alt = "Keerai kootu, greens and dal with a tempering on top" }
+image = { version = "4f5f13a7f1bf", sizes = [400, 800], alt = "Keerai kootu, greens and dal with a tempering on top" }
 cuisine = "south-indian"
 courses = ["sides"]
 moods = ["comforting", "light"]
@@ -529,7 +529,7 @@ serves = 4
 prep_minutes = 10
 cook_minutes = 50
 plan_ahead = { wait_minutes = 480, note = "soak overnight" }
-image = { file = "01a18bb3-794d-76e7-950d-bbc8eae7d228.webp", sha256 = "cb69a2f23cd488845d9d25cf6f5eaae8ae5de5bbd4f828a1e9894c7479291b81", alt = "Chickpea sundal with coconut, curry leaves and chillies" }
+image = { version = "cb69a2f23cd4", sizes = [400, 800], alt = "Chickpea sundal with coconut, curry leaves and chillies" }
 cuisine = "south-indian"
 courses = ["snacks-starters"]
 moods = ["savoury", "light"]
@@ -635,7 +635,7 @@ name = "Dondakaya Fry"
 serves = 4
 prep_minutes = 10
 cook_minutes = 25
-image = { file = "01a18bb3-7954-763c-a83a-726c712c5422.webp", sha256 = "87bb81796c96c639e9e6020f11cccf56b169573768d885f2fab0e04ebf2638c1", alt = "Dondakaya fry, ivy gourd with peanut powder and curry leaves" }
+image = { version = "87bb81796c96", sizes = [400, 800], alt = "Dondakaya fry, ivy gourd with peanut powder and curry leaves" }
 cuisine = "south-indian"
 courses = ["sides"]
 moods = ["crispy", "spicy"]
@@ -668,7 +668,7 @@ name = "Bendakaya Fry"
 serves = 4
 prep_minutes = 10
 cook_minutes = 20
-image = { file = "01a18bb3-7956-7430-9253-1e115ae45157.webp", sha256 = "04de1af786fb6cbffed2fcb4645e71ccb716442794f284adf8f36ccf950ab0d6", alt = "Bendakaya fry, spiced okra with onion and curry leaves" }
+image = { version = "04de1af786fb", sizes = [400, 800], alt = "Bendakaya fry, spiced okra with onion and curry leaves" }
 cuisine = "south-indian"
 courses = ["sides"]
 moods = ["crispy", "spicy"]
@@ -700,7 +700,7 @@ name = "Andhra Aloo Fry"
 serves = 4
 prep_minutes = 10
 cook_minutes = 25
-image = { file = "01a18bb3-7959-75a1-a207-927b44d38346.webp", sha256 = "db020dad8f621146014e94817698a54f9fb4f537f06cd63c43bd12ad9fd5d1a4", alt = "Andhra aloo fry, red-spiced potato cubes with curry leaves and dal" }
+image = { version = "db020dad8f62", sizes = [400, 800], alt = "Andhra aloo fry, red-spiced potato cubes with curry leaves and dal" }
 cuisine = "south-indian"
 courses = ["sides"]
 moods = ["spicy", "crispy"]
@@ -735,7 +735,7 @@ name = "Natu Kodi Pulusu"
 serves = 4
 prep_minutes = 15
 cook_minutes = 60
-image = { file = "01a18bb3-795b-7a85-a6f2-5b5f40cf60c8.webp", sha256 = "7a9773ab41355ff717ffc4100f6c92c0a39793f4dc17bd5134debc33bd8a2ac2", alt = "Natu kodi pulusu, chicken in a tangy orange-red gravy with curry leaves" }
+image = { version = "7a9773ab4135", sizes = [400, 800], alt = "Natu kodi pulusu, chicken in a tangy orange-red gravy with curry leaves" }
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "tangy", "hearty"]
@@ -774,7 +774,7 @@ name = "Royyala Iguru"
 serves = 4
 prep_minutes = 15
 cook_minutes = 25
-image = { file = "01a18bb3-795d-7233-8840-ae154cfab9a6.webp", sha256 = "d73c17d8fb83cf5961b0588bdf92e8d03055c6cf62ef5813d46abbced0f4d9f9", alt = "Royyala iguru, prawns in a dry red masala with coriander" }
+image = { version = "d73c17d8fb83", sizes = [400, 800], alt = "Royyala iguru, prawns in a dry red masala with coriander" }
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
@@ -809,7 +809,7 @@ name = "Chepala Pulusu"
 serves = 4
 prep_minutes = 15
 cook_minutes = 30
-image = { file = "01a18bb3-795f-7852-a32c-d6a15adbcf7a.webp", sha256 = "02f678a88056c3a061aced62c50bc03c90707d5ab39751615b5357a415b4457f", alt = "Chepala pulusu, fish in a dark tamarind gravy with curry leaves" }
+image = { version = "02f678a88056", sizes = [400, 800], alt = "Chepala pulusu, fish in a dark tamarind gravy with curry leaves" }
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["tangy", "spicy"]
@@ -850,7 +850,7 @@ name = "Kodi Vepudu"
 serves = 4
 prep_minutes = 15
 cook_minutes = 35
-image = { file = "01a18bb3-7962-7cd3-a04e-4d407a7b4c41.webp", sha256 = "1c5d0c629ed78dc657215c3c9973f5fea4b19afa397dea387e0864d2390d83e7", alt = "Kodi vepudu, dry roasted chicken with cashews and curry leaves" }
+image = { version = "1c5d0c629ed7", sizes = [400, 800], alt = "Kodi vepudu, dry roasted chicken with cashews and curry leaves" }
 cuisine = "south-indian"
 courses = ["mains", "snacks-starters"]
 moods = ["spicy", "crispy"]
@@ -888,7 +888,7 @@ name = "Mutton Pepper Fry"
 serves = 4
 prep_minutes = 15
 cook_minutes = 85
-image = { file = "01a18bb3-7964-711c-893d-195e91176c93.webp", sha256 = "2f06f8ea47b6daebbdac2245319ad7fc70abe064769958be7cf6bb2260a0c8a1", alt = "Mutton pepper fry with curry leaves" }
+image = { version = "2f06f8ea47b6", sizes = [400, 800], alt = "Mutton pepper fry with curry leaves" }
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury", "hearty"]
@@ -923,7 +923,7 @@ name = "Chicken Chukka"
 serves = 4
 prep_minutes = 15
 cook_minutes = 35
-image = { file = "01a18bb3-7966-79f8-9538-81de32bfa3bd.webp", sha256 = "55d3d3a74866547d2b81166e2ee50c955c266725d27794e948fcffbf7e1e9fd8", alt = "Chicken chukka, dry roasted chicken with shallots and curry leaves" }
+image = { version = "55d3d3a74866", sizes = [400, 800], alt = "Chicken chukka, dry roasted chicken with shallots and curry leaves" }
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
@@ -960,7 +960,7 @@ serves = 4
 prep_minutes = 30
 cook_minutes = 50
 plan_ahead = { wait_minutes = 780, note = "soak and ferment overnight" }
-image = { file = "01a18bb3-7968-79db-bca2-93f0ee1bac8f.webp", sha256 = "46c8e09c15ef2bf5086bd5fe3c96656ef2abe5c8499e1cdeb200765ba0efc273", alt = "Mysore masala dosa folded over a potato filling with a red chutney layer" }
+image = { version = "46c8e09c15ef", sizes = [400, 800], alt = "Mysore masala dosa folded over a potato filling with a red chutney layer" }
 cuisine = "south-indian"
 courses = ["breakfast"]
 moods = ["spicy", "crispy"]
@@ -1002,7 +1002,7 @@ serves = 4
 prep_minutes = 15
 cook_minutes = 40
 plan_ahead = { wait_minutes = 780, note = "soak and ferment overnight" }
-image = { file = "01a18bb3-796b-752d-9ae0-8c28725c5a12.webp", sha256 = "b46fd16f45209283f65ab876fe1d3404b987b312524ee7f18ed776f0c46d9e46", alt = "Benne dosa glistening with butter, folded in half" }
+image = { version = "b46fd16f4520", sizes = [400, 800], alt = "Benne dosa glistening with butter, folded in half" }
 cuisine = "south-indian"
 courses = ["breakfast"]
 moods = ["crispy", "savoury"]
@@ -1035,7 +1035,7 @@ serves = 4
 prep_minutes = 15
 cook_minutes = 40
 plan_ahead = { wait_minutes = 780, note = "soak and ferment overnight" }
-image = { file = "01a18bb3-796d-7732-9e69-86d64a1571ee.webp", sha256 = "04692c9215a896502d3f0134bc67ab0a75d987cc21276217165a3e09d52ca709", alt = "Ghee roast dosa rolled up on a plate" }
+image = { version = "04692c9215a8", sizes = [400, 800], alt = "Ghee roast dosa rolled up on a plate" }
 cuisine = "south-indian"
 courses = ["breakfast"]
 moods = ["crispy"]
@@ -1063,7 +1063,7 @@ serves = 4
 prep_minutes = 15
 cook_minutes = 40
 plan_ahead = { wait_minutes = 780, note = "soak and ferment overnight" }
-image = { file = "01a18bb3-796f-7dc7-a3c7-064702929c17.webp", sha256 = "5e2fb4d81b53de786454f6f872be632099666512276fae4e768752c27fc8d121", alt = "Long rolled paper dosa" }
+image = { version = "5e2fb4d81b53", sizes = [400, 800], alt = "Long rolled paper dosa" }
 cuisine = "south-indian"
 courses = ["breakfast"]
 moods = ["crispy", "light"]
@@ -1092,7 +1092,7 @@ serves = 4
 prep_minutes = 15
 cook_minutes = 15
 plan_ahead = { wait_minutes = 780, note = "soak and ferment overnight" }
-image = { file = "01a18bb3-7971-73de-9842-b0031efeb536.webp", sha256 = "ffda43c7e740dd438f5f8a318a3170cb96f9e44fee0a44708f98fc3b09b73f69", alt = "Four ragi idlis on a plate" }
+image = { version = "ffda43c7e740", sizes = [400, 800], alt = "Four ragi idlis on a plate" }
 cuisine = "south-indian"
 courses = ["breakfast"]
 moods = ["light"]
@@ -1156,7 +1156,7 @@ serves = 4
 prep_minutes = 20
 cook_minutes = 25
 plan_ahead = { wait_minutes = 240, note = "soak for 4 hours" }
-image = { file = "01a18bb3-7976-781f-a1d7-e11aae04a6bb.webp", sha256 = "f071f4a6b6484f3e2a5c1ed6979b938d95873912f0c027de66af6fd6ce87774b", alt = "Thayir vadai in curd with a tempering and coriander" }
+image = { version = "f071f4a6b648", sizes = [400, 800], alt = "Thayir vadai in curd with a tempering and coriander" }
 cuisine = "south-indian"
 courses = ["snacks-starters"]
 moods = ["creamy", "tangy"]
@@ -1288,7 +1288,7 @@ name = "Elaneer Payasam"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
-image = { file = "01a18bb3-797f-7fc7-aa75-207f7a5d34db.webp", sha256 = "9f9a57527ebb5a3229f88e2c2a5c8436c0a5508c7c465d7260ed62773edf4282", alt = "Tender coconut payasam with coconut strips and fried cashews" }
+image = { version = "9f9a57527ebb", sizes = [400, 800], alt = "Tender coconut payasam with coconut strips and fried cashews" }
 cuisine = "south-indian"
 courses = ["desserts"]
 moods = ["sweet", "creamy"]

@@ -150,6 +150,7 @@ export function CookbookScreen() {
                     alt=""
                     recipeId={id}
                     className={styles.photo}
+                    displayWidth={64}
                     artSize={64}
                   />
                 ) : (

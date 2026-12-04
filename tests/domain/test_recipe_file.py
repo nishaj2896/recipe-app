@@ -294,19 +294,49 @@ def test_staples_need_not_appear_in_steps() -> None:
     [
         pytest.param("photo.webp", "image must be a table", id="not-a-table"),
         pytest.param(
-            {"file": "other.webp", "sha256": "a" * 64, "alt": "Aloo matar"},
-            f"image file must be '{RECIPE_ID}.webp'",
-            id="wrong-file",
+            {"version": "0123456789AB", "sizes": [400, 800], "alt": "Aloo matar"},
+            "version must be 12 lowercase hex",
+            id="upper-version",
         ),
         pytest.param(
-            {"file": f"{RECIPE_ID}.webp", "sha256": "A" * 64, "alt": "Aloo matar"},
-            "sha256 must be 64 lowercase hex",
-            id="upper-hash",
+            {"version": "a" * 64, "sizes": [400, 800], "alt": "Aloo matar"},
+            "version must be 12 lowercase hex",
+            id="whole-hash",
         ),
         pytest.param(
-            {"file": f"{RECIPE_ID}.webp", "sha256": "a" * 64, "alt": " "},
+            {"version": "a" * 12, "sizes": [800], "alt": "Aloo matar"},
+            "include 400 and 800",
+            id="no-400",
+        ),
+        pytest.param(
+            {"version": "a" * 12, "sizes": [800, 400], "alt": "Aloo matar"},
+            "ascending",
+            id="out-of-order",
+        ),
+        pytest.param(
+            {"version": "a" * 12, "sizes": [400, 600, 800], "alt": "Aloo matar"},
+            "from 400, 800, 1200",
+            id="unknown-width",
+        ),
+        pytest.param(
+            {"version": "a" * 12, "sizes": [400, 400, 800], "alt": "Aloo matar"},
+            "ascending",
+            id="repeated-width",
+        ),
+        pytest.param(
+            {"version": "a" * 12, "sizes": [400, True, 800], "alt": "Aloo matar"},
+            "image sizes",
+            id="bool-width",
+        ),
+        pytest.param(
+            {"version": "a" * 12, "sizes": [400, 800], "alt": " "},
             "alt must be",
             id="blank-alt",
+        ),
+        pytest.param(
+            {"file": "x.webp", "version": "a" * 12, "sizes": [400, 800], "alt": "A"},
+            "unknown field 'file'",
+            id="old-file-field",
         ),
     ],
 )
@@ -317,15 +347,15 @@ def test_bad_image(image: object, expected: str) -> None:
 
 
 def test_image_is_kept() -> None:
-    image = {"file": f"{RECIPE_ID}.webp", "sha256": "a" * 64, "alt": "Aloo matar"}
+    image = {"version": "a" * 12, "sizes": [400, 800, 1200], "alt": "Aloo matar"}
     book = parse_recipe_book([("a.toml", recipe_table(image=image).encode())], CATALOG)
 
     found = book.content[book.recipes[0].id].image
 
     assert found is not None
-    assert (found.file, found.sha256, found.alt) == (
-        image["file"],
-        "a" * 64,
+    assert (found.version, found.sizes, found.alt) == (
+        "a" * 12,
+        (400, 800, 1200),
         "Aloo matar",
     )
 
