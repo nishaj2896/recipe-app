@@ -133,7 +133,9 @@ def match(stem: str, by_slug: dict[str, Dish]) -> Dish | None:
     return by_slug.get(REDO.sub("", name))
 
 
-def crop_box(picture: PILImage.Image, x0: int | None = None) -> tuple[int, ...]:
+def crop_box(
+    picture: PILImage.Image, x0: int | None = None
+) -> tuple[int, int, int, int]:
     """The square to keep: as tall as the picture, centred on the colourful
     part (the dish, not the plain table), and clear of the watermark."""
     width, height = picture.size
