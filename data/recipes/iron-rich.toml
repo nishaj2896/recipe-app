@@ -1,7 +1,7 @@
 # Iron-rich dishes: each serving has at least 4.2 mg of iron (30% of the 14 mg
-# reference intake) and at least 1 mg per 100 kcal, counted from USDA SR Legacy
-# iron values for the same ingredients the nutrition badges use (ADR-0020). The
-# app does not track or show iron yet (data/recipes, ADR-0008 rules 2 and 3).
+# reference intake) and at least 1 mg per 100 kcal, from the iron_mg values in
+# data/nutrients.v1.toml (ADR-0020 rule 9). A seed test checks every recipe here.
+# The app doesn't show iron (data/recipes, ADR-0008 rules 2 and 3).
 #
 # Recipe ids are published: never change or reuse one. Prep and cook time count
 # hands-on work only; waiting such as soaking, fermenting, marinating, resting,

@@ -1,5 +1,6 @@
 """The checked-in nutrition files cover every recipe (ADR-0020 rule 4)."""
 
+import tomllib
 import warnings
 
 import pytest
@@ -8,6 +9,8 @@ from recipe_app.domain.book import RecipeBook
 from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.domain.nutrition import (
     NutritionTables,
+    iron_mg,
+    is_iron_rich,
     missing_data,
     needs_data,
     nutrition_facts,
@@ -172,3 +175,35 @@ def facts_for(
     recipe = next(r for r in seed_book.recipes if r.name == name)
     content = seed_book.content[recipe.id]
     return nutrition_facts(recipe.ingredients, content.amounts, content.serves, tables)
+
+
+def test_every_nutrients_entry_records_iron(tables: NutritionTables) -> None:
+    """Iron is recorded for every entry (rule 9), so a new dish never reads as
+    iron-free for want of a number."""
+    assert [
+        key for key, entry in tables.nutrients.items() if entry.iron_mg is None
+    ] == []
+
+
+def test_every_recipe_in_the_iron_rich_file_is_iron_rich(
+    seed_book: RecipeBook,
+    tables: NutritionTables,
+    facts: dict[str, NutritionFacts],
+) -> None:
+    """The file promises at least 4.2 mg of iron a serving and 1 mg per
+    100 kcal (rule 9); an edit to an amount or an ingredient can't quietly
+    break that."""
+    raw = tomllib.loads((DATA_DIR / "recipes" / "iron-rich.toml").read_text("utf-8"))
+    ids = {row["id"] for row in raw["recipe"]}
+    below = {}
+    for recipe in seed_book.recipes:
+        if str(recipe.id) not in ids:
+            continue
+        content = seed_book.content[recipe.id]
+        iron = iron_mg(recipe.ingredients, content.amounts, content.serves, tables)
+        kcal = facts[recipe.name].kcal
+        if iron is None or not is_iron_rich(iron, kcal):
+            below[recipe.name] = (iron, kcal)
+
+    assert ids
+    assert below == {}
