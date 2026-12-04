@@ -1777,7 +1777,6 @@ also_known_as = ["jain methi mutter malai"]
 pairs_with = ["01a188ac-05ad-7540-a452-90d483cf792b", "01a15175-3c10-76ca-bf43-23fffb096acd", "01a188ac-05a7-7dde-b069-03b15b2dd2b3"]  # Butter Naan, Jeera Rice, Phulka
 ingredients = [
   { id = "cashews", amount = 40, unit = "g" },
-  { id = "water", amount = 120, unit = "ml" },
   { id = "milk", amount = 250, unit = "ml" },
   { id = "fenugreek-leaves", amount = 2, unit = "cup" },
   { id = "salt", to_taste = true },
@@ -1793,7 +1792,7 @@ ingredients = [
   { id = "garam-masala", amount = 0.25, unit = "tsp" },
 ]
 steps = [
-  "Soak the cashews in the water, hot, for 15 minutes, then drain and blend them with the milk until completely smooth.",
+  "Warm the milk, soak the cashews in it for 15 minutes, then blend them together until completely smooth.",
   "Pick the fenugreek leaves off their stems, rinse them well, chop them finely and rub them with a little of the salt. Leave for 10 minutes, then squeeze out the bitter juice.",
   "Heat the ghee in a pan over medium heat. Add the cumin seeds and let them sizzle for 20 seconds, then add the asafoetida and slit green chillies.",
   "Add the fenugreek leaves and cook for 4 to 5 minutes, until they darken and smell sweet.",
@@ -1978,7 +1977,7 @@ cuisine = "mediterranean"
 courses = ["mains"]
 moods = ["comforting", "tangy", "fresh-herby"]
 also_known_as = ["fasolakia lathera", "greek braised green beans"]
-pairs_with = ["01a24108-f331-74ac-98e2-a03005726c1a"]  # Lemon Herb Couscous
+pairs_with = ["01a24108-f331-74ac-98e2-a03005726c1a", "01a240e7-1a07-7e8d-8c7b-20485dd4867f"]  # Lemon Herb Couscous, Orzo Feta Salad
 ingredients = [
   { id = "french-beans", amount = 500, unit = "g" },
   { id = "tomato", amount = 4, unit = "medium" },
@@ -2773,7 +2772,7 @@ courses = ["rice-breads"]
 moods = ["fresh-herby", "light", "tangy"]
 weather = ["cool-down"]
 also_known_as = ["herbed lemon couscous"]
-pairs_with = ["01a24108-f317-74d6-801c-f7b4f597f1ae"]  # Fasolakia
+pairs_with = ["01a24108-f317-74d6-801c-f7b4f597f1ae", "01a240e7-19f5-78f5-a604-0b8f7796b896", "01a240e7-19f2-7d96-820d-9eb214a4214c"]  # Fasolakia, Halloumi Skewers, Butter Bean and Spinach Stew
 ingredients = [
   { id = "couscous", amount = 1, unit = "cup" },
   { id = "olive-oil", amount = 3, unit = "tbsp" },
@@ -2807,7 +2806,7 @@ cuisine = "italian"
 courses = ["rice-breads"]
 moods = ["savoury", "comforting"]
 also_known_as = ["piadina romagnola", "piada"]
-pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4"]  # Caprese Salad
+pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a240e7-1a06-7837-82e1-a93e72f1e749"]  # Caprese Salad, Roasted Red Pepper Soup
 ingredients = [
   { id = "all-purpose-flour", amount = 2, unit = "cup" },
   { id = "baking-powder", amount = 1, unit = "tsp" },
@@ -2936,7 +2935,7 @@ courses = ["salads"]
 moods = ["fresh-herby", "sweet-sour", "light"]
 weather = ["cool-down", "sticky-sluggish"]
 also_known_as = ["ajad", "thai cucumber relish"]
-pairs_with = ["01a24108-f32a-7536-be8b-f8f7d24f649c"]  # Salt and Pepper Tofu
+pairs_with = ["01a24108-f32a-7536-be8b-f8f7d24f649c", "01a240e7-19ef-75cc-873e-b4d852840c31", "01a240e7-19fe-7097-a506-cf458d524eb5"]  # Salt and Pepper Tofu, Thai Pumpkin Red Curry, Thai Sweetcorn Fritters
 ingredients = [
   { id = "rice-vinegar", amount = 3, unit = "tbsp" },
   { id = "sugar", amount = 2, unit = "tbsp" },
@@ -2968,7 +2967,7 @@ courses = ["salads"]
 moods = ["smoky", "tangy", "fresh-herby"]
 weather = ["just-pleasant"]
 also_known_as = ["esquites salad", "charred corn salad"]
-pairs_with = ["01a24108-f316-7c31-a873-754ac832f04f"]  # Enfrijoladas
+pairs_with = ["01a24108-f316-7c31-a873-754ac832f04f", "01a240e7-19f1-7659-aebc-8317bab0b114"]  # Enfrijoladas, Black Bean Tostadas
 ingredients = [
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "sweetcorn", amount = 2, unit = "cup" },
