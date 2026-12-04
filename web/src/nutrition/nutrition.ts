@@ -21,9 +21,31 @@ export const CARD_BADGES: readonly Badge[] = ["high-protein", "high-fibre"];
  */
 export const REFERENCE_INTAKE_G = { protein: 50, fibre: 30 } as const;
 
-/** The note always under the numbers (ADR-0020 rule 8). */
-export const NUTRITION_NOTE =
-  "Estimated per serving from the main ingredients (USDA). Cooking oil not included; ghee and butter are. Not medical advice.";
+/**
+ * "About these numbers", behind the (i) on the nutrition sheet (ADR-0009
+ * rule 10, amending recipe-app ADR-0020 rule 8: the note moves off the
+ * page, one tap away, and says more).
+ */
+export const ABOUT_NUMBERS: readonly string[] = [
+  "Estimated from the recipe's main ingredients (USDA data).",
+  "Cooking oil isn't counted; ghee and butter are.",
+  "Sugar is total sugar: natural (milk, fruit, vegetables) and added.",
+  `RI is reference intake, what an average adult needs a day: ${String(REFERENCE_INTAKE_G.protein)} g protein, ${String(REFERENCE_INTAKE_G.fibre)} g fibre. 28% RI means one serving gives 28% of that.`,
+  "A guide, not medical advice.",
+];
+
+/** The one line on the recipe page: protein, fibre and (unless turned off) calories. */
+export function stripParts(
+  nutrition: Nutrition,
+  showCalories: boolean,
+): { amount: string; what: string }[] {
+  const parts = [
+    { amount: grams(nutrition.protein_g), what: "protein" },
+    { amount: grams(nutrition.fibre_g), what: "fibre" },
+  ];
+  if (showCalories) parts.push({ amount: String(nutrition.kcal), what: "kcal" });
+  return parts;
+}
 
 /** 24 g, or 8.5 g: the API already rounded to 1 decimal under 10. */
 export function grams(value: number): string {
@@ -45,7 +67,7 @@ export function cardLine(
   nutrition: CardNutrition | null,
   showCalories: boolean,
 ): string {
-  const parts = [`${String(totalMinutes)} min`];
+  const parts = [`${String(totalMinutes)} m`];
   if (nutrition) {
     if (showCalories) parts.push(`${String(nutrition.kcal)} kcal`);
     parts.push(

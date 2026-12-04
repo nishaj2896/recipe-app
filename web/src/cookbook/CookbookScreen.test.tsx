@@ -48,9 +48,9 @@ test("saved recipes are listed newest first, and a missing one is kept as unavai
   await screen.findByText("Matar Paneer");
   const rows = screen.getAllByRole("listitem");
   expect(rows.map((row) => row.textContent)).toEqual([
-    "Aloo Gobi30 min · Vegetarian›×",
+    "Aloo Gobi30 m · Vegetarian›×",
     "Unavailable right now›×",
-    "Matar Paneer30 min · Vegetarian›×",
+    "Matar Paneer30 m · Vegetarian›×",
   ]);
   expect(useDevice.getState().saved).toEqual([matar.id, GONE, aloo.id]);
 });

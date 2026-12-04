@@ -88,7 +88,7 @@ test("a card shows the match, what you have, and the one thing you're missing", 
   expect(within(card).getByRole("img", { name: "67% match" })).toBeInTheDocument();
   expect(card).toHaveTextContent("You have paneer, potato + staples");
   expect(card).toHaveTextContent("Add cream → 100% match");
-  expect(card).toHaveTextContent("30 min");
+  expect(card).toHaveTextContent("30 m");
   expect(screen.getByText("Your deck · 1 of 3")).toBeInTheDocument();
 });
 

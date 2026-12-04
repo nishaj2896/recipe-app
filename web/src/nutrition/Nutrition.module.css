@@ -28,13 +28,74 @@
   gap: var(--space-3);
 }
 
-.title {
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+/* The one line on the page; it opens the sheet. */
+.strip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.stripText {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+
+.stripTitle {
   color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stripLine {
+  font-weight: 700;
+}
+
+.amount {
+  color: var(--accent);
+}
+
+.chevron {
+  color: var(--text-muted);
+  font-size: 22px;
+}
+
+.sheet {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.info {
+  justify-self: start;
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.about {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 14px;
 }
 
 .big,

@@ -203,12 +203,12 @@ test("with no food rules, every pairing shows and nothing is flagged", async () 
   expect(
     within(pairs)
       .getAllByRole("link")
-      .map((link) => link.textContent),
+      .map((link) => link.getAttribute("aria-label")),
   ).toEqual([
-    "PhulkaRice and breads · 30 min",
-    "Kashmiri pulaoRice and breads · 30 min",
-    "Coconut riceRice and breads · 30 min",
-    "Chicken pulaoRice and breads · 30 min",
+    "Phulka, 30 minutes, Vegetarian",
+    "Kashmiri pulao, 30 minutes, Vegetarian",
+    "Coconut rice, 30 minutes, Vegetarian",
+    "Chicken pulao, 30 minutes, Non-veg",
   ]);
   expect(within(pairs).getByRole("link", { name: /Phulka/ })).toHaveAttribute(
     "href",
@@ -239,8 +239,8 @@ test("a recipe that breaks the food rules says why, and pairings that break them
   expect(
     within(pairs)
       .getAllByRole("link")
-      .map((link) => link.textContent),
-  ).toEqual(["PhulkaRice and breads · 30 min"]);
+      .map((link) => link.getAttribute("aria-label")),
+  ).toEqual(["Phulka, 30 minutes, Vegetarian"]);
 });
 
 test("an avoided ingredient and a diet are named too", async () => {
@@ -286,14 +286,26 @@ test("the recipe shows nutrition per serving with % RI, badges and the note", as
   open();
 
   const panel = await screen.findByRole("region", { name: "Nutrition per serving" });
-  expect(panel).toHaveTextContent("Protein26 g52% RI");
-  expect(panel).toHaveTextContent("Fibre6.5 g22% RI");
-  expect(panel).toHaveTextContent("Calories420 kcal");
-  expect(panel).toHaveTextContent("Sugar7.2 g");
-  expect(within(panel).getByText("Source of fibre")).toBeVisible();
-  expect(panel).toHaveTextContent(
-    "Cooking oil not included; ghee and butter are. Not medical advice.",
-  );
+  const strip = within(panel).getByRole("button", { name: /Per Serving · est\./ });
+  expect(strip).toHaveTextContent("26 g protein · 6.5 g fibre · 420 kcal");
+
+  const user = userEvent.setup();
+  await user.click(strip);
+  const sheet = screen.getByRole("dialog", { name: "Nutrition per serving" });
+  expect(sheet).toHaveTextContent("Protein26 g52% RI");
+  expect(sheet).toHaveTextContent("Fibre6.5 g22% RI");
+  expect(sheet).toHaveTextContent("Calories420 kcal");
+  expect(sheet).toHaveTextContent("Sugar7.2 g");
+  expect(within(sheet).getByText("Source of fibre")).toBeVisible();
+  expect(sheet).toHaveTextContent("Estimates, not medical advice.");
+
+  const about = within(sheet).getByRole("button", { name: /About these numbers/ });
+  expect(about).toHaveAttribute("aria-expanded", "false");
+  await user.click(about);
+  expect(about).toHaveAttribute("aria-expanded", "true");
+  expect(sheet).toHaveTextContent("Cooking oil isn't counted; ghee and butter are.");
+  expect(sheet).toHaveTextContent("Sugar is total sugar: natural");
+  expect(sheet).toHaveTextContent("RI is reference intake");
 });
 
 test("with calories turned off the panel drops only the calories", async () => {
@@ -303,8 +315,13 @@ test("with calories turned off the panel drops only the calories", async () => {
 
   const panel = await screen.findByRole("region", { name: "Nutrition per serving" });
   expect(panel).not.toHaveTextContent("kcal");
-  expect(panel).toHaveTextContent("Protein26 g");
-  expect(within(panel).getByText("High protein")).toBeVisible();
+  await userEvent
+    .setup()
+    .click(within(panel).getByRole("button", { name: /Per Serving/ }));
+  const sheet = screen.getByRole("dialog", { name: "Nutrition per serving" });
+  expect(sheet).not.toHaveTextContent("kcal");
+  expect(sheet).toHaveTextContent("Protein26 g");
+  expect(within(sheet).getByText("High protein")).toBeVisible();
 });
 
 test("a recipe without nutrition shows no panel", async () => {
