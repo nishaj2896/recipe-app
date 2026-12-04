@@ -48,7 +48,7 @@ test("typing in the pantry's box lists matching recipes, and See all opens the r
   const row = await within(results).findByRole("link", { name: /Aloo Gobi/ });
   expect(row).toHaveAttribute("href", `/recipe/${DECK[1]?.id ?? ""}`);
   // Aloo gobi needs potato, cauliflower, cream and salt; salt is a staple.
-  expect(row).toHaveTextContent("North Indian · 30 min · have 1 of 4");
+  expect(row).toHaveTextContent("North Indian · 30 m · have 1 of 4");
 });
 
 test("See all shows every match and pages through them", async () => {

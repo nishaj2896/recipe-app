@@ -5,7 +5,7 @@ import { formatWait } from "./wait";
 describe("formatWait", () => {
   it("shows hours, with minutes under a day", () => {
     expect(formatWait(60)).toBe("1 h");
-    expect(formatWait(90)).toBe("1 h 30 min");
+    expect(formatWait(90)).toBe("1 h 30 m");
     expect(formatWait(480)).toBe("8 h");
   });
 

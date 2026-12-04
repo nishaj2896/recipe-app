@@ -36,7 +36,7 @@ export function RecipeRow({
   ];
   const meta = [
     recipe.cuisine ? CUISINES[recipe.cuisine] : null,
-    `${String(recipe.total_minutes)} min`,
+    `${String(recipe.total_minutes)} m`,
     recipe.diet === "vegan" || recipe.diet === "vegetarian" ? null : DIETS[recipe.diet],
   ].filter((part) => part !== null);
 

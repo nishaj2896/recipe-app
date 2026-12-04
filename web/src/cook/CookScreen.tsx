@@ -13,7 +13,13 @@ import { useIngredients, useRecipe } from "../api/queries";
 import { MAX_SERVINGS, MIN_SERVINGS, scaledAmount } from "../recipe/scale";
 import { unlockAlarm } from "./alarm";
 import styles from "./CookScreen.module.css";
-import { findDurations, formatClock, formatSpan, timerLabel } from "./durations";
+import {
+  findDurations,
+  formatClock,
+  formatSpan,
+  spokenTime,
+  timerLabel,
+} from "./durations";
 import { handOffServings } from "./handoff";
 import { servingsParam } from "./servings";
 import { canSpeak, primeSpeech, speak, stopSpeaking } from "./speak";
@@ -278,7 +284,7 @@ export function CookScreen() {
                 <button
                   type="button"
                   className={styles.timerButton}
-                  aria-label={`Stop the ${timer.name} timer`}
+                  aria-label={`Stop the ${spokenTime(timer.name)} timer`}
                   onClick={() => {
                     removeTimer(timer.id);
                   }}
@@ -385,6 +391,11 @@ export function CookScreen() {
                       type="button"
                       className={styles.startTimer}
                       disabled={running}
+                      aria-label={spokenTime(
+                        running
+                          ? `${formatSpan(duration.seconds)} timer on`
+                          : timerLabel(duration),
+                      )}
                       onClick={() => {
                         // This tap is what lets the alarm, and the timer's
                         // spoken name, make a sound later (iOS needs a tap).

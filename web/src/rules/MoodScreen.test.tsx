@@ -55,7 +55,7 @@ test("picks are counted, remembered and dealt", async () => {
   const { user, api } = await openMood();
 
   await user.click(screen.getByRole("button", { name: "Snacks and starters" }));
-  await user.click(screen.getByRole("radio", { name: "1 hr+" }));
+  await user.click(screen.getByRole("radio", { name: "over 1 hour" }));
   // Mood and weather wait under Fine-tune.
   expect(screen.queryByRole("button", { name: "Spicy" })).not.toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: /Fine-tune/ }));
@@ -93,7 +93,7 @@ test("the last picks come back, and Show me everything clears them", async () =>
     "aria-pressed",
     "true",
   );
-  expect(screen.getByRole("radio", { name: "30 min" })).toBeChecked();
+  expect(screen.getByRole("radio", { name: "30 minutes" })).toBeChecked();
   // Fine-tune starts open when it holds a pick.
   expect(screen.getByRole("button", { name: "Creamy" })).toBeVisible();
 
@@ -113,5 +113,5 @@ test("the time choices read in order", async () => {
   await openMood();
   expect(
     screen.getAllByRole("radio").map((radio) => radio.closest("label")?.textContent),
-  ).toEqual(["Any", "15 min", "30 min", "1 hr", "1 hr+"]);
+  ).toEqual(["Any", "15 m", "30 m", "1 h", "1 h+"]);
 });

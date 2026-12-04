@@ -88,15 +88,13 @@ export function findDurations(step: string): StepDuration[] {
   return found;
 }
 
-/** "15 min", "1 hr 30 min", "45 sec": short, for a button. */
+/** "15 m", "1 h 30 m", "45 sec": short, for a button. */
 export function formatSpan(seconds: number): string {
   if (seconds < 60) return `${String(seconds)} sec`;
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.round((seconds % 3600) / 60);
-  if (hours === 0) return `${String(minutes)} min`;
-  return minutes === 0
-    ? `${String(hours)} hr`
-    : `${String(hours)} hr ${String(minutes)} min`;
+  if (hours === 0) return `${String(minutes)} m`;
+  return minutes === 0 ? `${String(hours)} h` : `${String(hours)} h ${String(minutes)} m`;
 }
 
 /** "4:05" or "1:02:05": what's left on a running timer. */
@@ -109,15 +107,29 @@ export function formatClock(seconds: number): string {
   return h > 0 ? `${String(h)}:${two(m)}:${two(s)}` : `${String(m)}:${two(s)}`;
 }
 
-/** "Start 15 min", or for a range "Start 15 to 20 min, starts at 15". */
+/** "Start 15 m", or for a range "Start 15 to 20 m, starts at 15". */
 export function timerLabel({ seconds, maxSeconds }: StepDuration): string {
   if (maxSeconds === null) return `Start ${formatSpan(seconds)}`;
   const low = formatSpan(seconds);
   const high = formatSpan(maxSeconds);
-  // "15 to 20 min" when both ends are a number of the same unit.
-  const lowUnit = /^\d+ (sec|min|hr)$/.exec(low)?.[1];
+  // "15 to 20 m" when both ends are a number of the same unit.
+  const lowUnit = /^\d+ (sec|m|h)$/.exec(low)?.[1];
   const sameUnit =
     lowUnit !== undefined && high.endsWith(` ${lowUnit}`) && /^\d+ \w+$/.test(high);
   const lowNumber = sameUnit ? low.split(" ")[0] : low;
   return `Start ${lowNumber} to ${high}, starts at ${lowNumber}`;
+}
+
+/**
+ * A time written short ("15 m", "1 h 30 m", "45 sec") said in words, for
+ * screen readers and the phone's voice, which read "15 m" as "15 metres".
+ */
+export function spokenTime(text: string): string {
+  const word = (n: string, one: string) => `${n} ${one}${n === "1" ? "" : "s"}`;
+  return text
+    .replace(/\b(\d+) h\b(\+?)/g, (_, n: string, plus: string) =>
+      plus ? `over ${word(n, "hour")}` : word(n, "hour"),
+    )
+    .replace(/\b(\d+) m\b/g, (_, n: string) => word(n, "minute"))
+    .replace(/\b(\d+) sec\b/g, (_, n: string) => word(n, "second"));
 }

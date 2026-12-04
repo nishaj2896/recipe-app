@@ -8,7 +8,7 @@ import { DishArt, IngredientArt } from "../art/IngredientArt";
 import { DIETS } from "../deck/diets";
 import { NutritionPanel } from "../nutrition/NutritionPanel";
 import { type Breaks, breaks, type FoodRules, keepsRules } from "../rules/check";
-import { ALLERGENS, COURSES, DIET_CHOICES, dietChoice } from "../rules/labels";
+import { ALLERGENS, DIET_CHOICES, dietChoice } from "../rules/labels";
 import { type Allergen, useDevice } from "../store/device";
 import styles from "./RecipeDetail.module.css";
 import { MAX_SERVINGS, MIN_SERVINGS, scaledAmount } from "./scale";
@@ -177,24 +177,20 @@ export function RecipeDetail({
       <Name id="recipe-name" className={styles.name}>
         {detail.name}
       </Name>
-      <dl className={styles.times}>
-        <div>
-          <dt>Prep</dt>
-          <dd>{detail.prep_minutes} min</dd>
-        </div>
-        <div>
-          <dt>Cook</dt>
-          <dd>{detail.cook_minutes} min</dd>
-        </div>
-        <div>
-          <dt>Total</dt>
-          <dd>{detail.total_minutes} min</dd>
-        </div>
-        <div>
-          <dt>Diet</dt>
-          <dd>{DIETS[detail.diet]}</dd>
-        </div>
-      </dl>
+      <p className={styles.times}>
+        <span className={styles.visuallyHidden}>
+          {`${String(detail.total_minutes)} minutes in all: ${String(detail.prep_minutes)} prep, ${String(detail.cook_minutes)} cooking. ${DIETS[detail.diet]}.`}
+        </span>
+        <span aria-hidden="true">
+          <span className={styles.clock}>◷</span>{" "}
+          <strong>{detail.total_minutes} m</strong>
+          <span className={styles.timesMuted}>
+            {" · "}
+            {detail.prep_minutes} m prep · {detail.cook_minutes} m cook ·{" "}
+            {DIETS[detail.diet]}
+          </span>
+        </span>
+      </p>
       {detail.plan_ahead && (
         <p className={styles.planAhead}>
           <strong>Plan ahead: {detail.plan_ahead.note}.</strong> About{" "}
@@ -203,9 +199,7 @@ export function RecipeDetail({
         </p>
       )}
 
-      {detail.nutrition && (
-        <NutritionPanel nutrition={detail.nutrition} Title={GroupTitle} />
-      )}
+      {detail.nutrition && <NutritionPanel nutrition={detail.nutrition} />}
 
       {serves !== null && shownServings !== null && (
         <div className={styles.servings} role="group" aria-label="Servings">
@@ -424,11 +418,17 @@ function RulesNote({
   );
 }
 
-/** One "pairs well with" pick: its photo, name, course and time. */
+/**
+ * One "pairs well with" pick: its photo with the name laid on it, and glass
+ * pills for the time and the diet (ADR-0020 rule 8, amended 4 Dec 2026).
+ */
 function PairLink({ pair }: { pair: PairCard }) {
-  const course = pair.courses[0];
   return (
-    <Link to={`/recipe/${pair.id}`} className={styles.pair}>
+    <Link
+      to={`/recipe/${pair.id}`}
+      className={styles.pair}
+      aria-label={`${pair.name}, ${String(pair.total_minutes)} minutes, ${DIETS[pair.diet]}`}
+    >
       {pair.image ? (
         <DishPhoto
           {...pair.image}
@@ -441,11 +441,22 @@ function PairLink({ pair }: { pair: PairCard }) {
       ) : (
         <DishArt recipeId={pair.id} size={96} />
       )}
-      <span className={styles.pairName}>{pair.name}</span>
-      <span className={styles.pairMeta}>
-        {course ? `${COURSES[course]} · ` : ""}
-        {pair.total_minutes} min
+      <span className={styles.pairWash} aria-hidden="true">
+        <span className={styles.pairName}>{pair.name}</span>
+        <span className={styles.pairPills}>
+          <span className={styles.glass}>◷ {pair.total_minutes} m</span>
+          <span className={`${styles.glass} ${styles.diet}`} data-diet={pair.diet}>
+            <DietMark diet={pair.diet} />
+          </span>
+        </span>
       </span>
     </Link>
   );
+}
+
+/** The diet as a mark: a leaf for vegan, India's veg and non-veg squares, an egg. */
+function DietMark({ diet }: { diet: PairCard["diet"] }) {
+  if (diet === "vegan") return <>🌿</>;
+  if (diet === "egg") return <>🥚</>;
+  return <span className={diet === "vegetarian" ? styles.veg : styles.nonVeg} />;
 }

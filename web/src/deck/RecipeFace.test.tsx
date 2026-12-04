@@ -103,7 +103,7 @@ test("a card shows time, calories, protein and fibre, and only its High badges",
   useDevice.setState({ showCalories: true });
   render(<RecipeFace card={fed} categories={categories} />);
 
-  expect(screen.getByText("30 min · 385 kcal · 24 g protein · 8 g fibre")).toBeVisible();
+  expect(screen.getByText("30 m · 385 kcal · 24 g protein · 8 g fibre")).toBeVisible();
   const badges = screen.getByRole("list", { name: "Nutrition badges" });
   expect(badges).toHaveTextContent("High protein");
   expect(badges).not.toHaveTextContent("Source of fibre");
@@ -113,13 +113,13 @@ test("with calories turned off the card keeps protein and fibre", () => {
   useDevice.setState({ showCalories: false });
   render(<RecipeFace card={fed} categories={categories} />);
 
-  expect(screen.getByText("30 min · 24 g protein · 8 g fibre")).toBeVisible();
+  expect(screen.getByText("30 m · 24 g protein · 8 g fibre")).toBeVisible();
   expect(screen.queryByText(/kcal/)).toBeNull();
 });
 
 test("a card without nutrition shows just its time and no badges", () => {
   render(<RecipeFace card={recipe(1, "Idli", ["rice"])} categories={categories} />);
 
-  expect(screen.getByText("30 min")).toBeVisible();
+  expect(screen.getByText("30 m")).toBeVisible();
   expect(screen.queryByRole("list", { name: "Nutrition badges" })).toBeNull();
 });

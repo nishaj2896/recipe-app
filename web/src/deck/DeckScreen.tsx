@@ -23,6 +23,7 @@ import type { Direction } from "./swipe";
 import { SwipeCard, type SwipeCardHandle } from "./SwipeCard";
 import { SwipeHint } from "./SwipeHint";
 import { SearchError, useDeck } from "./useDeck";
+import { spokenTime } from "../cook/durations";
 
 interface Swipe {
   id: string;
@@ -388,7 +389,7 @@ export function DeckScreen() {
           state={{ fromDeck: true } satisfies MoodScreenState}
           className={styles.chip}
           data-active={picks !== null || undefined}
-          aria-label={`Your picks: ${picks ?? "none"}`}
+          aria-label={spokenTime(`Your picks: ${picks ?? "none"}`)}
         >
           {picks ?? "Pick a mood"}
         </Link>

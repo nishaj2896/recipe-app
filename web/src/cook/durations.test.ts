@@ -2,6 +2,7 @@ import {
   findDurations,
   formatClock,
   formatSpan,
+  spokenTime,
   type StepDuration,
   timerLabel,
 } from "./durations";
@@ -44,9 +45,9 @@ test("the text is kept as written, for the button", () => {
 
 test("short spans and clocks", () => {
   expect(formatSpan(45)).toBe("45 sec");
-  expect(formatSpan(900)).toBe("15 min");
-  expect(formatSpan(5400)).toBe("1 hr 30 min");
-  expect(formatSpan(7200)).toBe("2 hr");
+  expect(formatSpan(900)).toBe("15 m");
+  expect(formatSpan(5400)).toBe("1 h 30 m");
+  expect(formatSpan(7200)).toBe("2 h");
   expect(formatClock(245)).toBe("4:05");
   expect(formatClock(3725)).toBe("1:02:05");
   expect(formatClock(0.2)).toBe("0:01");
@@ -57,11 +58,9 @@ test("a timer button names its time, and a range says where it starts", () => {
   const [single, range, hours] = findDurations(
     "Fry for 5 minutes, simmer for 15 to 20 minutes, then bake for 1 to 1½ hours.",
   );
-  expect(timerLabel(single as StepDuration)).toBe("Start 5 min");
-  expect(timerLabel(range as StepDuration)).toBe("Start 15 to 20 min, starts at 15");
-  expect(timerLabel(hours as StepDuration)).toBe(
-    "Start 1 hr to 1 hr 30 min, starts at 1 hr",
-  );
+  expect(timerLabel(single as StepDuration)).toBe("Start 5 m");
+  expect(timerLabel(range as StepDuration)).toBe("Start 15 to 20 m, starts at 15");
+  expect(timerLabel(hours as StepDuration)).toBe("Start 1 h to 1 h 30 m, starts at 1 h");
 });
 
 test("an ordinal 'a second' is not a time, and hours with minutes are one timer", () => {
@@ -82,4 +81,14 @@ test("an ordinal 'a second' is not a time, and hours with minutes are one timer"
 test("a seconds range reads like a minutes range", () => {
   const [range] = findDurations("Blend for 20 to 30 seconds.");
   expect(timerLabel(range as StepDuration)).toBe("Start 20 to 30 sec, starts at 20");
+});
+
+test("spokenTime says short times in words", () => {
+  expect(spokenTime("Start 15 m")).toBe("Start 15 minutes");
+  expect(spokenTime("1 h 30 m")).toBe("1 hour 30 minutes");
+  expect(spokenTime("Start 1 m to 2 h, starts at 1 m")).toBe(
+    "Start 1 minute to 2 hours, starts at 1 minute",
+  );
+  expect(spokenTime("45 sec")).toBe("45 seconds");
+  expect(spokenTime("1 h+")).toBe("over 1 hour");
 });

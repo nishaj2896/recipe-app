@@ -137,10 +137,10 @@ export const WEATHER_PICKS: Record<Weather, string> = {
 
 export const TIMES: Record<TimeChoice, string> = {
   any: "Any",
-  "15": "15 min",
-  "30": "30 min",
-  "60": "1 hr",
-  "over-60": "1 hr+",
+  "15": "15 m",
+  "30": "30 m",
+  "60": "1 h",
+  "over-60": "1 h+",
 };
 
 /** The time choices in order; a record's numeric keys would sort first. */
