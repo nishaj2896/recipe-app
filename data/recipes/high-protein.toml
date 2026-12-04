@@ -396,3 +396,1600 @@ steps = [
   "Tear in the mint and coriander leaves and toss gently.",
   "Taste and add more fish sauce or lime juice if needed. Serve at once.",
 ]
+
+[[recipe]]
+id = "01a24098-bc33-74bc-809f-bf68b726019a"
+name = "Tofu Bhurji"
+serves = 2
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "north-indian"
+courses = ["breakfast"]
+moods = ["spicy", "savoury", "comforting"]
+also_known_as = ["tofu bhurji masala", "scrambled tofu bhurji"]
+pairs_with = ["01a15175-3c27-73b4-819d-e09422b77b02", "01a188ac-05a7-7dde-b069-03b15b2dd2b3"]  # Masala Chai, Phulka
+ingredients = [
+  { id = "tofu", amount = 400, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 1, unit = "piece" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
+  { id = "black-salt", amount = 0.25, unit = "tsp" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Pat the tofu dry with kitchen paper and crumble it with your fingers into small, uneven pieces.",
+  "Finely chop the onion, tomato, green chilli and coriander leaves, and grate the ginger.",
+  "Heat the oil in a frying pan over medium heat. Add the cumin seeds and fry for 30 seconds, until they sizzle.",
+  "Add the onion, green chilli and ginger and cook for 5 minutes, until the onion is soft and pale golden.",
+  "Stir in the turmeric and red chilli powder, then add the tomato and cook for 4 minutes, until soft and jammy.",
+  "Add the tofu, black salt and half the salt and cook for 5 minutes, stirring now and then, until the tofu is hot and any liquid has dried off.",
+  "Sprinkle over the garam masala and most of the coriander leaves and toss for 30 seconds.",
+  "Taste and add the rest of the salt if needed. Scatter over the rest of the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc34-7d72-8996-58cc8228266a"
+name = "Soya Pepper Fry"
+serves = 3
+prep_minutes = 15
+cook_minutes = 35
+cuisine = "south-indian"
+courses = ["mains"]
+moods = ["spicy", "savoury", "hearty"]
+also_known_as = ["soya chunks pepper fry", "meal maker pepper fry"]
+pairs_with = ["01a188e6-a859-75ba-bfec-282fbe3f42b8", "01a188ea-3cb6-7424-9dce-c1297ddd5716", "01a188e6-a884-71cb-8e87-cdbd3d356c9e"]  # Appam, Thoran (Cabbage), Malabar Parotta
+ingredients = [
+  { id = "water", amount = 1, unit = "l" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "soya-chunks", amount = 150, unit = "g" },
+  { id = "shallot", amount = 150, unit = "g" },
+  { id = "tomato", amount = 1, unit = "small" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "black-pepper", amount = 2, unit = "tsp" },
+  { id = "coconut-oil", amount = 2, unit = "tbsp" },
+  { id = "fennel-seeds", amount = 1, unit = "tsp" },
+  { id = "curry-leaves", amount = 2, unit = "sprig" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "coconut", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Bring the water to the boil with half the salt, add the soya chunks and simmer for 5 minutes, until soft.",
+  "Drain the soya chunks, cool them under the cold tap and squeeze out as much water as you can.",
+  "Thinly slice the shallots, chop the tomato and slit the green chillies.",
+  "Coarsely crush the black pepper in a mortar.",
+  "Heat the coconut oil in a wide pan over medium heat. Add the fennel seeds and curry leaves and fry for 30 seconds, until fragrant.",
+  "Add the shallots and green chillies and cook for 8 minutes, until golden.",
+  "Stir in the ginger-garlic paste and fry for 1 minute, until the raw smell goes.",
+  "Add the turmeric, coriander powder and tomato and cook for 3 minutes, until the tomato softens.",
+  "Add the soya chunks and the rest of the salt and stir-fry over medium-high heat for 8 minutes, until the masala clings and the edges start to crisp.",
+  "Stir in the black pepper, garam masala and coconut and fry for 2 minutes, until toasty and dry.",
+  "Taste and add more salt or black pepper if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc35-7f5d-b016-a2c386ac9ae1"
+name = "Dahi Kebab"
+serves = 4
+prep_minutes = 25
+cook_minutes = 20
+cuisine = "north-indian"
+courses = ["snacks-starters"]
+moods = ["creamy", "crispy", "savoury"]
+also_known_as = ["dahi ke kebab", "hung curd kebab"]
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Mint Chutney, Laccha Onion, Masala Chai
+ingredients = [
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "paneer", amount = 150, unit = "g" },
+  { id = "hung-curd", amount = 400, unit = "g" },
+  { id = "green-cardamom", amount = 0.25, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "gram-flour", amount = 3, unit = "tbsp" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+]
+steps = [
+  "Finely chop the onion, green chillies and coriander leaves, and grate the ginger.",
+  "Grate the paneer finely into a bowl.",
+  "Add the hung curd, onion, green chillies, ginger, coriander leaves, ground green cardamom, black pepper and most of the salt and mix gently.",
+  "Toast the gram flour in a dry pan over low heat for 3 minutes, until it smells nutty, then let it cool.",
+  "Stir half the gram flour into the hung curd mixture until it forms a soft dough you can shape.",
+  "Chill the mixture for 30 minutes, until firm.",
+  "With damp hands, shape the mixture into small flat patties and dust them with the rest of the gram flour.",
+  "Heat the oil in a non-stick frying pan over medium heat. Fry the kebabs in batches for 2 to 3 minutes on each side, until golden and crisp.",
+  "Taste one and sprinkle the rest of the salt over the others if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc36-78e1-ae73-0f1b9b2aaf65"
+name = "Hiyayakko"
+serves = 3
+prep_minutes = 10
+cook_minutes = 0
+cuisine = "japanese"
+courses = ["salads", "snacks-starters"]
+moods = ["fresh-herby", "light", "savoury"]
+weather = ["cool-down", "sticky-sluggish"]
+also_known_as = ["chilled tofu", "japanese cold tofu"]
+pairs_with = ["01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-059c-795e-86e7-3cf49987770d", "01a18c12-0597-7e5e-ac40-cfb172a0404a"]  # Cucumber Sunomono, Edamame with Sea Salt, Tamagoyaki
+ingredients = [
+  { id = "silken-tofu", amount = 600, unit = "g" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "ginger", amount = 2, unit = "tsp" },
+  { id = "soy-sauce", amount = 2, unit = "tbsp" },
+  { id = "mirin", amount = 1, unit = "tsp" },
+  { id = "toasted-sesame-oil", amount = 1, unit = "tsp" },
+  { id = "sesame-seeds", amount = 1, unit = "tsp" },
+  { id = "shichimi-togarashi", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Chill the silken tofu in its pack for at least 30 minutes, so it is very cold.",
+  "Thinly slice the spring onions and finely grate the ginger.",
+  "Stir the soy sauce, mirin and toasted sesame oil together to make the dressing.",
+  "Drain the silken tofu carefully and pat it dry with kitchen paper, without pressing.",
+  "Cut the silken tofu into large cubes and set them on small chilled plates.",
+  "Top the silken tofu with the ginger and spring onions.",
+  "Spoon over the dressing and sprinkle with the sesame seeds and shichimi togarashi.",
+  "Taste a corner and add a few more drops of soy sauce if needed. Serve cold.",
+]
+
+[[recipe]]
+id = "01a24098-bc37-7bc2-ab6f-87e5c7adfe5f"
+name = "Kung Pao Tofu"
+serves = 3
+prep_minutes = 20
+cook_minutes = 20
+cuisine = "chinese"
+courses = ["mains"]
+moods = ["spicy", "sweet-sour", "savoury"]
+also_known_as = ["gong bao tofu"]
+pairs_with = ["01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18ba9-fdbf-7184-9155-c47cc6706208"]  # Vegetable Fried Rice, Smashed Cucumber Salad, Hot and Sour Soup
+ingredients = [
+  { id = "tofu", amount = 450, unit = "g" },
+  { id = "cornflour", amount = 1.5, unit = "tbsp" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "spring-onions", amount = 3, unit = "piece" },
+  { id = "dried-red-chillies", amount = 6, unit = "piece" },
+  { id = "soy-sauce", amount = 2, unit = "tbsp" },
+  { id = "black-vinegar", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 2, unit = "tsp" },
+  { id = "shaoxing-wine", amount = 1, unit = "tbsp" },
+  { id = "water", amount = 3, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "sichuan-peppercorns", amount = 1, unit = "tsp" },
+  { id = "peanuts", amount = 30, unit = "g" },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes, then cut it into 2 cm cubes.",
+  "Toss the tofu with half the cornflour.",
+  "Cut the bell pepper into squares, slice the garlic, grate the ginger, cut the spring onions into short lengths and snip the dried red chillies in half, shaking out most of the seeds.",
+  "Whisk the soy sauce, black vinegar, sugar, Shaoxing wine, the rest of the cornflour and the water to make the sauce.",
+  "Heat most of the oil in a wok over medium-high heat. Fry the tofu for 6 to 8 minutes, turning, until golden and crisp on all sides, then lift out.",
+  "Add the rest of the oil, the dried red chillies and sichuan peppercorns and stir-fry for 30 seconds, until the chillies darken but don't burn.",
+  "Add the garlic, ginger and the white part of the spring onions and stir-fry for 30 seconds, until fragrant.",
+  "Add the bell pepper and stir-fry for 2 minutes, until just tender.",
+  "Return the tofu, pour in the sauce and toss for 1 minute, until it thickens and coats everything.",
+  "Toss in the peanuts and the rest of the spring onions.",
+  "Taste and add a splash more black vinegar or soy sauce if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc38-729d-9d2e-90bb619ac290"
+name = "Anda Keema"
+serves = 3
+prep_minutes = 15
+cook_minutes = 35
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["spicy", "savoury", "hearty"]
+also_known_as = ["egg keema", "anda kheema"]
+pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Phulka, Laccha Onion
+ingredients = [
+  { id = "egg", amount = 9, unit = "large" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "kashmiri-chilli-powder", amount = 1.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 1.5, unit = "tsp" },
+  { id = "peas", amount = 100, unit = "g" },
+  { id = "garam-masala", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Lower two thirds of the eggs into a pan of the water at a rolling boil and boil for 10 minutes, until hard-boiled.",
+  "Cool the boiled eggs in cold water for 5 minutes, until easy to handle, then peel and grate them coarsely.",
+  "Beat the rest of the eggs with a little of the salt.",
+  "Finely chop the onion, tomato, green chillies and coriander leaves.",
+  "Heat the oil in a heavy pan over medium heat. Add the cumin seeds and fry for 30 seconds, until they crackle.",
+  "Add the onion and cook for 8 minutes, until golden brown.",
+  "Stir in the ginger-garlic paste and green chillies and fry for 1 minute, until the raw smell goes.",
+  "Add the turmeric, kashmiri chilli powder, coriander powder, tomato and most of the rest of the salt and cook for 6 minutes, until the oil separates.",
+  "Add the peas and a splash of fresh water, cover and cook for 5 minutes, until the peas are tender.",
+  "Pour in the beaten eggs and stir for 2 minutes, until they set into soft, small clumps.",
+  "Fold in the grated eggs, the garam masala and most of the coriander leaves and cook for 2 minutes, until hot through.",
+  "Taste and add the last of the salt if needed. Scatter over the rest of the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc39-73f8-9db1-e5ee4c8ac520"
+name = "Kuku Sabzi"
+serves = 4
+prep_minutes = 25
+cook_minutes = 35
+cuisine = "middle-eastern"
+courses = ["mains"]
+moods = ["fresh-herby", "savoury"]
+also_known_as = ["persian herb frittata", "kookoo sabzi"]
+pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c16-b200-746a-9aa1-ae1a0b39d650"]  # Shirazi Salad, Fattoush
+ingredients = [
+  { id = "parsley", amount = 40, unit = "g" },
+  { id = "coriander-leaves", amount = 40, unit = "g" },
+  { id = "dill", amount = 20, unit = "g" },
+  { id = "spinach", amount = 200, unit = "g" },
+  { id = "spring-onions", amount = 6, unit = "piece" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "walnuts", amount = 20, unit = "g" },
+  { id = "egg", amount = 9, unit = "large" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "dried-fenugreek-leaves", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "hung-curd", amount = 200, unit = "g" },
+]
+steps = [
+  "Heat the oven to 180°C.",
+  "Wash and dry the parsley, coriander leaves, dill and spinach, then chop them very finely with the spring onions and garlic.",
+  "Roughly chop the walnuts.",
+  "Whisk the eggs with the turmeric, dried fenugreek leaves, most of the salt and the black pepper until frothy.",
+  "Fold in the chopped greens and walnuts; the mixture should look more green than yellow.",
+  "Pour the olive oil into a 23 cm ovenproof frying pan and heat it in the oven for 5 minutes, until shimmering.",
+  "Pour the egg mixture into the hot pan, smooth the top and bake for 25 to 30 minutes, until set in the middle and golden at the edges.",
+  "Leave for 5 minutes, then cut into wedges.",
+  "Taste and sprinkle over the rest of the salt if needed. Serve warm with the hung curd.",
+]
+
+[[recipe]]
+id = "01a24098-bc3a-739b-9faf-a16a826d759f"
+name = "Kanava Roast"
+serves = 4
+prep_minutes = 25
+cook_minutes = 45
+cuisine = "south-indian"
+courses = ["mains"]
+moods = ["spicy", "savoury", "hearty"]
+also_known_as = ["kerala squid roast", "koonthal roast", "squid roast"]
+pairs_with = ["01a188e6-a859-75ba-bfec-282fbe3f42b8", "01a188e6-a884-71cb-8e87-cdbd3d356c9e", "01a18bb1-05c1-7a32-9511-2d06fe5eb8aa"]  # Appam, Malabar Parotta, Kappa Puzhukku
+ingredients = [
+  { id = "squid", amount = 700, unit = "g" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "kashmiri-chilli-powder", amount = 2, unit = "tsp" },
+  { id = "black-pepper", amount = 1.5, unit = "tsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 3, unit = "piece" },
+  { id = "water", amount = 60, unit = "ml" },
+  { id = "coconut-oil", amount = 3, unit = "tbsp" },
+  { id = "fennel-seeds", amount = 0.5, unit = "tsp" },
+  { id = "curry-leaves", amount = 3, unit = "sprig" },
+  { id = "coconut", amount = 3, unit = "tbsp" },
+  { id = "ginger-garlic-paste", amount = 1.5, unit = "tbsp" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Clean the squid, pull off the skin and slice the tubes into rings.",
+  "Toss the squid with the turmeric, half the kashmiri chilli powder, half the black pepper and half the salt.",
+  "Thinly slice the onion, chop the tomato and slit the green chillies.",
+  "Put the squid in a pan with the water, cover and cook over medium heat for 15 minutes, until tender and the liquid has nearly gone.",
+  "Heat the coconut oil in a wide pan over medium heat. Add the fennel seeds, curry leaves and coconut and fry for 2 minutes, until the coconut turns golden.",
+  "Add the onion and green chillies and cook for 10 minutes, until deep golden.",
+  "Stir in the ginger-garlic paste and fry for 1 minute, until fragrant.",
+  "Add the rest of the kashmiri chilli powder, the coriander powder and tomato and cook for 4 minutes, until the tomato melts into the masala.",
+  "Add the squid with any liquid and the rest of the salt and roast over medium-high heat for 10 minutes, stirring often, until dark, dry and glossy.",
+  "Stir in the rest of the black pepper and the garam masala and cook for 1 minute, until fragrant.",
+  "Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc3b-7d44-8cc6-b96f34e20834"
+name = "Prawn Balchao"
+serves = 4
+prep_minutes = 25
+cook_minutes = 30
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["spicy", "tangy", "sweet-sour"]
+also_known_as = ["goan prawn balchao", "balchao de camarao"]
+pairs_with = ["01a18b58-530f-777a-b779-a17ca0df81c2", "01a18b54-81c7-70ee-be9d-ec402bc962fd"]  # Sol Kadhi, Coconut Rice
+ingredients = [
+  { id = "prawns", amount = 600, unit = "g" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "dried-red-chillies", amount = 10, unit = "piece" },
+  { id = "cane-vinegar", amount = 0.25, unit = "cup" },
+  { id = "garlic", amount = 8, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "piece" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "cloves", amount = 4, unit = "piece" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Peel and devein the prawns, toss them with the turmeric and half the salt and set aside for 10 minutes.",
+  "Soak the dried red chillies in the cane vinegar for 15 minutes, until soft.",
+  "Blend the chillies and cane vinegar with the garlic, ginger, cumin seeds, cloves, cinnamon and black pepper to a smooth, thick paste.",
+  "Finely chop the onion and tomato.",
+  "Heat a third of the oil in a wide pan over high heat. Fry the prawns for 2 minutes, until just pink, then lift out.",
+  "Add the rest of the oil and the onion and cook over medium heat for 10 minutes, until deep golden.",
+  "Add the tomato and cook for 4 minutes, until soft.",
+  "Stir in the paste and fry for 6 to 8 minutes, stirring often, until it darkens and the oil rises to the top.",
+  "Add the sugar, the rest of the salt and the prawns and cook for 3 minutes, until the prawns are cooked through and coated in the thick masala.",
+  "Taste and add more salt or sugar if needed; it should be hot, sour and a little sweet. Serve hot or warm.",
+]
+
+[[recipe]]
+id = "01a24098-bc3c-7bd0-b85e-677e42076c4d"
+name = "San Choy Bow"
+serves = 4
+prep_minutes = 20
+cook_minutes = 15
+cuisine = "chinese"
+courses = ["snacks-starters"]
+moods = ["savoury", "fresh-herby", "light"]
+also_known_as = ["sang choy bow", "chicken lettuce cups", "san choi bao"]
+pairs_with = ["01a18ba9-fdbf-7184-9155-c47cc6706208", "01a18c0c-0c7e-7648-8def-906c51a046e5"]  # Hot and Sour Soup, Yangzhou Fried Rice
+ingredients = [
+  { id = "lettuce", amount = 12, unit = "leaf" },
+  { id = "mushroom", amount = 150, unit = "g" },
+  { id = "bamboo-shoots", amount = 100, unit = "g" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "spring-onions", amount = 3, unit = "piece" },
+  { id = "oyster-sauce", amount = 2, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "shaoxing-wine", amount = 1, unit = "tbsp" },
+  { id = "sesame-oil", amount = 1, unit = "tsp" },
+  { id = "white-pepper", amount = 0.25, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "chicken-mince", amount = 500, unit = "g" },
+]
+steps = [
+  "Separate the lettuce into whole bowl-shaped leaves, trim the edges with scissors, rinse and chill.",
+  "Finely chop the mushrooms, bamboo shoots, garlic and ginger, and slice the spring onions.",
+  "Mix the oyster sauce, soy sauce, Shaoxing wine, sesame oil and white pepper.",
+  "Heat the oil in a wok over high heat. Stir-fry the garlic, ginger and the white part of the spring onions for 30 seconds, until fragrant.",
+  "Add the chicken mince and stir-fry for 5 minutes, breaking it up, until it is no longer pink and starts to brown.",
+  "Add the mushrooms and bamboo shoots and stir-fry for 3 minutes, until the mushrooms soften.",
+  "Pour in the sauce and toss for 1 minute, until absorbed and glossy.",
+  "Stir in the rest of the spring onions, taste and add a dash more soy sauce if needed. Spoon into the lettuce leaves and serve at once.",
+]
+
+[[recipe]]
+id = "01a24098-bc3d-71db-82fb-3ab57ca7c007"
+name = "Soya Tikka"
+serves = 4
+prep_minutes = 25
+cook_minutes = 25
+cuisine = "north-indian"
+courses = ["snacks-starters"]
+moods = ["smoky", "spicy", "tangy"]
+also_known_as = ["soya chunks tikka", "soya chaap tikka"]
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Mint Chutney, Laccha Onion, Cucumber Raita
+ingredients = [
+  { id = "water", amount = 1, unit = "l" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "soya-chunks", amount = 150, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "hung-curd", amount = 200, unit = "g" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "kashmiri-chilli-powder", amount = 2, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "garam-masala", amount = 1, unit = "tsp" },
+  { id = "dried-fenugreek-leaves", amount = 1, unit = "tsp" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "mustard-oil", amount = 1, unit = "tbsp" },
+  { id = "chaat-masala", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Bring the water to the boil with half the salt, add the soya chunks and simmer for 5 minutes, until soft.",
+  "Drain the soya chunks, cool them under the cold tap and squeeze out as much water as you can.",
+  "Cut the onion and bell pepper into squares about the size of the soya chunks.",
+  "Mix the hung curd, ginger-garlic paste, kashmiri chilli powder, turmeric, garam masala, dried fenugreek leaves, half the lemon juice, half the mustard oil and the rest of the salt into a thick marinade.",
+  "Toss the soya chunks, onion and bell pepper in the marinade and leave for 30 minutes.",
+  "Heat the oven to 220°C.",
+  "Thread everything onto skewers, lay them on a lined tray and drizzle with the rest of the mustard oil.",
+  "Roast for 15 to 18 minutes, turning once, until charred at the edges.",
+  "Sprinkle over most of the chaat masala and the rest of the lemon juice.",
+  "Taste and add the rest of the chaat masala if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc3e-7d2a-b1d2-ba0881fc2d96"
+name = "Soya Manchurian"
+serves = 4
+prep_minutes = 20
+cook_minutes = 25
+cuisine = "indo-chinese"
+courses = ["snacks-starters"]
+moods = ["spicy", "sweet-sour", "savoury"]
+also_known_as = ["soya chunks manchurian", "meal maker manchurian"]
+pairs_with = ["01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7", "01a18ba9-fdc1-7b4e-ab76-379c6e5f963e", "01a18ba9-fda0-7088-9d35-66b6ea197a87"]  # Vegetable Fried Rice, Manchow Soup, Schezwan Fried Rice
+ingredients = [
+  { id = "water", amount = 1, unit = "l" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "soya-chunks", amount = 150, unit = "g" },
+  { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
+  { id = "cornflour", amount = 3, unit = "tbsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "garlic", amount = 6, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "spring-onions", amount = 4, unit = "piece" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "soy-sauce", amount = 2, unit = "tbsp" },
+  { id = "hot-sauce", amount = 1, unit = "tbsp" },
+  { id = "ketchup", amount = 1, unit = "tbsp" },
+  { id = "white-vinegar", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Bring most of the water to the boil with a little of the salt, add the soya chunks and simmer for 5 minutes, until soft.",
+  "Drain the soya chunks, cool them under the cold tap and squeeze them dry.",
+  "Toss the soya chunks with the all-purpose flour, two thirds of the cornflour, the black pepper and a little more of the salt until coated.",
+  "Finely chop the garlic, ginger and green chillies, cut the onion and bell pepper into squares and slice the spring onions.",
+  "Heat most of the oil in a wok over medium-high heat. Fry the soya chunks for 5 minutes, turning, until crisp and golden, then lift out.",
+  "Add the rest of the oil with the garlic, ginger and green chillies and stir-fry for 30 seconds, until fragrant.",
+  "Add the onion, bell pepper and the white part of the spring onions and stir-fry for 2 minutes, until just tender-crisp.",
+  "Stir in the soy sauce, hot sauce, ketchup, white vinegar and the rest of the salt.",
+  "Mix the rest of the cornflour with the rest of the water, pour it in and simmer for 1 minute, until glossy and thick.",
+  "Add the soya chunks and the rest of the spring onions and toss for 1 minute, until coated.",
+  "Taste and add a dash more soy sauce if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc3f-735e-a61e-28ec24390515"
+name = "Tofu Scramble"
+serves = 2
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "american-british"
+courses = ["breakfast"]
+moods = ["savoury", "comforting"]
+also_known_as = ["scrambled tofu", "tofu scramble on toast"]
+pairs_with = ["01a23b82-9848-7a9e-910f-d8d58919e41b", "01a18c22-48d6-73e1-ad5e-9405ad8e716c"]  # Hash Browns, Iced Lemon Tea
+ingredients = [
+  { id = "tofu", amount = 400, unit = "g" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "bell-pepper", amount = 1, unit = "small" },
+  { id = "garlic", amount = 1, unit = "clove" },
+  { id = "cherry-tomatoes", amount = 100, unit = "g" },
+  { id = "chives", amount = 1, unit = "tbsp" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "smoked-paprika", amount = 0.5, unit = "tsp" },
+  { id = "spinach", amount = 60, unit = "g" },
+  { id = "sourdough", amount = 2, unit = "slice" },
+  { id = "black-salt", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Drain the tofu and pat it dry with kitchen paper.",
+  "Finely chop the onion, bell pepper and garlic, halve the cherry tomatoes and snip the chives.",
+  "Heat the olive oil in a frying pan over medium heat. Cook the onion and bell pepper for 5 minutes, until soft.",
+  "Add the garlic, turmeric and smoked paprika and stir for 30 seconds, until fragrant.",
+  "Crumble in the tofu in large and small pieces and cook for 5 minutes, stirring now and then, until hot and lightly golden.",
+  "Add the cherry tomatoes and spinach and cook for 2 minutes, until the spinach wilts.",
+  "Toast the sourdough for about 3 minutes, until crisp.",
+  "Sprinkle the tofu with most of the black salt and the black pepper and scatter over the chives.",
+  "Taste and add the rest of the black salt if needed. Serve hot on the sourdough.",
+]
+
+[[recipe]]
+id = "01a24098-bc40-7ea6-a398-42a85e9368e1"
+name = "Tofu Steak"
+serves = 2
+prep_minutes = 20
+cook_minutes = 15
+cuisine = "japanese"
+courses = ["mains"]
+moods = ["savoury", "sweet", "comforting"]
+also_known_as = ["tofu suteki", "teriyaki tofu steak"]
+pairs_with = ["01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-059c-795e-86e7-3cf49987770d", "01a18c12-058a-7d1f-979e-239d8d907c5e"]  # Cucumber Sunomono, Edamame with Sea Salt, Miso Soup
+ingredients = [
+  { id = "tofu", amount = 400, unit = "g" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "broccoli", amount = 200, unit = "g" },
+  { id = "soy-sauce", amount = 2, unit = "tbsp" },
+  { id = "mirin", amount = 2, unit = "tbsp" },
+  { id = "sake", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "potato-starch", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "water", amount = 500, unit = "ml" },
+  { id = "sesame-seeds", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Press the tofu between kitchen paper under a heavy board for 15 minutes.",
+  "Cut the tofu across into steaks about 2 cm thick.",
+  "Grate the garlic and ginger, slice the spring onions and cut the broccoli into small florets.",
+  "Mix the soy sauce, mirin, sake, sugar, garlic and ginger to make the glaze.",
+  "Dust the tofu steaks all over with the potato starch.",
+  "Heat the oil in a frying pan over medium heat. Fry the tofu for 4 minutes on each side, until crisp and deep golden.",
+  "Meanwhile, bring the water to the boil in a pan with a steamer basket and steam the broccoli for 4 minutes, until bright green and just tender.",
+  "Pour the glaze over the tofu and simmer for 1 to 2 minutes, turning the steaks, until the glaze is sticky and coats them.",
+  "Scatter over the spring onions and sesame seeds.",
+  "Taste the glaze and add a little more soy sauce if needed. Serve hot with the broccoli.",
+]
+
+[[recipe]]
+id = "01a24098-bc41-72a5-8c56-05b43cc3fb3a"
+name = "Kodi Guddu Pulusu"
+serves = 3
+prep_minutes = 15
+cook_minutes = 35
+cuisine = "south-indian"
+courses = ["mains"]
+moods = ["tangy", "spicy", "comforting"]
+also_known_as = ["andhra egg curry", "egg pulusu", "guddu pulusu"]
+pairs_with = ["01a18b54-81cc-797d-9841-68d1b732760a", "01a188ea-3cb8-7efa-b715-9dacb5dc0100"]  # Ghee Rice, Beans Poriyal
+ingredients = [
+  { id = "egg", amount = 10, unit = "large" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "tamarind", amount = 1, unit = "tbsp" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 1, unit = "tsp" },
+  { id = "fenugreek-seeds", amount = 0.25, unit = "tsp" },
+  { id = "curry-leaves", amount = 2, unit = "sprig" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "jaggery", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Lower the eggs into a pan of the water at a rolling boil and boil for 10 minutes, until hard-boiled.",
+  "Cool the eggs in cold water for 5 minutes, until easy to handle, then peel them and make a few shallow slits in each.",
+  "Soak the tamarind in a little fresh hot water for 10 minutes, then squeeze it and strain the juice, discarding the pulp.",
+  "Thinly slice the onion, chop the tomato and slit the green chillies.",
+  "Heat the oil in a heavy pan over medium heat. Add the mustard seeds, fenugreek seeds and curry leaves and fry for 30 seconds, until the seeds pop.",
+  "Add the onion and green chillies and cook for 8 minutes, until golden.",
+  "Stir in the ginger-garlic paste and fry for 1 minute, until the raw smell goes.",
+  "Add the turmeric, red chilli powder, coriander powder and tomato and cook for 4 minutes, until soft.",
+  "Pour in the tamarind juice, a little more fresh water, the jaggery and most of the salt and simmer for 8 minutes, until slightly thick.",
+  "Add the eggs and simmer for 5 minutes, spooning the gravy over, until they take on its colour and the gravy coats a spoon.",
+  "Taste and add the rest of the salt or a little more jaggery if needed. Scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc42-7a26-8ab7-3f0dc3760810"
+name = "Ajitsuke Tamago"
+serves = 4
+prep_minutes = 15
+cook_minutes = 10
+plan_ahead = { wait_minutes = 240, note = "marinate for 4 hours or overnight" }
+cuisine = "japanese"
+courses = ["snacks-starters"]
+moods = ["savoury", "sweet"]
+also_known_as = ["ramen eggs", "ajitama", "shoyu tamago"]
+pairs_with = ["01a18c12-058f-7662-80eb-6650ca8f7264", "01a18c12-058c-79a2-bbdb-2322eab198b0", "01a18c12-058a-7d1f-979e-239d8d907c5e"]  # Shoyu Ramen, Vegetable Ramen, Miso Soup
+ingredients = [
+  { id = "soy-sauce", amount = 4, unit = "tbsp" },
+  { id = "mirin", amount = 4, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "egg", amount = 8, unit = "large" },
+]
+steps = [
+  "Warm the soy sauce, mirin, sugar and a little of the water in a small pan for 2 minutes, stirring, until the sugar dissolves.",
+  "Leave the marinade to cool completely.",
+  "Heat the rest of the water in a deep pan for about 10 minutes, until it reaches a rolling boil.",
+  "Lower in the eggs straight from the fridge and boil for 6 minutes 30 seconds, until the whites are set but the yolks still soft.",
+  "Lift the eggs into a bowl of very cold water and leave for 5 minutes, until cool enough to handle.",
+  "Peel the eggs carefully, tapping them all over first.",
+  "Put the eggs in a small container or zip bag and pour over the cooled marinade so they are covered.",
+  "Cover and chill for at least 4 hours, or overnight, turning the eggs once.",
+  "Lift the eggs out and halve them lengthways.",
+  "Taste a half and brush with a little more marinade if needed. Serve cold.",
+]
+
+[[recipe]]
+id = "01a24098-bc43-79f3-a6a6-7534b15e8b52"
+name = "Nandu Masala"
+serves = 4
+prep_minutes = 30
+cook_minutes = 40
+cuisine = "south-indian"
+courses = ["mains"]
+moods = ["spicy", "savoury", "hearty"]
+also_known_as = ["chettinad crab masala", "nandu kuzhambu", "crab masala"]
+pairs_with = ["01a18b54-81cc-797d-9841-68d1b732760a", "01a188ea-3c9a-72ea-8684-721851036d44"]  # Ghee Rice, Rasam
+ingredients = [
+  { id = "crab", amount = 800, unit = "g" },
+  { id = "shallot", amount = 150, unit = "g" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "dried-red-chillies", amount = 6, unit = "piece" },
+  { id = "coriander-seeds", amount = 1, unit = "tbsp" },
+  { id = "black-pepper", amount = 2, unit = "tsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "fennel-seeds", amount = 1.5, unit = "tsp" },
+  { id = "coconut", amount = 4, unit = "tbsp" },
+  { id = "water", amount = 250, unit = "ml" },
+  { id = "sesame-oil", amount = 3, unit = "tbsp" },
+  { id = "curry-leaves", amount = 3, unit = "sprig" },
+  { id = "ginger-garlic-paste", amount = 1.5, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+]
+steps = [
+  "Clean the crab, remove the spongy gills, halve each body and crack the claws lightly with the back of a heavy knife.",
+  "Thinly slice the shallots and chop the tomato.",
+  "Dry-roast the dried red chillies, coriander seeds, black pepper, cumin seeds and half the fennel seeds over low heat for 2 minutes, until fragrant.",
+  "Add the coconut and toast for 2 minutes more, until golden.",
+  "Cool the spices, then grind them to a fine paste with a splash of the water.",
+  "Heat the sesame oil in a wide pan over medium heat. Add the rest of the fennel seeds and the curry leaves and fry for 30 seconds, until they crackle.",
+  "Add the shallots and cook for 8 minutes, until golden.",
+  "Stir in the ginger-garlic paste and fry for 1 minute, until fragrant.",
+  "Add the tomato, turmeric and most of the salt and cook for 5 minutes, until soft.",
+  "Add the ground masala and the rest of the water and simmer for 5 minutes, until thick and glossy.",
+  "Add the crab, toss to coat, cover and cook for 15 minutes, turning now and then, until it turns bright red and the meat is opaque.",
+  "Uncover and cook for 3 minutes more, until the masala clings to the crab.",
+  "Taste and add the rest of the salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc44-774f-87c6-d3916ef6e6dd"
+name = "Tandoori Pomfret"
+serves = 4
+prep_minutes = 25
+cook_minutes = 20
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["smoky", "spicy", "tangy"]
+also_known_as = ["tandoori paplet", "tandoori fish"]
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188ac-05a9-7419-8d55-e9c12cddd474", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Mint Chutney, Tandoori Roti, Kachumber Salad
+ingredients = [
+  { id = "pomfret", amount = 4, unit = "medium" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "hung-curd", amount = 150, unit = "g" },
+  { id = "ginger-garlic-paste", amount = 2, unit = "tbsp" },
+  { id = "kashmiri-chilli-powder", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "carom-seeds", amount = 0.5, unit = "tsp" },
+  { id = "garam-masala", amount = 1, unit = "tsp" },
+  { id = "mustard-oil", amount = 2, unit = "tbsp" },
+  { id = "chaat-masala", amount = 1, unit = "tsp" },
+  { id = "onion", amount = 1, unit = "medium" },
+]
+steps = [
+  "Clean the pomfret, pat dry and cut three deep slashes on each side.",
+  "Rub the pomfret with half the lemon juice and half the salt and leave for 10 minutes.",
+  "Mix the hung curd, ginger-garlic paste, kashmiri chilli powder, turmeric, carom seeds, garam masala, half the mustard oil and the rest of the salt into a thick paste.",
+  "Rub the paste into the slashes and all over the pomfret, and leave for 30 minutes.",
+  "Heat the oven to 230°C.",
+  "Lay the pomfret on a rack over a lined tray and drizzle with the rest of the mustard oil.",
+  "Roast for 15 to 18 minutes, until charred at the edges and the flesh flakes at the thickest part.",
+  "Slice the onion into thin rings.",
+  "Sprinkle the pomfret with most of the chaat masala and the rest of the lemon juice.",
+  "Taste and add the rest of the chaat masala if needed. Serve hot with the onion.",
+]
+
+[[recipe]]
+id = "01a24098-bc45-7a9d-8705-67a2698a7cdc"
+name = "Veracruz-Style Fish"
+serves = 4
+prep_minutes = 15
+cook_minutes = 30
+cuisine = "mexican-latin"
+courses = ["mains"]
+moods = ["tangy", "savoury", "fresh-herby"]
+also_known_as = ["pescado a la veracruzana", "fish veracruz style", "huachinango a la veracruzana"]
+pairs_with = ["01a18c16-b1da-75e9-9ce3-dc405ae494ae", "01a18c16-b1ba-71d5-a397-f131b301bc3c", "01a15175-3c25-7f40-bf4a-9042230e50c8"]  # Mexican Rice, Pico de Gallo, Guacamole
+ingredients = [
+  { id = "cod", amount = 4, unit = "piece" },
+  { id = "lime", amount = 1, unit = "medium" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "olives", amount = 60, unit = "g" },
+  { id = "capers", amount = 2, unit = "tbsp" },
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "bay-leaves", amount = 2, unit = "piece" },
+  { id = "oregano", amount = 1, unit = "tsp" },
+  { id = "canned-tomatoes", amount = 1, unit = "can" },
+  { id = "pickled-jalapenos", amount = 2, unit = "tbsp" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Pat the cod dry and season with the lime juice, half the salt and the black pepper.",
+  "Thinly slice the onion and garlic, halve the olives and rinse the capers.",
+  "Heat the olive oil in a wide pan over medium heat. Cook the onion for 6 minutes, until soft and translucent.",
+  "Add the garlic, bay leaves and oregano and cook for 1 minute, until fragrant.",
+  "Add the canned tomatoes and the rest of the salt and simmer for 10 minutes, until thick.",
+  "Stir in the olives, capers and pickled jalapenos and simmer for 2 minutes, until hot.",
+  "Nestle the cod into the sauce, spoon some over, cover and simmer for 8 to 10 minutes, until the cod flakes easily.",
+  "Chop the parsley and scatter it over.",
+  "Taste the sauce and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc46-7da8-8e4e-5cac13f692dd"
+name = "Mackerel Recheado"
+serves = 4
+prep_minutes = 25
+cook_minutes = 25
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["spicy", "tangy", "crispy"]
+also_known_as = ["bangda recheado", "goan stuffed mackerel"]
+pairs_with = ["01a18b58-530f-777a-b779-a17ca0df81c2", "01a18b58-52f8-7dc1-aa5b-d45b61ab1754", "01a18b54-81c7-70ee-be9d-ec402bc962fd"]  # Sol Kadhi, Varan Bhaat, Coconut Rice
+ingredients = [
+  { id = "dried-red-chillies", amount = 10, unit = "piece" },
+  { id = "cane-vinegar", amount = 0.25, unit = "cup" },
+  { id = "mackerel", amount = 4, unit = "piece" },
+  { id = "garlic", amount = 6, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "piece" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "cloves", amount = 4, unit = "piece" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "oil", amount = 3, unit = "tbsp" },
+]
+steps = [
+  "Soak the dried red chillies in the cane vinegar for 15 minutes, until soft.",
+  "Clean the mackerel, slit each one along the belly to make a deep pocket and pat dry.",
+  "Blend the chillies and cane vinegar with the garlic, ginger, cumin seeds, black pepper, cloves, cinnamon, turmeric, sugar and most of the salt to a thick, smooth paste.",
+  "Stuff the paste into the mackerel and rub the rest over the outside, and leave for 20 minutes.",
+  "Heat the oil in a large frying pan over medium heat.",
+  "Fry the mackerel in batches for 5 to 6 minutes on each side, until crisp and the flesh near the bone is opaque.",
+  "Drain on kitchen paper.",
+  "Taste and sprinkle over the rest of the salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc47-7092-89ee-0e9ddfa777db"
+name = "Soya Kofta Curry"
+serves = 4
+prep_minutes = 30
+cook_minutes = 40
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["spicy", "creamy", "hearty"]
+weather = ["cosy-night-in"]
+also_known_as = ["soya chunks kofta curry", "soya kofta"]
+pairs_with = ["01a15175-3c10-76ca-bf43-23fffb096acd", "01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Jeera Rice, Phulka, Laccha Onion
+ingredients = [
+  { id = "water", amount = 1.25, unit = "l" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "soya-chunks", amount = 150, unit = "g" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "tomato", amount = 3, unit = "medium" },
+  { id = "cashews", amount = 20, unit = "g" },
+  { id = "gram-flour", amount = 3, unit = "tbsp" },
+  { id = "garam-masala", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 2.5, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "kashmiri-chilli-powder", amount = 2, unit = "tsp" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+]
+steps = [
+  "Bring most of the water to the boil, add the soya chunks with a little of the salt and simmer for 5 minutes, until soft.",
+  "Drain, cool and squeeze the soya chunks dry.",
+  "Pulse the soya chunks in a food processor for a few seconds at a time, until finely minced.",
+  "Finely chop the green chillies and coriander leaves, roughly chop the onion and tomato, and soak the cashews in plenty of hot water.",
+  "Mix the soya mince with the gram flour, half the green chillies, half the coriander leaves, half the garam masala and a little more of the salt, and knead for 2 minutes, until it forms a firm dough.",
+  "Roll the dough into 3 cm koftas.",
+  "Heat most of the oil in a non-stick frying pan over medium heat. Fry the koftas for 6 minutes, turning, until browned all over, then lift out.",
+  "Blend the onion, tomato and drained cashews to a smooth paste.",
+  "Heat the rest of the oil in a heavy pan over medium heat. Add the cumin seeds and fry for 30 seconds, until they crackle.",
+  "Add the ginger-garlic paste and the rest of the green chillies and fry for 1 minute, until fragrant.",
+  "Add the blended paste, turmeric, kashmiri chilli powder and coriander powder and cook for 12 minutes, stirring often, until thick and the oil separates.",
+  "Pour in the rest of the water and most of the rest of the salt and simmer for 5 minutes, until the gravy is smooth.",
+  "Add the koftas and the rest of the garam masala and simmer for 3 minutes, until they soak up a little of the gravy.",
+  "Taste and add the last of the salt if needed. Scatter over the rest of the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc48-7bbb-9dc4-8fdd8445ef37"
+name = "Tofu Jalfrezi"
+serves = 3
+prep_minutes = 20
+cook_minutes = 25
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["spicy", "tangy", "savoury"]
+also_known_as = ["tofu jhalfrezi"]
+pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c10-76ca-bf43-23fffb096acd", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Phulka, Jeera Rice, Kachumber Salad
+ingredients = [
+  { id = "tofu", amount = 450, unit = "g" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "bell-pepper", amount = 2, unit = "medium" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "green-chillies", amount = 3, unit = "piece" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "kashmiri-chilli-powder", amount = 1.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "tomato-paste", amount = 1, unit = "tbsp" },
+  { id = "white-vinegar", amount = 1, unit = "tbsp" },
+  { id = "garam-masala", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
+  "Cut the onion and bell pepper into large squares, chop the tomato, slice the green chillies and finely chop the garlic and ginger.",
+  "Heat half the oil in a wok over medium-high heat. Fry the tofu for 6 minutes, turning, until golden on all sides, then lift out.",
+  "Add the rest of the oil and the cumin seeds and fry for 30 seconds, until they crackle.",
+  "Add the garlic, ginger and green chillies and stir-fry for 1 minute, until fragrant.",
+  "Stir in the turmeric, kashmiri chilli powder, coriander powder, tomato paste and tomato and cook for 4 minutes, until saucy.",
+  "Add the onion and bell pepper and stir-fry over high heat for 4 minutes, until charred at the edges but still crisp.",
+  "Return the tofu with the white vinegar, garam masala and most of the salt and toss for 2 minutes, until hot and coated.",
+  "Taste and add the rest of the salt if needed. Scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc49-72f3-8d03-de3fec0c13a1"
+name = "Tofu Tinga Tacos"
+serves = 4
+prep_minutes = 20
+cook_minutes = 30
+cuisine = "mexican-latin"
+courses = ["mains"]
+moods = ["smoky", "spicy", "tangy"]
+also_known_as = ["tinga de tofu", "tofu tinga"]
+pairs_with = ["01a18c16-b1ba-71d5-a397-f131b301bc3c", "01a15175-3c25-7f40-bf4a-9042230e50c8"]  # Pico de Gallo, Guacamole
+ingredients = [
+  { id = "tofu", amount = 600, unit = "g" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "red-cabbage", amount = 100, unit = "g" },
+  { id = "radish", amount = 50, unit = "g" },
+  { id = "dried-red-chillies", amount = 2, unit = "piece" },
+  { id = "water", amount = 120, unit = "ml" },
+  { id = "canned-tomatoes", amount = 1, unit = "can" },
+  { id = "smoked-paprika", amount = 2, unit = "tsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "oregano", amount = 1, unit = "tsp" },
+  { id = "olive-oil", amount = 1.5, unit = "tbsp" },
+  { id = "bay-leaves", amount = 2, unit = "piece" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "corn-tortillas", amount = 8, unit = "piece" },
+  { id = "lime", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes, then crumble it into shreds with your fingers.",
+  "Thinly slice the onion, peel the garlic, finely shred the red cabbage and thinly slice the radish.",
+  "Soak the dried red chillies in the water, just off the boil, for 10 minutes, until soft.",
+  "Blend the chillies and their water with the canned tomatoes, garlic, smoked paprika, cumin powder and oregano until smooth.",
+  "Heat the olive oil in a wide pan over medium heat. Cook the onion for 8 minutes, until soft and golden.",
+  "Add the tofu and fry for 5 minutes, until lightly browned in places.",
+  "Pour in the blended chilli mixture, add the bay leaves and most of the salt and simmer for 10 minutes, until thick and clinging to the tofu.",
+  "Warm the corn tortillas in a dry frying pan for 30 seconds on each side, until soft and pliable.",
+  "Fill the tortillas with the tinga, red cabbage, radish and coriander leaves, and squeeze over the lime.",
+  "Taste a taco and sprinkle the rest of the salt over the tinga if needed. Serve at once.",
+]
+
+[[recipe]]
+id = "01a24098-bc4a-70c5-af43-47b65484dbb4"
+name = "Tofu Chanpuru"
+serves = 3
+prep_minutes = 20
+cook_minutes = 15
+cuisine = "japanese"
+courses = ["mains"]
+moods = ["savoury", "light", "hearty"]
+also_known_as = ["goya chanpuru", "okinawan tofu stir-fry", "goya champuru"]
+pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-059c-795e-86e7-3cf49987770d"]  # Miso Soup, Cucumber Sunomono, Edamame with Sea Salt
+ingredients = [
+  { id = "tofu", amount = 450, unit = "g" },
+  { id = "bitter-gourd", amount = 2, unit = "small" },
+  { id = "salt", amount = 0.75, unit = "tsp" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "carrot", amount = 1, unit = "medium" },
+  { id = "bean-sprouts", amount = 150, unit = "g" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 2, unit = "tbsp" },
+  { id = "sake", amount = 1, unit = "tbsp" },
+  { id = "sesame-oil", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Press the tofu between kitchen paper under a heavy board for 15 minutes.",
+  "Halve the bitter gourd lengthways, scoop out the seeds and slice it thinly.",
+  "Rub the bitter gourd with half the salt and leave for 10 minutes, then rinse it and squeeze it dry.",
+  "Slice the onion and cut the carrot into thin matchsticks. Rinse the bean sprouts.",
+  "Heat the oil in a wok over medium-high heat. Tear the tofu into chunks and fry for 6 minutes, turning, until golden on most sides, then lift out.",
+  "Add the bitter gourd, onion and carrot and stir-fry for 4 minutes, until just tender.",
+  "Add the bean sprouts and return the tofu, then stir-fry for 1 minute, until the sprouts are hot but still crisp.",
+  "Pour in the soy sauce and sake and toss for 30 seconds, until absorbed.",
+  "Drizzle with the sesame oil and season with the black pepper.",
+  "Taste and add the rest of the salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc4b-75a9-a7bf-331e4d8d55c4"
+name = "Mutta Thoran"
+serves = 2
+prep_minutes = 10
+cook_minutes = 12
+cuisine = "south-indian"
+courses = ["breakfast", "sides"]
+moods = ["savoury", "comforting", "light"]
+also_known_as = ["egg thoran", "kerala egg scramble", "mutta podimas"]
+pairs_with = ["01a188e6-a859-75ba-bfec-282fbe3f42b8", "01a188e6-a85e-7a81-95c3-da336c547c81", "01a188e6-a85b-7547-9e70-1b8b55331ede"]  # Appam, Puttu, Idiyappam
+ingredients = [
+  { id = "shallot", amount = 4, unit = "piece" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "egg", amount = 7, unit = "large" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 0.75, unit = "tsp" },
+  { id = "coconut-oil", amount = 0.75, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "coconut", amount = 3, unit = "tbsp" },
+]
+steps = [
+  "Finely chop the shallots and green chillies.",
+  "Beat the eggs with the turmeric, black pepper and most of the salt.",
+  "Heat the coconut oil in a frying pan over medium heat. Add the mustard seeds and curry leaves and fry for 30 seconds, until the seeds pop.",
+  "Add the shallots and green chillies and cook for 4 minutes, until soft and lightly golden.",
+  "Pour in the eggs and leave for 30 seconds, then stir for 2 to 3 minutes, until they set into small, dry crumbs.",
+  "Add the coconut and toss for 1 minute, until warmed through.",
+  "Taste and add the rest of the salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc4c-7aea-a551-ddbe75337501"
+name = "Khai Palo"
+serves = 4
+prep_minutes = 15
+cook_minutes = 50
+cuisine = "thai"
+courses = ["mains"]
+moods = ["sweet", "savoury", "comforting"]
+weather = ["rainy-day-cosy"]
+also_known_as = ["thai five spice egg stew", "kai palo"]
+pairs_with = ["01a18c0c-0cc9-72e1-a05c-a224cdf481aa", "01a18c0c-0cc7-7be5-8dad-725bbc89a6d1"]  # Som Tam, Pineapple Fried Rice
+ingredients = [
+  { id = "egg", amount = 8, unit = "large" },
+  { id = "water", amount = 1, unit = "l" },
+  { id = "tofu", amount = 300, unit = "g" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "coriander-leaves", amount = 15, unit = "g" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "palm-sugar", amount = 2, unit = "tbsp" },
+  { id = "soy-sauce", amount = 3, unit = "tbsp" },
+  { id = "dark-soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "chinese-five-spice", amount = 1, unit = "tsp" },
+  { id = "star-anise", amount = 2, unit = "piece" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+]
+steps = [
+  "Lower the eggs into a pan of plenty of water at a rolling boil and boil for 10 minutes, until hard-boiled.",
+  "Cool the eggs in cold water for 5 minutes, until easy to handle, then peel them.",
+  "Cut the tofu into large cubes and pat dry.",
+  "Pound the garlic, the coriander stems and the black pepper to a rough paste, keeping the coriander leaves for the end.",
+  "Heat the oil in a deep pan over medium heat. Fry the tofu for 6 minutes, turning, until golden, then lift out.",
+  "Fry the garlic paste for 1 minute, until fragrant, then add the palm sugar and stir for 2 minutes, until it melts and turns amber.",
+  "Add the soy sauce, dark soy sauce, five spice powder, star anise and cinnamon, then pour in the water.",
+  "Add the eggs and tofu and simmer gently for 30 minutes, turning the eggs now and then, until they are deep brown and the broth is fragrant.",
+  "Scatter over the coriander leaves.",
+  "Taste the broth and add a little more soy sauce or palm sugar if needed; it should be sweet and salty. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc4d-783d-968f-d3c149f9b8bb"
+name = "Prawn Koliwada"
+serves = 4
+prep_minutes = 25
+cook_minutes = 20
+cuisine = "street-food"
+courses = ["snacks-starters"]
+moods = ["crispy", "spicy", "tangy"]
+also_known_as = ["koliwada prawns", "prawns koliwada fry"]
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a15175-3c2a-7329-8454-367648dbe421"]  # Mint Chutney, Nimbu Pani
+ingredients = [
+  { id = "prawns", amount = 800, unit = "g" },
+  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "gram-flour", amount = 4, unit = "tbsp" },
+  { id = "rice-flour", amount = 1, unit = "tbsp" },
+  { id = "kashmiri-chilli-powder", amount = 2, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "carom-seeds", amount = 0.5, unit = "tsp" },
+  { id = "water", amount = 3, unit = "tbsp" },
+  { id = "oil", amount = 500, unit = "ml" },
+  { id = "chaat-masala", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Peel and devein the prawns, leaving the tails on, and pat them dry.",
+  "Toss the prawns with half the lemon juice, the ginger-garlic paste and half the salt and leave for 15 minutes.",
+  "Mix the gram flour, rice flour, kashmiri chilli powder, turmeric, carom seeds and the rest of the salt with the water to a thick batter that clings.",
+  "Coat the prawns in the batter.",
+  "Heat the oil in a deep pan over medium-high heat for about 5 minutes, until a drop of batter sizzles and rises at once.",
+  "Fry the prawns in small batches for 3 to 4 minutes, until deep golden and crisp.",
+  "Drain on kitchen paper and sprinkle over most of the chaat masala and the rest of the lemon juice.",
+  "Taste one and add the rest of the chaat masala if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc4e-7b18-9e37-2f0a3061d0cf"
+name = "Uppu Kari"
+serves = 4
+prep_minutes = 15
+cook_minutes = 95
+cuisine = "south-indian"
+courses = ["mains"]
+moods = ["spicy", "savoury", "hearty"]
+also_known_as = ["chettinad uppu kari", "salt and chilli mutton"]
+pairs_with = ["01a18b54-81cc-797d-9841-68d1b732760a", "01a188ea-3c9a-72ea-8684-721851036d44", "01a188ea-3cb8-7efa-b715-9dacb5dc0100"]  # Ghee Rice, Rasam, Beans Poriyal
+ingredients = [
+  { id = "mutton", amount = 800, unit = "g" },
+  { id = "shallot", amount = 200, unit = "g" },
+  { id = "garlic", amount = 6, unit = "clove" },
+  { id = "dried-red-chillies", amount = 12, unit = "piece" },
+  { id = "sesame-oil", amount = 3, unit = "tbsp" },
+  { id = "fennel-seeds", amount = 1, unit = "tsp" },
+  { id = "curry-leaves", amount = 3, unit = "sprig" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "water", amount = 500, unit = "ml" },
+]
+steps = [
+  "Cut the mutton into small pieces, rinse and drain well.",
+  "Peel the shallots and garlic and lightly crush them, and break the dried red chillies in half.",
+  "Heat the sesame oil in a heavy pan over medium heat. Add the fennel seeds, curry leaves and dried red chillies and fry for 1 minute, until the chillies darken.",
+  "Add the shallots and garlic and cook for 8 minutes, until soft and golden.",
+  "Add the mutton, turmeric and most of the salt and stir-fry over high heat for 8 minutes, until the meat is browned all over.",
+  "Pour in the water, cover and simmer over low heat for 60 to 70 minutes, stirring now and then, until the mutton is very tender.",
+  "Uncover and cook over medium-high heat for 10 minutes, stirring often, until the liquid has gone and the mutton is dark and coated in the sesame oil.",
+  "Taste and add the rest of the salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc4f-7c40-bffc-3f557b90bba7"
+name = "Ojingeo Bokkeum"
+serves = 3
+prep_minutes = 20
+cook_minutes = 12
+cuisine = "korean"
+courses = ["mains"]
+moods = ["spicy", "sweet", "savoury"]
+also_known_as = ["korean spicy squid stir-fry", "ojingeo bokkeum spicy squid"]
+pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b6-76f0-b1d1-fa24c33911e9"]  # Kongnamul Muchim, Gyeran Mari
+ingredients = [
+  { id = "squid", amount = 500, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "carrot", amount = 1, unit = "small" },
+  { id = "cabbage", amount = 150, unit = "g" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "spring-onions", amount = 3, unit = "piece" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "gochujang", amount = 2, unit = "tbsp" },
+  { id = "gochugaru", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 2, unit = "tsp" },
+  { id = "sesame-oil", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "sesame-seeds", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Clean the squid, score the inside of the tubes in a criss-cross pattern and cut into bite-sized strips.",
+  "Slice the onion, cut the carrot into thin strips, cut the cabbage into squares, slice the green chillies and cut the spring onions into short lengths.",
+  "Mince the garlic and grate the ginger, then mix them with the gochujang, gochugaru, soy sauce, sugar and sesame oil.",
+  "Heat the oil in a wok over high heat. Stir-fry the onion, carrot and cabbage for 3 minutes, until starting to soften.",
+  "Add the squid and stir-fry for 1 minute, until it starts to curl and turn white.",
+  "Add the sauce and green chillies and stir-fry for 2 minutes, until the squid is just cooked and glossy.",
+  "Toss in the spring onions for 30 seconds, until bright green.",
+  "Taste and add a splash more soy sauce if needed. Sprinkle with the sesame seeds and serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc50-702e-8417-660582d9422e"
+name = "Tagliata"
+serves = 2
+prep_minutes = 10
+cook_minutes = 12
+cuisine = "italian"
+courses = ["mains"]
+moods = ["savoury", "fresh-herby", "hearty"]
+also_known_as = ["tagliata di manzo", "italian sliced steak"]
+pairs_with = ["01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a18bbd-3d0b-7ac3-b229-7b08b4010644"]  # Focaccia, Panzanella
+ingredients = [
+  { id = "beef", amount = 400, unit = "g" },
+  { id = "rosemary", amount = 1, unit = "tsp" },
+  { id = "garlic", amount = 1, unit = "clove" },
+  { id = "cherry-tomatoes", amount = 150, unit = "g" },
+  { id = "extra-virgin-olive-oil", amount = 1.5, unit = "tbsp" },
+  { id = "salt", amount = 0.75, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "parmesan", amount = 20, unit = "g" },
+  { id = "rocket", amount = 60, unit = "g" },
+  { id = "balsamic-vinegar", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Take the beef out of the fridge 20 minutes before cooking and pat it dry.",
+  "Finely chop the rosemary, crush the garlic and halve the cherry tomatoes.",
+  "Rub the beef with a little of the extra-virgin olive oil, the rosemary, garlic, most of the salt and the black pepper.",
+  "Heat a griddle pan over high heat for 5 minutes, until smoking.",
+  "Sear the beef for 3 to 4 minutes on each side, until well charred and 52°C in the middle for medium-rare.",
+  "Rest the beef on a board for 5 minutes, until the juices settle.",
+  "Shave the parmesan with a vegetable peeler.",
+  "Toss the rocket and cherry tomatoes with half the rest of the extra-virgin olive oil and the balsamic vinegar.",
+  "Slice the beef thinly against the grain and lay it over the rocket.",
+  "Drizzle with the last of the extra-virgin olive oil and scatter over the parmesan.",
+  "Taste and add the rest of the salt if needed. Serve at once.",
+]
+
+[[recipe]]
+id = "01a24098-bc51-7c4a-9a97-0ec1302f28ce"
+name = "Methi Tofu"
+serves = 3
+prep_minutes = 20
+cook_minutes = 30
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["creamy", "savoury", "comforting"]
+also_known_as = ["methi tofu masala", "fenugreek tofu curry"]
+pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c10-76ca-bf43-23fffb096acd", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Phulka, Jeera Rice, Laccha Onion
+ingredients = [
+  { id = "tofu", amount = 450, unit = "g" },
+  { id = "fenugreek-leaves", amount = 100, unit = "g" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "cashews", amount = 15, unit = "g" },
+  { id = "water", amount = 250, unit = "ml" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "hung-curd", amount = 150, unit = "g" },
+  { id = "garam-masala", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
+  "Pick and chop the fenugreek leaves.",
+  "Rub the fenugreek leaves with a little of the salt and leave for 10 minutes, then squeeze out the bitter juice.",
+  "Blend the onion, tomato, green chillies and cashews with a splash of the water to a smooth paste.",
+  "Heat a third of the oil in a non-stick pan over medium heat. Fry the tofu for 6 minutes, turning, until golden, then lift out.",
+  "Add the rest of the oil and the cumin seeds and fry for 30 seconds, until they crackle.",
+  "Stir in the ginger-garlic paste and fry for 1 minute, until the raw smell goes.",
+  "Add the blended paste, turmeric and coriander powder and cook for 10 minutes, stirring often, until thick and the oil separates.",
+  "Add the fenugreek leaves and cook for 3 minutes, until wilted.",
+  "Take the pan off the heat and stir in the whisked hung curd a spoonful at a time, until smooth, so it doesn't split.",
+  "Add the rest of the water and most of the rest of the salt and simmer gently for 5 minutes, until creamy.",
+  "Add the tofu and garam masala and simmer for 2 minutes, until hot through.",
+  "Taste and add the last of the salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc52-7df3-9334-a80d55776d05"
+name = "Chilli Soya"
+serves = 4
+prep_minutes = 20
+cook_minutes = 20
+cuisine = "indo-chinese"
+courses = ["snacks-starters"]
+moods = ["spicy", "savoury", "crispy"]
+also_known_as = ["chilli soya chunks", "chilli meal maker"]
+pairs_with = ["01a18ba9-fdbf-7184-9155-c47cc6706208", "01a18ba9-fda0-7088-9d35-66b6ea197a87"]  # Hot and Sour Soup, Schezwan Fried Rice
+ingredients = [
+  { id = "water", amount = 1, unit = "l" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "soya-chunks", amount = 150, unit = "g" },
+  { id = "cornflour", amount = 2, unit = "tbsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "garlic", amount = 6, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "green-chillies", amount = 4, unit = "piece" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "bell-pepper", amount = 1, unit = "large" },
+  { id = "spring-onions", amount = 3, unit = "piece" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "soy-sauce", amount = 2, unit = "tbsp" },
+  { id = "dark-soy-sauce", amount = 1, unit = "tsp" },
+  { id = "white-vinegar", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Bring the water to the boil with half the salt, add the soya chunks and simmer for 5 minutes, until soft.",
+  "Drain, cool and squeeze the soya chunks dry, then toss them with the cornflour, black pepper and a little more of the salt.",
+  "Finely chop the garlic and ginger, slit the green chillies, cut the onion and bell pepper into squares and slice the spring onions.",
+  "Heat most of the oil in a wok over medium-high heat. Fry the soya chunks for 5 minutes, turning, until crisp, then lift out.",
+  "Add the rest of the oil with the garlic, ginger and green chillies and stir-fry for 30 seconds, until fragrant.",
+  "Add the onion and bell pepper and stir-fry over high heat for 2 minutes, until charred at the edges but still crisp.",
+  "Add the soy sauce, dark soy sauce, white vinegar, sugar and the soya chunks and toss for 2 minutes, until coated and dry.",
+  "Toss in the spring onions.",
+  "Taste and add the rest of the salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc53-7fed-96f9-a6a29c67adea"
+name = "Tofu Saag"
+serves = 3
+prep_minutes = 20
+cook_minutes = 35
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["savoury", "comforting", "hearty"]
+weather = ["warming"]
+also_known_as = ["sarson tofu", "tofu palak saag"]
+pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Phulka, Laccha Onion
+ingredients = [
+  { id = "tofu", amount = 400, unit = "g" },
+  { id = "mustard-greens", amount = 300, unit = "g" },
+  { id = "spinach", amount = 200, unit = "g" },
+  { id = "water", amount = 120, unit = "ml" },
+  { id = "cornmeal", amount = 1, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into cubes.",
+  "Wash and roughly chop the mustard greens and spinach.",
+  "Cook the greens with the water in a covered pan over medium heat for 12 minutes, until very soft.",
+  "Blend the greens with the cornmeal to a coarse puree.",
+  "Finely chop the onion, tomato, ginger, garlic and green chillies.",
+  "Heat a third of the oil in a non-stick pan over medium heat. Fry the tofu for 6 minutes, turning, until golden, then lift out.",
+  "Add the rest of the oil and the cumin seeds and fry for 30 seconds, until they crackle.",
+  "Add the onion, ginger, garlic and green chillies and cook for 6 minutes, until golden.",
+  "Add the tomato and red chilli powder and cook for 3 minutes, until soft.",
+  "Stir in the puree and most of the salt and simmer for 8 minutes, stirring, until thick and glossy.",
+  "Fold in the tofu and garam masala and simmer for 2 minutes, until hot through.",
+  "Taste and add the rest of the salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc54-788d-aaba-8628de83f46b"
+name = "Dimer Dalna"
+serves = 3
+prep_minutes = 15
+cook_minutes = 40
+cuisine = "east-indian"
+courses = ["mains"]
+moods = ["spicy", "comforting", "hearty"]
+also_known_as = ["bengali egg curry", "dimer jhol", "egg dalna"]
+pairs_with = ["01a18b6e-647d-7e64-8d07-9f5e19ad4398", "01a18b6c-2314-7050-bfd8-e8715f0078ad"]  # Luchi, Begun Bhaja
+ingredients = [
+  { id = "egg", amount = 10, unit = "large" },
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "potato", amount = 1, unit = "small" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "turmeric", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 1.25, unit = "tsp" },
+  { id = "mustard-oil", amount = 1, unit = "tbsp" },
+  { id = "bay-leaves", amount = 2, unit = "piece" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "kashmiri-chilli-powder", amount = 1.5, unit = "tsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "sugar", amount = 0.5, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Lower the eggs into a pan of the water at a rolling boil and boil for 10 minutes, until hard-boiled.",
+  "Cool the eggs in cold water for 5 minutes, until easy to handle, then peel them and prick each a few times with a fork.",
+  "Peel the potato and cut it into wedges. Grate the onion, chop the tomato and slit the green chillies.",
+  "Rub the eggs and potato with half the turmeric and a little of the salt.",
+  "Heat the mustard oil in a heavy pan over medium-high heat until it just smokes. Fry the eggs for 2 minutes, turning, until blistered and golden, then lift out.",
+  "Fry the potato for 5 minutes, until golden at the edges, then lift out.",
+  "Add the bay leaves and cumin seeds to the pan and fry for 30 seconds, until fragrant.",
+  "Add the onion and cook for 8 minutes, until golden brown.",
+  "Stir in the ginger-garlic paste, the rest of the turmeric, the kashmiri chilli powder, cumin powder and tomato and cook for 5 minutes, until the mustard oil separates.",
+  "Add the potato, a little fresh water, the green chillies, sugar and most of the rest of the salt, cover and simmer for 10 minutes, until the potato is tender.",
+  "Add the eggs and simmer for 5 minutes, until the gravy is thick and coats them.",
+  "Sprinkle over the garam masala, then taste and add the rest of the salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc55-77e0-b888-ad91ca3603f5"
+name = "Gyeran Jjim"
+serves = 2
+prep_minutes = 5
+cook_minutes = 15
+cuisine = "korean"
+courses = ["sides"]
+moods = ["savoury", "comforting", "light"]
+weather = ["under-the-weather"]
+also_known_as = ["korean steamed eggs", "gyeranjjim"]
+pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b8-7ce9-be22-d87e34acc693", "01a24098-bc2b-7358-8013-57d0896d2b8d"]  # Kongnamul Muchim, Doenjang Jjigae, Dubu Jorim
+ingredients = [
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "egg", amount = 6, unit = "large" },
+  { id = "water", amount = 180, unit = "ml" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "sesame-oil", amount = 0.5, unit = "tsp" },
+  { id = "sesame-seeds", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Finely slice the spring onions.",
+  "Beat the eggs with the water and most of the salt until smooth, then pour through a sieve into a small earthenware or heavy pot.",
+  "Stir in most of the spring onions.",
+  "Set the pot over medium heat and stir gently for 3 minutes, until the eggs start to thicken at the bottom.",
+  "Cover with a lid, turn the heat to low and cook for 8 to 10 minutes, until puffed and just set in the middle.",
+  "Drizzle with the sesame oil and scatter over the rest of the spring onions and the sesame seeds.",
+  "Taste a spoonful and sprinkle over the rest of the salt if needed. Serve hot in the pot.",
+]
+
+[[recipe]]
+id = "01a24098-bc56-7e3e-8eb8-d0ab3e664a7b"
+name = "Kakka Irachi Roast"
+serves = 4
+prep_minutes = 25
+cook_minutes = 30
+cuisine = "south-indian"
+courses = ["mains"]
+moods = ["spicy", "savoury", "hearty"]
+also_known_as = ["kerala clam roast", "kakka roast", "elumbi roast"]
+pairs_with = ["01a18bb1-05c1-7a32-9511-2d06fe5eb8aa", "01a188e6-a859-75ba-bfec-282fbe3f42b8"]  # Kappa Puzhukku, Appam
+ingredients = [
+  { id = "clams", amount = 600, unit = "g" },
+  { id = "water", amount = 120, unit = "ml" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "shallot", amount = 100, unit = "g" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "coconut-oil", amount = 2, unit = "tbsp" },
+  { id = "coconut", amount = 4, unit = "tbsp" },
+  { id = "curry-leaves", amount = 2, unit = "sprig" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "kashmiri-chilli-powder", amount = 1.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 1.5, unit = "tsp" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Scrub the clams well under running water, discarding any that stay open when tapped.",
+  "Put the clams in a pan with the water, turmeric and half the salt, cover and cook over medium heat for 6 minutes, until they open.",
+  "Discard any clams that stay shut and pick the meat from the rest.",
+  "Thinly slice the shallots and slit the green chillies.",
+  "Heat the coconut oil in a wide pan over medium heat. Add the coconut and curry leaves and fry for 3 minutes, until the coconut is golden brown.",
+  "Add the shallots and green chillies and cook for 6 minutes, until golden.",
+  "Stir in the ginger-garlic paste and fry for 1 minute, until fragrant.",
+  "Add the kashmiri chilli powder and coriander powder and fry for 30 seconds, until the coconut oil turns red.",
+  "Add the clam meat and the rest of the salt and roast over medium-high heat for 6 minutes, stirring often, until dry and coated.",
+  "Stir in the black pepper and garam masala and cook for 1 minute, until fragrant.",
+  "Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc57-770d-9590-839154ac3c54"
+name = "Kakra Jhal"
+serves = 4
+prep_minutes = 30
+cook_minutes = 35
+cuisine = "east-indian"
+courses = ["mains"]
+moods = ["spicy", "savoury", "hearty"]
+also_known_as = ["bengali crab curry", "kankrar jhal", "kakrar jhal"]
+pairs_with = ["01a18b6c-2314-7050-bfd8-e8715f0078ad", "01a18b6c-2312-71f3-9a20-bd2fa3610ad1", "01a18b6e-647d-7e64-8d07-9f5e19ad4398"]  # Begun Bhaja, Shukto, Luchi
+ingredients = [
+  { id = "crab", amount = 800, unit = "g" },
+  { id = "mustard-seeds", amount = 1.5, unit = "tbsp" },
+  { id = "poppy-seeds", amount = 1, unit = "tbsp" },
+  { id = "water", amount = 250, unit = "ml" },
+  { id = "green-chillies", amount = 4, unit = "piece" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "turmeric", amount = 1, unit = "tsp" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "mustard-oil", amount = 3, unit = "tbsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "kashmiri-chilli-powder", amount = 1.5, unit = "tsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "sugar", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Clean the crab, remove the spongy gills, halve each body and crack the claws lightly with the back of a heavy knife.",
+  "Soak the mustard seeds and poppy seeds in a little of the water for 15 minutes.",
+  "Grind the soaked seeds with half the green chillies for 2 minutes, until a smooth paste.",
+  "Finely chop the onion and tomato and slit the rest of the green chillies.",
+  "Rub the crab with half the turmeric and a little of the salt.",
+  "Heat the mustard oil in a wide pan over medium-high heat until it just smokes. Fry the crab for 4 minutes, turning, until it turns red, then lift out.",
+  "Add the onion and cook for 8 minutes, until golden.",
+  "Stir in the ginger-garlic paste and fry for 1 minute, until fragrant.",
+  "Add the rest of the turmeric, the kashmiri chilli powder, cumin powder and tomato and cook for 4 minutes, until soft.",
+  "Stir in the mustard paste, the rest of the water, the sugar and most of the rest of the salt and simmer for 3 minutes, until it thickens.",
+  "Add the crab and slit green chillies, cover and simmer for 10 minutes, until the meat is opaque and the gravy coats the crab.",
+  "Taste and add the rest of the salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc58-7272-8113-cba9f23a3c73"
+name = "Rara Gosht"
+serves = 4
+prep_minutes = 25
+cook_minutes = 100
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["spicy", "hearty", "savoury"]
+weather = ["cosy-night-in", "warming"]
+also_known_as = ["rara mutton", "raara meat"]
+pairs_with = ["01a188ac-05ad-7540-a452-90d483cf792b", "01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Butter Naan, Phulka, Laccha Onion
+ingredients = [
+  { id = "mutton", amount = 800, unit = "g" },
+  { id = "hung-curd", amount = 100, unit = "g" },
+  { id = "ginger-garlic-paste", amount = 2, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "onion", amount = 3, unit = "medium" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "green-chillies", amount = 3, unit = "piece" },
+  { id = "ginger", amount = 1, unit = "piece" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "bay-leaves", amount = 2, unit = "piece" },
+  { id = "black-cardamom", amount = 1, unit = "piece" },
+  { id = "green-cardamom", amount = 4, unit = "piece" },
+  { id = "cloves", amount = 4, unit = "piece" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "kashmiri-chilli-powder", amount = 2, unit = "tsp" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "water", amount = 500, unit = "ml" },
+  { id = "garam-masala", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Cut three quarters of the mutton into curry pieces and mince the rest finely, or ask the butcher to.",
+  "Mix the mutton pieces with the hung curd, half the ginger-garlic paste, the turmeric and half the salt and leave for 30 minutes.",
+  "Finely chop the onion, tomato and green chillies, cut the ginger into thin strips and chop the coriander leaves.",
+  "Heat the oil in a heavy pan over medium heat. Add the bay leaves, black cardamom, green cardamom, cloves, cinnamon and cumin seeds and fry for 30 seconds, until fragrant.",
+  "Add the onion and cook for 12 minutes, until deep golden brown.",
+  "Stir in the rest of the ginger-garlic paste and the green chillies and fry for 1 minute, until the raw smell goes.",
+  "Add the kashmiri chilli powder, coriander powder and tomato and cook for 6 minutes, until the oil separates.",
+  "Add the marinated mutton and stir-fry over high heat for 8 minutes, until browned and the marinade dries.",
+  "Pour in the water, cover and simmer over low heat for 45 minutes, until the mutton is nearly tender.",
+  "Stir in the minced mutton and the rest of the salt, breaking it up, and cook uncovered for 20 minutes, until the mince is cooked and the gravy is thick and clinging.",
+  "Add the garam masala, ginger strips and coriander leaves and cook for 2 minutes, until fragrant.",
+  "Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc59-76d8-9efd-3ad13da72032"
+name = "Cioppino"
+serves = 4
+prep_minutes = 25
+cook_minutes = 40
+cuisine = "american-british"
+courses = ["soups", "mains"]
+moods = ["savoury", "hearty", "comforting"]
+weather = ["rainy-day-cosy", "grey-gloomy"]
+also_known_as = ["san francisco fish stew", "cioppino seafood stew"]
+pairs_with = ["01a23b82-9840-7f73-b29d-60d253b4b40a", "01a18bbd-3d08-74ec-bacd-7d6722e788df"]  # Garlic Bread, Focaccia
+ingredients = [
+  { id = "mussels", amount = 500, unit = "g" },
+  { id = "prawns", amount = 300, unit = "g" },
+  { id = "cod", amount = 400, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "celery", amount = 2, unit = "piece" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "parsley", amount = 3, unit = "tbsp" },
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
+  { id = "oregano", amount = 1, unit = "tsp" },
+  { id = "bay-leaves", amount = 2, unit = "piece" },
+  { id = "tomato-paste", amount = 1, unit = "tbsp" },
+  { id = "white-wine", amount = 120, unit = "ml" },
+  { id = "canned-tomatoes", amount = 1, unit = "can" },
+  { id = "water", amount = 500, unit = "ml" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Scrub the mussels and pull off the beards, discarding any that stay open when tapped.",
+  "Peel and devein the prawns and cut the cod into large chunks.",
+  "Finely chop the onion, celery, garlic and parsley.",
+  "Heat the olive oil in a large pot over medium heat. Cook the onion and celery for 8 minutes, until soft.",
+  "Add the garlic, chilli flakes, oregano and bay leaves and cook for 1 minute, until fragrant.",
+  "Stir in the tomato paste and cook for 1 minute, until it darkens.",
+  "Pour in the white wine and simmer for 2 minutes, until reduced by half.",
+  "Add the canned tomatoes, water, most of the salt and the black pepper and simmer for 20 minutes, until slightly thick.",
+  "Add the cod and mussels, cover and simmer for 4 minutes, until the mussels start to open.",
+  "Add the prawns, cover and cook for 3 minutes, until the prawns are pink and all the mussels have opened. Discard any that stay shut.",
+  "Taste the broth and add the rest of the salt if needed. Scatter over the parsley and serve hot.",
+]
+
+[[recipe]]
+id = "01a24098-bc5a-7479-82a7-2ab81e823dc1"
+name = "Cod Provencale"
+serves = 4
+prep_minutes = 20
+cook_minutes = 35
+cuisine = "french"
+courses = ["mains"]
+moods = ["fresh-herby", "light", "savoury"]
+also_known_as = ["cabillaud a la provencale", "provencal baked cod"]
+pairs_with = ["01a18c1a-e260-7bc3-98fd-78f93a8e5b91", "01a23c28-3e99-7e7e-8f2a-02b4310a5ada"]  # Gratin Dauphinois, Carottes Rapees
+ingredients = [
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "zucchini", amount = 1, unit = "medium" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "cherry-tomatoes", amount = 300, unit = "g" },
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "herbes-de-provence", amount = 1, unit = "tsp" },
+  { id = "olives", amount = 50, unit = "g" },
+  { id = "capers", amount = 1, unit = "tbsp" },
+  { id = "white-wine", amount = 60, unit = "ml" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "cod", amount = 4, unit = "piece" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "basil", amount = 10, unit = "g" },
+]
+steps = [
+  "Heat the oven to 200°C.",
+  "Slice the onion and garlic, cut the zucchini and bell pepper into chunks and halve the cherry tomatoes.",
+  "Toss the vegetables in a baking dish with most of the olive oil, the herbes de Provence and half the salt.",
+  "Roast for 15 minutes, until the vegetables are soft and starting to colour.",
+  "Stir in the olives, capers and white wine.",
+  "Season the cod with the rest of the salt and the black pepper, nestle it into the vegetables and drizzle with the rest of the olive oil.",
+  "Roast for 12 to 15 minutes, until the cod is opaque and flakes easily.",
+  "Squeeze over the lemon and tear over the basil.",
+  "Taste the vegetables and add more salt if needed. Serve hot.",
+]
