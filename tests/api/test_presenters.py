@@ -1,6 +1,7 @@
 from dataclasses import replace
 from uuid import UUID
 
+from recipe_app.api.photos import PhotoLinks
 from recipe_app.api.presenters import (
     _scored_card,
     found_recipes,
@@ -16,6 +17,7 @@ from recipe_app.domain.recipe_search import Found
 from recipe_app.domain.units import Unit
 from tests.domain.factories import catalog, category, ingredient
 
+PHOTOS = PhotoLinks()
 CATALOG = parse_catalog(catalog(category(), ingredient()))
 RECIPE = build_recipe(
     id=UUID(int=3),
@@ -27,18 +29,17 @@ RECIPE = build_recipe(
 )
 
 
-def test_photo_url_is_versioned_by_its_hash() -> None:
-    """ADR-0008 rule 6: a regenerated photo is a new URL, so caches can keep it."""
+def test_photo_url_is_versioned() -> None:
+    """ADR-0008 rule 6, ADR-0021 rule 2: a regenerated photo is a new URL, so
+    caches can keep it."""
     content = RecipeContent(
         serves=2,
         amounts=(Amount(value=4, unit=Unit.MEDIUM),),
         steps=("Boil the potatoes.", "Serve."),
-        image=Image(
-            file=f"{RECIPE.id}.webp", sha256="0123456789ab" + "f" * 52, alt="x"
-        ),
+        image=Image(version="0123456789ab", sizes=(400, 800), alt="x"),
     )
 
-    detail = recipe_detail(RecipeWithContent(recipe=RECIPE, content=content))
+    detail = recipe_detail(RecipeWithContent(recipe=RECIPE, content=content), PHOTOS)
 
     assert detail.image is not None
     assert detail.image.url == f"/dishes/{RECIPE.id}.webp?v=0123456789ab"
@@ -51,7 +52,7 @@ def test_photo_url_is_versioned_by_its_hash() -> None:
 
 def test_the_card_carries_the_photo_with_the_same_versioned_url() -> None:
     """ADR-0010: the swipe card shows the photo, so the card has its URL."""
-    photo = Image(file=f"{RECIPE.id}.webp", sha256="0123456789ab" + "f" * 52, alt="x")
+    photo = Image(version="0123456789ab", sizes=(400, 800), alt="x")
     match = ScoredMatch(
         recipe=replace(RECIPE, image=photo),
         score_int=1,
@@ -69,12 +70,69 @@ def test_the_card_carries_the_photo_with_the_same_versioned_url() -> None:
         assumed=(),
     )
 
-    card, bare = _scored_card(match), _scored_card(plain)
+    card, bare = _scored_card(match, PHOTOS), _scored_card(plain, PHOTOS)
 
     assert card.image is not None
     assert card.image.url == f"/dishes/{RECIPE.id}.webp?v=0123456789ab"
     assert card.image.alt == "x"
     assert bare.image is None
+
+
+def test_before_the_switch_only_the_800_px_file_exists_at_its_old_path() -> None:
+    """ADR-0021 rule 5: without RECIPE_APP_MEDIA_URL, sizes has one entry."""
+    photo = Image(version="0123456789ab", sizes=(400, 800, 1200), alt="x")
+
+    image = PHOTOS.image(RECIPE.id, photo)
+
+    assert image is not None
+    old = f"/dishes/{RECIPE.id}.webp?v=0123456789ab"
+    assert image.url == old
+    assert [(s.width, s.url) for s in image.sizes] == [(800, old)]
+
+
+def test_on_the_media_host_every_size_has_a_full_url() -> None:
+    """ADR-0021 rules 2 and 5: <host>/dishes/<id>/<version>/<width>.webp,
+    smallest first, and url is always the 800 px one."""
+    photos = PhotoLinks("https://images.stovekin.app")
+    photo = Image(version="0123456789ab", sizes=(400, 800, 1200), alt="x")
+
+    image = photos.image(RECIPE.id, photo)
+
+    assert image is not None
+    folder = f"https://images.stovekin.app/dishes/{RECIPE.id}/0123456789ab"
+    assert image.url == f"{folder}/800.webp"
+    assert [(s.width, s.url) for s in image.sizes] == [
+        (400, f"{folder}/400.webp"),
+        (800, f"{folder}/800.webp"),
+        (1200, f"{folder}/1200.webp"),
+    ]
+    assert image.alt == "x"
+
+
+def test_a_card_and_its_recipe_screen_get_the_same_photo_urls() -> None:
+    photos = PhotoLinks("https://images.stovekin.app")
+    photo = Image(version="0123456789ab", sizes=(400, 800), alt="x")
+    recipe = replace(RECIPE, image=photo)
+    match = ScoredMatch(
+        recipe=recipe,
+        score_int=1,
+        match_tenths=1000,
+        matched=RECIPE.ingredients,
+        missing=(),
+        assumed=(),
+    )
+    content = RecipeContent(
+        serves=2,
+        amounts=(Amount(value=4, unit=Unit.MEDIUM),),
+        steps=("Boil the potatoes.", "Serve."),
+        image=photo,
+    )
+
+    card = _scored_card(match, photos)
+    detail = recipe_detail(RecipeWithContent(recipe=recipe, content=content), photos)
+    (pair,) = recipe_summaries([recipe], photos).results
+
+    assert card.image == detail.image == pair.image
 
 
 FACTS = NutritionFacts(
@@ -103,8 +161,8 @@ def test_the_detail_carries_every_nutrient_and_the_badges() -> None:
     """ADR-0020 rule 7: the recipe screen's panel."""
     fed = replace(RECIPE, nutrition=FACTS)
 
-    detail = recipe_detail(RecipeWithContent(recipe=fed, content=None))
-    bare = recipe_detail(RecipeWithContent(recipe=RECIPE, content=None))
+    detail = recipe_detail(RecipeWithContent(recipe=fed, content=None), PHOTOS)
+    bare = recipe_detail(RecipeWithContent(recipe=RECIPE, content=None), PHOTOS)
 
     assert detail.nutrition is not None
     assert detail.nutrition.model_dump() == {
@@ -129,18 +187,18 @@ def test_cards_carry_only_the_summary_line_and_badges() -> None:
         "badges": [Badge.HIGH_PROTEIN, Badge.HIGH_FIBRE],
     }
 
-    card = _scored_card(_scored(fed))
-    (found,) = found_recipes(Found(recipes=(fed,), total=1)).results
+    card = _scored_card(_scored(fed), PHOTOS)
+    (found,) = found_recipes(Found(recipes=(fed,), total=1), PHOTOS).results
 
     assert card.nutrition is not None
     assert card.nutrition.model_dump() == expected
     assert found.nutrition is not None
     assert found.nutrition.model_dump() == expected
-    assert _scored_card(_scored(RECIPE)).nutrition is None
+    assert _scored_card(_scored(RECIPE), PHOTOS).nutrition is None
 
 
 def test_a_recipe_without_content_still_lists_its_ingredients() -> None:
-    detail = recipe_detail(RecipeWithContent(recipe=RECIPE, content=None))
+    detail = recipe_detail(RecipeWithContent(recipe=RECIPE, content=None), PHOTOS)
 
     assert detail.serves is None
     assert detail.steps == []
@@ -161,8 +219,8 @@ def test_the_plan_ahead_wait_is_on_the_detail() -> None:
         plan_ahead={"wait_minutes": 480, "note": "soak overnight"},
     )
 
-    detail = recipe_detail(RecipeWithContent(recipe=waits, content=None))
-    plain = recipe_detail(RecipeWithContent(recipe=RECIPE, content=None))
+    detail = recipe_detail(RecipeWithContent(recipe=waits, content=None), PHOTOS)
+    plain = recipe_detail(RecipeWithContent(recipe=RECIPE, content=None), PHOTOS)
 
     assert detail.plan_ahead is not None
     assert (detail.plan_ahead.wait_minutes, detail.plan_ahead.note) == (
@@ -183,7 +241,7 @@ def test_the_plan_ahead_wait_is_on_the_summary_and_pairing() -> None:
         plan_ahead={"wait_minutes": 480, "note": "soak overnight"},
     )
 
-    soaked, plain = recipe_summaries([waits, RECIPE]).results
+    soaked, plain = recipe_summaries([waits, RECIPE], PHOTOS).results
 
     assert soaked.plan_ahead is not None
     assert (soaked.plan_ahead.wait_minutes, soaked.plan_ahead.note) == (
@@ -231,7 +289,9 @@ def test_the_detail_names_which_ingredients_bring_each_allergen() -> None:
         },
     )
 
-    detail = recipe_detail(RecipeWithContent(recipe=main, content=None, pairs=(side,)))
+    detail = recipe_detail(
+        RecipeWithContent(recipe=main, content=None, pairs=(side,)), PHOTOS
+    )
 
     assert [
         (a.allergen.value, [i.id for i in a.ingredients]) for a in detail.allergens
@@ -265,7 +325,7 @@ def test_the_card_carries_tags_and_allergens() -> None:
         assumed=(),
     )
 
-    card = _scored_card(match)
+    card = _scored_card(match, PHOTOS)
 
     assert card.cuisine is None
     assert [c.value for c in card.courses] == ["sides"]
@@ -273,4 +333,4 @@ def test_the_card_carries_tags_and_allergens() -> None:
     assert [a.value for a in card.allergens] == ["dairy"]
     assert card.jain is True
     assert card.weather_fit is False
-    assert _scored_card(replace(match, weather_fit=True)).weather_fit is True
+    assert _scored_card(replace(match, weather_fit=True), PHOTOS).weather_fit is True

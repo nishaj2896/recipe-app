@@ -75,6 +75,7 @@ export function RecipeFace({
             {...card.image}
             recipeId={card.id}
             className={styles.photo}
+            displayWidth={250}
             artSize={230}
           />
         ) : (

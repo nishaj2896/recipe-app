@@ -922,14 +922,38 @@
             "title": "Alt",
             "type": "string"
           },
+          "sizes": {
+            "description": "Every width the photo exists in, smallest first, for srcset or for picking the smallest that fills the screen.",
+            "items": {
+              "$ref": "#/components/schemas/RecipeImageSize"
+            },
+            "title": "Sizes",
+            "type": "array"
+          },
           "url": {
-            "description": "A path on the web origin, versioned by content.",
+            "description": "The 800 px photo: a full URL, or before the photos moved to their own host, a path on the web origin. Never reused for another picture, so it can be cached for a year (ADR-0021).",
             "title": "Url",
             "type": "string"
           }
         },
-        "required": ["url", "alt"],
+        "required": ["url", "alt", "sizes"],
         "title": "RecipeImage",
+        "type": "object"
+      },
+      "RecipeImageSize": {
+        "properties": {
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "width": {
+            "description": "Square, in px.",
+            "title": "Width",
+            "type": "integer"
+          }
+        },
+        "required": ["width", "url"],
+        "title": "RecipeImageSize",
         "type": "object"
       },
       "RecipeIngredient": {

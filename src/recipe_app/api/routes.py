@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from recipe_app.api import presenters
+from recipe_app.api.photos import PhotoLinks
 from recipe_app.api.problems import (
     RecipeNotFoundError,
     not_ready,
@@ -80,6 +81,14 @@ def get_staples_body(request: Request) -> CachedBody:
 
 Service = Annotated[RecipeService, Depends(get_service)]
 
+
+def get_photos(request: Request) -> PhotoLinks:
+    photos: PhotoLinks = request.app.state.photos
+    return photos
+
+
+Photos = Annotated[PhotoLinks, Depends(get_photos)]
+
 router = APIRouter(prefix="/api/v1")
 health_router = APIRouter()
 
@@ -90,7 +99,9 @@ health_router = APIRouter()
     response_model=SearchResponse,
     responses=problem_responses(413, 422, 500, 503),
 )
-async def search_recipes(request: SearchRequest, service: Service) -> SearchResponse:
+async def search_recipes(
+    request: SearchRequest, service: Service, photos: Photos
+) -> SearchResponse:
     """One swipe deck. Follow `next_cursor`, unchanged, for the next deck."""
     result = await service.search(
         SearchQuery(
@@ -112,7 +123,7 @@ async def search_recipes(request: SearchRequest, service: Service) -> SearchResp
             high_fibre=request.high_fibre,
         )
     )
-    return presenters.search_response(result)
+    return presenters.search_response(result, photos)
 
 
 @router.get(
@@ -123,6 +134,7 @@ async def search_recipes(request: SearchRequest, service: Service) -> SearchResp
 )
 async def find_recipes(
     service: Service,
+    photos: Photos,
     response: Response,
     q: Annotated[str, Query(min_length=MIN_QUERY_LENGTH, max_length=MAX_QUERY_LENGTH)],
     limit: Annotated[int, Query(ge=1, le=MAX_RESULTS)] = DEFAULT_RESULTS,
@@ -135,7 +147,7 @@ async def find_recipes(
     """
     found = await service.find(q, limit=limit, offset=offset)
     response.headers["Cache-Control"] = FIND_CACHE_CONTROL
-    return presenters.found_recipes(found)
+    return presenters.found_recipes(found, photos)
 
 
 @router.get(
@@ -146,6 +158,7 @@ async def find_recipes(
 )
 async def recipe_cards(
     service: Service,
+    photos: Photos,
     response: Response,
     ids: Annotated[list[UUID], Query(min_length=1, max_length=MAX_SUMMARY_IDS)],
 ) -> RecipeSummaries:
@@ -154,7 +167,7 @@ async def recipe_cards(
     summaries = await service.summaries(ids)
     # Changes only with a sync, like recipe search.
     response.headers["Cache-Control"] = FIND_CACHE_CONTROL
-    return presenters.recipe_summaries(summaries)
+    return presenters.recipe_summaries(summaries, photos)
 
 
 @router.api_route(
@@ -173,11 +186,11 @@ async def search_wrong_method() -> None:
     response_model=RecipeDetail,
     responses=problem_responses(404, 422, 500, 503),
 )
-async def get_recipe(recipe_id: UUID, service: Service) -> RecipeDetail:
+async def get_recipe(recipe_id: UUID, service: Service, photos: Photos) -> RecipeDetail:
     detail = await service.get_detail(recipe_id)
     if detail is None:
         raise RecipeNotFoundError(recipe_id)
-    return presenters.recipe_detail(detail)
+    return presenters.recipe_detail(detail, photos)
 
 
 @router.get(

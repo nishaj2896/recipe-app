@@ -114,7 +114,11 @@ test("a saved recipe shows its photo, and one without a photo the drawn bowl", a
     ...detailOf(card),
     image:
       card.id === matar.id
-        ? { url: `/dishes/${card.id}.webp?v=0123456789ab`, alt: "Matar paneer in a bowl" }
+        ? {
+            url: `/dishes/${card.id}.webp?v=0123456789ab`,
+            alt: "Matar paneer in a bowl",
+            sizes: [{ width: 800, url: `/dishes/${card.id}.webp?v=0123456789ab` }],
+          }
         : null,
   }));
   useDevice.setState({ saved: [matar.id, aloo.id] });

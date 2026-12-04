@@ -40,6 +40,7 @@ DEFAULT_DATA_DIR = Path("data")
 DATABASE_URL_VARIABLE = "DATABASE_URL"
 DATABASE_SCHEME = "postgresql+asyncpg"
 DOCS_VARIABLE = "API_DOCS"
+MEDIA_URL_VARIABLE = "RECIPE_APP_MEDIA_URL"
 # The one sampler the app builds (ADR-0014 rule 8); any other is refused,
 # not silently ignored.
 SAMPLER = "parentbased_traceidratio"
@@ -160,6 +161,9 @@ class ApiSettings(DatabaseSettings):
     )
     sampler: str | None = Field(None, validation_alias="OTEL_TRACES_SAMPLER")
     trust_incoming: bool = Field(False, validation_alias="TRACE_TRUST_INCOMING")
+    # Where the photos are served (ADR-0021 rule 5). Unset: their old path on
+    # the web origin.
+    media_url: str | None = Field(None, validation_alias="RECIPE_APP_MEDIA_URL")
     _keys: SigningKeys = PrivateAttr()
 
     @field_validator("api_docs", "trust_incoming", mode="before")
@@ -188,6 +192,31 @@ class ApiSettings(DatabaseSettings):
         parts = urlsplit(text)
         if parts.scheme not in ("http", "https") or not parts.hostname:
             raise ValueError("must be an http or https URL")
+        return text
+
+    @field_validator("media_url", mode="before")
+    @classmethod
+    def _check_media_url(cls, value: Any) -> str | None:
+        """Unset or empty is off; otherwise an https origin, such as
+        https://images.stovekin.app. http only for a local stand-in."""
+        if value is None or not str(value).strip():
+            return None
+        text = str(value).strip()
+        parts = urlsplit(text)
+        local = parts.hostname in ("localhost", "127.0.0.1")
+        if (
+            not parts.hostname
+            or parts.scheme not in (("http", "https") if local else ("https",))
+            or parts.path
+            or parts.query
+            or parts.fragment
+            or parts.username
+            or parts.password
+        ):
+            raise ValueError(
+                "must be an https origin with no path or trailing slash, such as"
+                " https://images.stovekin.app"
+            )
         return text
 
     @field_validator("sampler", mode="before")
@@ -280,6 +309,7 @@ class ApiSettings(DatabaseSettings):
             "OTEL_SERVICE_NAME": self.service_name,
             "OTEL_TRACES_SAMPLER_ARG": f"{self.sample_ratio:g}",
             "TRACE_TRUST_INCOMING": str(self.trust_incoming).lower(),
+            MEDIA_URL_VARIABLE: self.media_url or "(photos on the web origin)",
         }
 
 

@@ -11,7 +11,7 @@ name = "Chicken Teriyaki"
 serves = 4
 prep_minutes = 10
 cook_minutes = 15
-image = { file = "01a18c12-057c-7595-8e84-0c214eda32e4.webp", sha256 = "41d9151e1234c30818ad86996e3f16f5fcc23816d38ee4637f4014ad7f488353", alt = "Sliced chicken teriyaki glazed, with sesame seeds and spring onion" }
+image = { version = "41d9151e1234", sizes = [400, 800], alt = "Sliced chicken teriyaki glazed, with sesame seeds and spring onion" }
 cuisine = "japanese"
 courses = ["mains"]
 moods = ["sweet", "savoury"]
@@ -45,7 +45,7 @@ name = "Salmon Teriyaki"
 serves = 2
 prep_minutes = 5
 cook_minutes = 12
-image = { file = "01a18c12-057e-7570-9122-4d5aa8119343.webp", sha256 = "230caabebff869539f2ba686c3fcce4c93c988aebff93ac8b8af48c8da1da671", alt = "Salmon teriyaki with spring onions and sesame seeds" }
+image = { version = "230caabebff8", sizes = [400, 800], alt = "Salmon teriyaki with spring onions and sesame seeds" }
 cuisine = "japanese"
 courses = ["mains"]
 moods = ["sweet", "savoury"]
@@ -78,7 +78,7 @@ name = "Chicken Katsu"
 serves = 4
 prep_minutes = 20
 cook_minutes = 15
-image = { file = "01a18c12-0581-7b81-9a6b-9632b57e5a6b.webp", sha256 = "998a05bad1cd668b51b8170a59bba4b6dabeadbe44b7b8a927fe35fae5b7a399", alt = "Sliced crumbed chicken katsu with tonkatsu sauce and shredded cabbage" }
+image = { version = "998a05bad1cd", sizes = [400, 800], alt = "Sliced crumbed chicken katsu with tonkatsu sauce and shredded cabbage" }
 cuisine = "japanese"
 courses = ["mains"]
 moods = ["crispy", "savoury"]
@@ -113,7 +113,7 @@ name = "Katsu Curry"
 serves = 4
 prep_minutes = 25
 cook_minutes = 45
-image = { file = "01a18c12-0583-7039-8ac5-f83074f83c43.webp", sha256 = "c547fffd1ace22060e2aa87945bf6561e289dceeb44b50e2b933a80f9eeb7408", alt = "Sliced chicken katsu with a curry sauce of carrot and potato" }
+image = { version = "c547fffd1ace", sizes = [400, 800], alt = "Sliced chicken katsu with a curry sauce of carrot and potato" }
 cuisine = "japanese"
 courses = ["mains"]
 moods = ["savoury", "comforting", "hearty"]
@@ -190,7 +190,7 @@ name = "Gyudon"
 serves = 2
 prep_minutes = 10
 cook_minutes = 30
-image = { file = "01a18c12-0588-7c01-a328-a226413aa80d.webp", sha256 = "1395048f4ddaf7c03449a421fe88e2836b4bfe8ee33303d20080ee381ceb7d9f", alt = "Gyudon, a bowl of rice topped with thin beef, onion and spring onion" }
+image = { version = "1395048f4dda", sizes = [400, 800], alt = "Gyudon, a bowl of rice topped with thin beef, onion and spring onion" }
 cuisine = "japanese"
 courses = ["mains"]
 moods = ["savoury", "sweet", "comforting"]
@@ -226,7 +226,7 @@ name = "Miso Soup"
 serves = 4
 prep_minutes = 5
 cook_minutes = 15
-image = { file = "01a18c12-058a-7d1f-979e-239d8d907c5e.webp", sha256 = "3153b99af62aaf49b3cb311a4a42da0549973ded260a50cc9a72c1364494f295", alt = "Miso soup with tofu, wakame and spring onion in a lidded bowl" }
+image = { version = "3153b99af62a", sizes = [400, 800], alt = "Miso soup with tofu, wakame and spring onion in a lidded bowl" }
 cuisine = "japanese"
 courses = ["soups"]
 moods = ["savoury", "light"]
@@ -295,7 +295,7 @@ name = "Shoyu Ramen"
 serves = 2
 prep_minutes = 15
 cook_minutes = 25
-image = { file = "01a18c12-058f-7662-80eb-6650ca8f7264.webp", sha256 = "9a467a1f2e9eef323ec596c300b828203354cd104ddff23ea0efd09666ebfa44", alt = "Shoyu ramen with chicken, halved eggs, bamboo shoots, spring onions and nori" }
+image = { version = "9a467a1f2e9e", sizes = [400, 800], alt = "Shoyu ramen with chicken, halved eggs, bamboo shoots, spring onions and nori" }
 cuisine = "japanese"
 courses = ["soups", "mains"]
 moods = ["savoury", "comforting", "hearty"]
@@ -501,7 +501,7 @@ name = "Edamame with Sea Salt"
 serves = 4
 prep_minutes = 2
 cook_minutes = 6
-image = { file = "01a18c12-059c-795e-86e7-3cf49987770d.webp", sha256 = "08bb9bca797ed7ebd2d79a893fc492d89f48024d82625be3073e392d6d6f776b", alt = "Steamed edamame with sea salt and an empty bowl for the pods" }
+image = { version = "08bb9bca797e", sizes = [400, 800], alt = "Steamed edamame with sea salt and an empty bowl for the pods" }
 cuisine = "japanese"
 courses = ["snacks-starters"]
 moods = ["savoury", "light"]
@@ -625,7 +625,7 @@ name = "Bibimbap"
 serves = 4
 prep_minutes = 30
 cook_minutes = 30
-image = { file = "01a18c12-05a5-7159-8e6a-b67889e637dd.webp", sha256 = "48a2359f7798c9c90223b1161fdc8da2dd9e93e03febf6ec570603d7e1762bb0", alt = "Bibimbap in a stone bowl with a fried egg, vegetables and gochujang" }
+image = { version = "48a2359f7798", sizes = [400, 800], alt = "Bibimbap in a stone bowl with a fried egg, vegetables and gochujang" }
 cuisine = "korean"
 courses = ["mains"]
 moods = ["spicy", "savoury", "hearty"]
@@ -667,7 +667,7 @@ name = "Kimchi Fried Rice"
 serves = 2
 prep_minutes = 10
 cook_minutes = 12
-image = { file = "01a18c12-05a7-7b68-9f25-51ce04f8a789.webp", sha256 = "514945e23bafbf34b6da3bc4a36b6029fe75099cd9f2b68a50848b2624bd852f", alt = "Kimchi fried rice topped with a fried egg, spring onions and nori" }
+image = { version = "514945e23baf", sizes = [400, 800], alt = "Kimchi fried rice topped with a fried egg, spring onions and nori" }
 cuisine = "korean"
 courses = ["mains", "rice-breads"]
 moods = ["spicy", "tangy", "savoury"]
@@ -701,7 +701,7 @@ name = "Japchae"
 serves = 4
 prep_minutes = 25
 cook_minutes = 20
-image = { file = "01a18c12-05aa-7b8d-a68f-39e8fa1979a6.webp", sha256 = "f8aa52e83ac91209a083aeecaecc24918fe89cc54a129eef9a29aceb3f8ba3f4", alt = "Japchae, sweet potato noodles with beef, spinach, carrot, mushroom, egg strips and sesame seeds" }
+image = { version = "f8aa52e83ac9", sizes = [400, 800], alt = "Japchae, sweet potato noodles with beef, spinach, carrot, mushroom, egg strips and sesame seeds" }
 cuisine = "korean"
 courses = ["mains", "sides"]
 moods = ["savoury", "sweet"]
@@ -742,7 +742,7 @@ name = "Bulgogi"
 serves = 4
 prep_minutes = 15
 cook_minutes = 10
-image = { file = "01a18c12-05ac-7ede-bdd7-28382fdd8332.webp", sha256 = "60ff17e297580dc818f88cb2bbf09100028a4e5ac33786969d60b44a31a66655", alt = "Bulgogi beef with sesame seeds and spring onion" }
+image = { version = "60ff17e29758", sizes = [400, 800], alt = "Bulgogi beef with sesame seeds and spring onion" }
 cuisine = "korean"
 courses = ["mains"]
 moods = ["sweet", "savoury", "smoky"]
@@ -778,7 +778,7 @@ name = "Kimchi Jjigae"
 serves = 4
 prep_minutes = 10
 cook_minutes = 30
-image = { file = "01a18c12-05ae-78d5-bd9b-c8a6cf79f983.webp", sha256 = "56f11b2657ec0862b0f007ab159df2649dbdb201fd07c741358b3b8caeec9a53", alt = "Kimchi jjigae with tofu and pork in a stone pot" }
+image = { version = "56f11b2657ec", sizes = [400, 800], alt = "Kimchi jjigae with tofu and pork in a stone pot" }
 cuisine = "korean"
 courses = ["soups", "mains"]
 moods = ["spicy", "tangy", "comforting"]
@@ -814,7 +814,7 @@ name = "Tteokbokki"
 serves = 4
 prep_minutes = 10
 cook_minutes = 20
-image = { file = "01a18c12-05b0-7c66-ab75-c9c955089d41.webp", sha256 = "a3272bceae88988a0ac2580d02035c971eb60ab29a34585002a29f72b140272f", alt = "Tteokbokki with halved boiled eggs and spring onions in a red gochujang sauce" }
+image = { version = "a3272bceae88", sizes = [400, 800], alt = "Tteokbokki with halved boiled eggs and spring onions in a red gochujang sauce" }
 cuisine = "korean"
 courses = ["snacks-starters"]
 moods = ["spicy", "sweet", "comforting"]
@@ -850,7 +850,7 @@ name = "Korean Fried Chicken"
 serves = 4
 prep_minutes = 20
 cook_minutes = 30
-image = { file = "01a18c12-05b2-739b-9fe9-2cafc76f1bc3.webp", sha256 = "943db11d0e6739ce99984370410a9362ffac5f5eba4996133be71083f4abdf09", alt = "Korean fried chicken glazed in a sticky gochujang sauce with sesame seeds" }
+image = { version = "943db11d0e67", sizes = [400, 800], alt = "Korean fried chicken glazed in a sticky gochujang sauce with sesame seeds" }
 cuisine = "korean"
 courses = ["mains", "snacks-starters"]
 moods = ["crispy", "spicy", "sweet"]

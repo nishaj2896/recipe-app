@@ -20,6 +20,7 @@ from recipe_app.api.guards import ConcurrencyLimit, Guards, RequestDeadline
 from recipe_app.api.headers import DOCS_PAGES, SecurityHeaders
 from recipe_app.api.limits import BodySizeLimit
 from recipe_app.api.metrics import Metrics, MetricsServer
+from recipe_app.api.photos import PhotoLinks
 from recipe_app.api.problems import problem_media_types, register_problem_handlers
 from recipe_app.api.routes import CachedBody, health_router, router
 from recipe_app.api.tracing import ServerSpans
@@ -39,6 +40,8 @@ from recipe_app.services.search import RecipeService
 logger = logging.getLogger(__name__)
 
 API_VERSION = "1.0.0"
+# Photos at their old path on the web origin (ADR-0021 rule 5).
+NO_MEDIA_HOST = PhotoLinks()
 DEFAULT_GUARDS = Guards()
 
 
@@ -70,10 +73,11 @@ def create_app(
     docs: bool = False,
     guards: Guards = DEFAULT_GUARDS,
     tracing: Tracing | None = None,
+    photos: PhotoLinks = NO_MEDIA_HOST,
 ) -> FastAPI:
     """Build the app around ready parts; tests call this with their own."""
     app = _new_app(docs=docs, guards=guards, tracing=tracing)
-    _serve(app, catalog, service)
+    _serve(app, catalog, service, photos)
     return app
 
 
@@ -151,9 +155,15 @@ def _wrap_stack(
     app.build_middleware_stack = build_middleware_stack  # type: ignore[method-assign]
 
 
-def _serve(app: FastAPI, catalog: IngredientCatalog, service: RecipeService) -> None:
+def _serve(
+    app: FastAPI,
+    catalog: IngredientCatalog,
+    service: RecipeService,
+    photos: PhotoLinks,
+) -> None:
     """Hand the routes what they read from app.state."""
     app.state.service = service
+    app.state.photos = photos
     app.state.metrics.serve_catalog(catalog.content_hash)
     app.state.ingredients_body = _cache(presenters.ingredients_response(catalog))
     app.state.staples_body = _cache(presenters.staples_response(catalog))
@@ -188,6 +198,7 @@ def build_app() -> FastAPI:
     url = settings.url
     docs = settings.api_docs
     metrics_port = settings.metrics_port
+    photos = PhotoLinks(settings.media_url)
     provider = tracer_provider(settings.tracing)
     tracing = (
         None
@@ -221,7 +232,7 @@ def build_app() -> FastAPI:
                 keys=keys,
                 clock=lambda: int(time.time()),
             )
-            _serve(app, catalog, service)
+            _serve(app, catalog, service, photos)
             yield
         finally:
             log_unfinished_requests()

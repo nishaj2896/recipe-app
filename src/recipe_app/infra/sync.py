@@ -236,8 +236,8 @@ def _content_columns(content: RecipeContent | None) -> dict[str, Any]:
     image = content.image if content else None
     return {
         "serves": content.serves if content else None,
-        "image_file": image.file if image else None,
-        "image_sha256": image.sha256 if image else None,
+        "image_version": image.version if image else None,
+        "image_sizes": list(image.sizes) if image else None,
         "image_alt": image.alt if image else None,
     }
 

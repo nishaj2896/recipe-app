@@ -111,8 +111,8 @@ _RECIPE = select(
     recipes.c.cook_minutes,
     recipes.c.wait_minutes,
     recipes.c.wait_note,
-    recipes.c.image_file,
-    recipes.c.image_sha256,
+    recipes.c.image_version,
+    recipes.c.image_sizes,
     recipes.c.image_alt,
     recipes.c.cuisine,
     recipes.c.courses,
@@ -127,7 +127,10 @@ _RECIPE = select(
 )
 
 _CONTENT = select(
-    recipes.c.serves, recipes.c.image_file, recipes.c.image_sha256, recipes.c.image_alt
+    recipes.c.serves,
+    recipes.c.image_version,
+    recipes.c.image_sizes,
+    recipes.c.image_alt,
 )
 
 # The largest core_q any request can give any recipe: every staple unticked.
@@ -591,10 +594,12 @@ def _nutrition(row: RowMapping) -> NutritionFacts | None:
 
 
 def _image(row: RowMapping) -> Image | None:
-    if row["image_file"] is None:
+    if row["image_version"] is None:
         return None
     return Image(
-        file=row["image_file"], sha256=row["image_sha256"], alt=row["image_alt"]
+        version=row["image_version"],
+        sizes=tuple(row["image_sizes"]),
+        alt=row["image_alt"],
     )
 
 

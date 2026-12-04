@@ -11,7 +11,7 @@ name = "Lentil Bolognese"
 serves = 4
 prep_minutes = 15
 cook_minutes = 50
-image = { file = "01a18c4f-8e73-782f-b11b-025134a37a2c.webp", sha256 = "51605701f875ad36f58fe16b51ec177ccf701143760a4908c880a499bf0746ab", alt = "Spaghetti with lentil bolognese and grated parmesan" }
+image = { version = "51605701f875", sizes = [400, 800], alt = "Spaghetti with lentil bolognese and grated parmesan" }
 cuisine = "italian"
 courses = ["mains"]
 moods = ["savoury", "comforting", "hearty"]
@@ -115,7 +115,7 @@ name = "Zucchini Fritters"
 serves = 4
 prep_minutes = 20
 cook_minutes = 25
-image = { file = "01a18c4f-8e7a-7051-9a08-c730ecb65523.webp", sha256 = "41d8c04ee15740bbb706bdc6a12030f55d9bdcc766c39804931aacf8379e029d", alt = "Zucchini fritters with a bowl of yoghurt sauce" }
+image = { version = "41d8c04ee157", sizes = [400, 800], alt = "Zucchini fritters with a bowl of yoghurt sauce" }
 cuisine = "mediterranean"
 courses = ["snacks-starters"]
 moods = ["crispy", "fresh-herby", "light"]
@@ -225,7 +225,7 @@ name = "Spinach and Ricotta Cannelloni"
 serves = 4
 prep_minutes = 30
 cook_minutes = 50
-image = { file = "01a18c4f-8e80-7d75-8d4a-c2c4fc11e9f0.webp", sha256 = "c79c237fe81f9d31f1dda5311e86747e4548f653531e515e984df0b2d6a03ed7", alt = "Spinach and ricotta cannelloni baked under tomato sauce and cheese" }
+image = { version = "c79c237fe81f", sizes = [400, 800], alt = "Spinach and ricotta cannelloni baked under tomato sauce and cheese" }
 cuisine = "italian"
 courses = ["mains"]
 moods = ["creamy", "savoury", "comforting"]

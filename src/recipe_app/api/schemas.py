@@ -183,9 +183,22 @@ class PlanAhead(BaseModel):
     )
 
 
+class RecipeImageSize(BaseModel):
+    width: int = Field(description="Square, in px.")
+    url: str
+
+
 class RecipeImage(BaseModel):
-    url: str = Field(description="A path on the web origin, versioned by content.")
+    url: str = Field(
+        description="The 800 px photo: a full URL, or before the photos moved to "
+        "their own host, a path on the web origin. Never reused for another "
+        "picture, so it can be cached for a year (ADR-0021)."
+    )
     alt: str
+    sizes: list[RecipeImageSize] = Field(
+        description="Every width the photo exists in, smallest first, for "
+        "srcset or for picking the smallest that fills the screen."
+    )
 
 
 class CardNutrition(BaseModel):

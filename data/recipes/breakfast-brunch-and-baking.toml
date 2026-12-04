@@ -11,7 +11,7 @@ name = "Pancakes"
 serves = 4
 prep_minutes = 10
 cook_minutes = 15
-image = { file = "01a15175-3c19-76f2-97d3-b9a4d1936e13.webp", sha256 = "c49571eee16d8cd867c51ac33f99292fd49c620e4ed26fa26363a0faf85caf89", alt = "Stack of pancakes with butter, maple syrup and berries" }
+image = { version = "c49571eee16d", sizes = [400, 800], alt = "Stack of pancakes with butter, maple syrup and berries" }
 cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["sweet", "comforting"]
@@ -41,7 +41,7 @@ name = "Buttermilk Pancakes"
 serves = 4
 prep_minutes = 10
 cook_minutes = 20
-image = { file = "01a18c20-05b5-7a1a-9a87-cb218f0dd9f0.webp", sha256 = "294530d3f2c582aff86317e55eaf4dd34a1464d1b7ca772ff62448a06a804c87", alt = "A stack of buttermilk pancakes with maple syrup poured over" }
+image = { version = "294530d3f2c5", sizes = [400, 800], alt = "A stack of buttermilk pancakes with maple syrup poured over" }
 cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["sweet", "comforting"]
@@ -72,7 +72,7 @@ name = "Banana Pancakes"
 serves = 2
 prep_minutes = 5
 cook_minutes = 12
-image = { file = "01a18c20-05b7-7ab4-aa08-d40c0a710534.webp", sha256 = "1d6d1652327cfdd77654a377f1029ba8de52585e57c4777ac037b7312591ef8e", alt = "Stack of banana pancakes with sliced banana and honey" }
+image = { version = "1d6d1652327c", sizes = [400, 800], alt = "Stack of banana pancakes with sliced banana and honey" }
 cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["sweet", "comforting"]
@@ -102,7 +102,7 @@ name = "French Toast"
 serves = 2
 prep_minutes = 5
 cook_minutes = 10
-image = { file = "01a18c20-05b9-7b7f-aa58-4cb357f2c54c.webp", sha256 = "4ed236111c85c844613de86ebb400ee7960649e1610f7025adacd18e9c0b7da4", alt = "Thick French toast with sliced strawberries and maple syrup" }
+image = { version = "4ed236111c85", sizes = [400, 800], alt = "Thick French toast with sliced strawberries and maple syrup" }
 cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["sweet", "comforting"]
@@ -134,7 +134,7 @@ name = "Waffles"
 serves = 4
 prep_minutes = 10
 cook_minutes = 20
-image = { file = "01a18c20-05bb-7848-841d-b203183823aa.webp", sha256 = "98f479da68d5f560ac25de52553ac9e92428ea059ecfcd10bded710be29e4f2d", alt = "Golden waffle with maple syrup" }
+image = { version = "98f479da68d5", sizes = [400, 800], alt = "Golden waffle with maple syrup" }
 cuisine = "american-british"
 courses = ["breakfast", "desserts"]
 moods = ["sweet", "crispy"]
@@ -164,7 +164,7 @@ name = "Scrambled Eggs on Toast"
 serves = 2
 prep_minutes = 3
 cook_minutes = 6
-image = { file = "01a18c20-05be-7f89-87a5-a46690a1b378.webp", sha256 = "0b3c1d1b31e471429947366e15c03437b4da4d3bb53723f5a5e8d22828c2c58b", alt = "Scrambled eggs on toast with chives and black pepper" }
+image = { version = "0b3c1d1b31e4", sizes = [400, 800], alt = "Scrambled eggs on toast with chives and black pepper" }
 cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["savoury", "creamy", "comforting"]
@@ -192,7 +192,7 @@ name = "Eggs Benedict"
 serves = 2
 prep_minutes = 15
 cook_minutes = 15
-image = { file = "01a18c20-05c0-7d72-b117-e84ec404ce1f.webp", sha256 = "eba33bee19ee32e57419be3c8aa9bf55447404f82d9c53049e58062834d84e19", alt = "Eggs Benedict with ham, poached eggs, hollandaise and chives" }
+image = { version = "eba33bee19ee", sizes = [400, 800], alt = "Eggs Benedict with ham, poached eggs, hollandaise and chives" }
 cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["creamy", "savoury"]
@@ -225,7 +225,7 @@ name = "Avocado Toast"
 serves = 2
 prep_minutes = 10
 cook_minutes = 3
-image = { file = "01a18c20-05c2-759a-863d-cb88348f2f92.webp", sha256 = "061bc6b4fed339bcc5b540f9821c14a53420b5abc9c8d5d00792bac7691fb636", alt = "Two slices of sourdough avocado toast with olive oil and chilli flakes" }
+image = { version = "061bc6b4fed3", sizes = [400, 800], alt = "Two slices of sourdough avocado toast with olive oil and chilli flakes" }
 cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["fresh-herby", "creamy", "light"]
@@ -253,7 +253,7 @@ serves = 2
 prep_minutes = 5
 cook_minutes = 0
 plan_ahead = { wait_minutes = 360, note = "chill for 6 hours" }
-image = { file = "01a18c20-05c4-7ed0-9812-c12262e8b6ae.webp", sha256 = "3314c680b538c6ee4e8cbc90157e7142d338bf23bd9b15060b11e10d82be7946", alt = "Overnight oats in a jar topped with blueberries and almonds" }
+image = { version = "3314c680b538", sizes = [400, 800], alt = "Overnight oats in a jar topped with blueberries and almonds" }
 cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["creamy", "sweet", "light"]
@@ -281,7 +281,7 @@ name = "Porridge with Fruit"
 serves = 2
 prep_minutes = 2
 cook_minutes = 8
-image = { file = "01a18c20-05c7-763c-b2f0-eba485cb9d6e.webp", sha256 = "c0980e0057334c1520401bfbba24f80fdcc054a4d8a6b5de7adfd2768def34cc", alt = "Oat porridge with banana, raspberries and honey" }
+image = { version = "c0980e005733", sizes = [400, 800], alt = "Oat porridge with banana, raspberries and honey" }
 cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["creamy", "sweet", "comforting"]
@@ -310,7 +310,7 @@ name = "Granola"
 serves = 8
 prep_minutes = 10
 cook_minutes = 30
-image = { file = "01a18c20-05c9-72f8-9305-de81aabe8b69.webp", sha256 = "e226ea0b1e4045c2049eb969ac41e0a5993867f2366de055f1bb2a04e6d938ea", alt = "A bowl of granola with almonds, seeds and raisins" }
+image = { version = "e226ea0b1e40", sizes = [400, 800], alt = "A bowl of granola with almonds, seeds and raisins" }
 cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["sweet", "crispy"]
@@ -344,7 +344,7 @@ serves = 2
 prep_minutes = 10
 cook_minutes = 0
 plan_ahead = { wait_minutes = 240, note = "freeze for 4 hours" }
-image = { file = "01a18c20-05cb-7102-ad49-8091770a8bb9.webp", sha256 = "494d497a3611c22222f62ab981aec36bd10f39756ef1b5ce1501d1e9d17791a5", alt = "Smoothie bowl topped with strawberries, blueberries, chia seeds and oats" }
+image = { version = "494d497a3611", sizes = [400, 800], alt = "Smoothie bowl topped with strawberries, blueberries, chia seeds and oats" }
 cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["sweet", "light", "fresh-herby"]
@@ -374,7 +374,7 @@ name = "Breakfast Burrito"
 serves = 2
 prep_minutes = 10
 cook_minutes = 12
-image = { file = "01a18c20-05cd-79b1-ac85-edeb6b23dbae.webp", sha256 = "b57babaebbdf2f091944b6276b69fdee97e415a21c243d56d8152891dc61426f", alt = "Breakfast burrito cut in half to show egg, potato, chorizo and avocado" }
+image = { version = "b57babaebbdf", sizes = [400, 800], alt = "Breakfast burrito cut in half to show egg, potato, chorizo and avocado" }
 cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["spicy", "savoury", "hearty"]
@@ -404,7 +404,7 @@ name = "Egg Muffins"
 serves = 6
 prep_minutes = 10
 cook_minutes = 22
-image = { file = "01a18c20-05d0-7486-92df-341b2588a19e.webp", sha256 = "f14e25795a35b0fb63cedfe7c125c02c986989c736609a8f6cfdf9c613391fd8", alt = "Three egg muffins with spinach, red pepper and cheddar" }
+image = { version = "f14e25795a35", sizes = [400, 800], alt = "Three egg muffins with spinach, red pepper and cheddar" }
 cuisine = "american-british"
 courses = ["breakfast", "snacks-starters"]
 moods = ["savoury", "light"]
@@ -436,7 +436,7 @@ serves = 12
 prep_minutes = 30
 cook_minutes = 25
 plan_ahead = { wait_minutes = 60, note = "let the dough rise for 1 hour" }
-image = { file = "01a18c20-05d2-7d4d-bae0-43afae128a22.webp", sha256 = "82eeaf08f265b583ba20737fd3e1ff4942b154b5f5a42dba1d7a3db3a3685064", alt = "Two iced cinnamon rolls" }
+image = { version = "82eeaf08f265", sizes = [400, 800], alt = "Two iced cinnamon rolls" }
 cuisine = "american-british"
 courses = ["desserts", "breakfast"]
 moods = ["sweet", "comforting"]
@@ -472,7 +472,7 @@ name = "Blueberry Muffins"
 serves = 12
 prep_minutes = 15
 cook_minutes = 22
-image = { file = "01a18c20-05d4-7e3f-9e19-541b516bebd9.webp", sha256 = "4f1c8c6b742b610d5858baf5d58be98a9f02c8891376b3afd7ee5ba7a95ed04d", alt = "Three blueberry muffins, one split open" }
+image = { version = "4f1c8c6b742b", sizes = [400, 800], alt = "Three blueberry muffins, one split open" }
 cuisine = "american-british"
 courses = ["desserts", "breakfast"]
 moods = ["sweet"]
@@ -505,7 +505,7 @@ name = "Carrot Cake"
 serves = 12
 prep_minutes = 25
 cook_minutes = 40
-image = { file = "01a18c20-05d6-78eb-9d0b-f5ab40a1f49f.webp", sha256 = "34094a720eb3e7ab07fbffa8453e7918f4238971ee142d201294cea09bd9193c", alt = "A slice of carrot cake with cream cheese frosting and walnuts" }
+image = { version = "34094a720eb3", sizes = [400, 800], alt = "A slice of carrot cake with cream cheese frosting and walnuts" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
@@ -542,7 +542,7 @@ name = "Chocolate Cake"
 serves = 12
 prep_minutes = 20
 cook_minutes = 35
-image = { file = "01a18c20-05d9-71c3-86b7-7916342dd901.webp", sha256 = "589f6fe167f7f4cdb4b9ecaf8a0727741312c284f807bc503a1fc58399574459", alt = "Slice of chocolate layer cake with ganache" }
+image = { version = "589f6fe167f7", sizes = [400, 800], alt = "Slice of chocolate layer cake with ganache" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
@@ -640,7 +640,7 @@ serves = 12
 prep_minutes = 25
 cook_minutes = 60
 plan_ahead = { wait_minutes = 420, note = "chill for 6 hours" }
-image = { file = "01a18c20-05df-76aa-a0a5-be146776e75a.webp", sha256 = "1ef9517579ef449117a9d898d4725b59a56392052bb3e995fa3368ce43079467", alt = "Slice of baked cheesecake on a biscuit base" }
+image = { version = "1ef9517579ef", sizes = [400, 800], alt = "Slice of baked cheesecake on a biscuit base" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "creamy"]
@@ -672,7 +672,7 @@ name = "Banana Muffins"
 serves = 12
 prep_minutes = 15
 cook_minutes = 22
-image = { file = "01a18c20-05e1-75f7-8402-eff7d0361150.webp", sha256 = "4e6a62798c4aa85483076a908518528447a6291ed58108bac7c7a90629962b9d", alt = "Two banana muffins, one broken open" }
+image = { version = "4e6a62798c4a", sizes = [400, 800], alt = "Two banana muffins, one broken open" }
 cuisine = "american-british"
 courses = ["desserts", "breakfast"]
 moods = ["sweet"]

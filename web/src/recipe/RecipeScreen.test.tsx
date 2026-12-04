@@ -39,7 +39,11 @@ function written(withPhoto: boolean) {
     ],
     steps: ["Cube the paneer.", "Simmer everything with the cream."],
     image: withPhoto
-      ? { url: `/dishes/${card.id}.webp?v=0123456789ab`, alt: "Matar paneer in a bowl" }
+      ? {
+          url: `/dishes/${card.id}.webp?v=0123456789ab`,
+          alt: "Matar paneer in a bowl",
+          sizes: [{ width: 800, url: `/dishes/${card.id}.webp?v=0123456789ab` }],
+        }
       : null,
   }));
 }

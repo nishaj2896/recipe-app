@@ -265,7 +265,7 @@ async def test_content_with_a_photo_and_a_to_taste_ingredient_round_trips(
         serves=2,
         amounts=(Amount(value=0.333, unit=Unit.KG), None),
         steps=("Boil the potatoes.", "Season and serve."),
-        image=Image(file=f"{recipe.id}.webp", sha256="ab" * 32, alt="Potatoes"),
+        image=Image(version="ab" * 6, sizes=(400, 800, 1200), alt="Potatoes"),
     )
     await sync(empty_engine, one, [recipe], now=NOW, content={recipe.id: content})
     repository = await PostgresRecipeRepository.open(empty_engine, one)

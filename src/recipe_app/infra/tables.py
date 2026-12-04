@@ -186,8 +186,9 @@ recipes = Table(
     # What a cook needs (ADR-0008 rule 5). NULL only between the migration
     # that added them and the next sync; image_* are all set or all NULL.
     Column("serves", SmallInteger),
-    Column("image_file", Text),
-    Column("image_sha256", String(64)),
+    # The photo (ADR-0021 rule 4): its version and widths name its files.
+    Column("image_version", String(12)),
+    Column("image_sizes", ARRAY(SmallInteger)),
     Column("image_alt", Text),
     # A long hands-off wait the times leave out (ADR-0009); both NULL for most.
     Column("wait_minutes", SmallInteger),
@@ -230,8 +231,8 @@ recipes = Table(
         f"serves BETWEEN {MIN_SERVES} AND {MAX_SERVES}", name="serves_in_range"
     ),
     CheckConstraint(
-        "(image_file IS NULL) = (image_sha256 IS NULL)"
-        " AND (image_file IS NULL) = (image_alt IS NULL)",
+        "(image_version IS NULL) = (image_sizes IS NULL)"
+        " AND (image_version IS NULL) = (image_alt IS NULL)",
         name="image_all_or_none",
     ),
     CheckConstraint(
