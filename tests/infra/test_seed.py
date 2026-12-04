@@ -1,5 +1,6 @@
 """The checked-in data files load with the startup checks (ADR-0002 rule 7)."""
 
+import re
 import tomllib
 from collections import Counter
 from pathlib import Path
@@ -72,3 +73,19 @@ def test_no_jain_recipe_sprouts_its_pulses(seed_book: RecipeBook) -> None:
     ]
 
     assert sprouting == []
+
+
+def test_no_jain_recipe_rests_a_dough_overnight(seed_book: RecipeBook) -> None:
+    """A dough or batter left overnight ferments, which the stricter Jain rule
+    leaves out (ADR-0012 rule 2), so its plan-ahead note must say "ferment"."""
+    resting = [
+        recipe.name
+        for recipe in seed_book.recipes
+        if recipe.jain
+        and any(
+            re.search(r"\brest\b[^.]*\bovernight\b", step, re.IGNORECASE)
+            for step in seed_book.content[recipe.id].steps
+        )
+    ]
+
+    assert resting == []
