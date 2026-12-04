@@ -1,6 +1,6 @@
 # ADR-0011: Dish photos stay in Git
 
-- Status: Accepted
+- Status: Superseded by ADR-0021
 - Date: 2026-10-30
 - Deciders: Nisha
 - Amends: ADR-0008 risk "before the photos pass 100, a follow-up ADR decides between Git LFS and object storage"

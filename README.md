@@ -231,7 +231,7 @@ Decisions that would be expensive to reverse are recorded as ADRs in [`docs/adr/
 - [ADR-0008](docs/adr/0008-recipe-content-and-photos.md): recipes carry quantities, steps and a photo, written for this project
 - [ADR-0009](docs/adr/0009-plan-ahead-label.md): recipes that need a long wait say "Plan ahead"
 - [ADR-0010](docs/adr/0010-photos-on-the-swipe-cards.md): the swipe card shows the dish photo
-- [ADR-0011](docs/adr/0011-dish-photos-stay-in-git.md): dish photos stay in Git (no LFS or object storage yet)
+- [ADR-0011](docs/adr/0011-dish-photos-stay-in-git.md): dish photos stay in Git (no LFS or object storage yet); superseded by ADR-0021
 - [ADR-0012](docs/adr/0012-search-food-rules-and-mood.md): recipe search, food rules (diet, Jain, allergies), the mood screen and "Pairs well with"
 - [ADR-0013](docs/adr/0013-production-hardening.md): production hardening: 503s when the database fails, time budgets, JSON logs, request IDs, graceful shutdown and the chaos test
 - [ADR-0014](docs/adr/0014-observability.md): observability: `/healthz` vs `/readyz`, Prometheus metrics, OpenTelemetry traces and the local dashboard
@@ -239,6 +239,7 @@ Decisions that would be expensive to reverse are recorded as ADRs in [`docs/adr/
 - [ADR-0016](docs/adr/0016-cook-mode-backup-and-active-time.md): Cook Mode, copying missing items, backup export and import (the fix for #55), active vs total time, one-pot filter and reviewed swaps
 - [ADR-0018](docs/adr/0018-hands-free-cook-mode-use-it-up-and-optional-ingredients.md): hands-free Cook Mode (voice, read-aloud, named timers), use-it-up stars that lead the deck, and optional ingredients on the card
 - [ADR-0019](docs/adr/0019-saved-recipes-in-one-request.md): saved recipes in one request (`GET /api/v1/recipes/cards`) for the cookbook
+- [ADR-0020](docs/adr/0020-recipe-nutrition-per-serving.md): recipe nutrition per serving, computed from the main ingredients
 - [ADR-0021](docs/adr/0021-dish-photos-on-cloudflare-r2.md): dish photos move to Cloudflare R2 behind `media.stovekin.app`, in 400, 800 and 1200 px sizes with names that never change
 
 To change one of these decisions, add a new ADR that supersedes it rather than rewriting the old one.

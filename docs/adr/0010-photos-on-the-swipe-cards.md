@@ -22,4 +22,4 @@ ADR-0008 put the photo on the recipe screen only, and drew a tinted bowl on the 
 
 - **Easier:** the first thing a cook sees is the dish, not a drawing.
 - **Harder:** each card shown loads one image of up to 150 KB. The deck draws only the top few cards at a time, so a cook downloads a few photos up front and one more with each swipe, not the whole deck at once, and `/dishes/` is cached for a year (ADR-0008 rule 6). If that feels slow on a phone, the next step is a smaller card-sized file beside the 800 × 800 one.
-- **Deferred:** a card-sized thumbnail, and preloading the next card's photo.
+- **Deferred:** a card-sized thumbnail, and preloading the next card's photo. _Both decided in ADR-0021 (rules 3 and 7)._
