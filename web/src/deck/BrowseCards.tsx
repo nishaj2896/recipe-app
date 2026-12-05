@@ -61,6 +61,8 @@ export function BrowseCards({ ref, index, last, onIndex, onOpen, renderItem }: P
   const from = useMotionValue(index);
   const slide = useRef<{ stop: () => void } | null>(null);
   const dragged = useRef(false);
+  // How far from its place the deck was when a drag caught it, in places.
+  const grab = useRef(0);
   const bumped = useRef(false);
   const [edge, setEdge] = useState<"first" | null>(null);
 
@@ -110,17 +112,16 @@ export function BrowseCards({ ref, index, last, onIndex, onOpen, renderItem }: P
     bumped.current = false;
     slide.current?.stop();
     slide.current = null;
-    // A drag that catches a slide mid-way starts from where it was going.
-    const settled = Math.min(Math.max(Math.round(pos.get()), 0), last);
-    from.set(settled);
-    pos.set(settled);
-    if (settled !== index) onIndex(settled);
+    // A drag that catches a slide mid-way counts from the recipe it was
+    // going to, and picks the cards up where they are, without a jump.
+    from.set(index);
+    grab.current = pos.get() - index;
   }
 
   function onPan(_event: PointerEvent, info: PanInfo) {
     const start = from.get();
     const dx = edgeResist(info.offset.x, start > 0, start < last);
-    pos.set(start - dx / width());
+    pos.set(start + grab.current - dx / width());
     const atFirst = info.offset.x > EDGE_BUMP && start === 0;
     if (atFirst && !bumped.current) {
       bumped.current = true;
