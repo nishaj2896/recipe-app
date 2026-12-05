@@ -3,6 +3,7 @@ import {
   FREE_FROM,
   freeFromTags,
   isFreeFrom,
+  labelCheckSentence,
   MORE_ALLERGENS,
   toggleFreeFrom,
 } from "./freeFrom";
@@ -56,5 +57,46 @@ describe("cardFreeFromTags", () => {
   it("drops Gluten-free on a card when the recipe uses hing", () => {
     expect(cardFreeFromTags([], ["cumin-seeds", "asafoetida"])).toEqual(["Dairy-free"]);
     expect(cardFreeFromTags([], ["cumin-seeds"])).toEqual(["Gluten-free", "Dairy-free"]);
+  });
+});
+
+describe("labelCheckSentence", () => {
+  it("leaves everyday spices alone", () => {
+    expect(
+      labelCheckSentence([
+        { id: "garam-masala", name: "Garam masala" },
+        { id: "red-chilli-powder", name: "Red chilli powder" },
+        { id: "ginger-garlic-paste", name: "Ginger garlic paste" },
+      ]),
+    ).toBeNull();
+  });
+
+  it("names a blended masala", () => {
+    expect(labelCheckSentence([{ id: "sambar-powder", name: "Sambar powder" }])).toBe(
+      "Check the label on the sambar powder.",
+    );
+  });
+
+  it("names the shop-bought items to check", () => {
+    expect(labelCheckSentence([{ id: "ketchup", name: "Ketchup" }])).toBe(
+      "Check the label on the ketchup.",
+    );
+    expect(
+      labelCheckSentence([
+        { id: "chicken-stock", name: "Chicken stock" },
+        { id: "thai-curry-paste", name: "Thai curry paste" },
+        { id: "fish-sauce", name: "Fish sauce" },
+      ]),
+    ).toBe("Check the labels on the chicken stock, Thai curry paste and fish sauce.");
+  });
+});
+
+describe("cardFreeFromTags with hing", () => {
+  it("drops Gluten-free unless the user chose it, then stars it", () => {
+    expect(cardFreeFromTags([], ["asafoetida"])).toEqual(["Dairy-free"]);
+    expect(cardFreeFromTags([], ["asafoetida"], true)).toEqual([
+      "Gluten-free *",
+      "Dairy-free",
+    ]);
   });
 });

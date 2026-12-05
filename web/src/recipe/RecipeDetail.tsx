@@ -6,9 +6,12 @@ import { useCatalog, useRecipe, useStaples } from "../api/queries";
 import { DishPhoto } from "../art/DishPhoto";
 import { DishArt, IngredientArt } from "../art/IngredientArt";
 import { DIETS } from "../deck/diets";
+import { CARD_BADGES } from "../nutrition/nutrition";
+import { NutritionBadges } from "../nutrition/NutritionBadges";
 import { NutritionPanel } from "../nutrition/NutritionPanel";
+import { useChosenPills } from "../nutrition/useChosenPills";
 import { type Breaks, breaks, type FoodRules, keepsRules } from "../rules/check";
-import { freeFromTags, HING_ID } from "../rules/freeFrom";
+import { freeFromTags, HING_ID, labelCheckSentence } from "../rules/freeFrom";
 import { ALLERGENS, DIET_CHOICES, dietChoice } from "../rules/labels";
 import { type Allergen, useDevice } from "../store/device";
 import styles from "./RecipeDetail.module.css";
@@ -50,6 +53,7 @@ export function RecipeDetail({
   const avoidAllergens = useDevice((state) => state.avoidAllergens);
   const avoidIngredients = useDevice((state) => state.avoidIngredients);
   const noOnionGarlic = useDevice((state) => state.noOnionGarlic);
+  const chosenPills = useChosenPills();
   const rules: FoodRules = {
     diet,
     jain,
@@ -148,6 +152,10 @@ export function RecipeDetail({
   const hingWarning =
     freeTags.includes("Gluten-free") &&
     detail.ingredients.some((item) => item.id === HING_ID);
+  // Only shop-bought sauces and stocks get a label check, not everyday spices.
+  const labelCheck = freeTags.includes("Gluten-free")
+    ? labelCheckSentence(detail.ingredients)
+    : null;
   const pairs = detail.pairs_with.filter((pair) => keepsRules(pair, rules));
   const isSaved = saved.includes(detail.id);
   const serves = detail.serves;
@@ -199,35 +207,27 @@ export function RecipeDetail({
       <Name id="recipe-name" className={styles.name}>
         {detail.name}
       </Name>
-      {freeTags.length > 0 && (
-        <ul className={styles.freeTags} aria-label="Free from">
-          {freeTags.map((tag) => (
-            <li key={tag} className={styles.freeTag}>
-              <span className={styles.freeTick} aria-hidden="true" />
-              {tag}
-              {tag === "Gluten-free" && (
-                <span className={styles.star} aria-hidden="true">
-                  {" *"}
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
+      {/* The same pills as the swipe card, the ones you chose filled. */}
+      <NutritionBadges
+        badges={detail.nutrition?.badges ?? []}
+        only={CARD_BADGES}
+        tags={freeTags.map((tag) => (tag === "Gluten-free" ? "Gluten-free *" : tag))}
+        chosen={chosenPills}
+      />
       {freeTags.includes("Gluten-free") && (
         <p className={styles.footnote}>
           <span className={styles.star} aria-hidden="true">
             *
           </span>{" "}
-          No gluten in the ingredients.{" "}
-          {hingWarning ? (
+          No gluten in the ingredients.
+          {hingWarning && (
             <>
+              {" "}
               <strong className={styles.hing}>Hing</strong> is often cut with wheat flour:
               use a gluten-free brand.
             </>
-          ) : (
-            "Check labels on ready-made items like stock and spice blends."
           )}
+          {labelCheck !== null && ` ${labelCheck}`}
         </p>
       )}
       <p className={styles.times}>

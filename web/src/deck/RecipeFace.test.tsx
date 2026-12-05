@@ -142,3 +142,21 @@ test("a card leaves off Gluten-free when the recipe uses hing", () => {
   expect(within(badges).getByText("Dairy-free")).toBeVisible();
   expect(within(badges).queryByText("Gluten-free")).toBeNull();
 });
+
+test("the pills you chose in food rules are filled and come first", () => {
+  useDevice.setState({ highProteinOnly: true, avoidAllergens: ["gluten"] });
+  render(<RecipeFace card={fed} categories={categories} />);
+
+  const items = within(screen.getByRole("list", { name: "Recipe badges" })).getAllByRole(
+    "listitem",
+  );
+  expect(
+    items.map((item) => [item.textContent, item.hasAttribute("data-filled")]),
+  ).toEqual([
+    ["High protein", true],
+    ["Gluten-free", true],
+    ["Dairy-free", false],
+  ]);
+  expect(items[0]).toHaveAccessibleName("High protein, your choice");
+  useDevice.setState({ highProteinOnly: false, avoidAllergens: [] });
+});

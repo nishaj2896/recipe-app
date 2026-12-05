@@ -143,14 +143,104 @@ export function freeFromTags(allergens: readonly Allergen[]): string[] {
 /**
  * The tags for a swipe card. A card has no room for the hing footnote the
  * recipe screen carries, so a recipe that uses hing loses its card
- * "Gluten-free" tag; the recipe screen still shows it with the footnote.
+ * "Gluten-free" tag, unless the user chose gluten-free: then it shows as
+ * "Gluten-free *", pointing to the recipe page's footnote, so a rule they
+ * picked is never swapped for one they didn't.
  */
 export function cardFreeFromTags(
   allergens: readonly Allergen[],
   ingredientIds: readonly string[],
+  glutenChosen = false,
 ): string[] {
   const tags = freeFromTags(allergens);
-  return ingredientIds.includes(HING_ID)
-    ? tags.filter((tag) => tag !== "Gluten-free")
-    : tags;
+  if (!ingredientIds.includes(HING_ID)) return tags;
+  return glutenChosen
+    ? tags.map((tag) => (tag === "Gluten-free" ? "Gluten-free *" : tag))
+    : tags.filter((tag) => tag !== "Gluten-free");
+}
+
+/**
+ * Shop-bought sauces, stocks, pastes, seasoning mixes and blended masalas
+ * (sambar powder, kitchen king, tandoori) that are usually gluten-free but
+ * where some brands add wheat, malt, thickeners or hing. A gluten-free recipe
+ * that uses one names it in its footnote. Single spices (chilli powder,
+ * turmeric) and garam masala don't count. Hing has its own warning. tests/test_web_food_rules.py checks every id is in the catalog.
+ */
+export const GLUTEN_LABEL_CHECK_IDS: ReadonlySet<string> = new Set([
+  "baharat",
+  "barbecue-sauce",
+  "berbere",
+  "biryani-masala",
+  "cajun-seasoning",
+  "chaat-masala",
+  "chai-masala",
+  "chicken-stock",
+  "chilli-garlic-sauce",
+  "chinese-five-spice",
+  "chole-masala",
+  "curry-powder",
+  "dijon-mustard",
+  "fish-masala",
+  "fish-sauce",
+  "furikake",
+  "goda-masala",
+  "harissa",
+  "horseradish-sauce",
+  "hot-sauce",
+  "japanese-mayonnaise",
+  "jerk-seasoning",
+  "ketchup",
+  "kitchen-king-masala",
+  "mayonnaise",
+  "meat-masala",
+  "pasta-sauce",
+  "pav-bhaji-masala",
+  "pesto",
+  "pizza-sauce",
+  "ras-el-hanout",
+  "rasam-powder",
+  "salsa",
+  "sambar-powder",
+  "shichimi-togarashi",
+  "sriracha",
+  "sweet-chilli-sauce",
+  "taco-seasoning",
+  "tamari",
+  "tandoori-masala",
+  "tartar-sauce",
+  "thai-curry-paste",
+  "vegetable-stock",
+  "wholegrain-mustard",
+  "yellow-mustard",
+]);
+
+/** Words that stay capitalised mid-sentence. */
+const PROPER = new Set(["Cajun", "Dijon", "Japanese", "Thai"]);
+
+const inSentence = (name: string) =>
+  name
+    .split(" ")
+    .map((word) => (PROPER.has(word) ? word : word.toLowerCase()))
+    .join(" ");
+
+/**
+ * "Check the label on the ketchup." for a gluten-free recipe's footnote, or
+ * null when it uses none of GLUTEN_LABEL_CHECK_IDS.
+ */
+export function labelCheckSentence(
+  ingredients: readonly { id: string; name: string }[],
+): string | null {
+  const names = [
+    ...new Set(
+      ingredients
+        .filter((item) => GLUTEN_LABEL_CHECK_IDS.has(item.id))
+        .map((item) => inSentence(item.name)),
+    ),
+  ];
+  if (names.length === 0) return null;
+  const list =
+    names.length === 1
+      ? names[0]
+      : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+  return `Check the ${names.length === 1 ? "label" : "labels"} on the ${list}.`;
 }
