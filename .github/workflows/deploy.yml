@@ -104,7 +104,7 @@ jobs:
             --image="$REF" --region="$REGION" --service-account="$JOBS_SA" \
             --args=db,migrate \
             --set-secrets="DATABASE_URL=owner-database-url:${OWNER_DATABASE_URL_VERSION}" \
-            --set-env-vars=LOG_FORMAT=json,DATABASE_CONNECT_TIMEOUT_SECONDS=10 \
+            --set-env-vars=LOG_FORMAT=json \
             --cpu=1 --memory=512Mi --max-retries=0 --task-timeout=300s \
             --execute-now --wait
 
@@ -116,7 +116,7 @@ jobs:
             --image="$REF" --region="$REGION" --service-account="$JOBS_SA" \
             --args=db,sync \
             --set-secrets="DATABASE_URL=owner-database-url:${OWNER_DATABASE_URL_VERSION}" \
-            --set-env-vars=LOG_FORMAT=json,DATABASE_CONNECT_TIMEOUT_SECONDS=10 \
+            --set-env-vars=LOG_FORMAT=json \
             --cpu=1 --memory=512Mi --max-retries=0 --task-timeout=600s \
             --execute-now --wait
 
