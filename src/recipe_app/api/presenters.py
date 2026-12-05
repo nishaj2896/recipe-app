@@ -130,7 +130,9 @@ def _pair(recipe: Recipe, photos: PhotoLinks) -> PairCard:
     )
 
 
-def ingredients_response(catalog: IngredientCatalog) -> IngredientsResponse:
+def ingredients_response(
+    catalog: IngredientCatalog, photos: PhotoLinks
+) -> IngredientsResponse:
     return IngredientsResponse(
         ingredients=[
             CatalogIngredient(
@@ -143,6 +145,7 @@ def ingredients_response(catalog: IngredientCatalog) -> IngredientsResponse:
                 ),
                 diet=item.diet,
                 search_terms=list(item.search_terms),
+                image=photos.ingredient_image(item.id, item.image),
             )
             for item in listed_ingredients(catalog)
         ]
