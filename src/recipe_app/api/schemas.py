@@ -4,7 +4,8 @@ Requests reject unknown fields; responses may gain fields, so clients must
 ignore fields they don't recognise.
 """
 
-from collections.abc import Hashable
+import datetime as dt
+from collections.abc import Hashable, Iterable
 from enum import StrEnum
 from typing import Annotated, Literal
 from uuid import UUID
@@ -26,6 +27,14 @@ from recipe_app.domain.deck import MAX_DECK_SIZE
 from recipe_app.domain.food_rules import LIGHTER_CARBS_BELOW_G
 from recipe_app.domain.matching import IgnoredReason
 from recipe_app.domain.nutrition_facts import Badge
+from recipe_app.domain.planner import (
+    MAX_DAYS,
+    Goal,
+    MainProtein,
+    PlateKind,
+    ReasonKind,
+    SwapPart,
+)
 from recipe_app.domain.tags import Allergen, Course, Cuisine, Mood, Weather
 from recipe_app.domain.units import Unit
 
@@ -35,6 +44,10 @@ MAX_HIDDEN_RECIPE_IDS = 200
 MAX_TIME_FILTER_MINUTES = 600
 MAX_AVOID_INGREDIENT_IDS = 50
 JAIN_DIETS = frozenset({Diet.VEGETARIAN, Diet.VEGAN})
+MAX_PLAN_SAVED_IDS = 500
+MAX_SEED = 2**31 - 1
+# A local wall-clock time, 00:00 to 23:59 (ADR-0023 rule 11).
+CLOCK = r"^([01][0-9]|2[0-3]):[0-5][0-9]$"
 
 
 def _unique[T: Hashable](items: list[T]) -> list[T]:
@@ -179,6 +192,170 @@ class SearchRequest(BaseModel):
         # A diet that failed validation is missing here; that error is enough.
         if value and "diet" in info.data and info.data["diet"] not in JAIN_DIETS:
             raise PydanticCustomError("jain_diet", "needs diet vegetarian or vegan")
+        return value
+
+
+class KeepPlate(BaseModel):
+    """A plate the person chose or swapped in."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    date: dt.date
+    main_id: UUID
+    side_ids: Annotated[
+        list[UUID],
+        Field(
+            max_length=2,
+            json_schema_extra=_UNIQUE,
+            description="The carb and the fresh side, if any.",
+        ),
+        AfterValidator(_unique),
+    ] = []
+
+
+def _one_per_date(plates: list[KeepPlate]) -> list[KeepPlate]:
+    _unique([plate.date for plate in plates])
+    return plates
+
+
+Plates = Annotated[
+    list[KeepPlate], Field(max_length=MAX_DAYS), AfterValidator(_one_per_date)
+]
+
+
+class PlanWeekRequest(BaseModel):
+    """A week of dinners (ADR-0023 rule 1). Nothing in it is stored."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    days: Annotated[
+        list[dt.date],
+        Field(
+            min_length=1,
+            max_length=MAX_DAYS,
+            json_schema_extra=_UNIQUE,
+            description="The days to plan, as dates in the person's own calendar.",
+        ),
+        AfterValidator(_unique),
+    ]
+    ingredient_ids: Annotated[
+        list[IngredientId],
+        Field(max_length=MAX_INGREDIENT_IDS, json_schema_extra=_UNIQUE),
+        AfterValidator(_unique),
+    ] = []
+    excluded_staples: Annotated[
+        list[IngredientId],
+        Field(max_length=MAX_EXCLUDED_STAPLES, json_schema_extra=_UNIQUE),
+        AfterValidator(_unique),
+    ] = []
+    diet: Diet | None = None
+    jain: bool = Field(
+        False,
+        strict=True,
+        description="Only Jain recipes; needs `diet` vegetarian or vegan.",
+    )
+    avoid_allergens: Annotated[
+        list[Allergen],
+        Field(max_length=len(Allergen), json_schema_extra=_UNIQUE),
+        AfterValidator(_unique),
+    ] = []
+    avoid_ingredient_ids: Annotated[
+        list[IngredientId],
+        Field(max_length=MAX_AVOID_INGREDIENT_IDS, json_schema_extra=_UNIQUE),
+        AfterValidator(_unique),
+    ] = []
+    no_onion_garlic: bool = Field(False, strict=True)
+    hidden_recipe_ids: Annotated[
+        list[UUID],
+        Field(max_length=MAX_HIDDEN_RECIPE_IDS, json_schema_extra=_UNIQUE),
+        AfterValidator(_unique),
+    ] = []
+    goal: Goal = Goal.NONE
+    # The same steps as PROTEIN_STEPS; a test keeps them in step.
+    min_plate_protein_g: Literal[20, 25, 30, 35] | None = Field(
+        None, description="Protein a plate should reach, in g; null for any."
+    )
+    cuisines: Annotated[
+        list[Cuisine],
+        Field(
+            max_length=len(Cuisine),
+            json_schema_extra=_UNIQUE,
+            description='Mains only from these; empty for "Surprise me".',
+        ),
+        AfterValidator(_unique),
+    ] = []
+    dinner_time: Annotated[str, StringConstraints(pattern=CLOCK)] = Field(
+        "19:00", description="Local wall-clock time, HH:MM."
+    )
+    saved_recipe_ids: Annotated[
+        list[UUID],
+        Field(max_length=MAX_PLAN_SAVED_IDS, json_schema_extra=_UNIQUE),
+        AfterValidator(_unique),
+    ] = []
+    use_up_ingredient_ids: Annotated[
+        list[IngredientId],
+        Field(
+            max_length=MAX_INGREDIENT_IDS,
+            json_schema_extra=_UNIQUE,
+            description="Starred pantry items; plates that use them rank higher.",
+        ),
+        AfterValidator(_unique),
+    ] = []
+    keep: Plates = Field(
+        [], description="Plates to keep as they are and plan the rest around."
+    )
+    seed: int = Field(
+        0,
+        ge=0,
+        le=MAX_SEED,
+        strict=True,
+        description='Same body and seed, same week. "Shuffle" sends another.',
+    )
+
+    @field_validator("jain")
+    @classmethod
+    def _needs_vegetarian(cls, value: bool, info: ValidationInfo) -> bool:
+        if value and "diet" in info.data and info.data["diet"] not in JAIN_DIETS:
+            raise PydanticCustomError("jain_diet", "needs diet vegetarian or vegan")
+        return value
+
+    @field_validator("keep")
+    @classmethod
+    def _keep_in_days(
+        cls, value: list[KeepPlate], info: ValidationInfo
+    ) -> list[KeepPlate]:
+        _in_days((plate.date for plate in value), info)
+        return value
+
+
+def _in_days(dates: Iterable[dt.date], info: ValidationInfo) -> None:
+    # Days that failed validation are missing here; that error is enough.
+    days = info.data.get("days")
+    if days is not None and any(d not in days for d in dates):
+        raise PydanticCustomError("plan_day", "every date must be one of days")
+
+
+class PlanAlternativesRequest(PlanWeekRequest):
+    """Three swaps for one day (ADR-0023 rule 2)."""
+
+    date: dt.date = Field(description="The day to swap; one of `days`.")
+    part: SwapPart = Field(description="Swap the whole plate, the main or the side.")
+    week: Plates = Field(
+        [], description="The week as it stands; the day to swap may be left out."
+    )
+
+    @field_validator("date")
+    @classmethod
+    def _date_in_days(cls, value: dt.date, info: ValidationInfo) -> dt.date:
+        _in_days((value,), info)
+        return value
+
+    @field_validator("week")
+    @classmethod
+    def _week_in_days(
+        cls, value: list[KeepPlate], info: ValidationInfo
+    ) -> list[KeepPlate]:
+        _in_days((plate.date for plate in value), info)
         return value
 
 
@@ -390,6 +567,71 @@ class RecipeSummaries(BaseModel):
         description="In the order asked. An id with no recipe is left out: "
         "keep it saved, it may be back after the next sync."
     )
+
+
+class PlateNutrition(BaseModel):
+    """One serving of each part added up: an estimate (ADR-0023 rule 4)."""
+
+    kcal: int
+    protein_g: float
+    carbs_g: float
+    fat_g: float
+    fibre_g: float
+
+
+class PlanAheadStart(BaseModel):
+    """When to start a wait, for a day-before reminder (ADR-0023 rule 11)."""
+
+    starts_at: str = Field(
+        description="Local date and time with no zone, YYYY-MM-DDTHH:MM; the "
+        "device schedules it in its own time zone."
+    )
+    wait_minutes: int
+    note: str = Field(description='Finishes "Plan ahead: ", as in ADR-0009.')
+
+
+class PlannedPlate(BaseModel):
+    date: dt.date
+    kind: PlateKind = Field(
+        description="`complete` when the main is a whole dinner with no carb."
+    )
+    main: PairCard
+    main_protein: MainProtein
+    sides: list[PairCard] = Field(description="The carb first, then a fresh side.")
+    nutrition: PlateNutrition
+    total_minutes: int = Field(description="The longest part's total time.")
+    short_of_target: bool = Field(
+        description="No plate that fits the food rules reached "
+        "`min_plate_protein_g`; this is the closest."
+    )
+    plan_ahead: PlanAheadStart | None
+    reuses: list[IngredientRef] = Field(
+        description="Fresh ingredients an earlier day of the week also uses."
+    )
+
+
+class WeekPlan(BaseModel):
+    days: list[PlannedPlate] = Field(
+        description="In date order. A day no plate fits is left out."
+    )
+    average: PlateNutrition
+
+
+class SwapReason(BaseModel):
+    kind: ReasonKind = Field(
+        description="`reuses` something already bought for the week, "
+        "everything is `in_kitchen`, or `buy` these few things."
+    )
+    ingredients: list[IngredientRef]
+
+
+class PlanAlternative(BaseModel):
+    plate: PlannedPlate
+    reason: SwapReason
+
+
+class PlanAlternatives(BaseModel):
+    results: list[PlanAlternative] = Field(description="Best first, at most 3.")
 
 
 class FoundRecipes(BaseModel):

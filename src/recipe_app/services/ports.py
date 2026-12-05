@@ -61,3 +61,11 @@ class RecipeRepository(Protocol):
         the in-memory adapter computes it that way and is the reference.
         """
         ...
+
+    async def plan_candidates(self, filters: SearchFilters) -> tuple[Recipe, ...]:
+        """Every recipe a week plan can use (ADR-0023 rule 5): those in one
+        of the planner's courses that pass `filters`, in id order.
+
+        The in-memory adapter computes it that way and is the reference.
+        """
+        ...
