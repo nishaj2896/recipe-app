@@ -1607,6 +1607,7 @@ cuisine = "french"
 courses = ["desserts"]
 moods = ["sweet", "creamy"]
 also_known_as = ["flan", "caramel custard"]
+image = { version = "01444d4641fb", sizes = [400, 800], alt = "Crème caramel turned out on a plate in a pool of amber caramel sauce" }
 ingredients = [
   { id = "sugar", amount = 200, unit = "g" },
   { id = "water", amount = 1, unit = "l" },
@@ -1639,6 +1640,7 @@ cuisine = "mexican-latin"
 courses = ["desserts", "snacks-starters"]
 moods = ["sweet", "comforting"]
 also_known_as = ["alfajores de maicena"]
+image = { version = "be5c3ab27e29", sizes = [400, 800], alt = "Alfajores sandwiched with dulce de leche and rolled in coconut, one cut in half" }
 ingredients = [
   { id = "condensed-milk", amount = 400, unit = "g" },
   { id = "water", amount = 2, unit = "l" },
@@ -1680,6 +1682,7 @@ cuisine = "mediterranean"
 courses = ["desserts"]
 moods = ["sweet", "crispy"]
 also_known_as = ["greek honey puffs"]
+image = { version = "d9d6c35e9fdb", sizes = [400, 800], alt = "Loukoumades glossy with honey syrup, sprinkled with cinnamon and chopped walnuts" }
 ingredients = [
   { id = "all-purpose-flour", amount = 250, unit = "g" },
   { id = "active-dry-yeast", amount = 2, unit = "tsp" },
@@ -1714,6 +1717,7 @@ cook_minutes = 30
 cuisine = "american-british"
 courses = ["desserts", "snacks-starters"]
 moods = ["sweet", "comforting"]
+image = { version = "14a2f64adf8b", sizes = [400, 800], alt = "Golden oat flapjack bars stacked on a plate" }
 ingredients = [
   { id = "butter", amount = 200, unit = "g" },
   { id = "brown-sugar", amount = 150, unit = "g" },
@@ -1742,6 +1746,7 @@ cuisine = "american-british"
 courses = ["desserts", "snacks-starters"]
 moods = ["sweet", "comforting"]
 also_known_as = ["picau ar y maen", "bakestones"]
+image = { version = "34d475f30214", sizes = [400, 800], alt = "Welsh cakes dotted with currants and dusted with sugar" }
 ingredients = [
   { id = "self-raising-flour", amount = 250, unit = "g" },
   { id = "sugar", amount = 90, unit = "g" },
@@ -1773,6 +1778,7 @@ cook_minutes = 12
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "creamy"]
+image = { version = "f78b78af2079", sizes = [400, 800], alt = "A stack of chocolate whoopie pies with fluffy white filling" }
 ingredients = [
   { id = "all-purpose-flour", amount = 250, unit = "g" },
   { id = "cocoa-powder", amount = 50, unit = "g" },
@@ -1808,6 +1814,7 @@ cook_minutes = 30
 cuisine = "american-british"
 courses = ["desserts", "snacks-starters"]
 moods = ["sweet", "comforting"]
+image = { version = "2c02d5a48cef", sizes = [400, 800], alt = "Blondie squares with white chocolate chunks and pecans" }
 ingredients = [
   { id = "butter", amount = 170, unit = "g" },
   { id = "brown-sugar", amount = 250, unit = "g" },
