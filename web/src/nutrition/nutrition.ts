@@ -34,19 +34,6 @@ export const ABOUT_NUMBERS: readonly string[] = [
   "A guide, not medical advice.",
 ];
 
-/** The one line on the recipe page: protein, fibre and (unless turned off) calories. */
-export function stripParts(
-  nutrition: Nutrition,
-  showCalories: boolean,
-): { amount: string; what: string }[] {
-  const parts = [
-    { amount: grams(nutrition.protein_g), what: "protein" },
-    { amount: grams(nutrition.fibre_g), what: "fibre" },
-  ];
-  if (showCalories) parts.push({ amount: String(nutrition.kcal), what: "kcal" });
-  return parts;
-}
-
 /** 24 g, or 8.5 g: the API already rounded to 1 decimal under 10. */
 export function grams(value: number): string {
   return `${String(value)} g`;

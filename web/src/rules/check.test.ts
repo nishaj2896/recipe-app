@@ -40,5 +40,19 @@ test("allergens and avoided ingredients are named", () => {
     jain: false,
     allergens: ["dairy"],
     ingredientIds: ["tomato"],
+    onionGarlic: [],
   });
+});
+
+test("No onion, garlic names every allium and ready-made item it finds", () => {
+  const recipe = {
+    ...paneer,
+    ingredient_ids: ["paneer", "onion", "ginger-garlic-paste"],
+  };
+  expect(breaks(recipe, { ...none, noOnionGarlic: true }).onionGarlic).toEqual([
+    "onion",
+    "ginger-garlic-paste",
+  ]);
+  expect(keepsRules(recipe, { ...none, noOnionGarlic: true })).toBe(false);
+  expect(keepsRules(recipe, none)).toBe(true);
 });

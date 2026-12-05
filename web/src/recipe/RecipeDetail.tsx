@@ -8,6 +8,7 @@ import { DishArt, IngredientArt } from "../art/IngredientArt";
 import { DIETS } from "../deck/diets";
 import { NutritionPanel } from "../nutrition/NutritionPanel";
 import { type Breaks, breaks, type FoodRules, keepsRules } from "../rules/check";
+import { freeFromTags, HING_ID } from "../rules/freeFrom";
 import { ALLERGENS, DIET_CHOICES, dietChoice } from "../rules/labels";
 import { type Allergen, useDevice } from "../store/device";
 import styles from "./RecipeDetail.module.css";
@@ -48,7 +49,14 @@ export function RecipeDetail({
   const jain = useDevice((state) => state.jain);
   const avoidAllergens = useDevice((state) => state.avoidAllergens);
   const avoidIngredients = useDevice((state) => state.avoidIngredients);
-  const rules: FoodRules = { diet, jain, avoidAllergens, avoidIngredients };
+  const noOnionGarlic = useDevice((state) => state.noOnionGarlic);
+  const rules: FoodRules = {
+    diet,
+    jain,
+    avoidAllergens,
+    avoidIngredients,
+    noOnionGarlic,
+  };
   // Not saved: each recipe opens at its written size (ADR-0008 rule 8). The
   // id keeps a choice from carrying over when the deck shows the next recipe.
   const [chosen, setChosen] = useState<{ recipeId: string; servings: number } | null>(
@@ -130,8 +138,16 @@ export function RecipeDetail({
           source.ingredients.some((ref) => ref.id === item.id),
       )
       .map((source) => ALLERGENS[source.allergen]),
-    ...(broken.ingredientIds.includes(item.id) ? ["Avoided"] : []),
+    ...(broken.ingredientIds.includes(item.id) || broken.onionGarlic.includes(item.id)
+      ? ["Avoided"]
+      : []),
   ];
+  const freeTags = freeFromTags(detail.allergens.map((source) => source.allergen));
+  // Hing isn't gluten here, but it is often cut with wheat flour (ADR-0012
+  // rules 4 and 15): a gluten-free recipe that uses it says so.
+  const hingWarning =
+    freeTags.includes("Gluten-free") &&
+    detail.ingredients.some((item) => item.id === HING_ID);
   const pairs = detail.pairs_with.filter((pair) => keepsRules(pair, rules));
   const isSaved = saved.includes(detail.id);
   const serves = detail.serves;
@@ -144,10 +160,16 @@ export function RecipeDetail({
   const setServings = (servings: number) => {
     setChosen({ recipeId: detail.id, servings });
   };
-  const amountOf = (item: RecipeIngredient) => {
+  const baseAmount = (item: RecipeIngredient) => {
     if (serves === null || shownServings === null) return null;
     if (item.amount === null || item.unit === null) return "to taste";
     return scaledAmount(item.amount, item.unit, serves, shownServings);
+  };
+  const amountOf = (item: RecipeIngredient) => {
+    const amount = baseAmount(item);
+    return hingWarning && item.id === HING_ID && amount !== null
+      ? `${amount} · gluten-free brand`
+      : amount;
   };
 
   return (
@@ -177,6 +199,37 @@ export function RecipeDetail({
       <Name id="recipe-name" className={styles.name}>
         {detail.name}
       </Name>
+      {freeTags.length > 0 && (
+        <ul className={styles.freeTags} aria-label="Free from">
+          {freeTags.map((tag) => (
+            <li key={tag} className={styles.freeTag}>
+              <span className={styles.freeTick} aria-hidden="true" />
+              {tag}
+              {tag === "Gluten-free" && (
+                <span className={styles.star} aria-hidden="true">
+                  {" *"}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {freeTags.includes("Gluten-free") && (
+        <p className={styles.footnote}>
+          <span className={styles.star} aria-hidden="true">
+            *
+          </span>{" "}
+          No gluten in the ingredients.{" "}
+          {hingWarning ? (
+            <>
+              <strong className={styles.hing}>Hing</strong> is often cut with wheat flour:
+              use a gluten-free brand.
+            </>
+          ) : (
+            "Check labels on ready-made items like stock and spice blends."
+          )}
+        </p>
+      )}
       <p className={styles.times}>
         <span className={styles.visuallyHidden}>
           {`${String(detail.total_minutes)} minutes in all: ${String(detail.prep_minutes)} prep, ${String(detail.cook_minutes)} cooking. ${DIETS[detail.diet]}.`}
@@ -375,6 +428,15 @@ function RulesNote({
       title: `Uses ${lower(ingredientName(id))}`,
       text: "Your food rules say you avoid it.",
     })),
+    ...(broken.onionGarlic.length > 0
+      ? [
+          {
+            key: "onion-garlic",
+            title: `Uses ${namesList(broken.onionGarlic.map((id) => lower(ingredientName(id))))}`,
+            text: "Your food rules say no onion or garlic.",
+          },
+        ]
+      : []),
     ...(broken.diet || broken.jain
       ? [
           {

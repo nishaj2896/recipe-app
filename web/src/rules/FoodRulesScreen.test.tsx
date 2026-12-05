@@ -46,12 +46,10 @@ test("Jain saves a veg diet with the Jain flag, and allergies are counted", asyn
   const user = await openFirstVisit();
 
   await user.click(screen.getByRole("radio", { name: /^Jain/ }));
-  await user.click(screen.getByRole("button", { name: "Peanuts" }));
-  await user.click(screen.getByRole("button", { name: "Tree nuts" }));
-  expect(screen.getByRole("button", { name: "Tree nuts" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  // One tile stands for both nut allergens.
+  const nuts = screen.getByRole("button", { name: /^Nut-free/ });
+  await user.click(nuts);
+  expect(nuts).toHaveAttribute("aria-pressed", "true");
   await user.click(screen.getByRole("button", { name: "Save · avoiding 2" }));
 
   expect(useDevice.getState()).toMatchObject({
@@ -65,21 +63,38 @@ test("Jain saves a veg diet with the Jain flag, and allergies are counted", asyn
   ).toBeInTheDocument();
 });
 
-test("gluten brings the note about hing", async () => {
+test("Gluten-free brings the note about hing", async () => {
   const user = await openFirstVisit();
-  expect(screen.queryByText(/Hing \(asafoetida\)/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/is often cut with wheat flour/)).not.toBeInTheDocument();
 
-  await user.click(screen.getByRole("button", { name: "Gluten" }));
+  await user.click(screen.getByRole("button", { name: /^Gluten-free/ }));
 
-  expect(screen.getByText(/Hing \(asafoetida\) isn't counted as gluten/)).toBeVisible();
+  expect(screen.getByRole("note")).toHaveTextContent(
+    "Hing (asafoetida) is often cut with wheat flour.",
+  );
+});
+
+test("No onion, garlic and the other allergens save with the rest", async () => {
+  const user = await openFirstVisit();
+
+  await user.click(screen.getByRole("button", { name: /^No onion, garlic/ }));
+  const more = screen.getByRole("button", { name: /^\d+ more/ });
+  expect(more).toHaveAttribute("aria-expanded", "false");
+  await user.click(more);
+  await user.click(screen.getByRole("button", { name: "Sesame" }));
+  expect(more).toHaveTextContent("1 on");
+  await user.click(screen.getByRole("button", { name: "Save · avoiding 2" }));
+
+  expect(useDevice.getState()).toMatchObject({
+    noOnionGarlic: true,
+    avoidAllergens: ["sesame"],
+  });
 });
 
 test("any ingredient can be avoided, staples included, and taken off again", async () => {
   const user = await openFirstVisit();
 
-  await user.click(
-    screen.getByRole("button", { name: "+ Something else? Search any ingredient" }),
-  );
+  await user.click(screen.getByRole("button", { name: "+ Search any ingredient" }));
   const search = screen.getByRole("searchbox", { name: "Search an ingredient to avoid" });
   expect(search).toHaveFocus();
   await user.type(search, "sal");
@@ -105,12 +120,12 @@ test("at 50 avoided ingredients the search gives way to a note", async () => {
     await screen.findByText(/You can avoid up to 50 ingredients/),
   ).toBeInTheDocument();
   expect(
-    screen.queryByRole("button", { name: "+ Something else? Search any ingredient" }),
+    screen.queryByRole("button", { name: "+ Search any ingredient" }),
   ).not.toBeInTheDocument();
 
   await user.click(screen.getByRole("button", { name: "Stop avoiding gone-0" }));
   expect(
-    screen.getByRole("button", { name: "+ Something else? Search any ingredient" }),
+    screen.getByRole("button", { name: "+ Search any ingredient" }),
   ).toBeInTheDocument();
 });
 
@@ -126,10 +141,10 @@ test("from the profile, the saved rules show and Back keeps them as they were", 
   render(<App />);
 
   expect(await screen.findByRole("radio", { name: /^Vegan/ })).toBeChecked();
-  expect(screen.getByRole("button", { name: "Soy" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  // Soy is under "more", which shows how many are on.
+  expect(
+    screen.getByRole("button", { name: /^\d+ more\s*·\s*1 on/ }),
+  ).toBeInTheDocument();
   expect(
     await screen.findByRole("button", { name: "Stop avoiding Paneer" }),
   ).toBeInTheDocument();
@@ -150,17 +165,58 @@ test("Show calories and the badge rules save only with Save", async () => {
   const user = userEvent.setup();
   render(<App />);
 
-  const toggle = await screen.findByRole("checkbox", { name: /^Show calories/ });
+  const toggle = await screen.findByRole("switch", { name: /^Show calories/ });
   expect(toggle).toBeChecked();
   await user.click(toggle);
   expect(useDevice.getState().showCalories).toBe(true);
 
-  await user.click(screen.getByRole("checkbox", { name: /^High protein only/ }));
+  await user.click(screen.getByRole("switch", { name: /^High protein/ }));
+  await user.click(screen.getByRole("switch", { name: /^Iron-rich/ }));
+  await user.click(screen.getByRole("switch", { name: /^Lighter on carbs/ }));
   await user.click(screen.getByRole("button", { name: "Save" }));
 
   expect(useDevice.getState()).toMatchObject({
     showCalories: false,
     highProteinOnly: true,
     highFibreOnly: false,
+    ironRichOnly: true,
+    lighterCarbsOnly: true,
   });
+});
+
+test("Quick is the mood screen's 30 m limit", async () => {
+  useDevice.setState({
+    foodRulesSeen: true,
+    mood: { courses: ["mains"], time: "any", moods: [], weather: [] },
+  });
+  window.history.pushState({}, "", "/food-rules");
+  const user = userEvent.setup();
+  render(<App />);
+
+  const quick = await screen.findByRole("switch", { name: /^Quick/ });
+  expect(quick).not.toBeChecked();
+  await user.click(quick);
+  await user.click(screen.getByRole("button", { name: "Save" }));
+
+  expect(useDevice.getState().mood).toEqual({
+    courses: ["mains"],
+    time: "30",
+    moods: [],
+    weather: [],
+  });
+});
+
+test("Quick shows on for a 15 m pick, and saving leaves that pick alone", async () => {
+  useDevice.setState({
+    foodRulesSeen: true,
+    mood: { courses: [], time: "15", moods: [], weather: [] },
+  });
+  window.history.pushState({}, "", "/food-rules");
+  const user = userEvent.setup();
+  render(<App />);
+
+  expect(await screen.findByRole("switch", { name: /^Quick/ })).toBeChecked();
+  await user.click(screen.getByRole("button", { name: "Save" }));
+
+  expect(useDevice.getState().mood.time).toBe("15");
 });

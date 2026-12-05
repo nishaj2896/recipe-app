@@ -3,6 +3,7 @@ import { DishPhoto } from "../art/DishPhoto";
 import { DishArt, IngredientArt } from "../art/IngredientArt";
 import { NutritionBadges } from "../nutrition/NutritionBadges";
 import { CARD_BADGES, cardLine } from "../nutrition/nutrition";
+import { cardFreeFromTags } from "../rules/freeFrom";
 import { MOODS } from "../rules/labels";
 import { type Mood, useDevice } from "../store/device";
 import { DIETS } from "./diets";
@@ -90,9 +91,13 @@ export function RecipeFace({
       </div>
 
       <div className={styles.body}>
-        {card.nutrition && (
-          <NutritionBadges badges={card.nutrition.badges} only={CARD_BADGES} />
-        )}
+        {/* "High" badges first, then what it's free from; three at most. */}
+        <NutritionBadges
+          badges={card.nutrition?.badges ?? []}
+          only={CARD_BADGES}
+          tags={cardFreeFromTags(card.allergens, cardIngredientIds(card))}
+          max={3}
+        />
         <h2 className={styles.name}>{card.name}</h2>
         {/* Time, calories, protein and fibre (ADR-0020 rule 8). */}
         <p className={styles.line}>
@@ -140,4 +145,13 @@ export function RecipeFace({
       </div>
     </>
   );
+}
+
+/** Every ingredient on a card: core (matched or missing) plus assumed staples. */
+function cardIngredientIds(card: RecipeCard): string[] {
+  return [
+    ...card.matched_ingredients,
+    ...card.missing_ingredients,
+    ...card.assumed_staples,
+  ].map((item) => item.id);
 }
