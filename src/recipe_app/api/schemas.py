@@ -35,6 +35,13 @@ from recipe_app.domain.planner import (
     ReasonKind,
     SwapPart,
 )
+from recipe_app.domain.recipe_search import (
+    DEFAULT_RESULTS,
+    MAX_OFFSET,
+    MAX_QUERY_LENGTH,
+    MAX_RESULTS,
+    MIN_QUERY_LENGTH,
+)
 from recipe_app.domain.tags import Allergen, Course, Cuisine, Mood, Weather
 from recipe_app.domain.units import Unit
 
@@ -566,6 +573,9 @@ class FoundRecipe(BaseModel):
     nutrition: CardNutrition | None = Field(
         description="Null until the recipe's nutrition is synced."
     )
+    fits: bool = Field(
+        description="Whether it keeps the food rules sent; true when none are."
+    )
 
 
 class RecipeSummaries(BaseModel):
@@ -643,9 +653,60 @@ class PlanAlternatives(BaseModel):
     results: list[PlanAlternative] = Field(description="Best first, at most 3.")
 
 
+class FindQuery(BaseModel):
+    """Recipe search's query parameters (ADR-0012 rule 10): the typed text,
+    the page, and the food rules it sorts by (rule 17). The rules never hide
+    a result: the recipes that keep them come first, and each result says
+    whether it does.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    q: str = Field(min_length=MIN_QUERY_LENGTH, max_length=MAX_QUERY_LENGTH)
+    limit: int = Field(DEFAULT_RESULTS, ge=1, le=MAX_RESULTS)
+    offset: int = Field(0, ge=0, le=MAX_OFFSET)
+    diet: Diet | None = None
+    jain: bool = Field(False, description="Needs `diet` vegetarian or vegan.")
+    avoid_allergens: Annotated[
+        list[Allergen],
+        Field(max_length=len(Allergen), json_schema_extra=_UNIQUE),
+        AfterValidator(_unique),
+    ] = []
+    avoid_ingredient_ids: Annotated[
+        list[IngredientId],
+        Field(max_length=MAX_AVOID_INGREDIENT_IDS, json_schema_extra=_UNIQUE),
+        AfterValidator(_unique),
+    ] = []
+    no_onion_garlic: bool = False
+    halal: bool = False
+
+    @field_validator("jain")
+    @classmethod
+    def _needs_vegetarian(cls, value: bool, info: ValidationInfo) -> bool:
+        # A diet that failed validation is missing here; that error is enough.
+        if value and "diet" in info.data and info.data["diet"] not in JAIN_DIETS:
+            raise PydanticCustomError("jain_diet", "needs diet vegetarian or vegan")
+        return value
+
+    def any(self) -> bool:
+        """Whether any rule is set; with none, search sorts as it always has."""
+        return (
+            self.diet is not None
+            or self.jain
+            or bool(self.avoid_allergens)
+            or bool(self.avoid_ingredient_ids)
+            or self.no_onion_garlic
+            or self.halal
+        )
+
+
 class FoundRecipes(BaseModel):
     results: list[FoundRecipe]
     total: int = Field(description='Every match, for "See all 41 recipes".')
+    fit_total: int = Field(
+        description="The matches that keep the food rules sent, which come "
+        "first; every match when none are sent (ADR-0012 rule 17)."
+    )
 
 
 class CategoryRef(BaseModel):

@@ -272,6 +272,55 @@ def test_find_is_exactly_the_domain_search(
     )
 
 
+RULES = st.sampled_from(
+    [
+        SearchFilters(diet=Diet.VEGAN),
+        SearchFilters(diet=Diet.VEGETARIAN, jain=True),
+        SearchFilters(avoid_allergens=frozenset({Allergen.PEANUTS, Allergen.GLUTEN})),
+        SearchFilters(avoid_ingredient_ids=frozenset({"paneer", "chicken"})),
+        SearchFilters(no_onion_garlic=True, halal=True),
+    ]
+)
+
+
+@settings(max_examples=100, deadline=None)
+@given(
+    text=st.sampled_from(TYPED),
+    limit=st.integers(1, 20),
+    offset=st.integers(0, 40),
+    rules=RULES,
+)
+def test_find_with_food_rules_is_exactly_the_domain_search(
+    repository: RecipeRepository,
+    text: str,
+    limit: int,
+    offset: int,
+    rules: SearchFilters,
+) -> None:
+    """With food rules, the recipes that keep them come first, in the same
+    order and with the same counts as recipe_search.find (ADR-0012 rule 17).
+    """
+    query = RESOLVER.resolve(text)
+
+    assert asyncio.run(repository.find(query, limit, offset, rules)) == find(
+        SEED, query, limit, offset, rules
+    )
+
+
+def test_find_past_the_last_match_still_counts_the_fits(
+    repository: RecipeRepository,
+) -> None:
+    query = RESOLVER.resolve("paneer")
+    rules = SearchFilters(diet=Diet.VEGAN)
+    total = find(SEED, query, 1, 0).total
+
+    found = asyncio.run(repository.find(query, 20, total, rules))
+
+    assert found.recipes == ()
+    assert found.total == total > 0
+    assert found.fit_total == find(SEED, query, 1, 0, rules).fit_total
+
+
 def test_find_past_the_last_match_still_counts_them(
     repository: RecipeRepository,
 ) -> None:

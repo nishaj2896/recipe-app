@@ -230,6 +230,11 @@
           "diet": {
             "$ref": "#/components/schemas/Diet"
           },
+          "fits": {
+            "description": "Whether it keeps the food rules sent; true when none are.",
+            "title": "Fits",
+            "type": "boolean"
+          },
           "id": {
             "format": "uuid",
             "title": "Id",
@@ -287,13 +292,19 @@
           "image",
           "allergens",
           "ingredient_ids",
-          "nutrition"
+          "nutrition",
+          "fits"
         ],
         "title": "FoundRecipe",
         "type": "object"
       },
       "FoundRecipes": {
         "properties": {
+          "fit_total": {
+            "description": "The matches that keep the food rules sent, which come first; every match when none are sent (ADR-0012 rule 17).",
+            "title": "Fit Total",
+            "type": "integer"
+          },
           "results": {
             "items": {
               "$ref": "#/components/schemas/FoundRecipe"
@@ -307,7 +318,7 @@
             "type": "integer"
           }
         },
-        "required": ["results", "total"],
+        "required": ["results", "total", "fit_total"],
         "title": "FoundRecipes",
         "type": "object"
       },
@@ -2180,7 +2191,7 @@
     },
     "/api/v1/recipes": {
       "get": {
-        "description": "Recipes by name, other name, ingredient or cuisine, best match first.\n\nFood rules don't apply here: every recipe can be found, and each result\ncarries its allergens and Jain flag for the app to check.",
+        "description": "Recipes by name, other name, ingredient or cuisine, best match first.\n\nFood rules never hide a result: every recipe can be found. With food\nrules, the recipes that keep them come first (ADR-0012 rule 17), and\neach result says whether it does and carries its allergens and Jain flag.",
         "operationId": "find_recipes_api_v1_recipes_get",
         "parameters": [
           {
@@ -2216,6 +2227,87 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "diet",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Diet"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Diet"
+            }
+          },
+          {
+            "description": "Needs `diet` vegetarian or vegan.",
+            "in": "query",
+            "name": "jain",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Needs `diet` vegetarian or vegan.",
+              "title": "Jain",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "avoid_allergens",
+            "required": false,
+            "schema": {
+              "default": [],
+              "items": {
+                "$ref": "#/components/schemas/Allergen"
+              },
+              "maxItems": 14,
+              "title": "Avoid Allergens",
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          {
+            "in": "query",
+            "name": "avoid_ingredient_ids",
+            "required": false,
+            "schema": {
+              "default": [],
+              "items": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                "type": "string"
+              },
+              "maxItems": 50,
+              "title": "Avoid Ingredient Ids",
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          {
+            "in": "query",
+            "name": "no_onion_garlic",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "No Onion Garlic",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "halal",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Halal",
+              "type": "boolean"
             }
           }
         ],

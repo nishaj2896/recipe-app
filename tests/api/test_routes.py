@@ -113,8 +113,10 @@ async def test_recipe_search_shape_and_caching(client: AsyncClient) -> None:
     assert response.status_code == 200
     assert response.headers["cache-control"] == "public, max-age=300"
     body = response.json()
-    assert set(body) == {"results", "total"}
+    assert set(body) == {"results", "total", "fit_total"}
     assert body["total"] >= len(body["results"]) > 0
+    # No food rules sent: every match fits (ADR-0012 rule 17).
+    assert body["fit_total"] == body["total"]
     first = body["results"][0]
     assert set(first) == {
         "id",
@@ -127,7 +129,9 @@ async def test_recipe_search_shape_and_caching(client: AsyncClient) -> None:
         "allergens",
         "ingredient_ids",
         "nutrition",
+        "fits",
     }
+    assert first["fits"] is True
     assert first["name"].lower().startswith("aloo")
     assert "potato" in first["ingredient_ids"]
     # ADR-0020 rule 7: a search card has only what its summary line needs.
@@ -142,6 +146,54 @@ async def test_recipe_search_ignores_food_rules_and_shows_allergens(
 
     assert any(card["diet"] == "non_veg" for card in body["results"])
     assert all(isinstance(card["allergens"], list) for card in body["results"])
+
+
+async def test_recipe_search_puts_recipes_that_keep_the_food_rules_first(
+    client: AsyncClient,
+) -> None:
+    """ADR-0012 rule 17: nothing is hidden; the ones that fit come first."""
+    plain = (await client.get(FIND, params={"q": "noodles", "limit": 20})).json()
+    vegan = (
+        await client.get(FIND, params={"q": "noodles", "limit": 20, "diet": "vegan"})
+    ).json()
+
+    assert vegan["total"] == plain["total"]
+    assert 0 < vegan["fit_total"] < vegan["total"]
+    fits = [card["fits"] for card in vegan["results"]]
+    assert fits == sorted(fits, reverse=True)
+    assert all(card["fits"] == (card["diet"] == "vegan") for card in vegan["results"])
+
+
+async def test_recipe_search_takes_every_food_rule_as_a_query_parameter(
+    client: AsyncClient,
+) -> None:
+    response = await client.get(
+        FIND,
+        params=[
+            ("q", "groundnut"),
+            ("diet", "vegetarian"),
+            ("jain", "true"),
+            ("avoid_allergens", "peanuts"),
+            ("avoid_allergens", "gluten"),
+            ("avoid_ingredient_ids", "paneer"),
+            ("no_onion_garlic", "true"),
+            ("halal", "true"),
+        ],
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["total"] > 0
+    for card in body["results"]:
+        if card["fits"]:
+            assert "peanuts" not in card["allergens"]
+            assert card["jain"]
+
+
+async def test_recipe_search_jain_needs_a_vegetarian_diet(client: AsyncClient) -> None:
+    response = await client.get(FIND, params={"q": "dal", "jain": "true"})
+
+    assert response.status_code == 422
 
 
 async def test_recipe_search_pages_with_offset(client: AsyncClient) -> None:

@@ -75,8 +75,14 @@ class InMemoryRecipeRepository:
             scored=remaining.scored[:limit], all_staples=remaining.all_staples[:limit]
         )
 
-    async def find(self, query: RecipeQuery, limit: int, offset: int) -> Found:
-        return find(self._by_id.values(), query, limit, offset)
+    async def find(
+        self,
+        query: RecipeQuery,
+        limit: int,
+        offset: int,
+        rules: SearchFilters | None = None,
+    ) -> Found:
+        return find(self._by_id.values(), query, limit, offset, rules)
 
     async def plan_candidates(self, filters: SearchFilters) -> tuple[Recipe, ...]:
         return tuple(

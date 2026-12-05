@@ -112,10 +112,12 @@ def found_recipes(found: Found, photos: PhotoLinks) -> FoundRecipes:
                 allergens=list(recipe.allergens),
                 ingredient_ids=[item.id for item in recipe.ingredients],
                 nutrition=_card_nutrition(recipe),
+                fits=recipe.id not in found.unfit,
             )
             for recipe in found.recipes
         ],
         total=found.total,
+        fit_total=found.total if found.fit_total is None else found.fit_total,
     )
 
 

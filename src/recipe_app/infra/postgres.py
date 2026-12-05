@@ -37,6 +37,7 @@ from sqlalchemy import (
     literal,
     or_,
     select,
+    true,
     tuple_,
     union_all,
 )
@@ -304,17 +305,26 @@ class PostgresRecipeRepository:
             all_staples=self._all_staples_cards(all_staples, found, pantry, filters),
         )
 
-    async def find(self, query: RecipeQuery, limit: int, offset: int) -> Found:
+    async def find(
+        self,
+        query: RecipeQuery,
+        limit: int,
+        offset: int,
+        rules: SearchFilters | None = None,
+    ) -> Found:
         if not query.key:
-            return Found(recipes=(), total=0)
+            return Found(recipes=(), total=0, fit_total=None if rules is None else 0)
         async with self._connect() as connection:
             await connection.execution_options(isolation_level="REPEATABLE READ")
-            page = (await connection.execute(find_query(query, limit, offset))).all()
+            page = (
+                await connection.execute(find_query(query, limit, offset, rules))
+            ).all()
             if page:
-                total = page[0].total
+                total, fit_total = page[0].total, page[0].fit_total
             else:
                 # Past the last match the window has no row to count on.
-                total = await connection.scalar(find_count(query)) or 0
+                counts = (await connection.execute(find_count(query, rules))).one()
+                total, fit_total = int(counts[0]), int(counts[1])
             ids = [row.recipe_id for row in page]
             rows = (
                 (
@@ -328,7 +338,12 @@ class PostgresRecipeRepository:
                 else []
             )
         found = {recipe.id: recipe for recipe in self._to_recipes(rows)}
-        return Found(recipes=tuple(found[i] for i in ids if i in found), total=total)
+        return Found(
+            recipes=tuple(found[i] for i in ids if i in found),
+            total=total,
+            fit_total=None if rules is None else fit_total,
+            unfit=frozenset(row.recipe_id for row in page if not row.fits),
+        )
 
     def _scored_cards(
         self,
@@ -702,21 +717,14 @@ def _keyset(name: str, key: ScoredKey | AllStaplesKey, *, with_fit: bool) -> lis
     return [bindparam(f"{name}_{n}", value) for n, value in enumerate(columns)]
 
 
-def _filters(filters: SearchFilters) -> list[ColumnElement[bool]]:
-    """The same rules as ranking.passes_filters, on the stored columns."""
+def _food_rule_conditions(filters: SearchFilters) -> list[ColumnElement[bool]]:
+    """ranking.keeps_food_rules on the stored columns: diet, Jain, allergens,
+    avoided ingredients, no onion or garlic, and halal.
+    """
     conditions: list[ColumnElement[bool]] = []
     if filters.diet is not None:
         allowed = {diet.value for diet in Diet if filters.diet.allows(diet)}
         conditions.append(recipes.c.diet == _any_text("diets", allowed))
-    if filters.max_total_minutes is not None:
-        conditions.append(recipes.c.total_minutes <= filters.max_total_minutes)
-    if filters.min_total_minutes is not None:
-        conditions.append(recipes.c.total_minutes >= filters.min_total_minutes)
-    if filters.hidden_recipe_ids:
-        hidden = bindparam(
-            "hidden", sorted(filters.hidden_recipe_ids), type_=ARRAY(Uuid)
-        )
-        conditions.append(~(recipes.c.id == any_(hidden)))
     if filters.jain:
         conditions.append(recipes.c.jain)
     if filters.avoid_allergens:
@@ -736,6 +744,21 @@ def _filters(filters: SearchFilters) -> list[ColumnElement[bool]]:
                 == _any_text("avoid_ingredients", avoided),
             )
         )
+    return conditions
+
+
+def _filters(filters: SearchFilters) -> list[ColumnElement[bool]]:
+    """The same rules as ranking.passes_filters, on the stored columns."""
+    conditions = _food_rule_conditions(filters)
+    if filters.max_total_minutes is not None:
+        conditions.append(recipes.c.total_minutes <= filters.max_total_minutes)
+    if filters.min_total_minutes is not None:
+        conditions.append(recipes.c.total_minutes >= filters.min_total_minutes)
+    if filters.hidden_recipe_ids:
+        hidden = bindparam(
+            "hidden", sorted(filters.hidden_recipe_ids), type_=ARRAY(Uuid)
+        )
+        conditions.append(~(recipes.c.id == any_(hidden)))
     if filters.courses:
         conditions.append(_overlaps(recipes.c.courses, "courses", filters.courses))
     if filters.moods:
@@ -852,22 +875,35 @@ def _matches(query: RecipeQuery) -> Subquery:
     )
 
 
-def find_query(query: RecipeQuery, limit: int, offset: int) -> Select[Any]:
-    """One page of recipe search, with the count of every match on each row.
+def find_query(
+    query: RecipeQuery, limit: int, offset: int, rules: SearchFilters | None = None
+) -> Select[Any]:
+    """One page of recipe search, with the count of every match, and of the
+    ones that keep the food rules, on each row.
 
-    Sorted as recipe_search.find sorts: criterion, similarity (highest
+    Sorted as recipe_search.find sorts: with food rules, the ones that keep
+    them first (ADR-0012 rule 17); then criterion, similarity (highest
     first), the name's search key in code point order, id. Public so the
     gate can EXPLAIN exactly this.
     """
     matches = _matches(query)
     name = recipe_search_names.alias("name")
+    fits = _fits(rules)
     return (
-        select(matches.c.recipe_id, func.count().over().label("total"))
+        select(
+            matches.c.recipe_id,
+            fits.label("fits"),
+            func.count().over().label("total"),
+            func.count().filter(fits).over().label("fit_total"),
+        )
         .join(
             name,
             and_(name.c.recipe_id == matches.c.recipe_id, name.c.position == 0),
         )
+        .join(recipes, recipes.c.id == matches.c.recipe_id)
         .order_by(
+            # Without food rules every match fits; a constant can't sort.
+            *([fits.desc()] if rules is not None else []),
             matches.c.criterion,
             matches.c.similarity.desc(),
             name.c.text.collate("C"),
@@ -878,5 +914,19 @@ def find_query(query: RecipeQuery, limit: int, offset: int) -> Select[Any]:
     )
 
 
-def find_count(query: RecipeQuery) -> Select[Any]:
-    return select(func.count()).select_from(_matches(query))
+def find_count(
+    query: RecipeQuery, rules: SearchFilters | None = None
+) -> Select[int, int]:
+    """Every match and the ones that keep the food rules, for a page past
+    the last match, where the window has no row to count on.
+    """
+    matches = _matches(query)
+    fits = _fits(rules)
+    return select(func.count(), func.count().filter(fits)).select_from(
+        matches.join(recipes, recipes.c.id == matches.c.recipe_id)
+    )
+
+
+def _fits(rules: SearchFilters | None) -> ColumnElement[bool]:
+    conditions = _food_rule_conditions(rules) if rules is not None else []
+    return and_(true(), *conditions)
