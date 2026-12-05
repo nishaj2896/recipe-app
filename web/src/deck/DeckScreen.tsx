@@ -1,12 +1,12 @@
 import { AnimatePresence, m } from "motion/react";
-import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 
 import type { RecipeCard } from "../api/client";
 import { useCatalog, useIngredients } from "../api/queries";
 import { SearchLink } from "../app/SearchLink";
 import { Sheet } from "../app/Sheet";
-import { useAfterPaint } from "../motion/afterPaint";
+import { haptic } from "../motion/haptics";
 import { greetingFor } from "../pantry/greeting";
 import { RecipeDetail } from "../recipe/RecipeDetail";
 import { WEATHER_PICKS } from "../rules/labels";
@@ -14,47 +14,25 @@ import type { MoodScreenState } from "../rules/MoodScreen";
 import { onlyRuleName } from "../rules/onlyShow";
 import { foodRulesSummary, moodSummary, widened } from "../rules/summary";
 import { type MoodPicks, noMood, useDevice } from "../store/device";
-import { dealMessage, swipeMessage, undoMessage } from "./announce";
+import { dealMessage, saveMessage, stepMessage } from "./announce";
+import { BrowseCards, type BrowseCardsHandle } from "./BrowseCards";
+import { endFace, needsMore } from "./browse";
 import { CookingScene } from "./CookingScene";
 import styles from "./DeckScreen.module.css";
 import { Recap } from "./Recap";
 import { RecipeFace } from "./RecipeFace";
 import { type SearchRequest, searchFor } from "./searchRequest";
-import type { Direction } from "./swipe";
-import { SwipeCard, type SwipeCardHandle } from "./SwipeCard";
 import { SwipeHint } from "./SwipeHint";
 import { SearchError, useDeck } from "./useDeck";
 import { spokenTime } from "../cook/durations";
 
-interface Swipe {
-  id: string;
-  direction: Direction;
-}
-
-/** Whether a key press is someone typing, which never swipes or undoes. */
-function isTyping(target: EventTarget | null): boolean {
-  return (
-    target instanceof HTMLElement &&
-    (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
-  );
-}
-
-/** Cards drawn under the top one, to show the deck's depth. */
-const STACK = 3;
+/** Fetch the next page when this few recipes are left ahead. */
+const REFILL_AT = 3;
 /**
  * A first deck shorter than this, with moods or courses picked, offers to
  * deal again with fewer picks (ADR-0012 rule 13).
  */
 const SHORT_DECK = 5;
-
-/**
- * Shows its children from the second frame on. A fresh deal draws the top
- * card first and the cards under it a frame later, so the browser never lays
- * out the whole stack in one go (ADR-0006 rule 10).
- */
-function AfterFirstPaint({ children }: { children: ReactNode }) {
-  return useAfterPaint() ? children : null;
-}
 
 /**
  * The API is up but can't search right now (a 503). "Try again" waits as long
@@ -89,11 +67,14 @@ function BusyRetry({ seconds, onRetry }: { seconds: number; onRetry: () => void 
   );
 }
 
-/** The swipe deck: right to save, left to skip, one deck of 20 at a time. */
+/**
+ * The deck (ADR-0006 rule 11): swipe left for the next recipe and right to
+ * go back. A swipe never saves or hides a recipe, so none is lost; the
+ * heart saves. Pages of 20 load as the end comes near.
+ */
 export function DeckScreen() {
   const hydration = useDevice((state) => state.hydration);
   const saved = useDevice((state) => state.saved);
-  const hidden = useDevice((state) => state.hidden);
   const pantry = useDevice((state) => state.pantry);
   const diet = useDevice((state) => state.diet);
   const jain = useDevice((state) => state.jain);
@@ -105,22 +86,15 @@ export function DeckScreen() {
   const lighterCarbsOnly = useDevice((state) => state.lighterCarbsOnly);
   const ironRichOnly = useDevice((state) => state.ironRichOnly);
   const swipeHintSeen = useDevice((state) => state.swipeHintSeen);
-  const {
-    saveRecipe,
-    unsaveRecipe,
-    hideRecipe,
-    unhideRecipe,
-    removeFromPantry,
-    markSwipeHintSeen,
-  } = useDevice.getState();
+  const { saveRecipe, unsaveRecipe, removeFromPantry, markSwipeHintSeen } =
+    useDevice.getState();
   const catalog = useCatalog();
   const ingredients = useIngredients();
   const loaded = hydration !== "pending";
 
-  // The search and what was saved before are read once, when the deck opens:
-  // swiping changes both, and the deck must not reshuffle under the finger.
-  // The food rules and mood screens are screens of their own, so coming back
-  // from either opens the deck afresh.
+  // The search is read once, when the deck opens, so the deck never
+  // reshuffles under the finger. The food rules and mood screens are screens
+  // of their own, so coming back from either opens the deck afresh.
   const moodOnOpen = useMemo(
     () => (loaded ? useDevice.getState().mood : noMood),
     [loaded],
@@ -146,35 +120,59 @@ export function DeckScreen() {
   } | null>(null);
   const mood = widenedTo?.mood ?? moodOnOpen;
   const search = widenedTo ? widenedTo.search : searchOnOpen;
-  const savedOnOpen = useMemo(
-    () => (loaded ? new Set(useDevice.getState().saved) : new Set<string>()),
-    [loaded],
-  );
-  // A fresh deck is read again: it can deal recipes saved earlier this visit.
-  const [savedOnFreshDeck, setSavedOnFreshDeck] = useState<Set<string> | null>(null);
-  const savedBefore = savedOnFreshDeck ?? savedOnOpen;
 
   const [round, setRound] = useState(0);
-  const [deckIndex, setDeckIndex] = useState(0);
-  const [history, setHistory] = useState<Swipe[]>([]);
+  // The place in the deal: 0 is the first recipe, cards.length the page
+  // after the last. Kept with its deal (compared by value), so a new deal
+  // starts at its first recipe in the same render.
+  const dealKey = `${String(round)}:${JSON.stringify(search ?? null)}`;
+  const [place, setPlace] = useState({ deal: dealKey, index: 0 });
+  const index = place.deal === dealKey ? place.index : 0;
   const [sceneDoneFor, setSceneDoneFor] = useState<string | null>(null);
   // The recipe whose details are open over the deck, if any.
   const [about, setAbout] = useState<string | null>(null);
-  // The card flying off: its choice is already stored, but it stays on top
-  // until it has left the screen.
-  const [flying, setFlying] = useState<string | null>(null);
-  // What a screen reader is told after each swipe and undo (ADR-0006 rule 9).
+  // What a screen reader is told after each move and save (ADR-0006 rule 9).
   const [announcement, setAnnouncement] = useState("");
   const [announcedDeal, setAnnouncedDeal] = useState<string | null>(null);
-  const top = useRef<SwipeCardHandle>(null);
-  // The key handler is set up once, so it calls whichever undo is current.
-  const latestUndo = useRef<() => void>(() => undefined);
+  // The recipe the heart just saved, for the short "Saved" note.
+  const [savedNote, setSavedNote] = useState<string | null>(null);
+  const strip = useRef<BrowseCardsHandle>(null);
   const meal = useMemo(() => greetingFor(new Date()).meal, []);
 
   const deck = useDeck(search ?? null, round);
-  const pages = deck.data?.pages ?? [];
-  const page = pages[deckIndex];
-  const dealKey = `${String(round)}:${String(deckIndex)}`;
+  const pages = useMemo(() => deck.data?.pages ?? [], [deck.data]);
+  const firstPage = pages[0];
+
+  // The deal's recipes in order, each once. Pages only add to the end, so a
+  // place keeps its recipe as more arrive.
+  const cards = useMemo(() => {
+    const seen = new Set<string>();
+    return pages
+      .flatMap((page) => page.results)
+      .filter((card) => {
+        if (seen.has(card.id)) return false;
+        seen.add(card.id);
+        return true;
+      });
+  }, [pages]);
+  const current: RecipeCard | undefined = cards[index];
+
+  const { hasNextPage, isFetchingNextPage, fetchNextPage } = deck;
+  useEffect(() => {
+    // After a failure only Try again fetches, so a Retry-After wait is kept.
+    if (
+      cards.length > 0 &&
+      needsMore(index, cards.length, REFILL_AT) &&
+      hasNextPage &&
+      !isFetchingNextPage &&
+      !deck.isError
+    ) {
+      void fetchNextPage();
+    }
+  }, [index, cards.length, hasNextPage, isFetchingNextPage, fetchNextPage, deck.isError]);
+  // The place after the last loaded recipe always exists: the closing page,
+  // a note while the next page loads, or why it failed with Try again.
+  const atEnd = endFace({ hasNextPage, failed: deck.isError && !isFetchingNextPage });
 
   const byId = useMemo(
     () => new Map((catalog.data ?? []).map((item) => [item.id, item])),
@@ -190,7 +188,6 @@ export function DeckScreen() {
   // pantry stays: the cook may add one on purpose (ADR-0002 rule 11), and it
   // is assumed either way. Only ids sent as pantry count: a retired
   // out-of-stock staple was never in the pantry.
-  const firstPage = pages[0];
   const ignored = useMemo(
     () =>
       (firstPage?.ignored_ingredients ?? []).filter(
@@ -212,56 +209,71 @@ export function DeckScreen() {
   }, [dealKey]);
 
   const savedNow = new Set(saved);
-  const hiddenNow = new Set(hidden);
-  const dealt = (page?.results ?? []).filter((card) => !savedBefore.has(card.id));
-  const remaining = dealt.filter(
-    (card) => card.id === flying || (!savedNow.has(card.id) && !hiddenNow.has(card.id)),
-  );
-  const current = remaining[0];
-  const dealtIds = new Set(dealt.map((card) => card.id));
-  const swipesHere = history.filter((swipe) => dealtIds.has(swipe.id));
-  const savedHere = dealt.filter(
-    (card) => savedNow.has(card.id) && swipesHere.some((swipe) => swipe.id === card.id),
-  );
+  const isSaved = current !== undefined && savedNow.has(current.id);
+  const savedHere = cards.filter((card) => savedNow.has(card.id));
 
-  const waiting = search !== null && search !== undefined && !page && !deck.isError;
-  const showScene = waiting || (page !== undefined && sceneDoneFor !== dealKey);
+  // The cooking scene covers the first page of a deal only; later pages
+  // load in the background as the end comes near.
+  const waiting = search !== null && search !== undefined && !firstPage && !deck.isError;
+  const showScene = waiting || (firstPage !== undefined && sceneDoneFor !== dealKey);
 
   // Each deal's first card is spoken once the cooking scene has gone, so a
-  // screen reader hears every card, not just those after a swipe.
-  if (page && !showScene && announcedDeal !== dealKey) {
+  // screen reader hears every card, not just those after a move.
+  if (firstPage && !showScene && announcedDeal !== dealKey) {
     setAnnouncedDeal(dealKey);
-    setAnnouncement(dealMessage(remaining));
+    setAnnouncement(dealMessage(cards));
   }
 
-  function swiped(card: RecipeCard, direction: Direction) {
-    if (direction === "right") saveRecipe(card.id);
-    else hideRecipe(card.id);
+  const endText =
+    atEnd === "closing"
+      ? "That's every match for now."
+      : atEnd === "loading"
+        ? "Loading more recipes."
+        : "Couldn't load more recipes.";
+
+  // A next page that lands while "Finding more recipes…" (or Try again) is
+  // on screen turns that place into a recipe: say which one, as a step would.
+  const [waitingAt, setWaitingAt] = useState<string | null>(null);
+  const placeKey = `${dealKey}:${String(index)}`;
+  if (!current && atEnd !== "closing" && cards.length > 0 && waitingAt !== placeKey) {
+    setWaitingAt(placeKey);
+  }
+  if (current && waitingAt === placeKey) {
+    setWaitingAt(null);
+    setAnnouncement(stepMessage(current, index, endText));
+  }
+
+  function moved(to: number) {
+    setPlace({ deal: dealKey, index: to });
+    setSavedNote(null);
     markSwipeHintSeen();
-    setFlying(card.id);
-    setHistory((past) => [...past, { id: card.id, direction }]);
-    setAnnouncement(swipeMessage(card, direction, remaining[1]));
+    setAnnouncement(stepMessage(cards[to], to, endText));
   }
 
-  function undo() {
-    const last = swipesHere.at(-1);
-    // Not while a card is in the air: the undo would be for that card.
-    if (!last || flying !== null) return;
-    if (last.direction === "right") unsaveRecipe(last.id);
-    else unhideRecipe(last.id);
-    setHistory((past) => past.filter((swipe) => swipe !== last));
-    const card = dealt.find((item) => item.id === last.id);
-    if (card) setAnnouncement(undoMessage(card, last.direction));
+  function toggleSave(card: RecipeCard) {
+    const now = !savedNow.has(card.id);
+    if (now) saveRecipe(card.id);
+    else unsaveRecipe(card.id);
+    haptic.tap();
+    setSavedNote(now ? card.id : null);
+    setAnnouncement(saveMessage(card, now));
   }
 
+  // The note fades after a moment.
   useEffect(() => {
-    latestUndo.current = undo;
-  });
+    if (savedNote === null) return;
+    const timer = setTimeout(() => {
+      setSavedNote(null);
+    }, 2600);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [savedNote]);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       // Alt or Cmd with an arrow is the browser's back and forward, and a held
-      // key repeats: neither should skip a card.
+      // key repeats: neither should move the deck.
       if (
         event.repeat ||
         event.altKey ||
@@ -273,9 +285,9 @@ export function DeckScreen() {
       ) {
         return;
       }
-      if (event.key === "ArrowRight") top.current?.fling("right");
-      if (event.key === "ArrowLeft") top.current?.fling("left");
-      if (event.key === "Backspace" && !isTyping(event.target)) latestUndo.current();
+      // The right arrow goes forward, as a left swipe does.
+      if (event.key === "ArrowRight") strip.current?.step("left");
+      if (event.key === "ArrowLeft") strip.current?.step("right");
     }
     window.addEventListener("keydown", onKey);
     return () => {
@@ -283,19 +295,12 @@ export function DeckScreen() {
     };
   }, []);
 
-  function dealMore() {
-    setDeckIndex((index) => index + 1);
-    if (pages.length <= deckIndex + 1) void deck.fetchNextPage();
-  }
-
   function retry() {
     void (pages.length > 0 ? deck.fetchNextPage() : deck.refetch());
   }
 
   function startOver() {
-    setSavedOnFreshDeck(new Set(useDevice.getState().saved));
     setRound((value) => value + 1);
-    setDeckIndex(0);
   }
 
   const wider = widened(mood);
@@ -307,9 +312,12 @@ export function DeckScreen() {
     });
     startOver();
   }
-  // Only the first deck is ever short: a deck of 20 has no next deck.
+  // Only a first page that is the whole deal can be short.
   const short =
-    wider !== null && firstPage !== undefined && firstPage.results.length < SHORT_DECK;
+    wider !== null &&
+    firstPage !== undefined &&
+    firstPage.next_cursor === null &&
+    firstPage.results.length < SHORT_DECK;
 
   const names = new Map((ingredients.data ?? []).map((item) => [item.id, item.name]));
   const rules = foodRulesSummary(
@@ -354,7 +362,87 @@ export function DeckScreen() {
     );
   }
 
-  const position = Math.min(dealt.length - remaining.length + 1, dealt.length);
+  /** Why the deal or its next page failed, and how to try again. */
+  function problem(onRetry: () => void) {
+    return deck.error instanceof SearchError && deck.error.cursorRefused ? (
+      <>
+        <p>This deck has gone stale.</p>
+        <button type="button" className={styles.primary} onClick={startOver}>
+          Deal a fresh deck
+        </button>
+      </>
+    ) : deck.error instanceof SearchError && deck.error.catalogUpdating ? (
+      <>
+        <p>The recipe list is updating.</p>
+        <p className={styles.muted}>Try again in a minute.</p>
+        <button type="button" className={styles.primary} onClick={onRetry}>
+          Try again
+        </button>
+      </>
+    ) : deck.error instanceof SearchError && deck.error.waitSeconds !== null ? (
+      <BusyRetry
+        // A new 503 restarts the countdown.
+        key={deck.errorUpdatedAt}
+        seconds={deck.error.waitSeconds}
+        onRetry={onRetry}
+      />
+    ) : (
+      <>
+        <p>We couldn't find recipes just now.</p>
+        <button type="button" className={styles.primary} onClick={onRetry}>
+          Try again
+        </button>
+      </>
+    );
+  }
+
+  function renderItem(at: number, isCurrent: boolean) {
+    const card = cards[at];
+    if (card) {
+      return (
+        <article
+          className={styles.card}
+          aria-label={isCurrent ? card.name : undefined}
+          aria-roledescription="recipe"
+        >
+          <RecipeFace
+            card={card}
+            categories={categories}
+            moods={mood.moods}
+            weatherBadge={weatherBadge}
+          />
+          {isCurrent && at === 0 && !swipeHintSeen && <SwipeHint />}
+        </article>
+      );
+    }
+    if (atEnd === "loading") {
+      return (
+        <div className={styles.endFace} role="status">
+          <p className={styles.muted}>Finding more recipes…</p>
+        </div>
+      );
+    }
+    if (atEnd === "error") {
+      return (
+        <div className={styles.endFace} role="alert">
+          {problem(() => void deck.fetchNextPage())}
+        </div>
+      );
+    }
+    return (
+      <div className={styles.closing}>
+        <Recap
+          cards={cards}
+          saved={savedHere}
+          onFirst={() => strip.current?.jump(0)}
+          short={short ? { count: firstPage.results.length, onShowMore: showMore } : null}
+          byId={byId}
+        />
+      </div>
+    );
+  }
+
+  const position = index + 1;
 
   return (
     <main className={styles.screen}>
@@ -365,7 +453,7 @@ export function DeckScreen() {
         <div className={styles.heading}>
           <p className={styles.eyebrow}>
             {current
-              ? `Your deck · ${String(position)} of ${String(dealt.length)}`
+              ? `Your deck · ${String(position)} of ${String(cards.length)}`
               : "Your deck"}
           </p>
           <h1 className={styles.title}>
@@ -406,11 +494,11 @@ export function DeckScreen() {
           {picks ?? "Pick a mood"}
         </Link>
       </nav>
-      {dealt.length > 0 && current && (
+      {cards.length > 0 && current && (
         <div className={styles.progress} aria-hidden="true">
           <m.span
             className={styles.progressFill}
-            animate={{ scaleX: (position - 1) / dealt.length }}
+            animate={{ scaleX: position / cards.length }}
           />
         </div>
       )}
@@ -423,179 +511,129 @@ export function DeckScreen() {
         </p>
       )}
 
-      {deck.isError && !page && (
+      {deck.isError && cards.length === 0 && (
         <div className={styles.empty} role="alert">
-          {deck.error instanceof SearchError && deck.error.cursorRefused ? (
-            <>
-              <p>This deck has gone stale.</p>
-              <button type="button" className={styles.primary} onClick={startOver}>
-                Deal a fresh deck
-              </button>
-            </>
-          ) : deck.error instanceof SearchError && deck.error.catalogUpdating ? (
-            <>
-              <p>The recipe list is updating.</p>
-              <p className={styles.muted}>Try again in a minute.</p>
-              <button type="button" className={styles.primary} onClick={retry}>
-                Try again
-              </button>
-            </>
-          ) : deck.error instanceof SearchError && deck.error.waitSeconds !== null ? (
-            <BusyRetry
-              // A new 503 restarts the countdown.
-              key={deck.errorUpdatedAt}
-              seconds={deck.error.waitSeconds}
-              onRetry={retry}
-            />
-          ) : (
-            <>
-              <p>We couldn't find recipes just now.</p>
-              <button type="button" className={styles.primary} onClick={retry}>
-                Try again
-              </button>
-            </>
-          )}
+          {problem(retry)}
         </div>
       )}
 
-      {page && !showScene && (
+      {firstPage && !showScene && (
         <>
-          {current ? (
+          {cards.length > 0 ? (
             <>
-              <div className={styles.stack}>
-                <AfterFirstPaint key={dealKey}>
-                  {remaining
-                    .slice(1, STACK)
-                    .reverse()
-                    .map((card) => {
-                      const depth = remaining.indexOf(card);
-                      return (
-                        <m.div
-                          key={card.id}
-                          className={styles.under}
-                          aria-hidden="true"
-                          animate={{ scale: 1 - depth * 0.05, y: depth * 16 }}
-                        >
-                          <RecipeFace
-                            card={card}
-                            categories={categories}
-                            moods={mood.moods}
-                            weatherBadge={weatherBadge}
-                          />
-                        </m.div>
-                      );
-                    })}
-                </AfterFirstPaint>
-                <SwipeCard
-                  key={current.id}
-                  ref={top}
-                  label={current.name}
-                  onSwipe={(direction) => {
-                    swiped(current, direction);
-                  }}
-                  onGone={() => {
-                    setFlying(null);
-                  }}
-                  onOpen={() => {
-                    setAbout(current.id);
-                  }}
-                >
-                  <RecipeFace
-                    card={current}
-                    categories={categories}
-                    moods={mood.moods}
-                    weatherBadge={weatherBadge}
-                  />
-                  {!swipeHintSeen && <SwipeHint />}
-                </SwipeCard>
-              </div>
-              {swipeHintSeen && (
-                <p className={styles.hint}>Swipe right to save, left to skip</p>
+              <BrowseCards
+                // A new deal is a new strip, starting at its first recipe.
+                key={dealKey}
+                ref={strip}
+                index={index}
+                last={cards.length}
+                onIndex={moved}
+                onOpen={() => {
+                  if (current) setAbout(current.id);
+                }}
+                renderItem={renderItem}
+              />
+              {current && swipeHintSeen && (
+                <p className={styles.hint}>Swipe left for the next, right to go back</p>
               )}
+              {savedNote !== null && current?.id === savedNote && (
+                <p className={styles.savedNote}>
+                  <span aria-hidden="true">♥</span> Saved to your cookbook ·{" "}
+                  <Link to="/saved">View</Link>
+                </p>
+              )}
+              {/* Always here, so the end place can still go back by button. */}
               <div className={styles.controls}>
                 <button
                   type="button"
                   className={styles.round}
-                  data-kind="undo"
-                  aria-label="Undo last swipe"
-                  aria-keyshortcuts="Backspace"
-                  disabled={swipesHere.length === 0 || flying !== null}
-                  onClick={undo}
-                >
-                  ↺
-                </button>
-                <button
-                  type="button"
-                  className={styles.round}
-                  data-kind="skip"
-                  aria-label={`Skip ${current.name}`}
+                  data-kind="back"
+                  aria-label="Previous recipe"
                   aria-keyshortcuts="ArrowLeft"
-                  onClick={() => top.current?.fling("left")}
+                  disabled={index === 0}
+                  onClick={() => strip.current?.step("right")}
                 >
-                  ✕
+                  ‹
                 </button>
                 <button
                   type="button"
                   className={styles.round}
                   data-kind="save"
-                  aria-label={`Save ${current.name}`}
-                  aria-keyshortcuts="ArrowRight"
-                  onClick={() => top.current?.fling("right")}
+                  aria-label={current ? `Save ${current.name}` : "Save"}
+                  aria-pressed={current ? isSaved : undefined}
+                  disabled={!current}
+                  onClick={() => {
+                    if (current) toggleSave(current);
+                  }}
                 >
-                  ♥
+                  {isSaved ? "♥" : "♡"}
                 </button>
                 <button
                   type="button"
                   className={styles.round}
                   data-kind="info"
-                  aria-label={`About ${current.name}`}
+                  aria-label={current ? `About ${current.name}` : "About"}
+                  disabled={!current}
                   onClick={() => {
-                    setAbout(current.id);
+                    if (current) setAbout(current.id);
                   }}
                 >
                   i
                 </button>
+                <button
+                  type="button"
+                  className={styles.round}
+                  data-kind="next"
+                  aria-label="Next recipe"
+                  aria-keyshortcuts="ArrowRight"
+                  disabled={index >= cards.length}
+                  onClick={() => strip.current?.step("left")}
+                >
+                  ›
+                </button>
               </div>
-              <Sheet
-                open={about === current.id}
-                onClose={() => {
-                  setAbout(null);
-                }}
-                title="About this recipe"
-              >
-                {about === current.id && (
-                  <RecipeDetail
-                    recipeId={current.id}
-                    nested
-                    actions={
-                      <>
-                        <button
-                          type="button"
-                          className={styles.sheetSkip}
-                          onClick={() => {
-                            setAbout(null);
-                            top.current?.fling("left");
-                          }}
-                        >
-                          Skip
-                        </button>
-                        <button
-                          type="button"
-                          className={styles.sheetSave}
-                          onClick={() => {
-                            setAbout(null);
-                            top.current?.fling("right");
-                          }}
-                        >
-                          Save
-                        </button>
-                      </>
-                    }
-                  />
-                )}
-              </Sheet>
+              {current && (
+                <Sheet
+                  open={about === current.id}
+                  onClose={() => {
+                    setAbout(null);
+                  }}
+                  title="About this recipe"
+                >
+                  {about === current.id && (
+                    <RecipeDetail
+                      recipeId={current.id}
+                      nested
+                      actions={
+                        <>
+                          <button
+                            type="button"
+                            className={styles.sheetSave}
+                            aria-pressed={isSaved}
+                            onClick={() => {
+                              toggleSave(current);
+                            }}
+                          >
+                            {isSaved ? "Saved" : "Save"}
+                          </button>
+                          <button
+                            type="button"
+                            className={styles.sheetNext}
+                            onClick={() => {
+                              setAbout(null);
+                              strip.current?.step("left");
+                            }}
+                          >
+                            Next recipe
+                          </button>
+                        </>
+                      }
+                    />
+                  )}
+                </Sheet>
+              )}
             </>
-          ) : dealt.length === 0 && deckIndex === 0 ? (
+          ) : (
             <div className={styles.empty}>
               <h2 className={styles.emptyTitle}>Nothing to cook yet</h2>
               {badgeRule ? (
@@ -643,17 +681,6 @@ export function DeckScreen() {
                 </>
               )}
             </div>
-          ) : (
-            <Recap
-              dealt={dealt.length}
-              saved={savedHere}
-              hasMore={page.next_cursor !== null}
-              onDealMore={dealMore}
-              short={
-                short ? { count: firstPage.results.length, onShowMore: showMore } : null
-              }
-              byId={byId}
-            />
           )}
         </>
       )}

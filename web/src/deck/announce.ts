@@ -1,6 +1,5 @@
 import type { RecipeCard } from "../api/client";
 import { listNames } from "./names";
-import type { Direction } from "./swipe";
 
 /** A card as a screen reader hears it: "Aloo Gobi, 67% match, missing cauliflower". */
 export function describeCard(card: RecipeCard): string {
@@ -23,20 +22,21 @@ export function dealMessage(cards: readonly RecipeCard[]): string {
   return `Your deck has ${count}. First: ${describeCard(first)}.`;
 }
 
-/** What a screen reader is told after a swipe, and which card is next. */
-export function swipeMessage(
-  card: RecipeCard,
-  direction: Direction,
-  next: RecipeCard | undefined,
+/**
+ * What a screen reader is told after the deck moves (ADR-0006 rule 11): the
+ * recipe's number and description, or what sits after the last one.
+ */
+export function stepMessage(
+  card: RecipeCard | undefined,
+  place: number,
+  end: string,
 ): string {
-  const done = `${direction === "right" ? "Saved" : "Skipped"} ${card.name}.`;
-  return next
-    ? `${done} Next: ${describeCard(next)}.`
-    : `${done} That's the end of this deck.`;
+  return card ? `No. ${String(place + 1)}: ${describeCard(card)}.` : end;
 }
 
-/** What a screen reader is told when a swipe is undone (ADR-0006 rule 9). */
-export function undoMessage(card: RecipeCard, direction: Direction): string {
-  const choice = direction === "right" ? "save" : "skip";
-  return `Undid the ${choice} of ${card.name}. It's back on top.`;
+/** What a screen reader is told when the heart saves or unsaves a recipe. */
+export function saveMessage(card: RecipeCard, saved: boolean): string {
+  return saved
+    ? `Saved ${card.name} to your cookbook.`
+    : `Removed ${card.name} from your cookbook.`;
 }

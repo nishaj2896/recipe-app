@@ -13,20 +13,21 @@ test("an empty pantry has nothing to search for", () => {
   expect(searchFor(emptyDevice, noMood)).toBeNull();
 });
 
-test("past the API's limits the newest ingredients, skips and avoids are sent", () => {
+test("past the API's limits the newest ingredients and avoids are sent, and never a hidden list", () => {
+  // A device that hid recipes before browsing replaced skipping still deals them.
+  const device = {
+    ...emptyDevice,
+    pantry: ids(MAX_INGREDIENTS + 5, "ingredient"),
+    hidden: ids(MAX_HIDDEN, "recipe"),
+  };
   const search = searchFor(
-    {
-      ...emptyDevice,
-      pantry: ids(MAX_INGREDIENTS + 5, "ingredient"),
-      hidden: ids(MAX_HIDDEN, "recipe"),
-      avoidIngredients: ids(MAX_AVOIDED_INGREDIENTS + 1, "avoid"),
-    },
+    { ...device, avoidIngredients: ids(MAX_AVOIDED_INGREDIENTS + 1, "avoid") },
     noMood,
   );
 
   expect(search?.ingredient_ids).toHaveLength(MAX_INGREDIENTS);
   expect(search?.ingredient_ids[0]).toBe("ingredient-5");
-  expect(search?.hidden_recipe_ids).toHaveLength(MAX_HIDDEN);
+  expect(search?.hidden_recipe_ids).toEqual([]);
   expect(search?.avoid_ingredient_ids).toHaveLength(MAX_AVOIDED_INGREDIENTS);
   expect(search?.avoid_ingredient_ids[0]).toBe("avoid-1");
 });

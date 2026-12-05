@@ -5,11 +5,7 @@ import { App } from "../app/App";
 import { emptyDevice, useDevice } from "../store/device";
 import { DECK, recipe, type SearchHandler, stubApi } from "../test/api";
 
-const [matar, aloo, bhurji] = DECK as [
-  (typeof DECK)[0],
-  (typeof DECK)[0],
-  (typeof DECK)[0],
-];
+const [matar, aloo] = DECK as [(typeof DECK)[0], (typeof DECK)[0], (typeof DECK)[0]];
 
 beforeEach(() => {
   useDevice.setState({
@@ -46,6 +42,8 @@ async function openDeck(search?: SearchHandler) {
 }
 
 const topCard = () => screen.getByRole("article");
+const nextButton = () => screen.getByRole("button", { name: "Next recipe" });
+const backButton = () => screen.getByRole("button", { name: "Previous recipe" });
 
 async function nextCardIs(name: string) {
   await waitFor(
@@ -56,7 +54,7 @@ async function nextCardIs(name: string) {
   );
 }
 
-test("the search sends the pantry, the staples you're out of, and what you've skipped", async () => {
+test("the search sends the pantry and the staples you're out of, and never a hidden list", async () => {
   useDevice.setState({ outOfStaples: ["salt"], hidden: ["an-old-skip"] });
   const { api } = await openDeck();
 
@@ -64,7 +62,8 @@ test("the search sends the pantry, the staples you're out of, and what you've sk
     limit: 20,
     ingredient_ids: ["paneer", "potato", "egg", "milk"],
     excluded_staples: ["salt"],
-    hidden_recipe_ids: ["an-old-skip"],
+    // Recipes hidden before browsing replaced skipping are dealt again.
+    hidden_recipe_ids: [],
     diet: null,
     max_total_minutes: null,
     min_total_minutes: null,
@@ -92,44 +91,75 @@ test("a card shows the match, what you have, and the one thing you're missing", 
   expect(screen.getByText("Your deck · 1 of 3")).toBeInTheDocument();
 });
 
-test("save and skip buttons swipe the card and remember the choice", async () => {
+test("the next and back buttons move through the deck, and nothing is saved or hidden", async () => {
+  const { user } = await openDeck();
+  expect(backButton()).toBeDisabled();
+
+  await user.click(nextButton());
+  await nextCardIs("Aloo Gobi");
+  expect(screen.getByText("Your deck · 2 of 3")).toBeInTheDocument();
+  await user.click(nextButton());
+  await nextCardIs("Egg Bhurji");
+  await user.click(backButton());
+  await nextCardIs("Aloo Gobi");
+  await user.click(backButton());
+  await nextCardIs("Matar Paneer");
+
+  expect(backButton()).toBeDisabled();
+  expect(useDevice.getState()).toMatchObject({ saved: [], hidden: [] });
+});
+
+test("the arrow keys move too: right for the next, left to go back", async () => {
   const { user } = await openDeck();
 
-  await user.click(screen.getByRole("button", { name: "Save Matar Paneer" }));
+  await user.keyboard("{ArrowRight}");
   await nextCardIs("Aloo Gobi");
+  await user.keyboard("{ArrowRight}");
+  await nextCardIs("Egg Bhurji");
+  await user.keyboard("{ArrowLeft}");
+  await nextCardIs("Aloo Gobi");
+
+  expect(useDevice.getState()).toMatchObject({ saved: [], hidden: [] });
+});
+
+test("left from the first recipe stays on it", async () => {
+  const { user } = await openDeck();
+
+  await user.keyboard("{ArrowLeft}");
+  await new Promise((resolve) => setTimeout(resolve, 600));
+  expect(topCard()).toHaveAccessibleName("Matar Paneer");
+});
+
+test("browser shortcuts and held keys never move the deck", async () => {
+  const { user } = await openDeck();
+
+  await user.keyboard("{Alt>}{ArrowRight}{/Alt}");
+  await user.keyboard("{Meta>}{ArrowRight}{/Meta}");
+  // A held key's repeats.
+  fireEvent.keyDown(window, { key: "ArrowRight", repeat: true });
+  // Long enough for a slide to land, had one started.
+  await new Promise((resolve) => setTimeout(resolve, 1000));
+
+  expect(topCard()).toHaveAccessibleName("Matar Paneer");
+});
+
+test("the heart saves the recipe on screen, stays on it, and unsaves on a second tap", async () => {
+  const { user } = await openDeck();
+  const heart = screen.getByRole("button", { name: "Save Matar Paneer" });
+  expect(heart).toHaveAttribute("aria-pressed", "false");
+
+  await user.click(heart);
   expect(useDevice.getState().saved).toEqual([matar.id]);
+  expect(heart).toHaveAttribute("aria-pressed", "true");
+  expect(topCard()).toHaveAccessibleName("Matar Paneer");
+  expect(screen.getByText(/Saved to your cookbook/)).toBeInTheDocument();
   expect(
     screen.getByRole("link", { name: "Your cookbook: 1 saved" }),
   ).toBeInTheDocument();
 
-  await user.click(screen.getByRole("button", { name: "Skip Aloo Gobi" }));
-  await nextCardIs("Egg Bhurji");
-  expect(useDevice.getState().hidden).toEqual([aloo.id]);
-});
-
-test("the arrow keys swipe too", async () => {
-  const { user } = await openDeck();
-
-  await user.keyboard("{ArrowLeft}");
-  await nextCardIs("Aloo Gobi");
-  await user.keyboard("{ArrowRight}");
-  await nextCardIs("Egg Bhurji");
-
-  expect(useDevice.getState()).toMatchObject({ hidden: [matar.id], saved: [aloo.id] });
-});
-
-test("browser shortcuts and held keys never skip a card", async () => {
-  const { user } = await openDeck();
-
-  await user.keyboard("{Alt>}{ArrowLeft}{/Alt}");
-  await user.keyboard("{Meta>}{ArrowLeft}{/Meta}");
-  // A held key's repeats.
-  fireEvent.keyDown(window, { key: "ArrowLeft", repeat: true });
-  // Long enough for a fling to land, had one started.
-  await new Promise((resolve) => setTimeout(resolve, 1500));
-
-  expect(topCard()).toHaveAccessibleName("Matar Paneer");
-  expect(useDevice.getState().hidden).toEqual([]);
+  await user.click(heart);
+  expect(useDevice.getState().saved).toEqual([]);
+  expect(heart).toHaveAttribute("aria-pressed", "false");
 });
 
 test("tapping the card opens the recipe too", async () => {
@@ -152,7 +182,7 @@ test("the recipe sheet has no Start cooking: leaving would lose the deck's place
   expect(within(sheet).queryByRole("button", { name: "Start cooking" })).toBeNull();
 });
 
-test("the info button opens the recipe, and saving there swipes the card", async () => {
+test("the info button opens the recipe, and saving there keeps the deck where it is", async () => {
   const { user } = await openDeck();
 
   await user.click(screen.getByRole("button", { name: "About Matar Paneer" }));
@@ -166,29 +196,24 @@ test("the info button opens the recipe, and saving there swipes the card", async
   ).toHaveTextContent("Paneer");
 
   await user.click(within(sheet).getByRole("button", { name: "Save" }));
-  await nextCardIs("Aloo Gobi");
   expect(useDevice.getState().saved).toEqual([matar.id]);
-});
+  expect(within(sheet).getByRole("button", { name: "Saved" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
 
-test("undo brings the last card back and forgets the choice", async () => {
-  const { user } = await openDeck();
-  const undo = screen.getByRole("button", { name: "Undo last swipe" });
-  expect(undo).toBeDisabled();
-
-  await user.click(screen.getByRole("button", { name: "Save Matar Paneer" }));
+  await user.click(within(sheet).getByRole("button", { name: "Next recipe" }));
   await nextCardIs("Aloo Gobi");
-  await user.click(undo);
-
-  await nextCardIs("Matar Paneer");
-  expect(useDevice.getState().saved).toEqual([]);
 });
 
-test("Backspace undoes too, and a screen reader hears the deal, every swipe and undo", async () => {
+test("a screen reader hears the deal, every move and every save", async () => {
   const { user } = await openDeck();
   const status = () =>
     screen
       .getAllByRole("status")
-      .find((element) => element.textContent.match(/Your deck has|Saved|Skipped|Undid/));
+      .find((element) =>
+        element.textContent.match(/Your deck has|No\. |Saved|Removed|every match/),
+      );
 
   // The first card is spoken when the deal appears.
   expect(status()).toHaveTextContent(
@@ -198,56 +223,51 @@ test("Backspace undoes too, and a screen reader hears the deal, every swipe and 
   await user.keyboard("{ArrowRight}");
   await nextCardIs("Aloo Gobi");
   expect(status()).toHaveTextContent(
-    /^Saved Matar Paneer\. Next: Aloo Gobi, \d+% match, missing cauliflower, cream\.$/,
+    /^No\. 2: Aloo Gobi, \d+% match, missing cauliflower, cream\.$/,
   );
 
-  await user.keyboard("{Backspace}");
-  await nextCardIs("Matar Paneer");
-  expect(useDevice.getState().saved).toEqual([]);
-  expect(status()).toHaveTextContent("Undid the save of Matar Paneer. It's back on top.");
-
-  // Nothing left to undo: Backspace does nothing.
-  await user.keyboard("{Backspace}");
-  expect(topCard()).toHaveAccessibleName("Matar Paneer");
+  await user.click(screen.getByRole("button", { name: "Save Aloo Gobi" }));
+  expect(status()).toHaveTextContent("Saved Aloo Gobi to your cookbook.");
 });
 
-test("the save, skip and undo buttons name their keys", async () => {
+test("the back and next buttons name their keys", async () => {
   await openDeck();
 
-  expect(screen.getByRole("button", { name: "Save Matar Paneer" })).toHaveAttribute(
-    "aria-keyshortcuts",
-    "ArrowRight",
-  );
-  expect(screen.getByRole("button", { name: "Skip Matar Paneer" })).toHaveAttribute(
-    "aria-keyshortcuts",
-    "ArrowLeft",
-  );
-  expect(screen.getByRole("button", { name: "Undo last swipe" })).toHaveAttribute(
-    "aria-keyshortcuts",
-    "Backspace",
-  );
+  expect(nextButton()).toHaveAttribute("aria-keyshortcuts", "ArrowRight");
+  expect(backButton()).toHaveAttribute("aria-keyshortcuts", "ArrowLeft");
 });
 
-test("recipes saved earlier aren't dealt again", async () => {
+test("recipes saved earlier are still dealt, with the heart filled", async () => {
   useDevice.setState({ saved: [aloo.id] });
   const { user } = await openDeck();
 
-  await user.click(screen.getByRole("button", { name: "Skip Matar Paneer" }));
-  await nextCardIs("Egg Bhurji");
-  expect(screen.getByText("Your deck · 2 of 2")).toBeInTheDocument();
+  expect(screen.getByText("Your deck · 1 of 3")).toBeInTheDocument();
+  await user.click(nextButton());
+  await nextCardIs("Aloo Gobi");
+  expect(screen.getByRole("button", { name: "Save Aloo Gobi" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
 });
 
-test("the end of the deck sums up the saves and lists what to buy", async () => {
+test("after the last recipe comes the closing page, with what to buy for the saves", async () => {
   const { user } = await openDeck();
 
   await user.click(screen.getByRole("button", { name: "Save Matar Paneer" }));
+  await user.click(nextButton());
   await nextCardIs("Aloo Gobi");
   await user.click(screen.getByRole("button", { name: "Save Aloo Gobi" }));
+  await user.click(nextButton());
   await nextCardIs("Egg Bhurji");
-  await user.click(screen.getByRole("button", { name: "Skip Egg Bhurji" }));
+  await user.click(nextButton());
 
   expect(
-    await screen.findByRole("heading", { name: "That's every match" }),
+    await screen.findByRole("heading", { name: "That's every match for now" }),
+  ).toBeInTheDocument();
+  expect(nextButton()).toBeDisabled();
+  expect(backButton()).toBeEnabled();
+  expect(
+    screen.getByText(/You've seen all 3 recipes for this pantry/),
   ).toBeInTheDocument();
   expect(screen.getByText("You saved 2 recipes.")).toBeInTheDocument();
   const items = within(screen.getByRole("list")).getAllByRole("listitem");
@@ -255,10 +275,17 @@ test("the end of the deck sums up the saves and lists what to buy", async () => 
     "Cream2 recipes",
     "Cauliflower1 recipe",
   ]);
-  expect(useDevice.getState().hidden).toEqual([bhurji.id]);
+  expect(useDevice.getState().hidden).toEqual([]);
+
+  // Back goes to the last recipe; "Back to No. 01" to the first.
+  await user.keyboard("{ArrowLeft}");
+  await nextCardIs("Egg Bhurji");
+  await user.keyboard("{ArrowRight}");
+  await user.click(await screen.findByRole("button", { name: "Back to No. 01" }));
+  await nextCardIs("Matar Paneer");
 });
 
-test("deal more fetches the next deck with the cursor and the new skips", async () => {
+test("the next page loads as the end comes near, and joins the same deck", async () => {
   const second = recipe(4, "Palak Paneer", ["paneer"], ["spinach"]);
   const { user, api } = await openDeck((body) =>
     body.cursor
@@ -266,19 +293,54 @@ test("deal more fetches the next deck with the cursor and the new skips", async 
       : { results: [matar], next_cursor: "page-2", ignored_ingredients: [] },
   );
 
-  await user.click(screen.getByRole("button", { name: "Skip Matar Paneer" }));
-  await user.click(await screen.findByRole("button", { name: "Deal more" }));
-  expect(screen.getByText(/Cooking up ideas/)).toBeInTheDocument();
-  await user.click(await screen.findByRole("button", { name: "Skip" }));
-
+  await waitFor(() => {
+    expect(api.searches[1]).toMatchObject({ cursor: "page-2", hidden_recipe_ids: [] });
+  });
+  await user.click(nextButton());
   await nextCardIs("Palak Paneer");
-  expect(api.searches[1]).toMatchObject({
-    cursor: "page-2",
-    hidden_recipe_ids: [matar.id],
+  expect(screen.getByText("Your deck · 2 of 2")).toBeInTheDocument();
+  await user.click(backButton());
+  await nextCardIs("Matar Paneer");
+});
+
+test("a next page that fails says so after the last recipe, with Try again", async () => {
+  const second = recipe(4, "Palak Paneer", ["paneer"], ["spinach"]);
+  let fail = true;
+  const { user } = await openDeck((body) => {
+    if (!body.cursor)
+      return { results: [matar], next_cursor: "page-2", ignored_ingredients: [] };
+    if (fail) return new Response("oops", { status: 500 });
+    return { results: [second], next_cursor: null, ignored_ingredients: [] };
+  });
+
+  await user.click(nextButton());
+  const alert = await screen.findByRole("alert");
+  expect(alert).toHaveTextContent("We couldn't find recipes just now.");
+
+  // The buttons stay: back works from here, the rest wait for a recipe.
+  expect(nextButton()).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+  expect(screen.getByRole("button", { name: "About" })).toBeDisabled();
+  await user.click(backButton());
+  await nextCardIs("Matar Paneer");
+  await user.click(nextButton());
+
+  fail = false;
+  await user.click(
+    within(await screen.findByRole("alert")).getByRole("button", { name: "Try again" }),
+  );
+  await nextCardIs("Palak Paneer");
+  // The recipe that replaced the message is spoken.
+  await waitFor(() => {
+    expect(
+      screen
+        .getAllByRole("status")
+        .some((s) => /^No\. 2: Palak Paneer/.test(s.textContent)),
+    ).toBe(true);
   });
 });
 
-test("a fresh deck after a stale cursor doesn't count earlier saves again", async () => {
+test("a stale cursor deals a fresh deck from the first recipe", async () => {
   const { user } = await openDeck((body) => {
     if (body.cursor) {
       return Response.json(
@@ -286,32 +348,22 @@ test("a fresh deck after a stale cursor doesn't count earlier saves again", asyn
         { status: 422, headers: { "content-type": "application/problem+json" } },
       );
     }
-    // The first deck is one card; the fresh one deals everything not hidden.
-    const results = body.hidden_recipe_ids.length === 0 && !dealtOnce ? [matar] : DECK;
+    const results = dealtOnce ? DECK : [matar];
     dealtOnce = true;
     return { results, next_cursor: "page-2", ignored_ingredients: [] };
   });
 
-  await user.click(screen.getByRole("button", { name: "Save Matar Paneer" }));
-  await user.click(await screen.findByRole("button", { name: "Deal more" }));
+  await user.click(nextButton());
   await user.click(await screen.findByRole("button", { name: "Deal a fresh deck" }));
   await user.click(await screen.findByRole("button", { name: "Skip" }));
 
-  await nextCardIs("Aloo Gobi");
-  expect(screen.getByText("Your deck · 1 of 2")).toBeInTheDocument();
-  await user.click(screen.getByRole("button", { name: "Skip Aloo Gobi" }));
-  await nextCardIs("Egg Bhurji");
-  await user.click(screen.getByRole("button", { name: "Skip Egg Bhurji" }));
-
-  expect(
-    await screen.findByText("Nothing caught your eye this time."),
-  ).toBeInTheDocument();
-  expect(screen.queryByRole("list")).not.toBeInTheDocument();
+  await nextCardIs("Matar Paneer");
+  expect(screen.getByText("Your deck · 1 of 3")).toBeInTheDocument();
 });
 
 test("pantry items the API now ignores are taken out, and the user is told", async () => {
-  await openDeck((body) => ({
-    results: DECK.filter((card) => !body.hidden_recipe_ids.includes(card.id)),
+  await openDeck(() => ({
+    results: DECK,
     next_cursor: null,
     ignored_ingredients: [
       { id: "milk", name: "Milk", reason: "retired" },
@@ -442,24 +494,28 @@ test("a busy API makes the deck wait as long as Retry-After asks", async () => {
   expect(calls).toBe(2);
 });
 
-test("the first visit shows the swipe hint until the first swipe, then never again", async () => {
+test("the first visit shows the swipe hint until the first move, then never again", async () => {
   const { user } = await openDeck();
 
-  expect(within(topCard()).getByText("Swipe right to save, left to skip")).toBeVisible();
+  expect(
+    within(topCard()).getByText("Swipe left for the next recipe, right to go back"),
+  ).toBeVisible();
 
-  await user.click(screen.getByRole("button", { name: "Skip Matar Paneer" }));
+  await user.click(nextButton());
   await nextCardIs("Aloo Gobi");
-  expect(within(topCard()).queryByText(/Swipe right/)).not.toBeInTheDocument();
+  expect(within(topCard()).queryByText(/Swipe left/)).not.toBeInTheDocument();
   expect(useDevice.getState().swipeHintSeen).toBe(true);
 });
 
-test("the hint isn't shown once the user has swiped before", async () => {
+test("the hint isn't shown once the user has moved before", async () => {
   useDevice.setState({ swipeHintSeen: true });
   await openDeck();
 
-  expect(within(topCard()).queryByText(/Swipe right/)).not.toBeInTheDocument();
+  expect(within(topCard()).queryByText(/Swipe left/)).not.toBeInTheDocument();
   // The quiet reminder under the deck stays.
-  expect(screen.getByText("Swipe right to save, left to skip")).toBeInTheDocument();
+  expect(
+    screen.getByText("Swipe left for the next, right to go back"),
+  ).toBeInTheDocument();
 });
 
 test("the food rules and mood picks are sent, and the chips name them", async () => {
@@ -527,14 +583,15 @@ test("a short first deck offers more: first without moods, then without courses"
     ignored_ingredients: [],
   }));
 
-  await user.click(screen.getByRole("button", { name: "Skip Matar Paneer" }));
+  await user.click(nextButton());
   expect(
     await screen.findByText("Only 1 recipe matches your picks. Show more?"),
   ).toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Show more" }));
   await user.click(await screen.findByRole("button", { name: "Skip" }));
 
-  await nextCardIs("Aloo Gobi");
+  // Nothing was hidden, so the new deal starts from the first match again.
+  await nextCardIs("Matar Paneer");
   expect(api.searches[1]).toMatchObject({
     moods: [],
     courses: ["mains"],
@@ -548,9 +605,11 @@ test("a short first deck offers more: first without moods, then without courses"
   expect(useDevice.getState().mood.moods).toEqual(["spicy"]);
 
   // Still short with courses: the next offer drops them.
-  await user.click(screen.getByRole("button", { name: "Skip Aloo Gobi" }));
+  await user.click(nextButton());
+  await nextCardIs("Aloo Gobi");
+  await user.click(nextButton());
   await nextCardIs("Egg Bhurji");
-  await user.click(screen.getByRole("button", { name: "Skip Egg Bhurji" }));
+  await user.click(nextButton());
   await user.click(await screen.findByRole("button", { name: "Show more" }));
   await user.click(await screen.findByRole("button", { name: "Skip" }));
   await waitFor(() => {
@@ -611,21 +670,6 @@ test("when a badge food rule leaves nothing to cook, the deck names it and links
   expect(
     screen.queryByRole("link", { name: "Change your picks" }),
   ).not.toBeInTheDocument();
-});
-
-test("a save is kept even if the user leaves before the card has flown off", async () => {
-  const { user } = await openDeck();
-
-  await user.click(screen.getByRole("button", { name: "Save Matar Paneer" }));
-  // Straight away, mid-flight: the card is still on top.
-  expect(topCard()).toHaveAccessibleName("Matar Paneer");
-  expect(screen.getByRole("button", { name: "Undo last swipe" })).toBeDisabled();
-  await user.click(screen.getByRole("link", { name: "Your cookbook: 1 saved" }));
-
-  expect(useDevice.getState().saved).toEqual([matar.id]);
-  expect(
-    await screen.findByRole("heading", { name: "Your cookbook" }),
-  ).toBeInTheDocument();
 });
 
 test("the badge food rules are sent, and the rules chip names them", async () => {

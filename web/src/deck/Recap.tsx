@@ -2,24 +2,31 @@ import { useState } from "react";
 import { Link } from "react-router";
 
 import type { CatalogIngredient, RecipeCard } from "../api/client";
+import { DishPhoto } from "../art/DishPhoto";
 import { DishArt, IngredientArt } from "../art/IngredientArt";
 import { InstallNudge } from "../install/InstallNudge";
 import styles from "./Recap.module.css";
 import { shoppingList, shoppingText } from "./shopping";
 
 interface Props {
-  dealt: number;
+  /** The deal's recipes, first first: the first three are fanned out. */
+  cards: readonly RecipeCard[];
+  /** The deal's recipes that are saved now, for the shopping list. */
   saved: readonly RecipeCard[];
-  /** Another deck is ready to deal: false once every recipe has been shown. */
-  hasMore: boolean;
-  onDealMore: () => void;
+  /** Back to the first recipe of the deal. */
+  onFirst: () => void;
   /** The first deck ran short with moods or courses picked (ADR-0012 rule 13). */
   short: { count: number; onShowMore: () => void } | null;
   byId: ReadonlyMap<string, CatalogIngredient>;
 }
 
-/** The end of a deck: what you saved, and what to buy to cook it. */
-export function Recap({ dealt, saved, hasMore, onDealMore, short, byId }: Props) {
+/**
+ * The page after the last recipe (ADR-0006 rule 11): the deal's first three
+ * dishes fanned out, "That's every match for now", a way back to the first,
+ * and what to buy for the recipes saved from this deal. It sits in the deck
+ * like a recipe, so a right swipe goes back to the last one.
+ */
+export function Recap({ cards, saved, onFirst, short, byId }: Props) {
   const items = shoppingList(saved);
   const [shared, setShared] = useState<"copied" | "failed" | null>(null);
 
@@ -41,23 +48,41 @@ export function Recap({ dealt, saved, hasMore, onDealMore, short, byId }: Props)
 
   return (
     <section className={styles.recap} aria-labelledby="recap-title">
-      <DishArt recipeId={saved[0]?.id ?? "recap"} size={200} />
+      <div className={styles.fan} aria-hidden="true">
+        {cards.slice(0, 3).map((card, i) => (
+          <div key={card.id} className={styles.fanPhoto} data-place={i}>
+            {card.image ? (
+              <DishPhoto
+                {...card.image}
+                recipeId={card.id}
+                alt=""
+                className={styles.fanImage}
+                displayWidth={240}
+                artSize={150}
+              />
+            ) : (
+              <DishArt recipeId={card.id} size={150} />
+            )}
+          </div>
+        ))}
+      </div>
       <h1 id="recap-title" className={styles.title}>
-        {hasMore ? (
-          <>
-            That's your <span className={styles.count}>{dealt}</span>
-          </>
-        ) : (
-          "That's every match"
-        )}
+        That's every match <br />
+        for now
       </h1>
       <p className={styles.subtitle}>
-        {saved.length === 0
-          ? hasMore
-            ? "Nothing caught your eye this time."
-            : "You've seen every recipe your pantry can make."
-          : `You saved ${String(saved.length)} ${saved.length === 1 ? "recipe" : "recipes"}.`}
+        {cards.length === 1
+          ? "You've seen the one recipe for this pantry. Swipe right to look at it again."
+          : `You've seen all ${String(cards.length)} recipes for this pantry. Swipe right to look back through them.`}
       </p>
+      {saved.length > 0 && (
+        <p className={styles.subtitle}>
+          {`You saved ${String(saved.length)} ${saved.length === 1 ? "recipe" : "recipes"}.`}
+        </p>
+      )}
+      <button type="button" className={styles.more} onClick={onFirst}>
+        Back to No. 01
+      </button>
       {saved.length > 0 && <InstallNudge />}
 
       {items.length > 0 && (
@@ -98,16 +123,12 @@ export function Recap({ dealt, saved, hasMore, onDealMore, short, byId }: Props)
         </p>
       )}
       {short ? (
-        <button type="button" className={styles.more} onClick={short.onShowMore}>
+        <button type="button" className={styles.secondary} onClick={short.onShowMore}>
           Show more
         </button>
-      ) : hasMore ? (
-        <button type="button" className={styles.more} onClick={onDealMore}>
-          Deal more
-        </button>
       ) : (
-        <Link to="/" className={styles.more}>
-          Add ingredients for more
+        <Link to="/" className={styles.secondary}>
+          Add ingredients
         </Link>
       )}
       <Link to="/saved" className={styles.back}>

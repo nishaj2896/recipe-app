@@ -1,0 +1,73 @@
+.strip {
+  position: relative;
+  flex: 1;
+  min-height: 500px;
+  margin: var(--space-4) 0 32px;
+  /* Sideways drags are the deck's; up and down still scroll the page. */
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.strip:active {
+  cursor: grabbing;
+}
+
+.place {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* The recipe being left dims as it slides away. */
+.dim {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  pointer-events: none;
+}
+
+/* Back from the first recipe: a soft glow at the left edge and a note. */
+.edgeHint {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-l);
+  margin: 0;
+  color: var(--text);
+  font-style: italic;
+  font-size: 18px;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms;
+}
+
+.edgeHint::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 90px;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--accent) 40%, transparent),
+    transparent
+  );
+}
+
+.edgeHint[data-shown] {
+  opacity: 1;
+}

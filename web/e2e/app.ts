@@ -58,8 +58,9 @@ export async function topCardName(page: Page): Promise<string> {
 }
 
 /**
- * Drags the top card sideways by `dx` pixels and lets go, the way a finger
- * would: a press, a run of small moves, a release.
+ * Drags the card on screen sideways by `dx` pixels and lets go, the way a
+ * finger would: a press, a run of small moves, a release. Negative goes on
+ * to the next recipe, positive goes back.
  */
 export async function dragCard(page: Page, dx: number) {
   const card = page.getByRole("article");

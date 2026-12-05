@@ -4,8 +4,8 @@ import { usePrefersReducedMotion } from "../motion/reducedMotion";
 import styles from "./SwipeHint.module.css";
 
 /**
- * The first-run hint: a ghost finger drags right across the top card, over
- * and over, until the user's first swipe. It rides on the card, so it leaves
+ * The first-run hint: a ghost finger drags left across the first recipe,
+ * over and over, until the user's first move (ADR-0006 rule 11). It rides on the card, so it leaves
  * with it, and it never takes a touch. With reduce motion the finger rests at
  * the end of its arrow instead.
  */
@@ -45,7 +45,7 @@ export function SwipeHint() {
           }}
         />
       </div>
-      <p className={styles.text}>Swipe right to save, left to skip</p>
+      <p className={styles.text}>Swipe left for the next recipe, right to go back</p>
     </div>
   );
 }
