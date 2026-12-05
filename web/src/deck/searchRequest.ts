@@ -4,11 +4,14 @@ import { type DeviceData, MAX_HIDDEN, type MoodPicks } from "../store/device";
 
 export type FullSearchRequest = components["schemas"]["SearchRequest"];
 /**
- * The badge food rules are left out when off (recipe-app ADR-0020 rule 7),
- * so they are optional here though the API gives them defaults.
+ * The on/off food rules are left out when off (ADR-0020 rules 7 and 9,
+ * ADR-0012 rule 15), so they are optional here though the API gives them
+ * defaults.
  */
-export type SearchRequest = Omit<FullSearchRequest, "high_protein" | "high_fibre"> &
-  Partial<Pick<FullSearchRequest, "high_protein" | "high_fibre">>;
+type OnOffRule =
+  "high_protein" | "high_fibre" | "no_onion_garlic" | "lighter_carbs" | "iron_rich";
+export type SearchRequest = Omit<FullSearchRequest, OnOffRule> &
+  Partial<Pick<FullSearchRequest, OnOffRule>>;
 
 /** Cards in one deck: the most the API deals at once. */
 export const DECK_SIZE = 20;

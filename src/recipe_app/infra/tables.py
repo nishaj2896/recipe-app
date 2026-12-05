@@ -220,6 +220,9 @@ recipes = Table(
         nullable=False,
         server_default=text("'{}'::text[]"),
     ),
+    # Worked out with the rest; only the "Iron-rich" food rule reads it
+    # (ADR-0020 rule 9). False while there is no nutrition.
+    Column("iron_rich", Boolean, nullable=False, server_default=text("false")),
     CheckConstraint("prep_minutes >= 0", name="prep_not_negative"),
     CheckConstraint("core_weight >= 0", name="core_weight_not_negative"),
     CheckConstraint("cook_minutes >= 0", name="cook_not_negative"),

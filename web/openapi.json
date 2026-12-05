@@ -1118,10 +1118,22 @@
             "type": "array",
             "uniqueItems": true
           },
+          "iron_rich": {
+            "default": false,
+            "description": "Only recipes with at least 4.2 mg of iron a serving and 1 mg per 100 kcal (ADR-0020 rule 9).",
+            "title": "Iron Rich",
+            "type": "boolean"
+          },
           "jain": {
             "default": false,
             "description": "Only Jain recipes; needs `diet` vegetarian or vegan.",
             "title": "Jain",
+            "type": "boolean"
+          },
+          "lighter_carbs": {
+            "default": false,
+            "description": "Only recipes under 30 g of carbohydrate a serving (ADR-0012 rule 15).",
+            "title": "Lighter Carbs",
             "type": "boolean"
           },
           "limit": {
@@ -1168,6 +1180,12 @@
             "title": "Moods",
             "type": "array",
             "uniqueItems": true
+          },
+          "no_onion_garlic": {
+            "default": false,
+            "description": "Leaves out recipes with onion, garlic or another allium (ADR-0012 rule 15). Best-effort: ready-made ingredients can hide them.",
+            "title": "No Onion Garlic",
+            "type": "boolean"
           },
           "weather": {
             "default": [],

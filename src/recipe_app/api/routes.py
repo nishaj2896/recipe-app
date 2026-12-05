@@ -121,6 +121,9 @@ async def search_recipes(
             weather=frozenset(request.weather),
             high_protein=request.high_protein,
             high_fibre=request.high_fibre,
+            no_onion_garlic=request.no_onion_garlic,
+            lighter_carbs=request.lighter_carbs,
+            iron_rich=request.iron_rich,
         )
     )
     return presenters.search_response(result, photos)

@@ -3,6 +3,7 @@ from httpx import AsyncClient
 
 from recipe_app.api.problems import NOT_READY, PROBLEM_MEDIA_TYPE
 from recipe_app.api.readiness import begin_draining, stop_draining
+from recipe_app.domain.food_rules import LIGHTER_CARBS_BELOW_G, ONION_GARLIC_IDS
 from tests.apps import AppFactory, client_for
 
 pytestmark = pytest.mark.anyio
@@ -403,3 +404,55 @@ async def test_badge_filters_deal_only_recipes_with_the_badge(
         cards = response.json()["results"]
         assert cards
         assert all(badge in card["nutrition"]["badges"] for card in cards)
+
+
+async def test_on_off_food_rules_deal_only_recipes_that_keep_them(
+    client: AsyncClient,
+) -> None:
+    """ADR-0012 rule 15 and ADR-0020 rule 9: No onion, garlic, Lighter on
+    carbs and Iron-rich."""
+    pantry = [
+        "chicken",
+        "egg",
+        "paneer",
+        "chickpeas",
+        "spinach",
+        "toor-dal",
+        "rice",
+        "potato",
+    ]
+
+    no_alliums = await client.post(
+        SEARCH, json={"ingredient_ids": pantry, "limit": 20, "no_onion_garlic": True}
+    )
+    lighter = await client.post(
+        SEARCH, json={"ingredient_ids": pantry, "lighter_carbs": True, "limit": 5}
+    )
+    iron = await client.post(
+        SEARCH, json={"ingredient_ids": pantry, "iron_rich": True, "limit": 20}
+    )
+
+    assert {r.status_code for r in (no_alliums, lighter, iron)} == {200}
+    allium_cards = no_alliums.json()["results"]
+    assert allium_cards
+    for card in allium_cards:
+        listed = (
+            card["matched_ingredients"]
+            + card["missing_ingredients"]
+            + card["assumed_staples"]
+        )
+        assert not {item["id"] for item in listed} & ONION_GARLIC_IDS
+    assert lighter.json()["results"]
+    for card in lighter.json()["results"]:
+        detail = await client.get(f"/api/v1/recipes/{card['id']}")
+        assert detail.json()["nutrition"]["carbs_g"] < LIGHTER_CARBS_BELOW_G
+    assert iron.json()["results"]
+
+
+@pytest.mark.parametrize("flag", ["no_onion_garlic", "lighter_carbs", "iron_rich"])
+async def test_on_off_food_rules_are_strict_booleans(
+    client: AsyncClient, flag: str
+) -> None:
+    response = await client.post(SEARCH, json={"ingredient_ids": ["rice"], flag: "yes"})
+
+    assert response.status_code == 422

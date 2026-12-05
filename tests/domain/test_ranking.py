@@ -5,6 +5,7 @@ from uuid import UUID
 import pytest
 
 from recipe_app.domain.catalog import Diet, parse_catalog
+from recipe_app.domain.food_rules import LIGHTER_CARBS_BELOW_G
 from recipe_app.domain.matching import resolve_pantry
 from recipe_app.domain.nutrition_facts import Badge, NutritionFacts
 from recipe_app.domain.ranking import Ranking, SearchFilters, rank
@@ -29,6 +30,16 @@ CATALOG = parse_catalog(
         ),
         ingredient(id="peanuts", name="Peanuts", allergens=["peanuts"]),
         ingredient(id="onion", name="Onion", **{"class": "B"}, jain=False),
+        ingredient(
+            id="spring-onions", name="Spring onions", **{"class": "B"}, jain=False
+        ),
+        ingredient(
+            id="ginger-garlic-paste",
+            name="Ginger-garlic paste",
+            **{"class": "S"},
+            kind="pantry",
+            jain=False,
+        ),
     )
 )
 
@@ -235,6 +246,61 @@ def test_badge_filters_keep_only_recipes_that_earn_the_badge() -> None:
     assert kept(high_protein=True) == [1, 2]
     assert kept(high_fibre=True) == [1, 3]
     assert kept(high_protein=True, high_fibre=True) == [1]
+
+
+def _with_nutrition(number: int, carbs_g: float, *, iron_rich: bool) -> Recipe:
+    facts = NutritionFacts(
+        kcal=400,
+        protein_g=10,
+        carbs_g=carbs_g,
+        fat_g=10,
+        fibre_g=4,
+        sugar_g=3,
+        badges=(),
+        iron_rich=iron_rich,
+    )
+    return replace(recipe(number, ["potato"]), nutrition=facts)
+
+
+def test_lighter_carbs_keeps_recipes_under_the_bar() -> None:
+    """ADR-0012 rule 15: under 30 g a serving; 30 g itself is out, and so is a
+    recipe with no nutrition yet."""
+    recipes = [
+        _with_nutrition(1, 29.9, iron_rich=False),
+        _with_nutrition(2, LIGHTER_CARBS_BELOW_G, iron_rich=False),
+        _with_nutrition(3, 12, iron_rich=False),
+        recipe(4, ["potato"]),
+    ]
+
+    kept = scored_ids(ranked(recipes, filters=SearchFilters(lighter_carbs=True)))
+
+    assert kept == [1, 3]
+
+
+def test_iron_rich_keeps_only_iron_rich_recipes() -> None:
+    """ADR-0020 rule 9; a recipe with no nutrition yet is never iron-rich."""
+    recipes = [
+        _with_nutrition(1, 50, iron_rich=True),
+        _with_nutrition(2, 50, iron_rich=False),
+        recipe(3, ["potato"]),
+    ]
+
+    kept = scored_ids(ranked(recipes, filters=SearchFilters(iron_rich=True)))
+
+    assert kept == [1]
+
+
+def test_no_onion_garlic_drops_any_allium_even_an_assumed_staple() -> None:
+    recipes = [
+        recipe(1, ["potato", "onion"]),
+        recipe(2, ["potato", "spring-onions"]),
+        recipe(3, ["potato", "ginger-garlic-paste"]),
+        recipe(4, ["potato", "tomato"]),
+    ]
+
+    ranking = ranked(recipes, filters=SearchFilters(no_onion_garlic=True))
+
+    assert scored_ids(ranking) == [4]
 
 
 def test_courses_and_moods_keep_recipes_with_any_of_them() -> None:

@@ -229,6 +229,7 @@ def _nutrition_columns(recipe: Recipe) -> dict[str, Any]:
             for name in NUTRIENT_GRAMS
         },
         "nutrition_badges": [badge.value for badge in facts.badges] if facts else [],
+        "iron_rich": facts.iron_rich if facts else False,
     }
 
 
