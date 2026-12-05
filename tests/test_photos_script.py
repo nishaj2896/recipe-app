@@ -537,3 +537,29 @@ def test_apply_writes_and_replaces_ingredient_image_lines(
     }
     assert sum("image" in row for row in rows) == 1
     assert load_catalog(tmp_path).by_id["paneer"].image is not None
+
+
+def test_apply_replaces_an_ingredient_image_line_wherever_it_is(
+    photos: ModuleType, tmp_path: Path
+) -> None:
+    catalog = tmp_path / "ingredients.v1.toml"
+    text = (DATA / "ingredients.v1.toml").read_text()
+    old = 'image = { version = "0123456789ab", sizes = [400, 800], alt = "Old" }'
+    above = f'id = "paneer"\n{old}'
+    catalog.write_text(text.replace('id = "paneer"', above, 1))
+    entry = photos.Entry(
+        recipe_id="",
+        name="Paneer",
+        source="paneer.png",
+        version="ba9876543210",
+        sizes=[400, 800],
+        alt="Paneer",
+        ingredient_id="paneer",
+    )
+
+    assert photos.apply_ingredients([entry], catalog) == 1
+
+    rows = tomllib.loads(catalog.read_text())["ingredient"]
+    paneer = next(row for row in rows if row["id"] == "paneer")
+    assert paneer["image"]["version"] == "ba9876543210"
+    assert catalog.read_text().count("image = ") == 1

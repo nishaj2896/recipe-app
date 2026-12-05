@@ -253,10 +253,10 @@ def build(
 
 
 # The image tool puts its sparkle 83.5 % to 93 % of the way along both sides
-# of a square picture. An ingredient photo keeps the square from 12 % to 82 %:
-# clear of the mark, a little tighter than the frame, and still close to
-# centred on the ingredient (ADR-0021 rule 13).
-INGREDIENT_CROP = (0.12, 0.82)
+# of a square picture. An ingredient photo keeps the centred square from 17 %
+# to 83 %: clear of the mark, and a tighter frame than the prompt's, which
+# suits a small tile (ADR-0021 rule 13).
+INGREDIENT_CROP = (0.17, 0.83)
 
 
 def ingredient_square(picture: PILImage.Image) -> PILImage.Image:
@@ -307,6 +307,15 @@ def build_ingredients(
                     f"{path.name} is {picture.width}x{picture.height}, not square"
                 )
             square = ingredient_square(picture)
+            notes = [f"cropped {INGREDIENT_CROP} of {picture.width}x{picture.height}"]
+            if square.width < max(REQUIRED):
+                # Every photo has an 800 px file (rule 3); a 1024 px picture's
+                # crop is enlarged a little to make it. Generate at 2K to avoid it.
+                notes.append(f"enlarged from {square.width} px to make 800 px")
+                print(
+                    f"NOTE {path.name}: enlarged from {square.width} px",
+                    file=sys.stderr,
+                )
         original = f"original{path.suffix.lower()}"
         entry = Entry(
             recipe_id="",
@@ -316,7 +325,7 @@ def build_ingredients(
             sizes=widths_for(square.width),
             alt=names[ingredient_id],
             original=original,
-            notes=[f"cropped {INGREDIENT_CROP} of {picture.width}x{picture.height}"],
+            notes=notes,
             ingredient_id=ingredient_id,
         )
         folder = out / entry.folder()
@@ -637,39 +646,31 @@ def _apply_lines(lines: list[str], wanted: dict[str, str], done: set[str]) -> bo
 
 
 def apply_ingredients(entries: Sequence[Entry], catalog_file: Path) -> int:
-    """Write each image line into its [[ingredient]] table, after its
-    category line, replacing an image line already there."""
+    """Write each image line into its [[ingredient]] table: in place of an
+    image line already there, wherever it is, or else after `category`."""
     wanted = {e.ingredient_id: image_line(e) for e in entries if e.ingredient_id}
     lines = catalog_file.read_text().split("\n")
+    starts = [n for n, line in enumerate(lines) if line.startswith("[[")]
     done: set[str] = set()
-    current: str | None = None
-    index = 0
-    while index < len(lines):
-        line = lines[index]
-        if line.startswith("[["):
-            current = None
-        elif line.startswith("id = ") and current is None:
-            current = line.split('"')[1]
-        elif current in wanted and line.startswith("image = "):
-            lines[index] = wanted[current]
-            done.add(current)
-        elif (
-            current in wanted and current not in done and line.startswith("category = ")
-        ):
-            following = lines[index + 1 : index + 12]
-            ahead = next(
-                (
-                    n
-                    for n, x in enumerate(following)
-                    if x.startswith(("[[", "image = "))
-                ),
-                None,
-            )
-            if ahead is None or not following[ahead].startswith("image = "):
-                lines.insert(index + 1, wanted[current])
-                done.add(current)
-                index += 1
-        index += 1
+    # Last table first, so an inserted line never moves a table still to do.
+    ends = [*starts[1:], len(lines)]
+    for start, end in reversed(list(zip(starts, ends, strict=True))):
+        if lines[start] != "[[ingredient]]":
+            continue
+        block = range(start + 1, end)
+        found = next((lines[n] for n in block if lines[n].startswith("id = ")), "")
+        ingredient_id = found.split('"')[1] if '"' in found else None
+        if ingredient_id not in wanted:
+            continue
+        image = next((n for n in block if lines[n].startswith("image = ")), None)
+        category = next((n for n in block if lines[n].startswith("category = ")), None)
+        if image is not None:
+            lines[image] = wanted[ingredient_id]
+        elif category is not None:
+            lines.insert(category + 1, wanted[ingredient_id])
+        else:
+            continue
+        done.add(ingredient_id)
     if left := set(wanted) - done:
         raise PhotoError(f"no ingredient found for {sorted(left)}")
     catalog_file.write_text("\n".join(lines))
