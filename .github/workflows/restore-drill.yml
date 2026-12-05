@@ -64,6 +64,11 @@ jobs:
           RCLONE_CONFIG_DRILL_PROVIDER: Cloudflare
           RCLONE_CONFIG_DRILL_ENDPOINT: ${{ env.R2_ENDPOINT }}
           RCLONE_CONFIG_DRILL_NO_CHECK_BUCKET: "true"
+          # After each upload rclone 1.60 reads the object back with
+          # HEAD ?versionId=..., which R2 answers with 501 NotImplemented even
+          # though the PUT succeeded. Skip that read: the checks below compare
+          # every byte and read the headers back themselves.
+          RCLONE_CONFIG_DRILL_NO_HEAD: "true"
           RCLONE_CONFIG_DRILL_ACCESS_KEY_ID: ${{ secrets.DRILL_R2_ACCESS_KEY_ID }}
           RCLONE_CONFIG_DRILL_SECRET_ACCESS_KEY: ${{ secrets.DRILL_R2_SECRET_ACCESS_KEY }}
           # A Read Only B2 key: the drill never writes to the backup.
@@ -94,16 +99,14 @@ jobs:
             # Restore it as the restore procedure would, then compare again.
             headers=(--header-upload "Cache-Control: public, max-age=31536000, immutable")
             [ -n "$type" ] && headers+=(--header-upload "Content-Type: $type")
-            # The first attempt has been seen to fail with R2 "NotImplemented"
-            # after the objects were written, and the retry then copies nothing.
-            # --dump headers logs every request and response (Authorization is
-            # redacted) so the rejected request shows in the log.
+            # --retries 1: a retry would find the files already there and hide
+            # a failed first attempt.
             rclone copy "b2:$B2_BUCKET/$prefix" "drill:$DRILL_BUCKET/$prefix" --files-from "sample-$prefix.txt" "${headers[@]}" \
-              --dump headers --retries-sleep 5s || status=1
+              --retries 1 || status=1
             rclone check "b2:$B2_BUCKET/$prefix" "drill:$DRILL_BUCKET/$prefix" --files-from "sample-$prefix.txt" --download || status=1
             # The bytes are not enough: the restored objects must also carry
             # the headers the site serves them with.
-            bad="$(rclone lsjson -M --files-from "sample-$prefix.txt" "drill:$DRILL_BUCKET/$prefix" \
+            bad="$(rclone lsjson -M -R --files-only --files-from "sample-$prefix.txt" "drill:$DRILL_BUCKET/$prefix" \
               | jq -r --arg type "$type" '.[]
                   | select((.Metadata["cache-control"] // "") != "public, max-age=31536000, immutable"
                            or ($type != "" and (.Metadata["content-type"] // .MimeType) != $type))
