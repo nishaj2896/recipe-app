@@ -109,6 +109,8 @@ LIGHTER_CARBS_BELOW_G = 30
 # made with oats labelled gluten-free, so the gluten-free food rule keeps it
 # and the apps say to use them. Gluten-free oats in a pantry count as these.
 GLUTEN_FREE_OATS_ID = "gluten-free-oats"
+# Oat milk is not here on purpose: gluten-free oat milk is its own product,
+# not something gluten-free oats make.
 OAT_IDS: frozenset[str] = frozenset({"oat-flour", "rolled-oats", "steel-cut-oats"})
 GLUTEN_FREE_OATS_STAND_IN_FOR: frozenset[str] = frozenset(
     {"rolled-oats", "steel-cut-oats"}

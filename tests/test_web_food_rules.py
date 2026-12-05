@@ -8,7 +8,11 @@ with (ADR-0012 rule 15).
 import re
 from pathlib import Path
 
-from recipe_app.domain.food_rules import ONION_GARLIC_IDS
+from recipe_app.domain.food_rules import (
+    GLUTEN_FREE_OATS_STAND_IN_FOR,
+    OAT_IDS,
+    ONION_GARLIC_IDS,
+)
 
 FREE_FROM_TS = Path(__file__).parents[1] / "web" / "src" / "rules" / "freeFrom.ts"
 
@@ -48,3 +52,19 @@ def test_web_gluten_label_check_ids_are_catalog_ingredients() -> None:
     assert ids - known.keys() == set(), "not in the catalog"
     # A recipe with gluten never shows the footnote, so listing one is a mistake.
     assert {i for i in ids if "gluten" in known[i].get("allergens", [])} == set()
+
+
+def _web_list(name: str) -> set[str]:
+    source = FREE_FROM_TS.read_text()
+    found = re.search(
+        rf"export const {name}[^=]*= (?:new Set\()?\[(?P<body>.*?)\]",
+        source,
+        re.DOTALL,
+    )
+    assert found, f"{name} not found in web/src/rules/freeFrom.ts"
+    return set(re.findall(r'"([^"]+)"', found["body"]))
+
+
+def test_web_oat_lists_match_the_api() -> None:
+    assert _web_list("OAT_IDS") == OAT_IDS
+    assert _web_list("GLUTEN_FREE_OATS_STAND_IN_FOR") == GLUTEN_FREE_OATS_STAND_IN_FOR
