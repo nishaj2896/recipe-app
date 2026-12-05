@@ -20,6 +20,7 @@ from recipe_app.api.guards import ConcurrencyLimit, Guards, RequestDeadline
 from recipe_app.api.headers import DOCS_PAGES, SecurityHeaders
 from recipe_app.api.limits import BodySizeLimit
 from recipe_app.api.metrics import Metrics, MetricsServer
+from recipe_app.api.origin import OriginLock
 from recipe_app.api.photos import PhotoLinks
 from recipe_app.api.problems import problem_media_types, register_problem_handlers
 from recipe_app.api.routes import CachedBody, health_router, router
@@ -74,9 +75,10 @@ def create_app(
     guards: Guards = DEFAULT_GUARDS,
     tracing: Tracing | None = None,
     photos: PhotoLinks = PHOTO_HOST,
+    origin_keys: tuple[bytes, ...] = (),
 ) -> FastAPI:
     """Build the app around ready parts; tests call this with their own."""
-    app = _new_app(docs=docs, guards=guards, tracing=tracing)
+    app = _new_app(docs=docs, guards=guards, tracing=tracing, origin_keys=origin_keys)
     _serve(app, catalog, service, photos)
     return app
 
@@ -95,6 +97,7 @@ def _new_app(
     docs: bool = False,
     guards: Guards = DEFAULT_GUARDS,
     tracing: Tracing | None = None,
+    origin_keys: tuple[bytes, ...] = (),
 ) -> FastAPI:
     app = FastAPI(
         title="Pantry to Plate",
@@ -117,7 +120,7 @@ def _new_app(
     app.add_middleware(BodySizeLimit)
     app.state.metrics = Metrics()
     app.state.retry_after = guards.retry_after
-    _wrap_stack(app, docs=docs, guards=guards, tracing=tracing)
+    _wrap_stack(app, docs=docs, guards=guards, tracing=tracing, origin_keys=origin_keys)
     register_problem_handlers(app)
     app.include_router(router)
     app.include_router(health_router)
@@ -126,10 +129,18 @@ def _new_app(
 
 
 def _wrap_stack(
-    app: FastAPI, *, docs: bool, guards: Guards, tracing: Tracing | None
+    app: FastAPI,
+    *,
+    docs: bool,
+    guards: Guards,
+    tracing: Tracing | None,
+    origin_keys: tuple[bytes, ...],
 ) -> None:
     """Wrap the whole stack, outside Starlette's error middleware, which
     add_middleware would sit inside. From the outside in:
+
+    - OriginLock, when keys are set (ADR-0024 rule 2a): a request without the
+      Worker's key is refused before it is logged, traced or counted.
 
     - RequestContext: its ID is set before anything logs, and its access line
       times the whole response, 503s from the guards included.
@@ -150,7 +161,8 @@ def _wrap_stack(
             timed, guards.max_in_flight, guards.retry_after, app.router.routes
         )
         secured = SecurityHeaders(limited, DOCS_PAGES if docs else frozenset())
-        return RequestContext(secured, app.state.metrics, spans)
+        context = RequestContext(secured, app.state.metrics, spans)
+        return OriginLock(context, origin_keys) if origin_keys else context
 
     app.build_middleware_stack = build_middleware_stack  # type: ignore[method-assign]
 
@@ -248,7 +260,13 @@ def build_app() -> FastAPI:
         max_in_flight=settings.max_in_flight,
         retry_after=settings.retry_after_seconds,
     )
-    return _new_app(lifespan, docs=docs, guards=guards, tracing=tracing)
+    return _new_app(
+        lifespan,
+        docs=docs,
+        guards=guards,
+        tracing=tracing,
+        origin_keys=settings.origin_keys,
+    )
 
 
 def _cache(model: BaseModel) -> CachedBody:
