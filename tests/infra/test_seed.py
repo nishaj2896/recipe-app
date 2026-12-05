@@ -122,12 +122,22 @@ def test_every_onion_or_garlic_ingredient_is_in_the_food_rule(
     assert found - NOT_ALLIUMS == ALLIUMS
 
 
-# Jain-unsafe sauces and seasonings with no onion or garlic, each with why.
+# Sauces, seasonings and fats that aren't Jain or vegetarian but have no
+# onion or garlic, each with why.
 READY_MADE_WITHOUT_ALLIUMS: frozenset[str] = frozenset(
     {
+        "beef-tallow",  # rendered fat
+        "duck-fat",
+        "fish-sauce",  # anchovy and salt
+        "furikake",  # seaweed, sesame and bonito
         "horseradish-sauce",  # horseradish, vinegar, cream or oil
+        "japanese-mayonnaise",  # egg, oil and vinegar
+        "lard",
+        "mayonnaise",
         "mirin",  # rice wine
         "nutritional-yeast",  # yeast, which is why it isn't Jain
+        "oyster-sauce",  # oyster extract, sugar and soy
+        "ponzu",  # citrus juice, soy and bonito
         "sake",
         "shaoxing-wine",
     }
@@ -139,11 +149,13 @@ def test_every_jain_unsafe_sauce_or_seasoning_takes_a_side(
     real_catalog: IngredientCatalog,
 ) -> None:
     """A ready-made item that isn't Jain often hides onion or garlic, so each
-    one is listed as having them or, with a reason, as not (ADR-0012 rule 15)."""
+    one is listed as having them or, with a reason, as not (ADR-0012 rule 15).
+    Egg and non-veg items carry no Jain flag, so they are checked too."""
     unsafe = {
         item.id
         for item in real_catalog.by_id.values()
-        if not item.jain and item.category in READY_MADE
+        if item.category in READY_MADE
+        and (not item.jain or item.diet in {Diet.EGG, Diet.NON_VEG})
     }
 
     assert unsafe - ONION_GARLIC_IDS == READY_MADE_WITHOUT_ALLIUMS
