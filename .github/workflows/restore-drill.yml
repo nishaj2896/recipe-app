@@ -94,7 +94,10 @@ jobs:
             # Restore it as the restore procedure would, then compare again.
             headers=(--header-upload "Cache-Control: public, max-age=31536000, immutable")
             [ -n "$type" ] && headers+=(--header-upload "Content-Type: $type")
-            rclone copy "b2:$B2_BUCKET/$prefix" "drill:$DRILL_BUCKET/$prefix" --files-from "sample-$prefix.txt" "${headers[@]}" || status=1
+            # --retries-sleep: the first attempt has been seen to fail with R2
+            # "NotImplemented" and the second to succeed; INFO logs show why.
+            rclone copy "b2:$B2_BUCKET/$prefix" "drill:$DRILL_BUCKET/$prefix" --files-from "sample-$prefix.txt" "${headers[@]}" \
+              --log-level INFO --retries-sleep 5s || status=1
             rclone check "b2:$B2_BUCKET/$prefix" "drill:$DRILL_BUCKET/$prefix" --files-from "sample-$prefix.txt" --download || status=1
             echo "::endgroup::"
           done
@@ -125,9 +128,10 @@ jobs:
       - name: Load the recipe book from the bundle with its own code
         if: ${{ !cancelled() && env.BUNDLE_NAME != '' }}
         run: |
-          git bundle verify --quiet recipe-app.bundle
           git clone --quiet --branch main recipe-app.bundle restored
           cd restored
+          # verify needs a repository, so it runs inside the clone.
+          git bundle verify --quiet ../recipe-app.bundle
           uv sync --locked --quiet
           recipes="$(uv run --frozen python -c '
           from pathlib import Path
