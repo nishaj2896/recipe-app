@@ -2,6 +2,7 @@ import type { RecipeCard } from "../api/client";
 import { DishPhoto } from "../art/DishPhoto";
 import { DishArt, IngredientArt } from "../art/IngredientArt";
 import { NutritionBadges } from "../nutrition/NutritionBadges";
+import { useChosenPills } from "../nutrition/useChosenPills";
 import { CARD_BADGES, cardLine } from "../nutrition/nutrition";
 import { cardFreeFromTags } from "../rules/freeFrom";
 import { MOODS } from "../rules/labels";
@@ -51,6 +52,7 @@ export function RecipeFace({
   weatherBadge?: string;
 }) {
   const showCalories = useDevice((state) => state.showCalories);
+  const chosen = useChosenPills();
   const fits = moods.filter((mood) => card.moods.includes(mood));
   // A few of the matched ingredients float over the dish, as garnish.
   const garnish = card.matched_ingredients.slice(0, 3);
@@ -91,11 +93,17 @@ export function RecipeFace({
       </div>
 
       <div className={styles.body}>
-        {/* "High" badges first, then what it's free from; three at most. */}
+        {/* "High" badges and what it's free from; three at most, the
+            ones you chose filled and first. */}
         <NutritionBadges
           badges={card.nutrition?.badges ?? []}
           only={CARD_BADGES}
-          tags={cardFreeFromTags(card.allergens, cardIngredientIds(card))}
+          tags={cardFreeFromTags(
+            card.allergens,
+            cardIngredientIds(card),
+            chosen.has("Gluten-free"),
+          )}
+          chosen={chosen}
           max={3}
         />
         <h2 className={styles.name}>{card.name}</h2>

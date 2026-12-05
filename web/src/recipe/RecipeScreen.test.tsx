@@ -52,7 +52,7 @@ function amounts() {
   return screen
     .getAllByRole("listitem")
     .filter((row) => row.closest("ol") === null)
-    .filter((row) => row.closest('[aria-label="Free from"]') === null)
+    .filter((row) => row.closest('[aria-label="Recipe badges"]') === null)
     .map((row) => row.textContent);
 }
 
@@ -282,6 +282,30 @@ const NUTRITION = {
   badges: ["high-protein" as const, "source-of-fibre" as const],
 };
 
+test("the recipe page shows the card's pills, the ones you chose filled", async () => {
+  useDevice.setState({ highProteinOnly: true, avoidAllergens: ["gluten"] });
+  stubApi(undefined, (card) => ({ ...detailOf(card), nutrition: NUTRITION }));
+  open();
+
+  const pills = await screen.findByRole("list", { name: "Recipe badges" });
+  expect(
+    within(pills)
+      .getAllByRole("listitem")
+      .map((item) => [item.textContent, item.hasAttribute("data-filled")]),
+  ).toEqual([
+    ["High protein", true],
+    ["Gluten-free *", true],
+    ["Dairy-free", false],
+  ]);
+  // No tick: the pills carry no extra mark, and the star isn't read out.
+  expect(within(pills).queryByRole("img")).toBeNull();
+  expect(within(pills).getByLabelText("Gluten-free, your choice")).toBeVisible();
+  // Nothing shop-bought here, so no label check.
+  expect(
+    screen.getByText(/No gluten in the ingredients\./).closest("p"),
+  ).toHaveTextContent(/^\* No gluten in the ingredients\.$/);
+});
+
 test("the recipe shows nutrition per serving with % RI, badges and the note", async () => {
   stubApi(undefined, (card) => ({ ...detailOf(card), nutrition: NUTRITION }));
   open();
@@ -354,7 +378,7 @@ test("a gluten-free recipe says so, and flags hing when it uses it", async () =>
   });
   open();
 
-  const tags = await screen.findByRole("list", { name: "Free from" });
+  const tags = await screen.findByRole("list", { name: "Recipe badges" });
   expect(tags).toHaveTextContent("Gluten-free *");
   expect(tags).not.toHaveTextContent("Dairy-free");
   expect(
