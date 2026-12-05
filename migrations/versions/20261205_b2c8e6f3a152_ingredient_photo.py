@@ -11,12 +11,16 @@ import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
+# conv, not op.f: op only exists while a migration runs, and this name is
+# built on import, which `alembic heads` and `alembic history` also do.
+from sqlalchemy.sql.elements import conv
+
 revision: str = "b2c8e6f3a152"
 down_revision: str | Sequence[str] | None = "a1b7d5e2f041"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
-ALL_OR_NONE = op.f("ck_ingredients_image_all_or_none")
+ALL_OR_NONE = conv("ck_ingredients_image_all_or_none")
 
 
 def upgrade() -> None:
