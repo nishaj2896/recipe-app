@@ -243,7 +243,7 @@ Decisions that would be expensive to reverse are recorded as ADRs in [`docs/adr/
 - [ADR-0019](docs/adr/0019-saved-recipes-in-one-request.md): saved recipes in one request (`GET /api/v1/recipes/cards`) for the cookbook
 - [ADR-0020](docs/adr/0020-recipe-nutrition-per-serving.md): recipe nutrition per serving, computed from the main ingredients
 - [ADR-0021](docs/adr/0021-dish-photos-on-cloudflare-r2.md): dish photos move to Cloudflare R2 behind `images.stovekin.app`, in 400, 800 and 1200 px sizes with names that never change
-- [ADR-0024](docs/adr/0024-api-hosting-cloud-run-and-neon.md): the API runs on Cloud Run with a Neon Postgres database, both in Singapore, at `api.stovekin.app`; keyless deploys from `main`, a read-only database role for the API
+- [ADR-0024](docs/adr/0024-api-hosting-cloud-run-and-neon.md): the API runs on Cloud Run with a Neon Postgres database, both in Singapore, behind `api.stovekin.app` (a Cloudflare Worker); keyless deploys from `main`, a read-only database role for the API
 
 To change one of these decisions, add a new ADR that supersedes it rather than rewriting the old one.
 
