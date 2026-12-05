@@ -71,6 +71,12 @@ describe("labelCheckSentence", () => {
     ).toBeNull();
   });
 
+  it("names a blended masala", () => {
+    expect(labelCheckSentence([{ id: "sambar-powder", name: "Sambar powder" }])).toBe(
+      "Check the label on the sambar powder.",
+    );
+  });
+
   it("names the shop-bought items to check", () => {
     expect(labelCheckSentence([{ id: "ketchup", name: "Ketchup" }])).toBe(
       "Check the label on the ketchup.",
@@ -82,5 +88,15 @@ describe("labelCheckSentence", () => {
         { id: "fish-sauce", name: "Fish sauce" },
       ]),
     ).toBe("Check the labels on the chicken stock, Thai curry paste and fish sauce.");
+  });
+});
+
+describe("cardFreeFromTags with hing", () => {
+  it("drops Gluten-free unless the user chose it, then stars it", () => {
+    expect(cardFreeFromTags([], ["asafoetida"])).toEqual(["Dairy-free"]);
+    expect(cardFreeFromTags([], ["asafoetida"], true)).toEqual([
+      "Gluten-free *",
+      "Dairy-free",
+    ]);
   });
 });

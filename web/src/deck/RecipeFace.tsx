@@ -98,7 +98,11 @@ export function RecipeFace({
         <NutritionBadges
           badges={card.nutrition?.badges ?? []}
           only={CARD_BADGES}
-          tags={cardFreeFromTags(card.allergens, cardIngredientIds(card))}
+          tags={cardFreeFromTags(
+            card.allergens,
+            cardIngredientIds(card),
+            chosen.has("Gluten-free"),
+          )}
           chosen={chosen}
           max={3}
         />
