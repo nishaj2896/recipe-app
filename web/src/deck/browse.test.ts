@@ -1,4 +1,9 @@
 import {
+  DEAL_TILT,
+  DEAL_TRAVEL,
+  DEAL_UNDER_DIM,
+  DEAL_UNDER_SCALE,
+  dealPose,
   canStep,
   EDGE_GIVE,
   EDGE_MAX,
@@ -72,5 +77,35 @@ describe("endFace", () => {
   it("says what went wrong when the next page failed, all in or not", () => {
     expect(endFace({ hasNextPage: true, failed: true })).toBe("error");
     expect(endFace({ hasNextPage: false, failed: true })).toBe("error");
+  });
+});
+
+describe("dealPose", () => {
+  it("rests the card on screen flat, full size and undimmed", () => {
+    expect(dealPose(0)).toEqual({ x: 0, rotate: 0, scale: 1, dim: 0, lifted: 0 });
+  });
+
+  it("deals the card being left off to the left, tilting", () => {
+    const half = dealPose(-0.5);
+    expect(half.x).toBeCloseTo(-0.5 * DEAL_TRAVEL);
+    expect(half.rotate).toBeCloseTo(-0.5 * DEAL_TILT);
+    expect(half.scale).toBe(1);
+    expect(half.lifted).toBe(1);
+    expect(dealPose(-1).x).toBeCloseTo(-DEAL_TRAVEL);
+  });
+
+  it("keeps the next card underneath, smaller and dimmer, growing as the top one leaves", () => {
+    expect(dealPose(1)).toMatchObject({
+      x: 0,
+      rotate: 0,
+      scale: DEAL_UNDER_SCALE,
+      dim: DEAL_UNDER_DIM,
+    });
+    const half = dealPose(0.5);
+    expect(half.scale).toBeGreaterThan(DEAL_UNDER_SCALE);
+    expect(half.scale).toBeLessThan(1);
+    expect(half.dim).toBeCloseTo(DEAL_UNDER_DIM / 2);
+    // Two places ahead waits exactly under the next one.
+    expect(dealPose(2)).toEqual(dealPose(1));
   });
 });
