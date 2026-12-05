@@ -260,6 +260,14 @@ def test_an_indian_main_with_no_carb_pick_gets_the_everyday_carb(
     assert [p.carb.id for p in plates if p.carb] == [everyday]
 
 
+def test_the_other_everyday_carb_stands_in_when_the_food_rules_remove_one() -> None:
+    # A gluten-free week has no phulka: a north Indian main gets steamed rice.
+    main = dish(1, ("toor-dal",), cuisine=Cuisine.NORTH_INDIAN)
+    rice = replace(carb(3, "Steamed Rice"), id=STEAMED_RICE_ID)
+    plates = plates_for(main, by_id(main, rice))
+    assert [p.carb.id for p in plates if p.carb] == [STEAMED_RICE_ID]
+
+
 def test_the_everyday_carb_is_skipped_when_the_food_rules_leave_it_out() -> None:
     main = dish(1, ("toor-dal",))
     assert names(plates_for(main, by_id(main))) == [("Dish 1",)]
@@ -565,6 +573,25 @@ def test_when_nothing_meets_the_target_the_closest_plates_are_marked_short() -> 
         for r in book(10)
         if Course.MAINS in r.tags.courses
     )
+
+
+def test_once_the_plates_that_meet_the_target_run_out_the_closest_fill_in() -> None:
+    proteins = ("chicken-thigh", "paneer", "toor-dal", "mutton", "tofu")
+    recipes = [
+        dish(
+            n,
+            (proteins[n],),
+            cuisine=INDIAN[n % 4],
+            protein=40.0 if n < 2 else 10.0 + n,
+        )
+        for n in range(5)
+    ]
+    week = plan_week(recipes, request(dates=WEEK[:5], min_plate_protein_g=30))
+    assert len(week.days) == 5
+    met = [d for d in week.days if not d.short_of_target]
+    assert len(met) == 2
+    assert all(d.plate.protein_g >= 30 for d in met)
+    assert all(d.plate.protein_g < 30 for d in week.days if d.short_of_target)
 
 
 def test_cuisines_limit_the_mains() -> None:

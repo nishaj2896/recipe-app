@@ -373,9 +373,12 @@ def plates_for(main: Recipe, by_id: Mapping[UUID, Recipe]) -> tuple[Plate, ...]:
     carbs = [] if is_complete(main) else [p for p in pairs if is_carb(p)]
     sides = [p for p in pairs if is_fresh_side(p)]
     if not carbs and not is_complete(main):
-        everyday = EVERYDAY_CARB.get(main.tags.cuisine) if main.tags.cuisine else None
-        if everyday is not None and everyday in by_id:
-            carbs = [by_id[everyday]]
+        # The region's own carb, or the other one when the food rules
+        # remove it (phulka for a gluten-free week).
+        regional = EVERYDAY_CARB.get(main.tags.cuisine) if main.tags.cuisine else None
+        if regional is not None:
+            other = STEAMED_RICE_ID if regional == PHULKA_ID else PHULKA_ID
+            carbs = [by_id[i] for i in (regional, other) if i in by_id][:1]
     if Course.RICE_BREADS in main.tags.courses or not carbs:
         return (*(Plate(main=main, side=s) for s in sides), Plate(main=main))
     with_side = tuple(Plate(main=main, carb=c, side=s) for c in carbs for s in sides)
@@ -649,7 +652,7 @@ def _day_choices(pool: _Pool, target: int | None) -> tuple[Plate, ...]:
     meeting = tuple(p for p in pool.plates if meets_target(p, target))
     if meeting or target is None:
         return meeting
-    return tuple(sorted(pool.plates, key=lambda p: (-p.protein_g, -pool.scores[p])))
+    return _closest(pool)
 
 
 def _total(slots: Sequence[Plate | None], pool: _Pool) -> float:
@@ -706,14 +709,22 @@ def _best_for(
             best, best_score = plate, score
     if best is not None:
         return best
-    # Every shortlisted plate breaks a rule; look through the rest, then
-    # keep only the rules that matter most rather than leave the day empty.
-    for plate in choices[SHORTLIST * 4 :]:
-        if fits(plate, index, slots, request):
-            return plate
-    return next(
-        (p for p in choices if fits(p, index, slots, request, relaxed=True)), None
-    )
+    # Every shortlisted plate breaks a rule. Look through the rest; then,
+    # when the plates that meet the target are used up, the closest of the
+    # others (rule 6); and only then keep just the rules that matter most
+    # rather than leave the day empty (rule 9).
+    closest = _closest(pool)
+    for relaxed in (False, True):
+        rest = choices if relaxed else choices[SHORTLIST * 4 :]
+        for plate in (*rest, *closest):
+            if fits(plate, index, slots, request, relaxed=relaxed):
+                return plate
+    return None
+
+
+def _closest(pool: _Pool) -> tuple[Plate, ...]:
+    """Every plate, most protein first: the fallback when the target runs out."""
+    return tuple(sorted(pool.plates, key=lambda p: (-p.protein_g, -pool.scores[p])))
 
 
 def _improve(
