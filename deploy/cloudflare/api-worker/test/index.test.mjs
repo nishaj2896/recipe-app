@@ -80,6 +80,12 @@ test("fails closed without the key", async () => {
   assert.equal(seen, undefined);
 });
 
+test("fails closed without the rate limiter", async () => {
+  const res = await worker.fetch(req(), env({ RATE_LIMITER: undefined }));
+  assert.equal(res.status, 503);
+  assert.equal(seen, undefined);
+});
+
 test("an unreachable origin gives 502 without leaking the error", async () => {
   globalThis.fetch = async () => { throw new Error("connect ECONNREFUSED secret-host"); };
   const res = await worker.fetch(req(), env());

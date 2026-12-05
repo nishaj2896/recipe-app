@@ -6,8 +6,10 @@ adds the origin key, and forwards to the Cloud Run service.
 
 - `src/index.js`: the Worker. `test/`: `npm test` (Node's built-in runner, no dependencies; runs in CI).
 - `wrangler.jsonc`: custom domain `api.stovekin.app`, origin URL, rate limit (300 per 10 s per IP).
-- Secret `ORIGIN_AUTH_KEY`: one of the keys in Secret Manager's `origin-auth-keys`. Set with
-  `wrangler secret put ORIGIN_AUTH_KEY`, piped from Secret Manager, never typed or shown.
+- Secret `ORIGIN_AUTH_KEY`: the newest key in Secret Manager's `origin-auth-keys` (see below).
+- `wrangler` is an exact devDependency with a committed lockfile, so its version changes only
+  through a reviewed PR. Without the key, the origin URL or the rate limiter the Worker answers 503.
+- Rate-limited requests are logged (no IP) to Workers Logs, where rule 10's review happens.
 
 ## Deploy
 
@@ -17,7 +19,12 @@ in `CLOUDFLARE_API_TOKEN`:
 
 ```sh
 cd deploy/cloudflare/api-worker
-npx --yes wrangler@4 deploy
+npm ci --ignore-scripts
+npx wrangler deploy
+# The newest key of the version deploy.yml pins (ORIGIN_AUTH_KEYS_VERSION, here 1).
+# The list is "old,new" during a rotation; the Worker always holds the newest.
+gcloud secrets versions access 1 --secret=origin-auth-keys \
+  | tr ',' '\n' | tail -n1 | tr -d '\n' | npx wrangler secret put ORIGIN_AUTH_KEY
 ```
 
 Never change the Worker in the dashboard: the repository is the source of truth.
@@ -25,5 +32,5 @@ Never change the Worker in the dashboard: the repository is the source of truth.
 ## Rotating the origin key
 
 1. Add the new key to `origin-auth-keys` (as `old,new`) and deploy the API.
-2. `wrangler secret put ORIGIN_AUTH_KEY` with the new key.
+2. Set `ORIGIN_AUTH_KEY` with the command above at the new version (the newest key).
 3. Remove the old key from `origin-auth-keys` and deploy the API.
