@@ -6,7 +6,10 @@ import { useCatalog, useRecipe, useStaples } from "../api/queries";
 import { DishPhoto } from "../art/DishPhoto";
 import { DishArt, IngredientArt } from "../art/IngredientArt";
 import { DIETS } from "../deck/diets";
+import { CARD_BADGES } from "../nutrition/nutrition";
+import { NutritionBadges } from "../nutrition/NutritionBadges";
 import { NutritionPanel } from "../nutrition/NutritionPanel";
+import { useChosenPills } from "../nutrition/useChosenPills";
 import { type Breaks, breaks, type FoodRules, keepsRules } from "../rules/check";
 import { freeFromTags, HING_ID } from "../rules/freeFrom";
 import { ALLERGENS, DIET_CHOICES, dietChoice } from "../rules/labels";
@@ -50,6 +53,7 @@ export function RecipeDetail({
   const avoidAllergens = useDevice((state) => state.avoidAllergens);
   const avoidIngredients = useDevice((state) => state.avoidIngredients);
   const noOnionGarlic = useDevice((state) => state.noOnionGarlic);
+  const chosenPills = useChosenPills();
   const rules: FoodRules = {
     diet,
     jain,
@@ -199,21 +203,13 @@ export function RecipeDetail({
       <Name id="recipe-name" className={styles.name}>
         {detail.name}
       </Name>
-      {freeTags.length > 0 && (
-        <ul className={styles.freeTags} aria-label="Free from">
-          {freeTags.map((tag) => (
-            <li key={tag} className={styles.freeTag}>
-              <span className={styles.freeTick} aria-hidden="true" />
-              {tag}
-              {tag === "Gluten-free" && (
-                <span className={styles.star} aria-hidden="true">
-                  {" *"}
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
+      {/* The same pills as the swipe card, the ones you chose filled. */}
+      <NutritionBadges
+        badges={detail.nutrition?.badges ?? []}
+        only={CARD_BADGES}
+        tags={freeTags.map((tag) => (tag === "Gluten-free" ? "Gluten-free *" : tag))}
+        chosen={chosenPills}
+      />
       {freeTags.includes("Gluten-free") && (
         <p className={styles.footnote}>
           <span className={styles.star} aria-hidden="true">
