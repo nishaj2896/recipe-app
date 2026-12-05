@@ -1,5 +1,5 @@
 import { DECK } from "../test/api";
-import { dealMessage, describeCard, swipeMessage, undoMessage } from "./announce";
+import { dealMessage, describeCard, saveMessage, stepMessage } from "./announce";
 
 const [matar, aloo] = DECK as [(typeof DECK)[0], (typeof DECK)[0]];
 
@@ -21,20 +21,14 @@ test("a deal names how many cards and the first one", () => {
   expect(dealMessage([])).toBe("");
 });
 
-test("a swipe names the choice and the next card, or the deck's end", () => {
-  expect(swipeMessage(matar, "right", aloo)).toBe(
-    `Saved Matar Paneer. Next: ${describeCard(aloo)}.`,
-  );
-  expect(swipeMessage(matar, "left", undefined)).toBe(
-    "Skipped Matar Paneer. That's the end of this deck.",
+test("a step names the recipe's number, or what comes after the last one", () => {
+  expect(stepMessage(aloo, 1, "unused")).toBe(`No. 2: ${describeCard(aloo)}.`);
+  expect(stepMessage(undefined, 3, "That's every match for now.")).toBe(
+    "That's every match for now.",
   );
 });
 
-test("an undo names what was undone", () => {
-  expect(undoMessage(matar, "right")).toBe(
-    "Undid the save of Matar Paneer. It's back on top.",
-  );
-  expect(undoMessage(matar, "left")).toBe(
-    "Undid the skip of Matar Paneer. It's back on top.",
-  );
+test("the heart names the save and the unsave", () => {
+  expect(saveMessage(matar, true)).toBe("Saved Matar Paneer to your cookbook.");
+  expect(saveMessage(matar, false)).toBe("Removed Matar Paneer from your cookbook.");
 });

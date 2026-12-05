@@ -33,6 +33,7 @@ Three things constrain the choice:
 - After the first save, the app asks for persistent storage (`navigator.storage.persist()`) and suggests installing to the home screen. Installed apps are exempt from Safari's 7-day eviction.
 - **A saved or hidden id is never dropped because the API returns 404.** Recipes are never deleted (ADR-0001 rule 2, ADR-0005 rule 2), but a pod can return 404 for a real recipe between a sync and its restart (ADR-0005, Risk). The card shows as "unavailable right now" and the app retries on the next launch. Pruning would need an explicit signal from the API, never an absence.
 - Hidden ids keep the newest 200, the most the API accepts. The 201st hide lets the oldest hidden recipe back into decks, which is an accepted trade-off.
+  - *Amended 5 Dec 2026 (product owner), see rule 11:* nothing is hidden any more. The store keeps its `hidden` field so its shape and version stay as they are, but nothing writes to it and searches send an empty `hidden_recipe_ids`, so recipes hidden before now are dealt again.
 - Pantry ids the search reports under `ignored_ingredients` as retired are removed from the pantry, and the user is told which ones. A staple in the pantry stays (amended 2026-12-03 by ADR-0002 rule 11).
 
 **6. Styling uses design tokens as CSS custom properties, with CSS Modules per component.** Saffron Night is the dark theme and Fresh Market the light one, chosen by `prefers-color-scheme`. Colour carries meaning, and the meanings are fixed: green means save or have, red means skip, saffron means missing or a call to action. Text meets WCAG AA contrast in both themes.
@@ -50,6 +51,14 @@ Three things constrain the choice:
 **8. Ingredient art is a registry of drawn 3D-style icons.** Glossy SVG icons are drawn in code, in the style of the mockups. About 40 common ingredients get their own icon, and every other ingredient falls back to its category's icon. Each ingredient id maps to an art component in the registry. Swapping the style later, for example to licensed 3D renders, is a change to the registry, not to the screens.
 
 **9. Every gesture has a button and a key.** The save, skip and undo buttons sit under the deck. While the deck has focus, the arrow keys swipe and Backspace undoes. They never fire while someone is typing in the pantry search. Screen readers hear each card's name, match % and what's missing, and are told when a swipe is undone.
+  - *Amended 5 Dec 2026 (product owner), see rule 11:* the buttons under the deck are back, save (a heart that toggles), about, and next. The right arrow goes to the next recipe and the left arrow goes back; there is nothing to undo. Screen readers hear "No. N" with each recipe's name, and whether a heart press saved or removed it.
+
+**11. Swiping browses; it never saves or hides.** *Added 5 Dec 2026 (product owner).* Recipes were lost when a left swipe hid them. The deck is now a carousel, the same as the phone app (Stovekin ADR-0003 rules 11 to 15).
+- A left swipe, the next button or the right arrow goes to the next recipe. A right swipe, the back button or the left arrow goes back to the previous one. A swipe commits past 35% of the card's width or on a fling. A right swipe on the first recipe gives a little (25% of the drag, at most 48 px), springs back and says "This is the first recipe".
+- Saving is only ever the heart, on the card controls or in the recipe sheet. It toggles in place and the deck does not move.
+- Each place in the strip takes its position from one shared motion value, so a slide never remounts a card. A step counts from the recipe already chosen, never from where a slide still is, so quick taps can't skip or repeat one.
+- After the last loaded recipe there is always one more place. While a next page exists it says "Finding more recipes…"; if the page fails it offers Try again; otherwise it is the closing page, "That's every match for now", with three of the deck's photos fanned out, the shopping list for the saves and "Back to No. 01".
+- The next page is fetched when three recipes are left, and joins the same deck. A new search starts a new deal at No. 01.
 
 **10. Tests at three levels.**
 - Vitest and Testing Library for components and the store.
