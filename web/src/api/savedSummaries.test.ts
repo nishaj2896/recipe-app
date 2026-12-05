@@ -35,6 +35,7 @@ describe("the per-recipe cache", () => {
     jain: false,
     allergens: [],
     ingredient_ids: [],
+    gluten_free_oats: false,
     image: null,
     plan_ahead: null,
   });

@@ -14,6 +14,7 @@ from recipe_app.domain.catalog import (
     IngredientCatalog,
     IngredientClass,
 )
+from recipe_app.domain.food_rules import OAT_IDS
 from recipe_app.domain.image import Image
 from recipe_app.domain.normalization import normalize
 from recipe_app.domain.nutrition_facts import NutritionFacts
@@ -123,6 +124,25 @@ class Recipe:
         """Every ingredient's allergens, in Allergen order (ADR-0012 rule 2)."""
         found = {a for ingredient in self.ingredients for a in ingredient.allergens}
         return tuple(allergen for allergen in Allergen if allergen in found)
+
+    @property
+    def gluten_only_from_oats(self) -> bool:
+        """Has gluten, and only from oats, so oats labelled gluten-free make
+        it gluten-free (ADR-0012 rule 18)."""
+        with_gluten = [
+            ingredient.id
+            for ingredient in self.ingredients
+            if Allergen.GLUTEN in ingredient.allergens
+        ]
+        return bool(with_gluten) and all(id_ in OAT_IDS for id_ in with_gluten)
+
+    def allergens_for(self, avoid: frozenset[Allergen]) -> frozenset[Allergen]:
+        """The allergens that count against `avoid`: gluten from oats alone
+        doesn't, when gluten-free oats can stand in (ADR-0012 rule 18)."""
+        found = frozenset(self.allergens)
+        if Allergen.GLUTEN in avoid and self.gluten_only_from_oats:
+            return found - {Allergen.GLUTEN}
+        return found
 
     @property
     def jain(self) -> bool:

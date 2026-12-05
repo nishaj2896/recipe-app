@@ -235,6 +235,11 @@
             "title": "Fits",
             "type": "boolean"
           },
+          "gluten_free_oats": {
+            "description": "Its only gluten is oats: made with oats labelled gluten-free, it is gluten-free (ADR-0012 rule 18).",
+            "title": "Gluten Free Oats",
+            "type": "boolean"
+          },
           "id": {
             "format": "uuid",
             "title": "Id",
@@ -291,6 +296,7 @@
           "jain",
           "image",
           "allergens",
+          "gluten_free_oats",
           "ingredient_ids",
           "nutrition",
           "fits"
@@ -514,6 +520,11 @@
           "diet": {
             "$ref": "#/components/schemas/Diet"
           },
+          "gluten_free_oats": {
+            "description": "Its only gluten is oats: made with oats labelled gluten-free, it is gluten-free (ADR-0012 rule 18).",
+            "title": "Gluten Free Oats",
+            "type": "boolean"
+          },
           "id": {
             "format": "uuid",
             "title": "Id",
@@ -569,6 +580,7 @@
           "diet",
           "jain",
           "allergens",
+          "gluten_free_oats",
           "ingredient_ids",
           "image",
           "plan_ahead"
@@ -1255,6 +1267,11 @@
           "diet": {
             "$ref": "#/components/schemas/Diet"
           },
+          "gluten_free_oats": {
+            "description": "Its only gluten is oats: made with oats labelled gluten-free, it is gluten-free (ADR-0012 rule 18).",
+            "title": "Gluten Free Oats",
+            "type": "boolean"
+          },
           "id": {
             "format": "uuid",
             "title": "Id",
@@ -1372,6 +1389,7 @@
           "weather_fit",
           "jain",
           "allergens",
+          "gluten_free_oats",
           "nutrition"
         ],
         "title": "RecipeCard",
@@ -1411,6 +1429,11 @@
           },
           "diet": {
             "$ref": "#/components/schemas/Diet"
+          },
+          "gluten_free_oats": {
+            "description": "Its only gluten is oats: made with oats labelled gluten-free, it is gluten-free (ADR-0012 rule 18).",
+            "title": "Gluten Free Oats",
+            "type": "boolean"
           },
           "id": {
             "format": "uuid",
@@ -1523,6 +1546,7 @@
           "moods",
           "jain",
           "allergens",
+          "gluten_free_oats",
           "pairs_with",
           "nutrition"
         ],

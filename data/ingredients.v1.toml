@@ -2362,6 +2362,16 @@ category = "rice-and-grains"
 search_terms = ["oats", "porridge oats"]
 allergens = ["gluten"]
 
+# Oats milled away from wheat and labelled gluten-free (ADR-0012 rule 18).
+# No recipe names it: in a pantry it counts as rolled and steel-cut oats.
+[[ingredient]]
+id = "gluten-free-oats"
+name = "Gluten-free oats"
+class = "A"
+diet = "vegan"
+category = "rice-and-grains"
+search_terms = ["gf oats", "certified oats"]
+
 [[ingredient]]
 id = "rye-berries"
 name = "Rye berries"

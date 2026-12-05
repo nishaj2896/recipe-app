@@ -128,6 +128,7 @@ async def test_recipe_search_shape_and_caching(client: AsyncClient) -> None:
         "image",
         "allergens",
         "ingredient_ids",
+        "gluten_free_oats",
         "nutrition",
         "fits",
     }
@@ -314,6 +315,7 @@ async def test_recipe_cards_in_the_order_asked(client: AsyncClient) -> None:
         "jain",
         "allergens",
         "ingredient_ids",
+        "gluten_free_oats",
         "image",
         "plan_ahead",
     }

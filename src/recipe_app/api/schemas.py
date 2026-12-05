@@ -478,6 +478,10 @@ class RecipeCard(BaseModel):
     allergens: list[Allergen] = Field(
         description="Best-effort: ready-made ingredients can hide allergens."
     )
+    gluten_free_oats: bool = Field(
+        description="Its only gluten is oats: made with oats labelled "
+        "gluten-free, it is gluten-free (ADR-0012 rule 18)."
+    )
     nutrition: CardNutrition | None = Field(
         description="Null until the recipe's nutrition is synced."
     )
@@ -511,6 +515,10 @@ class PairCard(BaseModel):
     diet: Diet
     jain: bool
     allergens: list[Allergen]
+    gluten_free_oats: bool = Field(
+        description="Its only gluten is oats: made with oats labelled "
+        "gluten-free, it is gluten-free (ADR-0012 rule 18)."
+    )
     ingredient_ids: list[str] = Field(
         description="So the app can hide a pick that uses an ingredient the "
         "food rules avoid."
@@ -544,6 +552,10 @@ class RecipeDetail(BaseModel):
         description="Each allergen with the ingredients that bring it, in "
         "ingredient order. Best-effort: ready-made ingredients can hide allergens."
     )
+    gluten_free_oats: bool = Field(
+        description="Its only gluten is oats: made with oats labelled "
+        "gluten-free, it is gluten-free (ADR-0012 rule 18)."
+    )
     pairs_with: list[PairCard] = Field(
         description="Hand-picked recipes to serve alongside, in order. The app "
         "hides any that break the user's food rules (ADR-0012 rule 8)."
@@ -565,6 +577,10 @@ class FoundRecipe(BaseModel):
     image: RecipeImage | None
     allergens: list[Allergen] = Field(
         description="Best-effort: ready-made ingredients can hide allergens."
+    )
+    gluten_free_oats: bool = Field(
+        description="Its only gluten is oats: made with oats labelled "
+        "gluten-free, it is gluten-free (ADR-0012 rule 18)."
     )
     ingredient_ids: list[str] = Field(
         description="Every ingredient, so the app can count what the pantry "

@@ -1,11 +1,15 @@
+import type { Allergen } from "../store/device";
 import {
+  allergensWithSwap,
   cardFreeFromTags,
   FREE_FROM,
   freeFromTags,
   isFreeFrom,
   labelCheckSentence,
   MORE_ALLERGENS,
+  oatName,
   toggleFreeFrom,
+  withOatStandIns,
 } from "./freeFrom";
 
 const tile = (id: string) => {
@@ -98,5 +102,37 @@ describe("cardFreeFromTags with hing", () => {
       "Gluten-free *",
       "Dairy-free",
     ]);
+  });
+});
+
+describe("gluten-free oats", () => {
+  it("drops gluten only for someone avoiding it", () => {
+    const oats = { allergens: ["gluten", "dairy"] as Allergen[], gluten_free_oats: true };
+    expect(allergensWithSwap(oats, ["gluten"])).toEqual(["dairy"]);
+    expect(allergensWithSwap(oats, [])).toEqual(["gluten", "dairy"]);
+    expect(allergensWithSwap({ ...oats, gluten_free_oats: false }, ["gluten"])).toEqual([
+      "gluten",
+      "dairy",
+    ]);
+  });
+
+  it("stars Gluten-free on the card only when chosen", () => {
+    expect(cardFreeFromTags(["gluten"], ["rolled-oats"], true, true)).toEqual([
+      "Gluten-free *",
+      "Dairy-free",
+    ]);
+    expect(cardFreeFromTags(["gluten"], ["rolled-oats"], false, true)).toEqual([
+      "Dairy-free",
+    ]);
+  });
+
+  it("names the oats and counts gluten-free oats in the pantry", () => {
+    expect(oatName("Rolled oats")).toBe("Gluten-free rolled oats");
+    expect(withOatStandIns(["gluten-free-oats"])).toEqual([
+      "gluten-free-oats",
+      "rolled-oats",
+      "steel-cut-oats",
+    ]);
+    expect(withOatStandIns(["milk"])).toEqual(["milk"]);
   });
 });

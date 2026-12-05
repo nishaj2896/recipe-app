@@ -359,6 +359,11 @@ export interface components {
        */
       fits: boolean;
       /**
+       * Gluten Free Oats
+       * @description Its only gluten is oats: made with oats labelled gluten-free, it is gluten-free (ADR-0012 rule 18).
+       */
+      gluten_free_oats: boolean;
+      /**
        * Id
        * Format: uuid
        */
@@ -513,6 +518,11 @@ export interface components {
       /** Courses */
       courses: components["schemas"]["Course"][];
       diet: components["schemas"]["Diet"];
+      /**
+       * Gluten Free Oats
+       * @description Its only gluten is oats: made with oats labelled gluten-free, it is gluten-free (ADR-0012 rule 18).
+       */
+      gluten_free_oats: boolean;
       /**
        * Id
        * Format: uuid
@@ -890,6 +900,11 @@ export interface components {
       cuisine: components["schemas"]["Cuisine"] | null;
       diet: components["schemas"]["Diet"];
       /**
+       * Gluten Free Oats
+       * @description Its only gluten is oats: made with oats labelled gluten-free, it is gluten-free (ADR-0012 rule 18).
+       */
+      gluten_free_oats: boolean;
+      /**
        * Id
        * Format: uuid
        */
@@ -941,6 +956,11 @@ export interface components {
       /** @description Null until the recipe is tagged. */
       cuisine: components["schemas"]["Cuisine"] | null;
       diet: components["schemas"]["Diet"];
+      /**
+       * Gluten Free Oats
+       * @description Its only gluten is oats: made with oats labelled gluten-free, it is gluten-free (ADR-0012 rule 18).
+       */
+      gluten_free_oats: boolean;
       /**
        * Id
        * Format: uuid

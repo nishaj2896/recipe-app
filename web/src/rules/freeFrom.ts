@@ -151,7 +151,15 @@ export function cardFreeFromTags(
   allergens: readonly Allergen[],
   ingredientIds: readonly string[],
   glutenChosen = false,
+  glutenFreeOats = false,
 ): string[] {
+  // Gluten from oats alone: gluten-free with gluten-free oats, starred
+  // because the recipe page says to use them (ADR-0012 rule 18).
+  if (glutenFreeOats && glutenChosen) {
+    return freeFromTags(allergens.filter((allergen) => allergen !== "gluten")).map(
+      (tag) => (tag === "Gluten-free" ? "Gluten-free *" : tag),
+    );
+  }
   const tags = freeFromTags(allergens);
   if (!ingredientIds.includes(HING_ID)) return tags;
   return glutenChosen
@@ -243,4 +251,52 @@ export function labelCheckSentence(
       ? names[0]
       : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
   return `Check the ${names.length === 1 ? "label" : "labels"} on the ${list}.`;
+}
+
+/**
+ * Oats keep gluten, because ordinary oats are milled alongside wheat. A
+ * recipe whose only gluten is oats has `gluten_free_oats` (ADR-0012 rule 18):
+ * for someone avoiding gluten it counts as gluten-free, made with oats
+ * labelled gluten-free. A copy of the API's domain/food_rules.py lists.
+ */
+export const OAT_IDS: ReadonlySet<string> = new Set([
+  "oat-flour",
+  "rolled-oats",
+  "steel-cut-oats",
+]);
+export const GLUTEN_FREE_OATS_ID = "gluten-free-oats";
+/** Gluten-free oats in a pantry count as these. */
+export const GLUTEN_FREE_OATS_STAND_IN_FOR: readonly string[] = [
+  "rolled-oats",
+  "steel-cut-oats",
+];
+
+/** Whether gluten-free oats stand in for this recipe's gluten. */
+export function oatsSwap(
+  recipe: { gluten_free_oats?: boolean },
+  avoidAllergens: readonly Allergen[],
+): boolean {
+  return recipe.gluten_free_oats === true && avoidAllergens.includes("gluten");
+}
+
+/** The recipe's allergens, without gluten when gluten-free oats stand in. */
+export function allergensWithSwap(
+  recipe: { allergens: readonly Allergen[]; gluten_free_oats?: boolean },
+  avoidAllergens: readonly Allergen[],
+): Allergen[] {
+  return oatsSwap(recipe, avoidAllergens)
+    ? recipe.allergens.filter((allergen) => allergen !== "gluten")
+    : [...recipe.allergens];
+}
+
+/** "Rolled oats" becomes "Gluten-free rolled oats" when the swap applies. */
+export function oatName(name: string): string {
+  return `Gluten-free ${name.charAt(0).toLowerCase()}${name.slice(1)}`;
+}
+
+/** The pantry, with gluten-free oats counting as the oats recipes name. */
+export function withOatStandIns(pantry: readonly string[]): string[] {
+  return pantry.includes(GLUTEN_FREE_OATS_ID)
+    ? [...new Set([...pantry, ...GLUTEN_FREE_OATS_STAND_IN_FOR])]
+    : [...pantry];
 }

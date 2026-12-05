@@ -102,6 +102,7 @@ export function RecipeFace({
             card.allergens,
             cardIngredientIds(card),
             chosen.has("Gluten-free"),
+            card.gluten_free_oats,
           )}
           chosen={chosen}
           max={3}

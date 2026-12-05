@@ -146,7 +146,9 @@ def keeps_food_rules(recipe: Recipe, filters: SearchFilters) -> bool:
     return not (
         (filters.diet is not None and not filters.diet.allows(recipe.diet))
         or (filters.jain and not recipe.jain)
-        or not filters.avoid_allergens.isdisjoint(recipe.allergens)
+        or not filters.avoid_allergens.isdisjoint(
+            recipe.allergens_for(filters.avoid_allergens)
+        )
         or any(item.id in filters.avoid_ingredient_ids for item in recipe.ingredients)
         or (
             filters.no_onion_garlic

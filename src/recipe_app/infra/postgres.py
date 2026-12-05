@@ -51,6 +51,7 @@ from recipe_app.domain.cursor import AllStaplesKey, Position, ScoredKey
 from recipe_app.domain.food_rules import (
     LIGHTER_CARBS_BELOW_G,
     NOT_HALAL_IDS,
+    OAT_IDS,
     ONION_GARLIC_IDS,
 )
 from recipe_app.domain.image import Image
@@ -78,11 +79,12 @@ from recipe_app.domain.recipe_search import (
     spells_close,
 )
 from recipe_app.domain.scoring import SCORING_VERSION, score_triangle
-from recipe_app.domain.tags import Course, Cuisine, Mood, Weather
+from recipe_app.domain.tags import Allergen, Course, Cuisine, Mood, Weather
 from recipe_app.domain.units import Unit
 from recipe_app.infra.database import connected
 from recipe_app.infra.tables import (
     NUTRIENT_GRAMS,
+    ingredients,
     recipe_ingredients,
     recipe_pairings,
     recipe_search_names,
@@ -728,9 +730,28 @@ def _food_rule_conditions(filters: SearchFilters) -> list[ColumnElement[bool]]:
     if filters.jain:
         conditions.append(recipes.c.jain)
     if filters.avoid_allergens:
-        conditions.append(
-            ~_overlaps(recipes.c.allergens, "avoid_allergens", filters.avoid_allergens)
+        clean = ~_overlaps(
+            recipes.c.allergens, "avoid_allergens", filters.avoid_allergens
         )
+        if Allergen.GLUTEN in filters.avoid_allergens:
+            # Recipe.allergens_for: gluten from oats alone doesn't count,
+            # since gluten-free oats can stand in (ADR-0012 rule 18).
+            others = filters.avoid_allergens - {Allergen.GLUTEN}
+            only_oats = ~exists().where(
+                recipe_ingredients.c.recipe_id == recipes.c.id,
+                recipe_ingredients.c.ingredient_id == ingredients.c.id,
+                literal(Allergen.GLUTEN.value) == any_(ingredients.c.allergens),
+                ~(recipe_ingredients.c.ingredient_id == _any_text("oat_ids", OAT_IDS)),
+            )
+            clean = clean | (
+                (
+                    ~_overlaps(recipes.c.allergens, "other_allergens", others)
+                    if others
+                    else true()
+                )
+                & only_oats
+            )
+        conditions.append(clean)
     avoided = (
         filters.avoid_ingredient_ids
         | (ONION_GARLIC_IDS if filters.no_onion_garlic else frozenset())

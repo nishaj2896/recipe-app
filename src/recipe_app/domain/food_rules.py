@@ -103,3 +103,15 @@ NOT_HALAL_IDS: frozenset[str] = frozenset(
 # "Lighter on carbs": under this many grams of carbohydrate a serving, as the
 # recipe screen shows it (ADR-0020 rule 5). A plain count, not a health claim.
 LIGHTER_CARBS_BELOW_G = 30
+
+# Gluten-free oats (ADR-0012 rule 18). Oats keep `gluten` because ordinary
+# oats are milled alongside wheat. A recipe whose only gluten is oats can be
+# made with oats labelled gluten-free, so the gluten-free food rule keeps it
+# and the apps say to use them. Gluten-free oats in a pantry count as these.
+GLUTEN_FREE_OATS_ID = "gluten-free-oats"
+# Oat milk is not here on purpose: gluten-free oat milk is its own product,
+# not something gluten-free oats make.
+OAT_IDS: frozenset[str] = frozenset({"oat-flour", "rolled-oats", "steel-cut-oats"})
+GLUTEN_FREE_OATS_STAND_IN_FOR: frozenset[str] = frozenset(
+    {"rolled-oats", "steel-cut-oats"}
+)

@@ -29,6 +29,8 @@ CATALOG = parse_catalog(
             id="ghee", name="Ghee", **{"class": "S"}, kind="pantry", diet="vegetarian"
         ),
         ingredient(id="peanuts", name="Peanuts", allergens=["peanuts"]),
+        ingredient(id="rolled-oats", name="Rolled oats", allergens=["gluten"]),
+        ingredient(id="wheat-flour", name="Wheat flour", allergens=["gluten"]),
         ingredient(id="onion", name="Onion", **{"class": "B"}, jain=False),
         ingredient(
             id="spring-onions", name="Spring onions", **{"class": "B"}, jain=False
@@ -204,6 +206,29 @@ def test_an_avoided_allergen_removes_the_recipe_from_both_tiers() -> None:
     filters = SearchFilters(avoid_allergens=frozenset({Allergen.PEANUTS}))
 
     assert scored_ids(ranked(recipes, filters=filters)) == [2]
+
+
+def test_gluten_from_oats_alone_keeps_the_gluten_free_rule() -> None:
+    oats = recipe(1, ["rolled-oats", "peas"])
+    oats_and_wheat = recipe(2, ["rolled-oats", "wheat-flour"])
+    gluten_free = SearchFilters(avoid_allergens=frozenset({Allergen.GLUTEN}))
+
+    # Gluten-free oats can stand in for the first (ADR-0012 rule 18).
+    assert oats.gluten_only_from_oats
+    assert not oats_and_wheat.gluten_only_from_oats
+    assert Allergen.GLUTEN in oats.allergens
+    shown = ranked([oats, oats_and_wheat], have=["rolled-oats"], filters=gluten_free)
+    assert scored_ids(shown) == [1]
+
+
+def test_oats_do_not_excuse_another_avoided_allergen() -> None:
+    oats_and_peanuts = recipe(1, ["rolled-oats", "peanuts"])
+    filters = SearchFilters(
+        avoid_allergens=frozenset({Allergen.GLUTEN, Allergen.PEANUTS})
+    )
+
+    shown = ranked([oats_and_peanuts], have=["rolled-oats"], filters=filters)
+    assert scored_ids(shown) == []
 
 
 def test_an_avoided_ingredient_counts_even_as_an_assumed_staple() -> None:

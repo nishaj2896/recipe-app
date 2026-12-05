@@ -11,7 +11,8 @@ from recipe_app.domain.matching import (
     PantryError,
     resolve_pantry,
 )
-from tests.domain.factories import catalog, category, ingredient
+from recipe_app.infra.data import load_catalog
+from tests.domain.factories import DATA_DIR, catalog, category, ingredient
 
 CATALOG = parse_catalog(
     catalog(
@@ -173,3 +174,13 @@ def test_pantry_is_read_only() -> None:
 
     with pytest.raises(FrozenInstanceError):
         pantry.have = frozenset()  # type: ignore[misc]
+
+
+def test_gluten_free_oats_count_as_rolled_and_steel_cut_oats() -> None:
+    real = load_catalog(DATA_DIR)
+    pantry = resolve_pantry(
+        ingredient_ids=["gluten-free-oats"], excluded_staples=[], catalog=real
+    )
+
+    assert {"gluten-free-oats", "rolled-oats", "steel-cut-oats"} <= pantry.have
+    assert "oat-flour" not in pantry.have

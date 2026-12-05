@@ -1,5 +1,5 @@
 import type { Allergen, DeviceData, Diet } from "../store/device";
-import { ONION_GARLIC_IDS } from "./freeFrom";
+import { allergensWithSwap, ONION_GARLIC_IDS } from "./freeFrom";
 
 export type FoodRules = Pick<
   DeviceData,
@@ -13,6 +13,8 @@ export interface Checkable {
   jain: boolean;
   allergens: readonly Allergen[];
   ingredient_ids: readonly string[];
+  /** Its only gluten is oats (ADR-0012 rule 18). */
+  gluten_free_oats?: boolean;
 }
 
 /** Each diet lets through itself and every stricter one (ADR-0002 rule 6). */
@@ -38,7 +40,10 @@ export function breaks(recipe: Checkable, rules: FoodRules): Breaks {
   return {
     diet: rules.diet !== null && !ALLOWED[rules.diet].includes(recipe.diet),
     jain: rules.jain && !recipe.jain,
-    allergens: rules.avoidAllergens.filter((item) => recipe.allergens.includes(item)),
+    // Gluten from oats alone doesn't count: gluten-free oats stand in.
+    allergens: rules.avoidAllergens.filter((item) =>
+      allergensWithSwap(recipe, rules.avoidAllergens).includes(item),
+    ),
     ingredientIds: rules.avoidIngredients.filter((id) =>
       recipe.ingredient_ids.includes(id),
     ),
