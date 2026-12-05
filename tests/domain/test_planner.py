@@ -594,6 +594,32 @@ def test_once_the_plates_that_meet_the_target_run_out_the_closest_fill_in() -> N
     assert all(d.plate.protein_g < 30 for d in week.days if d.short_of_target)
 
 
+def test_short_days_take_the_most_protein_whatever_the_score_or_seed() -> None:
+    proteins = ("chicken-thigh", "paneer", "toor-dal", "mutton", "tofu")
+    strong = [
+        dish(n, (proteins[n % 5],), cuisine=INDIAN[n % 4], protein=25.0 + n)
+        for n in range(3)
+    ]
+    weak = [
+        dish(50 + n, (proteins[n % 5],), cuisine=INDIAN[n % 4], protein=5.0)
+        for n in range(30)
+    ]
+    # The weak mains are saved and use what the pantry has, so they score higher.
+    favoured = frozenset(r.id for r in weak)
+    for seed in range(4):
+        week = plan_week(
+            strong + weak,
+            request(
+                dates=WEEK[:3],
+                min_plate_protein_g=35,
+                saved_recipe_ids=favoured,
+                seed=seed,
+            ),
+        )
+        assert sorted(d.plate.main.id.int for d in week.days) == [0, 1, 2]
+        assert all(d.short_of_target for d in week.days)
+
+
 def test_cuisines_limit_the_mains() -> None:
     recipes = book() + [
         dish(900 + n, (PROTEINS[n],), cuisine=Cuisine.ITALIAN, name=f"Pasta {n}")

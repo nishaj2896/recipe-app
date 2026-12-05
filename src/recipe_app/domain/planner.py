@@ -698,28 +698,45 @@ def _best_for(
     pool: _Pool,
     request: PlanRequest,
 ) -> Plate | None:
+    target = request.min_plate_protein_g
     others = [p for i, p in enumerate(slots) if p is not None and i != index]
     best: Plate | None = None
     best_score = float("-inf")
     for plate in choices[: SHORTLIST * 4]:
-        if not fits(plate, index, slots, request):
+        if not meets_target(plate, target) or not fits(plate, index, slots, request):
             continue
         score = pool.scores[plate] + reuse_score(plate, others)
         if score > best_score:
             best, best_score = plate, score
     if best is not None:
         return best
-    # Every shortlisted plate breaks a rule. Look through the rest; then,
-    # when the plates that meet the target are used up, the closest of the
-    # others (rule 6); and only then keep just the rules that matter most
-    # rather than leave the day empty (rule 9).
+    for plate in choices[SHORTLIST * 4 :]:
+        if meets_target(plate, target) and fits(plate, index, slots, request):
+            return plate
+    # Rule 6: no plate that meets the target is left for this day, so the
+    # one with the most protein, score only breaking ties. Only then keep
+    # just the rules that matter most rather than leave the day empty
+    # (rule 9), in the same order.
     closest = _closest(pool)
-    for relaxed in (False, True):
-        rest = choices if relaxed else choices[SHORTLIST * 4 :]
-        for plate in (*rest, *closest):
-            if fits(plate, index, slots, request, relaxed=relaxed):
-                return plate
+    for plate in closest:
+        if fits(plate, index, slots, request):
+            return plate
+    meeting = [p for p in choices if meets_target(p, target)]
+    for plate in (*meeting, *closest):
+        if fits(plate, index, slots, request, relaxed=True):
+            return plate
     return None
+
+
+def _keeps_target(plate: Plate, original: Plate | None, target: int | None) -> bool:
+    """An improvement may raise the score, never a day's protein standing:
+    a day that meets the target keeps meeting it, and a short day never gets
+    less protein (rule 6)."""
+    if original is None or target is None:
+        return True
+    if meets_target(original, target):
+        return meets_target(plate, target)
+    return plate.protein_g >= original.protein_g
 
 
 def _closest(pool: _Pool) -> tuple[Plate, ...]:
@@ -741,7 +758,9 @@ def _improve(
         current = _total(slots, pool)
         original = slots[index]
         for plate in choices[:SHORTLIST]:
-            if plate is original:
+            if plate is original or not _keeps_target(
+                plate, original, request.min_plate_protein_g
+            ):
                 continue
             slots[index] = None
             if not fits(plate, index, slots, request):
