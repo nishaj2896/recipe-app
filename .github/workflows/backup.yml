@@ -97,12 +97,15 @@ jobs:
             echo "Bundles are written on the 1st of the month."
             exit 0
           fi
-          stamp="$(date -u +%Y-%m-%d)"
+          # Date and time, so a second run on the same day never collides with a
+          # bundle that is already locked in B2.
+          stamp="$(date -u +%Y-%m-%dT%H%M%SZ)"
           mkdir -p bundles
           git fetch --quiet --tags origin '+refs/heads/*:refs/remotes/origin/*'
           git bundle create "bundles/recipe-app-$stamp.bundle" --all
           if [ -n "$MOBILE_READ_TOKEN" ]; then
             auth="$(printf 'x-access-token:%s' "$MOBILE_READ_TOKEN" | base64 -w0)"
+            echo "::add-mask::$auth"
             git -c http.extraHeader="Authorization: Basic $auth" clone --quiet --mirror \
               https://github.com/nishaj2896/stovekin-mobile.git mobile.git
             git -C mobile.git bundle create "../bundles/stovekin-mobile-$stamp.bundle" --all
