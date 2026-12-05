@@ -13,6 +13,7 @@ from recipe_app.domain.content import RecipeContent, RecipeWithContent
 from recipe_app.domain.cursor import Position
 from recipe_app.domain.deck import resume
 from recipe_app.domain.matching import Pantry
+from recipe_app.domain.planner import PLAN_COURSES
 from recipe_app.domain.ranking import Ranking, SearchFilters, passes_filters, rank
 from recipe_app.domain.recipe import Recipe
 from recipe_app.domain.recipe_search import Found, RecipeQuery, find
@@ -76,6 +77,19 @@ class InMemoryRecipeRepository:
 
     async def find(self, query: RecipeQuery, limit: int, offset: int) -> Found:
         return find(self._by_id.values(), query, limit, offset)
+
+    async def plan_candidates(self, filters: SearchFilters) -> tuple[Recipe, ...]:
+        return tuple(
+            sorted(
+                (
+                    recipe
+                    for recipe in self._by_id.values()
+                    if not PLAN_COURSES.isdisjoint(recipe.tags.courses)
+                    and passes_filters(recipe, filters)
+                ),
+                key=lambda recipe: str(recipe.id),
+            )
+        )
 
     def _candidates(self, pantry: Pantry, filters: SearchFilters) -> Sequence[Recipe]:
         """Every recipe the ranking could show, without scanning them all."""

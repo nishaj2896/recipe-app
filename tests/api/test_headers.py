@@ -111,6 +111,9 @@ class BrokenRepository:
     async def find(self, *_: object) -> Found:
         raise RuntimeError("boom")
 
+    async def plan_candidates(self, *_: object) -> tuple[Recipe, ...]:
+        raise RuntimeError("boom")
+
 
 async def test_internal_errors_are_secured(real_catalog: IngredientCatalog) -> None:
     """A 500 comes from Starlette's outermost middleware, outside add_middleware."""

@@ -762,6 +762,9 @@ class BrokenRepository:
     async def find(self, *_: object) -> Found:
         raise RuntimeError("db password is hunter2")
 
+    async def plan_candidates(self, *_: object) -> tuple[Recipe, ...]:
+        raise RuntimeError("db password is hunter2")
+
 
 async def test_forced_internal_error_is_a_generic_500(
     real_catalog: IngredientCatalog,
