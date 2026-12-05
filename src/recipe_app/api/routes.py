@@ -130,6 +130,7 @@ async def search_recipes(
             high_protein=request.high_protein,
             high_fibre=request.high_fibre,
             no_onion_garlic=request.no_onion_garlic,
+            halal=request.halal,
             lighter_carbs=request.lighter_carbs,
             iron_rich=request.iron_rich,
         )
@@ -181,6 +182,7 @@ def _plan_query(request: PlanWeekRequest) -> PlanQuery:
         avoid_allergens=frozenset(request.avoid_allergens),
         avoid_ingredient_ids=frozenset(request.avoid_ingredient_ids),
         no_onion_garlic=request.no_onion_garlic,
+        halal=request.halal,
         hidden_recipe_ids=frozenset(request.hidden_recipe_ids),
         goal=request.goal,
         min_plate_protein_g=request.min_plate_protein_g,

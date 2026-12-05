@@ -7,7 +7,11 @@ from dataclasses import dataclass, field, replace
 from uuid import UUID
 
 from recipe_app.domain.catalog import Diet
-from recipe_app.domain.food_rules import LIGHTER_CARBS_BELOW_G, ONION_GARLIC_IDS
+from recipe_app.domain.food_rules import (
+    LIGHTER_CARBS_BELOW_G,
+    NOT_HALAL_IDS,
+    ONION_GARLIC_IDS,
+)
 from recipe_app.domain.matching import (
     AllStaplesMatch,
     Pantry,
@@ -43,6 +47,7 @@ class SearchFilters:
     high_fibre: bool = False
     # ADR-0012 rule 15 and ADR-0020 rule 9.
     no_onion_garlic: bool = False
+    halal: bool = False
     lighter_carbs: bool = False
     iron_rich: bool = False
 
@@ -135,6 +140,10 @@ def passes_filters(recipe: Recipe, filters: SearchFilters) -> bool:
         or (
             filters.no_onion_garlic
             and any(item.id in ONION_GARLIC_IDS for item in recipe.ingredients)
+        )
+        or (
+            filters.halal
+            and any(item.id in NOT_HALAL_IDS for item in recipe.ingredients)
         )
         or (filters.lighter_carbs and not _lighter_on_carbs(recipe))
         or (

@@ -64,6 +64,42 @@ READY_MADE_WITH_ALLIUMS: frozenset[str] = frozenset(
 
 ONION_GARLIC_IDS: frozenset[str] = ALLIUMS | READY_MADE_WITH_ALLIUMS
 
+# The halal rule (ADR-0012 rule 16): pork and what is made from it, gelatin
+# (usually from pork), animal rennet, and alcohol, cooking wines and the
+# sauces made with them included. Vinegars, flavouring extracts and brewed
+# sauces stay: the alcohol in them is transformed or a trace, the common
+# view. Cheese stays too. Meat itself can't be checked; the apps say to use
+# halal meat.
+NOT_HALAL_IDS: frozenset[str] = frozenset(
+    {
+        "bacon",
+        "beer",
+        "brandy",
+        "chorizo",
+        "dijon-mustard",  # usually made with white wine
+        "gelatin",
+        "ham",
+        "lard",
+        "mirin",
+        "pepperoni",
+        "pork",
+        "ponzu",  # made with mirin
+        "pork-belly",
+        "prosciutto",
+        "red-wine",
+        "rennet",  # animal rennet; cheeses stay (most use microbial rennet)
+        "rum",
+        "sake",
+        "salami",
+        "sausages",
+        "shaoxing-wine",
+        "teriyaki-sauce",  # soy sauce with mirin, sake or wine
+        "vodka",
+        "white-wine",
+        "wholegrain-mustard",  # usually made with white wine
+    }
+)
+
 # "Lighter on carbs": under this many grams of carbohydrate a serving, as the
 # recipe screen shows it (ADR-0020 rule 5). A plain count, not a health claim.
 LIGHTER_CARBS_BELOW_G = 30

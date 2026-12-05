@@ -722,6 +722,11 @@
             "$ref": "#/components/schemas/Goal",
             "default": "none"
           },
+          "halal": {
+            "default": false,
+            "title": "Halal",
+            "type": "boolean"
+          },
           "hidden_recipe_ids": {
             "default": [],
             "items": {
@@ -915,6 +920,11 @@
           "goal": {
             "$ref": "#/components/schemas/Goal",
             "default": "none"
+          },
+          "halal": {
+            "default": false,
+            "title": "Halal",
+            "type": "boolean"
           },
           "hidden_recipe_ids": {
             "default": [],
@@ -1673,6 +1683,12 @@
             "title": "Excluded Staples",
             "type": "array",
             "uniqueItems": true
+          },
+          "halal": {
+            "default": false,
+            "description": "Leaves out recipes with pork, lard, gelatin or alcohol (ADR-0012 rule 16). It can't vouch for how meat was slaughtered.",
+            "title": "Halal",
+            "type": "boolean"
           },
           "hidden_recipe_ids": {
             "default": [],

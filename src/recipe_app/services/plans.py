@@ -37,6 +37,7 @@ class PlanQuery:
     avoid_allergens: frozenset[Allergen] = field(default_factory=frozenset)
     avoid_ingredient_ids: frozenset[str] = field(default_factory=frozenset)
     no_onion_garlic: bool = False
+    halal: bool = False
     hidden_recipe_ids: frozenset[UUID] = field(default_factory=frozenset)
     goal: Goal = Goal.NONE
     min_plate_protein_g: int | None = None
@@ -127,4 +128,5 @@ class PlanService:
             avoid_allergens=query.avoid_allergens,
             avoid_ingredient_ids=query.avoid_ingredient_ids,
             no_onion_garlic=query.no_onion_garlic,
+            halal=query.halal,
         )
