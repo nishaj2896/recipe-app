@@ -15,6 +15,7 @@ cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["sweet", "comforting"]
 also_known_as = ["german pancake", "dutch baby pancake"]
+image = { version = "ec1f3fd5cda9", sizes = [400, 800], alt = "A puffed Dutch baby pancake dusted with icing sugar in a cast-iron pan, with lemon wedges" }
 ingredients = [
   { id = "egg", amount = 3, unit = "large" },
   { id = "milk", amount = 180, unit = "ml" },
@@ -46,6 +47,7 @@ cook_minutes = 15
 cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["creamy", "comforting"]
+image = { version = "b18e6e265ba9", sizes = [400, 800], alt = "Eggs Florentine: poached eggs on spinach and English muffins under hollandaise" }
 ingredients = [
   { id = "butter", amount = 120, unit = "g" },
   { id = "egg", amount = 6, unit = "large" },
@@ -81,6 +83,7 @@ cuisine = "italian"
 courses = ["breakfast", "mains"]
 moods = ["spicy", "comforting"]
 also_known_as = ["uova in purgatorio"]
+image = { version = "02feff432e48", sizes = [400, 800], alt = "Eggs baked in tomato sauce with parmesan and basil in a pan, with toasted baguette" }
 ingredients = [
   { id = "olive-oil", amount = 3, unit = "tbsp" },
   { id = "garlic", amount = 3, unit = "clove" },
@@ -113,6 +116,7 @@ cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["savoury", "hearty"]
 also_known_as = ["western omelette"]
+image = { version = "01900b3d4949", sizes = [400, 800], alt = "Denver omelette with ham, peppers, onion and melted cheddar spilling from the fold" }
 ingredients = [
   { id = "butter", amount = 1, unit = "tbsp" },
   { id = "ham", amount = 60, unit = "g" },
@@ -144,6 +148,7 @@ cuisine = "mexican-latin"
 courses = ["breakfast"]
 moods = ["crispy", "savoury", "spicy"]
 also_known_as = ["tex-mex migas"]
+image = { version = "c8a50f6566c8", sizes = [400, 800], alt = "Migas: scrambled eggs with crisp tortilla strips, jalapeño and cheddar, topped with avocado and coriander" }
 ingredients = [
   { id = "corn-tortillas", amount = 4, unit = "piece" },
   { id = "oil", amount = 3, unit = "tbsp" },
@@ -178,6 +183,7 @@ cuisine = "southeast-asian"
 courses = ["breakfast", "snacks-starters"]
 moods = ["sweet", "comforting"]
 also_known_as = ["kaya butter toast"]
+image = { version = "6caa5811c5d8", sizes = [400, 800], alt = "Kaya toast fingers with coconut jam and slices of cold butter" }
 ingredients = [
   { id = "egg", amount = 3, unit = "large" },
   { id = "sugar", amount = 150, unit = "g" },
@@ -210,6 +216,7 @@ cuisine = "american-british"
 courses = ["breakfast"]
 moods = ["comforting", "hearty", "savoury"]
 also_known_as = ["savoury bread pudding"]
+image = { version = "9f0aa5536257", sizes = [400, 800], alt = "Breakfast strata with sausage, spinach and cheddar in a baking dish, one square cut out" }
 ingredients = [
   { id = "sausages", amount = 400, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -247,6 +254,7 @@ cuisine = "european"
 courses = ["breakfast"]
 moods = ["fresh-herby", "light", "creamy"]
 also_known_as = ["swiss bircher muesli"]
+image = { version = "9d25506a9ce3", sizes = [400, 800], alt = "Bircher muesli topped with apple, strawberries and toasted hazelnuts" }
 ingredients = [
   { id = "rolled-oats", amount = 160, unit = "g" },
   { id = "milk", amount = 250, unit = "ml" },
@@ -279,6 +287,7 @@ cuisine = "french"
 courses = ["breakfast", "snacks-starters"]
 moods = ["creamy", "comforting", "light"]
 also_known_as = ["french baked eggs"]
+image = { version = "f49b1cc8cea2", sizes = [400, 800], alt = "Oeufs en cocotte in ramekins with chives, with toasted baguette fingers" }
 ingredients = [
   { id = "butter", amount = 1, unit = "tbsp" },
   { id = "ham", amount = 60, unit = "g" },
@@ -313,6 +322,7 @@ cuisine = "american-british"
 courses = ["breakfast", "mains"]
 moods = ["sweet", "savoury", "crispy"]
 also_known_as = ["monte cristo"]
+image = { version = "011667d88511", sizes = [400, 800], alt = "Monte Cristo sandwich dusted with icing sugar, with a small bowl of jam" }
 ingredients = [
   { id = "white-bread", amount = 4, unit = "slice" },
   { id = "dijon-mustard", amount = 2, unit = "tsp" },
@@ -345,6 +355,7 @@ cuisine = "thai"
 courses = ["breakfast", "mains"]
 moods = ["crispy", "savoury"]
 also_known_as = ["thai omelette", "khai jiao"]
+image = { version = "05aac96b9410", sizes = [400, 800], alt = "Kai jeow, a crisp puffy Thai omelette with spring onions and a small dish of sriracha" }
 ingredients = [
   { id = "egg", amount = 3, unit = "large" },
   { id = "fish-sauce", amount = 1, unit = "tsp" },
@@ -376,6 +387,7 @@ cuisine = "spanish-portuguese"
 courses = ["breakfast", "mains"]
 moods = ["savoury", "smoky", "hearty"]
 also_known_as = ["flamenco eggs"]
+image = { version = "d60be69fe2f7", sizes = [400, 800], alt = "Huevos a la flamenca: eggs baked in tomato and pepper sauce with peas, chorizo and ham" }
 ingredients = [
   { id = "olive-oil", amount = 3, unit = "tbsp" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -414,6 +426,7 @@ courses = ["soups"]
 moods = ["comforting", "light"]
 also_known_as = ["minestra maritata"]
 pairs_with = ["01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a18bbd-3cf6-7749-91f2-7e78cdf3ef7e", "01a23b82-9840-7f73-b29d-60d253b4b40a"]  # Focaccia, Bruschetta, Garlic Bread
+image = { version = "70a59dc94ae8", sizes = [400, 800], alt = "Italian wedding soup with meatballs, tiny pasta, spinach and egg strands" }
 ingredients = [
   { id = "beef-mince", amount = 400, unit = "g" },
   { id = "breadcrumbs", amount = 30, unit = "g" },
@@ -455,6 +468,7 @@ courses = ["soups"]
 moods = ["light", "comforting"]
 also_known_as = ["stracciatella alla romana"]
 pairs_with = ["01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a18bbd-3cf6-7749-91f2-7e78cdf3ef7e"]  # Focaccia, Bruschetta
+image = { version = "523596bff249", sizes = [400, 800], alt = "Stracciatella soup: chicken broth with egg and parmesan strands and parsley" }
 ingredients = [
   { id = "chicken-stock", amount = 1.5, unit = "l" },
   { id = "egg", amount = 4, unit = "large" },
@@ -487,6 +501,7 @@ courses = ["soups", "mains"]
 moods = ["hearty", "comforting"]
 also_known_as = ["greek bean soup"]
 pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18c1a-e225-7218-89eb-d75b3423a537"]  # Greek Salad, Spanakopita
+image = { version = "62abeb06588e", sizes = [400, 800], alt = "Fasolada, a Greek white bean soup with carrot and celery, with lemon wedges" }
 ingredients = [
   { id = "cannellini-beans", amount = 450, unit = "g" },
   { id = "water", amount = 2, unit = "l" },
@@ -527,6 +542,7 @@ cuisine = "french"
 courses = ["soups", "mains"]
 moods = ["savoury", "fresh-herby", "hearty"]
 pairs_with = ["01a23b82-9840-7f73-b29d-60d253b4b40a", "01a23c28-3e9a-794e-addb-1b357f6cc4a1"]  # Garlic Bread, Celeriac Remoulade
+image = { version = "663ee48aa609", sizes = [400, 800], alt = "Bouillabaisse with fish, prawns, mussels and potato, with rouille toasts" }
 ingredients = [
   { id = "olive-oil", amount = 4, unit = "tbsp" },
   { id = "onion", amount = 1, unit = "large" },
@@ -576,6 +592,7 @@ courses = ["soups"]
 moods = ["comforting", "light"]
 also_known_as = ["cock-a-leekie soup"]
 pairs_with = ["01a23b82-983d-7c49-9871-1bd1087492e8", "01a18c20-05e8-76f5-9e83-2ff6f7cb10ea"]  # Irish Soda Bread, Dinner Rolls
+image = { version = "1062a72b785f", sizes = [400, 800], alt = "Cock-a-leekie soup with chicken, leeks, barley and prunes" }
 ingredients = [
   { id = "chicken", amount = 1.2, unit = "kg" },
   { id = "water", amount = 2, unit = "l" },
@@ -613,6 +630,7 @@ cuisine = "american-british"
 courses = ["soups", "mains"]
 moods = ["hearty", "comforting"]
 pairs_with = ["01a23b82-983d-7c49-9871-1bd1087492e8", "01a18c20-05e8-76f5-9e83-2ff6f7cb10ea"]  # Irish Soda Bread, Dinner Rolls
+image = { version = "0ba4e23477fa", sizes = [400, 800], alt = "Scotch broth with lamb, pearl barley and vegetables" }
 ingredients = [
   { id = "lamb", amount = 700, unit = "g" },
   { id = "water", amount = 2.5, unit = "l" },
@@ -650,6 +668,7 @@ courses = ["soups"]
 moods = ["spicy", "creamy", "comforting"]
 also_known_as = ["mulligatawny"]
 pairs_with = ["01a188ac-05af-7758-b298-8c9999377ec6", "01a188ac-05ad-7540-a452-90d483cf792b"]  # Garlic Naan, Butter Naan
+image = { version = "0a232e30037f", sizes = [400, 800], alt = "Mulligatawny soup with chicken, topped with coriander leaves" }
 ingredients = [
   { id = "butter", amount = 3, unit = "tbsp" },
   { id = "onion", amount = 1, unit = "large" },
@@ -691,6 +710,7 @@ cuisine = "american-british"
 courses = ["soups", "mains"]
 moods = ["hearty", "comforting"]
 pairs_with = ["01a23b82-983d-7c49-9871-1bd1087492e8", "01a23b82-9840-7f73-b29d-60d253b4b40a"]  # Irish Soda Bread, Garlic Bread
+image = { version = "c174c4130a62", sizes = [400, 800], alt = "Beef and barley soup with carrot, celery and mushroom" }
 ingredients = [
   { id = "beef", amount = 700, unit = "g" },
   { id = "salt", amount = 2, unit = "tsp" },
@@ -733,6 +753,7 @@ courses = ["soups"]
 moods = ["comforting", "light"]
 also_known_as = ["mexican noodle soup"]
 pairs_with = ["01a18c16-b1c8-7dc9-abcd-f837e31826be", "01a15175-3c25-7f40-bf4a-9042230e50c8"]  # Cheese Quesadilla, Guacamole
+image = { version = "16b9b7b6ecc8", sizes = [400, 800], alt = "Sopa de fideo, a tomato noodle soup, with avocado and lime wedges" }
 ingredients = [
   { id = "tomato", amount = 3, unit = "medium" },
   { id = "onion", amount = 0.5, unit = "medium" },
@@ -767,6 +788,7 @@ courses = ["soups"]
 moods = ["comforting", "light", "savoury"]
 also_known_as = ["korean seaweed soup", "birthday soup"]
 pairs_with = ["01a18c12-05ac-7ede-bdd7-28382fdd8332", "01a18c12-05b6-76f0-b1d1-fa24c33911e9", "01a18c12-05ba-797e-a429-511c8aa7595c"]  # Bulgogi, Gyeran Mari, Kongnamul Muchim
+image = { version = "aa02ef5a2720", sizes = [400, 800], alt = "Miyeok guk, Korean seaweed soup with beef" }
 ingredients = [
   { id = "wakame", amount = 20, unit = "g" },
   { id = "beef", amount = 200, unit = "g" },
@@ -799,6 +821,7 @@ courses = ["soups", "mains"]
 moods = ["comforting", "savoury"]
 also_known_as = ["rice cake soup", "korean new year soup"]
 pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b6-76f0-b1d1-fa24c33911e9"]  # Kongnamul Muchim, Gyeran Mari
+image = { version = "e152bf1b8f33", sizes = [400, 800], alt = "Tteokguk, rice cake soup with beef, egg strips, spring onion and nori" }
 ingredients = [
   { id = "korean-rice-cakes", amount = 500, unit = "g" },
   { id = "beef", amount = 200, unit = "g" },
@@ -836,6 +859,7 @@ courses = ["soups"]
 moods = ["sweet-sour", "tangy", "fresh-herby"]
 also_known_as = ["vietnamese sour soup", "canh chua ca"]
 pairs_with = ["01a23c20-8eac-73f5-8f6b-95df4a089ccf", "01a23c20-8eab-7ac7-8b66-f3a1826bfc26", "01a18b54-81c7-70ee-be9d-ec402bc962fd"]  # Vietnamese Caramel Fish, Thit Kho, Coconut Rice
+image = { version = "4c0bf18ae782", sizes = [400, 800], alt = "Canh chua, Vietnamese sour fish soup with tomato, pineapple, okra and herbs" }
 ingredients = [
   { id = "tamarind", amount = 30, unit = "g" },
   { id = "water", amount = 1.5, unit = "l" },
@@ -876,6 +900,7 @@ courses = ["soups", "mains"]
 moods = ["comforting", "hearty"]
 also_known_as = ["pasta and chickpeas"]
 pairs_with = ["01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a18bbd-3cf6-7749-91f2-7e78cdf3ef7e"]  # Focaccia, Bruschetta
+image = { version = "d20158dd7dae", sizes = [400, 800], alt = "Pasta e ceci, chickpea and pasta soup with olive oil and parmesan" }
 ingredients = [
   { id = "olive-oil", amount = 4, unit = "tbsp" },
   { id = "garlic", amount = 3, unit = "clove" },
@@ -911,6 +936,7 @@ courses = ["salads"]
 moods = ["creamy", "crispy", "savoury"]
 also_known_as = ["iceberg wedge salad"]
 pairs_with = ["01a18c1e-2c18-7153-810a-f7fcdbe62089", "01a18c1e-2c2a-7bcb-8d05-73263c3cdc7b", "01a18c1e-2c26-7602-b476-32b344331bf7"]  # Classic Cheeseburger, Meatloaf, Fried Chicken
+image = { version = "5ea438382f01", sizes = [400, 800], alt = "Wedge salad with blue cheese dressing, bacon, cherry tomatoes and chives" }
 ingredients = [
   { id = "bacon", amount = 150, unit = "g" },
   { id = "blue-cheese", amount = 120, unit = "g" },
@@ -947,6 +973,7 @@ cuisine = "american-british"
 courses = ["salads", "sides"]
 moods = ["tangy", "fresh-herby", "light"]
 pairs_with = ["01a23c22-42c4-74fd-9d7b-b94accd4ce3c", "01a18c1e-2c1b-7471-85fe-d890bb9e9534", "01a18c4f-8e83-7646-8bd2-bc94525cd58e"]  # Oven Pulled Pork, Veggie Burger, Black Bean Burgers
+image = { version = "d8083473197f", sizes = [400, 800], alt = "Three-bean salad with green beans, kidney beans, chickpeas, celery and onion" }
 ingredients = [
   { id = "french-beans", amount = 250, unit = "g" },
   { id = "water", amount = 1, unit = "l" },
@@ -984,6 +1011,7 @@ courses = ["salads", "snacks-starters"]
 moods = ["creamy", "comforting"]
 also_known_as = ["egg mayonnaise"]
 pairs_with = ["01a15175-3c28-7e20-acbd-34fc9479bf29", "01a18c1a-e262-7e5c-b443-f2989481b98a"]  # Tomato Soup, Potato Leek Soup
+image = { version = "dd6f0665951a", sizes = [400, 800], alt = "Egg salad sandwiches dusted with paprika, cut in half" }
 ingredients = [
   { id = "egg", amount = 8, unit = "large" },
   { id = "water", amount = 1.5, unit = "l" },
@@ -1018,6 +1046,7 @@ cuisine = "american-british"
 courses = ["salads", "mains"]
 moods = ["creamy", "sweet", "spicy"]
 pairs_with = ["01a18c1e-2c4b-7dfc-a7c9-42e2549bc691", "01a18c1e-2c49-7734-b225-6ad66cd5966a"]  # Potato Salad, Coleslaw
+image = { version = "cfc4e95187d2", sizes = [400, 800], alt = "Coronation chicken with raisins, toasted almond flakes and coriander" }
 ingredients = [
   { id = "chicken", amount = 600, unit = "g" },
   { id = "chicken-stock", amount = 750, unit = "ml" },
@@ -1058,6 +1087,7 @@ courses = ["salads"]
 moods = ["fresh-herby", "tangy", "light"]
 also_known_as = ["salad shirazi"]
 pairs_with = ["01a23c1f-a63d-7d68-85dd-d0f2c1fb404a", "01a18c16-b209-7d99-9c42-bc6502136fb5", "01a18c16-b1fb-7119-aad6-b093cf759ea7", "01a18c16-b207-7c33-9307-ea008a44cf84"]  # Chicken Kabsa, Mujadara, Falafel, Lamb Kofta
+image = { version = "042c1e0454a8", sizes = [400, 800], alt = "Shirazi salad of diced cucumber, tomato and onion with dried mint" }
 ingredients = [
   { id = "cucumber", amount = 2, unit = "medium" },
   { id = "tomato", amount = 3, unit = "medium" },
@@ -1089,6 +1119,7 @@ courses = ["salads"]
 moods = ["creamy", "comforting"]
 also_known_as = ["russian salad", "salad olivier"]
 pairs_with = ["01a23b82-984d-765b-9801-5446519c0d00", "01a18c4f-8e3f-75c2-bb6a-2fea6fbd422c", "01a23b82-9852-7a8a-ac32-41ae5fc21cf5"]  # Chicken Kiev, Borscht, Blini
+image = { version = "02ba3da624f1", sizes = [400, 800], alt = "Olivier salad with potato, carrot, egg, ham and peas, topped with dill" }
 ingredients = [
   { id = "potato", amount = 600, unit = "g" },
   { id = "carrot", amount = 2, unit = "medium" },
@@ -1127,6 +1158,7 @@ courses = ["salads", "mains"]
 moods = ["spicy", "tangy", "fresh-herby"]
 also_known_as = ["yam nua"]
 pairs_with = ["01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a18c0c-0cb9-7a88-bdde-57551b5d091e"]  # Coconut Rice, Tom Yum Soup
+image = { version = "50950a156bae", sizes = [400, 800], alt = "Thai beef salad with seared beef, cucumber, tomatoes and herbs on lettuce" }
 ingredients = [
   { id = "beef", amount = 500, unit = "g" },
   { id = "salt", amount = 0.5, unit = "tsp" },
@@ -1166,6 +1198,7 @@ cuisine = "mediterranean"
 courses = ["salads"]
 moods = ["fresh-herby", "sweet", "light"]
 pairs_with = ["01a18c22-48cb-7c4a-a884-4d880921c8cd", "01a18c16-b1fb-7119-aad6-b093cf759ea7", "01a18c1a-e233-73f7-85d6-68f83129f860"]  # Lemon Herb Grilled Chicken, Falafel, Gigantes Plaki
+image = { version = "452fac3fd22b", sizes = [400, 800], alt = "Watermelon and feta salad with red onion, olives and mint" }
 ingredients = [
   { id = "watermelon", amount = 1, unit = "kg" },
   { id = "feta", amount = 150, unit = "g" },
@@ -1196,6 +1229,7 @@ courses = ["salads", "sides"]
 moods = ["fresh-herby", "tangy", "light"]
 also_known_as = ["french grated carrot salad"]
 pairs_with = ["01a18c1a-e252-7f62-a590-359eefff3fae", "01a18c1a-e250-74b1-966c-5ae1ee0ad31c", "01a18c22-48a9-7d28-bc67-5de769d392c2", "01a18c1a-e262-7e5c-b443-f2989481b98a"]  # Quiche Lorraine, Croque Monsieur, Mushroom Soup, Potato Leek Soup
+image = { version = "752898893a88", sizes = [400, 800], alt = "Carottes râpées, grated carrot salad with parsley" }
 ingredients = [
   { id = "carrot", amount = 500, unit = "g" },
   { id = "dijon-mustard", amount = 1, unit = "tsp" },
@@ -1227,6 +1261,7 @@ courses = ["salads", "sides"]
 moods = ["creamy", "tangy"]
 also_known_as = ["celeri remoulade"]
 pairs_with = ["01a23c1e-3ad2-7d53-b0f9-4229f6d4a322", "01a18c1a-e250-74b1-966c-5ae1ee0ad31c", "01a18c1a-e262-7e5c-b443-f2989481b98a", "01a18c22-48a9-7d28-bc67-5de769d392c2"]  # Steak au Poivre, Croque Monsieur, Potato Leek Soup, Mushroom Soup
+image = { version = "b14a45b0c0e0", sizes = [400, 800], alt = "Celeriac remoulade with capers and parsley" }
 ingredients = [
   { id = "celeriac", amount = 600, unit = "g" },
   { id = "lemon", amount = 1, unit = "medium" },
@@ -1261,6 +1296,7 @@ courses = ["salads", "sides"]
 moods = ["creamy", "tangy", "comforting"]
 also_known_as = ["american macaroni salad"]
 pairs_with = ["01a23c22-42c4-74fd-9d7b-b94accd4ce3c", "01a18c1e-2c1b-7471-85fe-d890bb9e9534", "01a18c4f-8e83-7646-8bd2-bc94525cd58e"]  # Oven Pulled Pork, Veggie Burger, Black Bean Burgers
+image = { version = "be6ad06f2d6c", sizes = [400, 800], alt = "Macaroni salad with celery, pepper and onion, dusted with paprika" }
 ingredients = [
   { id = "pasta", amount = 400, unit = "g" },
   { id = "water", amount = 4, unit = "l" },
@@ -1298,6 +1334,7 @@ courses = ["salads", "sides"]
 moods = ["tangy", "spicy", "fresh-herby"]
 also_known_as = ["pai huang gua"]
 pairs_with = ["01a18c0c-0c90-7f6e-b008-450543d82631", "01a18bba-785c-7cb8-834d-24e0197260c4", "01a15175-3c24-7cf4-9ec4-2e239c353e9f", "01a18c0c-0c94-7245-8103-1e8150106026"]  # Dan Dan Noodles, Kung Pao Chicken, Tofu and Broccoli Stir-Fry, Tomato and Egg Stir-Fry
+image = { version = "e92821099ac9", sizes = [400, 800], alt = "Smashed cucumber salad with chilli oil and sesame seeds" }
 ingredients = [
   { id = "cucumber", amount = 2, unit = "medium" },
   { id = "salt", amount = 0.75, unit = "tsp" },
@@ -1331,6 +1368,7 @@ courses = ["sides"]
 moods = ["crispy", "comforting"]
 also_known_as = ["crispy roast potatoes"]
 pairs_with = ["01a23b82-9847-71c9-9ef4-d0529c4f5b00", "01a18c22-48c9-7cf2-a1d9-362573045180", "01a18c4f-8e75-7780-bfa6-e5bcdfe6c1c8", "01a18c4f-8e7e-7813-b3c1-301bf746f818"]  # Pot Roast, Roast Chicken with Vegetables, Roasted Cauliflower Steak, Vegetable Pot Pie
+image = { version = "25c4b199dd8b", sizes = [400, 800], alt = "Crisp roast potatoes with garlic cloves and rosemary" }
 ingredients = [
   { id = "potato", amount = 1.5, unit = "kg" },
   { id = "water", amount = 3, unit = "l" },
@@ -1362,6 +1400,7 @@ cuisine = "american-british"
 courses = ["sides"]
 moods = ["creamy", "comforting"]
 pairs_with = ["01a23c1e-3ad2-7d53-b0f9-4229f6d4a322", "01a23c22-42c2-704c-9489-70f24363ee36", "01a18c22-48c9-7cf2-a1d9-362573045180"]  # Steak au Poivre, Salisbury Steak, Roast Chicken with Vegetables
+image = { version = "24c264670c69", sizes = [400, 800], alt = "A bowl of creamed spinach" }
 ingredients = [
   { id = "spinach", amount = 700, unit = "g" },
   { id = "butter", amount = 3, unit = "tbsp" },
@@ -1398,6 +1437,7 @@ courses = ["sides"]
 moods = ["sweet", "light"]
 also_known_as = ["glazed carrots"]
 pairs_with = ["01a23b82-9847-71c9-9ef4-d0529c4f5b00", "01a18c22-48c9-7cf2-a1d9-362573045180", "01a18c4f-8e7e-7813-b3c1-301bf746f818", "01a18c4f-8e75-7780-bfa6-e5bcdfe6c1c8"]  # Pot Roast, Roast Chicken with Vegetables, Vegetable Pot Pie, Roasted Cauliflower Steak
+image = { version = "31ea185c8c11", sizes = [400, 800], alt = "Honey glazed carrots with chopped parsley" }
 ingredients = [
   { id = "carrot", amount = 600, unit = "g" },
   { id = "water", amount = 120, unit = "ml" },
@@ -1428,6 +1468,7 @@ courses = ["sides", "snacks-starters"]
 moods = ["crispy", "savoury"]
 also_known_as = ["onion rings"]
 pairs_with = ["01a18c1e-2c18-7153-810a-f7fcdbe62089", "01a18c1e-2c1b-7471-85fe-d890bb9e9534", "01a18c4f-8e83-7646-8bd2-bc94525cd58e"]  # Classic Cheeseburger, Veggie Burger, Black Bean Burgers
+image = { version = "d4c3a9d39a35", sizes = [400, 800], alt = "A pile of beer-battered onion rings" }
 ingredients = [
   { id = "onion", amount = 2, unit = "large" },
   { id = "all-purpose-flour", amount = 160, unit = "g" },
@@ -1461,6 +1502,7 @@ courses = ["snacks-starters"]
 moods = ["crispy", "comforting"]
 also_known_as = ["fried mozzarella sticks"]
 pairs_with = ["01a18c1e-2c18-7153-810a-f7fcdbe62089", "01a18c1e-2c23-72f6-82d2-c21de41d22ab"]  # Classic Cheeseburger, Buffalo Chicken Wings
+image = { version = "06b24ad9a83b", sizes = [400, 800], alt = "Mozzarella sticks, one pulled apart, with a bowl of tomato sauce" }
 ingredients = [
   { id = "mozzarella", amount = 450, unit = "g" },
   { id = "all-purpose-flour", amount = 60, unit = "g" },
@@ -1494,6 +1536,7 @@ cuisine = "american-british"
 courses = ["snacks-starters", "sides"]
 moods = ["savoury", "comforting"]
 pairs_with = ["01a18c22-48c9-7cf2-a1d9-362573045180", "01a18c22-48a9-7d28-bc67-5de769d392c2"]  # Roast Chicken with Vegetables, Mushroom Soup
+image = { version = "ccc8d4cf9bc7", sizes = [400, 800], alt = "Stuffed mushrooms with a golden crumb topping" }
 ingredients = [
   { id = "mushroom", amount = 24, unit = "piece" },
   { id = "butter", amount = 3, unit = "tbsp" },
@@ -1530,6 +1573,7 @@ courses = ["snacks-starters"]
 moods = ["spicy", "creamy", "crispy"]
 also_known_as = ["bacon-wrapped jalapeno poppers"]
 pairs_with = ["01a18c1e-2c18-7153-810a-f7fcdbe62089", "01a18c1e-2c23-72f6-82d2-c21de41d22ab", "01a18c4f-8e63-7cd3-a190-7be2ee65327a"]  # Classic Cheeseburger, Buffalo Chicken Wings, Nachos
+image = { version = "af944f2ea356", sizes = [400, 800], alt = "Bacon-wrapped jalapeño poppers filled with cream cheese" }
 ingredients = [
   { id = "jalapeno", amount = 12, unit = "medium" },
   { id = "cream-cheese", amount = 200, unit = "g" },
@@ -1561,6 +1605,7 @@ courses = ["snacks-starters"]
 moods = ["creamy", "comforting"]
 also_known_as = ["hot spinach and artichoke dip"]
 pairs_with = ["01a23b82-983e-7d85-afa9-a73900609f21", "01a23b82-9840-7f73-b29d-60d253b4b40a"]  # Soft Pretzels, Garlic Bread
+image = { version = "67bc91df21f5", sizes = [400, 800], alt = "Baked spinach artichoke dip with toasted baguette slices" }
 ingredients = [
   { id = "spinach", amount = 250, unit = "g" },
   { id = "artichoke", amount = 400, unit = "g" },
@@ -1596,6 +1641,7 @@ cuisine = "european"
 courses = ["sides"]
 moods = ["crispy", "comforting"]
 pairs_with = ["01a18c22-48c9-7cf2-a1d9-362573045180", "01a23b82-984d-765b-9801-5446519c0d00", "01a18c22-48cd-7934-b769-cdb5e04cb99d"]  # Roast Chicken with Vegetables, Chicken Kiev, Baked Salmon with Herbs
+image = { version = "cf4a12b1f942", sizes = [400, 800], alt = "Hasselback potatoes with crisp edges and browned parmesan" }
 ingredients = [
   { id = "potato", amount = 8, unit = "medium" },
   { id = "butter", amount = 4, unit = "tbsp" },
@@ -1628,6 +1674,7 @@ cuisine = "american-british"
 courses = ["sides"]
 moods = ["comforting", "creamy"]
 pairs_with = ["01a18c1e-2c35-7b45-ac27-4a7522d2376a", "01a23b82-9847-71c9-9ef4-d0529c4f5b00", "01a18c4f-8e7e-7813-b3c1-301bf746f818", "01a18c4f-8e7c-7950-bcb5-1169c9b59a47"]  # Bangers and Mash, Pot Roast, Vegetable Pot Pie, Mushroom Stroganoff
+image = { version = "ca9dbab20a7c", sizes = [400, 800], alt = "Colcannon, mashed potato with kale and spring onion, with melting butter" }
 ingredients = [
   { id = "potato", amount = 1.2, unit = "kg" },
   { id = "water", amount = 2.5, unit = "l" },
@@ -1659,6 +1706,7 @@ cuisine = "american-british"
 courses = ["snacks-starters"]
 moods = ["savoury", "crispy", "comforting"]
 pairs_with = ["01a15175-3c28-7e20-acbd-34fc9479bf29", "01a18c1e-2c49-7734-b225-6ad66cd5966a"]  # Tomato Soup, Coleslaw
+image = { version = "296820b295be", sizes = [400, 800], alt = "Sausage rolls, one showing the sausage meat filling" }
 ingredients = [
   { id = "sausages", amount = 500, unit = "g" },
   { id = "onion", amount = 0.5, unit = "medium" },
@@ -1692,6 +1740,7 @@ cuisine = "american-british"
 courses = ["sides", "snacks-starters"]
 moods = ["crispy", "comforting"]
 pairs_with = ["01a18c1e-2c26-7602-b476-32b344331bf7", "01a18c4f-8e6c-75c5-a86d-561682e482fb", "01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a18c16-b1d7-7a3a-a3c6-acade1bb6015"]  # Fried Chicken, Shrimp and Grits, Coleslaw, Vegetarian Chilli
+image = { version = "c54cfd1dc892", sizes = [400, 800], alt = "Hush puppies, one broken open to show the fluffy inside" }
 ingredients = [
   { id = "cornmeal", amount = 150, unit = "g" },
   { id = "all-purpose-flour", amount = 60, unit = "g" },
@@ -1724,6 +1773,7 @@ cuisine = "american-british"
 courses = ["snacks-starters"]
 moods = ["crispy", "savoury"]
 pairs_with = ["01a15175-3c28-7e20-acbd-34fc9479bf29", "01a18c22-48a7-7e7c-8eb5-069a3ed8724b"]  # Tomato Soup, Roasted Pumpkin Soup
+image = { version = "9d4c3d12c5f2", sizes = [400, 800], alt = "Twisted puff pastry cheese straws" }
 ingredients = [
   { id = "puff-pastry", amount = 320, unit = "g" },
   { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
