@@ -13,7 +13,15 @@
   cursor: grabbing;
 }
 
+/* Moves as one: the card's face and its lifted shadow. */
 .place {
+  position: absolute;
+  inset: 0;
+  /* A dealt card turns about a point below it, like a playing card. */
+  transform-origin: 50% 110%;
+}
+
+.face {
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -23,8 +31,16 @@
   display: flex;
   flex-direction: column;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-  /* A dealt card turns about a point below it, like a playing card. */
-  transform-origin: 50% 110%;
+}
+
+/* The deeper shadow of a card being dealt: static, faded in by opacity. */
+.lift {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-l);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* The recipe waiting underneath is dimmed until it comes up. */

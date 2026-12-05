@@ -201,30 +201,29 @@ function Place({
 }) {
   // Past the first recipe (pos < 0) the card gives a little to the right,
   // rather than being posed as if it were waiting underneath.
-  const pose = useTransform(pos, (p) => dealPose(place - Math.max(0, p)));
-  const x = useTransform(pos, (p) => {
-    const d = dealPose(place - Math.max(0, p));
-    return `${String((d.x - Math.min(0, p)) * 100)}%`;
-  });
+  const pose = useTransform(pos, (p) => ({
+    ...dealPose(place - Math.max(0, p)),
+    give: -Math.min(0, p),
+  }));
+  const x = useTransform(pose, (d) => `${String((d.x + d.give) * 100)}%`);
   const rotate = useTransform(pose, (d) => d.rotate);
   const scale = useTransform(pose, (d) => d.scale);
   const dim = useTransform(pose, (d) => d.dim);
-  // A card being dealt lifts off the deck: a deeper shadow.
-  const shadow = useTransform(pose, (d) => (d.x < 0 ? d.lifted : 0));
-  const boxShadow = useTransform(
-    shadow,
-    (k) =>
-      `0 ${String(24 + 16 * k)}px ${String(60 + 20 * k)}px rgba(0, 0, 0, ${String(0.35 + 0.25 * k)})`,
-  );
+  // A card being dealt lifts off the deck: a deeper shadow, drawn once on
+  // its own layer and faded in, so only opacity animates.
+  const lifted = useTransform(pose, (d) => (d.x < 0 ? d.lifted : 0));
   return (
     <m.div
       className={styles.place}
-      style={{ x, rotate, scale, boxShadow, zIndex: STACK_TOP - place }}
+      style={{ x, rotate, scale, zIndex: STACK_TOP - place }}
       aria-hidden={current ? undefined : true}
       inert={!current}
     >
-      {children}
-      <m.span className={styles.dim} style={{ opacity: dim }} aria-hidden="true" />
+      <m.span className={styles.lift} style={{ opacity: lifted }} aria-hidden="true" />
+      <div className={styles.face}>
+        {children}
+        <m.span className={styles.dim} style={{ opacity: dim }} aria-hidden="true" />
+      </div>
     </m.div>
   );
 }
