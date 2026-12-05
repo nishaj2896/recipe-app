@@ -11,9 +11,11 @@ import struct
 from collections.abc import Iterable
 from dataclasses import dataclass
 from enum import IntEnum
+from uuid import UUID
 
 from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.domain.normalization import search_key
+from recipe_app.domain.ranking import SearchFilters, keeps_food_rules
 from recipe_app.domain.recipe import Recipe
 from recipe_app.domain.tags import Cuisine
 
@@ -54,10 +56,16 @@ class RecipeQuery:
 
 @dataclass(frozen=True, slots=True)
 class Found:
-    """One page of matches in order, and how many there are in all."""
+    """One page of matches in order, and how many there are in all.
+
+    With food rules (ADR-0012 rule 17), the recipes that keep them come
+    first, `fit_total` counts them and `unfit` holds this page's others.
+    """
 
     recipes: tuple[Recipe, ...]
     total: int
+    fit_total: int | None = None
+    unfit: frozenset[UUID] = frozenset()
 
 
 def spells_close(key: str) -> bool:
@@ -135,9 +143,14 @@ def match(recipe: Recipe, query: RecipeQuery) -> tuple[Criterion, float] | None:
 
 
 def find(
-    recipes: Iterable[Recipe], query: RecipeQuery, limit: int, offset: int
+    recipes: Iterable[Recipe],
+    query: RecipeQuery,
+    limit: int,
+    offset: int,
+    rules: SearchFilters | None = None,
 ) -> Found:
-    """Every match in order: criterion, then similarity (highest first),
+    """Every match in order: with food rules, the ones that keep them first
+    (ADR-0012 rule 17); then criterion, then similarity (highest first),
     then name as a search key (code point order, Postgres's "C" collation),
     then id; then the page asked for.
     """
@@ -146,11 +159,19 @@ def find(
         found = match(recipe, query)
         if found is not None:
             criterion, similarity = found
-            key = (criterion, -similarity, search_names(recipe)[0], recipe.id)
+            fits = rules is None or keeps_food_rules(recipe, rules)
+            key = (not fits, criterion, -similarity, search_names(recipe)[0], recipe.id)
             matches.append((key, recipe))
     matches.sort(key=lambda pair: pair[0])
-    page = tuple(recipe for _, recipe in matches[offset : offset + limit])
-    return Found(recipes=page, total=len(matches))
+    page = matches[offset : offset + limit]
+    return Found(
+        recipes=tuple(recipe for _, recipe in page),
+        total=len(matches),
+        fit_total=(
+            None if rules is None else sum(1 for key, _ in matches if not key[0])
+        ),
+        unfit=frozenset(recipe.id for key, recipe in page if key[0]),
+    )
 
 
 def trigram_similarity(a: str, b: str) -> float:

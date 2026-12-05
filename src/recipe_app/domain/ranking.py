@@ -119,24 +119,35 @@ def passes_filters(recipe: Recipe, filters: SearchFilters) -> bool:
     """
     minutes = recipe.total_minutes
     tags = recipe.tags
-    return not (
-        (filters.diet is not None and not filters.diet.allows(recipe.diet))
-        or (
-            filters.max_total_minutes is not None
-            and minutes > filters.max_total_minutes
-        )
+    return keeps_food_rules(recipe, filters) and not (
+        (filters.max_total_minutes is not None and minutes > filters.max_total_minutes)
         or (
             filters.min_total_minutes is not None
             and minutes < filters.min_total_minutes
         )
         or recipe.id in filters.hidden_recipe_ids
-        or (filters.jain and not recipe.jain)
-        or not filters.avoid_allergens.isdisjoint(recipe.allergens)
-        or any(item.id in filters.avoid_ingredient_ids for item in recipe.ingredients)
         or (filters.courses and filters.courses.isdisjoint(tags.courses))
         or (filters.moods and filters.moods.isdisjoint(tags.moods))
         or (filters.high_protein and not _earns(recipe, Badge.HIGH_PROTEIN))
         or (filters.high_fibre and not _earns(recipe, Badge.HIGH_FIBRE))
+        or (filters.lighter_carbs and not _lighter_on_carbs(recipe))
+        or (
+            filters.iron_rich
+            and (recipe.nutrition is None or not recipe.nutrition.iron_rich)
+        )
+    )
+
+
+def keeps_food_rules(recipe: Recipe, filters: SearchFilters) -> bool:
+    """Whether the recipe keeps the person's food rules: diet, Jain, allergens,
+    avoided ingredients, no onion or garlic, and halal (ADR-0012 rules 2, 4,
+    15, 16 and 17). Recipe search sorts by this; the deck filters by it.
+    """
+    return not (
+        (filters.diet is not None and not filters.diet.allows(recipe.diet))
+        or (filters.jain and not recipe.jain)
+        or not filters.avoid_allergens.isdisjoint(recipe.allergens)
+        or any(item.id in filters.avoid_ingredient_ids for item in recipe.ingredients)
         or (
             filters.no_onion_garlic
             and any(item.id in ONION_GARLIC_IDS for item in recipe.ingredients)
@@ -144,11 +155,6 @@ def passes_filters(recipe: Recipe, filters: SearchFilters) -> bool:
         or (
             filters.halal
             and any(item.id in NOT_HALAL_IDS for item in recipe.ingredients)
-        )
-        or (filters.lighter_carbs and not _lighter_on_carbs(recipe))
-        or (
-            filters.iron_rich
-            and (recipe.nutrition is None or not recipe.nutrition.iron_rich)
         )
     )
 

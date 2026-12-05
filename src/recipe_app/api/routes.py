@@ -18,6 +18,7 @@ from recipe_app.api.problems import (
 )
 from recipe_app.api.readiness import draining
 from recipe_app.api.schemas import (
+    FindQuery,
     FoundRecipes,
     Health,
     IngredientsResponse,
@@ -34,13 +35,7 @@ from recipe_app.api.schemas import (
     WeekPlan,
 )
 from recipe_app.domain.planner import KeptPlate
-from recipe_app.domain.recipe_search import (
-    DEFAULT_RESULTS,
-    MAX_OFFSET,
-    MAX_QUERY_LENGTH,
-    MAX_RESULTS,
-    MIN_QUERY_LENGTH,
-)
+from recipe_app.domain.ranking import SearchFilters
 from recipe_app.services.plans import PlanQuery
 from recipe_app.services.search import RecipeService, SearchQuery
 
@@ -212,16 +207,31 @@ async def find_recipes(
     service: Service,
     photos: Photos,
     response: Response,
-    q: Annotated[str, Query(min_length=MIN_QUERY_LENGTH, max_length=MAX_QUERY_LENGTH)],
-    limit: Annotated[int, Query(ge=1, le=MAX_RESULTS)] = DEFAULT_RESULTS,
-    offset: Annotated[int, Query(ge=0, le=MAX_OFFSET)] = 0,
+    params: Annotated[FindQuery, Query()],
 ) -> FoundRecipes:
     """Recipes by name, other name, ingredient or cuisine, best match first.
 
-    Food rules don't apply here: every recipe can be found, and each result
-    carries its allergens and Jain flag for the app to check.
+    Food rules never hide a result: every recipe can be found. With food
+    rules, the recipes that keep them come first (ADR-0012 rule 17), and
+    each result says whether it does and carries its allergens and Jain flag.
     """
-    found = await service.find(q, limit=limit, offset=offset)
+    found = await service.find(
+        params.q,
+        limit=params.limit,
+        offset=params.offset,
+        rules=(
+            SearchFilters(
+                diet=params.diet,
+                jain=params.jain,
+                avoid_allergens=frozenset(params.avoid_allergens),
+                avoid_ingredient_ids=frozenset(params.avoid_ingredient_ids),
+                no_onion_garlic=params.no_onion_garlic,
+                halal=params.halal,
+            )
+            if params.any()
+            else None
+        ),
+    )
     response.headers["Cache-Control"] = FIND_CACHE_CONTROL
     return presenters.found_recipes(found, photos)
 
