@@ -154,3 +154,70 @@ export function cardFreeFromTags(
     ? tags.filter((tag) => tag !== "Gluten-free")
     : tags;
 }
+
+/**
+ * Shop-bought sauces, stocks, pastes and seasoning mixes that are usually
+ * gluten-free but where some brands add wheat, malt or thickeners. A
+ * gluten-free recipe that uses one names it in its footnote; everyday Indian
+ * spices and masalas (chilli powder, garam masala) don't count. Hing has its
+ * own warning. tests/test_web_food_rules.py checks every id is in the catalog.
+ */
+export const GLUTEN_LABEL_CHECK_IDS: ReadonlySet<string> = new Set([
+  "barbecue-sauce",
+  "cajun-seasoning",
+  "chicken-stock",
+  "chilli-garlic-sauce",
+  "dijon-mustard",
+  "fish-sauce",
+  "harissa",
+  "horseradish-sauce",
+  "hot-sauce",
+  "japanese-mayonnaise",
+  "jerk-seasoning",
+  "ketchup",
+  "mayonnaise",
+  "pasta-sauce",
+  "pesto",
+  "pizza-sauce",
+  "salsa",
+  "sriracha",
+  "sweet-chilli-sauce",
+  "taco-seasoning",
+  "tamari",
+  "tartar-sauce",
+  "thai-curry-paste",
+  "vegetable-stock",
+  "wholegrain-mustard",
+  "yellow-mustard",
+]);
+
+/** Words that stay capitalised mid-sentence. */
+const PROPER = new Set(["Cajun", "Dijon", "Japanese", "Thai"]);
+
+const inSentence = (name: string) =>
+  name
+    .split(" ")
+    .map((word) => (PROPER.has(word) ? word : word.toLowerCase()))
+    .join(" ");
+
+/**
+ * "Check the label on the ketchup." for a gluten-free recipe's footnote, or
+ * null when it uses none of GLUTEN_LABEL_CHECK_IDS.
+ */
+export function labelCheckSentence(
+  ingredients: readonly { id: string; name: string }[],
+): string | null {
+  const names = [
+    ...new Set(
+      ingredients
+        .filter((item) => GLUTEN_LABEL_CHECK_IDS.has(item.id))
+        .map((item) => inSentence(item.name)),
+    ),
+  ];
+  if (names.length === 0) return null;
+  const list =
+    names.length === 1
+      ? names[0]
+      : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+  return `Check the ${names.length === 1 ? "label" : "labels"} on the ${list}.`;
+}

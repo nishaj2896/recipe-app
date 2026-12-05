@@ -25,7 +25,12 @@ export function pillsFor({
   max?: number;
 }): Pill[] {
   const all = [
-    ...badges.map((badge) => ({ label: BADGE_LABELS[badge], badge: true })),
+    // Without food rules, only "High" badges are filled; "Source of" ones
+    // and tags are outlined, as the nutrition panel always showed them.
+    ...badges.map((badge) => ({
+      label: BADGE_LABELS[badge],
+      badge: badge.startsWith("high-"),
+    })),
     ...tags.map((tag) => ({ label: tag, badge: false })),
   ];
   const pills = all.map(({ label, badge }) => ({
@@ -39,7 +44,7 @@ export function pillsFor({
 }
 
 /** "Gluten-free *" is still Gluten-free. */
-const baseLabel = (label: string) => label.replace(/ \*$/, "");
+export const baseLabel = (label: string) => label.replace(/ \*$/, "");
 
 /** The pill labels the user's food rules ask for. */
 export function chosenPills(rules: {

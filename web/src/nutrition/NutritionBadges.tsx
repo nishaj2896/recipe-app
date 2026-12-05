@@ -1,6 +1,6 @@
 import styles from "./Nutrition.module.css";
 import { type Badge } from "./nutrition";
-import { pillsFor } from "./pills";
+import { baseLabel, pillsFor } from "./pills";
 
 /**
  * The badges a recipe earns, in the API's order (protein first, then fibre),
@@ -41,9 +41,15 @@ export function NutritionBadges({
           key={pill.label}
           className={styles.badge}
           data-filled={pill.filled || undefined}
-          aria-label={chosen && pill.filled ? `${pill.label}, your choice` : undefined}
+          aria-label={
+            chosen && pill.filled ? `${baseLabel(pill.label)}, your choice` : undefined
+          }
         >
-          {pill.label}
+          {baseLabel(pill.label)}
+          {pill.label !== baseLabel(pill.label) && (
+            // The footnote's star is visual only.
+            <span aria-hidden="true">{" *"}</span>
+          )}
         </li>
       ))}
     </ul>

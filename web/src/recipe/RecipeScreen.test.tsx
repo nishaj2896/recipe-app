@@ -297,8 +297,13 @@ test("the recipe page shows the card's pills, the ones you chose filled", async 
     ["Gluten-free *", true],
     ["Dairy-free", false],
   ]);
-  // No tick: the pills carry no extra mark.
+  // No tick: the pills carry no extra mark, and the star isn't read out.
   expect(within(pills).queryByRole("img")).toBeNull();
+  expect(within(pills).getByLabelText("Gluten-free, your choice")).toBeVisible();
+  // Nothing shop-bought here, so no label check.
+  expect(
+    screen.getByText(/No gluten in the ingredients\./).closest("p"),
+  ).toHaveTextContent(/^\* No gluten in the ingredients\.$/);
 });
 
 test("the recipe shows nutrition per serving with % RI, badges and the note", async () => {

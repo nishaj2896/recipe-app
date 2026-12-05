@@ -41,3 +41,13 @@ describe("chosenPills", () => {
     ]).toEqual(["High protein", "Dairy-free"]);
   });
 });
+
+describe("without food rules", () => {
+  it("fills only High badges; Source of badges and tags stay outlined", () => {
+    expect(
+      labels(
+        pillsFor({ badges: ["high-protein", "source-of-fibre"], tags: ["Dairy-free"] }),
+      ),
+    ).toEqual(["High protein (on)", "Source of fibre", "Dairy-free"]);
+  });
+});

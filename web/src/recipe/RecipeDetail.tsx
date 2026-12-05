@@ -11,7 +11,7 @@ import { NutritionBadges } from "../nutrition/NutritionBadges";
 import { NutritionPanel } from "../nutrition/NutritionPanel";
 import { useChosenPills } from "../nutrition/useChosenPills";
 import { type Breaks, breaks, type FoodRules, keepsRules } from "../rules/check";
-import { freeFromTags, HING_ID } from "../rules/freeFrom";
+import { freeFromTags, HING_ID, labelCheckSentence } from "../rules/freeFrom";
 import { ALLERGENS, DIET_CHOICES, dietChoice } from "../rules/labels";
 import { type Allergen, useDevice } from "../store/device";
 import styles from "./RecipeDetail.module.css";
@@ -152,6 +152,10 @@ export function RecipeDetail({
   const hingWarning =
     freeTags.includes("Gluten-free") &&
     detail.ingredients.some((item) => item.id === HING_ID);
+  // Only shop-bought sauces and stocks get a label check, not everyday spices.
+  const labelCheck = freeTags.includes("Gluten-free")
+    ? labelCheckSentence(detail.ingredients)
+    : null;
   const pairs = detail.pairs_with.filter((pair) => keepsRules(pair, rules));
   const isSaved = saved.includes(detail.id);
   const serves = detail.serves;
@@ -215,15 +219,15 @@ export function RecipeDetail({
           <span className={styles.star} aria-hidden="true">
             *
           </span>{" "}
-          No gluten in the ingredients.{" "}
-          {hingWarning ? (
+          No gluten in the ingredients.
+          {hingWarning && (
             <>
+              {" "}
               <strong className={styles.hing}>Hing</strong> is often cut with wheat flour:
               use a gluten-free brand.
             </>
-          ) : (
-            "Check labels on ready-made items like stock and spice blends."
           )}
+          {labelCheck !== null && ` ${labelCheck}`}
         </p>
       )}
       <p className={styles.times}>
