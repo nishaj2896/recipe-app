@@ -613,6 +613,11 @@ export interface components {
       /** @default none */
       goal: components["schemas"]["Goal"];
       /**
+       * Halal
+       * @default false
+       */
+      halal: boolean;
+      /**
        * Hidden Recipe Ids
        * @default []
        */
@@ -710,6 +715,11 @@ export interface components {
       excluded_staples: string[];
       /** @default none */
       goal: components["schemas"]["Goal"];
+      /**
+       * Halal
+       * @default false
+       */
+      halal: boolean;
       /**
        * Hidden Recipe Ids
        * @default []
@@ -1030,6 +1040,12 @@ export interface components {
        * @default []
        */
       excluded_staples: string[];
+      /**
+       * Halal
+       * @description Leaves out recipes with pork, lard, gelatin or alcohol (ADR-0012 rule 16). It can't vouch for how meat was slaughtered.
+       * @default false
+       */
+      halal: boolean;
       /**
        * Hidden Recipe Ids
        * @default []

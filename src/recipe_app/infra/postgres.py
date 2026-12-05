@@ -47,7 +47,11 @@ from sqlalchemy.sql.elements import CollectionAggregate, Grouping
 from recipe_app.domain.catalog import Diet, IngredientCatalog
 from recipe_app.domain.content import Amount, RecipeContent, RecipeWithContent
 from recipe_app.domain.cursor import AllStaplesKey, Position, ScoredKey
-from recipe_app.domain.food_rules import LIGHTER_CARBS_BELOW_G, ONION_GARLIC_IDS
+from recipe_app.domain.food_rules import (
+    LIGHTER_CARBS_BELOW_G,
+    NOT_HALAL_IDS,
+    ONION_GARLIC_IDS,
+)
 from recipe_app.domain.image import Image
 from recipe_app.domain.matching import (
     AllStaplesMatch,
@@ -719,8 +723,10 @@ def _filters(filters: SearchFilters) -> list[ColumnElement[bool]]:
         conditions.append(
             ~_overlaps(recipes.c.allergens, "avoid_allergens", filters.avoid_allergens)
         )
-    avoided = filters.avoid_ingredient_ids | (
-        ONION_GARLIC_IDS if filters.no_onion_garlic else frozenset()
+    avoided = (
+        filters.avoid_ingredient_ids
+        | (ONION_GARLIC_IDS if filters.no_onion_garlic else frozenset())
+        | (NOT_HALAL_IDS if filters.halal else frozenset())
     )
     if avoided:
         conditions.append(

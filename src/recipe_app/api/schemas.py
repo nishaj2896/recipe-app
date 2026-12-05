@@ -159,6 +159,14 @@ class SearchRequest(BaseModel):
             " (ADR-0012 rule 15). Best-effort: ready-made ingredients can hide them."
         ),
     )
+    halal: bool = Field(
+        False,
+        strict=True,
+        description=(
+            "Leaves out recipes with pork, lard, gelatin or alcohol"
+            " (ADR-0012 rule 16). It can't vouch for how meat was slaughtered."
+        ),
+    )
     lighter_carbs: bool = Field(
         False,
         strict=True,
@@ -265,6 +273,7 @@ class PlanWeekRequest(BaseModel):
         AfterValidator(_unique),
     ] = []
     no_onion_garlic: bool = Field(False, strict=True)
+    halal: bool = Field(False, strict=True)
     hidden_recipe_ids: Annotated[
         list[UUID],
         Field(max_length=MAX_HIDDEN_RECIPE_IDS, json_schema_extra=_UNIQUE),

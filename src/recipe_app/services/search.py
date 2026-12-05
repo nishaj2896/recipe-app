@@ -52,6 +52,7 @@ class SearchQuery:
     high_protein: bool = False
     high_fibre: bool = False
     no_onion_garlic: bool = False
+    halal: bool = False
     lighter_carbs: bool = False
     iron_rich: bool = False
 
@@ -120,6 +121,7 @@ class RecipeService:
                 high_protein=query.high_protein,
                 high_fibre=query.high_fibre,
                 no_onion_garlic=query.no_onion_garlic,
+                halal=query.halal,
                 lighter_carbs=query.lighter_carbs,
                 iron_rich=query.iron_rich,
             ),
@@ -158,6 +160,7 @@ class RecipeService:
             high_protein=query.high_protein,
             high_fibre=query.high_fibre,
             no_onion_garlic=query.no_onion_garlic,
+            halal=query.halal,
             lighter_carbs=query.lighter_carbs,
             iron_rich=query.iron_rich,
         )

@@ -11,6 +11,7 @@ from recipe_app.domain.book import RecipeBook
 from recipe_app.domain.catalog import Diet, IngredientCatalog, IngredientClass
 from recipe_app.domain.food_rules import (
     ALLIUMS,
+    NOT_HALAL_IDS,
     ONION_GARLIC_IDS,
     READY_MADE_WITH_ALLIUMS,
 )
@@ -200,3 +201,39 @@ def test_every_jain_unsafe_sauce_or_seasoning_takes_a_side(
 
     assert unsafe - ONION_GARLIC_IDS == READY_MADE_WITHOUT_ALLIUMS
     assert set(real_catalog.by_id) >= READY_MADE_WITH_ALLIUMS
+
+
+# Catalog ids that look like pork or alcohol but aren't, each with why.
+HALAL_LOOKALIKES: frozenset[str] = frozenset(
+    {
+        "apple-cider-vinegar",  # vinegar: the alcohol is transformed
+        "balsamic-vinegar",
+        "hot-dog-buns",  # bread
+        "red-wine-vinegar",
+        "sherry-vinegar",
+        "white-wine-vinegar",
+    }
+)
+
+
+def test_every_pork_or_alcohol_ingredient_is_in_the_halal_rule(
+    real_catalog: IngredientCatalog,
+) -> None:
+    """ADR-0012 rule 16: a new pork cut or drink joins the halal list."""
+    looks_like = re.compile(
+        r"\bpork|bacon|\bham\b|chorizo|pancetta|prosciutto|salami|pepperoni"
+        r"|sausage|\blard\b|gelatin|wine|beer|\brum\b|brandy|vodka|whisk|\bgin\b"
+        r"|sake\b|mirin|sherry|liqueur|cognac|\bcider\b|hot dog"
+    )
+    found = {
+        item.id
+        for item in real_catalog.by_id.values()
+        if looks_like.search(item.id.replace("-", " "))
+        or looks_like.search(item.name.lower())
+    }
+
+    assert found - HALAL_LOOKALIKES == NOT_HALAL_IDS
+
+
+def test_every_halal_id_is_in_the_catalog(real_catalog: IngredientCatalog) -> None:
+    assert real_catalog.by_id.keys() >= NOT_HALAL_IDS
