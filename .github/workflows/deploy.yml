@@ -16,6 +16,9 @@ on:
       - "pyproject.toml"
       - "uv.lock"
       - "alembic.ini"
+      - ".dockerignore"
+      - "scripts/image-build.sh"
+      - "scripts/image-check.sh"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 permissions:
@@ -68,8 +71,9 @@ jobs:
           provider="projects/${PROJECT_NUMBER}/locations/global/workloadIdentityPools/github/providers/recipe-app"
           token_file="${RUNNER_TEMP}/github-oidc.jwt"
           umask 077
-          curl -fsS -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
-            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=//iam.googleapis.com/${provider}" \
+          audience="$(jq -rn --arg a "//iam.googleapis.com/${provider}" '$a|@uri')"
+          curl -fsS --max-time 30 -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${audience}" \
             | jq -er .value > "$token_file"
           gcloud iam workload-identity-pools create-cred-config "$provider" \
             --service-account="$DEPLOY_SA" \
@@ -126,25 +130,29 @@ jobs:
           gcloud run deploy "$SERVICE" --quiet \
             --image="$REF" --region="$REGION" --service-account="$RUN_SA" \
             --port=8080 --cpu=1 --memory=512Mi --concurrency=64 --timeout=10 \
-            --min-instances=1 --max-instances=3 --cpu-boost \
+            --min-instances=0 --max-instances=3 --cpu-boost \
             --set-secrets="DATABASE_URL=api-database-url:${API_DATABASE_URL_VERSION},CURSOR_SIGNING_KEYS=cursor-signing-keys:${CURSOR_SIGNING_KEYS_VERSION},ORIGIN_AUTH_KEYS=origin-auth-keys:${ORIGIN_AUTH_KEYS_VERSION}" \
             --set-env-vars="RECIPE_APP_ENVIRONMENT=production,CURSOR_ACTIVE_KID=${CURSOR_ACTIVE_KID},API_PORT=8080,SHUTDOWN_GRACE_SECONDS=9,READINESS_DRAIN_SECONDS=0,LOG_FORMAT=json" \
             --startup-probe=httpGet.path=/readyz,httpGet.port=8080,periodSeconds=2,timeoutSeconds=2,failureThreshold=30 \
             --liveness-probe=httpGet.path=/healthz,httpGet.port=8080,periodSeconds=10,timeoutSeconds=2,failureThreshold=3
 
       # Once the service is public: /readyz answers, and the API itself
-      # refuses a caller without the Worker's key (rule 2a).
+      # refuses a caller without the Worker's key (rule 2a). This runs after
+      # the new revision already takes all traffic, so a red run here is an
+      # alert, not a guard: roll back by sending traffic to the previous
+      # revision (rule 7).
       - name: Smoke test
         run: |
           set -euo pipefail
           url="$(gcloud run services describe "$SERVICE" --region="$REGION" --format='value(status.url)')"
-          ready="$(curl -s -o /dev/null -w '%{http_code}' "${url}/readyz")"
+          ready="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
+            --retry 5 --retry-delay 3 --retry-max-time 120 "${url}/readyz")"
           if [ "$ready" = "403" ]; then
             echo "::notice::The service is not public yet (allUsers invoker is a one-time owner step). Skipping the HTTP checks."
             exit 0
           fi
           [ "$ready" = "200" ] || { echo "/readyz answered $ready" >&2; exit 1; }
-          locked="$(curl -s -o /dev/null -w '%{http_code}' "${url}/api/v1/ingredients")"
+          locked="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${url}/api/v1/ingredients")"
           [ "$locked" = "403" ] || { echo "the origin lock let a request through: $locked" >&2; exit 1; }
           echo "ready, and locked to the Worker"
 
