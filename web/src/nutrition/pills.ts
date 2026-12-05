@@ -21,7 +21,7 @@ export function pillsFor({
 }: {
   badges: readonly Badge[];
   tags: readonly string[];
-  chosen?: ReadonlySet<string>;
+  chosen?: ReadonlySet<string> | undefined;
   max?: number;
 }): Pill[] {
   const all = [

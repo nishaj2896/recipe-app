@@ -22,7 +22,7 @@ export function NutritionBadges({
   only?: readonly Badge[];
   tags?: readonly string[];
   /** Pill labels the user's food rules ask for (see `chosenPills`). */
-  chosen?: ReadonlySet<string>;
+  chosen?: ReadonlySet<string> | undefined;
   /** The most badges and tags together. */
   max?: number;
   label?: string;
