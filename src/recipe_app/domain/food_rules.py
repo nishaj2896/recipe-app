@@ -76,6 +76,7 @@ NOT_HALAL_IDS: frozenset[str] = frozenset(
         "beer",
         "brandy",
         "chorizo",
+        "dijon-mustard",  # usually made with white wine
         "gelatin",
         "ham",
         "lard",
@@ -95,6 +96,7 @@ NOT_HALAL_IDS: frozenset[str] = frozenset(
         "teriyaki-sauce",  # soy sauce with mirin, sake or wine
         "vodka",
         "white-wine",
+        "wholegrain-mustard",  # usually made with white wine
     }
 )
 
