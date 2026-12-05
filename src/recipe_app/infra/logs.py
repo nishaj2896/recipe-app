@@ -29,13 +29,16 @@ _SERVER_LOGGER = "uvicorn"
 
 
 class JsonFormatter(logging.Formatter):
-    """time, level, logger, message, request_id, trace_id and span_id, then
-    the record's fields."""
+    """time, level, severity, logger, message, request_id, trace_id and
+    span_id, then the record's fields. `severity` repeats the level under the
+    name Google Cloud Logging reads, so a WARNING or ERROR line is filed as
+    one there (ADR-0024); without it every line is DEFAULT."""
 
     def format(self, record: logging.LogRecord) -> str:
         entry: dict[str, object] = {
             "time": _utc(record.created),
             "level": record.levelname,
+            "severity": record.levelname,
             "logger": record.name,
             "message": record.getMessage(),
         }
