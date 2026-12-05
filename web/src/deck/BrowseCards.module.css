@@ -23,9 +23,11 @@
   display: flex;
   flex-direction: column;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  /* A dealt card turns about a point below it, like a playing card. */
+  transform-origin: 50% 110%;
 }
 
-/* The recipe being left dims as it slides away. */
+/* The recipe waiting underneath is dimmed until it comes up. */
 .dim {
   position: absolute;
   inset: 0;

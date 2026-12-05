@@ -11,7 +11,7 @@ import { type ReactNode, type Ref, useImperativeHandle, useRef, useState } from 
 import { haptic } from "../motion/haptics";
 import { usePrefersReducedMotion } from "../motion/reducedMotion";
 import styles from "./BrowseCards.module.css";
-import { edgeResist } from "./browse";
+import { dealPose, edgeResist } from "./browse";
 import { type Direction, swipeOutcome } from "./swipe";
 
 export interface BrowseCardsHandle {
@@ -36,11 +36,8 @@ interface Props {
 }
 
 const SLIDE = { type: "spring", stiffness: 320, damping: 36, restDelta: 0.001 } as const;
-/** Places sit this share of a card's width apart: a little gap between recipes. */
-const SPACING = 1.04;
-/** The recipe being left shrinks to this as it slides away, and dims. */
-const AWAY_SCALE = 0.94;
-const AWAY_DIM = 0.45;
+/** Above any place number, so lower places draw on top. */
+const STACK_TOP = 100000;
 /** Places drawn either side of the one on screen. */
 const AROUND = 2;
 /** How far a drag against an edge goes before the phone taps once. */
@@ -168,7 +165,7 @@ export function BrowseCards({ ref, index, last, onIndex, onOpen, renderItem }: P
       }}
     >
       {places.map((place) => (
-        <Place key={place} place={place} current={place === index} pos={pos} from={from}>
+        <Place key={place} place={place} current={place === index} pos={pos}>
           {renderItem(place, place === index)}
         </Place>
       ))}
@@ -184,33 +181,44 @@ export function BrowseCards({ ref, index, last, onIndex, onOpen, renderItem }: P
 }
 
 /**
- * One place in the strip, `place - pos` cards from the middle. The one a
- * slide leaves shrinks and dims; the one arriving comes in at full size.
- * Only the one on screen takes taps and is read by screen readers.
+ * One place in the deck, `place - pos` cards from the one on screen, posed
+ * by the "Deal" transition (ADR-0006 rule 11): dealt off to the left once
+ * passed, waiting underneath, smaller and dimmer, while ahead. Lower places
+ * stack on top. Only the one on screen takes taps and is read by screen
+ * readers.
  */
 function Place({
   place,
   current,
   pos,
-  from,
   children,
 }: {
   place: number;
   current: boolean;
   pos: MotionValue<number>;
-  from: MotionValue<number>;
   children: ReactNode;
 }) {
-  const x = useTransform(pos, (p) => `${String((place - p) * SPACING * 100)}%`);
-  const away = useTransform([pos, from], ([p, f]: number[]) =>
-    place === f ? Math.min(Math.abs((p ?? 0) - place), 1) : 0,
+  // Past the first recipe (pos < 0) the card gives a little to the right,
+  // rather than being posed as if it were waiting underneath.
+  const pose = useTransform(pos, (p) => dealPose(place - Math.max(0, p)));
+  const x = useTransform(pos, (p) => {
+    const d = dealPose(place - Math.max(0, p));
+    return `${String((d.x - Math.min(0, p)) * 100)}%`;
+  });
+  const rotate = useTransform(pose, (d) => d.rotate);
+  const scale = useTransform(pose, (d) => d.scale);
+  const dim = useTransform(pose, (d) => d.dim);
+  // A card being dealt lifts off the deck: a deeper shadow.
+  const shadow = useTransform(pose, (d) => (d.x < 0 ? d.lifted : 0));
+  const boxShadow = useTransform(
+    shadow,
+    (k) =>
+      `0 ${String(24 + 16 * k)}px ${String(60 + 20 * k)}px rgba(0, 0, 0, ${String(0.35 + 0.25 * k)})`,
   );
-  const scale = useTransform(away, [0, 1], [1, AWAY_SCALE]);
-  const dim = useTransform(away, [0, 1], [0, AWAY_DIM]);
   return (
     <m.div
       className={styles.place}
-      style={{ x, scale }}
+      style={{ x, rotate, scale, boxShadow, zIndex: STACK_TOP - place }}
       aria-hidden={current ? undefined : true}
       inert={!current}
     >
