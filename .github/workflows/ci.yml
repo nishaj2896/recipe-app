@@ -103,6 +103,24 @@ jobs:
       # read-only root filesystem and no capabilities; SIGTERM exits 0.
       - name: Size, Trivy and the read-only smoke test
         run: scripts/image-check.sh recipe-app-api:local
+  worker:
+    name: api worker
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: deploy/cloudflare/api-worker
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      # ADR-0024 rules 2, 2a, 10: key added and never forwarded from the
+      # client, forwarding headers rewritten, rate limit, fails closed.
+      - name: Tests
+        run: npm test
   web:
     name: web app
     runs-on: ubuntu-latest

@@ -16,6 +16,11 @@ from recipe_app.api.schemas import (
     Nutrition,
     PairCard,
     PlanAhead,
+    PlanAheadStart,
+    PlanAlternative,
+    PlanAlternatives,
+    PlannedPlate,
+    PlateNutrition,
     RecipeCard,
     RecipeDetail,
     RecipeIngredient,
@@ -24,11 +29,14 @@ from recipe_app.api.schemas import (
     StapleCategory,
     StapleKindGroup,
     StaplesResponse,
+    SwapReason,
     Tier,
+    WeekPlan,
 )
 from recipe_app.domain.catalog import Ingredient, IngredientCatalog
 from recipe_app.domain.content import RecipeWithContent
 from recipe_app.domain.matching import AllStaplesMatch, ScoredMatch
+from recipe_app.domain.planner import Alternative, PlannedDay, Week, main_protein
 from recipe_app.domain.recipe import Recipe
 from recipe_app.domain.recipe_search import Found
 from recipe_app.services.catalog import listed_ingredients, staple_groups
@@ -115,6 +123,73 @@ def recipe_summaries(recipes: Sequence[Recipe], photos: PhotoLinks) -> RecipeSum
     return RecipeSummaries(results=[_pair(recipe, photos) for recipe in recipes])
 
 
+def week_plan(week: Week, photos: PhotoLinks) -> WeekPlan:
+    return WeekPlan(
+        days=[_planned_plate(day, photos) for day in week.days],
+        average=PlateNutrition(
+            kcal=round(week.average("kcal")),
+            protein_g=week.average("protein_g"),
+            carbs_g=week.average("carbs_g"),
+            fat_g=week.average("fat_g"),
+            fibre_g=week.average("fibre_g"),
+        ),
+    )
+
+
+def plan_alternatives(
+    found: Sequence[Alternative], photos: PhotoLinks
+) -> PlanAlternatives:
+    return PlanAlternatives(
+        results=[
+            PlanAlternative(
+                plate=_planned_plate(alternative.day, photos),
+                reason=SwapReason(
+                    kind=alternative.reason.kind,
+                    ingredients=_named(
+                        alternative.day, alternative.reason.ingredient_ids
+                    ),
+                ),
+            )
+            for alternative in found
+        ]
+    )
+
+
+def _planned_plate(day: PlannedDay, photos: PhotoLinks) -> PlannedPlate:
+    plate = day.plate
+    wait = day.plan_ahead
+    return PlannedPlate(
+        date=day.date,
+        kind=plate.kind,
+        main=_pair(plate.main, photos),
+        main_protein=main_protein(plate.main),
+        sides=[_pair(side, photos) for side in plate.sides],
+        nutrition=PlateNutrition(
+            kcal=plate.kcal,
+            protein_g=plate.protein_g,
+            carbs_g=plate.carbs_g,
+            fat_g=plate.fat_g,
+            fibre_g=plate.fibre_g,
+        ),
+        total_minutes=plate.total_minutes,
+        short_of_target=day.short_of_target,
+        plan_ahead=None
+        if wait is None
+        else PlanAheadStart(
+            starts_at=wait.starts_at.strftime("%Y-%m-%dT%H:%M"),
+            wait_minutes=wait.wait_minutes,
+            note=wait.note,
+        ),
+        reuses=_named(day, day.reuses),
+    )
+
+
+def _named(day: PlannedDay, ids: Sequence[str]) -> list[IngredientRef]:
+    """Ids the plate's own parts use, with their names, in the order given."""
+    names = {i.id: i.name for part in day.plate.parts for i in part.ingredients}
+    return [IngredientRef(id=i, name=names.get(i, i)) for i in ids]
+
+
 def _pair(recipe: Recipe, photos: PhotoLinks) -> PairCard:
     return PairCard(
         id=recipe.id,
@@ -130,7 +205,9 @@ def _pair(recipe: Recipe, photos: PhotoLinks) -> PairCard:
     )
 
 
-def ingredients_response(catalog: IngredientCatalog) -> IngredientsResponse:
+def ingredients_response(
+    catalog: IngredientCatalog, photos: PhotoLinks
+) -> IngredientsResponse:
     return IngredientsResponse(
         ingredients=[
             CatalogIngredient(
@@ -143,6 +220,7 @@ def ingredients_response(catalog: IngredientCatalog) -> IngredientsResponse:
                 ),
                 diet=item.diet,
                 search_terms=list(item.search_terms),
+                image=photos.ingredient_image(item.id, item.image),
             )
             for item in listed_ingredients(catalog)
         ]

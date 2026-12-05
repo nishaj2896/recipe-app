@@ -1,9 +1,18 @@
+from dataclasses import replace
+from types import MappingProxyType
+
 import pytest
 from httpx import AsyncClient
 
 from recipe_app.api.problems import NOT_READY, PROBLEM_MEDIA_TYPE
 from recipe_app.api.readiness import begin_draining, stop_draining
-from recipe_app.domain.food_rules import LIGHTER_CARBS_BELOW_G, ONION_GARLIC_IDS
+from recipe_app.domain.catalog import IngredientCatalog
+from recipe_app.domain.food_rules import (
+    LIGHTER_CARBS_BELOW_G,
+    NOT_HALAL_IDS,
+    ONION_GARLIC_IDS,
+)
+from recipe_app.domain.image import Image
 from tests.apps import AppFactory, client_for
 
 pytestmark = pytest.mark.anyio
@@ -319,7 +328,33 @@ async def test_ingredient_entry_shape(client: AsyncClient) -> None:
         "category": {"id": "vegetables", "name": potato["category"]["name"]},
         "diet": "vegan",
         "search_terms": potato["search_terms"],
+        "image": potato["image"],
     }
+
+
+async def test_an_ingredient_with_a_photo_lists_its_urls(
+    make_app: AppFactory, real_catalog: IngredientCatalog
+) -> None:
+    photo = Image(version="0123456789ab", sizes=(400, 800), alt="Paneer")
+    paneer = replace(real_catalog.by_id["paneer"], image=photo)
+    catalog = replace(
+        real_catalog, by_id=MappingProxyType({**real_catalog.by_id, "paneer": paneer})
+    )
+
+    async with client_for(make_app(catalog=catalog)) as client:
+        body = (await client.get("/api/v1/ingredients")).json()
+
+    image = next(i for i in body["ingredients"] if i["id"] == "paneer")["image"]
+    folder = "/ingredients/paneer/0123456789ab"
+    assert image["alt"] == "Paneer"
+    assert image["url"].endswith(f"{folder}/800.webp")
+    assert [
+        (s["width"], s["url"].endswith(f"{folder}/{s['width']}.webp"))
+        for s in image["sizes"]
+    ] == [
+        (400, True),
+        (800, True),
+    ]
 
 
 async def test_healthz(client: AsyncClient) -> None:
@@ -449,7 +484,33 @@ async def test_on_off_food_rules_deal_only_recipes_that_keep_them(
     assert iron.json()["results"]
 
 
-@pytest.mark.parametrize("flag", ["no_onion_garlic", "lighter_carbs", "iron_rich"])
+async def test_halal_deals_no_pork_gelatin_or_alcohol(client: AsyncClient) -> None:
+    """ADR-0012 rule 16."""
+    pantry = ["pork", "bacon", "sausages", "white-wine", "mirin", "rice", "chicken"]
+
+    off = await client.post(SEARCH, json={"ingredient_ids": pantry, "limit": 20})
+    on = await client.post(
+        SEARCH, json={"ingredient_ids": pantry, "limit": 20, "halal": True}
+    )
+
+    def ids(card: dict[str, list[dict[str, str]]]) -> set[str]:
+        listed = (
+            card["matched_ingredients"]
+            + card["missing_ingredients"]
+            + card["assumed_staples"]
+        )
+        return {item["id"] for item in listed}
+
+    assert {off.status_code, on.status_code} == {200}
+    assert any(ids(card) & NOT_HALAL_IDS for card in off.json()["results"])
+    assert on.json()["results"]
+    for card in on.json()["results"]:
+        assert not ids(card) & NOT_HALAL_IDS
+
+
+@pytest.mark.parametrize(
+    "flag", ["no_onion_garlic", "lighter_carbs", "iron_rich", "halal"]
+)
 async def test_on_off_food_rules_are_strict_booleans(
     client: AsyncClient, flag: str
 ) -> None:

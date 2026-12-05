@@ -1081,3 +1081,26 @@ steps = [
   "Add the asafoetida, coriander leaves and salt and stir well.",
   "Taste and adjust the salt. Serve chilled, straining it if you like.",
 ]
+
+[[recipe]]
+id = "01a245a1-6dd8-70cf-a294-50bb5a83afc7"
+name = "Steamed Rice"
+serves = 4
+prep_minutes = 5
+cook_minutes = 20
+cuisine = "south-indian"
+courses = ["rice-breads"]
+moods = ["light", "comforting"]
+also_known_as = ["plain rice", "boiled rice", "bhaat", "choru", "annam"]
+pairs_with = ["01a15175-3c0c-7410-9068-956c67818f62", "01a18b6c-22fb-7037-a86e-1fd6c219f189", "01a18b6c-2318-7ce3-bf93-e93158d24747", "01a18b6e-6490-7cba-afad-65572d8f90dc"]  # Sambar, Machher Jhol, Moong Dal (Bengali), Dalma (Odisha)
+ingredients = [
+  { id = "rice", amount = 300, unit = "g" },
+  { id = "water", amount = 750, unit = "ml" },
+]
+steps = [
+  "Rinse the rice in 3 changes of water, rubbing the grains gently, until the water runs almost clear. Drain well.",
+  "Put the rice and the water in a heavy pot and bring to a boil over high heat, uncovered.",
+  "Turn the heat to the lowest setting, cover tightly and cook for 15 minutes without lifting the lid.",
+  "Taste a grain: it should be soft right through, with no chalky centre, and the water should be fully absorbed. If not, cover and cook 3 minutes more.",
+  "Turn off the heat and leave it covered for 5 minutes. Fluff gently with a fork and serve hot.",
+]

@@ -9,6 +9,7 @@ from enum import StrEnum
 from types import MappingProxyType
 from typing import assert_never
 
+from recipe_app.domain.image import Image, parse_image
 from recipe_app.domain.normalization import normalize
 from recipe_app.domain.tags import Allergen
 
@@ -29,6 +30,7 @@ INGREDIENT_FIELDS = frozenset(
         "retired",
         "allergens",
         "jain",
+        "image",
     }
 )
 
@@ -92,6 +94,8 @@ class Ingredient:
     allergens: tuple[Allergen, ...] = ()
     # False only for plant ingredients a Jain kitchen leaves out (ADR-0012 rule 2).
     jain: bool = True
+    # Its photo on the photo host, if it has one (ADR-0021 rule 13).
+    image: Image | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -221,6 +225,9 @@ def _parse_ingredients(
         retired = _retired(row, where, problems)
         allergens = _allergens(row, where, problems)
         jain = _jain(row, diet, where, problems)
+        image_problems: list[str] = []
+        image = parse_image(row.get("image"), image_problems)
+        problems.extend(f"{where}: {problem}" for problem in image_problems)
 
         kind = None
         if "kind" in row:
@@ -255,6 +262,7 @@ def _parse_ingredients(
                     retired=retired,
                     allergens=allergens,
                     jain=jain,
+                    image=image,
                 )
             )
     return ingredients

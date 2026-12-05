@@ -19,7 +19,8 @@ from recipe_app.domain.content import RecipeWithContent
 from recipe_app.domain.cursor import Position
 from recipe_app.domain.deck import Deck, position_after
 from recipe_app.domain.matching import AllStaplesMatch, ScoredMatch, resolve_pantry
-from recipe_app.domain.ranking import SearchFilters, rank
+from recipe_app.domain.planner import PLAN_COURSES
+from recipe_app.domain.ranking import SearchFilters, passes_filters, rank
 from recipe_app.domain.recipe_search import QueryResolver, find
 from recipe_app.domain.tags import Allergen, Course, Mood, Weather
 from recipe_app.infra.data import load_catalog, load_recipe_book
@@ -281,3 +282,37 @@ def test_find_past_the_last_match_still_counts_them(
 
     assert found.recipes == ()
     assert found.total == total > 0
+
+
+@pytest.mark.parametrize(
+    "filters",
+    [
+        SearchFilters(),
+        SearchFilters(
+            diet=Diet.VEGETARIAN, avoid_allergens=frozenset({Allergen.DAIRY})
+        ),
+        SearchFilters(
+            diet=Diet.VEGAN,
+            jain=True,
+            no_onion_garlic=True,
+            hidden_recipe_ids=frozenset({SEED[0].id, SEED[1].id}),
+            avoid_ingredient_ids=frozenset({"potato"}),
+        ),
+    ],
+)
+def test_plan_candidates_are_the_planner_courses_that_pass_the_filters(
+    repository: RecipeRepository, filters: SearchFilters
+) -> None:
+    """ADR-0023 rule 5: the same recipes as the domain, in id order."""
+    expected = tuple(
+        sorted(
+            (
+                r
+                for r in SEED
+                if PLAN_COURSES & set(r.tags.courses) and passes_filters(r, filters)
+            ),
+            key=lambda r: str(r.id),
+        )
+    )
+    assert expected
+    assert asyncio.run(repository.plan_candidates(filters)) == expected

@@ -70,6 +70,7 @@ def make_app(
         now: int = NOW,
         docs: bool = False,
         guards: Guards = DEFAULT_GUARDS,
+        origin_keys: tuple[bytes, ...] = (),
     ) -> FastAPI:
         service = RecipeService(
             catalog=catalog,
@@ -77,7 +78,13 @@ def make_app(
             keys=keys,
             clock=lambda: now,
         )
-        return create_app(catalog=catalog, service=service, docs=docs, guards=guards)
+        return create_app(
+            catalog=catalog,
+            service=service,
+            docs=docs,
+            guards=guards,
+            origin_keys=origin_keys,
+        )
 
     return make
 

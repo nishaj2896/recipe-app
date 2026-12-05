@@ -34,6 +34,9 @@ class DownRepository:
     async def find(self, *_: object) -> Found:
         raise StoreUnavailableError("pool timeout")
 
+    async def plan_candidates(self, *_: object) -> tuple[Recipe, ...]:
+        raise StoreUnavailableError("pool timeout")
+
 
 REQUESTS = [
     ("POST", "/api/v1/recipes/search", {"ingredient_ids": ["potato"]}),

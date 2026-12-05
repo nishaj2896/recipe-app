@@ -14,6 +14,7 @@ from recipe_app.domain.catalog import (
     IngredientCatalog,
     IngredientClass,
 )
+from recipe_app.domain.image import Image
 from recipe_app.domain.normalization import normalize
 from recipe_app.domain.nutrition_facts import NutritionFacts
 from recipe_app.domain.tags import (
@@ -76,16 +77,6 @@ class RecipeTags:
 
 
 NO_TAGS = RecipeTags()
-
-
-@dataclass(frozen=True, slots=True)
-class Image:
-    """A recipe's photo (ADR-0021 rules 2 and 4): the version fixed when it was
-    first published, the square widths it exists in, and its alt text."""
-
-    version: str
-    sizes: tuple[int, ...]
-    alt: str
 
 
 # A plan-ahead wait that ferments a batter or sprouts pulses, which a Jain

@@ -9,7 +9,12 @@ export type FullSearchRequest = components["schemas"]["SearchRequest"];
  * defaults.
  */
 type OnOffRule =
-  "high_protein" | "high_fibre" | "no_onion_garlic" | "lighter_carbs" | "iron_rich";
+  | "high_protein"
+  | "high_fibre"
+  | "no_onion_garlic"
+  | "lighter_carbs"
+  | "iron_rich"
+  | "halal";
 export type SearchRequest = Omit<FullSearchRequest, OnOffRule> &
   Partial<Pick<FullSearchRequest, OnOffRule>>;
 

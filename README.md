@@ -124,6 +124,8 @@ Then open <http://127.0.0.1:8000/docs> and try `POST /api/v1/recipes/search` wit
 | `KEEP_ALIVE_TIMEOUT_SECONDS` | Idle keep-alive connections close after this; keep it above the load balancer's idle timeout (whole seconds, default 75) |
 | `API_HOST`, `API_PORT` | Where `recipe-app serve` listens (defaults `127.0.0.1`, `8000`; the image sets `0.0.0.0`) |
 | `RECIPE_APP_MEDIA_URL` | Origin the dish photos are served from, such as `https://images.stovekin.app`: https, no path or trailing slash (`http://localhost` allowed for a local stand-in). Photo URLs become `<origin>/dishes/<recipe id>/<version>/<width>.webp`. Unset (default): `https://images.stovekin.app`, for local development too; tests use a local stand-in (ADR-0021 rules 5 and 11) |
+| `RECIPE_APP_ENVIRONMENT` | Unset (default) for local development, or exactly `production`. Any other value refuses to start, so a typo can't turn the origin lock off. In production, `ORIGIN_AUTH_KEYS` is required (ADR-0024 rule 2a) |
+| `ORIGIN_AUTH_KEYS` | The origin lock's keys: one, or two while one is rotated out, comma-separated, each at least 32 characters of `A-Z a-z 0-9 _ -`. When set, every request except `/healthz` and `/readyz` needs `X-Origin-Auth` to match one, or it gets 403. Only the Cloudflare Worker holds a key. Unset (default): the lock is off, which is allowed only outside production (ADR-0024 rule 2a) |
 | `RECIPE_APP_DATA_DIR` | Folder with `ingredients.v1.toml` and the `recipes/` folder of `*.toml` files (default `./data`); only `recipe-app db sync` reads it |
 
 The app refuses to start if a key is missing or too short, if `API_DOCS` is anything but `true` or `false`, if `DATABASE_URL` is missing, or if the database has never been synced. A bad setting stops it with one message that names every variable at fault, never their values. Its first log line lists the settings it started with, the password and keys hidden (ADR-0013 rule 8). It loads the catalog once at startup, so after a sync, restart the app to pick up the new catalog. In production the keys come from the secret store, never from the repo or the logs.
@@ -243,6 +245,8 @@ Decisions that would be expensive to reverse are recorded as ADRs in [`docs/adr/
 - [ADR-0019](docs/adr/0019-saved-recipes-in-one-request.md): saved recipes in one request (`GET /api/v1/recipes/cards`) for the cookbook
 - [ADR-0020](docs/adr/0020-recipe-nutrition-per-serving.md): recipe nutrition per serving, computed from the main ingredients
 - [ADR-0021](docs/adr/0021-dish-photos-on-cloudflare-r2.md): dish photos move to Cloudflare R2 behind `images.stovekin.app`, in 400, 800 and 1200 px sizes with names that never change
+- [ADR-0022](docs/adr/0022-backup-and-disaster-recovery.md): dish photos, originals and recorded voice are copied every night to a locked Backblaze B2 bucket in a separate account; copy never sync, read-only R2 key, monthly Git bundles
+- [ADR-0024](docs/adr/0024-api-hosting-cloud-run-and-neon.md): the API runs on Cloud Run with a Neon Postgres database, both in Singapore, behind `api.stovekin.app` (a Cloudflare Worker); keyless deploys from `main`, a read-only database role for the API
 
 To change one of these decisions, add a new ADR that supersedes it rather than rewriting the old one.
 

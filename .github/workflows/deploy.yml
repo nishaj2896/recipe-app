@@ -1,0 +1,163 @@
+name: Deploy API
+# ADR-0024: build on main, pass the image gate, then, after a person approves
+# the `production` environment, push by digest, run migrate and sync as Cloud
+# Run jobs, and roll out the service. Google Cloud is reached with Workload
+# Identity Federation: no key exists anywhere (rule 4). No third-party action
+# touches the credentials: the token exchange uses the gcloud CLI that the
+# runner image ships.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "migrations/**"
+      - "data/**"
+      - "Dockerfile"
+      - "pyproject.toml"
+      - "uv.lock"
+      - "alembic.ini"
+      - ".dockerignore"
+      - "scripts/image-build.sh"
+      - "scripts/image-check.sh"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+# One deploy at a time, and never cancel one halfway through.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+env:
+  PROJECT_ID: stovekin-prod-516811
+  PROJECT_NUMBER: "907144752968"
+  REGION: asia-southeast1
+  IMAGE: asia-southeast1-docker.pkg.dev/stovekin-prod-516811/recipe-app/api
+  SERVICE: recipe-api
+  DEPLOY_SA: recipe-api-deploy@stovekin-prod-516811.iam.gserviceaccount.com
+  RUN_SA: recipe-api-run@stovekin-prod-516811.iam.gserviceaccount.com
+  JOBS_SA: recipe-api-jobs@stovekin-prod-516811.iam.gserviceaccount.com
+  # Secret versions are pinned (rule 6): a rotation is a reviewed change here.
+  OWNER_DATABASE_URL_VERSION: "1"
+  API_DATABASE_URL_VERSION: "1"
+  CURSOR_SIGNING_KEYS_VERSION: "1"
+  CURSOR_ACTIVE_KID: k1
+  ORIGIN_AUTH_KEYS_VERSION: "1"
+jobs:
+  deploy:
+    name: build, check, deploy
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Waits for a required reviewer; the identity pool trusts only this
+    # environment on main (rule 4).
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the API image
+        run: scripts/image-build.sh recipe-app-api:local
+      - name: Size, Trivy and the read-only smoke test
+        run: scripts/image-check.sh recipe-app-api:local
+
+      # Signed in only after the image has passed: the short-lived token is
+      # never exposed to the build.
+      - name: Sign in to Google Cloud without a key
+        run: |
+          set -euo pipefail
+          provider="projects/${PROJECT_NUMBER}/locations/global/workloadIdentityPools/github/providers/recipe-app"
+          token_file="${RUNNER_TEMP}/github-oidc.jwt"
+          umask 077
+          audience="$(jq -rn --arg a "//iam.googleapis.com/${provider}" '$a|@uri')"
+          curl -fsS --max-time 30 -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${audience}" \
+            | jq -er .value > "$token_file"
+          gcloud iam workload-identity-pools create-cred-config "$provider" \
+            --service-account="$DEPLOY_SA" \
+            --credential-source-file="$token_file" \
+            --output-file="${RUNNER_TEMP}/gcloud-credentials.json"
+          gcloud auth login --cred-file="${RUNNER_TEMP}/gcloud-credentials.json" --quiet
+          gcloud config set project "$PROJECT_ID" --quiet
+          gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+
+      - name: Push, and resolve the digest
+        id: image
+        run: |
+          set -euo pipefail
+          docker tag recipe-app-api:local "${IMAGE}:${GITHUB_SHA}"
+          docker push "${IMAGE}:${GITHUB_SHA}"
+          digest="$(gcloud artifacts docker images describe "${IMAGE}:${GITHUB_SHA}" \
+            --format='value(image_summary.digest)')"
+          [[ "$digest" == sha256:* ]] || { echo "no digest for the pushed image" >&2; exit 1; }
+          echo "ref=${IMAGE}@${digest}" >> "$GITHUB_OUTPUT"
+
+      # Migrations stay backward compatible with the revision still serving
+      # (rule 7), so they run first, while it serves.
+      - name: Migrate
+        env:
+          REF: ${{ steps.image.outputs.ref }}
+        run: |
+          gcloud run jobs deploy recipe-api-migrate --quiet \
+            --image="$REF" --region="$REGION" --service-account="$JOBS_SA" \
+            --args=db,migrate \
+            --set-secrets="DATABASE_URL=owner-database-url:${OWNER_DATABASE_URL_VERSION}" \
+            --set-env-vars=LOG_FORMAT=json \
+            --cpu=1 --memory=512Mi --max-retries=0 --task-timeout=300s \
+            --execute-now --wait
+
+      - name: Sync the recipes
+        env:
+          REF: ${{ steps.image.outputs.ref }}
+        run: |
+          gcloud run jobs deploy recipe-api-sync --quiet \
+            --image="$REF" --region="$REGION" --service-account="$JOBS_SA" \
+            --args=db,sync \
+            --set-secrets="DATABASE_URL=owner-database-url:${OWNER_DATABASE_URL_VERSION}" \
+            --set-env-vars=LOG_FORMAT=json \
+            --cpu=1 --memory=512Mi --max-retries=0 --task-timeout=600s \
+            --execute-now --wait
+
+      # Rule 8. The new revision takes traffic only after /readyz passes.
+      # Invoker access (allUsers) is set once by the project owner and is
+      # left untouched here: the deploy account cannot change IAM.
+      - name: Roll out the service
+        env:
+          REF: ${{ steps.image.outputs.ref }}
+        run: |
+          gcloud run deploy "$SERVICE" --quiet \
+            --image="$REF" --region="$REGION" --service-account="$RUN_SA" \
+            --port=8080 --cpu=1 --memory=512Mi --concurrency=64 --timeout=10 \
+            --min-instances=0 --max-instances=3 --cpu-boost \
+            --set-secrets="DATABASE_URL=api-database-url:${API_DATABASE_URL_VERSION},CURSOR_SIGNING_KEYS=cursor-signing-keys:${CURSOR_SIGNING_KEYS_VERSION},ORIGIN_AUTH_KEYS=origin-auth-keys:${ORIGIN_AUTH_KEYS_VERSION}" \
+            --set-env-vars="RECIPE_APP_ENVIRONMENT=production,CURSOR_ACTIVE_KID=${CURSOR_ACTIVE_KID},API_PORT=8080,SHUTDOWN_GRACE_SECONDS=9,READINESS_DRAIN_SECONDS=0,LOG_FORMAT=json,DATABASE_CONNECT_TIMEOUT_SECONDS=6" \
+            --startup-probe=httpGet.path=/readyz,httpGet.port=8080,periodSeconds=2,timeoutSeconds=2,failureThreshold=30 \
+            --liveness-probe=httpGet.path=/healthz,httpGet.port=8080,periodSeconds=10,timeoutSeconds=2,failureThreshold=3
+
+      # Once the service is public: /readyz answers, and the API itself
+      # refuses a caller without the Worker's key (rule 2a). This runs after
+      # the new revision already takes all traffic, so a red run here is an
+      # alert, not a guard: roll back by sending traffic to the previous
+      # revision (rule 7).
+      - name: Smoke test
+        run: |
+          set -euo pipefail
+          url="$(gcloud run services describe "$SERVICE" --region="$REGION" --format='value(status.url)')"
+          ready="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
+            --retry 5 --retry-delay 3 --retry-max-time 120 "${url}/readyz")"
+          if [ "$ready" = "403" ]; then
+            echo "::notice::The service is not public yet (allUsers invoker is a one-time owner step). Skipping the HTTP checks."
+            exit 0
+          fi
+          [ "$ready" = "200" ] || { echo "/readyz answered $ready" >&2; exit 1; }
+          locked="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${url}/api/v1/ingredients")"
+          [ "$locked" = "403" ] || { echo "the origin lock let a request through: $locked" >&2; exit 1; }
+          echo "ready, and locked to the Worker"
+
+      - name: Sign out
+        if: always()
+        run: |
+          gcloud auth revoke --all --quiet 2>/dev/null || true
+          rm -f "${RUNNER_TEMP}/github-oidc.jwt" "${RUNNER_TEMP}/gcloud-credentials.json"

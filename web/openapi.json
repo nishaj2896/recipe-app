@@ -90,6 +90,17 @@
             "title": "Id",
             "type": "string"
           },
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RecipeImage"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Its photo, for the pantry's shelf tiles (ADR-0021 rule 13)."
+          },
           "kind": {
             "anyOf": [
               {
@@ -300,6 +311,11 @@
         "title": "FoundRecipes",
         "type": "object"
       },
+      "Goal": {
+        "enum": ["high_protein", "lighter_meals", "balanced_carbs", "none"],
+        "title": "Goal",
+        "type": "string"
+      },
       "Health": {
         "properties": {
           "status": {
@@ -363,6 +379,42 @@
         "required": ["ingredients"],
         "title": "IngredientsResponse",
         "type": "object"
+      },
+      "KeepPlate": {
+        "additionalProperties": false,
+        "description": "A plate the person chose or swapped in.",
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "main_id": {
+            "format": "uuid",
+            "title": "Main Id",
+            "type": "string"
+          },
+          "side_ids": {
+            "default": [],
+            "description": "The carb and the fresh side, if any.",
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 2,
+            "title": "Side Ids",
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": ["date", "main_id"],
+        "title": "KeepPlate",
+        "type": "object"
+      },
+      "MainProtein": {
+        "enum": ["fish", "chicken", "meat", "egg", "paneer", "tofu_soya", "dal", "other"],
+        "title": "MainProtein",
+        "type": "string"
       },
       "Mood": {
         "description": "A flavour the dish is known for, not one that is merely present.",
@@ -530,6 +582,551 @@
         "title": "PlanAhead",
         "type": "object"
       },
+      "PlanAheadStart": {
+        "description": "When to start a wait, for a day-before reminder (ADR-0023 rule 11).",
+        "properties": {
+          "note": {
+            "description": "Finishes \"Plan ahead: \", as in ADR-0009.",
+            "title": "Note",
+            "type": "string"
+          },
+          "starts_at": {
+            "description": "Local date and time with no zone, YYYY-MM-DDTHH:MM; the device schedules it in its own time zone.",
+            "title": "Starts At",
+            "type": "string"
+          },
+          "wait_minutes": {
+            "title": "Wait Minutes",
+            "type": "integer"
+          }
+        },
+        "required": ["starts_at", "wait_minutes", "note"],
+        "title": "PlanAheadStart",
+        "type": "object"
+      },
+      "PlanAlternative": {
+        "properties": {
+          "plate": {
+            "$ref": "#/components/schemas/PlannedPlate"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/SwapReason"
+          }
+        },
+        "required": ["plate", "reason"],
+        "title": "PlanAlternative",
+        "type": "object"
+      },
+      "PlanAlternatives": {
+        "properties": {
+          "results": {
+            "description": "Best first, at most 3.",
+            "items": {
+              "$ref": "#/components/schemas/PlanAlternative"
+            },
+            "title": "Results",
+            "type": "array"
+          }
+        },
+        "required": ["results"],
+        "title": "PlanAlternatives",
+        "type": "object"
+      },
+      "PlanAlternativesRequest": {
+        "additionalProperties": false,
+        "description": "Three swaps for one day (ADR-0023 rule 2).",
+        "properties": {
+          "avoid_allergens": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Allergen"
+            },
+            "maxItems": 14,
+            "title": "Avoid Allergens",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "avoid_ingredient_ids": {
+            "default": [],
+            "items": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Avoid Ingredient Ids",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "cuisines": {
+            "default": [],
+            "description": "Mains only from these; empty for \"Surprise me\".",
+            "items": {
+              "$ref": "#/components/schemas/Cuisine"
+            },
+            "maxItems": 21,
+            "title": "Cuisines",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "date": {
+            "description": "The day to swap; one of `days`.",
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "days": {
+            "description": "The days to plan, as dates in the person's own calendar.",
+            "items": {
+              "format": "date",
+              "type": "string"
+            },
+            "maxItems": 7,
+            "minItems": 1,
+            "title": "Days",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "diet": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Diet"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dinner_time": {
+            "default": "19:00",
+            "description": "Local wall-clock time, HH:MM.",
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+            "title": "Dinner Time",
+            "type": "string"
+          },
+          "excluded_staples": {
+            "default": [],
+            "items": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "title": "Excluded Staples",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "goal": {
+            "$ref": "#/components/schemas/Goal",
+            "default": "none"
+          },
+          "halal": {
+            "default": false,
+            "title": "Halal",
+            "type": "boolean"
+          },
+          "hidden_recipe_ids": {
+            "default": [],
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 200,
+            "title": "Hidden Recipe Ids",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "ingredient_ids": {
+            "default": [],
+            "items": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Ingredient Ids",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "jain": {
+            "default": false,
+            "description": "Only Jain recipes; needs `diet` vegetarian or vegan.",
+            "title": "Jain",
+            "type": "boolean"
+          },
+          "keep": {
+            "default": [],
+            "description": "Plates to keep as they are and plan the rest around.",
+            "items": {
+              "$ref": "#/components/schemas/KeepPlate"
+            },
+            "maxItems": 7,
+            "title": "Keep",
+            "type": "array"
+          },
+          "min_plate_protein_g": {
+            "anyOf": [
+              {
+                "enum": [20, 25, 30, 35],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Protein a plate should reach, in g; null for any.",
+            "title": "Min Plate Protein G"
+          },
+          "no_onion_garlic": {
+            "default": false,
+            "title": "No Onion Garlic",
+            "type": "boolean"
+          },
+          "part": {
+            "$ref": "#/components/schemas/SwapPart",
+            "description": "Swap the whole plate, the main or the side."
+          },
+          "saved_recipe_ids": {
+            "default": [],
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 500,
+            "title": "Saved Recipe Ids",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "seed": {
+            "default": 0,
+            "description": "Same body and seed, same week. \"Shuffle\" sends another.",
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "use_up_ingredient_ids": {
+            "default": [],
+            "description": "Starred pantry items; plates that use them rank higher.",
+            "items": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Use Up Ingredient Ids",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "week": {
+            "default": [],
+            "description": "The week as it stands; the day to swap may be left out.",
+            "items": {
+              "$ref": "#/components/schemas/KeepPlate"
+            },
+            "maxItems": 7,
+            "title": "Week",
+            "type": "array"
+          }
+        },
+        "required": ["days", "date", "part"],
+        "title": "PlanAlternativesRequest",
+        "type": "object"
+      },
+      "PlanWeekRequest": {
+        "additionalProperties": false,
+        "description": "A week of dinners (ADR-0023 rule 1). Nothing in it is stored.",
+        "properties": {
+          "avoid_allergens": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Allergen"
+            },
+            "maxItems": 14,
+            "title": "Avoid Allergens",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "avoid_ingredient_ids": {
+            "default": [],
+            "items": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Avoid Ingredient Ids",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "cuisines": {
+            "default": [],
+            "description": "Mains only from these; empty for \"Surprise me\".",
+            "items": {
+              "$ref": "#/components/schemas/Cuisine"
+            },
+            "maxItems": 21,
+            "title": "Cuisines",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "days": {
+            "description": "The days to plan, as dates in the person's own calendar.",
+            "items": {
+              "format": "date",
+              "type": "string"
+            },
+            "maxItems": 7,
+            "minItems": 1,
+            "title": "Days",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "diet": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Diet"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dinner_time": {
+            "default": "19:00",
+            "description": "Local wall-clock time, HH:MM.",
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+            "title": "Dinner Time",
+            "type": "string"
+          },
+          "excluded_staples": {
+            "default": [],
+            "items": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "title": "Excluded Staples",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "goal": {
+            "$ref": "#/components/schemas/Goal",
+            "default": "none"
+          },
+          "halal": {
+            "default": false,
+            "title": "Halal",
+            "type": "boolean"
+          },
+          "hidden_recipe_ids": {
+            "default": [],
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 200,
+            "title": "Hidden Recipe Ids",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "ingredient_ids": {
+            "default": [],
+            "items": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Ingredient Ids",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "jain": {
+            "default": false,
+            "description": "Only Jain recipes; needs `diet` vegetarian or vegan.",
+            "title": "Jain",
+            "type": "boolean"
+          },
+          "keep": {
+            "default": [],
+            "description": "Plates to keep as they are and plan the rest around.",
+            "items": {
+              "$ref": "#/components/schemas/KeepPlate"
+            },
+            "maxItems": 7,
+            "title": "Keep",
+            "type": "array"
+          },
+          "min_plate_protein_g": {
+            "anyOf": [
+              {
+                "enum": [20, 25, 30, 35],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Protein a plate should reach, in g; null for any.",
+            "title": "Min Plate Protein G"
+          },
+          "no_onion_garlic": {
+            "default": false,
+            "title": "No Onion Garlic",
+            "type": "boolean"
+          },
+          "saved_recipe_ids": {
+            "default": [],
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 500,
+            "title": "Saved Recipe Ids",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "seed": {
+            "default": 0,
+            "description": "Same body and seed, same week. \"Shuffle\" sends another.",
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "use_up_ingredient_ids": {
+            "default": [],
+            "description": "Starred pantry items; plates that use them rank higher.",
+            "items": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Use Up Ingredient Ids",
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": ["days"],
+        "title": "PlanWeekRequest",
+        "type": "object"
+      },
+      "PlannedPlate": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/PlateKind",
+            "description": "`complete` when the main is a whole dinner with no carb."
+          },
+          "main": {
+            "$ref": "#/components/schemas/PairCard"
+          },
+          "main_protein": {
+            "$ref": "#/components/schemas/MainProtein"
+          },
+          "nutrition": {
+            "$ref": "#/components/schemas/PlateNutrition"
+          },
+          "plan_ahead": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanAheadStart"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reuses": {
+            "description": "Fresh ingredients an earlier day of the week also uses.",
+            "items": {
+              "$ref": "#/components/schemas/IngredientRef"
+            },
+            "title": "Reuses",
+            "type": "array"
+          },
+          "short_of_target": {
+            "description": "No plate that fits the food rules reached `min_plate_protein_g`; this is the closest.",
+            "title": "Short Of Target",
+            "type": "boolean"
+          },
+          "sides": {
+            "description": "The carb first, then a fresh side.",
+            "items": {
+              "$ref": "#/components/schemas/PairCard"
+            },
+            "title": "Sides",
+            "type": "array"
+          },
+          "total_minutes": {
+            "description": "The longest part's total time.",
+            "title": "Total Minutes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "date",
+          "kind",
+          "main",
+          "main_protein",
+          "sides",
+          "nutrition",
+          "total_minutes",
+          "short_of_target",
+          "plan_ahead",
+          "reuses"
+        ],
+        "title": "PlannedPlate",
+        "type": "object"
+      },
+      "PlateKind": {
+        "enum": ["with_carb", "complete"],
+        "title": "PlateKind",
+        "type": "string"
+      },
+      "PlateNutrition": {
+        "description": "One serving of each part added up: an estimate (ADR-0023 rule 4).",
+        "properties": {
+          "carbs_g": {
+            "title": "Carbs G",
+            "type": "number"
+          },
+          "fat_g": {
+            "title": "Fat G",
+            "type": "number"
+          },
+          "fibre_g": {
+            "title": "Fibre G",
+            "type": "number"
+          },
+          "kcal": {
+            "title": "Kcal",
+            "type": "integer"
+          },
+          "protein_g": {
+            "title": "Protein G",
+            "type": "number"
+          }
+        },
+        "required": ["kcal", "protein_g", "carbs_g", "fat_g", "fibre_g"],
+        "title": "PlateNutrition",
+        "type": "object"
+      },
       "Problem": {
         "description": "RFC 9457 problem details; every error response uses this body.",
         "properties": {
@@ -599,6 +1196,11 @@
         "required": ["status"],
         "title": "Ready",
         "type": "object"
+      },
+      "ReasonKind": {
+        "enum": ["reuses", "in_kitchen", "buy"],
+        "title": "ReasonKind",
+        "type": "string"
       },
       "RecipeCard": {
         "properties": {
@@ -1082,6 +1684,12 @@
             "type": "array",
             "uniqueItems": true
           },
+          "halal": {
+            "default": false,
+            "description": "Leaves out recipes with pork, lard, gelatin or alcohol (ADR-0012 rule 16). It can't vouch for how meat was slaughtered.",
+            "title": "Halal",
+            "type": "boolean"
+          },
           "hidden_recipe_ids": {
             "default": [],
             "items": {
@@ -1290,6 +1898,29 @@
         "title": "StaplesResponse",
         "type": "object"
       },
+      "SwapPart": {
+        "enum": ["plate", "main", "side"],
+        "title": "SwapPart",
+        "type": "string"
+      },
+      "SwapReason": {
+        "properties": {
+          "ingredients": {
+            "items": {
+              "$ref": "#/components/schemas/IngredientRef"
+            },
+            "title": "Ingredients",
+            "type": "array"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ReasonKind",
+            "description": "`reuses` something already bought for the week, everything is `in_kitchen`, or `buy` these few things."
+          }
+        },
+        "required": ["kind", "ingredients"],
+        "title": "SwapReason",
+        "type": "object"
+      },
       "Tier": {
         "enum": ["scored", "all_staples"],
         "title": "Tier",
@@ -1335,6 +1966,24 @@
         ],
         "title": "Weather",
         "type": "string"
+      },
+      "WeekPlan": {
+        "properties": {
+          "average": {
+            "$ref": "#/components/schemas/PlateNutrition"
+          },
+          "days": {
+            "description": "In date order. A day no plate fits is left out.",
+            "items": {
+              "$ref": "#/components/schemas/PlannedPlate"
+            },
+            "title": "Days",
+            "type": "array"
+          }
+        },
+        "required": ["days", "average"],
+        "title": "WeekPlan",
+        "type": "object"
       }
     }
   },
@@ -1387,6 +2036,146 @@
         },
         "summary": "List Ingredients",
         "tags": ["catalog"]
+      }
+    },
+    "/api/v1/plans/alternatives": {
+      "post": {
+        "description": "Up to three swaps for one day, each with its reason (ADR-0023 rule 2).",
+        "operationId": "plan_alternatives_api_v1_plans_alternatives_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanAlternativesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanAlternatives"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Plan Alternatives",
+        "tags": ["plans"]
+      }
+    },
+    "/api/v1/plans/week": {
+      "post": {
+        "description": "A week of dinner plates (ADR-0023). Send another `seed` to shuffle.",
+        "operationId": "plan_week_api_v1_plans_week_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanWeekRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeekPlan"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Plan Week",
+        "tags": ["plans"]
       }
     },
     "/api/v1/recipes": {

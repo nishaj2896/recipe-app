@@ -246,3 +246,29 @@ def test_diet_allows(requested: Diet, recipe_diet: Diet, expected: bool) -> None
 def test_rejects(raw: bytes, message: str) -> None:
     with pytest.raises(CatalogError, match=re.escape(message)):
         parse_catalog(raw)
+
+
+def test_an_ingredient_may_have_a_photo() -> None:
+    row = (
+        ingredient()
+        + 'image = { version = "0123456789ab", sizes = [400, 800], alt = "Potatoes" }\n'
+    )
+
+    image = parse_catalog(catalog(category(), row)).by_id["potato"].image
+
+    assert image is not None
+    assert (image.version, image.sizes, image.alt) == (
+        "0123456789ab",
+        (400, 800),
+        "Potatoes",
+    )
+
+
+def test_a_bad_ingredient_photo_names_the_ingredient() -> None:
+    row = ingredient() + 'image = { version = "nope", sizes = [400], alt = "" }\n'
+
+    with pytest.raises(CatalogError) as caught:
+        parse_catalog(catalog(category(), row))
+
+    assert "potato" in str(caught.value)
+    assert "image version" in str(caught.value)

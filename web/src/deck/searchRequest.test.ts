@@ -76,6 +76,7 @@ test("the on/off food rules are sent only when on", () => {
     "no_onion_garlic",
     "lighter_carbs",
     "iron_rich",
+    "halal",
   ])
     expect(off).not.toHaveProperty(key);
 

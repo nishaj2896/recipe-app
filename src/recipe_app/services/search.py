@@ -27,6 +27,7 @@ from recipe_app.domain.recipe import Recipe
 from recipe_app.domain.recipe_search import Found, QueryResolver
 from recipe_app.domain.scoring import SCORING_VERSION
 from recipe_app.domain.tags import Allergen, Course, Mood, Weather
+from recipe_app.services.plans import PlanService
 from recipe_app.services.ports import RecipeRepository
 
 
@@ -51,6 +52,7 @@ class SearchQuery:
     high_protein: bool = False
     high_fibre: bool = False
     no_onion_garlic: bool = False
+    halal: bool = False
     lighter_carbs: bool = False
     iron_rich: bool = False
 
@@ -83,6 +85,7 @@ class RecipeService:
         self._keys = keys
         self._clock = clock
         self._resolver = QueryResolver(catalog)
+        self.plans = PlanService(catalog=catalog, repository=repository)
 
     async def get_detail(self, recipe_id: UUID) -> RecipeWithContent | None:
         return await self._repository.detail(recipe_id)
@@ -118,6 +121,7 @@ class RecipeService:
                 high_protein=query.high_protein,
                 high_fibre=query.high_fibre,
                 no_onion_garlic=query.no_onion_garlic,
+                halal=query.halal,
                 lighter_carbs=query.lighter_carbs,
                 iron_rich=query.iron_rich,
             ),
@@ -156,6 +160,7 @@ class RecipeService:
             high_protein=query.high_protein,
             high_fibre=query.high_fibre,
             no_onion_garlic=query.no_onion_garlic,
+            halal=query.halal,
             lighter_carbs=query.lighter_carbs,
             iron_rich=query.iron_rich,
         )

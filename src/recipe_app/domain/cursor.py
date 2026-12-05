@@ -91,6 +91,7 @@ def request_fingerprint(
     high_protein: bool = False,
     high_fibre: bool = False,
     no_onion_garlic: bool = False,
+    halal: bool = False,
     lighter_carbs: bool = False,
     iron_rich: bool = False,
 ) -> str:
@@ -106,6 +107,7 @@ def request_fingerprint(
             ("high_protein", high_protein),
             ("high_fibre", high_fibre),
             ("no_onion_garlic", no_onion_garlic),
+            ("halal", halal),
             ("lighter_carbs", lighter_carbs),
             ("iron_rich", iron_rich),
         )

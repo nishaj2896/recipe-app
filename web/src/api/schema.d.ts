@@ -24,6 +24,46 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/plans/alternatives": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Plan Alternatives
+     * @description Up to three swaps for one day, each with its reason (ADR-0023 rule 2).
+     */
+    post: operations["plan_alternatives_api_v1_plans_alternatives_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/plans/week": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Plan Week
+     * @description A week of dinner plates (ADR-0023). Send another `seed` to shuffle.
+     */
+    post: operations["plan_week_api_v1_plans_week_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/recipes": {
     parameters: {
       query?: never;
@@ -232,6 +272,8 @@ export interface components {
       diet: components["schemas"]["Diet"];
       /** Id */
       id: string;
+      /** @description Its photo, for the pantry's shelf tiles (ADR-0021 rule 13). */
+      image?: components["schemas"]["RecipeImage"] | null;
       /** Kind */
       kind: ("fresh" | "pantry") | null;
       /** Name */
@@ -340,6 +382,11 @@ export interface components {
        */
       total: number;
     };
+    /**
+     * Goal
+     * @enum {string}
+     */
+    Goal: "high_protein" | "lighter_meals" | "balanced_carbs" | "none";
     /** Health */
     Health: {
       /**
@@ -373,6 +420,34 @@ export interface components {
       /** Ingredients */
       ingredients: components["schemas"]["CatalogIngredient"][];
     };
+    /**
+     * KeepPlate
+     * @description A plate the person chose or swapped in.
+     */
+    KeepPlate: {
+      /**
+       * Date
+       * Format: date
+       */
+      date: string;
+      /**
+       * Main Id
+       * Format: uuid
+       */
+      main_id: string;
+      /**
+       * Side Ids
+       * @description The carb and the fresh side, if any.
+       * @default []
+       */
+      side_ids: string[];
+    };
+    /**
+     * MainProtein
+     * @enum {string}
+     */
+    MainProtein:
+      "fish" | "chicken" | "meat" | "egg" | "paneer" | "tofu_soya" | "dal" | "other";
     /**
      * Mood
      * @description A flavour the dish is known for, not one that is merely present.
@@ -461,6 +536,296 @@ export interface components {
       wait_minutes: number;
     };
     /**
+     * PlanAheadStart
+     * @description When to start a wait, for a day-before reminder (ADR-0023 rule 11).
+     */
+    PlanAheadStart: {
+      /**
+       * Note
+       * @description Finishes "Plan ahead: ", as in ADR-0009.
+       */
+      note: string;
+      /**
+       * Starts At
+       * @description Local date and time with no zone, YYYY-MM-DDTHH:MM; the device schedules it in its own time zone.
+       */
+      starts_at: string;
+      /** Wait Minutes */
+      wait_minutes: number;
+    };
+    /** PlanAlternative */
+    PlanAlternative: {
+      plate: components["schemas"]["PlannedPlate"];
+      reason: components["schemas"]["SwapReason"];
+    };
+    /** PlanAlternatives */
+    PlanAlternatives: {
+      /**
+       * Results
+       * @description Best first, at most 3.
+       */
+      results: components["schemas"]["PlanAlternative"][];
+    };
+    /**
+     * PlanAlternativesRequest
+     * @description Three swaps for one day (ADR-0023 rule 2).
+     */
+    PlanAlternativesRequest: {
+      /**
+       * Avoid Allergens
+       * @default []
+       */
+      avoid_allergens: components["schemas"]["Allergen"][];
+      /**
+       * Avoid Ingredient Ids
+       * @default []
+       */
+      avoid_ingredient_ids: string[];
+      /**
+       * Cuisines
+       * @description Mains only from these; empty for "Surprise me".
+       * @default []
+       */
+      cuisines: components["schemas"]["Cuisine"][];
+      /**
+       * Date
+       * Format: date
+       * @description The day to swap; one of `days`.
+       */
+      date: string;
+      /**
+       * Days
+       * @description The days to plan, as dates in the person's own calendar.
+       */
+      days: string[];
+      diet?: components["schemas"]["Diet"] | null;
+      /**
+       * Dinner Time
+       * @description Local wall-clock time, HH:MM.
+       * @default 19:00
+       */
+      dinner_time: string;
+      /**
+       * Excluded Staples
+       * @default []
+       */
+      excluded_staples: string[];
+      /** @default none */
+      goal: components["schemas"]["Goal"];
+      /**
+       * Halal
+       * @default false
+       */
+      halal: boolean;
+      /**
+       * Hidden Recipe Ids
+       * @default []
+       */
+      hidden_recipe_ids: string[];
+      /**
+       * Ingredient Ids
+       * @default []
+       */
+      ingredient_ids: string[];
+      /**
+       * Jain
+       * @description Only Jain recipes; needs `diet` vegetarian or vegan.
+       * @default false
+       */
+      jain: boolean;
+      /**
+       * Keep
+       * @description Plates to keep as they are and plan the rest around.
+       * @default []
+       */
+      keep: components["schemas"]["KeepPlate"][];
+      /**
+       * Min Plate Protein G
+       * @description Protein a plate should reach, in g; null for any.
+       */
+      min_plate_protein_g?: (20 | 25 | 30 | 35) | null;
+      /**
+       * No Onion Garlic
+       * @default false
+       */
+      no_onion_garlic: boolean;
+      /** @description Swap the whole plate, the main or the side. */
+      part: components["schemas"]["SwapPart"];
+      /**
+       * Saved Recipe Ids
+       * @default []
+       */
+      saved_recipe_ids: string[];
+      /**
+       * Seed
+       * @description Same body and seed, same week. "Shuffle" sends another.
+       * @default 0
+       */
+      seed: number;
+      /**
+       * Use Up Ingredient Ids
+       * @description Starred pantry items; plates that use them rank higher.
+       * @default []
+       */
+      use_up_ingredient_ids: string[];
+      /**
+       * Week
+       * @description The week as it stands; the day to swap may be left out.
+       * @default []
+       */
+      week: components["schemas"]["KeepPlate"][];
+    };
+    /**
+     * PlanWeekRequest
+     * @description A week of dinners (ADR-0023 rule 1). Nothing in it is stored.
+     */
+    PlanWeekRequest: {
+      /**
+       * Avoid Allergens
+       * @default []
+       */
+      avoid_allergens: components["schemas"]["Allergen"][];
+      /**
+       * Avoid Ingredient Ids
+       * @default []
+       */
+      avoid_ingredient_ids: string[];
+      /**
+       * Cuisines
+       * @description Mains only from these; empty for "Surprise me".
+       * @default []
+       */
+      cuisines: components["schemas"]["Cuisine"][];
+      /**
+       * Days
+       * @description The days to plan, as dates in the person's own calendar.
+       */
+      days: string[];
+      diet?: components["schemas"]["Diet"] | null;
+      /**
+       * Dinner Time
+       * @description Local wall-clock time, HH:MM.
+       * @default 19:00
+       */
+      dinner_time: string;
+      /**
+       * Excluded Staples
+       * @default []
+       */
+      excluded_staples: string[];
+      /** @default none */
+      goal: components["schemas"]["Goal"];
+      /**
+       * Halal
+       * @default false
+       */
+      halal: boolean;
+      /**
+       * Hidden Recipe Ids
+       * @default []
+       */
+      hidden_recipe_ids: string[];
+      /**
+       * Ingredient Ids
+       * @default []
+       */
+      ingredient_ids: string[];
+      /**
+       * Jain
+       * @description Only Jain recipes; needs `diet` vegetarian or vegan.
+       * @default false
+       */
+      jain: boolean;
+      /**
+       * Keep
+       * @description Plates to keep as they are and plan the rest around.
+       * @default []
+       */
+      keep: components["schemas"]["KeepPlate"][];
+      /**
+       * Min Plate Protein G
+       * @description Protein a plate should reach, in g; null for any.
+       */
+      min_plate_protein_g?: (20 | 25 | 30 | 35) | null;
+      /**
+       * No Onion Garlic
+       * @default false
+       */
+      no_onion_garlic: boolean;
+      /**
+       * Saved Recipe Ids
+       * @default []
+       */
+      saved_recipe_ids: string[];
+      /**
+       * Seed
+       * @description Same body and seed, same week. "Shuffle" sends another.
+       * @default 0
+       */
+      seed: number;
+      /**
+       * Use Up Ingredient Ids
+       * @description Starred pantry items; plates that use them rank higher.
+       * @default []
+       */
+      use_up_ingredient_ids: string[];
+    };
+    /** PlannedPlate */
+    PlannedPlate: {
+      /**
+       * Date
+       * Format: date
+       */
+      date: string;
+      /** @description `complete` when the main is a whole dinner with no carb. */
+      kind: components["schemas"]["PlateKind"];
+      main: components["schemas"]["PairCard"];
+      main_protein: components["schemas"]["MainProtein"];
+      nutrition: components["schemas"]["PlateNutrition"];
+      plan_ahead: components["schemas"]["PlanAheadStart"] | null;
+      /**
+       * Reuses
+       * @description Fresh ingredients an earlier day of the week also uses.
+       */
+      reuses: components["schemas"]["IngredientRef"][];
+      /**
+       * Short Of Target
+       * @description No plate that fits the food rules reached `min_plate_protein_g`; this is the closest.
+       */
+      short_of_target: boolean;
+      /**
+       * Sides
+       * @description The carb first, then a fresh side.
+       */
+      sides: components["schemas"]["PairCard"][];
+      /**
+       * Total Minutes
+       * @description The longest part's total time.
+       */
+      total_minutes: number;
+    };
+    /**
+     * PlateKind
+     * @enum {string}
+     */
+    PlateKind: "with_carb" | "complete";
+    /**
+     * PlateNutrition
+     * @description One serving of each part added up: an estimate (ADR-0023 rule 4).
+     */
+    PlateNutrition: {
+      /** Carbs G */
+      carbs_g: number;
+      /** Fat G */
+      fat_g: number;
+      /** Fibre G */
+      fibre_g: number;
+      /** Kcal */
+      kcal: number;
+      /** Protein G */
+      protein_g: number;
+    };
+    /**
      * Problem
      * @description RFC 9457 problem details; every error response uses this body.
      */
@@ -492,6 +857,11 @@ export interface components {
        */
       status: "ready";
     };
+    /**
+     * ReasonKind
+     * @enum {string}
+     */
+    ReasonKind: "reuses" | "in_kitchen" | "buy";
     /** RecipeCard */
     RecipeCard: {
       /**
@@ -671,6 +1041,12 @@ export interface components {
        */
       excluded_staples: string[];
       /**
+       * Halal
+       * @description Leaves out recipes with pork, lard, gelatin or alcohol (ADR-0012 rule 16). It can't vouch for how meat was slaughtered.
+       * @default false
+       */
+      halal: boolean;
+      /**
        * Hidden Recipe Ids
        * @default []
        */
@@ -772,6 +1148,18 @@ export interface components {
       groups: components["schemas"]["StapleKindGroup"][];
     };
     /**
+     * SwapPart
+     * @enum {string}
+     */
+    SwapPart: "plate" | "main" | "side";
+    /** SwapReason */
+    SwapReason: {
+      /** Ingredients */
+      ingredients: components["schemas"]["IngredientRef"][];
+      /** @description `reuses` something already bought for the week, everything is `in_kitchen`, or `buy` these few things. */
+      kind: components["schemas"]["ReasonKind"];
+    };
+    /**
      * Tier
      * @enum {string}
      */
@@ -815,6 +1203,15 @@ export interface components {
       | "sticky-sluggish"
       | "breezy-evening"
       | "under-the-weather";
+    /** WeekPlan */
+    WeekPlan: {
+      average: components["schemas"]["PlateNutrition"];
+      /**
+       * Days
+       * @description In date order. A day no plate fits is left out.
+       */
+      days: components["schemas"]["PlannedPlate"][];
+    };
   };
   responses: never;
   parameters: never;
@@ -854,6 +1251,126 @@ export interface operations {
       };
       /** @description Internal Server Error */
       500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  plan_alternatives_api_v1_plans_alternatives_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PlanAlternativesRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PlanAlternatives"];
+        };
+      };
+      /** @description Request Entity Too Large */
+      413: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Internal Server Error */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  plan_week_api_v1_plans_week_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PlanWeekRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["WeekPlan"];
+        };
+      };
+      /** @description Request Entity Too Large */
+      413: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Internal Server Error */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
         headers: {
           [name: string]: unknown;
         };

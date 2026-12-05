@@ -47,7 +47,12 @@ from sqlalchemy.sql.elements import CollectionAggregate, Grouping
 from recipe_app.domain.catalog import Diet, IngredientCatalog
 from recipe_app.domain.content import Amount, RecipeContent, RecipeWithContent
 from recipe_app.domain.cursor import AllStaplesKey, Position, ScoredKey
-from recipe_app.domain.food_rules import LIGHTER_CARBS_BELOW_G, ONION_GARLIC_IDS
+from recipe_app.domain.food_rules import (
+    LIGHTER_CARBS_BELOW_G,
+    NOT_HALAL_IDS,
+    ONION_GARLIC_IDS,
+)
+from recipe_app.domain.image import Image
 from recipe_app.domain.matching import (
     AllStaplesMatch,
     Pantry,
@@ -55,8 +60,15 @@ from recipe_app.domain.matching import (
     match_recipe,
 )
 from recipe_app.domain.nutrition_facts import Badge, NutritionFacts
-from recipe_app.domain.ranking import Ranking, SearchFilters, mood_fit, weather_fit
-from recipe_app.domain.recipe import Image, PlanAhead, Recipe, RecipeTags
+from recipe_app.domain.planner import PLAN_COURSES
+from recipe_app.domain.ranking import (
+    Ranking,
+    SearchFilters,
+    mood_fit,
+    passes_filters,
+    weather_fit,
+)
+from recipe_app.domain.recipe import PlanAhead, Recipe, RecipeTags
 from recipe_app.domain.recipe_search import (
     MIN_SIMILARITY,
     Criterion,
@@ -229,6 +241,24 @@ class PostgresRecipeRepository:
             rows = await _recipe_rows(connection, "wanted", wanted)
         found = {recipe.id: recipe for recipe in self._to_recipes(rows)}
         return tuple(found[i] for i in wanted if i in found)
+
+    async def plan_candidates(self, filters: SearchFilters) -> tuple[Recipe, ...]:
+        # One query for every plate part; the food rules are checked here with
+        # the domain's own passes_filters, so both adapters agree exactly.
+        async with self._connect() as connection:
+            rows = (
+                (
+                    await connection.execute(
+                        _RECIPE.where(
+                            _overlaps(recipes.c.courses, "plan_courses", PLAN_COURSES)
+                        )
+                    )
+                )
+                .mappings()
+                .all()
+            )
+        found = [r for r in self._to_recipes(rows) if passes_filters(r, filters)]
+        return tuple(sorted(found, key=lambda recipe: str(recipe.id)))
 
     async def ranked(
         self, pantry: Pantry, filters: SearchFilters, after: Position, limit: int
@@ -693,8 +723,10 @@ def _filters(filters: SearchFilters) -> list[ColumnElement[bool]]:
         conditions.append(
             ~_overlaps(recipes.c.allergens, "avoid_allergens", filters.avoid_allergens)
         )
-    avoided = filters.avoid_ingredient_ids | (
-        ONION_GARLIC_IDS if filters.no_onion_garlic else frozenset()
+    avoided = (
+        filters.avoid_ingredient_ids
+        | (ONION_GARLIC_IDS if filters.no_onion_garlic else frozenset())
+        | (NOT_HALAL_IDS if filters.halal else frozenset())
     )
     if avoided:
         conditions.append(
