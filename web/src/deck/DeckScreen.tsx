@@ -11,6 +11,7 @@ import { greetingFor } from "../pantry/greeting";
 import { RecipeDetail } from "../recipe/RecipeDetail";
 import { WEATHER_PICKS } from "../rules/labels";
 import type { MoodScreenState } from "../rules/MoodScreen";
+import { onlyRuleName } from "../rules/onlyShow";
 import { foodRulesSummary, moodSummary, widened } from "../rules/summary";
 import { type MoodPicks, noMood, useDevice } from "../store/device";
 import { dealMessage, swipeMessage, undoMessage } from "./announce";
@@ -100,6 +101,9 @@ export function DeckScreen() {
   const avoidIngredients = useDevice((state) => state.avoidIngredients);
   const highProteinOnly = useDevice((state) => state.highProteinOnly);
   const highFibreOnly = useDevice((state) => state.highFibreOnly);
+  const noOnionGarlic = useDevice((state) => state.noOnionGarlic);
+  const lighterCarbsOnly = useDevice((state) => state.lighterCarbsOnly);
+  const ironRichOnly = useDevice((state) => state.ironRichOnly);
   const swipeHintSeen = useDevice((state) => state.swipeHintSeen);
   const {
     saveRecipe,
@@ -309,18 +313,26 @@ export function DeckScreen() {
 
   const names = new Map((ingredients.data ?? []).map((item) => [item.id, item.name]));
   const rules = foodRulesSummary(
-    { diet, jain, avoidAllergens, avoidIngredients, highProteinOnly, highFibreOnly },
+    {
+      diet,
+      jain,
+      avoidAllergens,
+      avoidIngredients,
+      noOnionGarlic,
+      highProteinOnly,
+      highFibreOnly,
+      ironRichOnly,
+      lighterCarbsOnly,
+    },
     (id) => names.get(id),
   );
   const picks = moodSummary(mood);
-  const badgeRule =
-    highProteinOnly && highFibreOnly
-      ? "High protein and High fibre only"
-      : highProteinOnly
-        ? "High protein only"
-        : highFibreOnly
-          ? "High fibre only"
-          : null;
+  const badgeRule = onlyRuleName({
+    highProteinOnly,
+    highFibreOnly,
+    ironRichOnly,
+    lighterCarbsOnly,
+  });
   const weatherBadge =
     mood.weather.length === 1 && mood.weather[0]
       ? WEATHER_PICKS[mood.weather[0]]
@@ -587,7 +599,7 @@ export function DeckScreen() {
             <div className={styles.empty}>
               <h2 className={styles.emptyTitle}>Nothing to cook yet</h2>
               {badgeRule ? (
-                // Few recipes earn a "High" badge, so the rule is the likelier
+                // Few recipes pass an "Only show" rule, so it is the likelier
                 // reason than the pantry or the picks.
                 <>
                   <p className={styles.muted}>No recipe matches with {badgeRule}.</p>

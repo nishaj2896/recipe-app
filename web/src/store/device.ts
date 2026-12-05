@@ -71,12 +71,25 @@ export interface DeviceData {
   highProteinOnly: boolean;
   /** Whether the deck deals only recipes with the High fibre badge. */
   highFibreOnly: boolean;
+  /**
+   * "No onion, garlic" in the food rules' Free from (ADR-0012 rule 15): no
+   * onion, garlic or other allium, nor a ready-made item that carries them.
+   */
+  noOnionGarlic: boolean;
+  /** "Lighter on carbs": under 30 g of carbohydrate a serving (rule 15). */
+  lighterCarbsOnly: boolean;
+  /** "Iron-rich" (ADR-0020 rule 9). */
+  ironRichOnly: boolean;
 }
 
 /** The nutrition choices on the food rules screen, saved together. */
 export type NutritionPrefs = Pick<
   DeviceData,
-  "showCalories" | "highProteinOnly" | "highFibreOnly"
+  | "showCalories"
+  | "highProteinOnly"
+  | "highFibreOnly"
+  | "lighterCarbsOnly"
+  | "ironRichOnly"
 >;
 
 /**
@@ -108,20 +121,22 @@ interface DeviceActions {
   hideRecipe: (id: string) => void;
   unhideRecipe: (id: string) => void;
   setFoodRules: (
-    rules: Pick<DeviceData, "diet" | "jain" | "avoidAllergens" | "avoidIngredients">,
+    rules: Pick<DeviceData, "diet" | "jain" | "avoidAllergens" | "avoidIngredients"> &
+      Partial<Pick<DeviceData, "noOnionGarlic">>,
   ) => void;
   markFoodRulesSeen: () => void;
   setMood: (mood: MoodPicks) => void;
   markSwipeHintSeen: () => void;
   markVoiceNoticeSeen: () => void;
   dismissInstallNudge: () => void;
-  setNutritionPrefs: (prefs: NutritionPrefs) => void;
+  /** Sets any of the nutrition choices, leaving the others as they are. */
+  setNutritionPrefs: (prefs: Partial<NutritionPrefs>) => void;
 }
 
 export type DeviceState = DeviceData & DeviceActions & { hydration: Hydration };
 
 export const DEVICE_STORE_NAME = "device";
-export const DEVICE_STORE_VERSION = 8;
+export const DEVICE_STORE_VERSION = 9;
 /** The most hidden ids the search API accepts (ADR-0006 rule 5). */
 export const MAX_HIDDEN = 200;
 
@@ -144,6 +159,9 @@ export const emptyDevice: DeviceData = {
   showCalories: true,
   highProteinOnly: false,
   highFibreOnly: false,
+  noOnionGarlic: false,
+  lighterCarbsOnly: false,
+  ironRichOnly: false,
 };
 
 /** Moves an id to the end of a list, so the list stays oldest first. */
@@ -161,9 +179,20 @@ const without = (list: readonly string[], id: string) =>
  */
 export function migrateDevice(stored: unknown, version: number): DeviceData {
   if (version === DEVICE_STORE_VERSION) return stored as DeviceData;
-  // v7 had no badge filters: every recipe is dealt, as before.
+  // v8 had no onion/garlic, carbs or iron rules: every recipe is dealt, as before.
+  if (version === 8)
+    return {
+      ...(stored as DeviceData),
+      noOnionGarlic: false,
+      lighterCarbsOnly: false,
+      ironRichOnly: false,
+    };
+  // v7 had no badge filters either.
   if (version === 7)
-    return { ...(stored as DeviceData), highProteinOnly: false, highFibreOnly: false };
+    return migrateDevice(
+      { ...(stored as DeviceData), highProteinOnly: false, highFibreOnly: false },
+      8,
+    );
   // v6 had no nutrition: calories show until the user turns them off.
   if (version === 6)
     return migrateDevice({ ...(stored as DeviceData), showCalories: true }, 7);
@@ -184,6 +213,9 @@ export function migrateDevice(stored: unknown, version: number): DeviceData {
       showCalories: true,
       highProteinOnly: false,
       highFibreOnly: false,
+      noOnionGarlic: false,
+      lighterCarbsOnly: false,
+      ironRichOnly: false,
     };
   }
   // v4 had no install nudge.
@@ -349,8 +381,16 @@ export const useDevice = create<DeviceState>()(
       unhideRecipe: (id) => {
         set((state) => ({ hidden: without(state.hidden, id) }));
       },
-      setFoodRules: ({ diet, jain, avoidAllergens, avoidIngredients }) => {
-        set({ diet, jain, avoidAllergens, avoidIngredients, foodRulesSeen: true });
+      setFoodRules: ({ diet, jain, avoidAllergens, avoidIngredients, noOnionGarlic }) => {
+        set((state) => ({
+          diet,
+          jain,
+          avoidAllergens,
+          avoidIngredients,
+          // Left as it is when a caller doesn't say.
+          noOnionGarlic: noOnionGarlic ?? state.noOnionGarlic,
+          foodRulesSeen: true,
+        }));
       },
       markFoodRulesSeen: () => {
         set((state) => (state.foodRulesSeen ? state : { foodRulesSeen: true }));
@@ -367,8 +407,8 @@ export const useDevice = create<DeviceState>()(
       dismissInstallNudge: () => {
         set({ installNudgeDismissed: true });
       },
-      setNutritionPrefs: ({ showCalories, highProteinOnly, highFibreOnly }) => {
-        set({ showCalories, highProteinOnly, highFibreOnly });
+      setNutritionPrefs: (prefs) => {
+        set(prefs);
       },
     }),
     {
@@ -399,6 +439,9 @@ export const useDevice = create<DeviceState>()(
         showCalories,
         highProteinOnly,
         highFibreOnly,
+        noOnionGarlic,
+        lighterCarbsOnly,
+        ironRichOnly,
       }): DeviceData => ({
         pantry,
         outOfStaples,
@@ -416,6 +459,9 @@ export const useDevice = create<DeviceState>()(
         showCalories,
         highProteinOnly,
         highFibreOnly,
+        noOnionGarlic,
+        lighterCarbsOnly,
+        ironRichOnly,
       }),
       migrate: migrateDevice,
       onRehydrateStorage: () => (_state, error) => {

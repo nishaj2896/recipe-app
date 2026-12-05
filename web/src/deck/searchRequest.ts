@@ -68,6 +68,9 @@ export function searchFor(
     | "avoidIngredients"
     | "highProteinOnly"
     | "highFibreOnly"
+    | "noOnionGarlic"
+    | "lighterCarbsOnly"
+    | "ironRichOnly"
   >,
   mood: MoodPicks,
   staples: ReadonlySet<string> = new Set(),
@@ -90,6 +93,11 @@ export function searchFor(
     // filters existed and works against an API that doesn't know them yet.
     ...(device.highProteinOnly ? { high_protein: true } : {}),
     ...(device.highFibreOnly ? { high_fibre: true } : {}),
+    // No onion/garlic, Lighter on carbs and Iron-rich (ADR-0012 rule 15,
+    // ADR-0020 rule 9), likewise sent only when on.
+    ...(device.noOnionGarlic ? { no_onion_garlic: true } : {}),
+    ...(device.lighterCarbsOnly ? { lighter_carbs: true } : {}),
+    ...(device.ironRichOnly ? { iron_rich: true } : {}),
     // The mood screen (rule 5).
     ...timeLimits(mood.time),
     courses: mood.courses,

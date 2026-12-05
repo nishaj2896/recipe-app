@@ -30,6 +30,7 @@ function currentData(): BackupData {
     jain: state.jain,
     avoidAllergens: state.avoidAllergens,
     avoidIngredients: state.avoidIngredients,
+    noOnionGarlic: state.noOnionGarlic,
   };
 }
 
