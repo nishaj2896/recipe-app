@@ -169,6 +169,7 @@ export function foundOf(card: RecipeCard): components["schemas"]["FoundRecipe"] 
       ...card.assumed_staples,
     ].map((item) => item.id),
     nutrition: card.nutrition,
+    fits: true,
   };
 }
 
