@@ -135,10 +135,19 @@ ingredients = Table(
         "allergens", ARRAY(Text), nullable=False, server_default=text("'{}'::text[]")
     ),
     Column("jain", Boolean, nullable=False, server_default=text("true")),
+    # Its photo, like a recipe's (ADR-0021 rule 13); all set or all NULL.
+    Column("image_version", String(12)),
+    Column("image_sizes", ARRAY(SmallInteger)),
+    Column("image_alt", Text),
     _id_is_slug(),
     _name_not_blank(),
     CheckConstraint(
         _subset_of("allergens", Allergen, len(Allergen)), name="allergens_known"
+    ),
+    CheckConstraint(
+        "(image_version IS NULL) = (image_sizes IS NULL)"
+        " AND (image_version IS NULL) = (image_alt IS NULL)",
+        name="image_all_or_none",
     ),
     CheckConstraint(_one_of('"class"', IngredientClass), name="class_known"),
     CheckConstraint(_one_of("kind", StapleKind), name="kind_known"),
