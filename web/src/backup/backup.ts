@@ -4,19 +4,22 @@ import { type Allergen, type DeviceData, type Diet, MAX_HIDDEN } from "../store/
 /**
  * What a backup file holds (ADR-0016 rule 6): what would hurt to lose.
  * ADR-0018 rule 7 adds an optional `useSoon` list to version 1 with the
- * use-it-up stars; files without it stay valid.
+ * use-it-up stars; files without it stay valid. ADR-0012 rule 15 adds an
+ * optional `noOnionGarlic` the same way: like the other food rules, it
+ * decides what the deck hides. Older files read as off.
  */
-export type BackupData = Pick<
-  DeviceData,
-  | "pantry"
-  | "outOfStaples"
-  | "saved"
-  | "hidden"
-  | "diet"
-  | "jain"
-  | "avoidAllergens"
-  | "avoidIngredients"
->;
+export type BackupData = Partial<Pick<DeviceData, "noOnionGarlic">> &
+  Pick<
+    DeviceData,
+    | "pantry"
+    | "outOfStaples"
+    | "saved"
+    | "hidden"
+    | "diet"
+    | "jain"
+    | "avoidAllergens"
+    | "avoidIngredients"
+  >;
 
 export const BACKUP_FORMAT = "recipe-app-backup";
 export const BACKUP_VERSION = 1;
@@ -44,6 +47,7 @@ export function makeBackup(device: BackupData, now: Date): BackupFile {
       jain: device.jain,
       avoidAllergens: [...device.avoidAllergens],
       avoidIngredients: [...device.avoidIngredients],
+      noOnionGarlic: device.noOnionGarlic ?? false,
     },
   };
 }
@@ -106,6 +110,7 @@ export function parseBackup(text: string, known: KnownIds): Parsed {
     jain,
     avoidAllergens,
     avoidIngredients,
+    noOnionGarlic,
   } = data;
   if (
     !isStrings(pantry) ||
@@ -116,7 +121,8 @@ export function parseBackup(text: string, known: KnownIds): Parsed {
     typeof jain !== "boolean" ||
     !isStrings(avoidAllergens) ||
     !avoidAllergens.every((item) => item in ALLERGENS) ||
-    !isStrings(avoidIngredients)
+    !isStrings(avoidIngredients) ||
+    !(noOnionGarlic === undefined || typeof noOnionGarlic === "boolean")
   )
     return { ok: false, reason: DAMAGED };
   const savedIds = unique(saved);
@@ -133,6 +139,7 @@ export function parseBackup(text: string, known: KnownIds): Parsed {
       avoidIngredients: unique(avoidIngredients).filter((id) =>
         known.ingredients.has(id),
       ),
+      noOnionGarlic: noOnionGarlic ?? false,
     },
   };
 }
@@ -169,6 +176,7 @@ export function mergeBackup(device: BackupData, backup: BackupData): BackupData 
     jain: device.jain || backup.jain,
     avoidAllergens: combine(device.avoidAllergens, backup.avoidAllergens),
     avoidIngredients: combine(device.avoidIngredients, backup.avoidIngredients),
+    noOnionGarlic: (device.noOnionGarlic ?? false) || (backup.noOnionGarlic ?? false),
   };
 }
 
@@ -198,6 +206,7 @@ export function describeMerge(device: BackupData, merged: BackupData): string | 
       count(added("avoidIngredients"), "avoided ingredient", "avoided ingredients"),
     merged.diet !== device.diet && "a stricter diet",
     merged.jain && !device.jain && "Jain",
+    merged.noOnionGarlic === true && device.noOnionGarlic !== true && "No onion, garlic",
   ].filter((part): part is string => typeof part === "string");
   if (parts.length === 0) return null;
   const list =
