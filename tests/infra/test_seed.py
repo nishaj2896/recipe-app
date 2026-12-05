@@ -80,17 +80,24 @@ def test_no_jain_recipe_sprouts_its_pulses(seed_book: RecipeBook) -> None:
     assert sprouting == []
 
 
+# A step that ferments, or leaves, rests or chills something overnight. "No
+# fermenting" (Neer Dosa) and "chill overnight to set" (a cooked slab such as
+# Burmese Tofu, not a dough) don't count.
+_FERMENTS = re.compile(
+    r"(?<!no )\bferment|\b(rest|leave|chill)\b[^.]*\bovernight\b(?! to set)",
+    re.IGNORECASE,
+)
+
+
 def test_no_jain_recipe_rests_a_dough_overnight(seed_book: RecipeBook) -> None:
-    """A dough or batter left overnight ferments, which the stricter Jain rule
-    leaves out (ADR-0012 rule 2), so its plan-ahead note must say "ferment"."""
+    """A dough or batter fermented, or left overnight, ferments, which the
+    stricter Jain rule leaves out (ADR-0012 rule 2), so its plan-ahead note
+    must say "ferment"."""
     resting = [
         recipe.name
         for recipe in seed_book.recipes
         if recipe.jain
-        and any(
-            re.search(r"\brest\b[^.]*\bovernight\b", step, re.IGNORECASE)
-            for step in seed_book.content[recipe.id].steps
-        )
+        and any(_FERMENTS.search(step) for step in seed_book.content[recipe.id].steps)
     ]
 
     assert resting == []
