@@ -319,6 +319,7 @@ async def test_ingredient_entry_shape(client: AsyncClient) -> None:
         "category": {"id": "vegetables", "name": potato["category"]["name"]},
         "diet": "vegan",
         "search_terms": potato["search_terms"],
+        "image": potato["image"],
     }
 
 
