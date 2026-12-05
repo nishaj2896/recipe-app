@@ -21,6 +21,7 @@ const empty: BackupData = {
   jain: false,
   avoidAllergens: [],
   avoidIngredients: [],
+  noOnionGarlic: false,
 };
 
 const file = (data: unknown, extra: object = {}) =>
@@ -150,4 +151,33 @@ test("hidden keeps its newest 200, and a restore that adds nothing says so", () 
   expect(merged.hidden.slice(-150)).toEqual(many);
   expect(merged.hidden[0]).toBe("k100");
   expect(describeMerge(empty, mergeBackup(empty, empty))).toBeNull();
+});
+
+test("No onion, garlic is backed up, read as off from older files, and restored", () => {
+  const backup = makeBackup({ ...empty, noOnionGarlic: true }, new Date());
+  expect(backup.data.noOnionGarlic).toBe(true);
+
+  // A file written before the rule existed has no field: it reads as off.
+  const before: BackupData = {
+    pantry: [],
+    outOfStaples: [],
+    saved: [],
+    hidden: [],
+    diet: null,
+    jain: false,
+    avoidAllergens: [],
+    avoidIngredients: [],
+  };
+  expect(parseBackup(file(before), known)).toEqual({ ok: true, data: empty });
+  expect(parseBackup(file({ ...empty, noOnionGarlic: "yes" }), known).ok).toBe(false);
+
+  const parsed = parseBackup(JSON.stringify(backup), known);
+  if (!parsed.ok) throw new Error(parsed.reason);
+  const merged = mergeBackup({ ...empty, noOnionGarlic: false }, parsed.data);
+  expect(merged.noOnionGarlic).toBe(true);
+  expect(describeMerge({ ...empty, noOnionGarlic: false }, merged)).toBe(
+    "Adds No onion, garlic.",
+  );
+  // Restore never turns a rule off.
+  expect(mergeBackup({ ...empty, noOnionGarlic: true }, before).noOnionGarlic).toBe(true);
 });

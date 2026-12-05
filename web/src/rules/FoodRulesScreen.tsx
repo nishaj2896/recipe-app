@@ -7,30 +7,12 @@ import { MAX_AVOIDED_INGREDIENTS } from "../deck/searchRequest";
 import { searchIngredients } from "../pantry/search";
 import { type Allergen, type NutritionPrefs, useDevice } from "../store/device";
 import styles from "./Choices.module.css";
-import { ALLERGENS, DIET_CHOICES, dietChoice, fromDietChoice, keysOf } from "./labels";
+import { FREE_FROM, isFreeFrom, MORE_ALLERGENS, toggleFreeFrom } from "./freeFrom";
+import { ALLERGENS, DIET_CHOICES, dietChoice, fromDietChoice } from "./labels";
+import { ONLY_SHOW } from "./onlyShow";
 
-/** The nutrition choices (ADR-0020 rules 7 and 8), in screen order. */
-const NUTRITION_CHOICES: readonly {
-  key: keyof NutritionPrefs;
-  label: string;
-  hint: string;
-}[] = [
-  {
-    key: "highProteinOnly",
-    label: "High protein only",
-    hint: "Only recipes with the High protein badge.",
-  },
-  {
-    key: "highFibreOnly",
-    label: "High fibre only",
-    hint: "Only recipes with the High fibre badge.",
-  },
-  {
-    key: "showCalories",
-    label: "Show calories",
-    hint: "On cards and recipes. Protein, fibre and the rest always show.",
-  },
-];
+/** "Quick" is the mood screen's time: on means 30 m or less. */
+const QUICK = "30";
 
 /**
  * The food rules (ADR-0012 rules 4 and 12): a diet, allergies and any other
@@ -45,18 +27,26 @@ export function FoodRulesScreen() {
 
 function FoodRulesForm() {
   const stored = useDevice.getState();
-  const { setFoodRules, markFoodRulesSeen, setNutritionPrefs } = stored;
+  const { setFoodRules, markFoodRulesSeen, setNutritionPrefs, setMood } = stored;
   const firstTime = !stored.foodRulesSeen;
   const leave = useLeave();
   const ingredients = useIngredients();
   const [diet, setDiet] = useState(dietChoice(stored.diet, stored.jain));
   const [allergens, setAllergens] = useState<readonly Allergen[]>(stored.avoidAllergens);
   const [avoided, setAvoided] = useState<readonly string[]>(stored.avoidIngredients);
+  const [noOnionGarlic, setNoOnionGarlic] = useState(stored.noOnionGarlic);
   const [nutrition, setNutrition] = useState<NutritionPrefs>({
     showCalories: stored.showCalories,
     highProteinOnly: stored.highProteinOnly,
     highFibreOnly: stored.highFibreOnly,
+    ironRichOnly: stored.ironRichOnly,
+    lighterCarbsOnly: stored.lighterCarbsOnly,
   });
+  // On when the mood screen's time is 15 or 30 m, so the two never disagree.
+  const quickBefore = stored.mood.time === "15" || stored.mood.time === QUICK;
+  const [quick, setQuick] = useState(quickBefore);
+  const moreCount = allergensIn(MORE_ALLERGENS);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState("");
 
@@ -69,9 +59,13 @@ function FoodRulesForm() {
     [ingredients.data, avoided],
   );
   const matches = searchIngredients(live, query, 8);
-  const count = allergens.length + avoided.length;
+  const count = allergens.length + avoided.length + (noOnionGarlic ? 1 : 0);
   // The API takes at most this many, so "+" stops offering more.
   const full = avoided.length >= MAX_AVOIDED_INGREDIENTS;
+
+  function allergensIn(list: readonly Allergen[]): number {
+    return list.filter((allergen) => allergens.includes(allergen)).length;
+  }
 
   function toggleAllergen(allergen: Allergen) {
     setAllergens((list) =>
@@ -86,8 +80,11 @@ function FoodRulesForm() {
       ...fromDietChoice(diet),
       avoidAllergens: [...allergens],
       avoidIngredients: avoided.slice(-MAX_AVOIDED_INGREDIENTS),
+      noOnionGarlic,
     });
     setNutritionPrefs(nutrition);
+    // Written only when the switch changed, so a "15 m" pick stays.
+    if (quick !== quickBefore) setMood({ ...stored.mood, time: quick ? QUICK : "any" });
     leave();
   }
 
@@ -139,13 +136,65 @@ function FoodRulesForm() {
           </div>
         </fieldset>
 
-        <section className={styles.section} aria-labelledby="allergies">
-          <h2 id="allergies" className={styles.heading}>
-            Allergies{" "}
+        <section className={styles.section} aria-labelledby="free-from">
+          <h2 id="free-from" className={styles.heading}>
+            Free from{" "}
             <span className={styles.headingNote}>· never shown in your deck</span>
           </h2>
-          <div className={styles.grid}>
-            {keysOf(ALLERGENS).map((allergen) => (
+          <div className={styles.tiles}>
+            {FREE_FROM.map((item) => {
+              const on = isFreeFrom(item, { avoidAllergens: allergens, noOnionGarlic });
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={styles.tile}
+                  aria-pressed={on}
+                  onClick={() => {
+                    const next = toggleFreeFrom(item, {
+                      avoidAllergens: allergens,
+                      noOnionGarlic,
+                    });
+                    setAllergens(next.avoidAllergens);
+                    setNoOnionGarlic(next.noOnionGarlic);
+                  }}
+                >
+                  <span className={styles.tileLabel}>{item.label}</span>
+                  <span className={styles.tileHint}>{item.hint}</span>
+                  <span className={styles.tick} aria-hidden="true" />
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              className={styles.tile}
+              data-more
+              aria-expanded={moreOpen}
+              aria-controls="more-allergens"
+              onClick={() => {
+                setMoreOpen((open) => !open);
+              }}
+            >
+              <span className={styles.tileLabel}>
+                {String(MORE_ALLERGENS.length)} more
+                {moreCount > 0 && (
+                  <span className={styles.tileCount}> · {String(moreCount)} on</span>
+                )}
+              </span>
+              <span className={styles.tileHint}>
+                Soy, sesame, fish, shellfish, mustard and other allergens
+              </span>
+              <span className={styles.chevron} aria-hidden="true" />
+            </button>
+          </div>
+          <div
+            id="more-allergens"
+            className={styles.pills}
+            role="group"
+            aria-label="More allergens"
+            hidden={!moreOpen}
+          >
+            {MORE_ALLERGENS.map((allergen) => (
               <button
                 key={allergen}
                 type="button"
@@ -161,12 +210,17 @@ function FoodRulesForm() {
             ))}
           </div>
           {allergens.includes("gluten") && (
-            <p className={styles.note} role="note">
-              Hing (asafoetida) isn't counted as gluten here, but many brands mix it with
-              wheat flour. Use a gluten-free hing, or check its label.
+            <p className={styles.callout} role="note">
+              <strong>Hing</strong> (asafoetida) is often cut with wheat flour. Recipes
+              with it still show, flagged: use a gluten-free brand.
             </p>
           )}
+        </section>
 
+        <section className={styles.section} aria-labelledby="avoid-more">
+          <h2 id="avoid-more" className={styles.heading}>
+            Anything else to avoid?
+          </h2>
           {full ? (
             <p className={styles.note} role="note">
               You can avoid up to {MAX_AVOIDED_INGREDIENTS} ingredients. Remove one to add
@@ -193,7 +247,7 @@ function FoodRulesForm() {
                 setSearching(true);
               }}
             >
-              + Something else? Search any ingredient
+              + Search any ingredient
             </button>
           )}
           {!full && query.trim() !== "" && (
@@ -245,26 +299,43 @@ function FoodRulesForm() {
         </section>
 
         <fieldset className={styles.section}>
-          <legend className={styles.heading}>Nutrition</legend>
-          <div className={styles.rows}>
-            {NUTRITION_CHOICES.map((choice) => (
-              <label key={choice.key} className={styles.row}>
-                <input
-                  type="checkbox"
-                  className={styles.input}
-                  checked={nutrition[choice.key]}
-                  onChange={(event) => {
-                    const checked = event.target.checked;
-                    setNutrition((now) => ({ ...now, [choice.key]: checked }));
-                  }}
-                />
-                <span className={styles.rowText}>
-                  <span className={styles.rowLabel}>{choice.label}</span>
-                  <span className={styles.rowHint}>{choice.hint}</span>
-                </span>
-                <span className={styles.dot} aria-hidden="true" />
-              </label>
+          <legend className={styles.heading}>
+            Only show{" "}
+            <span className={styles.headingNote}>· keeps your deck focused</span>
+          </legend>
+          <div className={styles.switches}>
+            <Switch
+              label="Quick"
+              hint="30 m or less, start to finish"
+              spoken="30 minutes or less, start to finish"
+              checked={quick}
+              onChange={setQuick}
+            />
+            {ONLY_SHOW.map((choice) => (
+              <Switch
+                key={choice.key}
+                label={choice.label}
+                hint={choice.hint}
+                checked={nutrition[choice.key]}
+                onChange={(checked) => {
+                  setNutrition((now) => ({ ...now, [choice.key]: checked }));
+                }}
+              />
             ))}
+          </div>
+        </fieldset>
+
+        <fieldset className={styles.section}>
+          <legend className={styles.heading}>On cards and recipes</legend>
+          <div className={styles.switches}>
+            <Switch
+              label="Show calories"
+              hint="Protein, fibre and the rest always show."
+              checked={nutrition.showCalories}
+              onChange={(checked) => {
+                setNutrition((now) => ({ ...now, showCalories: checked }));
+              }}
+            />
           </div>
         </fieldset>
       </div>
@@ -286,5 +357,43 @@ function FoodRulesForm() {
         )}
       </div>
     </main>
+  );
+}
+
+/** One on/off row: a native checkbox announced as a switch. */
+function Switch({
+  label,
+  hint,
+  spoken,
+  checked,
+  onChange,
+}: {
+  label: string;
+  hint: string;
+  /** The hint as a screen reader should say it ("m" read as minutes). */
+  spoken?: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <label className={styles.switchRow}>
+      <input
+        type="checkbox"
+        role="switch"
+        className={styles.input}
+        checked={checked}
+        aria-description={spoken}
+        onChange={(event) => {
+          onChange(event.target.checked);
+        }}
+      />
+      <span className={styles.rowText}>
+        <span className={styles.rowLabel}>{label}</span>
+        <span className={styles.rowHint} aria-hidden={spoken ? true : undefined}>
+          {hint}
+        </span>
+      </span>
+      <span className={styles.toggle} aria-hidden="true" />
+    </label>
   );
 }

@@ -64,10 +64,11 @@ for (const colorScheme of ["dark", "light"] as const) {
       await openPantry(page);
       await page.getByRole("link", { name: "Your food rules" }).click();
       await page.getByRole("radio", { name: /^Jain/ }).check();
-      await page.getByRole("button", { name: "Gluten" }).click();
-      await page
-        .getByRole("button", { name: "+ Something else? Search any ingredient" })
-        .click();
+      await page.getByRole("button", { name: /^Gluten-free/ }).click();
+      await page.getByRole("button", { name: /^\d+ more/ }).click();
+      await page.getByRole("button", { name: "Sesame", exact: true }).click();
+      await page.getByRole("switch", { name: /^Lighter on carbs/ }).check();
+      await page.getByRole("button", { name: "+ Search any ingredient" }).click();
       await page
         .getByRole("searchbox", { name: "Search an ingredient to avoid" })
         .fill("coconut");
