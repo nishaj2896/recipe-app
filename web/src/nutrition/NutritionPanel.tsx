@@ -10,13 +10,13 @@ import {
   type Nutrition,
   percentOf,
   REFERENCE_INTAKE_G,
-  stripParts,
 } from "./nutrition";
+import { nutritionBoxes } from "./boxes";
 
 /**
- * Nutrition on the recipe screen (ADR-0020 rule 8, amended 4 Dec 2026): one
- * line, "Per Serving · est." over "26 g protein · 6.5 g fibre · 420 kcal",
- * that opens a sheet with protein and fibre as % of reference intake,
+ * Nutrition on the recipe screen (ADR-0020 rule 8, amended 4 Dec 2026):
+ * "Per Serving · est." over a box each for protein, fibre, kcal, carbs, fat
+ * and sugar, which opens a sheet with protein and fibre as % of reference intake,
  * calories, carbs, fat, sugar and the badges. The note sits behind the
  * sheet's "About these numbers" toggle, and the sheet always says the
  * numbers are estimates. The
@@ -26,7 +26,7 @@ export function NutritionPanel({ nutrition }: { nutrition: Nutrition }) {
   const showCalories = useDevice((state) => state.showCalories);
   const [open, setOpen] = useState(false);
   const [about, setAbout] = useState(false);
-  const parts = stripParts(nutrition, showCalories);
+  const boxes = nutritionBoxes(nutrition, showCalories);
   const small = [
     ...(showCalories
       ? [{ label: "Calories", value: `${String(nutrition.kcal)} kcal` }]
@@ -39,28 +39,29 @@ export function NutritionPanel({ nutrition }: { nutrition: Nutrition }) {
     <section className={styles.panel} aria-label="Nutrition per serving">
       <button
         type="button"
-        className={styles.strip}
+        className={styles.boxesButton}
         aria-haspopup="dialog"
         onClick={() => {
           setOpen(true);
         }}
       >
-        <span className={styles.stripText}>
+        <span className={styles.boxesHead}>
           <span className={styles.stripTitle}>Per Serving · est.</span>
-          <span className={styles.stripLine}>
-            {parts.map((part, index) => (
-              <span key={part.what}>
-                {index > 0 ? " · " : ""}
-                <span className={part.what === "kcal" ? undefined : styles.amount}>
-                  {part.amount}
-                </span>{" "}
-                {part.what}
-              </span>
-            ))}
+          <span className={styles.details}>
+            Details <span aria-hidden="true">›</span>
           </span>
         </span>
-        <span className={styles.chevron} aria-hidden="true">
-          ›
+        <span className={styles.boxes}>
+          {boxes.map((box) => (
+            <span
+              key={box.label}
+              className={styles.box}
+              data-lead={box.lead || undefined}
+            >
+              <span className={styles.boxValue}>{box.value}</span>
+              <span className={styles.boxLabel}>{box.label}</span>
+            </span>
+          ))}
         </span>
       </button>
       <Sheet

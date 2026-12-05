@@ -8,6 +8,7 @@ import {
   TIMES,
   WEATHER,
 } from "./labels";
+import { onlyShowNames } from "./onlyShow";
 
 /**
  * The food rules chip on the deck, such as "Veg · No peanuts", "Jain ·
@@ -20,19 +21,22 @@ export function foodRulesSummary(
     jain: boolean;
     avoidAllergens: readonly Allergen[];
     avoidIngredients: readonly string[];
+    noOnionGarlic?: boolean;
     highProteinOnly?: boolean;
     highFibreOnly?: boolean;
+    ironRichOnly?: boolean;
+    lighterCarbsOnly?: boolean;
   },
   ingredientName: (id: string) => string | undefined,
 ): string {
   const choice = dietChoice(rules.diet, rules.jain);
   const diet = [
     DIET_CHOICES.find((item) => item.id === choice)?.short ?? "Any diet",
-    ...(rules.highProteinOnly ? ["High protein"] : []),
-    ...(rules.highFibreOnly ? ["High fibre"] : []),
+    ...onlyShowNames(rules),
   ].join(" · ");
   const avoided = [
     ...rules.avoidAllergens.map((allergen) => ALLERGENS[allergen]),
+    ...(rules.noOnionGarlic ? ["Onion, garlic"] : []),
     ...rules.avoidIngredients.map((id) => ingredientName(id) ?? id),
   ];
   if (avoided.length === 0) return diet;

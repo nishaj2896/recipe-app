@@ -52,6 +52,7 @@ function amounts() {
   return screen
     .getAllByRole("listitem")
     .filter((row) => row.closest("ol") === null)
+    .filter((row) => row.closest('[aria-label="Free from"]') === null)
     .map((row) => row.textContent);
 }
 
@@ -291,7 +292,10 @@ test("the recipe shows nutrition per serving with % RI, badges and the note", as
     screen.getByText(/^\d+ minutes in all: \d+ prep, \d+ cooking\./),
   ).toBeInTheDocument();
   const strip = within(panel).getByRole("button", { name: /Per Serving · est\./ });
-  expect(strip).toHaveTextContent("26 g protein · 6.5 g fibre · 420 kcal");
+  // A box each, protein and fibre first (ADR-0020 rule 8 as amended).
+  expect(strip).toHaveTextContent(
+    "26 gProtein6.5 gFibre420kcal30 gCarbs22 gFat7.2 gSugar",
+  );
 
   const user = userEvent.setup();
   await user.click(strip);
@@ -334,4 +338,27 @@ test("a recipe without nutrition shows no panel", async () => {
 
   expect(await screen.findByText("Cube the paneer.")).toBeVisible();
   expect(screen.queryByRole("region", { name: "Nutrition per serving" })).toBeNull();
+});
+
+test("a gluten-free recipe says so, and flags hing when it uses it", async () => {
+  stubApi(undefined, (card) => {
+    const detail = detailOf(card);
+    return {
+      ...detail,
+      allergens: [{ allergen: "dairy" as const, ingredients: [] }],
+      ingredients: [
+        ...detail.ingredients,
+        { id: "asafoetida", name: "Asafoetida", amount: 1, unit: "pinch" as const },
+      ],
+    };
+  });
+  open();
+
+  const tags = await screen.findByRole("list", { name: "Free from" });
+  expect(tags).toHaveTextContent("Gluten-free *");
+  expect(tags).not.toHaveTextContent("Dairy-free");
+  expect(
+    screen.getByText(/No gluten in the ingredients\./).closest("p"),
+  ).toHaveTextContent("Hing is often cut with wheat flour: use a gluten-free brand.");
+  expect(screen.getByText(/· gluten-free brand$/)).toBeVisible();
 });

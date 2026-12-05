@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 
 import { useDevice } from "../store/device";
 import { recipe } from "../test/api";
@@ -104,7 +104,7 @@ test("a card shows time, calories, protein and fibre, and only its High badges",
   render(<RecipeFace card={fed} categories={categories} />);
 
   expect(screen.getByText("30 m · 385 kcal · 24 g protein · 8 g fibre")).toBeVisible();
-  const badges = screen.getByRole("list", { name: "Nutrition badges" });
+  const badges = screen.getByRole("list", { name: "Recipe badges" });
   expect(badges).toHaveTextContent("High protein");
   expect(badges).not.toHaveTextContent("Source of fibre");
 });
@@ -117,9 +117,28 @@ test("with calories turned off the card keeps protein and fibre", () => {
   expect(screen.queryByText(/kcal/)).toBeNull();
 });
 
-test("a card without nutrition shows just its time and no badges", () => {
+test("a card without nutrition shows just its time, and only free-from tags", () => {
   render(<RecipeFace card={recipe(1, "Idli", ["rice"])} categories={categories} />);
 
   expect(screen.getByText("30 m")).toBeVisible();
-  expect(screen.queryByRole("list", { name: "Nutrition badges" })).toBeNull();
+  const badges = screen.getByRole("list", { name: "Recipe badges" });
+  expect(
+    within(badges)
+      .getAllByRole("listitem")
+      .map((item) => item.textContent),
+  ).toEqual(["Gluten-free", "Dairy-free"]);
+});
+
+test("a card leaves off Gluten-free when the recipe uses hing", () => {
+  const card = recipe(1, "Dal tadka", ["toor-dal"]);
+  render(
+    <RecipeFace
+      card={{ ...card, assumed_staples: [{ id: "asafoetida", name: "Asafoetida" }] }}
+      categories={categories}
+    />,
+  );
+
+  const badges = screen.getByRole("list", { name: "Recipe badges" });
+  expect(within(badges).getByText("Dairy-free")).toBeVisible();
+  expect(within(badges).queryByText("Gluten-free")).toBeNull();
 });

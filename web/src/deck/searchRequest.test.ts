@@ -68,6 +68,35 @@ test.each([
   expect(search).toMatchObject({ min_total_minutes: min, max_total_minutes: max });
 });
 
+test("the on/off food rules are sent only when on", () => {
+  const off = searchFor({ ...emptyDevice, pantry: ["paneer"] }, noMood);
+  for (const key of [
+    "high_protein",
+    "high_fibre",
+    "no_onion_garlic",
+    "lighter_carbs",
+    "iron_rich",
+  ])
+    expect(off).not.toHaveProperty(key);
+
+  const on = searchFor(
+    {
+      ...emptyDevice,
+      pantry: ["paneer"],
+      noOnionGarlic: true,
+      lighterCarbsOnly: true,
+      ironRichOnly: true,
+    },
+    noMood,
+  );
+  expect(on).toMatchObject({
+    no_onion_garlic: true,
+    lighter_carbs: true,
+    iron_rich: true,
+  });
+  expect(on).not.toHaveProperty("high_protein");
+});
+
 test("past the limit, staples go before any ingredient the cook has", () => {
   const core = ids(MAX_INGREDIENTS, "core");
   const pantry = ["onion", ...core.slice(0, 10), "garlic", ...core.slice(10)];
