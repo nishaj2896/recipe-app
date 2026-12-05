@@ -56,6 +56,7 @@ from recipe_app.domain.food_rules import (
 )
 from recipe_app.domain.image import Image
 from recipe_app.domain.matching import (
+    WAIT_DEMOTION,
     AllStaplesMatch,
     Pantry,
     ScoredMatch,
@@ -64,10 +65,12 @@ from recipe_app.domain.matching import (
 from recipe_app.domain.nutrition_facts import Badge, NutritionFacts
 from recipe_app.domain.planner import PLAN_COURSES
 from recipe_app.domain.ranking import (
+    HIDE_WAIT_MINUTES,
     Ranking,
     SearchFilters,
     mood_fit,
     passes_filters,
+    waits,
     weather_fit,
 )
 from recipe_app.domain.recipe import PlanAhead, Recipe, RecipeTags
@@ -541,6 +544,11 @@ def _fit(filters: SearchFilters) -> ColumnElement[int] | None:
     if filters.weather:
         suits = _overlaps(recipes.c.weather, "fit_weather", filters.weather)
         parts.append(case((suits, 1), else_=0))
+    if filters.max_total_minutes is not None:
+        # ADR-0009 rule 6: below every recipe without a plan-ahead wait.
+        parts.append(
+            case((recipes.c.wait_minutes.is_not(None), -WAIT_DEMOTION), else_=0)
+        )
     return sum(parts[1:], parts[0]).label("fit")
 
 
@@ -549,6 +557,7 @@ def _fitted[M: (ScoredMatch, AllStaplesMatch)](match: M, filters: SearchFilters)
         match,
         mood_fit=mood_fit(match.recipe, filters),
         weather_fit=weather_fit(match.recipe, filters),
+        waits=waits(match.recipe, filters),
     )
 
 
@@ -773,6 +782,12 @@ def _filters(filters: SearchFilters) -> list[ColumnElement[bool]]:
     conditions = _food_rule_conditions(filters)
     if filters.max_total_minutes is not None:
         conditions.append(recipes.c.total_minutes <= filters.max_total_minutes)
+        conditions.append(
+            or_(
+                recipes.c.wait_minutes.is_(None),
+                recipes.c.wait_minutes < HIDE_WAIT_MINUTES,
+            )
+        )
     if filters.min_total_minutes is not None:
         conditions.append(recipes.c.total_minutes >= filters.min_total_minutes)
     if filters.hidden_recipe_ids:
