@@ -459,3 +459,107 @@ def test_check_retries_a_network_error_once(photos: ModuleType) -> None:
 
     assert problems == ["https://h/down.webp: name not resolved"]
     assert calls == {"https://h/blip.webp": 2, "https://h/down.webp": 2}
+
+
+# --- ingredient photos (ADR-0021 rule 13) ------------------------------------
+
+
+def square_picture(path: Path, side: int = 1024) -> None:
+    """Slate with a white sparkle where the image tool puts it."""
+    image = Image.new("RGB", (side, side), (40, 40, 40))
+    mark = round(0.88 * side)
+    image.paste((255, 255, 255), (mark - 20, mark - 20, mark + 20, mark + 20))
+    image.save(path)
+
+
+def test_ingredient_pictures_match_by_id_and_leave_out_the_mark(
+    photos: ModuleType, tmp_path: Path
+) -> None:
+    source = tmp_path / "in"
+    source.mkdir()
+    square_picture(source / "paneer.png")
+    square_picture(source / "nothing-like-this.png")
+    out = tmp_path / "out"
+
+    entries = photos.build_ingredients(
+        source, out, photos.ingredients(DATA), {"paneer": "Paneer"}
+    )
+
+    assert [(e.ingredient_id, e.alt, e.sizes) for e in entries] == [
+        ("paneer", "Paneer", [400, 800])
+    ]
+    folder = out / entries[0].folder()
+    assert entries[0].folder().startswith("ingredients/paneer/")
+    with Image.open(folder / "800.webp") as built:
+        # No pixel as bright as the sparkle is left.
+        assert sum(built.convert("L").histogram()[100:]) == 0
+    assert (
+        json.loads((out / "manifest.json").read_text())[0]["ingredient_id"] == "paneer"
+    )
+
+
+def test_a_picture_that_is_not_square_stops_the_ingredient_build(
+    photos: ModuleType, tmp_path: Path
+) -> None:
+    source = tmp_path / "in"
+    source.mkdir()
+    Image.new("RGB", (1408, 768)).save(source / "onion.png")
+
+    with pytest.raises(photos.PhotoError, match="not square"):
+        photos.build_ingredients(source, tmp_path / "out", {"onion": "onion"}, {})
+
+
+def test_apply_writes_and_replaces_ingredient_image_lines(
+    photos: ModuleType, tmp_path: Path
+) -> None:
+    catalog = tmp_path / "ingredients.v1.toml"
+    shutil.copy(DATA / "ingredients.v1.toml", catalog)
+    entry = photos.Entry(
+        recipe_id="",
+        name="Paneer",
+        source="paneer.png",
+        version="0123456789ab",
+        sizes=[400, 800],
+        alt="Paneer",
+        ingredient_id="paneer",
+    )
+
+    assert photos.apply_ingredients([entry], catalog) == 1
+    newer = dataclasses.replace(entry, version="ba9876543210")
+    assert photos.apply_ingredients([newer], catalog) == 1
+
+    rows = tomllib.loads(catalog.read_text())["ingredient"]
+    paneer = next(row for row in rows if row["id"] == "paneer")
+    assert paneer["image"] == {
+        "version": "ba9876543210",
+        "sizes": [400, 800],
+        "alt": "Paneer",
+    }
+    assert sum("image" in row for row in rows) == 1
+    assert load_catalog(tmp_path).by_id["paneer"].image is not None
+
+
+def test_apply_replaces_an_ingredient_image_line_wherever_it_is(
+    photos: ModuleType, tmp_path: Path
+) -> None:
+    catalog = tmp_path / "ingredients.v1.toml"
+    text = (DATA / "ingredients.v1.toml").read_text()
+    old = 'image = { version = "0123456789ab", sizes = [400, 800], alt = "Old" }'
+    above = f'id = "paneer"\n{old}'
+    catalog.write_text(text.replace('id = "paneer"', above, 1))
+    entry = photos.Entry(
+        recipe_id="",
+        name="Paneer",
+        source="paneer.png",
+        version="ba9876543210",
+        sizes=[400, 800],
+        alt="Paneer",
+        ingredient_id="paneer",
+    )
+
+    assert photos.apply_ingredients([entry], catalog) == 1
+
+    rows = tomllib.loads(catalog.read_text())["ingredient"]
+    paneer = next(row for row in rows if row["id"] == "paneer")
+    assert paneer["image"]["version"] == "ba9876543210"
+    assert catalog.read_text().count("image = ") == 1

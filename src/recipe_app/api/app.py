@@ -177,7 +177,9 @@ def _serve(
     app.state.service = service
     app.state.photos = photos
     app.state.metrics.serve_catalog(catalog.content_hash)
-    app.state.ingredients_body = _cache(presenters.ingredients_response(catalog))
+    app.state.ingredients_body = _cache(
+        presenters.ingredients_response(catalog, photos)
+    )
     app.state.staples_body = _cache(presenters.staples_response(catalog))
 
 

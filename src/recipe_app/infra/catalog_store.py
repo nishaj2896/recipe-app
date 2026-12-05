@@ -18,6 +18,7 @@ from recipe_app.domain.catalog import (
     IngredientClass,
     StapleKind,
 )
+from recipe_app.domain.image import Image
 from recipe_app.domain.tags import Allergen
 from recipe_app.infra.tables import (
     catalog_state,
@@ -101,6 +102,13 @@ async def read_catalog(engine: AsyncEngine) -> IngredientCatalog:
             retired=row["retired"],
             allergens=tuple(Allergen(value) for value in row["allergens"]),
             jain=row["jain"],
+            image=None
+            if row["image_version"] is None
+            else Image(
+                version=row["image_version"],
+                sizes=tuple(row["image_sizes"]),
+                alt=row["image_alt"],
+            ),
         )
         for row in ingredient_rows
     }

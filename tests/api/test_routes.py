@@ -1,9 +1,14 @@
+from dataclasses import replace
+from types import MappingProxyType
+
 import pytest
 from httpx import AsyncClient
 
 from recipe_app.api.problems import NOT_READY, PROBLEM_MEDIA_TYPE
 from recipe_app.api.readiness import begin_draining, stop_draining
+from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.domain.food_rules import LIGHTER_CARBS_BELOW_G, ONION_GARLIC_IDS
+from recipe_app.domain.image import Image
 from tests.apps import AppFactory, client_for
 
 pytestmark = pytest.mark.anyio
@@ -319,7 +324,33 @@ async def test_ingredient_entry_shape(client: AsyncClient) -> None:
         "category": {"id": "vegetables", "name": potato["category"]["name"]},
         "diet": "vegan",
         "search_terms": potato["search_terms"],
+        "image": potato["image"],
     }
+
+
+async def test_an_ingredient_with_a_photo_lists_its_urls(
+    make_app: AppFactory, real_catalog: IngredientCatalog
+) -> None:
+    photo = Image(version="0123456789ab", sizes=(400, 800), alt="Paneer")
+    paneer = replace(real_catalog.by_id["paneer"], image=photo)
+    catalog = replace(
+        real_catalog, by_id=MappingProxyType({**real_catalog.by_id, "paneer": paneer})
+    )
+
+    async with client_for(make_app(catalog=catalog)) as client:
+        body = (await client.get("/api/v1/ingredients")).json()
+
+    image = next(i for i in body["ingredients"] if i["id"] == "paneer")["image"]
+    folder = "/ingredients/paneer/0123456789ab"
+    assert image["alt"] == "Paneer"
+    assert image["url"].endswith(f"{folder}/800.webp")
+    assert [
+        (s["width"], s["url"].endswith(f"{folder}/{s['width']}.webp"))
+        for s in image["sizes"]
+    ] == [
+        (400, True),
+        (800, True),
+    ]
 
 
 async def test_healthz(client: AsyncClient) -> None:

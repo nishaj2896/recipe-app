@@ -90,6 +90,9 @@ async def sync(
                     "retired": item.retired,
                     "allergens": [allergen.value for allergen in item.allergens],
                     "jain": item.jain,
+                    "image_version": item.image.version if item.image else None,
+                    "image_sizes": list(item.image.sizes) if item.image else None,
+                    "image_alt": item.image.alt if item.image else None,
                 }
                 for item in catalog.by_id.values()
             ],
