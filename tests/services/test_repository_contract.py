@@ -101,6 +101,9 @@ def test_summaries_of_nothing_is_empty(repository: RecipeRepository) -> None:
     weather=st.frozensets(st.sampled_from(Weather), max_size=3),
     high_protein=st.booleans(),
     high_fibre=st.booleans(),
+    no_onion_garlic=st.booleans(),
+    lighter_carbs=st.booleans(),
+    iron_rich=st.booleans(),
 )
 def test_ranked_pages_through_exactly_the_domain_ranking(
     repository: RecipeRepository,
@@ -119,6 +122,9 @@ def test_ranked_pages_through_exactly_the_domain_ranking(
     weather: frozenset[Weather],
     high_protein: bool,
     high_fibre: bool,
+    no_onion_garlic: bool,
+    lighter_carbs: bool,
+    iron_rich: bool,
 ) -> None:
     """Walking every page gives the domain's ranking of every recipe, in order
     (ADR-0007 rule 6), with every filter and mood pick (ADR-0012 rules 4 to
@@ -140,6 +146,9 @@ def test_ranked_pages_through_exactly_the_domain_ranking(
         weather=weather,
         high_protein=high_protein,
         high_fibre=high_fibre,
+        no_onion_garlic=no_onion_garlic,
+        lighter_carbs=lighter_carbs,
+        iron_rich=iron_rich,
     )
     expected = rank(SEED, pantry, filters)
 

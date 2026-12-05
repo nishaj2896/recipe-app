@@ -9,6 +9,11 @@ import pytest
 
 from recipe_app.domain.book import RecipeBook
 from recipe_app.domain.catalog import Diet, IngredientCatalog, IngredientClass
+from recipe_app.domain.food_rules import (
+    ALLIUMS,
+    ONION_GARLIC_IDS,
+    READY_MADE_WITH_ALLIUMS,
+)
 from recipe_app.domain.names import name_problem
 from recipe_app.domain.recipe import Recipe
 from recipe_app.infra.data import load_catalog, load_recipes
@@ -96,3 +101,50 @@ def test_no_jain_recipe_rests_a_dough_overnight(seed_book: RecipeBook) -> None:
     ]
 
     assert resting == []
+
+
+# Catalog ids that name an allium but aren't one (none yet). Add an id here
+# only with a comment saying why, so "No onion, garlic" can't miss one.
+NOT_ALLIUMS: frozenset[str] = frozenset()
+
+
+def test_every_onion_or_garlic_ingredient_is_in_the_food_rule(
+    real_catalog: IngredientCatalog,
+) -> None:
+    """ADR-0012 rule 15: a new onion or garlic ingredient joins the list."""
+    looks_like = re.compile(r"onion|garlic|shallot|leek|chive|scallion|ramps?\b")
+    found = {
+        item.id
+        for item in real_catalog.by_id.values()
+        if looks_like.search(item.id) or looks_like.search(item.name.lower())
+    }
+
+    assert found - NOT_ALLIUMS == ALLIUMS
+
+
+# Jain-unsafe sauces and seasonings with no onion or garlic, each with why.
+READY_MADE_WITHOUT_ALLIUMS: frozenset[str] = frozenset(
+    {
+        "horseradish-sauce",  # horseradish, vinegar, cream or oil
+        "mirin",  # rice wine
+        "nutritional-yeast",  # yeast, which is why it isn't Jain
+        "sake",
+        "shaoxing-wine",
+    }
+)
+READY_MADE = {"sauces-and-condiments", "spices-and-seasonings", "oils-and-fats"}
+
+
+def test_every_jain_unsafe_sauce_or_seasoning_takes_a_side(
+    real_catalog: IngredientCatalog,
+) -> None:
+    """A ready-made item that isn't Jain often hides onion or garlic, so each
+    one is listed as having them or, with a reason, as not (ADR-0012 rule 15)."""
+    unsafe = {
+        item.id
+        for item in real_catalog.by_id.values()
+        if not item.jain and item.category in READY_MADE
+    }
+
+    assert unsafe - ONION_GARLIC_IDS == READY_MADE_WITHOUT_ALLIUMS
+    assert set(real_catalog.by_id) >= READY_MADE_WITH_ALLIUMS

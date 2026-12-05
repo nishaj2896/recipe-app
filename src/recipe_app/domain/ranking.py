@@ -7,6 +7,7 @@ from dataclasses import dataclass, field, replace
 from uuid import UUID
 
 from recipe_app.domain.catalog import Diet
+from recipe_app.domain.food_rules import LIGHTER_CARBS_BELOW_G, ONION_GARLIC_IDS
 from recipe_app.domain.matching import (
     AllStaplesMatch,
     Pantry,
@@ -40,6 +41,10 @@ class SearchFilters:
     # Only recipes that earn the badge (ADR-0020 rule 7).
     high_protein: bool = False
     high_fibre: bool = False
+    # ADR-0012 rule 15 and ADR-0020 rule 9.
+    no_onion_garlic: bool = False
+    lighter_carbs: bool = False
+    iron_rich: bool = False
 
     @property
     def ranks_by_fit(self) -> bool:
@@ -127,6 +132,23 @@ def passes_filters(recipe: Recipe, filters: SearchFilters) -> bool:
         or (filters.moods and filters.moods.isdisjoint(tags.moods))
         or (filters.high_protein and not _earns(recipe, Badge.HIGH_PROTEIN))
         or (filters.high_fibre and not _earns(recipe, Badge.HIGH_FIBRE))
+        or (
+            filters.no_onion_garlic
+            and any(item.id in ONION_GARLIC_IDS for item in recipe.ingredients)
+        )
+        or (filters.lighter_carbs and not _lighter_on_carbs(recipe))
+        or (
+            filters.iron_rich
+            and (recipe.nutrition is None or not recipe.nutrition.iron_rich)
+        )
+    )
+
+
+def _lighter_on_carbs(recipe: Recipe) -> bool:
+    """A recipe with no nutrition yet can't show it is, so the filter drops it."""
+    return (
+        recipe.nutrition is not None
+        and recipe.nutrition.carbs_g < LIGHTER_CARBS_BELOW_G
     )
 
 

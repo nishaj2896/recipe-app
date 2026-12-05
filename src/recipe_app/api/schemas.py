@@ -23,6 +23,7 @@ from pydantic_core import PydanticCustomError
 from recipe_app.domain.catalog import MAX_ID_LENGTH, SLUG, Diet
 from recipe_app.domain.cursor import MAX_CURSOR_LENGTH
 from recipe_app.domain.deck import MAX_DECK_SIZE
+from recipe_app.domain.food_rules import LIGHTER_CARBS_BELOW_G
 from recipe_app.domain.matching import IgnoredReason
 from recipe_app.domain.nutrition_facts import Badge
 from recipe_app.domain.tags import Allergen, Course, Cuisine, Mood, Weather
@@ -136,6 +137,30 @@ class SearchRequest(BaseModel):
         False,
         strict=True,
         description='Only recipes with the "high-fibre" badge (ADR-0020 rule 7).',
+    )
+    no_onion_garlic: bool = Field(
+        False,
+        strict=True,
+        description=(
+            "Leaves out recipes with onion, garlic or another allium"
+            " (ADR-0012 rule 15). Best-effort: ready-made ingredients can hide them."
+        ),
+    )
+    lighter_carbs: bool = Field(
+        False,
+        strict=True,
+        description=(
+            f"Only recipes under {LIGHTER_CARBS_BELOW_G} g of carbohydrate a serving"
+            " (ADR-0012 rule 15)."
+        ),
+    )
+    iron_rich: bool = Field(
+        False,
+        strict=True,
+        description=(
+            "Only recipes with at least 4.2 mg of iron a serving and 1 mg per"
+            " 100 kcal (ADR-0020 rule 9)."
+        ),
     )
 
     @field_validator("min_total_minutes")

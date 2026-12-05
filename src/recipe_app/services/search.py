@@ -50,6 +50,9 @@ class SearchQuery:
     weather: frozenset[Weather] = field(default_factory=frozenset)
     high_protein: bool = False
     high_fibre: bool = False
+    no_onion_garlic: bool = False
+    lighter_carbs: bool = False
+    iron_rich: bool = False
 
     def __post_init__(self) -> None:
         # Here, not in build_deck, so a bad limit fails before any I/O.
@@ -114,6 +117,9 @@ class RecipeService:
                 weather=query.weather,
                 high_protein=query.high_protein,
                 high_fibre=query.high_fibre,
+                no_onion_garlic=query.no_onion_garlic,
+                lighter_carbs=query.lighter_carbs,
+                iron_rich=query.iron_rich,
             ),
         )
         # The cursor first: it is the cheapest check and the likeliest to fail.
@@ -149,6 +155,9 @@ class RecipeService:
             weather=query.weather,
             high_protein=query.high_protein,
             high_fibre=query.high_fibre,
+            no_onion_garlic=query.no_onion_garlic,
+            lighter_carbs=query.lighter_carbs,
+            iron_rich=query.iron_rich,
         )
 
         # One more than a deck per tier: the extra one says whether a next deck exists.

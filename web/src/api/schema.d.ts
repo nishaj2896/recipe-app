@@ -690,11 +690,23 @@ export interface components {
       /** Ingredient Ids */
       ingredient_ids: string[];
       /**
+       * Iron Rich
+       * @description Only recipes with at least 4.2 mg of iron a serving and 1 mg per 100 kcal (ADR-0020 rule 9).
+       * @default false
+       */
+      iron_rich: boolean;
+      /**
        * Jain
        * @description Only Jain recipes; needs `diet` vegetarian or vegan.
        * @default false
        */
       jain: boolean;
+      /**
+       * Lighter Carbs
+       * @description Only recipes under 30 g of carbohydrate a serving (ADR-0012 rule 15).
+       * @default false
+       */
+      lighter_carbs: boolean;
       /**
        * Limit
        * @default 20
@@ -713,6 +725,12 @@ export interface components {
        * @default []
        */
       moods: components["schemas"]["Mood"][];
+      /**
+       * No Onion Garlic
+       * @description Leaves out recipes with onion, garlic or another allium (ADR-0012 rule 15). Best-effort: ready-made ingredients can hide them.
+       * @default false
+       */
+      no_onion_garlic: boolean;
       /**
        * Weather
        * @description Never removes a recipe; ones that suit any come first.

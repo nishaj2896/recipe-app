@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-11-12
-- Amended: 2026-12-04 (rule 2: the stricter Jain rule, decided by Nisha: no yeast or yeast-leavened bread, sprouted pulses, brinjal, cauliflower or figs, and no batter fermented or pulses sprouted in a plan-ahead wait)
+- Amended: 2026-12-04 (rule 2: the stricter Jain rule, decided by Nisha: no yeast or yeast-leavened bread, sprouted pulses, brinjal, cauliflower or figs, and no batter fermented or pulses sprouted in a plan-ahead wait); 2026-12-04 (rule 15: the No onion, garlic and Lighter on carbs food rules, decided by Nisha)
 - Deciders: Nisha
 - Amends: ADR-0002 rule 6 (Jain sits beside the diet order, not in it), ADR-0003 rules 5, 6 and 9 (new filters, mood and weather fit first in the sort key, more fields in the cursor's `req`), ADR-0006 rule 5 (the device store gains food rules and mood picks), ADR-0008 rule 7 (the recipe detail and the search cards gain fields)
 - Related: ADR-0007 (Postgres ranks), ADR-0009 (plan-ahead label), the approved mockups (12 Nov 2026)
@@ -106,6 +106,13 @@ The dropdown also shows matching ingredients ("tap to add to pantry") from the c
 3. Content: allergens and Jain flags on all ingredients, then cuisine, courses, moods, weather and aliases on all 1,000 recipes, then pairings, in pull requests of about 200 recipes. Then a pull request makes cuisine, courses and moods required.
 4. API: the new filters, the sort key, recipe search and the latency budget.
 5. Web: food rules, search, the mood screen, the deck chip and the recipe screen.
+
+**15. On/off food rules.** *Added and decided 4 Dec 2026.* The search request gains two strict booleans, each `false` by default and, like the badge filters (ADR-0020 rule 7), in the cursor's `req` only when on, so older cursors still match:
+
+- `no_onion_garlic` leaves out every recipe with an onion, garlic or another allium, as an ingredient or an assumed staple. The ids are listed in `domain/food_rules.py`: the alliums themselves (onion, garlic, shallot, leek, spring onions, spring garlic, chives, their powders and the sauces and pastes named for them), and ready-made sauces, seasonings and stocks that usually carry them (ketchup, salsa, hoisin, green chutney, vegetable stock, taco seasoning and the like). Two seed tests keep the lists honest: one fails when the catalog gains an id or name that looks like an allium but isn't listed, the other when a sauce, seasoning or oil that isn't Jain is neither listed nor named, with a reason, as free of them. Like allergens, it is best-effort: a brand can differ. It is separate from Jain (rule 2), which also leaves out root vegetables and more.
+- `lighter_carbs` keeps only recipes under 30 g of carbohydrate a serving, as the recipe screen shows it (ADR-0020 rule 5). A recipe with no nutrition yet is left out. The app calls it "Lighter on carbs" and makes no health claim: no "low carb" (a regulated wording in some markets), and no "diabetic-friendly".
+
+Gluten-free, dairy-free, nut-free and egg-free need nothing new here: they are `avoid_allergens` (rule 4) with `gluten`, `dairy`, `peanuts` and `tree-nuts`, or `egg`, which the apps show as "Free from" choices. A recipe's tags ("Gluten-free", "Dairy-free") come from the `allergens` it already carries. Because a gluten-free tag rests on the ingredient list alone, the recipe screen adds "No gluten in the ingredients", and names hing (asafoetida), which this catalog doesn't count as gluten but which is often cut with wheat flour (rule 4).
 
 ## Consequences
 

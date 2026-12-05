@@ -152,6 +152,9 @@ def test_omitted_diet_fingerprints_as_non_veg() -> None:
                 ("weather", (Weather.WARMING,)),
                 ("high_protein", True),
                 ("high_fibre", True),
+                ("no_onion_garlic", True),
+                ("lighter_carbs", True),
+                ("iron_rich", True),
             )
         ),
     ],
@@ -170,6 +173,9 @@ def test_badge_filters_left_off_keep_an_older_fingerprint() -> None:
             excluded_staples=("turmeric",),
             high_protein=False,
             high_fibre=False,
+            no_onion_garlic=False,
+            lighter_carbs=False,
+            iron_rich=False,
         )
         == REQ
     )
