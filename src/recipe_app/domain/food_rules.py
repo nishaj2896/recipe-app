@@ -65,9 +65,11 @@ READY_MADE_WITH_ALLIUMS: frozenset[str] = frozenset(
 ONION_GARLIC_IDS: frozenset[str] = ALLIUMS | READY_MADE_WITH_ALLIUMS
 
 # The halal rule (ADR-0012 rule 16): pork and what is made from it, gelatin
-# (usually from pork), and alcohol, cooking wines included. Vinegars and
-# vanilla extract stay: the alcohol in them is transformed or a trace, the
-# common view. Meat itself can't be checked; the apps say to use halal meat.
+# (usually from pork), animal rennet, and alcohol, cooking wines and the
+# sauces made with them included. Vinegars, flavouring extracts and brewed
+# sauces stay: the alcohol in them is transformed or a trace, the common
+# view. Cheese stays too. Meat itself can't be checked; the apps say to use
+# halal meat.
 NOT_HALAL_IDS: frozenset[str] = frozenset(
     {
         "bacon",
@@ -84,6 +86,7 @@ NOT_HALAL_IDS: frozenset[str] = frozenset(
         "pork-belly",
         "prosciutto",
         "red-wine",
+        "rennet",  # animal rennet; cheeses stay (most use microbial rennet)
         "rum",
         "sake",
         "salami",
