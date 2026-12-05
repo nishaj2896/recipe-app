@@ -156,6 +156,8 @@ export function RecipeDetail({
   const labelCheck = freeTags.includes("Gluten-free")
     ? labelCheckSentence(detail.ingredients)
     : null;
+  // The footnote (and the tag's star) only when there is something to check.
+  const glutenNote = hingWarning || labelCheck !== null;
   const pairs = detail.pairs_with.filter((pair) => keepsRules(pair, rules));
   const isSaved = saved.includes(detail.id);
   const serves = detail.serves;
@@ -211,10 +213,12 @@ export function RecipeDetail({
       <NutritionBadges
         badges={detail.nutrition?.badges ?? []}
         only={CARD_BADGES}
-        tags={freeTags.map((tag) => (tag === "Gluten-free" ? "Gluten-free *" : tag))}
+        tags={freeTags.map((tag) =>
+          tag === "Gluten-free" && glutenNote ? "Gluten-free *" : tag,
+        )}
         chosen={chosenPills}
       />
-      {freeTags.includes("Gluten-free") && (
+      {glutenNote && (
         <p className={styles.footnote}>
           <span className={styles.star} aria-hidden="true">
             *
