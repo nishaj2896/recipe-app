@@ -90,6 +90,17 @@
             "title": "Id",
             "type": "string"
           },
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RecipeImage"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Its photo, for the pantry's shelf tiles (ADR-0021 rule 13)."
+          },
           "kind": {
             "anyOf": [
               {

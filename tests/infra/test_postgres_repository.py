@@ -13,9 +13,10 @@ from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 from recipe_app.domain.catalog import IngredientCatalog, parse_catalog
 from recipe_app.domain.content import Amount, RecipeContent, RecipeWithContent
 from recipe_app.domain.cursor import Position
+from recipe_app.domain.image import Image
 from recipe_app.domain.matching import max_core_weight, resolve_pantry
 from recipe_app.domain.ranking import Ranking, SearchFilters
-from recipe_app.domain.recipe import Image, Recipe, build_recipe
+from recipe_app.domain.recipe import Recipe, build_recipe
 from recipe_app.domain.scoring import score_int
 from recipe_app.domain.units import Unit
 from recipe_app.infra import postgres

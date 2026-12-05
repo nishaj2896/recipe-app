@@ -10,9 +10,10 @@ from recipe_app.api.presenters import (
 )
 from recipe_app.domain.catalog import parse_catalog
 from recipe_app.domain.content import Amount, RecipeContent, RecipeWithContent
+from recipe_app.domain.image import Image
 from recipe_app.domain.matching import ScoredMatch
 from recipe_app.domain.nutrition_facts import Badge, NutritionFacts
-from recipe_app.domain.recipe import Image, Recipe, build_recipe
+from recipe_app.domain.recipe import Recipe, build_recipe
 from recipe_app.domain.recipe_search import Found
 from recipe_app.domain.units import Unit
 from tests.domain.factories import catalog, category, ingredient
@@ -332,3 +333,16 @@ def test_the_card_carries_tags_and_allergens() -> None:
     assert card.jain is True
     assert card.weather_fit is False
     assert _scored_card(replace(match, weather_fit=True), PHOTOS).weather_fit is True
+
+
+def test_an_ingredient_photo_lives_under_ingredients() -> None:
+    photos = PhotoLinks("https://images.stovekin.app")
+    photo = Image(version="0123456789ab", sizes=(400, 800), alt="Paneer")
+
+    image = photos.ingredient_image("paneer", photo)
+
+    assert image is not None
+    folder = "https://images.stovekin.app/ingredients/paneer/0123456789ab"
+    assert image.url == f"{folder}/800.webp"
+    assert [s.url for s in image.sizes] == [f"{folder}/400.webp", f"{folder}/800.webp"]
+    assert photos.ingredient_image("paneer", None) is None

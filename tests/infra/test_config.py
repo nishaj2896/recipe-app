@@ -39,6 +39,8 @@ VARIABLES = (
     "OTEL_TRACES_SAMPLER",
     "TRACE_TRUST_INCOMING",
     "RECIPE_APP_MEDIA_URL",
+    "RECIPE_APP_ENVIRONMENT",
+    "ORIGIN_AUTH_KEYS",
 )
 
 
@@ -488,3 +490,91 @@ def test_an_empty_media_url_is_the_photo_host(environ: pytest.MonkeyPatch) -> No
     environ.setenv("RECIPE_APP_MEDIA_URL", " ")
 
     assert ApiSettings.from_env().media_url == "https://images.stovekin.app"
+
+
+# RECIPE_APP_ENVIRONMENT and ORIGIN_AUTH_KEYS (ADR-0024 rule 2a)
+
+ORIGIN_KEY = "Ab3_-" * 8
+OTHER_ORIGIN_KEY = "Zy9-_" * 8
+
+
+def test_the_origin_lock_is_off_by_default(environ: pytest.MonkeyPatch) -> None:
+    set_api(environ)
+
+    settings = ApiSettings.from_env()
+
+    assert settings.environment is None
+    assert settings.origin_keys == ()
+    assert settings.summary()["ORIGIN_AUTH_KEYS"] == "(origin lock off)"
+    assert settings.summary()["RECIPE_APP_ENVIRONMENT"] == "(development)"
+
+
+def test_production_needs_an_origin_key(environ: pytest.MonkeyPatch) -> None:
+    """The lock fails closed: no deploy route can ship without it."""
+    set_api(environ)
+    environ.setenv("RECIPE_APP_ENVIRONMENT", "production")
+
+    with pytest.raises(
+        ConfigError,
+        match=(
+            r"^ORIGIN_AUTH_KEYS: must be set when "
+            r"RECIPE_APP_ENVIRONMENT is production$"
+        ),
+    ):
+        ApiSettings.from_env()
+
+
+@pytest.mark.parametrize("value", ["prod", "Production", "production ", "staging"])
+def test_an_unknown_environment_refuses_to_start(
+    environ: pytest.MonkeyPatch, value: str
+) -> None:
+    """A typo must not quietly turn the lock off."""
+    set_api(environ)
+    environ.setenv("ORIGIN_AUTH_KEYS", ORIGIN_KEY)
+    environ.setenv("RECIPE_APP_ENVIRONMENT", value)
+
+    with pytest.raises(
+        ConfigError,
+        match=r"^RECIPE_APP_ENVIRONMENT: must be unset or exactly production$",
+    ):
+        ApiSettings.from_env()
+
+
+def test_production_with_keys_loads(environ: pytest.MonkeyPatch) -> None:
+    set_api(environ)
+    environ.setenv("RECIPE_APP_ENVIRONMENT", "production")
+    environ.setenv("ORIGIN_AUTH_KEYS", f"{ORIGIN_KEY}, {OTHER_ORIGIN_KEY}")
+
+    settings = ApiSettings.from_env()
+
+    assert settings.environment == "production"
+    assert settings.origin_keys == (ORIGIN_KEY.encode(), OTHER_ORIGIN_KEY.encode())
+    summary = settings.summary()
+    assert summary["ORIGIN_AUTH_KEYS"] == "2 keys"
+    assert ORIGIN_KEY not in str(summary)
+    assert ORIGIN_KEY not in repr(settings)
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        pytest.param("short", "each key must be at least 32", id="short"),
+        pytest.param("a" * 31 + " " + "b", "each key must be at least 32", id="space"),
+        pytest.param("é" * 40, "each key must be at least 32", id="not-url-safe"),
+        pytest.param(f"{ORIGIN_KEY},", "each key must be at least 32", id="empty-part"),
+        pytest.param(
+            ",".join([ORIGIN_KEY, OTHER_ORIGIN_KEY, "c" * 40]), "at most 2", id="three"
+        ),
+        pytest.param(f"{ORIGIN_KEY},{ORIGIN_KEY}", "keys must differ", id="twice"),
+    ],
+)
+def test_bad_origin_keys_refuse_to_start(
+    environ: pytest.MonkeyPatch, value: str, expected: str
+) -> None:
+    set_api(environ)
+    environ.setenv("ORIGIN_AUTH_KEYS", value)
+
+    with pytest.raises(ConfigError, match=f"^ORIGIN_AUTH_KEYS: {expected}") as caught:
+        ApiSettings.from_env()
+
+    assert ORIGIN_KEY not in str(caught.value)

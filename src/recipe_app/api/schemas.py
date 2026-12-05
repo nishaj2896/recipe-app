@@ -654,6 +654,10 @@ class CatalogIngredient(BaseModel):
     category: CategoryRef
     diet: Diet
     search_terms: list[str]
+    image: RecipeImage | None = Field(
+        default=None,
+        description="Its photo, for the pantry's shelf tiles (ADR-0021 rule 13).",
+    )
 
 
 class IngredientsResponse(BaseModel):

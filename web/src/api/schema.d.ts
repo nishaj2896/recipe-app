@@ -272,6 +272,8 @@ export interface components {
       diet: components["schemas"]["Diet"];
       /** Id */
       id: string;
+      /** @description Its photo, for the pantry's shelf tiles (ADR-0021 rule 13). */
+      image?: components["schemas"]["RecipeImage"] | null;
       /** Kind */
       kind: ("fresh" | "pantry") | null;
       /** Name */

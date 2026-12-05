@@ -171,3 +171,10 @@ def test_a_migration_behind_a_held_lock_gives_up(empty_database_url: str) -> Non
 
     assert getattr(caught.value.orig, "sqlstate", None) == "55P03"
     assert 4.5 < waited < 15
+
+
+def test_every_migration_imports_outside_a_migration_run() -> None:
+    # `alembic heads` and `alembic history` import each revision without a
+    # migration context, so a revision may not call `op` at import time.
+    command.heads(alembic_config("postgresql+psycopg://unused/unused"))
+    command.history(alembic_config("postgresql+psycopg://unused/unused"))

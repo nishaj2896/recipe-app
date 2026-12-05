@@ -48,6 +48,7 @@ from recipe_app.domain.catalog import Diet, IngredientCatalog
 from recipe_app.domain.content import Amount, RecipeContent, RecipeWithContent
 from recipe_app.domain.cursor import AllStaplesKey, Position, ScoredKey
 from recipe_app.domain.food_rules import LIGHTER_CARBS_BELOW_G, ONION_GARLIC_IDS
+from recipe_app.domain.image import Image
 from recipe_app.domain.matching import (
     AllStaplesMatch,
     Pantry,
@@ -63,7 +64,7 @@ from recipe_app.domain.ranking import (
     passes_filters,
     weather_fit,
 )
-from recipe_app.domain.recipe import Image, PlanAhead, Recipe, RecipeTags
+from recipe_app.domain.recipe import PlanAhead, Recipe, RecipeTags
 from recipe_app.domain.recipe_search import (
     MIN_SIMILARITY,
     Criterion,

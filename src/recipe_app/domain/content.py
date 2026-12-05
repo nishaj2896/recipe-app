@@ -1,26 +1,19 @@
 """What a cook needs beyond the matcher: servings, amounts, steps, photo (ADR-0008)."""
 
-import re
 from dataclasses import dataclass, field
 
 from recipe_app.domain.catalog import IngredientClass
-from recipe_app.domain.recipe import Image, Recipe
+from recipe_app.domain.image import Image, parse_image
+from recipe_app.domain.recipe import Recipe
 from recipe_app.domain.steps import StepMatcher, states_amount
 from recipe_app.domain.units import Unit, on_grid
 
 CONTENT_FIELDS = frozenset({"serves", "steps", "image"})
 INGREDIENT_ENTRY_FIELDS = frozenset({"id", "amount", "unit", "to_taste", "nutrients"})
-IMAGE_FIELDS = frozenset({"version", "sizes", "alt"})
 
 MIN_SERVES, MAX_SERVES = 1, 12
 MIN_STEPS, MAX_STEPS = 2, 20
 MAX_STEP_LENGTH = 400
-MAX_ALT_LENGTH = 200
-IMAGE_VERSION = re.compile(r"[0-9a-f]{12}")
-# Square widths in px (ADR-0021 rule 3): every photo has 400 and 800, and
-# 1200 only when its source is big enough.
-IMAGE_WIDTHS = (400, 800, 1200)
-REQUIRED_IMAGE_WIDTHS = frozenset({400, 800})
 
 
 @dataclass(frozen=True, slots=True)
@@ -81,7 +74,7 @@ def build_content(
 
     amounts = [_amount(entry, problems) for entry in entries]
     steps = _steps(row.get("steps"), problems)
-    image = _image(row.get("image"), problems)
+    image = parse_image(row.get("image"), problems)
     if steps:
         _check_steps(steps, recipe, matcher, problems)
 
@@ -178,36 +171,3 @@ def _check_steps(
         for item in recipe.ingredients
         if item.ingredient_class is not IngredientClass.STAPLE and item.id not in named
     )
-
-
-def _image(value: object, problems: list[str]) -> Image | None:
-    if value is None:
-        return None
-    if not isinstance(value, dict):
-        problems.append("image must be a table")
-        return None
-    before = len(problems)
-    problems.extend(
-        f"image: unknown field {name!r}" for name in sorted(set(value) - IMAGE_FIELDS)
-    )
-    version, sizes, alt = value.get("version"), value.get("sizes"), value.get("alt")
-    if not isinstance(version, str) or not IMAGE_VERSION.fullmatch(version):
-        problems.append("image version must be 12 lowercase hex characters")
-    if not _known_sizes(sizes):
-        problems.append(
-            "image sizes must be ascending, from "
-            f"{', '.join(map(str, IMAGE_WIDTHS))}, and include 400 and 800"
-        )
-    if not isinstance(alt, str) or not alt.strip() or len(alt) > MAX_ALT_LENGTH:
-        problems.append(f"image alt must be 1 to {MAX_ALT_LENGTH} characters")
-    if len(problems) > before:
-        return None
-    return Image(version=version, sizes=tuple(sizes), alt=alt)  # type: ignore[arg-type]  # checked
-
-
-def _known_sizes(sizes: object) -> bool:
-    if not isinstance(sizes, list) or not all(
-        type(width) is int and width in IMAGE_WIDTHS for width in sizes
-    ):
-        return False
-    return sizes == sorted(set(sizes)) and set(sizes) >= REQUIRED_IMAGE_WIDTHS

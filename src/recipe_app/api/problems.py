@@ -30,6 +30,7 @@ INVALID_CURSOR = "/problems/invalid-cursor"
 CURSOR_EXPIRED = "/problems/cursor-expired"
 SERVICE_UNAVAILABLE = "/problems/service-unavailable"
 NOT_READY = "/problems/not-ready"
+FORBIDDEN = "/problems/forbidden"
 UNKNOWN_INGREDIENT = "/problems/unknown-ingredient"
 # Advice, not a schedule: the web app never retries by itself (ADR-0013 rule 1).
 DEFAULT_RETRY_AFTER_SECONDS = 2
@@ -189,6 +190,19 @@ def service_unavailable(retry_after: int) -> JSONResponse:
     )
     response.headers["Retry-After"] = str(retry_after)
     return response
+
+
+def forbidden() -> JSONResponse:
+    """The origin lock's 403 (ADR-0024 rule 2a). It names no header and no
+    key: a caller that isn't the Worker learns only where to go instead."""
+    return problem_response(
+        Problem(
+            type=FORBIDDEN,
+            title="Forbidden",
+            status=403,
+            detail="Use https://api.stovekin.app.",
+        )
+    )
 
 
 def not_ready() -> JSONResponse:

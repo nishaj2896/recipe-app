@@ -8,6 +8,12 @@ Three steps, each safe to run again, and a check:
     uv run python scripts/photos.py apply /tmp/set7
     uv run python scripts/photos.py check
 
+Ingredient photos for the Pantry's shelves (ADR-0021 rule 13) take the same
+steps, with `build --ingredients`: each picture is matched by the ingredient
+id its prompt gives (`paneer.png`), the square is cropped in clear of the
+image tool's corner mark, and `apply` writes the image line into
+data/ingredients.v1.toml. Their files live under ingredients/<id>/.
+
 `build` matches each picture to its recipe by file name (`paneer-bhurji.png`,
 or `paneer-bhurji-2.png` for a redo), crops a square that leaves out the
 image tool's watermark corner, and writes the sizes as WebP under the
@@ -100,8 +106,12 @@ class Entry:
     alt: str
     original: str | None = None
     notes: list[str] = field(default_factory=list)
+    # Set for an ingredient's photo; recipe_id is then empty (ADR-0021 rule 13).
+    ingredient_id: str | None = None
 
     def folder(self) -> str:
+        if self.ingredient_id:
+            return f"ingredients/{self.ingredient_id}/{self.version}"
         return f"dishes/{self.recipe_id}/{self.version}"
 
 
@@ -238,6 +248,92 @@ def build(
     unused = sorted(set(offsets) - {slug(e.name) for e in entries})
     if unused:
         raise PhotoError(f"--x0 for no picture in this set: {', '.join(unused)}")
+    write_manifest(out, entries)
+    return entries
+
+
+# The image tool puts its sparkle 83.5 % to 93 % of the way along both sides
+# of a square picture. An ingredient photo keeps the centred square from 18 %
+# to 82 %: clear of the mark with a margin, and a tighter frame than the
+# prompt's, which suits a small tile (ADR-0021 rule 13).
+INGREDIENT_CROP = (0.18, 0.82)
+
+
+def ingredient_square(picture: PILImage.Image) -> PILImage.Image:
+    side = min(picture.size)
+    start, end = (round(share * side) for share in INGREDIENT_CROP)
+    return picture.convert("RGB").crop((start, start, end, end))
+
+
+def ingredients(data_dir: Path = DATA_DIR) -> dict[str, str]:
+    """Every live ingredient's id, by id and by its name's slug -> id."""
+    catalog = load_catalog(data_dir)
+    found: dict[str, str] = {}
+    for item in catalog.by_id.values():
+        if not item.retired:
+            found[item.id] = item.id
+            found.setdefault(slug(item.name), item.id)
+    return found
+
+
+def build_ingredients(
+    source_dir: Path, out: Path, by_name: dict[str, str], names: dict[str, str]
+) -> list[Entry]:
+    """Ingredient pictures: a square cropped in, clear of the corner mark.
+
+    `by_name` maps a file stem (an id, or a name's slug) to the id; `names`
+    gives each id's display name, which is also its alt text."""
+    entries: list[Entry] = []
+    seen: dict[str, str] = {}
+    for path in sorted(source_dir.iterdir()):
+        if path.suffix.lower() not in SOURCE_SUFFIXES:
+            continue
+        stem = slug(path.stem.replace("_", " "))
+        ingredient_id = by_name.get(stem) or by_name.get(REDO.sub("", stem))
+        if ingredient_id is None:
+            print(f"SKIP {path.name}: no ingredient with this name", file=sys.stderr)
+            continue
+        if ingredient_id in seen:
+            raise PhotoError(
+                f"{path.name} and {seen[ingredient_id]} are both {ingredient_id}"
+            )
+        seen[ingredient_id] = path.name
+        raw = path.read_bytes()
+        version = hashlib.sha256(raw).hexdigest()[:12]
+        with PILImage.open(io.BytesIO(raw)) as picture:
+            picture.load()
+            if abs(picture.width - picture.height) > picture.width // 50:
+                raise PhotoError(
+                    f"{path.name} is {picture.width}x{picture.height}, not square"
+                )
+            square = ingredient_square(picture)
+            notes = [f"cropped {INGREDIENT_CROP} of {picture.width}x{picture.height}"]
+            if square.width < max(REQUIRED):
+                # Every photo has an 800 px file (rule 3); a 1024 px picture's
+                # crop is enlarged a little to make it. Generate at 2K to avoid it.
+                notes.append(f"enlarged from {square.width} px to make 800 px")
+                print(
+                    f"NOTE {path.name}: enlarged from {square.width} px",
+                    file=sys.stderr,
+                )
+        original = f"original{path.suffix.lower()}"
+        entry = Entry(
+            recipe_id="",
+            name=names[ingredient_id],
+            source=str(path),
+            version=version,
+            sizes=widths_for(square.width),
+            alt=names[ingredient_id],
+            original=original,
+            notes=notes,
+            ingredient_id=ingredient_id,
+        )
+        folder = out / entry.folder()
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / original).write_bytes(raw)
+        for width in entry.sizes:
+            (folder / f"{width}.webp").write_bytes(encode(square, width))
+        entries.append(entry)
     write_manifest(out, entries)
     return entries
 
@@ -450,12 +546,19 @@ CHECK_SPACING = 0.15
 
 def published(media_url: str = MEDIA_URL, data_dir: Path = DATA_DIR) -> list[str]:
     """Every photo URL the API hands out, from the recipe files."""
-    book = load_recipe_book(load_catalog(data_dir), data_dir)
-    return [
+    catalog = load_catalog(data_dir)
+    book = load_recipe_book(catalog, data_dir)
+    dishes_ = [
         f"{media_url}/dishes/{recipe_id}/{content.image.version}/{width}.webp"
         for recipe_id, content in sorted(book.content.items())
         if content.image is not None
         for width in content.image.sizes
+    ]
+    return dishes_ + [
+        f"{media_url}/ingredients/{item.id}/{item.image.version}/{width}.webp"
+        for item in sorted(catalog.by_id.values(), key=lambda item: item.id)
+        if item.image is not None
+        for width in item.image.sizes
     ]
 
 
@@ -497,9 +600,16 @@ def image_line(entry: Entry) -> str:
     return f'image = {{ version = "{entry.version}", sizes = [{sizes}], alt = {alt} }}'
 
 
-def apply(out: Path, recipes_dir: Path = DATA_DIR / "recipes") -> int:
-    """Write each manifest entry's image line into its recipe; the count."""
+def apply(
+    out: Path,
+    recipes_dir: Path = DATA_DIR / "recipes",
+    catalog_file: Path = DATA_DIR / "ingredients.v1.toml",
+) -> int:
+    """Write each manifest entry's image line into its recipe, or its
+    ingredient's catalog entry; the count."""
     entries = read_manifest(out)
+    if any(e.ingredient_id for e in entries):
+        return apply_ingredients(entries, catalog_file)
     if missing := [e.name for e in entries if not e.alt.strip()]:
         raise PhotoError("fill in alt in the manifest for: " + ", ".join(missing))
     wanted = {e.recipe_id: image_line(e) for e in entries}
@@ -535,6 +645,38 @@ def _apply_lines(lines: list[str], wanted: dict[str, str], done: set[str]) -> bo
     return changed
 
 
+def apply_ingredients(entries: Sequence[Entry], catalog_file: Path) -> int:
+    """Write each image line into its [[ingredient]] table: in place of an
+    image line already there, wherever it is, or else after `category`."""
+    wanted = {e.ingredient_id: image_line(e) for e in entries if e.ingredient_id}
+    lines = catalog_file.read_text().split("\n")
+    starts = [n for n, line in enumerate(lines) if line.startswith("[[")]
+    done: set[str] = set()
+    # Last table first, so an inserted line never moves a table still to do.
+    ends = [*starts[1:], len(lines)]
+    for start, end in reversed(list(zip(starts, ends, strict=True))):
+        if lines[start] != "[[ingredient]]":
+            continue
+        block = range(start + 1, end)
+        found = next((lines[n] for n in block if lines[n].startswith("id = ")), "")
+        ingredient_id = found.split('"')[1] if '"' in found else None
+        if ingredient_id not in wanted:
+            continue
+        image = next((n for n in block if lines[n].startswith("image = ")), None)
+        category = next((n for n in block if lines[n].startswith("category = ")), None)
+        if image is not None:
+            lines[image] = wanted[ingredient_id]
+        elif category is not None:
+            lines.insert(category + 1, wanted[ingredient_id])
+        else:
+            continue
+        done.add(ingredient_id)
+    if left := set(wanted) - done:
+        raise PhotoError(f"no ingredient found for {sorted(left)}")
+    catalog_file.write_text("\n".join(lines))
+    return len(done)
+
+
 # --- command line ----------------------------------------------------------
 
 
@@ -555,6 +697,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     make.add_argument("source", type=Path)
     make.add_argument("--out", type=Path, required=True)
     make.add_argument("--x0", action="append", default=[], metavar="SLUG=PX")
+    make.add_argument(
+        "--ingredients", action="store_true", help="pictures of ingredients"
+    )
     send = commands.add_parser("upload", help="upload a built folder to R2")
     send.add_argument("out", type=Path)
     send.add_argument("--account-id", required=True)
@@ -567,7 +712,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command == "build":
-            entries = build(args.source, args.out, dishes(), _offsets(args.x0))
+            if args.ingredients:
+                names = {i.id: i.name for i in load_catalog(DATA_DIR).by_id.values()}
+                entries = build_ingredients(args.source, args.out, ingredients(), names)
+            else:
+                entries = build(args.source, args.out, dishes(), _offsets(args.x0))
             print(f"built {len(entries)} photos into {args.out}")
         elif args.command == "upload":
             buckets = {} if args.dry_run else r2_buckets(args.account_id)
