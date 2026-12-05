@@ -1621,7 +1621,7 @@ ingredients = [
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "rice", amount = 0.75, unit = "cup" },
-  { id = "water", amount = 500, unit = "ml" },
+  { id = "water", amount = 250, unit = "ml" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "oil", amount = 1, unit = "tbsp" },
@@ -1633,10 +1633,10 @@ ingredients = [
 ]
 steps = [
   "Cut the boneless chicken thigh into 3 cm pieces and marinate it with the curd, half the ginger-garlic paste, the red chilli powder and a little of the salt for 15 minutes.",
-  "Rinse the rice and parboil it in half the water with a little of the salt for 7 minutes, then drain.",
+  "Rinse the rice and parboil it in plenty of water with a little of the salt for 7 minutes, then drain.",
   "Slice the onion and chop the tomato. Heat the oil in a heavy pan, add the bay leaves, green cardamom and cloves, then the onion, and cook for 8 minutes, until deep brown.",
   "Add the rest of the ginger-garlic paste, the tomato and the chicken and cook for 8 minutes, until the chicken is cooked through with no pink inside.",
-  "Stir in the garam masala and mint, layer the rice on top with the rest of the water, cover and cook on low for 8 minutes, then spread it out to cool.",
+  "Stir in the garam masala and mint, layer the rice on top with the water, cover and cook on low for 8 minutes, then spread it out to cool.",
   "Pick out the bay leaves, green cardamom and cloves.",
   "Taste and add more salt if needed.",
   "This biryani is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -2229,7 +2229,7 @@ cuisine = "korean"
 courses = ["mains"]
 moods = ["spicy", "smoky", "savoury"]
 also_known_as = ["jeyuk bokkeum rice", "korean spicy pork rice"]
-pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e"]  # Smashed Cucumber Salad
+pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c12-05ba-797e-a429-511c8aa7595c"]  # Smashed Cucumber Salad, Kongnamul Muchim
 ingredients = [
   { id = "rice", amount = 0.667, unit = "cup" },
   { id = "water", amount = 450, unit = "ml" },
@@ -2264,7 +2264,7 @@ cuisine = "chinese"
 courses = ["mains"]
 moods = ["savoury", "smoky", "hearty"]
 also_known_as = ["black bean tofu noodles", "tofu black bean stir fry box"]
-pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e"]  # Smashed Cucumber Salad
+pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c12-059c-795e-86e7-3cf49987770d"]  # Smashed Cucumber Salad, Edamame with Sea Salt
 ingredients = [
   { id = "flat-rice-noodles", amount = 180, unit = "g" },
   { id = "tofu", amount = 250, unit = "g" },
@@ -2297,7 +2297,7 @@ cuisine = "chinese"
 courses = ["rice-breads", "mains"]
 moods = ["sweet", "smoky", "savoury"]
 also_known_as = ["chinese bbq chicken rice", "char siu chicken box"]
-pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e"]  # Smashed Cucumber Salad
+pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c12-059c-795e-86e7-3cf49987770d"]  # Smashed Cucumber Salad, Edamame with Sea Salt
 ingredients = [
   { id = "rice", amount = 0.75, unit = "cup" },
   { id = "water", amount = 450, unit = "ml" },
@@ -2332,7 +2332,7 @@ cuisine = "thai"
 courses = ["rice-breads", "mains"]
 moods = ["creamy", "savoury", "hearty"]
 also_known_as = ["massaman chicken curry rice", "thai massaman box"]
-pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067"]  # Thai Cucumber Salad
+pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a24127-c9d3-751b-94a1-6d989c3c58f3"]  # Thai Cucumber Salad, Thai Mango Salad
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
   { id = "water", amount = 450, unit = "ml" },
@@ -2368,7 +2368,7 @@ cuisine = "southeast-asian"
 courses = ["salads"]
 moods = ["tangy", "fresh-herby", "light"]
 also_known_as = ["bun chay salad", "vietnamese vermicelli salad"]
-pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067"]  # Thai Cucumber Salad
+pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a18c12-059c-795e-86e7-3cf49987770d"]  # Thai Cucumber Salad, Edamame with Sea Salt
 ingredients = [
   { id = "flat-rice-noodles", amount = 120, unit = "g" },
   { id = "tofu", amount = 250, unit = "g" },
@@ -2404,7 +2404,7 @@ cuisine = "southeast-asian"
 courses = ["mains"]
 moods = ["spicy", "creamy", "hearty"]
 also_known_as = ["singapore curry noodles", "tofu laksa-style noodle box"]
-pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067"]  # Thai Cucumber Salad
+pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a24127-c9d3-751b-94a1-6d989c3c58f3"]  # Thai Cucumber Salad, Thai Mango Salad
 ingredients = [
   { id = "flat-rice-noodles", amount = 150, unit = "g" },
   { id = "tofu", amount = 250, unit = "g" },
@@ -2439,7 +2439,7 @@ cuisine = "southeast-asian"
 courses = ["rice-breads", "mains"]
 moods = ["tangy", "savoury", "fresh-herby"]
 also_known_as = ["vietnamese chicken sandwich", "ga banh mi"]
-pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067"]  # Thai Cucumber Salad
+pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a24127-c9d3-751b-94a1-6d989c3c58f3"]  # Thai Cucumber Salad, Thai Mango Salad
 ingredients = [
   { id = "carrot", amount = 1, unit = "medium" },
   { id = "cucumber", amount = 1, unit = "medium" },
@@ -2474,7 +2474,7 @@ cuisine = "southeast-asian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "creamy", "hearty"]
 also_known_as = ["chicken rendang box", "ayam rendang rice"]
-pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067"]  # Thai Cucumber Salad
+pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a24127-c9d3-751b-94a1-6d989c3c58f3"]  # Thai Cucumber Salad, Thai Mango Salad
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
   { id = "water", amount = 400, unit = "ml" },
@@ -2615,7 +2615,7 @@ cuisine = "spanish-portuguese"
 courses = ["salads"]
 moods = ["smoky", "tangy", "hearty"]
 also_known_as = ["spanish chorizo lentil salad", "lentejas con chorizo salad"]
-pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814"]  # Greek Salad
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18bbd-3cf6-7749-91f2-7e78cdf3ef7e"]  # Greek Salad, Bruschetta
 ingredients = [
   { id = "green-lentils", amount = 1, unit = "cup" },
   { id = "chorizo", amount = 70, unit = "g" },
@@ -2649,7 +2649,7 @@ cuisine = "french"
 courses = ["salads"]
 moods = ["savoury", "tangy", "hearty"]
 also_known_as = ["lentilles au lard salad", "french bacon lentil salad"]
-pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814"]  # Greek Salad
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23b82-9840-7f73-b29d-60d253b4b40a"]  # Greek Salad, Garlic Bread
 ingredients = [
   { id = "green-lentils", amount = 1, unit = "cup" },
   { id = "bacon", amount = 80, unit = "g" },
@@ -2752,7 +2752,7 @@ cuisine = "mediterranean"
 courses = ["rice-breads", "mains"]
 moods = ["tangy", "savoury", "fresh-herby"]
 also_known_as = ["chicken gyros wrap", "greek chicken pita"]
-pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814"]  # Greek Salad
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18c16-b1fe-74e7-bca1-bb959369b478"]  # Greek Salad, Tabbouleh
 ingredients = [
   { id = "chicken", amount = 280, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "lemon", amount = 1, unit = "piece" },
@@ -2787,7 +2787,7 @@ cuisine = "mediterranean"
 courses = ["rice-breads", "mains"]
 moods = ["smoky", "tangy", "hearty"]
 also_known_as = ["lamb souvlaki rice box", "greek lamb skewers rice"]
-pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814"]  # Greek Salad
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18c16-b1fe-74e7-bca1-bb959369b478"]  # Greek Salad, Tabbouleh
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
   { id = "water", amount = 400, unit = "ml" },
@@ -2822,7 +2822,7 @@ cuisine = "middle-eastern"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting", "fresh-herby"]
 also_known_as = ["turkish spinach rice with egg", "ispanakli pilav"]
-pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e"]  # Shirazi Salad
+pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c16-b200-746a-9aa1-ae1a0b39d650"]  # Shirazi Salad, Fattoush
 ingredients = [
   { id = "rice", amount = 0.75, unit = "cup" },
   { id = "water", amount = 450, unit = "ml" },
@@ -2857,7 +2857,7 @@ cuisine = "middle-eastern"
 courses = ["rice-breads", "mains"]
 moods = ["smoky", "tangy", "savoury"]
 also_known_as = ["turkish chicken doner", "tavuk doner wrap"]
-pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e"]  # Shirazi Salad
+pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c16-b200-746a-9aa1-ae1a0b39d650"]  # Shirazi Salad, Fattoush
 ingredients = [
   { id = "chicken", amount = 340, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "paprika", amount = 1.5, unit = "tsp" },
@@ -2926,7 +2926,7 @@ cuisine = "italian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "fresh-herby", "comforting"]
 also_known_as = ["chicken pesto sandwich", "italian pesto panini"]
-pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4"]  # Caprese Salad
+pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a18c1a-e21f-7a45-9042-2fc871e11814"]  # Caprese Salad, Greek Salad
 ingredients = [
   { id = "chicken", amount = 260, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "salt", to_taste = true },
@@ -2994,7 +2994,7 @@ cuisine = "american-british"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "smoky", "hearty"]
 also_known_as = ["cajun chicken rice box", "dirty rice with chicken"]
-pairs_with = ["01a18c1e-2c49-7734-b225-6ad66cd5966a"]  # Coleslaw
+pairs_with = ["01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a24108-f338-7849-8f0e-173415bbbd0f"]  # Coleslaw, Mexican Corn Salad
 ingredients = [
   { id = "chicken", amount = 300, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "cajun-seasoning", amount = 2, unit = "tsp" },
