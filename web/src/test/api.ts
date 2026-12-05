@@ -225,6 +225,7 @@ export function stubApi(
         return Response.json({
           results: all.slice(offset, offset + limit).map(foundOf),
           total: all.length,
+          fit_total: all.length,
         });
       }
       if (path === "/api/v1/recipes/search") {

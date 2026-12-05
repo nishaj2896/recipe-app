@@ -50,7 +50,7 @@ A recipe's allergens are the union of its ingredients' allergens. A recipe is Ja
 
 **3. The loader and CI check every new field.** On load, every recipe has a cuisine, 1 or 2 courses and 1 to 3 moods; every tag is on its list; `pairs_with` ids exist and are not the recipe itself; aliases are unique across the whole book: after normalizing and folding punctuation, no alias equals any recipe's name (its own included) or another recipe's alias, so an alias finds exactly one recipe. Every allergen is on the list. A bad file stops the app from starting, as today.
 
-**4. Food rules are filters, and they apply to the deck only.** The deck request, `POST /api/v1/recipes/search`, gains:
+**4. Food rules are filters, and they apply to the deck only.** (Amended 5 Dec 2026 by rule 17: recipe search now sorts by the food rules, never hides by them.) The deck request, `POST /api/v1/recipes/search`, gains:
 
 - `jain`: `false` by default. `true` deals only Jain recipes and requires `diet` to be `vegetarian` or `vegan` (else `422`). The app's "Jain" diet choice sends `diet = vegetarian` and `jain = true`.
 - `avoid_allergens`: up to 14 allergen ids. A recipe with any of them never appears in the deck.
