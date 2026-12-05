@@ -10,6 +10,7 @@ SecretStr, so printing a settings object shows `**********`.
 import base64
 import binascii
 import json
+import re
 from pathlib import Path
 from typing import Any, Self
 from urllib.parse import urlsplit
@@ -43,6 +44,13 @@ DOCS_VARIABLE = "API_DOCS"
 MEDIA_URL_VARIABLE = "RECIPE_APP_MEDIA_URL"
 # The photo host (ADR-0021): Cloudflare R2 behind this name.
 MEDIA_URL = "https://images.stovekin.app"
+# The origin lock (ADR-0024 rule 2a): only the Cloudflare Worker holds a key.
+ENVIRONMENT_VARIABLE = "RECIPE_APP_ENVIRONMENT"
+PRODUCTION = "production"
+ORIGIN_KEYS_VARIABLE = "ORIGIN_AUTH_KEYS"
+MIN_ORIGIN_KEY_LENGTH = 32
+MAX_ORIGIN_KEYS = 2
+_ORIGIN_KEY = re.compile(r"[A-Za-z0-9_-]+")
 # The one sampler the app builds (ADR-0014 rule 8); any other is refused,
 # not silently ignored.
 SAMPLER = "parentbased_traceidratio"
@@ -166,7 +174,14 @@ class ApiSettings(DatabaseSettings):
     # Where the photos are served (ADR-0021 rule 5): the photo host unless
     # set, such as to a local stand-in in tests.
     media_url: str = Field(MEDIA_URL, validation_alias="RECIPE_APP_MEDIA_URL")
+    # ADR-0024 rule 2a. Only unset or exactly "production": a typo such as
+    # "prod" must not quietly turn the origin lock off.
+    environment: str | None = Field(None, validation_alias="RECIPE_APP_ENVIRONMENT")
+    origin_auth_keys: SecretStr | None = Field(
+        None, validation_alias="ORIGIN_AUTH_KEYS"
+    )
     _keys: SigningKeys = PrivateAttr()
+    _origin_keys: tuple[bytes, ...] = PrivateAttr(default=())
 
     @field_validator("api_docs", "trust_incoming", mode="before")
     @classmethod
@@ -195,6 +210,17 @@ class ApiSettings(DatabaseSettings):
         if parts.scheme not in ("http", "https") or not parts.hostname:
             raise ValueError("must be an http or https URL")
         return text
+
+    @field_validator("environment", mode="before")
+    @classmethod
+    def _check_environment(cls, value: Any) -> str | None:
+        """Unset or empty is local development; the only other value is
+        `production`, exactly. Anything else refuses to start."""
+        if value is None or value == "":
+            return None
+        if value != PRODUCTION:
+            raise ValueError(f"must be unset or exactly {PRODUCTION}")
+        return PRODUCTION
 
     @field_validator("media_url", mode="before")
     @classmethod
@@ -252,6 +278,37 @@ class ApiSettings(DatabaseSettings):
         return self
 
     @model_check(mode="after")
+    def _parse_origin_keys(self) -> Self:
+        """ORIGIN_AUTH_KEYS: one or two comma-separated keys (two only while
+        one is rotated out), each at least 32 URL-safe characters. Required
+        in production: the lock fails closed (ADR-0024 rule 2a)."""
+        raw = (
+            ""
+            if self.origin_auth_keys is None
+            else self.origin_auth_keys.get_secret_value().strip()
+        )
+        if not raw:
+            if self.environment == PRODUCTION:
+                raise ValueError(
+                    f"{ORIGIN_KEYS_VARIABLE}: must be set when "
+                    f"{ENVIRONMENT_VARIABLE} is {PRODUCTION}"
+                )
+            return self
+        keys = [part.strip() for part in raw.split(",")]
+        if len(keys) > MAX_ORIGIN_KEYS:
+            raise ValueError(f"{ORIGIN_KEYS_VARIABLE}: at most {MAX_ORIGIN_KEYS} keys")
+        for key in keys:
+            if len(key) < MIN_ORIGIN_KEY_LENGTH or not _ORIGIN_KEY.fullmatch(key):
+                raise ValueError(
+                    f"{ORIGIN_KEYS_VARIABLE}: each key must be at least "
+                    f"{MIN_ORIGIN_KEY_LENGTH} characters of A-Z, a-z, 0-9, _ or -"
+                )
+        if len(set(keys)) != len(keys):
+            raise ValueError(f"{ORIGIN_KEYS_VARIABLE}: keys must differ")
+        self._origin_keys = tuple(key.encode() for key in keys)
+        return self
+
+    @model_check(mode="after")
     def _separate_metrics_port(self) -> Self:
         if self.metrics_port == self.port:
             raise ValueError("METRICS_PORT: must differ from API_PORT")
@@ -279,6 +336,11 @@ class ApiSettings(DatabaseSettings):
     @property
     def signing_keys(self) -> SigningKeys:
         return self._keys
+
+    @property
+    def origin_keys(self) -> tuple[bytes, ...]:
+        """The keys the origin lock accepts; empty means the lock is off."""
+        return self._origin_keys
 
     def summary(self) -> dict[str, str]:
         kids = ", ".join(sorted(self._keys.keys))
@@ -312,6 +374,12 @@ class ApiSettings(DatabaseSettings):
             "OTEL_TRACES_SAMPLER_ARG": f"{self.sample_ratio:g}",
             "TRACE_TRUST_INCOMING": str(self.trust_incoming).lower(),
             MEDIA_URL_VARIABLE: self.media_url,
+            ENVIRONMENT_VARIABLE: self.environment or "(development)",
+            ORIGIN_KEYS_VARIABLE: (
+                _count(len(self._origin_keys), "key")
+                if self._origin_keys
+                else "(origin lock off)"
+            ),
         }
 
 
