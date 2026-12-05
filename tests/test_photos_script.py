@@ -509,11 +509,18 @@ def test_a_picture_that_is_not_square_stops_the_ingredient_build(
         photos.build_ingredients(source, tmp_path / "out", {"onion": "onion"}, {})
 
 
+def without_photos(catalog: str) -> str:
+    """The real catalog with its photo lines taken out, as a clean start."""
+    return "\n".join(
+        line for line in catalog.split("\n") if not line.startswith("image = ")
+    )
+
+
 def test_apply_writes_and_replaces_ingredient_image_lines(
     photos: ModuleType, tmp_path: Path
 ) -> None:
     catalog = tmp_path / "ingredients.v1.toml"
-    shutil.copy(DATA / "ingredients.v1.toml", catalog)
+    catalog.write_text(without_photos((DATA / "ingredients.v1.toml").read_text()))
     entry = photos.Entry(
         recipe_id="",
         name="Paneer",
@@ -543,7 +550,7 @@ def test_apply_replaces_an_ingredient_image_line_wherever_it_is(
     photos: ModuleType, tmp_path: Path
 ) -> None:
     catalog = tmp_path / "ingredients.v1.toml"
-    text = (DATA / "ingredients.v1.toml").read_text()
+    text = without_photos((DATA / "ingredients.v1.toml").read_text())
     old = 'image = { version = "0123456789ab", sizes = [400, 800], alt = "Old" }'
     above = f'id = "paneer"\n{old}'
     catalog.write_text(text.replace('id = "paneer"', above, 1))
