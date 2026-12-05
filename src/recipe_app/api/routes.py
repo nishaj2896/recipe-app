@@ -1,6 +1,7 @@
 """The v1 routes. Each one validates, calls the service and translates."""
 
 from dataclasses import dataclass
+from datetime import date, time
 from typing import Annotated
 from uuid import UUID
 
@@ -20,13 +21,19 @@ from recipe_app.api.schemas import (
     FoundRecipes,
     Health,
     IngredientsResponse,
+    KeepPlate,
+    PlanAlternatives,
+    PlanAlternativesRequest,
+    PlanWeekRequest,
     Ready,
     RecipeDetail,
     RecipeSummaries,
     SearchRequest,
     SearchResponse,
     StaplesResponse,
+    WeekPlan,
 )
+from recipe_app.domain.planner import KeptPlate
 from recipe_app.domain.recipe_search import (
     DEFAULT_RESULTS,
     MAX_OFFSET,
@@ -34,6 +41,7 @@ from recipe_app.domain.recipe_search import (
     MAX_RESULTS,
     MIN_QUERY_LENGTH,
 )
+from recipe_app.services.plans import PlanQuery
 from recipe_app.services.search import RecipeService, SearchQuery
 
 JSON = "application/json"
@@ -127,6 +135,69 @@ async def search_recipes(
         )
     )
     return presenters.search_response(result, photos)
+
+
+@router.post(
+    "/plans/week",
+    tags=["plans"],
+    response_model=WeekPlan,
+    responses=problem_responses(413, 422, 500, 503),
+)
+async def plan_week(
+    request: PlanWeekRequest, service: Service, photos: Photos
+) -> WeekPlan:
+    """A week of dinner plates (ADR-0023). Send another `seed` to shuffle."""
+    week = await service.plans.week(_plan_query(request))
+    return presenters.week_plan(week, photos)
+
+
+@router.post(
+    "/plans/alternatives",
+    tags=["plans"],
+    response_model=PlanAlternatives,
+    responses=problem_responses(413, 422, 500, 503),
+)
+async def plan_alternatives(
+    request: PlanAlternativesRequest, service: Service, photos: Photos
+) -> PlanAlternatives:
+    """Up to three swaps for one day, each with its reason (ADR-0023 rule 2)."""
+    found = await service.plans.alternatives(
+        _plan_query(request),
+        on=request.date,
+        part=request.part,
+        week=_kept(request.week),
+    )
+    return presenters.plan_alternatives(found, photos)
+
+
+def _plan_query(request: PlanWeekRequest) -> PlanQuery:
+    hours, minutes = request.dinner_time.split(":")
+    return PlanQuery(
+        days=request.days,
+        ingredient_ids=request.ingredient_ids,
+        excluded_staples=request.excluded_staples,
+        diet=request.diet,
+        jain=request.jain,
+        avoid_allergens=frozenset(request.avoid_allergens),
+        avoid_ingredient_ids=frozenset(request.avoid_ingredient_ids),
+        no_onion_garlic=request.no_onion_garlic,
+        hidden_recipe_ids=frozenset(request.hidden_recipe_ids),
+        goal=request.goal,
+        min_plate_protein_g=request.min_plate_protein_g,
+        cuisines=frozenset(request.cuisines),
+        dinner_time=time(int(hours), int(minutes)),
+        saved_recipe_ids=frozenset(request.saved_recipe_ids),
+        use_up_ingredient_ids=frozenset(request.use_up_ingredient_ids),
+        keep=_kept(request.keep),
+        seed=request.seed,
+    )
+
+
+def _kept(plates: list[KeepPlate]) -> dict[date, KeptPlate]:
+    return {
+        plate.date: KeptPlate(main_id=plate.main_id, side_ids=tuple(plate.side_ids))
+        for plate in plates
+    }
 
 
 @router.get(

@@ -27,6 +27,7 @@ from recipe_app.domain.recipe import Recipe
 from recipe_app.domain.recipe_search import Found, QueryResolver
 from recipe_app.domain.scoring import SCORING_VERSION
 from recipe_app.domain.tags import Allergen, Course, Mood, Weather
+from recipe_app.services.plans import PlanService
 from recipe_app.services.ports import RecipeRepository
 
 
@@ -83,6 +84,7 @@ class RecipeService:
         self._keys = keys
         self._clock = clock
         self._resolver = QueryResolver(catalog)
+        self.plans = PlanService(catalog=catalog, repository=repository)
 
     async def get_detail(self, recipe_id: UUID) -> RecipeWithContent | None:
         return await self._repository.detail(recipe_id)
