@@ -3478,3 +3478,2948 @@ steps = [
   "Taste and add a little more soy sauce if needed.",
   "Cool completely, then pack the chicken beside the jasmine rice in the tiffin box.",
 ]
+
+[[recipe]]
+id = "01a241f2-3b53-7e9c-a25f-d221fa9d77b7"
+name = "Kala Chana Pulao"
+serves = 3
+prep_minutes = 10
+cook_minutes = 20
+plan_ahead = { wait_minutes = 480, note = "soak the black chickpeas overnight" }
+cuisine = "north-indian"
+courses = ["rice-breads", "mains"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["kala chana rice"]
+pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Cucumber Raita, Kachumber Salad, Mint Chutney
+ingredients = [
+  { id = "black-chickpeas", amount = 1, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "basmati-rice", amount = 70, unit = "g" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
+  { id = "bay-leaves", amount = 1, unit = "leaf" },
+  { id = "cloves", amount = 2, unit = "piece" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "coriander-leaves", to_taste = true },
+]
+steps = [
+  "The night before, soak the black chickpeas in plenty of water overnight.",
+  "In the morning, drain the black chickpeas and pressure-cook them in plenty of water for 15 minutes, until soft. Drain.",
+  "Rinse the basmati rice and soak it in plenty of water for 10 minutes, then drain.",
+  "Thinly slice the onion.",
+  "Heat the oil in a pan, add the cumin seeds, bay leaves and cloves and let them sizzle for 20 seconds.",
+  "Add the onion and ginger-garlic paste and cook for 4 minutes, until golden.",
+  "Add the black chickpeas, turmeric, garam masala and salt and stir for 1 minute.",
+  "Add the basmati rice and enough of the water to cover by 1 cm, bring to a boil, cover and cook on the lowest heat for 12 minutes, until the basmati rice is tender and the water is absorbed.",
+  "Pick out the bay leaves and cloves and fluff with a fork.",
+  "Taste and add more salt if needed, then scatter over the chopped coriander leaves.",
+  "Spread it out to cool completely before closing the tiffin box, so steam doesn't make it soggy.",
+]
+
+[[recipe]]
+id = "01a241f2-3b54-796e-b809-1b328b957b4c"
+name = "Rajma Paratha"
+serves = 4
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "north-indian"
+courses = ["rice-breads", "breakfast"]
+moods = ["savoury", "hearty", "comforting"]
+also_known_as = ["rajma stuffed paratha"]
+pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Cucumber Raita, Mint Chutney, Kachumber Salad
+ingredients = [
+  { id = "kidney-beans", amount = 1, unit = "can" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 0.5, unit = "tsp" },
+  { id = "chaat-masala", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "whole-wheat-flour", amount = 2, unit = "cup" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "Drain and rinse the kidney beans and mash them to a coarse paste.",
+  "Finely chop the onion and grate the ginger.",
+  "Mix the kidney beans with the onion, ginger, cumin powder, coriander powder, chaat masala, salt and chopped coriander leaves to a stiff filling.",
+  "Knead the whole-wheat flour with a little of the salt, a little of the oil and enough of the water to a soft dough. Rest for 10 minutes.",
+  "Divide the dough and filling into 8. Stuff each dough ball with filling, seal and roll out gently to a 16 cm round.",
+  "Cook each paratha on a hot flat pan with a little of the oil for 2 minutes per side, until golden spots appear and it is cooked through.",
+  "Taste a torn piece and add more salt to the filling next time if needed.",
+  "Let the parathas cool completely on a rack, then stack and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b55-71d8-812c-93188b562bd7"
+name = "Paneer Methi Paratha"
+serves = 4
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "north-indian"
+courses = ["rice-breads", "breakfast"]
+moods = ["savoury", "comforting"]
+also_known_as = ["paneer fenugreek paratha"]
+pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a24108-f339-7394-b623-a82bd872c0d1"]  # Cucumber Raita, Mint Chutney, Aam ki Launji
+ingredients = [
+  { id = "paneer", amount = 150, unit = "g" },
+  { id = "fenugreek-leaves", amount = 1, unit = "cup" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "whole-wheat-flour", amount = 2, unit = "cup" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "Grate the paneer. Wash the fenugreek leaves well and chop them finely. Grate the ginger.",
+  "Mix the paneer, fenugreek leaves, ginger, cumin powder and salt to a stuffing.",
+  "Knead the whole-wheat flour with a little of the salt, a little of the oil and enough of the water to a soft dough. Rest for 10 minutes.",
+  "Divide the dough and stuffing into 8. Stuff each dough ball, seal and roll out gently to a 16 cm round.",
+  "Cook each paratha on a hot flat pan with a little of the oil for 2 minutes per side, until golden spots appear and it is cooked through.",
+  "Taste a torn piece and add more salt to the stuffing next time if needed.",
+  "Let the parathas cool completely on a rack, then stack and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b56-7849-8b74-218d5c552014"
+name = "Sabut Moong Pulao"
+serves = 3
+prep_minutes = 10
+cook_minutes = 20
+plan_ahead = { wait_minutes = 480, note = "soak the mung beans overnight" }
+cuisine = "north-indian"
+courses = ["rice-breads", "mains"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["whole moong pulao", "green gram rice"]
+pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Cucumber Raita, Kachumber Salad, Mint Chutney
+ingredients = [
+  { id = "mung-beans", amount = 1, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "basmati-rice", amount = 70, unit = "g" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
+  { id = "bay-leaves", amount = 1, unit = "leaf" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "coriander-leaves", to_taste = true },
+]
+steps = [
+  "The night before, soak the mung beans in plenty of water overnight.",
+  "In the morning, drain the mung beans. Rinse the basmati rice and soak it in plenty of water for 10 minutes, then drain.",
+  "Thinly slice the onion.",
+  "Heat the oil in a pan, add the cumin seeds and bay leaves and let them sizzle for 20 seconds.",
+  "Add the onion and ginger-garlic paste and cook for 4 minutes, until golden.",
+  "Add the mung beans, turmeric, garam masala and salt and stir for 1 minute.",
+  "Add the basmati rice and enough of the water to cover by 1 cm, bring to a boil, cover and cook on the lowest heat for 14 minutes, until the basmati rice and mung beans are tender and the water is absorbed.",
+  "Pick out the bay leaves and fluff with a fork.",
+  "Taste and add more salt if needed, then scatter over the chopped coriander leaves.",
+  "Spread it out to cool completely before closing the tiffin box, so steam doesn't make it soggy.",
+]
+
+[[recipe]]
+id = "01a241f2-3b57-7a8b-8a67-09803ea31bf6"
+name = "Soya Aloo Tikki"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "boil the potatoes the night before" }
+cuisine = "north-indian"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "crispy", "hearty"]
+also_known_as = ["soya potato cutlet"]
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd7-70b5-a340-42122d9c8976", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Mint Chutney, Imli Chutney, Kachumber Salad
+ingredients = [
+  { id = "potato", amount = 2, unit = "medium" },
+  { id = "soya-chunks", amount = 1, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 0.5, unit = "tsp" },
+  { id = "chaat-masala", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "breadcrumbs", amount = 3, unit = "tbsp" },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "The night before, boil the potatoes until soft, then peel and chill them overnight so they mash dry.",
+  "In the morning, soak the soya chunks in plenty of hot water for 10 minutes, then drain, squeeze dry and chop finely.",
+  "Grate the ginger. Mash the potatoes.",
+  "Mix the potatoes, soya chunks, ginger, cumin powder, coriander powder, chaat masala, salt, breadcrumbs and chopped coriander leaves to a firm mixture.",
+  "Shape into 6 flat tikkis.",
+  "Heat the oil in a non-stick pan and cook the tikkis for 4 minutes per side, until golden and crisp.",
+  "Taste one and add more salt to the mixture next time if needed.",
+  "Cool the tikkis on a rack, then pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b58-7005-91e6-4f58b930ea25"
+name = "Chana Dal Tikki"
+serves = 3
+prep_minutes = 15
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "soak the chana dal overnight" }
+cuisine = "north-indian"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "crispy", "hearty"]
+also_known_as = ["chana dal patties"]
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd7-70b5-a340-42122d9c8976", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Mint Chutney, Imli Chutney, Cucumber Raita
+ingredients = [
+  { id = "chana-dal", amount = 1, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "chaat-masala", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "The night before, soak the chana dal in plenty of water overnight.",
+  "In the morning, drain the chana dal and pressure-cook it in plenty of water for 10 minutes, until soft but not mushy. Drain very well.",
+  "Grate the ginger. Coarsely grind the chana dal to a thick, firm paste without adding water.",
+  "Mix the chana dal paste with the ginger, cumin powder, garam masala, chaat masala, salt and chopped coriander leaves.",
+  "Shape into 9 flat tikkis.",
+  "Heat the oil in a non-stick pan and cook the tikkis for 4 minutes per side, until golden and firm.",
+  "Taste one and add more salt to the mixture next time if needed.",
+  "Cool the tikkis on a rack, then pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b59-7792-af04-8f36f4108f51"
+name = "Masoor Pulao"
+serves = 3
+prep_minutes = 10
+cook_minutes = 20
+cuisine = "north-indian"
+courses = ["rice-breads", "mains"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["red lentil pulao"]
+pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Cucumber Raita, Kachumber Salad, Mint Chutney
+ingredients = [
+  { id = "masoor-dal", amount = 1, unit = "cup" },
+  { id = "basmati-rice", amount = 70, unit = "g" },
+  { id = "water", to_taste = true },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "coriander-leaves", to_taste = true },
+]
+steps = [
+  "Rinse the masoor dal and the basmati rice separately. Soak the basmati rice in plenty of water for 10 minutes, then drain.",
+  "Thinly slice the onion.",
+  "Heat the oil in a pan, add the cumin seeds and cinnamon sticks and let them sizzle for 20 seconds.",
+  "Add the onion and ginger-garlic paste and cook for 4 minutes, until golden.",
+  "Add the masoor dal, turmeric, garam masala and salt and stir for 1 minute.",
+  "Add the basmati rice and enough of the water to cover by 1 cm, bring to a boil, cover and cook on the lowest heat for 13 minutes, until the basmati rice and masoor dal are tender and the water is absorbed.",
+  "Pick out the cinnamon sticks and fluff with a fork.",
+  "Taste and add more salt if needed, then scatter over the chopped coriander leaves.",
+  "Spread it out to cool completely before closing the tiffin box, so steam doesn't make it soggy.",
+]
+
+[[recipe]]
+id = "01a241f2-3b5a-7823-a0a3-64b2ac98a33a"
+name = "Anda Tikki"
+serves = 3
+prep_minutes = 10
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "boil the potatoes the night before" }
+cuisine = "north-indian"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "hearty", "comforting"]
+also_known_as = ["egg potato cutlet"]
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd7-70b5-a340-42122d9c8976", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Mint Chutney, Imli Chutney, Kachumber Salad
+ingredients = [
+  { id = "potato", amount = 2, unit = "medium" },
+  { id = "water", to_taste = true },
+  { id = "egg", amount = 5, unit = "piece" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "breadcrumbs", amount = 3, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tsp" },
+]
+steps = [
+  "The night before, boil the potatoes in the water until soft, peel and chill them overnight.",
+  "In the morning, hard-boil the eggs for 9 minutes, cool, peel and chop them.",
+  "Finely chop the onion and grate the ginger. Mash the potatoes.",
+  "Mix the potatoes, eggs, onion, ginger, cumin powder, garam masala, salt and chopped coriander leaves to a firm mixture.",
+  "Shape into 9 flat tikkis and coat them in the breadcrumbs.",
+  "Heat the oil in a non-stick pan and cook the tikkis for 4 minutes per side, until golden and heated through.",
+  "Taste one and add more salt to the mixture next time if needed.",
+  "Cool the tikkis on a rack, then pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b5b-78c1-9d50-f83e978a320d"
+name = "Egg Masala Toast"
+serves = 2
+prep_minutes = 10
+cook_minutes = 10
+cuisine = "north-indian"
+courses = ["breakfast", "snacks-starters"]
+moods = ["savoury", "comforting"]
+also_known_as = ["masala egg sandwich"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Kachumber Salad, Mint Chutney, Cucumber Raita
+ingredients = [
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "tomato", amount = 1, unit = "small" },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "egg", amount = 4, unit = "piece" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "white-bread", amount = 4, unit = "slice" },
+]
+steps = [
+  "Finely chop the onion, tomato and coriander leaves, and grate the ginger.",
+  "Beat the eggs with the turmeric, garam masala and salt.",
+  "Heat the oil in a non-stick pan and cook the onion, tomato and ginger for 4 minutes, until soft.",
+  "Pour in the eggs and stir for 3 minutes, until just set and dry, then fold in the coriander leaves.",
+  "Toast the white bread in a dry pan for 1 minute per side, until crisp.",
+  "Pile the egg masala onto half the white bread and press the rest on top.",
+  "Taste a little of the egg and add more salt next time if needed.",
+  "Cool completely for 10 minutes, cut each toast across into triangles and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b5c-7616-b69d-98790cba6e01"
+name = "Chicken Shami Kebab"
+serves = 3
+prep_minutes = 15
+cook_minutes = 20
+plan_ahead = { wait_minutes = 480, note = "soak the chana dal overnight" }
+cuisine = "north-indian"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "hearty"]
+also_known_as = ["chicken shami"]
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Mint Chutney, Kachumber Salad, Cucumber Raita
+ingredients = [
+  { id = "chana-dal", amount = 0.5, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "chicken-mince", amount = 250, unit = "g" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "cloves", amount = 2, unit = "piece" },
+  { id = "salt", to_taste = true },
+  { id = "egg", amount = 1, unit = "piece" },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "The night before, soak the chana dal in plenty of water overnight.",
+  "In the morning, drain the chana dal and put it in a pan with the chicken mince, roughly chopped onion, ginger-garlic paste, cumin powder, garam masala, cloves, salt and just enough of the water to cover.",
+  "Cook over medium heat for 15 minutes, until the chicken mince is cooked through, the chana dal is soft and the water has dried up.",
+  "Pick out the cloves, cool a little and grind everything to a stiff, smooth paste.",
+  "Mix in the beaten egg and chopped coriander leaves, then shape into 9 flat kebabs.",
+  "Heat the oil in a non-stick pan and cook the kebabs for 4 minutes per side, until deep golden and firm.",
+  "Taste one and add a little salt to the mixture next time if needed.",
+  "Cool the kebabs on a rack, then pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b5d-7608-a880-27e2cda65162"
+name = "Ragi Adai"
+serves = 3
+prep_minutes = 15
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "soak the chana dal overnight" }
+cuisine = "south-indian"
+courses = ["breakfast", "rice-breads"]
+moods = ["savoury", "crispy", "hearty"]
+also_known_as = ["ragi adai dosa", "finger millet adai"]
+pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a18b54-81de-7c22-a0d5-0f614ac75269", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Coconut Chutney, Tomato Chutney, Coriander Chutney
+ingredients = [
+  { id = "chana-dal", amount = 0.5, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "curry-leaves", to_taste = true },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "finger-millet-flour", amount = 1, unit = "cup" },
+  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "The night before, soak the chana dal in plenty of water overnight.",
+  "In the morning, drain the chana dal and crush it coarsely.",
+  "Finely chop the onion, ginger, curry leaves and coriander leaves.",
+  "Mix the finger millet flour, chana dal, onion, ginger, curry leaves, cumin seeds, coriander leaves and salt, adding enough of the water to make a thick, spreadable dough.",
+  "Heat a flat non-stick pan and brush it with a little of the oil.",
+  "Press a ball of dough into a 15 cm round on the pan, make a hole in the middle and drizzle in a little of the oil. Cook for 4 minutes per side, until golden and crisp.",
+  "Make the rest the same way. Taste a little and add more salt to the dough next time if needed.",
+  "Cool the adai on a rack, then stack and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b5e-7e47-956b-0b3d608da430"
+name = "Paneer Uttapam"
+serves = 4
+prep_minutes = 10
+cook_minutes = 20
+plan_ahead = { wait_minutes = 780, note = "ferment the batter overnight" }
+cuisine = "south-indian"
+courses = ["breakfast", "snacks-starters"]
+moods = ["savoury", "comforting"]
+also_known_as = ["paneer uttappa"]
+pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a18b54-81de-7c22-a0d5-0f614ac75269", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Coconut Chutney, Tomato Chutney, Coriander Chutney
+ingredients = [
+  { id = "idli-rice", amount = 1, unit = "cup" },
+  { id = "urad-dal", amount = 0.333, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "salt", to_taste = true },
+  { id = "paneer", amount = 120, unit = "g" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "tomato", amount = 1, unit = "small" },
+  { id = "curry-leaves", to_taste = true },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "The day before, soak the idli rice and urad dal together in plenty of water for 5 hours, then grind to a smooth, thick batter with a little of the water, mix in the salt and leave to ferment overnight.",
+  "In the morning, grate the paneer and finely chop the onion, tomato, curry leaves and coriander leaves.",
+  "Stir the batter; it should drop thickly off the spoon.",
+  "Heat a flat non-stick pan and brush it with a little of the oil.",
+  "Pour a ladle of batter and spread it into a thick 14 cm round. Scatter over some paneer, onion, tomato, curry leaves and coriander leaves and press lightly.",
+  "Drizzle a little of the oil around the edge and cook for 3 minutes per side, until golden and cooked through. Make the rest the same way.",
+  "Taste a little and add more salt to the batter next time if needed.",
+  "Cool the uttapam on a rack, then stack and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b5f-7364-bbae-1c28b1e0a4dd"
+name = "Thavala Adai"
+serves = 3
+prep_minutes = 15
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "soak the dals overnight" }
+cuisine = "south-indian"
+courses = ["breakfast", "snacks-starters"]
+moods = ["savoury", "crispy", "hearty"]
+also_known_as = ["thavala adai mixed dal"]
+pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a18b54-81de-7c22-a0d5-0f614ac75269", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Coconut Chutney, Tomato Chutney, Coriander Chutney
+ingredients = [
+  { id = "idli-rice", amount = 0.5, unit = "cup" },
+  { id = "chana-dal", amount = 0.333, unit = "cup" },
+  { id = "toor-dal", amount = 0.25, unit = "cup" },
+  { id = "urad-dal", amount = 0.25, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "coconut", amount = 3, unit = "tbsp" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "curry-leaves", to_taste = true },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "The night before, soak the idli rice, chana dal, toor dal and urad dal together in plenty of water overnight.",
+  "In the morning, drain well and grind coarsely to a thick, gritty batter without much water.",
+  "Grate the coconut and the ginger and chop the curry leaves.",
+  "Mix the batter with the coconut, ginger, curry leaves, asafoetida and salt to a thick, spreadable dough.",
+  "Heat a flat non-stick pan and brush it with a little of the oil.",
+  "Press a ball of dough into a 14 cm round, drizzle a little of the oil around it and cook for 4 minutes per side, until golden and crisp. Make the rest the same way.",
+  "Taste a little and add more salt to the dough next time if needed.",
+  "Cool the adai on a rack, then stack and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b60-7f2d-a71d-c9e38fbe978e"
+name = "Kadala Puttu"
+serves = 4
+prep_minutes = 10
+cook_minutes = 20
+plan_ahead = { wait_minutes = 480, note = "soak the black chickpeas overnight" }
+cuisine = "south-indian"
+courses = ["breakfast", "mains"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["kadala curry puttu", "chickpea puttu"]
+pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a188ea-3cba-7699-b681-9cf8fa635c20", "01a18b54-81de-7c22-a0d5-0f614ac75269"]  # Coconut Chutney, Carrot Poriyal, Tomato Chutney
+ingredients = [
+  { id = "black-chickpeas", amount = 1, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "rice-flour", amount = 1, unit = "cup" },
+  { id = "coconut", amount = 4, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "curry-leaves", to_taste = true },
+  { id = "oil", amount = 2, unit = "tsp" },
+]
+steps = [
+  "The night before, soak the black chickpeas in plenty of water overnight.",
+  "In the morning, drain the black chickpeas and pressure-cook them in plenty of water with the turmeric and a little of the salt for 15 minutes, until soft. Drain.",
+  "Dry-roast the rice flour in a pan for 2 minutes, then cool and sprinkle in a little of the water with the rest of the salt, rubbing to make damp crumbs.",
+  "Grate the coconut. Layer the damp rice flour and coconut in a steamer and steam for 8 minutes, until fluffy.",
+  "Finely chop the onion, ginger and curry leaves. Heat the oil and cook them for 3 minutes, then add the black chickpeas and toss for 2 minutes.",
+  "Crumble the steamed puttu and mix it gently with the black chickpeas.",
+  "Taste and add more salt if needed.",
+  "Cool completely, then pack it in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b61-71fb-9eb8-a58c92ec3a88"
+name = "Arisi Paruppu Upma"
+serves = 2
+prep_minutes = 10
+cook_minutes = 20
+cuisine = "south-indian"
+courses = ["breakfast", "mains"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["arisi paruppu sadam"]
+pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a188ea-3cba-7699-b681-9cf8fa635c20", "01a18b54-81de-7c22-a0d5-0f614ac75269"]  # Coconut Chutney, Carrot Poriyal, Tomato Chutney
+ingredients = [
+  { id = "rice", amount = 0.5, unit = "cup" },
+  { id = "toor-dal", amount = 0.5, unit = "cup" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "curry-leaves", to_taste = true },
+  { id = "oil", amount = 1, unit = "tsp" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", to_taste = true },
+  { id = "salt", to_taste = true },
+  { id = "water", to_taste = true },
+  { id = "coconut", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Dry-roast the rice and toor dal together in a pan for 3 minutes, until warm and fragrant, then crush them coarsely.",
+  "Grate the ginger and chop the curry leaves.",
+  "Heat the oil in a pan, add the mustard seeds and cumin seeds and let them pop for 20 seconds.",
+  "Add the curry leaves, ginger and a little crushed black pepper and stir for 30 seconds.",
+  "Add the crushed rice and toor dal, the salt and enough of the water to cover by 2 cm.",
+  "Cover and cook on low heat for 12 minutes, until soft and the water is absorbed.",
+  "Grate the coconut and fold it through. Taste and add more salt if needed.",
+  "Spread it out to cool completely before closing the tiffin box, so steam doesn't make it soggy.",
+]
+
+[[recipe]]
+id = "01a241f2-3b62-71bc-8aac-fb9ccb4d490a"
+name = "Keerai Adai"
+serves = 3
+prep_minutes = 15
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "soak the dals overnight" }
+cuisine = "south-indian"
+courses = ["breakfast", "rice-breads"]
+moods = ["savoury", "crispy", "hearty"]
+also_known_as = ["spinach adai", "keerai adai dosa"]
+pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a18b54-81de-7c22-a0d5-0f614ac75269", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Coconut Chutney, Tomato Chutney, Coriander Chutney
+ingredients = [
+  { id = "idli-rice", amount = 0.5, unit = "cup" },
+  { id = "chana-dal", amount = 0.5, unit = "cup" },
+  { id = "toor-dal", amount = 0.25, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "spinach", amount = 2, unit = "cup" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "curry-leaves", to_taste = true },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "The night before, soak the idli rice, chana dal and toor dal together in plenty of water overnight.",
+  "In the morning, drain and grind coarsely to a thick, gritty batter.",
+  "Wash the spinach well and chop it finely. Grate the ginger and chop the curry leaves.",
+  "Mix the batter with the spinach, ginger, curry leaves, asafoetida and salt to a thick, spreadable dough.",
+  "Heat a flat non-stick pan and brush it with a little of the oil.",
+  "Press a ball of dough into a 14 cm round, make a hole in the middle, drizzle in a little of the oil and cook for 4 minutes per side, until golden and crisp. Make the rest the same way.",
+  "Taste a little and add more salt to the dough next time if needed.",
+  "Cool the adai on a rack, then stack and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b63-710c-9cce-871614690121"
+name = "Oats Idli"
+serves = 3
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "south-indian"
+courses = ["breakfast", "snacks-starters"]
+moods = ["savoury", "comforting", "light"]
+also_known_as = ["instant oats idli", "oats rava idli"]
+pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a18b54-81de-7c22-a0d5-0f614ac75269", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Coconut Chutney, Tomato Chutney, Coriander Chutney
+ingredients = [
+  { id = "rolled-oats", amount = 1.5, unit = "cup" },
+  { id = "semolina", amount = 0.5, unit = "cup" },
+  { id = "curd", amount = 1, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "carrot", amount = 1, unit = "medium" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "curry-leaves", to_taste = true },
+  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "fruit-salt", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Dry-roast the rolled oats in a pan for 3 minutes, cool and grind them coarsely.",
+  "Mix the rolled oats and semolina with the curd and enough of the water to a thick batter, and rest for 10 minutes.",
+  "Grate the carrot and ginger and chop the curry leaves.",
+  "Heat the oil, pop the mustard seeds for 20 seconds, add the curry leaves and ginger and cook for 30 seconds, then stir this into the batter with the carrot and salt.",
+  "Stir in the fruit salt just before steaming.",
+  "Spoon into greased idli moulds and steam for 12 minutes, until a skewer comes out clean.",
+  "Taste one and add more salt to the batter next time if needed.",
+  "Cool the idlis completely, then pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b64-7a2e-bbe9-c7c8d36f757a"
+name = "Muttai Sadam"
+serves = 3
+prep_minutes = 10
+cook_minutes = 20
+cuisine = "south-indian"
+courses = ["rice-breads", "mains"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["egg rice", "muttai sadham"]
+pairs_with = ["01a188ea-3cba-7699-b681-9cf8fa635c20", "01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a18bb3-7947-78e6-9c83-9d7a21edd445"]  # Carrot Poriyal, Coconut Chutney, Cabbage Poriyal
+ingredients = [
+  { id = "rice", amount = 0.75, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "egg", amount = 4, unit = "piece" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "curry-leaves", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "black-pepper", to_taste = true },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Rinse the rice and cook it in twice its volume of the water for 15 minutes, until fluffy, then spread it out to cool.",
+  "Hard-boil the eggs for 9 minutes, cool, peel and chop them.",
+  "Finely chop the onion, grate the ginger and chop the curry leaves.",
+  "Heat the oil, pop the mustard seeds for 20 seconds, then add the onion, ginger and curry leaves and cook for 4 minutes, until soft.",
+  "Add the turmeric, a little crushed black pepper, the eggs and the salt and toss for 2 minutes.",
+  "Fold in the cooled rice and toss gently for 2 minutes, until hot and coated.",
+  "Taste and add more salt if needed.",
+  "Spread it out to cool completely before closing the tiffin box, so steam doesn't make it soggy.",
+]
+
+[[recipe]]
+id = "01a241f2-3b67-7bbd-92c9-24d310575370"
+name = "Methi Muthia"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "west-indian"
+courses = ["snacks-starters", "breakfast"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["methi na muthia", "fenugreek dumplings"]
+pairs_with = ["01a18b6c-22f9-7a57-91ea-b67fd75e931c", "01a240e7-1a05-7120-bf74-4bbd01fea9fb", "01a240e7-1a04-7d50-9a78-27bf9e39a91e"]  # Masala Chaas, Kakdi Koshimbir, Cabbage Sambharo
+ingredients = [
+  { id = "fenugreek-leaves", amount = 2, unit = "cup" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "gram-flour", amount = 1, unit = "cup" },
+  { id = "whole-wheat-flour", amount = 0.5, unit = "cup" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "water", to_taste = true },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "curry-leaves", to_taste = true },
+  { id = "sesame-seeds", to_taste = true },
+]
+steps = [
+  "Wash the fenugreek leaves well and chop them finely. Grate the ginger.",
+  "Mix the fenugreek leaves, gram flour, whole-wheat flour, ginger, turmeric, salt and a little of the oil, adding just enough of the water to make a firm dough.",
+  "Roll the dough into logs about 3 cm thick and steam them for 12 minutes, until firm and a skewer comes out clean.",
+  "Cool the logs a little and cut them into 1.5 cm slices.",
+  "Heat the rest of the oil in a pan, pop the mustard seeds for 20 seconds and add the curry leaves and sesame seeds.",
+  "Add the muthia slices and toss for 3 minutes, until golden at the edges.",
+  "Taste one and add a little salt if needed.",
+  "Cool the muthia completely, then pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b68-7575-98cf-b28adee4f9ab"
+name = "Patra"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "west-indian"
+courses = ["snacks-starters", "breakfast"]
+moods = ["savoury", "tangy", "comforting"]
+also_known_as = ["alu vadi", "steamed colocasia rolls"]
+pairs_with = ["01a18b6c-22f9-7a57-91ea-b67fd75e931c", "01a240e7-1a05-7120-bf74-4bbd01fea9fb", "01a240e7-1a04-7d50-9a78-27bf9e39a91e"]  # Masala Chaas, Kakdi Koshimbir, Cabbage Sambharo
+ingredients = [
+  { id = "colocasia-leaves", amount = 8, unit = "piece" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "gram-flour", amount = 1.5, unit = "cup" },
+  { id = "tamarind", amount = 1, unit = "tsp" },
+  { id = "jaggery", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "water", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "sesame-seeds", to_taste = true },
+]
+steps = [
+  "Wash the colocasia leaves and trim off the thick stems.",
+  "Grate the ginger. Mix the gram flour, tamarind, jaggery, ginger, turmeric, salt and enough of the water to a thick, spreadable paste.",
+  "Lay out the colocasia leaves, spread each with paste, stack them in two piles and roll each pile up tightly into a log.",
+  "Steam the rolls for 12 minutes, until firm, then cool and cut into 1.5 cm slices.",
+  "Heat the oil in a pan, pop the mustard seeds for 20 seconds and add the sesame seeds.",
+  "Add the patra slices and toss for 3 minutes, until crisp at the edges.",
+  "Taste one and add a little salt if needed.",
+  "Cool the patra completely, then pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b69-7df5-a28b-6564923d9357"
+name = "Chana Dal Dhokla"
+serves = 4
+prep_minutes = 15
+cook_minutes = 20
+plan_ahead = { wait_minutes = 480, note = "soak the chana dal overnight" }
+cuisine = "west-indian"
+courses = ["snacks-starters", "breakfast"]
+moods = ["savoury", "light", "comforting"]
+also_known_as = ["chana dal khaman"]
+pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a18b54-81e2-7b3b-9004-93f5c851d16f", "01a18b6c-22f9-7a57-91ea-b67fd75e931c"]  # Coconut Chutney, Coriander Chutney, Masala Chaas
+ingredients = [
+  { id = "chana-dal", amount = 1.5, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "fruit-salt", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "sesame-seeds", to_taste = true },
+  { id = "curry-leaves", to_taste = true },
+  { id = "coriander-leaves", to_taste = true },
+]
+steps = [
+  "The night before, soak the chana dal in plenty of water overnight.",
+  "In the morning, drain and grind the chana dal to a thick, smooth batter with a little of the water.",
+  "Grate the ginger and mix it into the batter with the turmeric and salt. Rest for 10 minutes.",
+  "Stir the fruit salt into the batter just before steaming.",
+  "Pour into a greased 18 cm tin and steam for 15 minutes, until spongy and a skewer comes out clean. Cool and cut into squares.",
+  "Heat the oil, pop the mustard seeds for 20 seconds, add the sesame seeds and curry leaves and pour this over the dhokla.",
+  "Taste a square and add a little salt next time if needed, then scatter over the chopped coriander leaves.",
+  "Cool completely, then pack the dhokla in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b6a-764b-915f-833fec6e4695"
+name = "Rava Handvo"
+serves = 4
+prep_minutes = 15
+cook_minutes = 25
+plan_ahead = { wait_minutes = 480, note = "soak the chana dal overnight" }
+cuisine = "west-indian"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["rava handwo", "semolina handvo"]
+pairs_with = ["01a18b54-81e2-7b3b-9004-93f5c851d16f", "01a18b6c-22f9-7a57-91ea-b67fd75e931c", "01a240e7-1a04-7d50-9a78-27bf9e39a91e"]  # Coriander Chutney, Masala Chaas, Cabbage Sambharo
+ingredients = [
+  { id = "chana-dal", amount = 0.5, unit = "cup" },
+  { id = "semolina", amount = 1, unit = "cup" },
+  { id = "curd", amount = 1, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "bottle-gourd", amount = 1, unit = "cup" },
+  { id = "carrot", amount = 1, unit = "medium" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "fruit-salt", amount = 1, unit = "tsp" },
+  { id = "sesame-seeds", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "The night before, soak the chana dal overnight, then drain and grind it coarsely.",
+  "Mix the semolina and chana dal with the curd and enough of the water to a thick batter and rest for 20 minutes.",
+  "Grate the bottle gourd, carrot and ginger, squeeze out any liquid and fold them in with the turmeric and salt.",
+  "Heat the oven to 180°C and line a 20 cm tin with baking paper.",
+  "Stir the fruit salt into the batter, pour it into the tin and scatter over the sesame seeds.",
+  "Heat the oil, pop the mustard seeds for 20 seconds and drizzle over the top.",
+  "Bake for 25 minutes, until golden and a skewer comes out clean.",
+  "Taste the edge and add a little salt to the batter next time if needed.",
+  "Cool completely, cut into squares and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b6b-72ef-9af8-0afb27397857"
+name = "Vatana Pattice"
+serves = 4
+prep_minutes = 20
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "soak the peas overnight" }
+cuisine = "west-indian"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "crispy", "hearty"]
+also_known_as = ["vatana patties", "white pea cutlet"]
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd7-70b5-a340-42122d9c8976", "01a18b6c-22f9-7a57-91ea-b67fd75e931c"]  # Mint Chutney, Imli Chutney, Masala Chaas
+ingredients = [
+  { id = "dried-white-peas", amount = 1, unit = "cup" },
+  { id = "potato", amount = 2, unit = "medium" },
+  { id = "water", to_taste = true },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "breadcrumbs", amount = 4, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "The night before, soak the dried white peas overnight and boil the potatoes until soft, then peel and chill the potatoes.",
+  "In the morning, drain the dried white peas and cook them in plenty of water for 20 minutes, until very soft. Drain and mash coarsely.",
+  "Grate the ginger. Mash the potatoes and mix in the breadcrumbs and a little of the salt.",
+  "Mix the dried white peas with the ginger, cumin powder, garam masala, the rest of the salt and the chopped coriander leaves to a thick filling.",
+  "Take a ball of potato, flatten it, put some pea filling in the middle, close it and pat into a tikki. Make 9 in all.",
+  "Heat the oil in a non-stick pan and cook the pattice for 4 minutes per side, until golden and crisp.",
+  "Taste one and add more salt to the filling next time if needed.",
+  "Cool the pattice on a rack, then pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b6c-774b-afd5-ede786d516ef"
+name = "Mag ni Dal Na Puda"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "soak the moong dal overnight" }
+cuisine = "west-indian"
+courses = ["breakfast", "snacks-starters"]
+moods = ["savoury", "comforting"]
+also_known_as = ["mag ni dal na pudla", "gujarati moong dal puda"]
+pairs_with = ["01a18b54-81e2-7b3b-9004-93f5c851d16f", "01a18b6c-22f9-7a57-91ea-b67fd75e931c", "01a240e7-1a05-7120-bf74-4bbd01fea9fb"]  # Coriander Chutney, Masala Chaas, Kakdi Koshimbir
+ingredients = [
+  { id = "moong-dal", amount = 1, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "oil", amount = 2, unit = "tsp" },
+]
+steps = [
+  "The night before, soak the moong dal in plenty of water overnight.",
+  "In the morning, drain and grind the moong dal to a smooth, pourable batter with a little of the water.",
+  "Grate the ginger and stir it into the batter with the turmeric, salt and chopped coriander leaves.",
+  "Heat a flat non-stick pan and brush it with a little of the oil.",
+  "Pour a ladle of batter and spread it into a thin 15 cm round. Drizzle a little of the oil around the edge and cook for 2 minutes per side, until golden and set.",
+  "Make the rest the same way. Taste a little and add salt to the batter if needed.",
+  "Cool the puda on a rack, roll each one up and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b6e-71d9-b30d-ff7d0e707eb7"
+name = "Papeta Par Eedu"
+serves = 2
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "west-indian"
+courses = ["breakfast", "mains"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["parsi potato and eggs", "papeta par ida"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a18b6c-22f9-7a57-91ea-b67fd75e931c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Masala Chaas, Coriander Chutney
+ingredients = [
+  { id = "potato", amount = 2, unit = "medium" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "egg", amount = 4, unit = "piece" },
+  { id = "coriander-leaves", to_taste = true },
+]
+steps = [
+  "Peel the potatoes and cut them into thin rounds. Thinly slice the onion.",
+  "Heat the oil in a non-stick pan and cook the onion for 3 minutes, until soft.",
+  "Add the potatoes, turmeric and salt, cover and cook for 8 minutes, turning once, until the potatoes are tender and lightly golden.",
+  "Spread the potatoes into an even layer and make a small hollow for each egg.",
+  "Crack an egg into each hollow, cover and cook for 4 minutes, until the whites and yolks are fully set.",
+  "Taste a little and add salt if needed, then scatter over the chopped coriander leaves.",
+  "Cool completely, cut into wedges and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b6f-74ec-ada1-d198333cf491"
+name = "Bheeda Par Eedu"
+serves = 2
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "west-indian"
+courses = ["breakfast", "mains"]
+moods = ["savoury", "comforting"]
+also_known_as = ["parsi okra and eggs", "bhida par eedu"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a18b6c-22f9-7a57-91ea-b67fd75e931c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Masala Chaas, Coriander Chutney
+ingredients = [
+  { id = "okra", amount = 20, unit = "piece" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "egg", amount = 6, unit = "piece" },
+  { id = "coriander-leaves", to_taste = true },
+]
+steps = [
+  "Wash and dry the okra well, then cut it into thin rounds. Thinly slice the onion.",
+  "Heat the oil in a non-stick pan and cook the onion for 3 minutes, until soft.",
+  "Add the okra, turmeric and salt and cook for 8 minutes, stirring now and then, until tender and no longer sticky.",
+  "Spread the okra into an even layer and make a small hollow for each egg.",
+  "Crack an egg into each hollow, cover and cook for 4 minutes, until the whites and yolks are fully set.",
+  "Taste a little and add salt if needed, then scatter over the chopped coriander leaves.",
+  "Cool completely, cut into wedges and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b70-795e-b0cc-2f1940c155d3"
+name = "Chicken Farcha"
+serves = 3
+prep_minutes = 15
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "marinate the chicken overnight" }
+cuisine = "west-indian"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "hearty", "crispy"]
+also_known_as = ["parsi chicken farcha"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a18b6c-22f9-7a57-91ea-b67fd75e931c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Masala Chaas, Coriander Chutney
+ingredients = [
+  { id = "chicken", amount = 400, unit = "g", nutrients = "chicken-thigh-boneless" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", to_taste = true },
+  { id = "salt", to_taste = true },
+  { id = "egg", amount = 2, unit = "piece" },
+  { id = "breadcrumbs", amount = 0.5, unit = "cup" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "The night before, cut the boneless chicken thighs into 2 cm pieces and mix them with the ginger-garlic paste, turmeric, garam masala, a little crushed black pepper and the salt. Chill overnight.",
+  "In the morning, steam or simmer the chicken in a covered pan for 10 minutes, until just cooked through, then cool.",
+  "Beat the eggs in a bowl and put the breadcrumbs in another.",
+  "Heat the oven to 200°C and line a tray with baking paper brushed with a little of the oil.",
+  "Dip each chicken piece in egg, then in breadcrumbs, and lay it on the tray. Drizzle with the rest of the oil.",
+  "Bake for 12 minutes, turning once, until golden and crisp and piping hot inside.",
+  "Taste a little and add salt to the crumb next time if needed.",
+  "Cool the farcha on a rack before closing the tiffin box, so steam doesn't soften the crumb.",
+]
+
+[[recipe]]
+id = "01a241f2-3b71-7a24-a12d-8c2996422733"
+name = "Chakuli Pitha"
+serves = 3
+prep_minutes = 10
+cook_minutes = 20
+plan_ahead = { wait_minutes = 780, note = "ferment the batter overnight" }
+cuisine = "east-indian"
+courses = ["breakfast", "rice-breads"]
+moods = ["savoury", "comforting"]
+also_known_as = ["chakuli", "odia rice pancake"]
+pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a18b54-81de-7c22-a0d5-0f614ac75269", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Coconut Chutney, Tomato Chutney, Coriander Chutney
+ingredients = [
+  { id = "idli-rice", amount = 1, unit = "cup" },
+  { id = "urad-dal", amount = 0.5, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "The day before, soak the idli rice and urad dal together in plenty of water for 5 hours, then grind to a smooth, thick batter with a little of the water, mix in the salt and leave to ferment overnight.",
+  "In the morning, stir the batter; it should drop easily off the spoon, so loosen it with a splash of the water if needed.",
+  "Heat a flat non-stick pan and brush it with a little of the oil.",
+  "Pour a ladle of batter and spread it into a 15 cm round. Drizzle a little of the oil around the edge and cover.",
+  "Cook for 3 minutes, until the underside is golden and the top is set, then flip and cook for 1 minute more.",
+  "Make the rest the same way. Taste a little and add salt to the batter if needed.",
+  "Cool the pitha on a rack, roll each one up and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b72-7a0c-94ab-c5fa0feaafdf"
+name = "Dal Pitha"
+serves = 4
+prep_minutes = 20
+cook_minutes = 20
+plan_ahead = { wait_minutes = 480, note = "soak the chana dal overnight" }
+cuisine = "east-indian"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["dal pitha dumplings", "bihari dal pitha"]
+pairs_with = ["01a18b54-81e2-7b3b-9004-93f5c851d16f", "01a18b54-81de-7c22-a0d5-0f614ac75269", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Coriander Chutney, Tomato Chutney, Coconut Chutney
+ingredients = [
+  { id = "chana-dal", amount = 1, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "whole-wheat-flour", amount = 1.5, unit = "cup" },
+  { id = "oil", amount = 1, unit = "tsp" },
+]
+steps = [
+  "The night before, soak the chana dal in plenty of water overnight.",
+  "In the morning, drain the chana dal and grind it coarsely without water. Grate the ginger and mix it in with the cumin powder, turmeric and a little of the salt.",
+  "Knead the whole-wheat flour with the rest of the salt, the oil and enough of the water to a firm, smooth dough. Rest for 10 minutes.",
+  "Divide the dough into 12. Roll each into a small round, put a spoon of chana dal filling in the middle, fold into a half-moon and press the edges to seal.",
+  "Bring plenty of water to a boil in a wide pan and steam the pithas for 15 minutes, until firm and cooked through.",
+  "Taste one and add a little salt to the filling next time if needed.",
+  "Cool the pithas completely, then pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b73-70f3-bcc8-07f7316cfab1"
+name = "Dhuska"
+serves = 3
+prep_minutes = 15
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "soak the rice and chana dal overnight" }
+cuisine = "east-indian"
+courses = ["snacks-starters", "breakfast"]
+moods = ["savoury", "crispy", "hearty"]
+also_known_as = ["jharkhand dhuska"]
+pairs_with = ["01a18b54-81e2-7b3b-9004-93f5c851d16f", "01a18b54-81de-7c22-a0d5-0f614ac75269", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Coriander Chutney, Tomato Chutney, Coconut Chutney
+ingredients = [
+  { id = "rice", amount = 0.5, unit = "cup" },
+  { id = "chana-dal", amount = 0.75, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "The night before, soak the rice and chana dal together in plenty of water overnight.",
+  "In the morning, drain and grind them to a thick, smooth batter with a little of the water.",
+  "Grate the ginger and stir it into the batter with the turmeric, salt and chopped coriander leaves.",
+  "Heat a flat non-stick pan and brush it well with a little of the oil.",
+  "Pour a ladle of batter, spread it into a 14 cm round, drizzle a little of the oil around the edge and cook for 4 minutes per side, until deep golden and crisp.",
+  "Make the rest the same way. Taste a little and add salt to the batter if needed.",
+  "Cool the dhuska on a rack, then stack and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b74-7651-8364-552ff54bd7c0"
+name = "Chhena Paratha"
+serves = 3
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "east-indian"
+courses = ["rice-breads", "breakfast"]
+moods = ["savoury", "comforting"]
+also_known_as = ["chhanar paratha", "cottage cheese paratha"]
+pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a18b54-81de-7c22-a0d5-0f614ac75269"]  # Cucumber Raita, Mint Chutney, Tomato Chutney
+ingredients = [
+  { id = "chhena", amount = 200, unit = "g" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "whole-wheat-flour", amount = 2, unit = "cup" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "Crumble the chhena fine. Grate the ginger and chop the coriander leaves.",
+  "Mix the chhena, ginger, cumin powder, salt and coriander leaves to a soft stuffing.",
+  "Knead the whole-wheat flour with a little of the salt, a little of the oil and enough of the water to a soft dough. Rest for 10 minutes.",
+  "Divide the dough and stuffing into 6. Stuff each dough ball, seal and roll out gently to a 16 cm round.",
+  "Cook each paratha on a hot flat pan with a little of the oil for 2 minutes per side, until golden spots appear and it is cooked through.",
+  "Taste a torn piece and add more salt to the stuffing next time if needed.",
+  "Cool the parathas completely on a rack, then stack and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b75-7de9-99f9-5fc385b6d3be"
+name = "Chhena Chop"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "boil the potatoes the night before" }
+cuisine = "east-indian"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "crispy", "hearty"]
+also_known_as = ["chhanar chop", "cottage cheese croquettes"]
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a18b54-81de-7c22-a0d5-0f614ac75269", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Mint Chutney, Tomato Chutney, Coriander Chutney
+ingredients = [
+  { id = "potato", amount = 2, unit = "medium" },
+  { id = "water", to_taste = true },
+  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "chhena", amount = 150, unit = "g" },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "breadcrumbs", amount = 0.5, unit = "cup" },
+]
+steps = [
+  "The night before, boil the potatoes in the water until soft, peel and chill them overnight.",
+  "In the morning, heat the oven to 200°C and line a tray with baking paper brushed with a little of the oil.",
+  "Grate the ginger. Mash the potatoes and crumble in the chhena.",
+  "Mix in the ginger, cumin powder, garam masala, salt and chopped coriander leaves to a firm mixture, then shape into 9 ovals.",
+  "Roll the chops in the breadcrumbs, lay them on the tray and drizzle with the rest of the oil.",
+  "Bake for 15 minutes, turning once, until golden and crisp.",
+  "Taste one and add a little salt to the mixture next time if needed.",
+  "Cool the chops on a rack before closing the tiffin box, so steam doesn't soften the crumb.",
+]
+
+[[recipe]]
+id = "01a241f2-3b76-7943-83c0-f2d33ab7e401"
+name = "Ghugni Roll"
+serves = 4
+prep_minutes = 15
+cook_minutes = 20
+plan_ahead = { wait_minutes = 480, note = "soak the peas overnight" }
+cuisine = "east-indian"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "hearty", "comforting"]
+also_known_as = ["ghugni kathi roll", "white pea roll"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Mint Chutney, Coriander Chutney
+ingredients = [
+  { id = "dried-white-peas", amount = 1, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "oil", amount = 1, unit = "tsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "frozen-parathas", amount = 3, unit = "piece" },
+]
+steps = [
+  "The night before, soak the dried white peas in plenty of water overnight.",
+  "In the morning, drain and pressure-cook the dried white peas in plenty of water for 15 minutes, until soft. Drain, keeping a little liquid.",
+  "Finely chop the onion. Heat the oil and cook the onion and ginger-garlic paste for 4 minutes, until golden.",
+  "Add the dried white peas, turmeric, cumin powder, garam masala and salt and cook for 5 minutes, mashing lightly, until thick and dry, then stir in the chopped coriander leaves.",
+  "Cook the frozen parathas on a hot flat pan for 2 minutes per side, until golden and cooked through.",
+  "Taste the ghugni and add more salt if needed.",
+  "Spoon the ghugni along each paratha and roll it up tightly.",
+  "Cool the rolls, cut each into pieces, wrap them in baking paper and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b77-7c18-87ec-a81ffc8d7352"
+name = "Dal Puri"
+serves = 5
+prep_minutes = 20
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "soak the chana dal overnight" }
+cuisine = "east-indian"
+courses = ["rice-breads", "snacks-starters"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["bengali dal puri", "radhaballavi"]
+pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a18b54-81de-7c22-a0d5-0f614ac75269"]  # Cucumber Raita, Mint Chutney, Tomato Chutney
+ingredients = [
+  { id = "chana-dal", amount = 1, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "fennel-seeds", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "whole-wheat-flour", amount = 2, unit = "cup" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "The night before, soak the chana dal in plenty of water overnight.",
+  "In the morning, drain the chana dal and grind it to a dry, coarse paste. Grate the ginger and mix it in with the cumin powder, fennel seeds and a little of the salt.",
+  "Knead the whole-wheat flour with the rest of the salt, a little of the oil and enough of the water to a soft dough. Rest for 10 minutes.",
+  "Divide the dough and filling into 8. Stuff each dough ball, seal and roll out gently to a 14 cm round.",
+  "Cook each puri on a hot flat pan with a little of the oil for 2 minutes per side, until golden spots appear and it is cooked through.",
+  "Taste a torn piece and add more salt to the filling next time if needed.",
+  "Cool the puris completely on a rack, then stack and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b78-7239-a54f-4497e42e540a"
+name = "Dimer Devil"
+serves = 3
+prep_minutes = 15
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "boil eggs and potatoes the night before" }
+cuisine = "east-indian"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "hearty", "crispy"]
+also_known_as = ["egg devil", "egg chop"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Mint Chutney, Coriander Chutney
+ingredients = [
+  { id = "egg", amount = 5, unit = "piece" },
+  { id = "water", to_taste = true },
+  { id = "potato", amount = 2, unit = "medium" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "breadcrumbs", amount = 0.5, unit = "cup" },
+]
+steps = [
+  "The night before, boil 4 of the eggs for 9 minutes and the potatoes until soft, then peel and chill them overnight.",
+  "In the morning, heat the oven to 200°C and line a tray with baking paper brushed with a little of the oil.",
+  "Finely chop the onion. Mash the potatoes.",
+  "Mix the potatoes with the onion, ginger-garlic paste, garam masala, salt and chopped coriander leaves to a firm coating.",
+  "Halve the boiled eggs. Wrap each half in the potato mixture to make a smooth oval, making 8 in all.",
+  "Beat the last egg. Dip each oval in it, roll it in the breadcrumbs and lay it on the tray. Drizzle with the rest of the oil.",
+  "Bake for 15 minutes, turning once, until golden and crisp and hot inside.",
+  "Taste the coating and add a little salt next time if needed.",
+  "Cool the devils on a rack before closing the tiffin box, so steam doesn't soften the crumb.",
+]
+
+[[recipe]]
+id = "01a241f2-3b79-7817-b110-97818c524304"
+name = "Dim Pauruti"
+serves = 2
+prep_minutes = 10
+cook_minutes = 10
+cuisine = "east-indian"
+courses = ["breakfast", "snacks-starters"]
+moods = ["savoury", "comforting"]
+also_known_as = ["bengali egg toast", "dimer pauruti"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Mint Chutney, Coriander Chutney
+ingredients = [
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "egg", amount = 4, unit = "piece" },
+  { id = "salt", to_taste = true },
+  { id = "black-pepper", to_taste = true },
+  { id = "white-bread", amount = 4, unit = "slice" },
+  { id = "oil", amount = 2, unit = "tsp" },
+]
+steps = [
+  "Finely chop the onion and coriander leaves and grate the ginger.",
+  "Beat the eggs with the onion, ginger, salt, a little crushed black pepper and the coriander leaves.",
+  "Dip each slice of white bread in the egg, pressing so it soaks up plenty.",
+  "Heat a little of the oil in a non-stick pan and lay in the soaked bread.",
+  "Cook for 2 minutes per side, until golden and the egg is fully set. Make the rest the same way, adding oil as needed.",
+  "Taste a corner and add a little salt to the egg next time if needed.",
+  "Cool the pauruti on a rack, cut each slice in half and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b7d-7007-8c4f-19c164c28a5e"
+name = "Cheese Chutney Sandwich"
+serves = 2
+prep_minutes = 10
+cook_minutes = 8
+cuisine = "street-food"
+courses = ["snacks-starters", "breakfast"]
+moods = ["savoury", "fresh-herby"]
+also_known_as = ["green chutney cheese sandwich", "coriander cheese toastie"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a18b54-81de-7c22-a0d5-0f614ac75269", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Tomato Chutney, Coriander Chutney
+ingredients = [
+  { id = "coriander-leaves", to_taste = true },
+  { id = "mint", to_taste = true },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "lemon", amount = 1, unit = "small" },
+  { id = "salt", to_taste = true },
+  { id = "cheddar", amount = 80, unit = "g" },
+  { id = "butter", amount = 2, unit = "tsp" },
+  { id = "white-bread", amount = 4, unit = "slice" },
+]
+steps = [
+  "Blend the coriander leaves, mint, ginger, lemon juice and a little of the salt to a thick green paste.",
+  "Grate the cheddar.",
+  "Butter the white bread on one side of each slice.",
+  "Spread half the slices with the green paste and scatter over the cheddar.",
+  "Close each with another slice, buttered side out.",
+  "Toast in a sandwich press or hot pan for 5 minutes, until golden and crisp and the cheddar has softened.",
+  "Taste a corner and add a little salt to the paste next time if needed.",
+  "Cool a little, cut each sandwich into triangles and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b7e-71a0-bcb7-726e9436a5ed"
+name = "Ram Ladoo"
+serves = 3
+prep_minutes = 15
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "soak the dals overnight" }
+cuisine = "street-food"
+courses = ["snacks-starters"]
+moods = ["savoury", "crispy"]
+also_known_as = ["ram laddu", "moong dal fritters"]
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Mint Chutney, Kachumber Salad, Coriander Chutney
+ingredients = [
+  { id = "moong-dal", amount = 1, unit = "cup" },
+  { id = "chana-dal", amount = 0.25, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "radish", amount = 100, unit = "g" },
+  { id = "coriander-leaves", to_taste = true },
+]
+steps = [
+  "The night before, soak the moong dal and chana dal together in plenty of water overnight.",
+  "In the morning, drain and grind them to a thick, fluffy batter with a little of the water, then whisk in the grated ginger, asafoetida and salt and beat for 2 minutes to lighten it.",
+  "Heat a flat non-stick pan and brush it well with a little of the oil.",
+  "Drop small spoonfuls of batter onto the pan, flatten each into a 5 cm round and drizzle with a little of the oil.",
+  "Cook for 3 minutes per side, until golden and cooked through. Make the rest the same way.",
+  "Finely grate the radish and chop the coriander leaves.",
+  "Taste a ladoo and add a little salt to the batter next time if needed.",
+  "Cool the ladoos, then pack them with the grated radish and coriander leaves in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b7f-7880-b0cd-be5d27f539e2"
+name = "Sprouts Chaat Wrap"
+serves = 2
+prep_minutes = 15
+cook_minutes = 8
+cuisine = "street-food"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "tangy", "fresh-herby"]
+also_known_as = ["moong sprout chaat roll", "sprout bhel wrap"]
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Mint Chutney, Kachumber Salad, Coriander Chutney
+ingredients = [
+  { id = "sprouted-mung-beans", amount = 1.5, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "chickpeas", amount = 0.333, unit = "cup" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "tomato", amount = 1, unit = "small" },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "chaat-masala", amount = 0.5, unit = "tsp" },
+  { id = "lemon", amount = 1, unit = "small" },
+  { id = "salt", to_taste = true },
+  { id = "flour-tortillas", amount = 2, unit = "piece" },
+  { id = "sev", amount = 20, unit = "g" },
+]
+steps = [
+  "Steam the sprouted mung beans with a splash of the water for 6 minutes, until just tender, then cool.",
+  "Drain and rinse the chickpeas and mash them lightly.",
+  "Finely chop the onion, tomato and coriander leaves.",
+  "Mix the sprouted mung beans and chickpeas with the onion, tomato, chaat masala, lemon juice, salt and coriander leaves.",
+  "Warm the flour tortillas in a dry pan for 20 seconds per side so they roll without cracking.",
+  "Taste the sprout mix and add a little salt if needed, then scatter over the sev.",
+  "Spoon the mix along each flour tortilla and roll it up tightly.",
+  "Cool a little, cut each wrap in half, wrap in baking paper and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b81-72b4-92fa-3fe6581c4a04"
+name = "Chicken Frankie"
+serves = 4
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "street-food"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "hearty", "comforting"]
+also_known_as = ["chicken keema frankie", "chicken kathi frankie"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Mint Chutney, Coriander Chutney
+ingredients = [
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "chicken-mince", amount = 300, unit = "g" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "chaat-masala", amount = 0.5, unit = "tsp" },
+  { id = "frozen-parathas", amount = 3, unit = "piece" },
+]
+steps = [
+  "Finely chop the onion and coriander leaves.",
+  "Heat the oil in a pan and cook the onion and ginger-garlic paste for 3 minutes, until soft.",
+  "Add the chicken mince, turmeric, garam masala and salt and cook for 8 minutes, breaking it up, until no pink remains and the mixture is dry.",
+  "Stir in the chaat masala and coriander leaves.",
+  "Cook the frozen parathas on a hot flat pan for 2 minutes per side, until golden and cooked through.",
+  "Taste the chicken mince and add a little salt if needed.",
+  "Spoon the chicken mince along each paratha and roll it up tightly.",
+  "Cool the frankies, cut each into pieces, wrap in baking paper and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b83-7f67-823b-ff3deae395b7"
+name = "Chicken Seekh Roll"
+serves = 4
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "street-food"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "hearty", "comforting"]
+also_known_as = ["chicken seekh kathi roll", "seekh kebab roll"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Mint Chutney, Coriander Chutney
+ingredients = [
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "chicken-mince", amount = 300, unit = "g" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", to_taste = true },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "frozen-parathas", amount = 3, unit = "piece" },
+]
+steps = [
+  "Finely chop half the onion and the coriander leaves.",
+  "Mix the chicken mince with the chopped onion, ginger-garlic paste, garam masala, coriander powder, a little crushed black pepper and the salt until sticky.",
+  "Shape the mixture around 6 flat skewers or into 6 finger-shaped kebabs.",
+  "Heat the oil in a non-stick pan and cook the seekh kebabs for 8 minutes, turning, until browned and cooked through with no pink inside.",
+  "Thinly slice the rest of the onion. Cook the frozen parathas on a hot flat pan for 2 minutes per side, until golden.",
+  "Taste a kebab and add a little salt next time if needed.",
+  "Lay a kebab, some onion and coriander leaves on each paratha and roll it up tightly.",
+  "Cool the rolls, cut each into pieces, wrap in baking paper and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b84-771d-92e8-151d63bfdc8b"
+name = "Chicken Keema Pav"
+serves = 2
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "street-food"
+courses = ["mains", "snacks-starters"]
+moods = ["savoury", "hearty", "comforting"]
+also_known_as = ["chicken keema pao", "keema pav chicken"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Mint Chutney, Coriander Chutney
+ingredients = [
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "tomato", amount = 1, unit = "small" },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "oil", amount = 1, unit = "tsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "chicken-mince", amount = 250, unit = "g" },
+  { id = "peas", amount = 0.25, unit = "cup" },
+  { id = "salt", to_taste = true },
+  { id = "pav", amount = 2, unit = "piece" },
+]
+steps = [
+  "Finely chop the onion, tomato and coriander leaves.",
+  "Heat the oil in a pan and cook the onion and ginger-garlic paste for 3 minutes, until soft.",
+  "Add the tomato, turmeric and garam masala and cook for 2 minutes, until pulpy.",
+  "Add the chicken mince, peas and salt and cook for 9 minutes, breaking it up, until no pink remains and the mixture is dry.",
+  "Stir in the coriander leaves.",
+  "Split the pav and warm them cut side down on the pan for 1 minute.",
+  "Taste the keema and add a little salt if needed, then spoon it into each pav.",
+  "Cool completely, then pack the filled pav in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b85-7d62-bd1d-a89c1978250b"
+name = "Gougeres"
+serves = 4
+prep_minutes = 10
+cook_minutes = 20
+cuisine = "french"
+courses = ["snacks-starters", "breakfast"]
+moods = ["savoury", "crispy", "comforting"]
+also_known_as = ["cheese puffs", "french cheese puffs"]
+pairs_with = ["01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a18c1a-e245-7f15-8b1f-0aedd856d372", "01a23c28-3e9a-794e-addb-1b357f6cc4a1"]  # Carottes Rapees, Ratatouille, Celeriac Remoulade
+ingredients = [
+  { id = "water", amount = 120, unit = "ml" },
+  { id = "butter", amount = 3, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "all-purpose-flour", amount = 0.75, unit = "cup" },
+  { id = "egg", amount = 3, unit = "piece" },
+  { id = "cheddar", amount = 100, unit = "g" },
+  { id = "black-pepper", to_taste = true },
+]
+steps = [
+  "Heat the oven to 200°C and line a tray with baking paper.",
+  "Bring the water, butter and a little of the salt to a boil in a pan over medium heat for 2 minutes.",
+  "Tip in the all-purpose flour all at once and stir hard for 2 minutes, until the dough pulls away from the sides.",
+  "Cool for 5 minutes, then beat in the eggs one at a time to a smooth, glossy paste.",
+  "Grate the cheddar and beat most of it into the dough with a little crushed black pepper.",
+  "Spoon small 4 cm mounds onto the tray and scatter over the rest of the cheddar.",
+  "Bake for 20 minutes, until puffed, golden and firm, then taste one and add a little salt to the dough next time if needed.",
+  "Cool the gougeres completely on a rack before closing the tiffin box, so they stay crisp.",
+]
+
+[[recipe]]
+id = "01a241f2-3b86-7d08-ae3e-5ae79789a460"
+name = "Fougasse au Fromage"
+serves = 4
+prep_minutes = 20
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "make the dough the night before" }
+cuisine = "french"
+courses = ["rice-breads", "snacks-starters"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["cheese fougasse", "provencal cheese bread"]
+pairs_with = ["01a18c1a-e245-7f15-8b1f-0aedd856d372", "01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a23c28-3e9a-794e-addb-1b357f6cc4a1"]  # Ratatouille, Carottes Rapees, Celeriac Remoulade
+ingredients = [
+  { id = "bread-flour", amount = 2, unit = "cup" },
+  { id = "active-dry-yeast", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "water", amount = 160, unit = "ml" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "cheddar", amount = 100, unit = "g" },
+  { id = "dried-thyme", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "The night before, mix the bread flour, active dry yeast and salt, then add the water and olive oil and knead for 6 minutes to a smooth, soft dough.",
+  "Cover the dough and chill it overnight to rise slowly.",
+  "In the morning, heat the oven to 210°C and line a tray with baking paper. Let the dough sit at room temperature while the oven heats.",
+  "Grate the cheddar. Roll the dough into a 25 cm oval on the tray and press most of the cheddar into it.",
+  "Cut several slashes through the dough in a branching pattern and open them out.",
+  "Scatter over the rest of the cheddar and the dried thyme and bake for 15 minutes, until golden and cooked through.",
+  "Taste a little and add salt to the dough next time if needed.",
+  "Cool completely on a rack, tear into pieces and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b87-758a-bfc5-733904ad5dfa"
+name = "Galettes de Lentilles"
+serves = 3
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "french"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "crispy", "hearty"]
+also_known_as = ["lentil patties", "french lentil cakes"]
+pairs_with = ["01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a18c1a-e245-7f15-8b1f-0aedd856d372", "01a23c28-3e9a-794e-addb-1b357f6cc4a1"]  # Carottes Rapees, Ratatouille, Celeriac Remoulade
+ingredients = [
+  { id = "green-lentils", amount = 1, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "carrot", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "dried-thyme", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "all-purpose-flour", amount = 3, unit = "tbsp" },
+  { id = "parsley", to_taste = true },
+]
+steps = [
+  "Rinse the green lentils and cook them in plenty of water for 20 minutes, until very soft. Drain well and mash coarsely.",
+  "Finely chop the onion, grate the carrot and crush the garlic.",
+  "Heat a little of the oil in a pan and cook the onion, carrot and garlic for 5 minutes, until soft.",
+  "Mix the green lentils, cooked vegetables, dried thyme, salt, all-purpose flour and chopped parsley to a firm mixture.",
+  "Shape into 9 flat patties.",
+  "Heat the rest of the oil in a non-stick pan and cook the galettes for 4 minutes per side, until golden and crisp.",
+  "Taste one and add a little salt to the mixture next time if needed.",
+  "Cool the galettes on a rack, then pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b88-7395-bab0-1195260c9267"
+name = "Pates au Pistou"
+serves = 3
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "french"
+courses = ["mains", "rice-breads"]
+moods = ["savoury", "fresh-herby", "comforting"]
+also_known_as = ["pasta with pistou", "provencal basil pasta"]
+pairs_with = ["01a18c1a-e245-7f15-8b1f-0aedd856d372", "01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a23c28-3e9a-794e-addb-1b357f6cc4a1"]  # Ratatouille, Carottes Rapees, Celeriac Remoulade
+ingredients = [
+  { id = "water", to_taste = true },
+  { id = "salt", to_taste = true },
+  { id = "pasta", amount = 150, unit = "g" },
+  { id = "cannellini-beans", amount = 1, unit = "can" },
+  { id = "basil", to_taste = true },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "cheddar", amount = 50, unit = "g" },
+]
+steps = [
+  "Bring a large pan of water to a boil with a little of the salt and cook the pasta for 10 minutes, until just tender.",
+  "Drain and rinse the cannellini beans.",
+  "Pound the basil, garlic, olive oil and a little of the salt to a rough green pistou.",
+  "Grate the cheddar and stir most of it into the pistou.",
+  "Drain the pasta, keeping a splash of the cooking water, and toss it with the pistou, cannellini beans and enough of that cooking water to coat.",
+  "Taste and add a little salt if needed, then scatter over the rest of the cheddar.",
+  "Spread it out to cool completely before closing the tiffin box, so it doesn't clump.",
+]
+
+[[recipe]]
+id = "01a241f2-3b89-7209-9945-cbe40dd2b2fc"
+name = "Poulet Basquaise"
+serves = 3
+prep_minutes = 10
+cook_minutes = 20
+cuisine = "french"
+courses = ["mains", "rice-breads"]
+moods = ["savoury", "hearty", "comforting"]
+also_known_as = ["basque chicken", "chicken basquaise"]
+pairs_with = ["01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a18c1a-e245-7f15-8b1f-0aedd856d372", "01a23c28-3e9a-794e-addb-1b357f6cc4a1"]  # Carottes Rapees, Ratatouille, Celeriac Remoulade
+ingredients = [
+  { id = "rice", amount = 0.5, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "chicken", amount = 350, unit = "g", nutrients = "chicken-thigh-boneless" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "passata", amount = 0.5, unit = "cup" },
+  { id = "smoked-paprika", amount = 0.5, unit = "tsp" },
+  { id = "dried-thyme", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "parsley", to_taste = true },
+]
+steps = [
+  "Rinse the rice and cook it in twice its volume of the water for 15 minutes, until tender, then spread it out to cool.",
+  "Cut the boneless chicken thighs into 3 cm pieces. Slice the onion and bell pepper and crush the garlic.",
+  "Heat the olive oil in a pan and brown the chicken for 4 minutes, then lift it out.",
+  "Cook the onion, bell pepper and garlic in the same pan for 5 minutes, until soft.",
+  "Return the chicken, add the passata, smoked paprika, dried thyme and salt and simmer for 10 minutes, until the chicken is cooked through and the sauce is thick, not runny.",
+  "Taste and add a little salt if needed, then stir in the chopped parsley.",
+  "Cool the chicken and rice completely, then pack them side by side in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b8a-7faa-a406-bf9e164144c1"
+name = "Arroz de Feijao"
+serves = 2
+prep_minutes = 10
+cook_minutes = 20
+cuisine = "spanish-portuguese"
+courses = ["rice-breads", "mains"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["portuguese rice and beans", "arroz com feijao"]
+pairs_with = ["01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a18c1a-e245-7f15-8b1f-0aedd856d372", "01a18c1a-e23e-7160-97b9-408aa2d7c024"]  # Carottes Rapees, Ratatouille, Gazpacho
+ingredients = [
+  { id = "kidney-beans", amount = 1, unit = "can" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "tomato", amount = 1, unit = "small" },
+  { id = "olive-oil", amount = 2, unit = "tsp" },
+  { id = "bay-leaves", amount = 1, unit = "leaf" },
+  { id = "smoked-paprika", amount = 0.5, unit = "tsp" },
+  { id = "rice", amount = 0.5, unit = "cup" },
+  { id = "salt", to_taste = true },
+  { id = "water", to_taste = true },
+  { id = "parsley", to_taste = true },
+]
+steps = [
+  "Drain and rinse the kidney beans. Finely chop the onion, crush the garlic and chop the tomato.",
+  "Heat the olive oil in a pan and cook the onion and garlic for 4 minutes, until soft.",
+  "Add the tomato, bay leaves and smoked paprika and cook for 2 minutes, until pulpy.",
+  "Rinse the rice and add it with the kidney beans, salt and enough of the water to cover by 1 cm.",
+  "Bring to a boil, cover and cook on the lowest heat for 14 minutes, until the rice is tender and the water is absorbed.",
+  "Pick out the bay leaves and fluff with a fork.",
+  "Taste and add a little salt if needed, then stir in the chopped parsley.",
+  "Spread it out to cool completely before closing the tiffin box, so steam doesn't make it soggy.",
+]
+
+[[recipe]]
+id = "01a241f2-3b8b-7af6-ba23-d6dd60b0719a"
+name = "Bolinhos de Grao"
+serves = 4
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "spanish-portuguese"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "crispy", "hearty"]
+also_known_as = ["portuguese chickpea cakes", "chickpea bolinhos"]
+pairs_with = ["01a18c1a-e23e-7160-97b9-408aa2d7c024", "01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a18c1a-e245-7f15-8b1f-0aedd856d372"]  # Gazpacho, Carottes Rapees, Ratatouille
+ingredients = [
+  { id = "chickpeas", amount = 1.5, unit = "cup" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "parsley", to_taste = true },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "all-purpose-flour", amount = 3, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Drain and rinse the chickpeas and mash them to a coarse paste.",
+  "Finely chop the onion, crush the garlic and chop the parsley.",
+  "Mix the chickpeas, onion, garlic, parsley, cumin powder, salt and all-purpose flour to a firm mixture.",
+  "Shape into 9 flat patties.",
+  "Heat the oil in a non-stick pan and cook the bolinhos for 4 minutes per side, until golden and crisp.",
+  "Taste one and add a little salt to the mixture next time if needed.",
+  "Cool the bolinhos on a rack, then pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b8c-7c64-b02c-8f57e97fdefb"
+name = "Empanadillas de Espinacas"
+serves = 4
+prep_minutes = 20
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "make the filling the night before" }
+cuisine = "spanish-portuguese"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "comforting"]
+also_known_as = ["spinach empanadillas", "spinach turnovers"]
+pairs_with = ["01a18c1a-e23e-7160-97b9-408aa2d7c024", "01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a18c1a-e245-7f15-8b1f-0aedd856d372"]  # Gazpacho, Carottes Rapees, Ratatouille
+ingredients = [
+  { id = "spinach", amount = 4, unit = "cup" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "chickpeas", amount = 0.5, unit = "cup" },
+  { id = "feta", amount = 120, unit = "g" },
+  { id = "salt", to_taste = true },
+  { id = "black-pepper", to_taste = true },
+  { id = "shortcrust-pastry", amount = 150, unit = "g" },
+  { id = "milk", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "The night before, wash and chop the spinach, finely chop the onion and crush the garlic.",
+  "Heat the olive oil and cook the onion and garlic for 3 minutes, then add the spinach and cook for 3 minutes, until wilted and dry. Cool and chill overnight.",
+  "In the morning, heat the oven to 200°C and line a tray with baking paper.",
+  "Drain and rinse the chickpeas and mash them coarsely, then mix them into the spinach with the crumbled feta, a little of the salt and some crushed black pepper.",
+  "Roll out the shortcrust pastry thinly and cut rounds about 12 cm across.",
+  "Spoon the filling onto half of each round, fold over and crimp the edges with a fork, then brush with the milk.",
+  "Bake for 15 minutes, until golden and crisp.",
+  "Taste a little of the filling before baking the next batch and add salt if needed.",
+  "Cool the empanadillas on a rack before closing the tiffin box, so steam doesn't soften the pastry.",
+]
+
+[[recipe]]
+id = "01a241f2-3b8d-7405-9835-ae64a9cead43"
+name = "Tortilla de Calabacin"
+serves = 3
+prep_minutes = 10
+cook_minutes = 20
+cuisine = "spanish-portuguese"
+courses = ["mains", "breakfast"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["zucchini tortilla", "courgette spanish omelette"]
+pairs_with = ["01a18c1a-e23e-7160-97b9-408aa2d7c024", "01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a18c1a-e245-7f15-8b1f-0aedd856d372"]  # Gazpacho, Carottes Rapees, Ratatouille
+ingredients = [
+  { id = "potato", amount = 2, unit = "medium" },
+  { id = "zucchini", amount = 1, unit = "small" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "egg", amount = 6, unit = "piece" },
+  { id = "salt", to_taste = true },
+  { id = "parsley", to_taste = true },
+]
+steps = [
+  "Peel the potatoes and cut them into thin slices. Cut the zucchini into thin slices and thinly slice the onion.",
+  "Heat the olive oil in a non-stick pan and cook the potatoes, zucchini and onion over low heat for 12 minutes, until soft but not browned. Lift out and drain off the olive oil.",
+  "Beat the eggs with the salt and chopped parsley, then fold in the vegetables.",
+  "Pour the mixture back into the pan and cook over low heat for 5 minutes, until almost set.",
+  "Flip the tortilla onto a plate and slide it back to cook for 3 minutes more, until fully set through.",
+  "Taste a little and add salt if needed.",
+  "Cool the tortilla completely, cut into wedges and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b8e-7372-8118-f401b9248983"
+name = "Arroz de Frango"
+serves = 3
+prep_minutes = 10
+cook_minutes = 20
+cuisine = "spanish-portuguese"
+courses = ["rice-breads", "mains"]
+moods = ["savoury", "hearty", "comforting"]
+also_known_as = ["portuguese chicken rice", "arroz com frango"]
+pairs_with = ["01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a18c1a-e23e-7160-97b9-408aa2d7c024", "01a18c1a-e245-7f15-8b1f-0aedd856d372"]  # Carottes Rapees, Gazpacho, Ratatouille
+ingredients = [
+  { id = "chicken", amount = 350, unit = "g", nutrients = "chicken-thigh-boneless" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "tomato", amount = 1, unit = "small" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "smoked-paprika", amount = 0.5, unit = "tsp" },
+  { id = "rice", amount = 0.5, unit = "cup" },
+  { id = "salt", to_taste = true },
+  { id = "water", to_taste = true },
+  { id = "peas", amount = 0.25, unit = "cup" },
+  { id = "parsley", to_taste = true },
+]
+steps = [
+  "Cut the boneless chicken thighs into 3 cm pieces. Finely chop the onion, crush the garlic and chop the tomato.",
+  "Heat the olive oil in a pan and brown the chicken for 4 minutes, then add the onion and garlic and cook for 3 minutes.",
+  "Add the tomato and smoked paprika and cook for 2 minutes, until pulpy.",
+  "Rinse the rice and add it with the salt and enough of the water to cover by 1 cm.",
+  "Bring to a boil, cover and cook on the lowest heat for 12 minutes, scattering in the peas halfway, until the rice is tender, the chicken is cooked through and the water is absorbed.",
+  "Taste and add a little salt if needed, then stir in the chopped parsley.",
+  "Spread it out to cool completely before closing the tiffin box, so steam doesn't make it soggy.",
+]
+
+[[recipe]]
+id = "01a241f2-3b8f-7f26-a68d-edf03d541758"
+name = "Paneer Fried Rice"
+serves = 3
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "indo-chinese"
+courses = ["rice-breads", "mains"]
+moods = ["savoury", "comforting"]
+also_known_as = ["paneer veg fried rice"]
+pairs_with = ["01a15175-3c23-770c-afb9-16d99fa0592d", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7"]  # Vegetable Hakka Noodles, Smashed Cucumber Salad, Vegetable Fried Rice
+ingredients = [
+  { id = "basmati-rice", amount = 0.75, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "paneer", amount = 150, unit = "g" },
+  { id = "carrot", amount = 1, unit = "medium" },
+  { id = "bell-pepper", amount = 0.5, unit = "small" },
+  { id = "cabbage", amount = 1, unit = "cup" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "black-pepper", to_taste = true },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Rinse the basmati rice and cook it in twice its volume of the water for 12 minutes, until just done, then spread it out to cool.",
+  "Cut the paneer into small cubes. Finely chop the carrot, bell pepper, cabbage, spring onions and garlic.",
+  "Heat the oil in a wok over high heat and fry the paneer for 3 minutes, until golden. Lift it out.",
+  "Add the garlic and the white parts of the spring onions and stir-fry for 30 seconds.",
+  "Add the carrot, bell pepper and cabbage and stir-fry for 3 minutes, until just tender.",
+  "Add the cooled basmati rice, paneer, soy sauce, a little crushed black pepper and the salt and toss for 2 minutes, until hot.",
+  "Taste and add a little more soy sauce if needed, then scatter over the green parts of the spring onions.",
+  "Spread it out to cool completely before closing the tiffin box, so it doesn't clump.",
+]
+
+[[recipe]]
+id = "01a241f2-3b90-75d1-9938-83089aac731c"
+name = "Paneer Hakka Noodles"
+serves = 3
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "indo-chinese"
+courses = ["mains", "rice-breads"]
+moods = ["savoury", "comforting"]
+also_known_as = ["paneer chow noodles", "paneer veg hakka noodles"]
+pairs_with = ["01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a15175-3c23-770c-afb9-16d99fa0592d"]  # Vegetable Fried Rice, Smashed Cucumber Salad, Vegetable Hakka Noodles
+ingredients = [
+  { id = "hakka-noodles", amount = 150, unit = "g" },
+  { id = "water", to_taste = true },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "paneer", amount = 150, unit = "g" },
+  { id = "carrot", amount = 1, unit = "medium" },
+  { id = "bell-pepper", amount = 0.5, unit = "small" },
+  { id = "cabbage", amount = 1, unit = "cup" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "black-pepper", to_taste = true },
+]
+steps = [
+  "Boil the hakka noodles in plenty of water with a little of the salt for 4 minutes, until just tender, then drain, rinse under cold water and toss with a few drops of the oil.",
+  "Cut the paneer into thin strips. Cut the carrot, bell pepper and cabbage into thin strips and slice the spring onions and garlic.",
+  "Heat the rest of the oil in a wok over high heat and fry the paneer for 3 minutes, until golden. Lift it out.",
+  "Add the garlic and the white parts of the spring onions and stir-fry for 30 seconds.",
+  "Add the carrot, bell pepper and cabbage and stir-fry for 3 minutes, until just tender.",
+  "Add the hakka noodles, paneer, soy sauce, a little crushed black pepper and the rest of the salt and toss for 2 minutes, until hot.",
+  "Taste and add a little more soy sauce if needed, then scatter over the green parts of the spring onions.",
+  "Spread the noodles out to cool completely before closing the tiffin box, so they don't clump.",
+]
+
+[[recipe]]
+id = "01a241f2-3b91-78f0-90f1-a44de921cc49"
+name = "Soy Garlic Noodles"
+serves = 3
+prep_minutes = 10
+cook_minutes = 12
+cuisine = "indo-chinese"
+courses = ["mains", "rice-breads"]
+moods = ["savoury", "comforting"]
+also_known_as = ["garlic soy noodles", "garlic tofu noodles"]
+pairs_with = ["01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a15175-3c23-770c-afb9-16d99fa0592d"]  # Vegetable Fried Rice, Smashed Cucumber Salad, Vegetable Hakka Noodles
+ingredients = [
+  { id = "hakka-noodles", amount = 180, unit = "g" },
+  { id = "water", to_taste = true },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "tofu", amount = 150, unit = "g" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "white-vinegar", amount = 1, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "black-pepper", to_taste = true },
+]
+steps = [
+  "Boil the hakka noodles in plenty of water with a little of the salt for 4 minutes, until just tender, then drain, rinse under cold water and toss with a few drops of the oil.",
+  "Press the tofu dry and cut it into small cubes. Finely chop the garlic and slice the spring onions.",
+  "Heat the rest of the oil in a wok and fry the tofu for 5 minutes, turning, until golden. Lift it out.",
+  "Add the garlic and the white parts of the spring onions and stir-fry for 1 minute, until fragrant.",
+  "Stir in the soy sauce, white vinegar, sugar and a little crushed black pepper, then add the hakka noodles and tofu and toss for 2 minutes, until hot and coated.",
+  "Taste and add a little more soy sauce if needed, then scatter over the green parts of the spring onions.",
+  "Spread the noodles out to cool completely before closing the tiffin box, so they don't clump.",
+]
+
+[[recipe]]
+id = "01a241f2-3b92-7142-8376-6cc94b7cf644"
+name = "Corn Paneer Balls"
+serves = 3
+prep_minutes = 15
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "boil the sweetcorn the night before" }
+cuisine = "indo-chinese"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "crispy"]
+also_known_as = ["corn cheese balls", "sweetcorn paneer balls"]
+pairs_with = ["01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a15175-3c23-770c-afb9-16d99fa0592d"]  # Vegetable Fried Rice, Smashed Cucumber Salad, Vegetable Hakka Noodles
+ingredients = [
+  { id = "sweetcorn", amount = 1, unit = "cup" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "paneer", amount = 150, unit = "g" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "cornflour", amount = 3, unit = "tbsp" },
+  { id = "black-pepper", to_taste = true },
+  { id = "salt", to_taste = true },
+  { id = "breadcrumbs", amount = 0.5, unit = "cup" },
+]
+steps = [
+  "The night before, boil the sweetcorn for 4 minutes, drain and chill it overnight so it mixes dry.",
+  "In the morning, heat the oven to 200°C and line a tray with baking paper brushed with a little of the oil.",
+  "Crush the sweetcorn lightly and grate the paneer. Finely chop the spring onions and garlic.",
+  "Mix the sweetcorn, paneer, spring onions, garlic, cornflour, a little crushed black pepper and the salt to a firm mixture.",
+  "Shape into balls about 3 cm across and roll them in the breadcrumbs.",
+  "Lay the balls on the tray, drizzle with the rest of the oil and bake for 15 minutes, turning once, until golden and crisp.",
+  "Taste one and add a little salt to the mixture next time if needed.",
+  "Cool the balls on a rack before closing the tiffin box, so steam doesn't soften the crumb.",
+]
+
+[[recipe]]
+id = "01a241f2-3b93-7642-a0f7-824c5a8206de"
+name = "Veg Manchurian Pulao"
+serves = 3
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "indo-chinese"
+courses = ["rice-breads", "mains"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["manchurian rice", "veg manchurian fried rice"]
+pairs_with = ["01a15175-3c23-770c-afb9-16d99fa0592d", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7"]  # Vegetable Hakka Noodles, Smashed Cucumber Salad, Vegetable Fried Rice
+ingredients = [
+  { id = "basmati-rice", amount = 0.5, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "cabbage", amount = 1.5, unit = "cup" },
+  { id = "carrot", amount = 1, unit = "medium" },
+  { id = "all-purpose-flour", amount = 4, unit = "tbsp" },
+  { id = "cornflour", amount = 2, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "paneer", amount = 120, unit = "g" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "ketchup", amount = 1, unit = "tbsp" },
+  { id = "black-pepper", to_taste = true },
+]
+steps = [
+  "Rinse the basmati rice and cook it in twice its volume of the water for 12 minutes, then spread it out to cool.",
+  "Heat the oven to 200°C and line a tray with baking paper brushed with a little of the oil.",
+  "Finely grate the cabbage and carrot, squeeze out the liquid and mix with the all-purpose flour, cornflour, a little of the salt and a splash of the water to a stiff mixture.",
+  "Shape into balls about 3 cm across, lay them on the tray and bake for 12 minutes, until golden and firm.",
+  "Cut the paneer into small cubes. Finely chop the garlic and slice the spring onions.",
+  "Heat the rest of the oil in a wok, fry the paneer for 3 minutes until golden, then add the garlic and the white parts of the spring onions and stir-fry for 1 minute.",
+  "Stir in the soy sauce, ketchup, a little crushed black pepper and a splash of the water, add the balls and toss for 1 minute to coat.",
+  "Fold in the cooled basmati rice and toss for 2 minutes, until hot. Taste and add a little salt if needed, then scatter over the green parts of the spring onions.",
+  "Spread it out to cool completely before closing the tiffin box, so it doesn't clump.",
+]
+
+[[recipe]]
+id = "01a241f2-3b95-7165-b0ec-757cf257227b"
+name = "Kaasbroodjes"
+serves = 4
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "european"
+courses = ["snacks-starters", "breakfast"]
+moods = ["savoury", "crispy", "comforting"]
+also_known_as = ["dutch cheese rolls", "cheese pastry parcels"]
+pairs_with = ["01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a23c28-3e9a-794e-addb-1b357f6cc4a1", "01a18c1e-2c49-7734-b225-6ad66cd5966a"]  # Carottes Rapees, Celeriac Remoulade, Coleslaw
+ingredients = [
+  { id = "cheddar", amount = 130, unit = "g" },
+  { id = "milk", amount = 2, unit = "tbsp" },
+  { id = "black-pepper", to_taste = true },
+  { id = "puff-pastry", amount = 160, unit = "g" },
+  { id = "egg", amount = 1, unit = "piece" },
+]
+steps = [
+  "Heat the oven to 200°C and line a tray with baking paper.",
+  "Grate the cheddar and mix it with the milk and a little crushed black pepper to a thick paste.",
+  "Roll out the puff pastry and cut it into rectangles about 12 x 10 cm.",
+  "Spoon the cheddar paste onto half of each rectangle, fold over and press the edges with a fork to seal.",
+  "Lay the parcels on the tray and brush the tops with the beaten egg.",
+  "Bake for 15 minutes, until puffed and deep golden.",
+  "Taste a corner and add a little crushed black pepper next time if needed.",
+  "Cool the kaasbroodjes on a rack before closing the tiffin box, so steam doesn't soften the pastry.",
+]
+
+[[recipe]]
+id = "01a241f2-3b96-752d-b96c-99582ebc5d22"
+name = "Placinta"
+serves = 4
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "european"
+courses = ["snacks-starters", "breakfast"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["romanian cheese pie", "branza placinta"]
+pairs_with = ["01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2fc871e11814"]  # Carottes Rapees, Shirazi Salad, Greek Salad
+ingredients = [
+  { id = "all-purpose-flour", amount = 2, unit = "cup" },
+  { id = "water", amount = 140, unit = "ml" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "feta", amount = 150, unit = "g" },
+  { id = "curd", amount = 0.25, unit = "cup" },
+  { id = "egg", amount = 1, unit = "piece" },
+  { id = "dill", to_taste = true },
+]
+steps = [
+  "Knead the all-purpose flour with the water, a little of the oil and a little of the salt to a soft, smooth dough. Rest for 15 minutes.",
+  "Crumble the feta and mix it with the curd, egg and chopped dill to a thick filling.",
+  "Divide the dough into 4 and roll each into a thin round.",
+  "Spoon the filling into the middle of each round, fold the edges over the top to enclose it and flatten gently into a disc.",
+  "Heat the rest of the oil in a non-stick pan and cook each placinta for 3 minutes per side, until golden and cooked through.",
+  "Taste a torn piece and add a little salt to the filling next time if needed.",
+  "Cool the placinta on a rack, then cut into wedges and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b97-7b43-b11a-e0f5202216ff"
+name = "Swedish Pea Pancakes"
+serves = 3
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "european"
+courses = ["breakfast", "mains"]
+moods = ["savoury", "comforting"]
+also_known_as = ["artpannkaka", "pea pancakes"]
+pairs_with = ["01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a23c28-3e9a-794e-addb-1b357f6cc4a1", "01a18c22-48bb-71ce-a8dc-d6f1c63d2b3d"]  # Carottes Rapees, Celeriac Remoulade, Roasted Vegetable Salad
+ingredients = [
+  { id = "peas", amount = 1.5, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "all-purpose-flour", amount = 0.5, unit = "cup" },
+  { id = "milk", amount = 1, unit = "cup" },
+  { id = "egg", amount = 3, unit = "piece" },
+  { id = "salt", to_taste = true },
+  { id = "dill", to_taste = true },
+  { id = "butter", amount = 2, unit = "tsp" },
+]
+steps = [
+  "Boil the peas for 4 minutes, drain and lightly crush half of them.",
+  "Whisk the all-purpose flour, milk, eggs and salt to a smooth batter, then stir in all the peas and the chopped dill.",
+  "Melt a little of the butter in a non-stick pan over medium heat.",
+  "Pour in small ladles of batter, about 10 cm across, and cook for 2 minutes per side, until golden and set.",
+  "Make the rest the same way, adding butter as needed.",
+  "Taste one and add a little salt to the batter if needed.",
+  "Cool the pancakes on a rack, then stack and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b98-7410-865a-bce720eb58b1"
+name = "Chicken Schnitzel"
+serves = 3
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "european"
+courses = ["mains", "snacks-starters"]
+moods = ["savoury", "crispy", "hearty"]
+also_known_as = ["breaded chicken schnitzel", "baked chicken schnitzel"]
+pairs_with = ["01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a23c28-3e9a-794e-addb-1b357f6cc4a1"]  # Carottes Rapees, Coleslaw, Celeriac Remoulade
+ingredients = [
+  { id = "chicken", amount = 350, unit = "g", nutrients = "chicken-breast-boneless" },
+  { id = "salt", to_taste = true },
+  { id = "black-pepper", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "all-purpose-flour", amount = 3, unit = "tbsp" },
+  { id = "egg", amount = 1, unit = "piece" },
+  { id = "panko", amount = 1, unit = "cup" },
+  { id = "dried-thyme", amount = 0.5, unit = "tsp" },
+  { id = "lemon", amount = 1, unit = "small" },
+]
+steps = [
+  "Cut the boneless chicken breast into 3 thin flat pieces and season them with a little of the salt and some crushed black pepper.",
+  "Heat the oven to 200°C and line a tray with baking paper brushed with a little of the oil.",
+  "Put the all-purpose flour, the beaten egg and the panko mixed with the dried thyme in three bowls.",
+  "Coat each chicken piece in flour, then egg, then panko, pressing well.",
+  "Lay the schnitzels on the tray, drizzle with the rest of the oil and bake for 14 minutes, turning once, until golden, crisp and cooked through with no pink inside.",
+  "Taste the edge and add a little salt to the crumb next time if needed.",
+  "Cool the schnitzels on a rack, cut into strips and squeeze over a little lemon juice.",
+  "Pack the schnitzel strips in the tiffin box once fully cool, so steam doesn't soften the crumb.",
+]
+
+[[recipe]]
+id = "01a241f2-3b99-7942-8d3a-7e40e5c07e0f"
+name = "Thai Tofu Cakes"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "thai"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "crispy"]
+also_known_as = ["thai tofu patties", "tod man tofu"]
+pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a24127-c9d3-751b-94a1-6d989c3c58f3", "01a23c28-3e9c-7a90-ae15-f1d392ec132e"]  # Thai Cucumber Salad, Thai Mango Salad, Smashed Cucumber Salad
+ingredients = [
+  { id = "tofu", amount = 300, unit = "g" },
+  { id = "french-beans", amount = 8, unit = "piece" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "cornflour", amount = 3, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "white-pepper", to_taste = true },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Press the tofu very dry with a clean cloth, then mash it well.",
+  "Finely chop the french beans, spring onions, garlic and coriander leaves.",
+  "Mix the tofu with the french beans, spring onions, garlic, cornflour, soy sauce, a little white pepper and the salt to a firm mixture.",
+  "Shape into 6 flat cakes.",
+  "Heat the oil in a non-stick pan and cook the cakes for 4 minutes per side, until golden and crisp.",
+  "Taste one and add a little salt to the mixture next time if needed.",
+  "Cool the tofu cakes on a rack, then pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b9b-7e88-b741-0c018a42ba63"
+name = "Tofu Satay"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "marinate the tofu overnight" }
+cuisine = "thai"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "comforting"]
+also_known_as = ["tofu satay skewers", "satay tahu"]
+pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a24127-c9d3-751b-94a1-6d989c3c58f3", "01a23c28-3e9c-7a90-ae15-f1d392ec132e"]  # Thai Cucumber Salad, Thai Mango Salad, Smashed Cucumber Salad
+ingredients = [
+  { id = "tofu", amount = 350, unit = "g" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "coconut-milk", amount = 0.25, unit = "cup" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "The night before, press the tofu dry, cut it into thick fingers and mix with the crushed garlic, grated ginger, turmeric, cumin powder, half the coconut milk, the soy sauce, sugar and salt. Chill overnight.",
+  "In the morning, heat the oven to 210°C and line a tray with baking paper brushed with a little of the oil.",
+  "Thread the tofu onto short skewers or lay the fingers on the tray and drizzle with the rest of the oil.",
+  "Bake for 14 minutes, turning once, until golden and firm at the edges.",
+  "Warm the rest of the coconut milk with a splash of the water to make a thin dip.",
+  "Taste the tofu and add a little salt if needed.",
+  "Cool the tofu satay on a rack, then pack it with the dip in a small leak-proof pot in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b9c-7af2-86f5-4100fb3b074b"
+name = "Pad Fak Thong"
+serves = 3
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "thai"
+courses = ["mains", "rice-breads"]
+moods = ["savoury", "comforting"]
+also_known_as = ["stir-fried pumpkin with egg", "pumpkin egg stir-fry"]
+pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a24127-c9d3-751b-94a1-6d989c3c58f3", "01a23c28-3e9c-7a90-ae15-f1d392ec132e"]  # Thai Cucumber Salad, Thai Mango Salad, Smashed Cucumber Salad
+ingredients = [
+  { id = "jasmine-rice", amount = 0.667, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "pumpkin", amount = 350, unit = "g" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "egg", amount = 3, unit = "piece" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Rinse the jasmine rice and cook it in twice its volume of the water for 15 minutes, until tender, then spread it out to cool.",
+  "Peel the pumpkin and cut it into thin 3 cm slices. Crush the garlic and slice the spring onions.",
+  "Heat the oil in a wok, add the garlic and stir-fry for 30 seconds.",
+  "Add the pumpkin and a splash of the water, cover and cook for 7 minutes, until just tender.",
+  "Push the pumpkin aside, crack in the eggs and scramble them for 1 minute, then toss everything with the soy sauce and sugar for 1 minute, until the eggs are fully set.",
+  "Taste and add a little more soy sauce if needed, then scatter over the spring onions.",
+  "Cool the pumpkin and egg and the jasmine rice completely, then pack them side by side in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b9d-728f-8213-001d2f50207f"
+name = "Khao Man Gai"
+serves = 3
+prep_minutes = 10
+cook_minutes = 20
+cuisine = "thai"
+courses = ["rice-breads", "mains"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["thai chicken rice", "khao mun gai"]
+pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a24127-c9d3-751b-94a1-6d989c3c58f3"]  # Thai Cucumber Salad, Smashed Cucumber Salad, Thai Mango Salad
+ingredients = [
+  { id = "chicken", amount = 350, unit = "g", nutrients = "chicken-breast-boneless" },
+  { id = "water", to_taste = true },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "jasmine-rice", amount = 0.75, unit = "cup" },
+  { id = "salt", to_taste = true },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "cucumber", amount = 1, unit = "small" },
+  { id = "coriander-leaves", to_taste = true },
+]
+steps = [
+  "Put the boneless chicken breast in a pan with enough of the water to cover, bring to a gentle simmer and poach for 15 minutes, until cooked through with no pink inside. Lift it out, keeping the liquid.",
+  "Crush the garlic and grate the ginger.",
+  "Rinse the jasmine rice, add it to a pan with the garlic, half the ginger, a little of the salt and twice its volume of the poaching liquid.",
+  "Bring to a boil, cover and cook on the lowest heat for 12 minutes, until the jasmine rice is tender and the liquid is absorbed.",
+  "Slice the chicken. Mix the rest of the ginger with the soy sauce for a dipping sauce. Slice the cucumber.",
+  "Taste the jasmine rice and add a little salt if needed, then fluff it with a fork and scatter over the chopped coriander leaves.",
+  "Cool the jasmine rice, chicken and cucumber completely, then pack them with the sauce in a small pot in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b9e-7387-9f56-d8b9b8e3ee63"
+name = "Honey Sesame Tofu"
+serves = 3
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "chinese"
+courses = ["mains", "rice-breads"]
+moods = ["savoury", "sweet-sour"]
+also_known_as = ["sesame honey tofu", "crispy honey tofu"]
+pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7"]  # Smashed Cucumber Salad, Garlic Bok Choy, Vegetable Fried Rice
+ingredients = [
+  { id = "jasmine-rice", amount = 0.667, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "tofu", amount = 300, unit = "g" },
+  { id = "cornflour", amount = 3, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "honey", amount = 1, unit = "tbsp" },
+  { id = "rice-vinegar", amount = 1, unit = "tbsp" },
+  { id = "sesame-seeds", to_taste = true },
+]
+steps = [
+  "Rinse the jasmine rice and cook it in twice its volume of the water for 15 minutes, until tender, then spread it out to cool.",
+  "Press the tofu dry and cut it into cubes, then toss them in the cornflour and a little of the salt.",
+  "Heat the oven to 210°C and line a tray with baking paper brushed with a little of the oil. Lay the tofu on it, drizzle with the rest of the oil and bake for 15 minutes, turning once, until golden and crisp.",
+  "Crush the garlic. In a wok, warm the garlic with the soy sauce, honey and rice vinegar for 1 minute, until syrupy.",
+  "Toss the baked tofu in the glaze for 1 minute, until coated, then scatter over the sesame seeds.",
+  "Taste and add a little more soy sauce if needed.",
+  "Cool the tofu and jasmine rice completely, then pack them side by side in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3b9f-79c6-881e-4d6cfc86dd14"
+name = "Vegetable Jiaozi"
+serves = 4
+prep_minutes = 20
+cook_minutes = 10
+cuisine = "chinese"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "comforting"]
+also_known_as = ["vegetable dumplings", "veg potstickers"]
+pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7"]  # Smashed Cucumber Salad, Garlic Bok Choy, Vegetable Fried Rice
+ingredients = [
+  { id = "all-purpose-flour", amount = 2, unit = "cup" },
+  { id = "salt", to_taste = true },
+  { id = "water", to_taste = true },
+  { id = "cabbage", amount = 2, unit = "cup" },
+  { id = "carrot", amount = 1, unit = "medium" },
+  { id = "tofu", amount = 150, unit = "g" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "sesame-oil", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Mix the all-purpose flour with a little of the salt and enough of the water to a firm dough. Rest for 15 minutes.",
+  "Finely chop the cabbage, grate the carrot, mash the tofu and chop the spring onions, garlic and ginger.",
+  "Squeeze the cabbage dry, then mix it with the carrot, tofu, spring onions, garlic, ginger, soy sauce, sesame oil and the rest of the salt.",
+  "Roll the dough into a log, cut it into 2 cm pieces and roll each into a thin 8 cm round.",
+  "Put a spoon of filling in each round, fold into a half-moon and pleat the edges to seal.",
+  "Steam the jiaozi for 10 minutes, until the wrappers are cooked through and glossy.",
+  "Taste one and add a little soy sauce to the filling next time if needed.",
+  "Cool the jiaozi completely, then pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3ba0-70c7-bad2-c2276fdbdb53"
+name = "Celery and Tofu Stir-Fry"
+serves = 3
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "chinese"
+courses = ["mains", "rice-breads"]
+moods = ["savoury", "comforting", "light"]
+also_known_as = ["tofu celery stir-fry", "stir-fried celery and tofu"]
+pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7"]  # Smashed Cucumber Salad, Garlic Bok Choy, Vegetable Fried Rice
+ingredients = [
+  { id = "jasmine-rice", amount = 0.667, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "tofu", amount = 300, unit = "g" },
+  { id = "celery", amount = 4, unit = "piece" },
+  { id = "carrot", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "white-pepper", to_taste = true },
+]
+steps = [
+  "Rinse the jasmine rice and cook it in twice its volume of the water for 15 minutes, until tender, then spread it out to cool.",
+  "Press the tofu dry and cut it into cubes. Slice the celery and carrot thinly and chop the garlic and ginger.",
+  "Heat the oil in a wok and fry the tofu for 5 minutes, turning, until golden. Lift it out.",
+  "Add the garlic and ginger and stir-fry for 30 seconds, then add the celery and carrot and stir-fry for 3 minutes, until just tender.",
+  "Return the tofu, add the soy sauce and a little white pepper and toss for 1 minute, until hot.",
+  "Taste and add a little more soy sauce if needed.",
+  "Cool the stir-fry and jasmine rice completely for 15 minutes, then pack them side by side in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3ba1-7b70-bf1a-7d5cab64e8e2"
+name = "Burnt Garlic Fried Rice"
+serves = 3
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "chinese"
+courses = ["rice-breads", "mains"]
+moods = ["savoury", "comforting"]
+also_known_as = ["garlic egg fried rice", "crispy garlic fried rice"]
+pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a15175-3c23-770c-afb9-16d99fa0592d"]  # Smashed Cucumber Salad, Garlic Bok Choy, Vegetable Hakka Noodles
+ingredients = [
+  { id = "basmati-rice", amount = 0.75, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "garlic", amount = 6, unit = "clove" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "carrot", amount = 1, unit = "medium" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "egg", amount = 3, unit = "piece" },
+  { id = "peas", amount = 0.25, unit = "cup" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "white-pepper", to_taste = true },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Rinse the basmati rice and cook it in twice its volume of the water for 12 minutes, until just done, then spread it out to cool.",
+  "Finely chop the garlic, slice the spring onions and finely dice the carrot.",
+  "Heat the oil in a wok and fry half the garlic for 1 minute, until deep golden, then lift it out to keep crisp.",
+  "Beat the eggs. Add them to the wok and scramble for 1 minute, until just set.",
+  "Add the rest of the garlic, the carrot and peas and stir-fry for 3 minutes, until tender.",
+  "Add the cooled basmati rice, soy sauce, a little white pepper and the salt and toss for 2 minutes, until hot.",
+  "Taste and add a little more soy sauce if needed, then scatter over the crisp garlic and spring onions.",
+  "Spread it out to cool completely before closing the tiffin box, so it doesn't clump.",
+]
+
+[[recipe]]
+id = "01a241f2-3ba2-7e94-940b-ced289c53658"
+name = "Jian Bing"
+serves = 3
+prep_minutes = 15
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "soak the mung beans overnight" }
+cuisine = "chinese"
+courses = ["breakfast", "snacks-starters"]
+moods = ["savoury", "crispy", "comforting"]
+also_known_as = ["chinese crepe", "mung bean crepe"]
+pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7"]  # Smashed Cucumber Salad, Garlic Bok Choy, Vegetable Fried Rice
+ingredients = [
+  { id = "mung-beans", amount = 0.5, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "all-purpose-flour", amount = 0.5, unit = "cup" },
+  { id = "salt", to_taste = true },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "egg", amount = 4, unit = "piece" },
+  { id = "hoisin-sauce", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "The night before, soak the mung beans in plenty of water overnight.",
+  "In the morning, drain and grind the mung beans with the all-purpose flour, a little of the salt and enough of the water to a thin, pourable batter.",
+  "Slice the spring onions and chop the coriander leaves.",
+  "Heat a flat non-stick pan and brush it with a little of the oil. Pour in a thin ladle of batter and spread it into a 20 cm round.",
+  "Crack an egg onto it, spread it over the surface and scatter with spring onions and coriander leaves. Cook for 2 minutes, until set.",
+  "Flip, brush with a little hoisin sauce, fold into a parcel and cook for 1 minute more. Make the rest the same way.",
+  "Taste a little and add salt to the batter next time if needed.",
+  "Cool the jian bing on a rack, then wrap each in baking paper and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3ba3-7c12-83a3-6df02294fd7a"
+name = "Kritharaki"
+serves = 3
+prep_minutes = 10
+cook_minutes = 20
+cuisine = "mediterranean"
+courses = ["mains", "rice-breads"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["greek orzo", "kritharaki with feta"]
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a23c28-3e99-7e7e-8f2a-02b4310a5ada"]  # Greek Salad, Shirazi Salad, Carottes Rapees
+ingredients = [
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "orzo", amount = 1, unit = "cup" },
+  { id = "passata", amount = 0.5, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "dried-oregano", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "feta", amount = 100, unit = "g" },
+  { id = "parsley", to_taste = true },
+]
+steps = [
+  "Finely chop the onion and crush the garlic.",
+  "Heat the olive oil in a pan and cook the onion and garlic for 4 minutes, until soft.",
+  "Stir in the orzo and toast it for 1 minute.",
+  "Add the passata, enough of the water to cover by 1 cm, the dried oregano and salt, and bring to a boil.",
+  "Simmer, stirring now and then, for 12 minutes, until the orzo is tender and the liquid is absorbed but still moist, not wet.",
+  "Crumble in most of the feta and stir until it softens.",
+  "Taste and add a little salt if needed, then scatter over the rest of the feta and the chopped parsley.",
+  "Spread it out to cool completely before closing the tiffin box, so it doesn't clump.",
+]
+
+[[recipe]]
+id = "01a241f2-3ba4-7a01-b5d1-081177a20cf0"
+name = "Revithada"
+serves = 4
+prep_minutes = 10
+cook_minutes = 20
+cuisine = "mediterranean"
+courses = ["mains", "rice-breads"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["greek baked chickpeas", "chickpea revithada"]
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a23c28-3e99-7e7e-8f2a-02b4310a5ada"]  # Greek Salad, Shirazi Salad, Carottes Rapees
+ingredients = [
+  { id = "chickpeas", amount = 1.5, unit = "cup" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "tomato", amount = 1, unit = "small" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "dried-oregano", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "water", to_taste = true },
+  { id = "lemon", amount = 1, unit = "small" },
+  { id = "parsley", to_taste = true },
+]
+steps = [
+  "Drain and rinse the chickpeas. Finely chop the onion, crush the garlic and chop the tomato.",
+  "Heat the oven to 190°C.",
+  "Heat the olive oil in an ovenproof pan and cook the onion and garlic for 4 minutes, until soft.",
+  "Add the tomato, dried oregano and salt and cook for 2 minutes, then stir in the chickpeas and just enough of the water to come halfway up them.",
+  "Bake for 20 minutes, until the chickpeas are soft and most of the liquid has cooked away, leaving them moist, not wet.",
+  "Stir in the lemon juice. Taste and add a little salt if needed, then scatter over the chopped parsley.",
+  "Spread it out to cool completely before closing the tiffin box, so it doesn't turn soggy.",
+]
+
+[[recipe]]
+id = "01a241f2-3ba6-7b58-8259-13703d75a2f6"
+name = "Kolokithopita"
+serves = 4
+prep_minutes = 20
+cook_minutes = 20
+plan_ahead = { wait_minutes = 480, note = "make the filling the night before" }
+cuisine = "mediterranean"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "crispy", "comforting"]
+also_known_as = ["greek zucchini pie", "courgette filo pie"]
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a23c28-3e99-7e7e-8f2a-02b4310a5ada"]  # Greek Salad, Shirazi Salad, Carottes Rapees
+ingredients = [
+  { id = "zucchini", amount = 1, unit = "small" },
+  { id = "salt", to_taste = true },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "feta", amount = 150, unit = "g" },
+  { id = "egg", amount = 2, unit = "piece" },
+  { id = "dill", to_taste = true },
+  { id = "black-pepper", to_taste = true },
+  { id = "filo-pastry", amount = 200, unit = "g" },
+]
+steps = [
+  "The night before, grate the zucchini, salt it lightly and leave it to drain, then squeeze it very dry. Finely chop the onion.",
+  "Heat the olive oil and cook the onion for 3 minutes, then mix it with the zucchini and chill overnight.",
+  "In the morning, heat the oven to 190°C and line a tray with baking paper.",
+  "Crumble the feta into the zucchini, beat in the eggs and add the chopped dill and some crushed black pepper.",
+  "Lay out the filo pastry, spoon the filling along one edge of each sheet and roll into ropes, then coil each into a spiral.",
+  "Lay the coils on the tray and bake for 20 minutes, until golden and crisp.",
+  "Taste a little of the filling before baking the next batch and add salt if needed.",
+  "Cool the kolokithopita on a rack before closing the tiffin box, so steam doesn't soften the pastry.",
+]
+
+[[recipe]]
+id = "01a241f2-3ba7-7e09-9ec5-5c8805b38d2d"
+name = "Lentil Keftedes"
+serves = 3
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "mediterranean"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "crispy", "hearty"]
+also_known_as = ["lentil fritters", "greek lentil balls"]
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a23c28-3e99-7e7e-8f2a-02b4310a5ada"]  # Greek Salad, Shirazi Salad, Carottes Rapees
+ingredients = [
+  { id = "green-lentils", amount = 1, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "mint", to_taste = true },
+  { id = "dried-oregano", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "all-purpose-flour", amount = 3, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Rinse the green lentils and cook them in plenty of water for 20 minutes, until very soft. Drain well and mash coarsely.",
+  "Finely chop the onion, crush the garlic and chop the mint.",
+  "Mix the green lentils, onion, garlic, dried oregano, mint, salt and all-purpose flour to a firm mixture.",
+  "Shape into 9 flat patties.",
+  "Heat the oil in a non-stick pan and cook the keftedes for 4 minutes per side, until golden and crisp.",
+  "Taste one and add a little salt to the mixture next time if needed.",
+  "Cool the keftedes on a rack, then pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3ba8-7cd8-821c-2eb81d2e0267"
+name = "Erbazzone"
+serves = 4
+prep_minutes = 20
+cook_minutes = 20
+plan_ahead = { wait_minutes = 480, note = "make the filling the night before" }
+cuisine = "italian"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["emilian spinach pie", "scarpazzone"]
+pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a18bbd-3d0b-7ac3-b229-7b08b4010644", "01a24108-f32b-7a85-a7b6-ff5b5fdd67d5"]  # Caprese Salad, Panzanella, Caponata
+ingredients = [
+  { id = "spinach", amount = 5, unit = "cup" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "mozzarella", amount = 120, unit = "g" },
+  { id = "egg", amount = 2, unit = "piece" },
+  { id = "salt", to_taste = true },
+  { id = "black-pepper", to_taste = true },
+  { id = "shortcrust-pastry", amount = 180, unit = "g" },
+]
+steps = [
+  "The night before, wash and chop the spinach, finely chop the onion and crush the garlic.",
+  "Heat the olive oil and cook the onion and garlic for 3 minutes, then add the spinach and cook for 3 minutes, until wilted and dry. Cool and chill overnight.",
+  "In the morning, heat the oven to 190°C and line a tray with baking paper.",
+  "Grate the mozzarella into the spinach, beat in the eggs and season with a little of the salt and some crushed black pepper.",
+  "Roll out the shortcrust pastry into two thin rectangles. Lay one on the tray, spread over the filling and cover with the other, pressing the edges to seal.",
+  "Prick the top and bake for 20 minutes, until golden and set.",
+  "Taste a cut edge and add a little salt to the filling next time if needed.",
+  "Cool completely, cut into squares and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3ba9-7fdc-8b75-ea5b1e9296f4"
+name = "Pizzette"
+serves = 4
+prep_minutes = 20
+cook_minutes = 12
+plan_ahead = { wait_minutes = 480, note = "make the dough the night before" }
+cuisine = "italian"
+courses = ["snacks-starters", "breakfast"]
+moods = ["savoury", "comforting"]
+also_known_as = ["mini pizzas", "pizzettes"]
+pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a18bbd-3d0b-7ac3-b229-7b08b4010644", "01a24108-f32b-7a85-a7b6-ff5b5fdd67d5"]  # Caprese Salad, Panzanella, Caponata
+ingredients = [
+  { id = "bread-flour", amount = 2, unit = "cup" },
+  { id = "active-dry-yeast", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "water", amount = 150, unit = "ml" },
+  { id = "olive-oil", amount = 2, unit = "tsp" },
+  { id = "passata", amount = 0.5, unit = "cup" },
+  { id = "dried-oregano", amount = 0.5, unit = "tsp" },
+  { id = "mozzarella", amount = 130, unit = "g" },
+]
+steps = [
+  "The night before, mix the bread flour, active dry yeast and salt, then add the water and olive oil and knead for 6 minutes to a soft dough. Cover and chill overnight.",
+  "In the morning, heat the oven to 220°C and line a tray with baking paper. Let the dough sit at room temperature while the oven heats.",
+  "Divide the dough into 8 and press each into a small 8 cm round on the tray.",
+  "Mix the passata with the dried oregano and a little of the salt and spread a little over each round.",
+  "Grate the mozzarella and scatter it over the top.",
+  "Bake for 12 minutes, until the bases are crisp and the mozzarella has melted and set.",
+  "Taste one and add a little salt to the sauce next time if needed.",
+  "Cool the pizzette completely on a rack, then pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3baa-7607-a69c-5d98d84be057"
+name = "Calzone"
+serves = 4
+prep_minutes = 20
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "make the dough the night before" }
+cuisine = "italian"
+courses = ["mains", "snacks-starters"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["folded pizza", "spinach calzone"]
+pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a18bbd-3d0b-7ac3-b229-7b08b4010644", "01a24108-f32b-7a85-a7b6-ff5b5fdd67d5"]  # Caprese Salad, Panzanella, Caponata
+ingredients = [
+  { id = "bread-flour", amount = 2, unit = "cup" },
+  { id = "active-dry-yeast", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "water", amount = 150, unit = "ml" },
+  { id = "olive-oil", amount = 2, unit = "tsp" },
+  { id = "spinach", amount = 3, unit = "cup" },
+  { id = "mozzarella", amount = 150, unit = "g" },
+  { id = "passata", amount = 0.333, unit = "cup" },
+  { id = "dried-oregano", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "The night before, mix the bread flour, active dry yeast and salt, then add the water and olive oil and knead for 6 minutes to a soft dough. Cover and chill overnight.",
+  "In the morning, heat the oven to 220°C and line a tray with baking paper. Let the dough sit at room temperature while the oven heats.",
+  "Wash and chop the spinach and wilt it in a dry pan for 2 minutes, then squeeze it dry. Grate the mozzarella.",
+  "Mix the spinach, mozzarella, passata, dried oregano and a little of the salt to a filling.",
+  "Divide the dough into 4 and roll each into a thin round. Spoon the filling onto half of each, fold over and press the edges to seal.",
+  "Lay the calzones on the tray and bake for 15 minutes, until golden and cooked through.",
+  "Taste a little of the filling before baking and add salt if needed.",
+  "Cool the calzones on a rack, then cut each in half and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3bab-710e-b02f-2a20d9a07fd3"
+name = "Tofu Dengaku"
+serves = 3
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "japanese"
+courses = ["mains", "rice-breads"]
+moods = ["savoury", "comforting"]
+also_known_as = ["miso glazed tofu", "dengaku tofu"]
+pairs_with = ["01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-059c-795e-86e7-3cf49987770d", "01a240b6-7812-7903-8bf7-09f436aa6c7e"]  # Cucumber Sunomono, Edamame with Sea Salt, Shiraae
+ingredients = [
+  { id = "sushi-rice", amount = 0.667, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "tofu", amount = 350, unit = "g" },
+  { id = "miso", amount = 2, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "soy-sauce", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "sesame-seeds", to_taste = true },
+]
+steps = [
+  "Rinse the sushi rice and cook it in just over its volume of the water for 15 minutes, until tender, then spread it out to cool.",
+  "Press the tofu dry and cut it into thick slices.",
+  "Mix the miso, sugar, soy sauce and a splash of the water to a thick glaze.",
+  "Heat the oil in a non-stick pan and cook the tofu for 3 minutes per side, until golden.",
+  "Brush the tofu with the miso glaze and cook for 1 minute more, until the glaze is set and glossy.",
+  "Toast the sesame seeds for 1 minute and scatter them over. Taste a little and add a little soy sauce if needed.",
+  "Cool the tofu and sushi rice completely, then pack them side by side in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3bac-79f6-a21f-d87b0fbebb12"
+name = "Chicken Teriyaki Onigirazu"
+serves = 3
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "japanese"
+courses = ["rice-breads", "mains"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["teriyaki chicken rice sandwich", "chicken onigirazu"]
+pairs_with = ["01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-059c-795e-86e7-3cf49987770d", "01a240b6-7812-7903-8bf7-09f436aa6c7e"]  # Cucumber Sunomono, Edamame with Sea Salt, Shiraae
+ingredients = [
+  { id = "sushi-rice", amount = 1, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "salt", to_taste = true },
+  { id = "chicken", amount = 300, unit = "g", nutrients = "chicken-thigh-boneless" },
+  { id = "oil", amount = 1, unit = "tsp" },
+  { id = "teriyaki-sauce", amount = 45, unit = "g" },
+  { id = "nori", amount = 3, unit = "piece" },
+  { id = "sesame-seeds", to_taste = true },
+]
+steps = [
+  "Rinse the sushi rice and cook it in just over its volume of the water for 15 minutes, until tender, then season with a little of the salt and cool.",
+  "Cut the boneless chicken thighs into small pieces.",
+  "Heat the oil in a pan and cook the chicken for 8 minutes, until cooked through with no pink inside.",
+  "Add the teriyaki sauce and toss for 2 minutes, until thick and glossy.",
+  "Lay out the nori sheets. Spread sushi rice in the middle of each, top with chicken and a few sesame seeds, and fold the nori over into a parcel.",
+  "Taste a little of the chicken and add a little salt if needed.",
+  "Wrap each onigirazu in baking paper, cut in half and pack them in the tiffin box once cool.",
+]
+
+[[recipe]]
+id = "01a241f2-3bad-796f-ae8a-72bcffe9e1f0"
+name = "Sambousek"
+serves = 4
+prep_minutes = 20
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "make the filling the night before" }
+cuisine = "middle-eastern"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "crispy", "comforting"]
+also_known_as = ["cheese sambousek", "spinach sambousek"]
+pairs_with = ["01a18c16-b1f7-7efc-a15b-2215d35ab4bd", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c16-b1fe-74e7-bca1-bb959369b478"]  # Hummus, Shirazi Salad, Tabbouleh
+ingredients = [
+  { id = "spinach", amount = 4, unit = "cup" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "feta", amount = 250, unit = "g" },
+  { id = "sumac", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "black-pepper", to_taste = true },
+  { id = "shortcrust-pastry", amount = 140, unit = "g" },
+  { id = "milk", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "The night before, wash and chop the spinach and finely chop the onion.",
+  "Heat the olive oil and cook the onion for 3 minutes, then add the spinach and cook for 3 minutes, until wilted and dry. Cool and chill overnight.",
+  "In the morning, heat the oven to 200°C and line a tray with baking paper.",
+  "Crumble the feta into the spinach and add the sumac, a little of the salt and some crushed black pepper.",
+  "Roll out the shortcrust pastry thinly and cut rounds about 11 cm across.",
+  "Spoon the filling onto half of each round, fold over and crimp the edges with a fork, then brush with the milk.",
+  "Bake for 15 minutes, until golden and crisp.",
+  "Taste a little of the filling before baking the next batch and add salt if needed.",
+  "Cool the sambousek on a rack before closing the tiffin box, so steam doesn't soften the pastry.",
+]
+
+[[recipe]]
+id = "01a241f2-3bae-7f31-81d6-92bd6a8150e6"
+name = "Falafel Pita"
+serves = 4
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "middle-eastern"
+courses = ["mains", "snacks-starters"]
+moods = ["savoury", "hearty", "fresh-herby"]
+also_known_as = ["baked falafel pockets", "falafel in pita"]
+pairs_with = ["01a18c16-b1f7-7efc-a15b-2215d35ab4bd", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c16-b1fe-74e7-bca1-bb959369b478"]  # Hummus, Shirazi Salad, Tabbouleh
+ingredients = [
+  { id = "chickpeas", amount = 1, unit = "cup" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "parsley", to_taste = true },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "tomato", amount = 1, unit = "small" },
+  { id = "pita-bread", amount = 3, unit = "piece" },
+]
+steps = [
+  "Drain and rinse the chickpeas. Roughly chop the onion and garlic and chop the parsley.",
+  "Blend the chickpeas, onion, garlic, parsley, cumin powder, coriander powder, salt and all-purpose flour to a coarse, firm mixture.",
+  "Heat the oven to 200°C and line a tray with baking paper brushed with a little of the oil.",
+  "Shape the mixture into patties about 5 cm across, lay them on the tray and drizzle with the rest of the oil.",
+  "Bake for 15 minutes, turning once, until golden and firm.",
+  "Dice the tomato. Warm the pita bread in a dry pan for 20 seconds per side and open each into a pocket.",
+  "Taste a falafel and add a little salt to the mixture next time if needed.",
+  "Fill each pita with falafel and tomato, then cool and pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3baf-7142-afba-6eccabb95cd9"
+name = "Dubu Gangjeong"
+serves = 3
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "korean"
+courses = ["mains", "rice-breads"]
+moods = ["savoury", "sweet-sour", "crispy"]
+also_known_as = ["crispy korean tofu", "sweet soy tofu"]
+pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a2413c-ebb2-7b9b-a38b-d20882c88d3e", "01a24098-bc2b-7358-8013-57d0896d2b8d"]  # Kongnamul Muchim, Sigeumchi Namul, Dubu Jorim
+ingredients = [
+  { id = "sushi-rice", amount = 0.5, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "tofu", amount = 300, unit = "g" },
+  { id = "cornflour", amount = 3, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "honey", amount = 1, unit = "tbsp" },
+  { id = "sesame-seeds", to_taste = true },
+]
+steps = [
+  "Rinse the sushi rice and cook it in just over its volume of the water for 15 minutes, until tender, then spread it out to cool.",
+  "Press the tofu dry, cut it into cubes and toss them in the cornflour and a little of the salt.",
+  "Heat the oven to 210°C and line a tray with baking paper brushed with a little of the oil. Lay the tofu on it, drizzle with the rest of the oil and bake for 15 minutes, turning once, until golden and crisp.",
+  "Crush the garlic. In a wok, warm the garlic with the soy sauce and honey for 1 minute, until syrupy.",
+  "Toss the baked tofu in the glaze for 1 minute, until coated, then scatter over the sesame seeds.",
+  "Taste and add a little more soy sauce if needed.",
+  "Cool the tofu and sushi rice completely, then pack them side by side in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3bb0-771a-841e-8ccdd1ccf5fa"
+name = "Mac and Cheese Muffins"
+serves = 4
+prep_minutes = 10
+cook_minutes = 20
+cuisine = "american-british"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "comforting", "crispy"]
+also_known_as = ["macaroni cheese bites", "baked mac and cheese cups"]
+pairs_with = ["01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a23c28-3e92-7ba1-947f-a6821c31c532", "01a23c29-6173-75f4-9a7d-8893db504cfb"]  # Coleslaw, Three-Bean Salad, Honey Glazed Carrots
+ingredients = [
+  { id = "pasta", amount = 160, unit = "g" },
+  { id = "water", to_taste = true },
+  { id = "salt", to_taste = true },
+  { id = "butter", amount = 1, unit = "tbsp" },
+  { id = "all-purpose-flour", amount = 2, unit = "tbsp" },
+  { id = "milk", amount = 0.75, unit = "cup" },
+  { id = "cheddar", amount = 130, unit = "g" },
+  { id = "black-pepper", to_taste = true },
+  { id = "breadcrumbs", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Heat the oven to 190°C and grease a 12-hole muffin tin.",
+  "Boil the pasta in plenty of water with a little of the salt for 9 minutes, until just tender, then drain.",
+  "Melt the butter in a pan, stir in the all-purpose flour and cook for 1 minute.",
+  "Whisk in the milk a little at a time and cook for 3 minutes, until thick and smooth.",
+  "Grate the cheddar, stir most of it in with a little crushed black pepper, then fold in the pasta.",
+  "Spoon into the muffin holes, scatter over the breadcrumbs and the rest of the cheddar, and bake for 20 minutes, until golden and set.",
+  "Taste one and add a little salt next time if needed.",
+  "Cool the muffins completely in the tin, then pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3bb2-7db8-8ed2-07f19ea8eb00"
+name = "Quesadilla de Frijoles"
+serves = 4
+prep_minutes = 10
+cook_minutes = 10
+cuisine = "mexican-latin"
+courses = ["snacks-starters", "mains"]
+moods = ["savoury", "comforting"]
+also_known_as = ["bean and cheese quesadilla", "frijoles quesadilla"]
+pairs_with = ["01a18c16-b1ba-71d5-a397-f131b301bc3c", "01a24108-f338-7849-8f0e-173415bbbd0f", "01a15175-3c25-7f40-bf4a-9042230e50c8"]  # Pico de Gallo, Mexican Corn Salad, Guacamole
+ingredients = [
+  { id = "black-beans", amount = 1, unit = "can" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "cheddar", amount = 100, unit = "g" },
+  { id = "coriander-leaves", to_taste = true },
+  { id = "flour-tortillas", amount = 4, unit = "piece" },
+]
+steps = [
+  "Drain and rinse the black beans. Finely chop the onion and garlic.",
+  "Heat the oil in a pan and cook the onion and garlic for 3 minutes, then add the black beans, cumin powder and salt and cook for 4 minutes, mashing, until thick and dry.",
+  "Grate the cheddar and chop the coriander leaves.",
+  "Spread the bean mash over half of each of the flour tortillas, scatter over the cheddar and coriander leaves and fold the tortillas over.",
+  "Cook each quesadilla on a hot dry pan for 2 minutes per side, until golden and the cheddar has softened.",
+  "Taste a corner and add a little salt to the beans next time if needed.",
+  "Cool a little, cut each quesadilla into wedges and pack them in the tiffin box once cool.",
+]
+
+[[recipe]]
+id = "01a241f2-3bb3-7dbf-b512-f860f53e2a89"
+name = "Cheese Scones"
+serves = 5
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "american-british"
+courses = ["snacks-starters", "breakfast"]
+moods = ["savoury", "comforting"]
+also_known_as = ["savoury cheese scones", "cheddar scones"]
+pairs_with = ["01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a23c28-3e92-7ba1-947f-a6821c31c532", "01a23c29-6173-75f4-9a7d-8893db504cfb"]  # Coleslaw, Three-Bean Salad, Honey Glazed Carrots
+ingredients = [
+  { id = "all-purpose-flour", amount = 1.75, unit = "cup" },
+  { id = "baking-powder", amount = 2, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "butter", amount = 2, unit = "tbsp" },
+  { id = "cheddar", amount = 130, unit = "g" },
+  { id = "black-pepper", to_taste = true },
+  { id = "milk", amount = 0.5, unit = "cup" },
+]
+steps = [
+  "Heat the oven to 200°C and line a tray with baking paper.",
+  "Mix the all-purpose flour, baking powder and salt, then rub in the butter until it looks like crumbs.",
+  "Grate the cheddar and stir most of it in with a little crushed black pepper.",
+  "Add the milk and bring together into a soft dough, handling it as little as possible.",
+  "Pat the dough out 2 cm thick and cut 6 cm rounds, then lay them on the tray and scatter over the rest of the cheddar.",
+  "Bake for 15 minutes, until risen and golden.",
+  "Taste a scone edge and add a little salt next time if needed.",
+  "Cool the scones on a rack, then pack them in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3bb4-744e-909a-2ef1e404d86b"
+name = "Tahu Bacem"
+serves = 3
+prep_minutes = 10
+cook_minutes = 20
+cuisine = "southeast-asian"
+courses = ["mains", "rice-breads"]
+moods = ["savoury", "comforting"]
+also_known_as = ["sweet braised tofu", "tahu bacem goreng"]
+pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a24127-c9d3-751b-94a1-6d989c3c58f3"]  # Thai Cucumber Salad, Smashed Cucumber Salad, Thai Mango Salad
+ingredients = [
+  { id = "jasmine-rice", amount = 0.667, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "tofu", amount = 300, unit = "g" },
+  { id = "shallot", amount = 2, unit = "piece" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "bay-leaves", amount = 2, unit = "leaf" },
+  { id = "palm-sugar", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 2, unit = "tsp" },
+]
+steps = [
+  "Rinse the jasmine rice and cook it in twice its volume of the water for 15 minutes, until tender, then spread it out to cool.",
+  "Press the tofu dry and cut it into thick slices. Pound the shallots and garlic to a paste.",
+  "Put the tofu in a wide pan with the shallot paste, coriander powder, bay leaves, palm sugar, soy sauce, salt and enough of the water to just cover.",
+  "Simmer uncovered for 12 minutes, turning once, until the liquid has cooked down to a sticky glaze.",
+  "Pick out the bay leaves.",
+  "Heat the oil in a non-stick pan and fry the tofu for 2 minutes per side, until dark golden.",
+  "Taste and add a little salt if needed.",
+  "Cool the tofu and jasmine rice completely, then pack them side by side in the tiffin box.",
+]
+
+[[recipe]]
+id = "01a241f2-3bb6-722e-ad87-598a49c4a576"
+name = "Chicken Satay Rice"
+serves = 3
+prep_minutes = 15
+cook_minutes = 15
+plan_ahead = { wait_minutes = 480, note = "marinate the chicken overnight" }
+cuisine = "southeast-asian"
+courses = ["mains", "rice-breads"]
+moods = ["savoury", "comforting", "hearty"]
+also_known_as = ["satay chicken rice", "baked chicken satay"]
+pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a24127-c9d3-751b-94a1-6d989c3c58f3"]  # Thai Cucumber Salad, Smashed Cucumber Salad, Thai Mango Salad
+ingredients = [
+  { id = "chicken", amount = 350, unit = "g", nutrients = "chicken-thigh-boneless" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "coconut-milk", amount = 0.25, unit = "cup" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "jasmine-rice", amount = 0.75, unit = "cup" },
+  { id = "water", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "The night before, cut the boneless chicken thighs into 2 cm pieces and mix with the crushed garlic, grated ginger, turmeric, coriander powder, half the coconut milk, the soy sauce, sugar and salt. Chill overnight.",
+  "In the morning, rinse the jasmine rice and cook it in twice its volume of the water for 15 minutes, until tender, then spread it out to cool.",
+  "Heat the oven to 210°C and line a tray with baking paper brushed with a little of the oil.",
+  "Lay the chicken on the tray, drizzle with the rest of the oil and bake for 14 minutes, turning once, until golden and cooked through with no pink inside.",
+  "Warm the rest of the coconut milk with a splash of the water to make a thin sauce.",
+  "Taste a little of the chicken and add a little salt if needed.",
+  "Cool the chicken and jasmine rice completely, then pack them with the sauce in a small pot in the tiffin box.",
+]
