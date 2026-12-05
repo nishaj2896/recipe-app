@@ -58,3 +58,53 @@ export function endFace(deal: { hasNextPage: boolean; failed: boolean }): EndFac
   if (deal.failed) return "error";
   return deal.hasNextPage ? "loading" : "closing";
 }
+
+/** How far a dealt card travels, in card widths, as it leaves to the left. */
+export const DEAL_TRAVEL = 1.2;
+/** How far it tilts, in degrees, by the time it has gone one width. */
+export const DEAL_TILT = 12;
+/** The next recipe waits underneath at this size... */
+export const DEAL_UNDER_SCALE = 0.9;
+/** ...and this dim, then grows and brightens as the top card leaves. */
+export const DEAL_UNDER_DIM = 0.55;
+
+/** Where one place sits in the "Deal" transition. */
+export interface DealPose {
+  /** Sideways shift, in card widths (negative is left). */
+  x: number;
+  /** Tilt in degrees, turning about a point below the card. */
+  rotate: number;
+  scale: number;
+  /** How much of the scrim lies over it, 0 to 1. */
+  dim: number;
+  /** How far it is from resting flat on screen, 0 to 1: rounds its corners and lifts its shadow. */
+  lifted: number;
+}
+
+/**
+ * The "Deal" transition: `d` is a place minus the deck's position. The
+ * card on screen and those before it (d <= 0) are dealt off to the left,
+ * tilting, like a playing card; the ones after it (d > 0) wait underneath,
+ * smaller and dimmer, and rise to full size as the top card leaves. Going
+ * back runs the same poses in reverse: the previous card is dealt back on
+ * from the left. Lower places stack on top.
+ */
+export function dealPose(d: number): DealPose {
+  if (d <= 0) {
+    return {
+      x: d * DEAL_TRAVEL,
+      rotate: d * DEAL_TILT,
+      scale: 1,
+      dim: 0,
+      lifted: Math.min(1, Math.abs(d) * 4),
+    };
+  }
+  const under = Math.min(1, d);
+  return {
+    x: 0,
+    rotate: 0,
+    scale: 1 - (1 - DEAL_UNDER_SCALE) * under,
+    dim: DEAL_UNDER_DIM * under,
+    lifted: Math.min(1, d * 4),
+  };
+}
