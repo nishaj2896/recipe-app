@@ -1,6 +1,6 @@
 import { type Browser, expect, type Page, test } from "@playwright/test";
 
-import { dragCard, fillPantry, openDeck, openMood, PHONE } from "./app";
+import { dragCard, fillPantry, openDeck, openMood, PHONE, topCardName } from "./app";
 
 // ADR-0006 rule 10: the app's three big motions, replayed on a CPU slowed
 // 4×, must not block the main thread for long. The browser reports any task
@@ -89,7 +89,10 @@ test("an ingredient flies into the jar without a long task", async ({
   expect(longest).toBe(0);
 });
 
-test("a swipe flies off without a long task", async ({ browser, baseURL }) => {
+test("a swipe slides to the next recipe without a long task", async ({
+  browser,
+  baseURL,
+}) => {
   const longest = await bestOf(() =>
     longestTask(
       browser,
@@ -98,17 +101,15 @@ test("a swipe flies off without a long task", async ({ browser, baseURL }) => {
         await fillPantry(page);
         await openDeck(page);
         // The first swipe ends the first-run hint, so only a swipe is measured.
-        await dragCard(page, 200);
-        await expect(
-          page.getByRole("link", { name: "Your cookbook: 1 saved" }),
-        ).toBeVisible();
+        const first = await topCardName(page);
+        await dragCard(page, -200);
+        await expect(page.getByRole("article")).not.toHaveAttribute("aria-label", first);
         await page.waitForTimeout(1000);
       },
       async (page) => {
-        await dragCard(page, 200);
-        await expect(
-          page.getByRole("link", { name: "Your cookbook: 2 saved" }),
-        ).toBeVisible();
+        const second = await topCardName(page);
+        await dragCard(page, -200);
+        await expect(page.getByRole("article")).not.toHaveAttribute("aria-label", second);
         await page.waitForTimeout(1500);
       },
     ),

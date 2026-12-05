@@ -1,6 +1,6 @@
 import type { components } from "../api/schema";
 import { timeLimits } from "../rules/labels";
-import { type DeviceData, MAX_HIDDEN, type MoodPicks } from "../store/device";
+import type { DeviceData, MoodPicks } from "../store/device";
 
 export type FullSearchRequest = components["schemas"]["SearchRequest"];
 /**
@@ -66,7 +66,6 @@ export function searchFor(
     DeviceData,
     | "pantry"
     | "outOfStaples"
-    | "hidden"
     | "diet"
     | "jain"
     | "avoidAllergens"
@@ -86,7 +85,9 @@ export function searchFor(
     // Past the limit, staples go first, then the oldest additions.
     ingredient_ids: pantryIds(device.pantry, staples),
     excluded_staples: device.outOfStaples.slice(-MAX_EXCLUDED_STAPLES),
-    hidden_recipe_ids: device.hidden.slice(-MAX_HIDDEN),
+    // Moving through the deck never hides a recipe (ADR-0006 rule 11), so
+    // none is hidden from a deal, including ones hidden before that rule.
+    hidden_recipe_ids: [],
     // The food rules (ADR-0012 rule 4). Jain needs a veg diet, which the
     // food rules screen always sets with it.
     diet: device.diet,

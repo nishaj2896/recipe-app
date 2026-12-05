@@ -11,10 +11,12 @@
   pointer-events: none;
 }
 
+/* Drawn left to right, then mirrored: the finger drags left, toward the next recipe. */
 .track {
   position: relative;
   width: 210px;
   height: 60px;
+  transform: scaleX(-1);
 }
 
 /* A dashed line from the finger's start to the arrow. */

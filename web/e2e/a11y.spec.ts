@@ -98,6 +98,8 @@ for (const colorScheme of ["dark", "light"] as const) {
     test("mood screen, deck, its sheets, the recap and the cookbook", async ({
       page,
     }) => {
+      // The pantry matches a few hundred recipes, all browsed to the end.
+      test.slow();
       await fillPantry(page);
       await openMood(page);
       await page.getByRole("button", { name: "Mains" }).click();
@@ -115,16 +117,32 @@ for (const colorScheme of ["dark", "light"] as const) {
       await expectAccessible(page, "recipe sheet");
       await page.getByRole("button", { name: "Done" }).click();
 
-      // Save every third card and skip the rest, to reach the recap.
-      for (let swiped = 0; (await page.getByRole("article").count()) > 0; swiped++) {
+      // Save three with the heart, moving on with the button each time.
+      for (let seen = 0; seen < 3; seen++) {
         const current = await topCardName(page);
-        const action = swiped % 3 === 0 ? "Save" : "Skip";
-        await page
-          .getByRole("button", { name: `${action} ${current}`, exact: true })
-          .click();
+        await page.getByRole("button", { name: `Save ${current}`, exact: true }).click();
+        await page.getByRole("button", { name: "Next recipe" }).click();
         await expect(
           page.getByRole("article", { name: current, exact: true }),
         ).toHaveCount(0);
+      }
+      // Then the right arrow key runs through the rest to the closing page,
+      // waiting whenever the next page of recipes is still on its way.
+      const closing = page.getByRole("heading", { name: "That's every match for now" });
+      // Every hundredth is saved too: the later matches lack more, so the
+      // closing page has a shopping list to check.
+      for (let pressed = 0; !(await closing.isVisible());) {
+        if ((await page.getByRole("article").count()) > 0) {
+          if (++pressed % 100 === 0) {
+            const current = await topCardName(page);
+            await page
+              .getByRole("button", { name: `Save ${current}`, exact: true })
+              .click();
+          }
+          await page.keyboard.press("ArrowRight");
+        } else {
+          await page.waitForTimeout(100);
+        }
       }
       await expect(
         page.getByRole("heading", { name: "Shopping list from your saves" }),
