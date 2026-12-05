@@ -75,8 +75,9 @@ export interface paths {
      * Find Recipes
      * @description Recipes by name, other name, ingredient or cuisine, best match first.
      *
-     *     Food rules don't apply here: every recipe can be found, and each result
-     *     carries its allergens and Jain flag for the app to check.
+     *     Food rules never hide a result: every recipe can be found. With food
+     *     rules, the recipes that keep them come first (ADR-0012 rule 17), and
+     *     each result says whether it does and carries its allergens and Jain flag.
      */
     get: operations["find_recipes_api_v1_recipes_get"];
     put?: never;
@@ -353,6 +354,11 @@ export interface components {
       cuisine: components["schemas"]["Cuisine"] | null;
       diet: components["schemas"]["Diet"];
       /**
+       * Fits
+       * @description Whether it keeps the food rules sent; true when none are.
+       */
+      fits: boolean;
+      /**
        * Id
        * Format: uuid
        */
@@ -374,6 +380,11 @@ export interface components {
     };
     /** FoundRecipes */
     FoundRecipes: {
+      /**
+       * Fit Total
+       * @description The matches that keep the food rules sent, which come first; every match when none are sent (ADR-0012 rule 17).
+       */
+      fit_total: number;
       /** Results */
       results: components["schemas"]["FoundRecipe"][];
       /**
@@ -1386,6 +1397,13 @@ export interface operations {
         q: string;
         limit?: number;
         offset?: number;
+        diet?: components["schemas"]["Diet"] | null;
+        /** @description Needs `diet` vegetarian or vegan. */
+        jain?: boolean;
+        avoid_allergens?: components["schemas"]["Allergen"][];
+        avoid_ingredient_ids?: string[];
+        no_onion_garlic?: boolean;
+        halal?: boolean;
       };
       header?: never;
       path?: never;

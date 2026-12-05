@@ -54,10 +54,17 @@ class RecipeRepository(Protocol):
         """
         ...
 
-    async def find(self, query: RecipeQuery, limit: int, offset: int) -> Found:
-        """Recipes matching typed text, best first (ADR-0012 rule 10).
+    async def find(
+        self,
+        query: RecipeQuery,
+        limit: int,
+        offset: int,
+        rules: SearchFilters | None = None,
+    ) -> Found:
+        """Recipes matching typed text, best first; with food rules, the ones
+        that keep them first (ADR-0012 rules 10 and 17).
 
-        Exactly `recipe_search.find(every recipe, query, limit, offset)`;
+        Exactly `recipe_search.find(every recipe, query, limit, offset, rules)`;
         the in-memory adapter computes it that way and is the reference.
         """
         ...

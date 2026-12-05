@@ -94,11 +94,21 @@ class RecipeService:
         """Saved recipes for the cookbook, in the order asked (ADR-0019)."""
         return await self._repository.summaries(recipe_ids)
 
-    async def find(self, text: str, *, limit: int, offset: int) -> Found:
+    async def find(
+        self,
+        text: str,
+        *,
+        limit: int,
+        offset: int,
+        rules: SearchFilters | None = None,
+    ) -> Found:
         """Recipe search by name, alias, ingredient or cuisine (ADR-0012 rule
-        10). Food rules don't apply: the app marks what breaks them.
+        10). Food rules never hide a result; with them, the recipes that keep
+        them come first (rule 17), and the app marks the others.
         """
-        return await self._repository.find(self._resolver.resolve(text), limit, offset)
+        return await self._repository.find(
+            self._resolver.resolve(text), limit, offset, rules
+        )
 
     async def search(self, query: SearchQuery) -> SearchResult:
         """Raises PantryError, InvalidCursorError or ExpiredCursorError."""
