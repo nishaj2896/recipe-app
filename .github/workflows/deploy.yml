@@ -132,7 +132,7 @@ jobs:
             --port=8080 --cpu=1 --memory=512Mi --concurrency=64 --timeout=10 \
             --min-instances=0 --max-instances=3 --cpu-boost \
             --set-secrets="DATABASE_URL=api-database-url:${API_DATABASE_URL_VERSION},CURSOR_SIGNING_KEYS=cursor-signing-keys:${CURSOR_SIGNING_KEYS_VERSION},ORIGIN_AUTH_KEYS=origin-auth-keys:${ORIGIN_AUTH_KEYS_VERSION}" \
-            --set-env-vars="RECIPE_APP_ENVIRONMENT=production,CURSOR_ACTIVE_KID=${CURSOR_ACTIVE_KID},API_PORT=8080,SHUTDOWN_GRACE_SECONDS=9,READINESS_DRAIN_SECONDS=0,LOG_FORMAT=json" \
+            --set-env-vars="RECIPE_APP_ENVIRONMENT=production,CURSOR_ACTIVE_KID=${CURSOR_ACTIVE_KID},API_PORT=8080,SHUTDOWN_GRACE_SECONDS=9,READINESS_DRAIN_SECONDS=0,LOG_FORMAT=json,DATABASE_CONNECT_TIMEOUT_SECONDS=6" \
             --startup-probe=httpGet.path=/readyz,httpGet.port=8080,periodSeconds=2,timeoutSeconds=2,failureThreshold=30 \
             --liveness-probe=httpGet.path=/healthz,httpGet.port=8080,periodSeconds=10,timeoutSeconds=2,failureThreshold=3
 

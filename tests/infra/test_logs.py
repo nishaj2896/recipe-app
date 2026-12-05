@@ -40,6 +40,7 @@ def test_a_line_is_one_json_object() -> None:
     assert "\n" not in line
     assert entry["message"] == "hello world"
     assert entry["level"] == "INFO"
+    assert entry["severity"] == "INFO"
     assert entry["logger"] == "recipe_app.x"
     assert entry["time"].endswith("Z")
     assert "request_id" not in entry
@@ -168,3 +169,23 @@ def test_a_dead_trace_collector_is_a_warning_not_an_error(
         ("opentelemetry", "WARNING"),
         ("recipe_app", "ERROR"),
     ]
+
+
+@pytest.mark.parametrize(
+    "level",
+    [logging.DEBUG, logging.INFO, logging.WARNING, logging.ERROR, logging.CRITICAL],
+)
+def test_severity_is_a_name_cloud_logging_reads(level: int) -> None:
+    made = record()
+    made.levelno, made.levelname = level, logging.getLevelName(level)
+
+    entry = json.loads(JsonFormatter().format(made))
+
+    assert entry["severity"] in {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}
+    assert entry["severity"] == entry["level"]
+
+
+def test_a_field_cannot_overwrite_severity() -> None:
+    entry = json.loads(JsonFormatter().format(record(fields={"severity": "DEBUG"})))
+
+    assert entry["severity"] == "INFO"
