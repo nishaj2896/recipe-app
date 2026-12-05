@@ -253,10 +253,10 @@ def build(
 
 
 # The image tool puts its sparkle 83.5 % to 93 % of the way along both sides
-# of a square picture. An ingredient photo keeps the centred square from 17 %
-# to 83 %: clear of the mark, and a tighter frame than the prompt's, which
-# suits a small tile (ADR-0021 rule 13).
-INGREDIENT_CROP = (0.17, 0.83)
+# of a square picture. An ingredient photo keeps the centred square from 18 %
+# to 82 %: clear of the mark with a margin, and a tighter frame than the
+# prompt's, which suits a small tile (ADR-0021 rule 13).
+INGREDIENT_CROP = (0.18, 0.82)
 
 
 def ingredient_square(picture: PILImage.Image) -> PILImage.Image:

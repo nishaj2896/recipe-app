@@ -563,3 +563,16 @@ def test_apply_replaces_an_ingredient_image_line_wherever_it_is(
     paneer = next(row for row in rows if row["id"] == "paneer")
     assert paneer["image"]["version"] == "ba9876543210"
     assert catalog.read_text().count("image = ") == 1
+
+
+def test_an_ingredient_crop_leaves_the_sparkle_out_with_a_margin(
+    photos: ModuleType,
+) -> None:
+    for side in (1024, 2048):
+        picture = Image.new("RGB", (side, side), (40, 40, 40))
+        mark = (round(0.835 * side), round(0.93 * side))
+        picture.paste((255, 255, 255), (mark[0], mark[0], mark[1], mark[1]))
+        square = photos.ingredient_square(picture)
+        assert square.getextrema() == ((40, 40), (40, 40), (40, 40))
+        # At least 1 % of the side between the crop's edge and the mark.
+        assert mark[0] - round(photos.INGREDIENT_CROP[1] * side) >= side // 100
