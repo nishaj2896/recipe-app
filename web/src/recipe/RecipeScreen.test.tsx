@@ -294,16 +294,38 @@ test("the recipe page shows the card's pills, the ones you chose filled", async 
       .map((item) => [item.textContent, item.hasAttribute("data-filled")]),
   ).toEqual([
     ["High protein", true],
-    ["Gluten-free *", true],
+    ["Gluten-free", true],
     ["Dairy-free", false],
   ]);
-  // No tick: the pills carry no extra mark, and the star isn't read out.
+  // No tick: the pills carry no extra mark.
   expect(within(pills).queryByRole("img")).toBeNull();
   expect(within(pills).getByLabelText("Gluten-free, your choice")).toBeVisible();
-  // Nothing shop-bought here, so no label check.
+  // Nothing to check (no hing, nothing shop-bought), so no footnote.
+  expect(screen.queryByText(/No gluten in the ingredients/)).toBeNull();
+});
+
+test("a label check keeps the star and the footnote", async () => {
+  useDevice.setState({ avoidAllergens: ["gluten"] });
+  stubApi(undefined, (card) => {
+    const detail = detailOf(card);
+    return {
+      ...detail,
+      ingredients: [
+        ...detail.ingredients,
+        { id: "sambar-powder", name: "Sambar powder", amount: 1, unit: "tbsp" as const },
+      ],
+    };
+  });
+  open();
+
+  const pills = await screen.findByRole("list", { name: "Recipe badges" });
+  expect(pills).toHaveTextContent("Gluten-free *");
+  expect(within(pills).getByLabelText("Gluten-free, your choice")).toBeVisible();
   expect(
     screen.getByText(/No gluten in the ingredients\./).closest("p"),
-  ).toHaveTextContent(/^\* No gluten in the ingredients\.$/);
+  ).toHaveTextContent(
+    "No gluten in the ingredients. Check the label on the sambar powder.",
+  );
 });
 
 test("the recipe shows nutrition per serving with % RI, badges and the note", async () => {
