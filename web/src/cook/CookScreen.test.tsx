@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { App } from "../app/App";
@@ -194,7 +194,10 @@ test("servings change in Cook Mode, and Back takes them to the recipe screen", a
   expect(await screen.findByRole("heading", { name: matar.name })).toBeVisible();
   expect(screen.getByRole("group", { name: "Servings" })).toHaveTextContent("3");
   expect(screen.getByText("300 g")).toBeVisible();
-  expect(window.location.search).toBe("?serves=3");
+  // The recipe screen writes its servings back to the URL after it renders.
+  await waitFor(() => {
+    expect(window.location.search).toBe("?serves=3");
+  });
 });
 
 test("a time in a step starts a timer, which rings when it ends", async () => {
