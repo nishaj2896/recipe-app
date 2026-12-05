@@ -11,7 +11,15 @@ import { NutritionBadges } from "../nutrition/NutritionBadges";
 import { NutritionPanel } from "../nutrition/NutritionPanel";
 import { useChosenPills } from "../nutrition/useChosenPills";
 import { type Breaks, breaks, type FoodRules, keepsRules } from "../rules/check";
-import { freeFromTags, HING_ID, labelCheckSentence } from "../rules/freeFrom";
+import {
+  freeFromTags,
+  HING_ID,
+  labelCheckSentence,
+  OAT_IDS,
+  oatName,
+  oatsSwap,
+  withOatStandIns,
+} from "../rules/freeFrom";
 import { ALLERGENS, DIET_CHOICES, dietChoice } from "../rules/labels";
 import { type Allergen, useDevice } from "../store/device";
 import styles from "./RecipeDetail.module.css";
@@ -97,8 +105,18 @@ export function RecipeDetail({
     );
   }
 
-  const detail = recipe.data;
-  const have = new Set(pantry);
+  // Gluten-free oats stand in for oats when gluten is avoided (ADR-0012 rule 18).
+  const swapOats = oatsSwap(recipe.data, avoidAllergens);
+  const detail = swapOats
+    ? {
+        ...recipe.data,
+        ingredients: recipe.data.ingredients.map((item) =>
+          OAT_IDS.has(item.id) ? { ...item, name: oatName(item.name) } : item,
+        ),
+        allergens: recipe.data.allergens.filter((source) => source.allergen !== "gluten"),
+      }
+    : recipe.data;
+  const have = new Set(withOatStandIns(pantry));
   const out = new Set(outOfStaples);
   const stapleIds = new Set(
     (staples.data ?? []).flatMap((group) =>
@@ -130,6 +148,7 @@ export function RecipeDetail({
       jain: detail.jain,
       allergens: detail.allergens.map((source) => source.allergen),
       ingredient_ids: detail.ingredients.map((item) => item.id),
+      gluten_free_oats: recipe.data.gluten_free_oats,
     },
     rules,
   );
@@ -157,7 +176,7 @@ export function RecipeDetail({
     ? labelCheckSentence(detail.ingredients)
     : null;
   // The footnote (and the tag's star) only when there is something to check.
-  const glutenNote = hingWarning || labelCheck !== null;
+  const glutenNote = hingWarning || labelCheck !== null || swapOats;
   const pairs = detail.pairs_with.filter((pair) => keepsRules(pair, rules));
   const isSaved = saved.includes(detail.id);
   const serves = detail.serves;
@@ -223,7 +242,9 @@ export function RecipeDetail({
           <span className={styles.star} aria-hidden="true">
             *
           </span>{" "}
-          No gluten in the ingredients.
+          {swapOats
+            ? "Gluten-free with gluten-free oats. Regular oats are usually milled alongside wheat, so use a pack labelled gluten-free."
+            : "No gluten in the ingredients."}
           {hingWarning && (
             <>
               {" "}

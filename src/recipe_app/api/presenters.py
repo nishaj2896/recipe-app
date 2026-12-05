@@ -93,6 +93,7 @@ def recipe_detail(detail: RecipeWithContent, photos: PhotoLinks) -> RecipeDetail
             )
             for allergen in recipe.allergens
         ],
+        gluten_free_oats=recipe.gluten_only_from_oats,
         pairs_with=[_pair(pair, photos) for pair in detail.pairs],
         nutrition=_nutrition(recipe),
     )
@@ -110,6 +111,7 @@ def found_recipes(found: Found, photos: PhotoLinks) -> FoundRecipes:
                 jain=recipe.jain,
                 image=photos.image(recipe.id, recipe.image),
                 allergens=list(recipe.allergens),
+                gluten_free_oats=recipe.gluten_only_from_oats,
                 ingredient_ids=[item.id for item in recipe.ingredients],
                 nutrition=_card_nutrition(recipe),
                 fits=recipe.id not in found.unfit,
@@ -201,6 +203,7 @@ def _pair(recipe: Recipe, photos: PhotoLinks) -> PairCard:
         diet=recipe.diet,
         jain=recipe.jain,
         allergens=list(recipe.allergens),
+        gluten_free_oats=recipe.gluten_only_from_oats,
         ingredient_ids=[item.id for item in recipe.ingredients],
         image=photos.image(recipe.id, recipe.image),
         plan_ahead=_plan_ahead(recipe),
@@ -306,6 +309,7 @@ def _card(
         weather_fit=weather_fit,
         jain=recipe.jain,
         allergens=list(recipe.allergens),
+        gluten_free_oats=recipe.gluten_only_from_oats,
         nutrition=_card_nutrition(recipe),
     )
 

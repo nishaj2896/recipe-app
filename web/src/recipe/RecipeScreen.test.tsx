@@ -173,6 +173,7 @@ function withCashewsAndPairs() {
     jain: false,
     allergens: [],
     ingredient_ids: ["flour"],
+    gluten_free_oats: false,
     image: null,
     plan_ahead: null,
     ...extra,
@@ -302,6 +303,38 @@ test("the recipe page shows the card's pills, the ones you chose filled", async 
   expect(within(pills).getByLabelText("Gluten-free, your choice")).toBeVisible();
   // Nothing to check (no hing, nothing shop-bought), so no footnote.
   expect(screen.queryByText(/No gluten in the ingredients/)).toBeNull();
+});
+
+test("oats whose only gluten is oats read as gluten-free oats", async () => {
+  useDevice.setState({ avoidAllergens: ["gluten"] });
+  stubApi(undefined, (card) => {
+    const detail = detailOf(card);
+    return {
+      ...detail,
+      gluten_free_oats: true,
+      allergens: [
+        ...detail.allergens,
+        {
+          allergen: "gluten" as const,
+          ingredients: [{ id: "rolled-oats", name: "Rolled oats" }],
+        },
+      ],
+      ingredients: [
+        ...detail.ingredients,
+        { id: "rolled-oats", name: "Rolled oats", amount: 1, unit: "cup" as const },
+      ],
+    };
+  });
+  open();
+
+  const pills = await screen.findByRole("list", { name: "Recipe badges" });
+  expect(pills).toHaveTextContent("Gluten-free *");
+  expect(screen.getByText("Gluten-free rolled oats")).toBeVisible();
+  expect(
+    screen.getByText(/Gluten-free with gluten-free oats\./).closest("p"),
+  ).toHaveTextContent("use a pack labelled gluten-free.");
+  // Gluten from oats alone isn't flagged as breaking the rules.
+  expect(screen.queryByText(/Contains gluten/i)).toBeNull();
 });
 
 test("a label check keeps the star and the footnote", async () => {

@@ -207,6 +207,24 @@ def test_ranked_applies_the_food_rules(repository: RecipeRepository) -> None:
         assert recipe.total_minutes >= 20
 
 
+def test_gluten_free_keeps_recipes_whose_only_gluten_is_oats(
+    repository: RecipeRepository,
+) -> None:
+    oat_only = {r.id for r in BOOK.recipes if r.gluten_only_from_oats}
+    assert oat_only, "the book has oat recipes whose only gluten is oats"
+    pantry = resolve_pantry(
+        ingredient_ids=["gluten-free-oats"], excluded_staples=[], catalog=CATALOG
+    )
+    filters = SearchFilters(avoid_allergens=frozenset({Allergen.GLUTEN}))
+
+    page = asyncio.run(repository.ranked(pantry, filters, Position(), 200))
+    shown = [m.recipe for m in page.scored] + [m.recipe for m in page.all_staples]
+
+    assert oat_only & {recipe.id for recipe in shown}
+    for recipe in shown:
+        assert Allergen.GLUTEN not in recipe.allergens or recipe.gluten_only_from_oats
+
+
 def test_ranked_puts_the_best_fit_first(repository: RecipeRepository) -> None:
     pantry = resolve_pantry(
         ingredient_ids=CORE_IDS, excluded_staples=[], catalog=CATALOG

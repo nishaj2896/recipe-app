@@ -79,6 +79,7 @@ export function recipe(
   return {
     id: `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`,
     name,
+    gluten_free_oats: false,
     tier: "scored",
     match_percentage: Math.round(
       (100 * matched.length) / (matched.length + missing.length),
@@ -113,6 +114,7 @@ export function detailOf(card: RecipeCard): RecipeDetail {
   return {
     id: card.id,
     name: card.name,
+    gluten_free_oats: false,
     prep_minutes: card.prep_minutes,
     cook_minutes: card.cook_minutes,
     total_minutes: card.total_minutes,
@@ -147,6 +149,7 @@ export function summaryOf(detail: RecipeDetail): components["schemas"]["PairCard
     jain: detail.jain,
     allergens: detail.allergens.map((source) => source.allergen),
     ingredient_ids: detail.ingredients.map((item) => item.id),
+    gluten_free_oats: detail.gluten_free_oats,
     image: detail.image,
     plan_ahead: detail.plan_ahead,
   };
@@ -157,6 +160,7 @@ export function foundOf(card: RecipeCard): components["schemas"]["FoundRecipe"] 
   return {
     id: card.id,
     name: card.name,
+    gluten_free_oats: false,
     cuisine: card.cuisine,
     total_minutes: card.total_minutes,
     diet: card.diet,

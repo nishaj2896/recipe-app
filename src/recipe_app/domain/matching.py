@@ -7,6 +7,10 @@ from typing import assert_never
 
 from recipe_app.domain import scoring
 from recipe_app.domain.catalog import Ingredient, IngredientCatalog, IngredientClass
+from recipe_app.domain.food_rules import (
+    GLUTEN_FREE_OATS_ID,
+    GLUTEN_FREE_OATS_STAND_IN_FOR,
+)
 from recipe_app.domain.recipe import Recipe
 
 
@@ -112,6 +116,10 @@ def resolve_pantry(
             ignored.setdefault(found.id, Ignored(found, IgnoredReason.NOW_STAPLE))
         else:
             have.add(found.id)
+            # Gluten-free oats count as the oats recipes ask for (ADR-0012
+            # rule 18); oat flour stays its own ingredient.
+            if found.id == GLUTEN_FREE_OATS_ID:
+                have.update(GLUTEN_FREE_OATS_STAND_IN_FOR)
 
     for found in _resolve(
         "excluded_staples", excluded_staples, catalog, problems, unknown
