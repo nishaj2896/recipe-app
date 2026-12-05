@@ -103,6 +103,46 @@ def test_no_jain_recipe_rests_a_dough_overnight(seed_book: RecipeBook) -> None:
     assert resting == []
 
 
+# A wait of an hour or more, as a step says it: "overnight", "for 4 hours",
+# "for a day", "for 90 minutes". Times under 60 minutes don't count.
+_LONG_WAIT = re.compile(
+    r"\bovernight\b"
+    r"|\b(?:an?|one|\d+(?:\.\d+)?)(?:\s*to\s*\d+)?\s*(?:hours?|days?)\b"
+    r"|\b(?P<minutes>\d{2,4})(?:\s*to\s*\d+)?\s*minutes\b",
+    re.IGNORECASE,
+)
+# Advice to cook early ("best made the night before, keeps 2 days") is not a
+# wait the recipe needs, so it never goes in a plan-ahead note.
+_MAKE_AHEAD_TIP = re.compile(
+    r"\bbest made\b|\bkeeps\b|\bmake ahead\b|\bcan be made\b", re.IGNORECASE
+)
+
+
+def _has_long_wait(step: str) -> bool:
+    return any(
+        match["minutes"] is None or int(match["minutes"]) >= 60
+        for match in _LONG_WAIT.finditer(step)
+    )
+
+
+def test_every_plan_ahead_wait_is_in_the_steps(seed_book: RecipeBook) -> None:
+    """ADR-0009 rule 1: `plan_ahead` records hands-off waits of an hour or
+    more that the steps include, never a make-ahead tip."""
+    wrong = [
+        recipe.name
+        for recipe in seed_book.recipes
+        if recipe.plan_ahead is not None
+        and (
+            _MAKE_AHEAD_TIP.search(recipe.plan_ahead.note)
+            or not any(
+                _has_long_wait(step) for step in seed_book.content[recipe.id].steps
+            )
+        )
+    ]
+
+    assert wrong == []
+
+
 # Catalog ids that name an allium but aren't one (none yet). Add an id here
 # only with a comment saying why, so "No onion, garlic" can't miss one.
 NOT_ALLIUMS: frozenset[str] = frozenset()
