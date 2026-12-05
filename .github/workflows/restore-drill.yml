@@ -1,9 +1,11 @@
 name: Restore drill
 # ADR-0022 rules 8 and 9: once a quarter, prove the backup can be restored.
 # Checks the nightly Backup still runs, restores a random sample from B2 into
-# a scratch R2 bucket and compares every byte with the live file, and rebuilds
-# the recipe book from the newest Git bundle. Writes nothing to the live
-# buckets; the scratch bucket is emptied at the end.
+# a scratch R2 bucket and compares every byte with the live file, and loads
+# the recipe book from the newest Git bundle with that bundle's own code.
+# Writes nothing to the live buckets; the scratch bucket is emptied at the end.
+# Keys are given only to the steps that run rclone (rule 5): no step that
+# installs packages or runs application code sees one.
 on:
   schedule:
     - cron: "17 4 1 1,4,7,10 *"
@@ -14,40 +16,19 @@ permissions:
 concurrency:
   group: backup
   cancel-in-progress: false
+env:
+  B2_BUCKET: ${{ vars.B2_BUCKET || 'stovekin-backup' }}
+  DRILL_BUCKET: stovekin-restore-drill
+  R2_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+  # Files restored per run, by prefix.
+  SAMPLE: "audio:30 photos:15 originals:5"
 jobs:
   drill:
     name: restore a sample from B2
     runs-on: ubuntu-latest
     environment: backup
     timeout-minutes: 30
-    env:
-      B2_BUCKET: ${{ vars.B2_BUCKET || 'stovekin-backup' }}
-      DRILL_BUCKET: stovekin-restore-drill
-      RCLONE_CONFIG_R2_TYPE: s3
-      RCLONE_CONFIG_R2_PROVIDER: Cloudflare
-      RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_BACKUP_ACCESS_KEY_ID }}
-      RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_BACKUP_SECRET_ACCESS_KEY }}
-      RCLONE_CONFIG_R2_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
-      RCLONE_CONFIG_R2_NO_CHECK_BUCKET: "true"
-      # A separate token that can only read and write the scratch bucket.
-      RCLONE_CONFIG_DRILL_TYPE: s3
-      RCLONE_CONFIG_DRILL_PROVIDER: Cloudflare
-      RCLONE_CONFIG_DRILL_ACCESS_KEY_ID: ${{ secrets.DRILL_R2_ACCESS_KEY_ID }}
-      RCLONE_CONFIG_DRILL_SECRET_ACCESS_KEY: ${{ secrets.DRILL_R2_SECRET_ACCESS_KEY }}
-      RCLONE_CONFIG_DRILL_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
-      RCLONE_CONFIG_DRILL_NO_CHECK_BUCKET: "true"
-      RCLONE_CONFIG_B2_TYPE: b2
-      RCLONE_CONFIG_B2_ACCOUNT: ${{ secrets.B2_KEY_ID }}
-      RCLONE_CONFIG_B2_KEY: ${{ secrets.B2_APPLICATION_KEY }}
     steps:
-      # Actions are pinned to a full commit SHA, because a tag can be moved to different code.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
-        with:
-          version: "0.13.1"
-          enable-cache: true
       - name: Check the nightly Backup ran in the last two days
         env:
           GH_TOKEN: ${{ github.token }}
@@ -65,18 +46,49 @@ jobs:
             exit 1
           fi
       - name: Install rclone from the Ubuntu archive
+        if: ${{ !cancelled() }}
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q --no-install-recommends rclone
       - name: Restore a random sample and compare every byte
+        if: ${{ !cancelled() }}
+        env:
+          RCLONE_CONFIG_R2_TYPE: s3
+          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+          RCLONE_CONFIG_R2_ENDPOINT: ${{ env.R2_ENDPOINT }}
+          RCLONE_CONFIG_R2_NO_CHECK_BUCKET: "true"
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_BACKUP_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_BACKUP_SECRET_ACCESS_KEY }}
+          # Object Read & Write on the scratch bucket only.
+          RCLONE_CONFIG_DRILL_TYPE: s3
+          RCLONE_CONFIG_DRILL_PROVIDER: Cloudflare
+          RCLONE_CONFIG_DRILL_ENDPOINT: ${{ env.R2_ENDPOINT }}
+          RCLONE_CONFIG_DRILL_NO_CHECK_BUCKET: "true"
+          RCLONE_CONFIG_DRILL_ACCESS_KEY_ID: ${{ secrets.DRILL_R2_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_DRILL_SECRET_ACCESS_KEY: ${{ secrets.DRILL_R2_SECRET_ACCESS_KEY }}
+          # A Read Only B2 key: the drill never writes to the backup.
+          RCLONE_CONFIG_B2_TYPE: b2
+          RCLONE_CONFIG_B2_ACCOUNT: ${{ secrets.B2_DRILL_KEY_ID }}
+          RCLONE_CONFIG_B2_KEY: ${{ secrets.B2_DRILL_APPLICATION_KEY }}
         run: |
-          [ -n "$RCLONE_CONFIG_DRILL_ACCESS_KEY_ID" ] || { echo "::error::Set DRILL_R2_ACCESS_KEY_ID and DRILL_R2_SECRET_ACCESS_KEY on the backup environment."; exit 1; }
+          for name in RCLONE_CONFIG_DRILL_ACCESS_KEY_ID RCLONE_CONFIG_B2_ACCOUNT RCLONE_CONFIG_R2_ACCESS_KEY_ID; do
+            [ -n "${!name}" ] || { echo "::error::Missing secret for $name on the backup environment."; exit 1; }
+          done
+          declare -A buckets=([audio]=stovekin-audio [photos]=stovekin-photos [originals]=stovekin-photo-originals)
+          declare -A types=([audio]=audio/mpeg [photos]=image/webp [originals]="")
           start=$SECONDS
           status=0
-          for spec in stovekin-audio:audio:30:audio/mpeg stovekin-photos:photos:15:image/webp stovekin-photo-originals:originals:5:; do
-            IFS=: read -r bucket prefix count type <<< "$spec"
-            rclone lsf -R --files-only --fast-list "b2:$B2_BUCKET/$prefix" | shuf -n "$count" > "sample-$prefix.txt"
-            echo "::group::$prefix: $(wc -l < "sample-$prefix.txt") files"
+          total=0
+          for spec in $SAMPLE; do
+            prefix="${spec%%:*}" want="${spec##*:}" bucket="${buckets[$prefix]}" type="${types[$prefix]}"
+            rclone lsf -R --files-only --fast-list "b2:$B2_BUCKET/$prefix" | shuf -n "$want" > "sample-$prefix.txt"
+            got="$(wc -l < "sample-$prefix.txt")"
+            echo "::group::$prefix: $got files"
+            if [ "$got" -ne "$want" ]; then
+              echo "::error::$prefix: wanted $want files from B2, found $got."
+              status=1
+            fi
+            total=$(( total + got ))
             # The copy in B2 must match the live file, byte for byte.
             rclone check "r2:$bucket" "b2:$B2_BUCKET/$prefix" --files-from "sample-$prefix.txt" --download --one-way || status=1
             # Restore it as the restore procedure would, then compare again.
@@ -87,25 +99,53 @@ jobs:
             echo "::endgroup::"
           done
           if [ "$status" = 0 ]; then
-            echo "Sample of 50 files restored and identical to the live files in $(( SECONDS - start )) s" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "Sample of $total files restored and identical to the live files in $(( SECONDS - start )) s" | tee -a "$GITHUB_STEP_SUMMARY"
           else
-            echo "Sample restore FAILED, see the log" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "Sample restore FAILED ($total files sampled), see the log" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           exit "$status"
-      - name: Rebuild the recipe book from the newest Git bundle
+      - name: Download the newest recipe-app bundle
+        if: ${{ !cancelled() }}
+        env:
+          RCLONE_CONFIG_B2_TYPE: b2
+          RCLONE_CONFIG_B2_ACCOUNT: ${{ secrets.B2_DRILL_KEY_ID }}
+          RCLONE_CONFIG_B2_KEY: ${{ secrets.B2_DRILL_APPLICATION_KEY }}
         run: |
           bundle="$(rclone lsf --files-only "b2:$B2_BUCKET/git" | grep '^recipe-app-' | sort | tail -1)"
           [ -n "$bundle" ] || { echo "::error::No recipe-app bundle in B2."; exit 1; }
-          rclone copy "b2:$B2_BUCKET/git/$bundle" .
-          git clone --quiet --branch main "$bundle" restored
+          rclone copyto "b2:$B2_BUCKET/git/$bundle" recipe-app.bundle
+          echo "BUNDLE_NAME=$bundle" >> "$GITHUB_ENV"
+      # No keys from here on: these steps install packages and run the
+      # restored code. Actions are pinned to a full commit SHA.
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        if: ${{ !cancelled() && env.BUNDLE_NAME != '' }}
+        with:
+          version: "0.13.1"
+          enable-cache: false
+      - name: Load the recipe book from the bundle with its own code
+        if: ${{ !cancelled() && env.BUNDLE_NAME != '' }}
+        run: |
+          git bundle verify --quiet recipe-app.bundle
+          git clone --quiet --branch main recipe-app.bundle restored
+          cd restored
           uv sync --locked --quiet
           recipes="$(uv run --frozen python -c '
           from pathlib import Path
           from recipe_app.infra.data import load_catalog, load_recipe_book
-          data = Path("restored/data")
+          data = Path("data")
           print(len(load_recipe_book(load_catalog(data), data).content))
           ')"
-          echo "$bundle restored: $recipes recipes load, last commit $(git -C restored log -1 --format=%cs)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "$BUNDLE_NAME restored: $recipes recipes load with the bundle's own code, last commit $(git log -1 --format=%cs)" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Empty the scratch bucket
         if: ${{ always() }}
-        run: rclone delete "drill:$DRILL_BUCKET" --fast-list || true
+        env:
+          RCLONE_CONFIG_DRILL_TYPE: s3
+          RCLONE_CONFIG_DRILL_PROVIDER: Cloudflare
+          RCLONE_CONFIG_DRILL_ENDPOINT: ${{ env.R2_ENDPOINT }}
+          RCLONE_CONFIG_DRILL_NO_CHECK_BUCKET: "true"
+          RCLONE_CONFIG_DRILL_ACCESS_KEY_ID: ${{ secrets.DRILL_R2_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_DRILL_SECRET_ACCESS_KEY: ${{ secrets.DRILL_R2_SECRET_ACCESS_KEY }}
+        run: |
+          if ! rclone delete "drill:$DRILL_BUCKET" --fast-list; then
+            echo "::warning::Could not empty $DRILL_BUCKET; delete its files in the Cloudflare dashboard."
+          fi

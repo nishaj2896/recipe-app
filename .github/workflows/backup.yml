@@ -27,14 +27,11 @@ jobs:
       B2_BUCKET: ${{ vars.B2_BUCKET || 'stovekin-backup' }}
       RCLONE_CONFIG_R2_TYPE: s3
       RCLONE_CONFIG_R2_PROVIDER: Cloudflare
-      RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_BACKUP_ACCESS_KEY_ID }}
-      RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_BACKUP_SECRET_ACCESS_KEY }}
       RCLONE_CONFIG_R2_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
       # The read-only token can't create buckets, so don't try.
       RCLONE_CONFIG_R2_NO_CHECK_BUCKET: "true"
       RCLONE_CONFIG_B2_TYPE: b2
-      RCLONE_CONFIG_B2_ACCOUNT: ${{ secrets.B2_KEY_ID }}
-      RCLONE_CONFIG_B2_KEY: ${{ secrets.B2_APPLICATION_KEY }}
+    # Keys are given only to the steps that run rclone (ADR-0022 rule 5).
     steps:
       # Actions are pinned to a full commit SHA, because a tag can be moved to different code.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -44,6 +41,10 @@ jobs:
       - name: Check the settings are there
         env:
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_BACKUP_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_BACKUP_SECRET_ACCESS_KEY }}
+          RCLONE_CONFIG_B2_ACCOUNT: ${{ secrets.B2_KEY_ID }}
+          RCLONE_CONFIG_B2_KEY: ${{ secrets.B2_APPLICATION_KEY }}
         run: |
           missing=""
           [ -n "$R2_ACCOUNT_ID" ] || missing="$missing R2_ACCOUNT_ID(variable)"
@@ -61,6 +62,11 @@ jobs:
           sudo apt-get install -y -q --no-install-recommends rclone
           rclone version | head -1
       - name: Copy new objects to B2
+        env:
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_BACKUP_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_BACKUP_SECRET_ACCESS_KEY }}
+          RCLONE_CONFIG_B2_ACCOUNT: ${{ secrets.B2_KEY_ID }}
+          RCLONE_CONFIG_B2_KEY: ${{ secrets.B2_APPLICATION_KEY }}
         run: |
           status=0
           for pair in stovekin-audio:audio stovekin-photos:photos stovekin-photo-originals:originals; do
@@ -74,6 +80,11 @@ jobs:
           done
           exit "$status"
       - name: Check every R2 object is in B2
+        env:
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_BACKUP_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_BACKUP_SECRET_ACCESS_KEY }}
+          RCLONE_CONFIG_B2_ACCOUNT: ${{ secrets.B2_KEY_ID }}
+          RCLONE_CONFIG_B2_KEY: ${{ secrets.B2_APPLICATION_KEY }}
         run: |
           status=0
           for pair in stovekin-audio:audio stovekin-photos:photos stovekin-photo-originals:originals; do
@@ -91,6 +102,8 @@ jobs:
         if: ${{ inputs.bundle || github.event_name == 'schedule' }}
         env:
           FORCE: ${{ inputs.bundle }}
+          RCLONE_CONFIG_B2_ACCOUNT: ${{ secrets.B2_KEY_ID }}
+          RCLONE_CONFIG_B2_KEY: ${{ secrets.B2_APPLICATION_KEY }}
           MOBILE_READ_TOKEN: ${{ secrets.MOBILE_READ_TOKEN }}
         run: |
           if [ "$FORCE" != "true" ] && [ "$(date -u +%d)" != "01" ]; then
