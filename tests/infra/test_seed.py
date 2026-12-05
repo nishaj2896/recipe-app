@@ -232,8 +232,95 @@ def test_every_pork_or_alcohol_ingredient_is_in_the_halal_rule(
         or looks_like.search(item.name.lower())
     }
 
-    assert found - HALAL_LOOKALIKES == NOT_HALAL_IDS
+    # Teriyaki and ponzu don't look like it; the sauce test below catches them.
+    assert found - HALAL_LOOKALIKES <= NOT_HALAL_IDS
 
 
 def test_every_halal_id_is_in_the_catalog(real_catalog: IngredientCatalog) -> None:
     assert real_catalog.by_id.keys() >= NOT_HALAL_IDS
+
+
+# Every ready-made sauce or condiment that stays halal, with why, so a new
+# one has to take a side (ADR-0012 rule 16). Grouped by reason.
+HALAL_READY_MADE: frozenset[str] = frozenset(
+    {
+        # Vinegars: the alcohol is transformed, the common view.
+        "apple-cider-vinegar",
+        "balsamic-glaze",
+        "balsamic-vinegar",
+        "black-vinegar",
+        "cane-vinegar",
+        "malt-vinegar",
+        "red-wine-vinegar",
+        "rice-vinegar",
+        "sherry-vinegar",
+        "white-vinegar",
+        "white-wine-vinegar",
+        # Brewed or fermented: alcohol only as a trace of fermentation.
+        "dark-soy-sauce",
+        "doenjang",
+        "doubanjiang",
+        "gochujang",
+        "kecap-manis",
+        "kimchi",
+        "miso",
+        "sauerkraut",
+        "soy-sauce",
+        "tamari",
+        # Plant, fish, egg or dairy, with no pork, gelatin or alcohol.
+        "barbecue-sauce",
+        "black-bean-sauce",
+        "capers",
+        "chicken-stock",  # the meat question, as for any meat
+        "chilli-garlic-sauce",
+        "cranberry-sauce",
+        "dijon-mustard",
+        "fish-sauce",
+        "gherkins",
+        "ginger-garlic-paste",
+        "green-chutney",
+        "harissa",
+        "hoisin-sauce",
+        "horseradish-sauce",
+        "hot-sauce",
+        "japanese-mayonnaise",
+        "ketchup",
+        "lime-pickle",
+        "liquid-smoke",
+        "mango-pickle",
+        "mayonnaise",
+        "mint-sauce",
+        "mixed-vegetable-pickle",
+        "olives",
+        "oyster-sauce",
+        "pasta-sauce",
+        "pesto",  # parmesan: cheese follows the rennet rule
+        "pizza-sauce",
+        "salsa",
+        "schezwan-sauce",
+        "sriracha",
+        "sweet-chilli-sauce",
+        "tamarind-chutney",
+        "tartar-sauce",
+        "thai-curry-paste",
+        "vegetable-stock",
+        "wholegrain-mustard",
+        "worcestershire-sauce",  # anchovy, malt vinegar
+        "yellow-mustard",
+    }
+)
+
+
+def test_every_ready_made_sauce_takes_a_halal_side(
+    real_catalog: IngredientCatalog,
+) -> None:
+    """A ready-made sauce can hide wine or mirin (teriyaki, ponzu), so each
+    one is listed as not halal or, with a reason, as halal (ADR-0012 rule 16).
+    """
+    sauces = {
+        item.id
+        for item in real_catalog.by_id.values()
+        if item.category == "sauces-and-condiments"
+    }
+
+    assert sauces - NOT_HALAL_IDS == HALAL_READY_MADE

@@ -80,6 +80,7 @@ NOT_HALAL_IDS: frozenset[str] = frozenset(
         "mirin",
         "pepperoni",
         "pork",
+        "ponzu",  # made with mirin
         "pork-belly",
         "prosciutto",
         "red-wine",
@@ -88,6 +89,7 @@ NOT_HALAL_IDS: frozenset[str] = frozenset(
         "salami",
         "sausages",
         "shaoxing-wine",
+        "teriyaki-sauce",  # soy sauce with mirin, sake or wine
         "vodka",
         "white-wine",
     }
