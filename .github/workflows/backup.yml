@@ -1,0 +1,117 @@
+name: Backup
+# ADR-0022: every night, copy anything new in the three R2 buckets to the
+# locked B2 bucket at a second provider, then check nothing in R2 is missing
+# there. Copy, never sync: nothing is ever deleted at B2. Keys come only from
+# the `backup` environment, which allows `main` only.
+on:
+  schedule:
+    - cron: "43 3 * * *"
+  workflow_dispatch:
+    inputs:
+      bundle:
+        description: "Also write Git bundles (otherwise only on the 1st of the month)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: backup
+  cancel-in-progress: false
+jobs:
+  copy:
+    name: copy R2 to B2
+    runs-on: ubuntu-latest
+    environment: backup
+    timeout-minutes: 90
+    env:
+      B2_BUCKET: ${{ vars.B2_BUCKET || 'stovekin-backup' }}
+      RCLONE_CONFIG_R2_TYPE: s3
+      RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+      RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_BACKUP_ACCESS_KEY_ID }}
+      RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_BACKUP_SECRET_ACCESS_KEY }}
+      RCLONE_CONFIG_R2_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      # The read-only token can't create buckets, so don't try.
+      RCLONE_CONFIG_R2_NO_CHECK_BUCKET: "true"
+      RCLONE_CONFIG_B2_TYPE: b2
+      RCLONE_CONFIG_B2_ACCOUNT: ${{ secrets.B2_KEY_ID }}
+      RCLONE_CONFIG_B2_KEY: ${{ secrets.B2_APPLICATION_KEY }}
+    steps:
+      # Actions are pinned to a full commit SHA, because a tag can be moved to different code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check the settings are there
+        env:
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+        run: |
+          missing=""
+          [ -n "$R2_ACCOUNT_ID" ] || missing="$missing R2_ACCOUNT_ID(variable)"
+          [ -n "$RCLONE_CONFIG_R2_ACCESS_KEY_ID" ] || missing="$missing R2_BACKUP_ACCESS_KEY_ID"
+          [ -n "$RCLONE_CONFIG_R2_SECRET_ACCESS_KEY" ] || missing="$missing R2_BACKUP_SECRET_ACCESS_KEY"
+          [ -n "$RCLONE_CONFIG_B2_ACCOUNT" ] || missing="$missing B2_KEY_ID"
+          [ -n "$RCLONE_CONFIG_B2_KEY" ] || missing="$missing B2_APPLICATION_KEY"
+          if [ -n "$missing" ]; then
+            echo "::error::Set these on the backup environment:$missing"
+            exit 1
+          fi
+      - name: Install rclone from the Ubuntu archive
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends rclone
+          rclone version | head -1
+      - name: Copy new objects to B2
+        run: |
+          status=0
+          for pair in stovekin-audio:audio stovekin-photos:photos stovekin-photo-originals:originals; do
+            bucket="${pair%%:*}" prefix="${pair##*:}"
+            echo "::group::$bucket -> $B2_BUCKET/$prefix"
+            # --immutable: fail, never overwrite, if a copied object changed.
+            rclone copy "r2:$bucket" "b2:$B2_BUCKET/$prefix" \
+              --immutable --size-only --fast-list --transfers 8 --checkers 16 \
+              --stats 60s --stats-one-line --stats-log-level NOTICE || status=1
+            echo "::endgroup::"
+          done
+          exit "$status"
+      - name: Check every R2 object is in B2
+        run: |
+          status=0
+          for pair in stovekin-audio:audio stovekin-photos:photos stovekin-photo-originals:originals; do
+            bucket="${pair%%:*}" prefix="${pair##*:}"
+            if rclone check "r2:$bucket" "b2:$B2_BUCKET/$prefix" --one-way --size-only --fast-list --log-level ERROR; then
+              count="$(rclone size "b2:$B2_BUCKET/$prefix" --fast-list --json | jq -r '"\(.count) files, \(.bytes / 1e6 | floor) MB"')"
+              echo "$bucket: all in B2 ($count)" | tee -a "$GITHUB_STEP_SUMMARY"
+            else
+              echo "$bucket: objects missing from B2, see the log" | tee -a "$GITHUB_STEP_SUMMARY"
+              status=1
+            fi
+          done
+          exit "$status"
+      - name: Monthly Git bundles
+        if: ${{ inputs.bundle || github.event_name == 'schedule' }}
+        env:
+          FORCE: ${{ inputs.bundle }}
+          MOBILE_READ_TOKEN: ${{ secrets.MOBILE_READ_TOKEN }}
+        run: |
+          if [ "$FORCE" != "true" ] && [ "$(date -u +%d)" != "01" ]; then
+            echo "Bundles are written on the 1st of the month."
+            exit 0
+          fi
+          # Date and time, so a second run on the same day never collides with a
+          # bundle that is already locked in B2.
+          stamp="$(date -u +%Y-%m-%dT%H%M%SZ)"
+          mkdir -p bundles
+          git fetch --quiet --tags origin '+refs/heads/*:refs/remotes/origin/*'
+          git bundle create "bundles/recipe-app-$stamp.bundle" --all
+          if [ -n "$MOBILE_READ_TOKEN" ]; then
+            auth="$(printf 'x-access-token:%s' "$MOBILE_READ_TOKEN" | base64 -w0)"
+            echo "::add-mask::$auth"
+            git -c http.extraHeader="Authorization: Basic $auth" clone --quiet --mirror \
+              https://github.com/nishaj2896/stovekin-mobile.git mobile.git
+            git -C mobile.git bundle create "../bundles/stovekin-mobile-$stamp.bundle" --all
+          else
+            echo "::notice::MOBILE_READ_TOKEN is not set, so stovekin-mobile is not bundled."
+          fi
+          for file in bundles/*.bundle; do git bundle verify --quiet "$file"; done
+          rclone copy bundles "b2:$B2_BUCKET/git" --immutable --size-only
+          du -h bundles/*.bundle | tee -a "$GITHUB_STEP_SUMMARY"
