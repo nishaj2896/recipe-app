@@ -264,6 +264,8 @@ test("after the last recipe comes the closing page, with what to buy for the sav
   expect(
     await screen.findByRole("heading", { name: "That's every match for now" }),
   ).toBeInTheDocument();
+  expect(nextButton()).toBeDisabled();
+  expect(backButton()).toBeEnabled();
   expect(
     screen.getByText(/You've seen all 3 recipes for this pantry/),
   ).toBeInTheDocument();
@@ -314,9 +316,28 @@ test("a next page that fails says so after the last recipe, with Try again", asy
   await user.click(nextButton());
   const alert = await screen.findByRole("alert");
   expect(alert).toHaveTextContent("We couldn't find recipes just now.");
+
+  // The buttons stay: back works from here, the rest wait for a recipe.
+  expect(nextButton()).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+  expect(screen.getByRole("button", { name: "About" })).toBeDisabled();
+  await user.click(backButton());
+  await nextCardIs("Matar Paneer");
+  await user.click(nextButton());
+
   fail = false;
-  await user.click(within(alert).getByRole("button", { name: "Try again" }));
+  await user.click(
+    within(await screen.findByRole("alert")).getByRole("button", { name: "Try again" }),
+  );
   await nextCardIs("Palak Paneer");
+  // The recipe that replaced the message is spoken.
+  await waitFor(() => {
+    expect(
+      screen
+        .getAllByRole("status")
+        .some((s) => /^No\. 2: Palak Paneer/.test(s.textContent)),
+    ).toBe(true);
+  });
 });
 
 test("a stale cursor deals a fresh deck from the first recipe", async () => {

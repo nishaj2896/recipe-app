@@ -133,7 +133,7 @@ test("restore merges: the device first, saved beats hidden, the stricter rules w
     avoidAllergens: ["peanuts", "sesame"],
   });
   expect(describeMerge(device, merged)).toBe(
-    "Adds 1 pantry item, 2 saved recipes, 1 skipped recipe, 1 allergy, a stricter diet and Jain.",
+    "Adds 1 pantry item, 2 saved recipes, 1 allergy, a stricter diet and Jain.",
   );
   // A looser diet in the backup never loosens the device's.
   expect(mergeBackup({ ...empty, diet: "vegan" }, { ...empty, diet: null }).diet).toBe(

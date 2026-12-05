@@ -198,7 +198,6 @@ export function describeMerge(device: BackupData, merged: BackupData): string | 
   const parts = [
     added("pantry") && count(added("pantry"), "pantry item", "pantry items"),
     added("saved") && count(added("saved"), "saved recipe", "saved recipes"),
-    added("hidden") && count(added("hidden"), "skipped recipe", "skipped recipes"),
     added("outOfStaples") &&
       count(added("outOfStaples"), "staple you're out of", "staples you're out of"),
     added("avoidAllergens") && count(added("avoidAllergens"), "allergy", "allergies"),

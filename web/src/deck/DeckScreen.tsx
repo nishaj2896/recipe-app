@@ -231,6 +231,18 @@ export function DeckScreen() {
         ? "Loading more recipes."
         : "Couldn't load more recipes.";
 
+  // A next page that lands while "Finding more recipes…" (or Try again) is
+  // on screen turns that place into a recipe: say which one, as a step would.
+  const [waitingAt, setWaitingAt] = useState<string | null>(null);
+  const placeKey = `${dealKey}:${String(index)}`;
+  if (!current && atEnd !== "closing" && cards.length > 0 && waitingAt !== placeKey) {
+    setWaitingAt(placeKey);
+  }
+  if (current && waitingAt === placeKey) {
+    setWaitingAt(null);
+    setAnnouncement(stepMessage(current, index, endText));
+  }
+
   function moved(to: number) {
     setPlace({ deal: dealKey, index: to });
     setSavedNote(null);
@@ -530,54 +542,56 @@ export function DeckScreen() {
                   <Link to="/saved">View</Link>
                 </p>
               )}
-              {current && (
-                <div className={styles.controls}>
-                  <button
-                    type="button"
-                    className={styles.round}
-                    data-kind="back"
-                    aria-label="Previous recipe"
-                    aria-keyshortcuts="ArrowLeft"
-                    disabled={index === 0}
-                    onClick={() => strip.current?.step("right")}
-                  >
-                    ‹
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.round}
-                    data-kind="save"
-                    aria-label={`Save ${current.name}`}
-                    aria-pressed={isSaved}
-                    onClick={() => {
-                      toggleSave(current);
-                    }}
-                  >
-                    {isSaved ? "♥" : "♡"}
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.round}
-                    data-kind="info"
-                    aria-label={`About ${current.name}`}
-                    onClick={() => {
-                      setAbout(current.id);
-                    }}
-                  >
-                    i
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.round}
-                    data-kind="next"
-                    aria-label="Next recipe"
-                    aria-keyshortcuts="ArrowRight"
-                    onClick={() => strip.current?.step("left")}
-                  >
-                    ›
-                  </button>
-                </div>
-              )}
+              {/* Always here, so the end place can still go back by button. */}
+              <div className={styles.controls}>
+                <button
+                  type="button"
+                  className={styles.round}
+                  data-kind="back"
+                  aria-label="Previous recipe"
+                  aria-keyshortcuts="ArrowLeft"
+                  disabled={index === 0}
+                  onClick={() => strip.current?.step("right")}
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  className={styles.round}
+                  data-kind="save"
+                  aria-label={current ? `Save ${current.name}` : "Save"}
+                  aria-pressed={current ? isSaved : undefined}
+                  disabled={!current}
+                  onClick={() => {
+                    if (current) toggleSave(current);
+                  }}
+                >
+                  {isSaved ? "♥" : "♡"}
+                </button>
+                <button
+                  type="button"
+                  className={styles.round}
+                  data-kind="info"
+                  aria-label={current ? `About ${current.name}` : "About"}
+                  disabled={!current}
+                  onClick={() => {
+                    if (current) setAbout(current.id);
+                  }}
+                >
+                  i
+                </button>
+                <button
+                  type="button"
+                  className={styles.round}
+                  data-kind="next"
+                  aria-label="Next recipe"
+                  aria-keyshortcuts="ArrowRight"
+                  disabled={index >= cards.length}
+                  onClick={() => strip.current?.step("left")}
+                >
+                  ›
+                </button>
+              </div>
               {current && (
                 <Sheet
                   open={about === current.id}

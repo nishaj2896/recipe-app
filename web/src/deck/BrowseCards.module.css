@@ -36,10 +36,13 @@
 /* Back from the first recipe: a soft glow at the left edge and a note. */
 .edgeHint {
   position: absolute;
-  top: 42%;
-  left: 0;
-  right: 0;
+  inset: 0;
   z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-l);
   margin: 0;
   color: var(--text);
   font-style: italic;
@@ -53,7 +56,7 @@
 
 .edgeHint::before {
   content: "";
-  position: fixed;
+  position: absolute;
   top: 0;
   bottom: 0;
   left: 0;
