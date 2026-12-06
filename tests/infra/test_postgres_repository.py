@@ -15,7 +15,7 @@ from recipe_app.domain.content import Amount, RecipeContent, RecipeWithContent
 from recipe_app.domain.cursor import Position
 from recipe_app.domain.image import Image
 from recipe_app.domain.matching import max_core_weight, resolve_pantry
-from recipe_app.domain.ranking import Ranking, SearchFilters
+from recipe_app.domain.ranking import Ranking, SearchFilters, scored_sort_key
 from recipe_app.domain.recipe import Recipe, build_recipe
 from recipe_app.domain.scoring import score_int
 from recipe_app.domain.units import Unit
@@ -348,6 +348,17 @@ async def test_a_timed_deck_hides_long_waits_and_lowers_short_ones_like_the_doma
     assert "Overnight potatoes" not in names(in_sql)
     assert set(names(in_sql)[1:]) == {"Just under four hours", "Rested potatoes"}
     assert len(untimed.scored) == len(book)
+
+    # One card a page: the keyset resumes across the negative-fit boundary.
+    paged: list[str] = []
+    position = Position()
+    while True:
+        page = await repository.ranked(pantry, timed, position, 1)
+        if not page.scored:
+            break
+        paged.extend(names(page))
+        position = Position(scored=scored_sort_key(page.scored[-1]))
+    assert paged == names(in_sql)
 
 
 async def test_a_recipe_synced_without_content_has_none(
