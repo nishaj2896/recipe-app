@@ -6,7 +6,7 @@ import pytest
 
 from recipe_app.domain.catalog import Diet, parse_catalog
 from recipe_app.domain.food_rules import LIGHTER_CARBS_BELOW_G
-from recipe_app.domain.matching import resolve_pantry
+from recipe_app.domain.matching import WAIT_DEMOTION, resolve_pantry
 from recipe_app.domain.nutrition_facts import Badge, NutritionFacts
 from recipe_app.domain.ranking import Ranking, SearchFilters, rank
 from recipe_app.domain.recipe import PlanAhead, Recipe, build_recipe
@@ -428,3 +428,8 @@ def test_the_wait_demotion_outranks_any_mood_fit() -> None:
     )
 
     assert scored_ids(ranked([chilled, plain], filters=filters)) == [1, 2]
+
+
+def test_the_wait_demotion_outweighs_every_mood_and_weather_fit() -> None:
+    """ADR-0009 rule 6: a waiting recipe ranks below all others, whatever matches."""
+    assert len(Mood) + 1 < WAIT_DEMOTION
