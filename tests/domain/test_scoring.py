@@ -4,6 +4,7 @@ from uuid import UUID
 
 import pytest
 
+from recipe_app.domain.matching import MOOD_WEIGHT
 from recipe_app.domain.ranking import scored_sort_key
 from recipe_app.domain.scoring import (
     EXCLUDED_STAPLE,
@@ -33,6 +34,15 @@ SCORING_FINGERPRINTS: dict[int, dict[str, object]] = {
         "score_int": {(4, 4): 301030, (6, 6): 397940, (14, 16): 571561},
         "match_tenths": {(6, 7): 857, (4, 6): 667, (2, 32): 63},
         "sort_key": (-2, -5, 10, UUID(int=1)),
+    },
+    # Same key; a picked mood counts double in fit and no longer filters
+    # (ADR-0012 rule 19).
+    3: {
+        "weights": (4, 2, 1),
+        "score_int": {(4, 4): 301030, (6, 6): 397940, (14, 16): 571561},
+        "match_tenths": {(6, 7): 857, (4, 6): 667, (2, 32): 63},
+        "sort_key": (-2, -5, 10, UUID(int=1)),
+        "mood_weight": 2,
     },
 }
 
@@ -101,6 +111,7 @@ def test_scoring_changes_bump_the_version() -> None:
         "score_int": {key: score_int(*key) for key in ((4, 4), (6, 6), (14, 16))},
         "match_tenths": {key: match_tenths(*key) for key in ((6, 7), (4, 6), (2, 32))},
         "sort_key": scored_sort_key(SAMPLE),  # type: ignore[arg-type]  # duck-typed
+        "mood_weight": MOOD_WEIGHT,
     }
 
     assert SCORING_VERSION in SCORING_FINGERPRINTS, "add a row for the new version"

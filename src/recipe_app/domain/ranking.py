@@ -27,9 +27,8 @@ from recipe_app.domain.tags import Allergen, Course, Mood, Weather
 class SearchFilters:
     """The request's filters and mood picks; None or empty means not sent.
 
-    Everything here removes recipes except `weather`, which only moves the
-    recipes that suit it forward (ADR-0012 rule 5). `moods` does both: a
-    recipe needs one of them, and one with more of them comes first.
+    Everything here removes recipes except `moods` and `weather`, which only
+    move the recipes that have them forward (ADR-0012 rules 5, 6 and 19).
     """
 
     diet: Diet | None = None
@@ -128,7 +127,7 @@ def rank(recipes: Iterable[Recipe], pantry: Pantry, filters: SearchFilters) -> R
 
 def passes_filters(recipe: Recipe, filters: SearchFilters) -> bool:
     """Whether the recipe survives every filter (ADR-0003 rule 6, ADR-0012
-    rules 4 and 5). Weather never removes a recipe.
+    rules 4, 5 and 19). Moods and weather never remove a recipe.
     """
     minutes = recipe.total_minutes
     tags = recipe.tags
@@ -145,7 +144,6 @@ def passes_filters(recipe: Recipe, filters: SearchFilters) -> bool:
         )
         or recipe.id in filters.hidden_recipe_ids
         or (filters.courses and filters.courses.isdisjoint(tags.courses))
-        or (filters.moods and filters.moods.isdisjoint(tags.moods))
         or (filters.high_protein and not _earns(recipe, Badge.HIGH_PROTEIN))
         or (filters.high_fibre and not _earns(recipe, Badge.HIGH_FIBRE))
         or (filters.lighter_carbs and not _lighter_on_carbs(recipe))

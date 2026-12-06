@@ -240,12 +240,19 @@ def test_ranked_puts_the_best_fit_first(repository: RecipeRepository) -> None:
     assert page.scored
     for match in page.scored:
         assert Course.MAINS in match.recipe.tags.courses
-        assert {Mood.SPICY, Mood.TANGY} & set(match.recipe.tags.moods)
     fits = [m.fit for m in page.scored]
     assert fits == sorted(fits, reverse=True)
     # Spicy, tangy and rainy-day cosy all at once leads the seed's mains.
-    assert fits[0] == 3
-    assert fits[-1] < 3
+    assert fits[0] == 5
+    assert fits[-1] < 5
+    # Moods only lead (ADR-0012 rule 19): every match in a picked mood comes
+    # before every match outside them.
+    in_mood = [m.in_mood for m in page.scored]
+    assert in_mood == sorted(in_mood, reverse=True)
+    for match in page.scored:
+        assert match.in_mood == bool(
+            {Mood.SPICY, Mood.TANGY} & set(match.recipe.tags.moods)
+        )
 
 
 def _typed_texts() -> list[str]:

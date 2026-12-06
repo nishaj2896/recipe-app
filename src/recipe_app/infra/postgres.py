@@ -56,6 +56,7 @@ from recipe_app.domain.food_rules import (
 )
 from recipe_app.domain.image import Image
 from recipe_app.domain.matching import (
+    MOOD_WEIGHT,
     WAIT_DEMOTION,
     AllStaplesMatch,
     Pantry,
@@ -530,15 +531,19 @@ def scored_query(
 
 
 def _fit(filters: SearchFilters) -> ColumnElement[int] | None:
-    """The picked moods a recipe has, plus 1 if it suits a picked weather
-    (ADR-0012 rule 6); None when nothing is picked and every fit is 0.
+    """MOOD_WEIGHT per picked mood a recipe has, plus 1 if it suits a picked
+    weather (ADR-0012 rules 6 and 19); None when nothing is picked and every
+    fit is 0.
     """
     if not filters.ranks_by_fit:
         return None
     parts: list[ColumnElement[int]] = []
     # One CASE per picked mood: a plain expression, no subquery per row.
     parts.extend(
-        case((_text_param(f"fit_mood_{n}", mood) == any_(recipes.c.moods), 1), else_=0)
+        case(
+            (_text_param(f"fit_mood_{n}", mood) == any_(recipes.c.moods), MOOD_WEIGHT),
+            else_=0,
+        )
         for n, mood in enumerate(sorted(filters.moods))
     )
     if filters.weather:
@@ -797,8 +802,6 @@ def _filters(filters: SearchFilters) -> list[ColumnElement[bool]]:
         conditions.append(~(recipes.c.id == any_(hidden)))
     if filters.courses:
         conditions.append(_overlaps(recipes.c.courses, "courses", filters.courses))
-    if filters.moods:
-        conditions.append(_overlaps(recipes.c.moods, "moods", filters.moods))
     for on, badge in (
         (filters.high_protein, Badge.HIGH_PROTEIN),
         (filters.high_fibre, Badge.HIGH_FIBRE),

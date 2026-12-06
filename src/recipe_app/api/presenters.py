@@ -45,8 +45,12 @@ from recipe_app.services.search import SearchResult
 
 def search_response(result: SearchResult, photos: PhotoLinks) -> SearchResponse:
     return SearchResponse(
-        results=[_scored_card(m, photos) for m in result.deck.scored]
-        + [_all_staples_card(m, photos) for m in result.deck.all_staples],
+        results=[
+            _scored_card(m, photos)
+            if isinstance(m, ScoredMatch)
+            else _all_staples_card(m, photos)
+            for m in result.deck.cards
+        ],
         next_cursor=result.next_cursor,
         ignored_ingredients=[
             IgnoredIngredient(
@@ -262,6 +266,7 @@ def _scored_card(match: ScoredMatch, photos: PhotoLinks) -> RecipeCard:
         missing=match.missing,
         assumed=match.assumed,
         weather_fit=match.weather_fit,
+        in_mood=match.in_mood,
     )
 
 
@@ -275,6 +280,7 @@ def _all_staples_card(match: AllStaplesMatch, photos: PhotoLinks) -> RecipeCard:
         missing=(),
         assumed=match.assumed,
         weather_fit=match.weather_fit,
+        in_mood=match.in_mood,
     )
 
 
@@ -288,6 +294,7 @@ def _card(
     missing: tuple[Ingredient, ...],
     assumed: tuple[Ingredient, ...],
     weather_fit: bool,
+    in_mood: bool,
 ) -> RecipeCard:
     return RecipeCard(
         id=recipe.id,
@@ -307,6 +314,7 @@ def _card(
         courses=list(recipe.tags.courses),
         moods=list(recipe.tags.moods),
         weather_fit=weather_fit,
+        in_mood=in_mood,
         jain=recipe.jain,
         allergens=list(recipe.allergens),
         gluten_free_oats=recipe.gluten_only_from_oats,

@@ -18,7 +18,9 @@ from recipe_app.domain.tags import Allergen, Course, Mood, Weather
 
 # 2: fit leads both sort keys (ADR-0012 rule 6), so a version 1 position
 # no longer fits them; those cursors expire rather than fail.
-CURSOR_VERSION = 2
+# 3: a picked mood counts double in fit (ADR-0012 rule 19), so a version 2
+# position with a mood sits in the wrong place; those expire too.
+CURSOR_VERSION = 3
 MAX_CURSOR_LENGTH = 1024
 MAX_AGE_SECONDS = 24 * 60 * 60
 MAX_CLOCK_SKEW_SECONDS = 5 * 60

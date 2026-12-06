@@ -328,11 +328,12 @@ def test_no_onion_garlic_drops_any_allium_even_an_assumed_staple() -> None:
     assert scored_ids(ranking) == [4]
 
 
-def test_courses_and_moods_keep_recipes_with_any_of_them() -> None:
+def test_courses_keep_any_of_them_and_moods_only_lead() -> None:
+    """ADR-0012 rules 5 and 19: a course filters; a mood never hides a recipe."""
     recipes = [
+        recipe(3, ["potato"], courses=["mains"], moods=["creamy"]),
         recipe(1, ["potato"], courses=["mains"], moods=["spicy"]),
         recipe(2, ["potato"], courses=["sides"], moods=["tangy"]),
-        recipe(3, ["potato"], courses=["mains"], moods=["creamy"]),
         recipe(4, ["potato"]),
     ]
     filters = SearchFilters(
@@ -340,7 +341,10 @@ def test_courses_and_moods_keep_recipes_with_any_of_them() -> None:
         moods=frozenset({Mood.SPICY, Mood.TANGY}),
     )
 
-    assert scored_ids(ranked(recipes, filters=filters)) == [1, 2]
+    ranking = ranked(recipes, filters=filters)
+
+    assert scored_ids(ranking) == [1, 2, 3]
+    assert [m.in_mood for m in ranking.scored] == [True, True, False]
 
 
 def test_weather_moves_recipes_forward_and_never_removes_one() -> None:
@@ -360,8 +364,9 @@ def test_weather_moves_recipes_forward_and_never_removes_one() -> None:
 
 
 def test_fit_comes_before_pantry_match() -> None:
-    """ADR-0012 rule 6: spicy and tangy beats only spicy, even with a lower
-    score; with the same fit, the pantry match decides.
+    """ADR-0012 rules 6 and 19: spicy and tangy beats spicy and rainy, which
+    beats only spicy, even with a lower score; with the same fit, the pantry
+    match decides.
     """
     both = recipe(1, ["potato", "rice", "peas"], moods=["spicy", "tangy"])
     spicy = recipe(2, ["potato"], moods=["spicy"])
@@ -374,8 +379,23 @@ def test_fit_comes_before_pantry_match() -> None:
 
     ranking = ranked([spicy, spicy_full, spicy_rainy, both], ["potato"], filters)
 
-    assert scored_ids(ranking) == [3, 1, 2, 4]
-    assert [m.fit for m in ranking.scored] == [2, 2, 1, 1]
+    assert scored_ids(ranking) == [1, 3, 2, 4]
+    assert [m.fit for m in ranking.scored] == [4, 3, 2, 2]
+
+
+def test_a_mood_outranks_a_weather_and_a_better_match() -> None:
+    """ADR-0012 rule 19: every recipe in a picked mood comes before every
+    recipe outside it, so the deck can say where the mood ends."""
+    rainy = recipe(1, ["potato"], moods=["creamy"], weather=["warming"])
+    spicy = recipe(2, ["potato", "rice", "peas"], moods=["spicy"])
+    filters = SearchFilters(
+        moods=frozenset({Mood.SPICY}), weather=frozenset({Weather.WARMING})
+    )
+
+    ranking = ranked([rainy, spicy], ["potato"], filters)
+
+    assert scored_ids(ranking) == [2, 1]
+    assert [m.in_mood for m in ranking.scored] == [True, False]
 
 
 def test_with_nothing_picked_every_fit_is_zero() -> None:
