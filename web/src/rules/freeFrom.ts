@@ -338,9 +338,11 @@ export const NOT_HALAL_IDS: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * Meat that Halal keeps but that must be bought halal: the catalog's meat and
- * poultry less NOT_HALAL_IDS, plus chicken stock. The recipe page names them
- * in its Halal note (ADR-0012 rule 16).
+ * What Halal keeps but must be bought halal: the catalog's non-veg meat and
+ * poultry, animal fats and meat-filled pasta, plus chicken stock, less
+ * NOT_HALAL_IDS. Fish-derived items (fish sauce, oyster sauce) need no
+ * halal source and rennet cheeses have their own note. The recipe page names
+ * them in its Halal note (ADR-0012 rule 16).
  */
 export const HALAL_MEAT_IDS: ReadonlySet<string> = new Set([
   "beef",
@@ -348,10 +350,13 @@ export const HALAL_MEAT_IDS: ReadonlySet<string> = new Set([
   "chicken",
   "chicken-liver",
   "chicken-mince",
+  "beef-tallow",
   "chicken-stock",
   "duck",
+  "duck-fat",
   "lamb",
   "lamb-mince",
+  "meat-filled-pasta",
   "mutton",
   "mutton-liver",
   "turkey",
@@ -362,7 +367,8 @@ export const HALAL_MEAT_IDS: ReadonlySet<string> = new Set([
  * Cheeses usually set with rennet, which may be animal rennet: Halal keeps
  * them (rule 16) and the recipe page asks for one labelled vegetarian.
  * Acid-set cheeses (paneer, chhena, ricotta, mascarpone, cream cheese) are
- * not here.
+ * not here; cottage cheese is, as most shop-bought cottage cheese uses a
+ * little rennet.
  */
 export const RENNET_CHEESE_IDS: ReadonlySet<string> = new Set([
   "blue-cheese",
@@ -370,6 +376,7 @@ export const RENNET_CHEESE_IDS: ReadonlySet<string> = new Set([
   "burrata",
   "camembert",
   "cheddar",
+  "cottage-cheese",
   "emmental",
   "feta",
   "goat-cheese",

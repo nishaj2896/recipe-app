@@ -25,7 +25,7 @@ import { type Allergen, useDevice } from "../store/device";
 import styles from "./RecipeDetail.module.css";
 import { MAX_SERVINGS, MIN_SERVINGS, scaledAmount } from "./scale";
 import { formatWait } from "./wait";
-import { andList, halalBuying, needsPeanutFreeOil } from "./buyingNotes";
+import { andList, halalBuying, needsPeanutFreeOil, rennetSentence } from "./buyingNotes";
 
 interface Props {
   recipeId: string;
@@ -270,8 +270,7 @@ export function RecipeDetail({
         <p className={styles.footnote}>
           <strong className={styles.noteLabel}>Halal</strong>
           {buying.meats.length > 0 && ` Buy halal ${andList(buying.meats)}.`}
-          {buying.cheeses.length > 0 &&
-            ` Some ${andList(buying.cheeses)} is made with animal rennet: pick one labelled vegetarian.`}
+          {rennetSentence(buying.cheeses)}
         </p>
       )}
       {peanutOil && (

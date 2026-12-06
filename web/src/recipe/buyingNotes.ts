@@ -46,3 +46,12 @@ export function andList(names: readonly string[]): string {
   if (lower.length <= 1) return lower.join("");
   return `${lower.slice(0, -1).join(", ")} and ${lower.at(-1) ?? ""}`;
 }
+
+/** " Some cheddar is made…" or " Some cheddar and parmesan are made…". */
+export function rennetSentence(cheeses: readonly string[]): string {
+  if (cheeses.length === 0) return "";
+  const many = cheeses.length > 1;
+  return ` Some ${andList(cheeses)} ${many ? "are" : "is"} made with animal rennet: pick ${
+    many ? "ones" : "one"
+  } labelled vegetarian.`;
+}
