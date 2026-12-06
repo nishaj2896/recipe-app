@@ -45,6 +45,27 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/labels": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Labels
+     * @description The words for every fixed list, in display order (ADR-0025). Both apps
+     *     keep a bundled copy for when this can't be reached.
+     */
+    get: operations["get_labels_api_v1_labels_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/plans/alternatives": {
     parameters: {
       query?: never;
@@ -340,6 +361,18 @@ export interface components {
       | "sides"
       | "desserts"
       | "drinks";
+    /** CourseLabel */
+    CourseLabel: {
+      /** Id */
+      id: string;
+      /** Label */
+      label: string;
+      /**
+       * Short
+       * @description The chip's shorter form.
+       */
+      short: string;
+    };
     /**
      * Cuisine
      * @enum {string}
@@ -371,6 +404,23 @@ export interface components {
      * @enum {string}
      */
     Diet: "vegan" | "vegetarian" | "egg" | "non_veg";
+    /** DietLabel */
+    DietLabel: {
+      /**
+       * Hint
+       * @description The second line on the food rules screen.
+       */
+      hint: string;
+      /** Id */
+      id: string;
+      /** Label */
+      label: string;
+      /**
+       * Short
+       * @description The chip's shorter form.
+       */
+      short: string;
+    };
     /** FieldError */
     FieldError: {
       /** Field */
@@ -435,6 +485,18 @@ export interface components {
        */
       total: number;
     };
+    /** FreeFromLabel */
+    FreeFromLabel: {
+      /**
+       * Hint
+       * @description The second line on the food rules screen.
+       */
+      hint: string;
+      /** Id */
+      id: string;
+      /** Label */
+      label: string;
+    };
     /**
      * Goal
      * @enum {string}
@@ -494,6 +556,40 @@ export interface components {
        * @default []
        */
       side_ids: string[];
+    };
+    /**
+     * LabelChoice
+     * @description One entry of a fixed list, as both apps show it (ADR-0025).
+     */
+    LabelChoice: {
+      /** Id */
+      id: string;
+      /** Label */
+      label: string;
+    };
+    /**
+     * Labels
+     * @description The words for every fixed list, each in display order (ADR-0025).
+     *     An app shows a value it does not know by its label here, and hides it
+     *     only when no label is given.
+     */
+    Labels: {
+      /** Allergens */
+      allergens: components["schemas"]["LabelChoice"][];
+      /** Courses */
+      courses: components["schemas"]["CourseLabel"][];
+      /** Cuisines */
+      cuisines: components["schemas"]["LabelChoice"][];
+      /** Diets */
+      diets: components["schemas"]["DietLabel"][];
+      /** Free From */
+      free_from: components["schemas"]["FreeFromLabel"][];
+      /** Moods */
+      moods: components["schemas"]["LabelChoice"][];
+      /** Times */
+      times: components["schemas"]["LabelChoice"][];
+      /** Weather */
+      weather: components["schemas"]["WeatherLabel"][];
     };
     /**
      * MainProtein
@@ -1292,6 +1388,18 @@ export interface components {
       | "sticky-sluggish"
       | "breezy-evening"
       | "under-the-weather";
+    /** WeatherLabel */
+    WeatherLabel: {
+      /** Id */
+      id: string;
+      /** Label */
+      label: string;
+      /**
+       * Pick
+       * @description The badge on a card that suits this weather.
+       */
+      pick: string;
+    };
     /** WeekPlan */
     WeekPlan: {
       average: components["schemas"]["PlateNutrition"];
@@ -1368,6 +1476,45 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["IngredientsResponse"];
+        };
+      };
+      /** @description Not Modified */
+      304: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Internal Server Error */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  get_labels_api_v1_labels_get: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The ETag from the last response; 304 if unchanged. */
+        "If-None-Match"?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Labels"];
         };
       };
       /** @description Not Modified */

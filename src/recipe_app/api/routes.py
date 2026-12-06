@@ -24,6 +24,7 @@ from recipe_app.api.schemas import (
     Health,
     IngredientsResponse,
     KeepPlate,
+    Labels,
     PlanAlternatives,
     PlanAlternativesRequest,
     PlanWeekRequest,
@@ -51,6 +52,9 @@ CATALOG_CACHE_CONTROL = "public, no-cache"
 # minimum reaches phones within about 5 minutes (stovekin-mobile ADR-0010).
 # The api Worker does not cache it at the edge; every miss reaches the API.
 APP_CONFIG_CACHE_CONTROL = "public, max-age=300"
+# Labels change only with an API deploy; a phone asks again after 5 minutes
+# and the ETag makes that a 304 unless they changed (ADR-0025).
+LABELS_CACHE_CONTROL = "public, max-age=300"
 IF_NONE_MATCH_DOC = {
     "parameters": [
         {
@@ -84,6 +88,11 @@ def get_ingredients_body(request: Request) -> CachedBody:
 
 def get_app_config_body(request: Request) -> CachedBody:
     body: CachedBody = request.app.state.app_config_body
+    return body
+
+
+def get_labels_body(request: Request) -> CachedBody:
+    body: CachedBody = request.app.state.labels_body
     return body
 
 
@@ -375,3 +384,20 @@ def _matches(if_none_match: str, etag: str) -> bool:
         return True
     candidates = (tag.strip().removeprefix("W/") for tag in if_none_match.split(","))
     return etag in candidates
+
+
+@router.get(
+    "/labels",
+    tags=["app"],
+    response_model=Labels,
+    responses={304: {"description": "Not Modified"}, **problem_responses(500)},
+    openapi_extra=IF_NONE_MATCH_DOC,
+)
+async def get_labels(
+    request: Request, cached: Annotated[CachedBody, Depends(get_labels_body)]
+) -> Response:
+    """The words for every fixed list, in display order (ADR-0025). Both apps
+    keep a bundled copy for when this can't be reached."""
+    return _cached_response(
+        cached, request.headers.get("if-none-match"), LABELS_CACHE_CONTROL
+    )

@@ -38,7 +38,7 @@ pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c10-76ca-bf43-2
 - `also_known_as`: 0 to 5 other names people type, such as "aloo" names, Hindi names for English dishes and other names for this one dish. An alias never names a family of dishes or a spelling of one ("quesadilla", "biriyani", "meen curry"): as an exact match it would rank one member above the rest, and the trigram match already finds spellings. 1 to 60 characters each, lower case.
 - `pairs_with`: 0 to 4 recipe ids, each an existing, different recipe, hand-picked (rule 8).
 
-Lists hold no duplicates. The ids are published like ingredient ids: never renamed or reused (ADR-0001 rule 2). The web app owns the labels ("Fresh and herby", "Rainy-day cosy").
+Lists hold no duplicates. The ids are published like ingredient ids: never renamed or reused (ADR-0001 rule 2). The web app owns the labels ("Fresh and herby", "Rainy-day cosy"). *Amended by ADR-0025: the API owns the labels.*
 
 **2. Ingredients gain allergens and a Jain flag.** In `data/ingredients.v1.toml`:
 
