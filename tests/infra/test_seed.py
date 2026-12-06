@@ -236,6 +236,41 @@ def test_every_pork_or_alcohol_ingredient_is_in_the_halal_rule(
     assert found - HALAL_LOOKALIKES <= NOT_HALAL_IDS
 
 
+# Non-veg items outside meat, fish, dairy, fats and pasta that Halal keeps,
+# each with why. Anything else non-veg there (gelatin, fondant) is hidden.
+HALAL_NON_VEG_KEPT: frozenset[str] = frozenset(
+    {
+        "chicken-stock",  # the apps say to buy it halal
+        "fish-sauce",  # fish
+        "furikake",  # bonito flakes
+        "kimchi",  # fish sauce or salted shrimp
+        "oyster-sauce",  # oysters
+        "pesto",  # parmesan: cheese stays (rule 16)
+        "thai-curry-paste",  # shrimp paste
+        "worcestershire-sauce",  # anchovies
+    }
+)
+
+
+def test_every_other_non_veg_ingredient_is_sorted_for_halal(
+    real_catalog: IngredientCatalog,
+) -> None:
+    """ADR-0012 rule 16: a new animal-derived item can't slip past Halal."""
+    sorted_by_category = {
+        "meat-and-poultry",
+        "fish-and-seafood",
+        "dairy-and-eggs",
+        "oils-and-fats",
+        "pasta-and-noodles",
+    }
+    unsorted = {
+        item.id
+        for item in real_catalog.by_id.values()
+        if item.diet is Diet.NON_VEG and item.category not in sorted_by_category
+    }
+    assert unsorted - NOT_HALAL_IDS == HALAL_NON_VEG_KEPT
+
+
 def test_every_halal_id_is_in_the_catalog(real_catalog: IngredientCatalog) -> None:
     assert real_catalog.by_id.keys() >= NOT_HALAL_IDS
 
