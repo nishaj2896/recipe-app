@@ -53,8 +53,9 @@ class SearchFilters:
 
     @property
     def ranks_by_fit(self) -> bool:
-        """Whether any recipe can have a fit above 0."""
-        return bool(self.moods or self.weather)
+        """Whether recipes can differ in fit: a mood or weather is picked, or
+        a time limit demotes plan-ahead recipes (ADR-0009 rule 6)."""
+        return bool(self.moods or self.weather or self.max_total_minutes is not None)
 
 
 @dataclass(frozen=True, slots=True)
@@ -75,6 +76,17 @@ def scored_sort_key(match: ScoredMatch) -> tuple[int, int, int, UUID]:
 def all_staples_sort_key(match: AllStaplesMatch) -> tuple[int, int, UUID]:
     """Best fit first, then shortest, then recipe id (ADR-0012 rule 6)."""
     return (-match.fit, match.recipe.total_minutes, match.recipe.id)
+
+
+# With a time limit, a recipe with a wait this long or longer is left out:
+# it can't be cooked tonight (ADR-0009 rule 6).
+HIDE_WAIT_MINUTES = 240
+
+
+def waits(recipe: Recipe, filters: SearchFilters) -> bool:
+    """Whether a timed deck shows this recipe below the rest: it has a
+    plan-ahead wait, one short enough to pass the filter (ADR-0009 rule 6)."""
+    return filters.max_total_minutes is not None and recipe.plan_ahead is not None
 
 
 def mood_fit(recipe: Recipe, filters: SearchFilters) -> int:
@@ -101,6 +113,7 @@ def rank(recipes: Iterable[Recipe], pantry: Pantry, filters: SearchFilters) -> R
             match,
             mood_fit=mood_fit(recipe, filters),
             weather_fit=weather_fit(recipe, filters),
+            waits=waits(recipe, filters),
         )
         if isinstance(fitted, ScoredMatch):
             scored.append(fitted)
@@ -124,6 +137,11 @@ def passes_filters(recipe: Recipe, filters: SearchFilters) -> bool:
         or (
             filters.min_total_minutes is not None
             and minutes < filters.min_total_minutes
+        )
+        or (
+            filters.max_total_minutes is not None
+            and recipe.plan_ahead is not None
+            and recipe.plan_ahead.wait_minutes >= HIDE_WAIT_MINUTES
         )
         or recipe.id in filters.hidden_recipe_ids
         or (filters.courses and filters.courses.isdisjoint(tags.courses))

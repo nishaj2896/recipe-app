@@ -20,6 +20,11 @@ class IgnoredReason(StrEnum):
     NOT_STAPLE = "not_staple"
 
 
+# A timed deck puts a recipe with a plan-ahead wait below every recipe
+# without one (ADR-0009 rule 6). Larger than any fit: one per mood plus weather.
+WAIT_DEMOTION = 100
+
+
 @dataclass(frozen=True, slots=True)
 class Ignored:
     ingredient: Ingredient
@@ -49,14 +54,16 @@ class ScoredMatch:
     assumed: tuple[Ingredient, ...]
     score_int: int
     match_tenths: int
-    # How the recipe fits the mood screen's picks; ranking.rank sets both.
+    # How the recipe fits the mood screen's picks; ranking.rank sets all three.
     mood_fit: int = 0
     weather_fit: bool = False
+    waits: bool = False
 
     @property
     def fit(self) -> int:
-        """Picked moods it has, plus 1 for a picked weather (ADR-0012 rule 6)."""
-        return self.mood_fit + self.weather_fit
+        """Picked moods it has, plus 1 for a picked weather (ADR-0012 rule 6),
+        less WAIT_DEMOTION when a timed deck must plan ahead (ADR-0009 rule 6)."""
+        return self.mood_fit + self.weather_fit - (WAIT_DEMOTION if self.waits else 0)
 
 
 @dataclass(frozen=True, slots=True)
@@ -67,11 +74,13 @@ class AllStaplesMatch:
     assumed: tuple[Ingredient, ...]
     mood_fit: int = 0
     weather_fit: bool = False
+    waits: bool = False
 
     @property
     def fit(self) -> int:
-        """Picked moods it has, plus 1 for a picked weather (ADR-0012 rule 6)."""
-        return self.mood_fit + self.weather_fit
+        """Picked moods it has, plus 1 for a picked weather (ADR-0012 rule 6),
+        less WAIT_DEMOTION when a timed deck must plan ahead (ADR-0009 rule 6)."""
+        return self.mood_fit + self.weather_fit - (WAIT_DEMOTION if self.waits else 0)
 
 
 class PantryError(ValueError):

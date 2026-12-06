@@ -9,7 +9,7 @@ from recipe_app.domain.food_rules import LIGHTER_CARBS_BELOW_G
 from recipe_app.domain.matching import resolve_pantry
 from recipe_app.domain.nutrition_facts import Badge, NutritionFacts
 from recipe_app.domain.ranking import Ranking, SearchFilters, rank
-from recipe_app.domain.recipe import Recipe, build_recipe
+from recipe_app.domain.recipe import PlanAhead, Recipe, build_recipe
 from recipe_app.domain.tags import Allergen, Course, Mood, Weather
 from tests.domain.factories import catalog, category, ingredient
 
@@ -384,3 +384,47 @@ def test_with_nothing_picked_every_fit_is_zero() -> None:
     [match] = ranked(recipes).scored
 
     assert (match.fit, match.weather_fit) == (0, False)
+
+
+def waiting(number: int, wait_minutes: int, total_minutes: int = 20) -> Recipe:
+    """A recipe with a plan-ahead wait (ADR-0009)."""
+    return replace(
+        recipe(number, ["potato"], total_minutes),
+        plan_ahead=PlanAhead(wait_minutes=wait_minutes, note="chill it"),
+    )
+
+
+def test_a_timed_deck_hides_waits_of_four_hours_or_more() -> None:
+    """ADR-0009 rule 6: an overnight wait can't be cooked tonight."""
+    recipes = [recipe(1, ["potato"]), waiting(2, 240), waiting(3, 480)]
+
+    timed = ranked(recipes, filters=SearchFilters(max_total_minutes=30))
+    untimed = ranked(recipes)
+
+    assert scored_ids(timed) == [1]
+    assert sorted(scored_ids(untimed)) == [1, 2, 3]
+
+
+def test_a_timed_deck_puts_shorter_waits_below_every_other_recipe() -> None:
+    """A 1 to 3 hour wait stays, below even a worse match or a worse fit."""
+    plain = recipe(1, ["potato", "toor-dal"], 30)
+    chilled = waiting(2, 239, 10)
+
+    ranking = ranked([plain, chilled], filters=SearchFilters(max_total_minutes=30))
+
+    assert scored_ids(ranking) == [1, 2]
+    assert ranked([plain, chilled]).scored[0].recipe.id.int == 2
+
+
+def test_the_wait_demotion_outranks_any_mood_fit() -> None:
+    plain = recipe(1, ["potato"], moods=["comforting"])
+    chilled = replace(
+        recipe(2, ["potato"], moods=["comforting", "spicy", "hearty"]),
+        plan_ahead=PlanAhead(wait_minutes=60, note="chill it"),
+    )
+    filters = SearchFilters(
+        max_total_minutes=30,
+        moods=frozenset({Mood.COMFORTING, Mood.SPICY, Mood.HEARTY}),
+    )
+
+    assert scored_ids(ranked([chilled, plain], filters=filters)) == [1, 2]
