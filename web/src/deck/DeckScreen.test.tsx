@@ -340,6 +340,25 @@ test("a next page that fails says so after the last recipe, with Try again", asy
   });
 });
 
+test("a next page that fails while the cooking scene plays still lets the deck show", async () => {
+  const api = stubApi((body) =>
+    body.cursor
+      ? new Response("oops", { status: 500 })
+      : { results: [matar], next_cursor: "page-2", ignored_ingredients: [] },
+  );
+  render(<App />);
+  expect(
+    await screen.findByText(/Cooking up ideas/, undefined, { timeout: 5000 }),
+  ).toBeInTheDocument();
+  // The next page fails before the scene ends; the scene still plays out
+  // and hands over to the deck.
+  await waitFor(() => {
+    expect(api.searches).toHaveLength(2);
+  });
+  await nextCardIs("Matar Paneer");
+  expect(nextButton()).toBeEnabled();
+});
+
 test("a stale cursor deals a fresh deck from the first recipe", async () => {
   const { user } = await openDeck((body) => {
     if (body.cursor) {
