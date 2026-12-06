@@ -135,6 +135,7 @@ name = "Avocado"
 class = "A"
 diet = "vegan"
 category = "vegetables"
+image = { version = "077a5f434d09", sizes = [400, 800], alt = "Avocado" }
 
 [[ingredient]]
 id = "baby-corn"
@@ -191,6 +192,7 @@ name = "Bird's eye chillies"
 class = "B"
 diet = "vegan"
 category = "vegetables"
+image = { version = "fedafe900d9d", sizes = [400, 800], alt = "Bird's eye chillies" }
 search_terms = ["thai chillies"]
 
 [[ingredient]]
@@ -223,6 +225,7 @@ name = "Brinjal"
 class = "A"
 diet = "vegan"
 category = "vegetables"
+image = { version = "3c104e5f7231", sizes = [400, 800], alt = "Brinjal" }
 search_terms = ["aubergine", "eggplant", "baingan"]
 jain = false
 
@@ -270,6 +273,7 @@ name = "Canned tomatoes"
 class = "B"
 diet = "vegan"
 category = "vegetables"
+image = { version = "e23f926676c7", sizes = [400, 800], alt = "Canned tomatoes" }
 search_terms = ["chopped tomatoes", "whole peeled tomatoes", "tinned tomatoes"]
 
 [[ingredient]]
@@ -296,6 +300,7 @@ name = "Cauliflower"
 class = "A"
 diet = "vegan"
 category = "vegetables"
+image = { version = "d2a6fafde8c3", sizes = [400, 800], alt = "Cauliflower" }
 search_terms = ["gobi", "phool gobi"]
 jain = false
 
@@ -314,6 +319,7 @@ name = "Celery"
 class = "B"
 diet = "vegan"
 category = "vegetables"
+image = { version = "a71fefe9f220", sizes = [400, 800], alt = "Celery" }
 allergens = ["celery"]
 
 [[ingredient]]
@@ -322,6 +328,7 @@ name = "Cherry tomatoes"
 class = "B"
 diet = "vegan"
 category = "vegetables"
+image = { version = "7fbf5a2498e5", sizes = [400, 800], alt = "Cherry tomatoes" }
 
 [[ingredient]]
 id = "chinese-cabbage"
@@ -434,6 +441,7 @@ name = "Fenugreek leaves"
 class = "A"
 diet = "vegan"
 category = "vegetables"
+image = { version = "34ac9ff88760", sizes = [400, 800], alt = "Fenugreek leaves" }
 search_terms = ["fresh fenugreek", "methi", "methi leaves", "fresh methi"]
 
 [[ingredient]]
@@ -530,6 +538,7 @@ name = "Jalapeno"
 class = "B"
 diet = "vegan"
 category = "vegetables"
+image = { version = "f6575d821b5b", sizes = [400, 800], alt = "Jalapeno" }
 search_terms = ["fresh jalapeno"]
 
 [[ingredient]]
@@ -569,6 +578,7 @@ name = "Lettuce"
 class = "B"
 diet = "vegan"
 category = "vegetables"
+image = { version = "bcb69c74bef3", sizes = [400, 800], alt = "Lettuce" }
 search_terms = ["iceberg", "romaine"]
 
 [[ingredient]]
@@ -586,6 +596,7 @@ name = "Mushroom"
 class = "B"
 diet = "vegan"
 category = "vegetables"
+image = { version = "1a1e61d44b7c", sizes = [400, 800], alt = "Mushroom" }
 search_terms = ["button mushroom", "white mushroom", "oyster mushroom", "portobello", "shiitake", "canned mushrooms"]
 jain = false
 
@@ -612,6 +623,7 @@ name = "Okra"
 class = "A"
 diet = "vegan"
 category = "vegetables"
+image = { version = "a42ebd92f5a9", sizes = [400, 800], alt = "Okra" }
 search_terms = ["lady finger", "ladies finger", "bhindi"]
 
 [[ingredient]]
@@ -854,6 +866,7 @@ name = "Sweetcorn"
 class = "B"
 diet = "vegan"
 category = "vegetables"
+image = { version = "062117064312", sizes = [400, 800], alt = "Sweetcorn" }
 search_terms = ["corn kernels", "frozen corn", "canned sweetcorn"]
 
 [[ingredient]]
@@ -925,6 +938,7 @@ name = "Zucchini"
 class = "A"
 diet = "vegan"
 category = "vegetables"
+image = { version = "3620c3c81d87", sizes = [400, 800], alt = "Zucchini" }
 search_terms = ["courgette"]
 
 # Meat & poultry
@@ -942,6 +956,7 @@ name = "Beef"
 class = "A"
 diet = "non_veg"
 category = "meat-and-poultry"
+image = { version = "4d4a01f58da3", sizes = [400, 800], alt = "Beef" }
 
 [[ingredient]]
 id = "beef-mince"
@@ -949,6 +964,7 @@ name = "Beef mince"
 class = "A"
 diet = "non_veg"
 category = "meat-and-poultry"
+image = { version = "a65784652bc4", sizes = [400, 800], alt = "Beef mince" }
 search_terms = ["ground beef"]
 
 [[ingredient]]
@@ -974,6 +990,7 @@ name = "Chicken mince"
 class = "A"
 diet = "non_veg"
 category = "meat-and-poultry"
+image = { version = "f1acb92215be", sizes = [400, 800], alt = "Chicken mince" }
 search_terms = ["ground chicken"]
 
 [[ingredient]]
@@ -1010,6 +1027,7 @@ name = "Lamb mince"
 class = "A"
 diet = "non_veg"
 category = "meat-and-poultry"
+image = { version = "56f3daf88089", sizes = [400, 800], alt = "Lamb mince" }
 search_terms = ["ground lamb", "mutton mince", "minced meat"]
 
 [[ingredient]]
@@ -1018,6 +1036,7 @@ name = "Mutton"
 class = "A"
 diet = "non_veg"
 category = "meat-and-poultry"
+image = { version = "d364c814ed4d", sizes = [400, 800], alt = "Mutton" }
 search_terms = ["goat meat"]
 
 [[ingredient]]
@@ -1040,6 +1059,7 @@ name = "Pork"
 class = "A"
 diet = "non_veg"
 category = "meat-and-poultry"
+image = { version = "3c0fd7ea71fc", sizes = [400, 800], alt = "Pork" }
 
 [[ingredient]]
 id = "pork-belly"
@@ -1260,6 +1280,7 @@ name = "Prawns"
 class = "A"
 diet = "non_veg"
 category = "fish-and-seafood"
+image = { version = "370f742cefef", sizes = [400, 800], alt = "Prawns" }
 search_terms = ["shrimp"]
 allergens = ["crustaceans"]
 
@@ -1380,6 +1401,7 @@ name = "Soya chunks"
 class = "A"
 diet = "vegan"
 category = "tofu-and-plant-proteins"
+image = { version = "fd0bfe7bcf0a", sizes = [400, 800], alt = "Soya chunks" }
 search_terms = ["textured vegetable protein", "tvp", "soy chunks"]
 allergens = ["soy"]
 
@@ -1442,6 +1464,7 @@ name = "Black beans"
 class = "A"
 diet = "vegan"
 category = "dals-and-pulses"
+image = { version = "c4e383c7c011", sizes = [400, 800], alt = "Black beans" }
 search_terms = ["canned black beans", "turtle beans"]
 
 [[ingredient]]
@@ -1583,6 +1606,7 @@ name = "Kidney beans"
 class = "A"
 diet = "vegan"
 category = "dals-and-pulses"
+image = { version = "4c037df5e6e2", sizes = [400, 800], alt = "Kidney beans" }
 search_terms = ["red kidney beans", "canned kidney beans", "rajma"]
 
 [[ingredient]]
@@ -1591,6 +1615,7 @@ name = "Masoor dal"
 class = "A"
 diet = "vegan"
 category = "dals-and-pulses"
+image = { version = "0a5721ff11d2", sizes = [400, 800], alt = "Masoor dal" }
 search_terms = ["red lentils", "split red lentils"]
 
 [[ingredient]]
@@ -1599,6 +1624,7 @@ name = "Moong dal"
 class = "A"
 diet = "vegan"
 category = "dals-and-pulses"
+image = { version = "1994982e74aa", sizes = [400, 800], alt = "Moong dal" }
 search_terms = ["split yellow moong", "yellow moong dal", "split mung beans"]
 
 [[ingredient]]
@@ -1646,6 +1672,7 @@ name = "Toor dal"
 class = "A"
 diet = "vegan"
 category = "dals-and-pulses"
+image = { version = "ae78592eed6d", sizes = [400, 800], alt = "Toor dal" }
 search_terms = ["split pigeon peas", "pigeon pea lentils", "arhar dal", "tuvar dal", "tur dal"]
 
 [[ingredient]]
@@ -1774,6 +1801,7 @@ name = "Cream"
 class = "B"
 diet = "vegetarian"
 category = "dairy-and-eggs"
+image = { version = "8fe11497f6e3", sizes = [400, 800], alt = "Cream" }
 search_terms = ["fresh cream", "single cream", "cooking cream", "light cream"]
 allergens = ["dairy"]
 
@@ -1853,6 +1881,7 @@ name = "Feta"
 class = "B"
 diet = "vegetarian"
 category = "dairy-and-eggs"
+image = { version = "4ccfd2fa4c80", sizes = [400, 800], alt = "Feta" }
 allergens = ["dairy"]
 
 [[ingredient]]
@@ -1905,6 +1934,7 @@ name = "Hung curd"
 class = "B"
 diet = "vegetarian"
 category = "dairy-and-eggs"
+image = { version = "34921e71f17a", sizes = [400, 800], alt = "Hung curd" }
 search_terms = ["greek yogurt", "strained yogurt"]
 allergens = ["dairy"]
 
@@ -1965,6 +1995,7 @@ name = "Mozzarella"
 class = "B"
 diet = "vegetarian"
 category = "dairy-and-eggs"
+image = { version = "75a4997e54e5", sizes = [400, 800], alt = "Mozzarella" }
 allergens = ["dairy"]
 
 [[ingredient]]
@@ -1983,6 +2014,7 @@ name = "Parmesan"
 class = "B"
 diet = "non_veg"
 category = "dairy-and-eggs"
+image = { version = "36e3cbe3212d", sizes = [400, 800], alt = "Parmesan" }
 search_terms = ["parmigiano reggiano"]
 allergens = ["dairy"]
 
@@ -2025,6 +2057,7 @@ name = "Sour cream"
 class = "B"
 diet = "vegetarian"
 category = "dairy-and-eggs"
+image = { version = "79b8e81f59b2", sizes = [400, 800], alt = "Sour cream" }
 allergens = ["dairy"]
 
 [[ingredient]]
@@ -2042,6 +2075,7 @@ name = "Whipping cream"
 class = "B"
 diet = "vegetarian"
 category = "dairy-and-eggs"
+image = { version = "c297368648a1", sizes = [400, 800], alt = "Whipping cream" }
 search_terms = ["double cream", "heavy cream"]
 
 # Plant-based milks
@@ -2260,6 +2294,7 @@ name = "Idli rice"
 class = "A"
 diet = "vegan"
 category = "rice-and-grains"
+image = { version = "58f64d0fbb9e", sizes = [400, 800], alt = "Idli rice" }
 
 [[ingredient]]
 id = "jasmine-rice"
@@ -2267,6 +2302,7 @@ name = "Jasmine rice"
 class = "A"
 diet = "vegan"
 category = "rice-and-grains"
+image = { version = "05dbc0138c3a", sizes = [400, 800], alt = "Jasmine rice" }
 search_terms = ["thai rice"]
 
 [[ingredient]]
@@ -2367,6 +2403,7 @@ name = "Rolled oats"
 class = "A"
 diet = "vegan"
 category = "rice-and-grains"
+image = { version = "f7bd45d43047", sizes = [400, 800], alt = "Rolled oats" }
 search_terms = ["oats", "porridge oats"]
 allergens = ["gluten"]
 
@@ -2425,6 +2462,7 @@ name = "Sushi rice"
 class = "A"
 diet = "vegan"
 category = "rice-and-grains"
+image = { version = "454547a86ffb", sizes = [400, 800], alt = "Sushi rice" }
 
 [[ingredient]]
 id = "teff"
@@ -2574,6 +2612,7 @@ name = "Pasta"
 class = "A"
 diet = "vegan"
 category = "pasta-and-noodles"
+image = { version = "1fdcc4c6818e", sizes = [400, 800], alt = "Pasta" }
 search_terms = ["spaghetti", "penne", "fusilli", "macaroni", "linguine", "fettuccine", "rigatoni", "farfalle", "conchiglie", "shells", "orecchiette", "ditalini", "angel hair", "whole-wheat pasta", "gluten-free pasta"]
 allergens = ["gluten"]
 
@@ -2710,6 +2749,7 @@ name = "Breadcrumbs"
 class = "B"
 diet = "vegan"
 category = "bread-bakery-and-snacks"
+image = { version = "e57b0c51754b", sizes = [400, 800], alt = "Breadcrumbs" }
 allergens = ["gluten"]
 jain = false
 
@@ -2747,6 +2787,7 @@ name = "Corn tortillas"
 class = "A"
 diet = "vegan"
 category = "bread-bakery-and-snacks"
+image = { version = "6942017948d2", sizes = [400, 800], alt = "Corn tortillas" }
 
 [[ingredient]]
 id = "croissants"
@@ -2788,6 +2829,7 @@ name = "Flour tortillas"
 class = "A"
 diet = "vegan"
 category = "bread-bakery-and-snacks"
+image = { version = "9189db9affeb", sizes = [400, 800], alt = "Flour tortillas" }
 search_terms = ["wraps"]
 allergens = ["gluten"]
 
@@ -2948,6 +2990,7 @@ name = "Sev"
 class = "B"
 diet = "vegan"
 category = "bread-bakery-and-snacks"
+image = { version = "f368378872e5", sizes = [400, 800], alt = "Sev" }
 
 [[ingredient]]
 id = "shortcrust-pastry"
@@ -2955,6 +2998,7 @@ name = "Shortcrust pastry"
 class = "A"
 diet = "vegetarian"
 category = "bread-bakery-and-snacks"
+image = { version = "0dcba3368ec5", sizes = [400, 800], alt = "Shortcrust pastry" }
 search_terms = ["pie crust"]
 allergens = ["gluten", "dairy"]
 
@@ -2988,6 +3032,7 @@ name = "White bread"
 class = "A"
 diet = "vegan"
 category = "bread-bakery-and-snacks"
+image = { version = "d4af06f7e4c8", sizes = [400, 800], alt = "White bread" }
 search_terms = ["sandwich bread"]
 jain = false
 
@@ -3297,6 +3342,7 @@ name = "Basil"
 class = "B"
 diet = "vegan"
 category = "fresh-herbs"
+image = { version = "a617df9758c3", sizes = [400, 800], alt = "Basil" }
 search_terms = ["sweet basil"]
 
 [[ingredient]]
@@ -3312,6 +3358,7 @@ name = "Chives"
 class = "B"
 diet = "vegan"
 category = "fresh-herbs"
+image = { version = "b15c78ddf062", sizes = [400, 800], alt = "Chives" }
 jain = false
 
 [[ingredient]]
@@ -3340,6 +3387,7 @@ name = "Dill"
 class = "B"
 diet = "vegan"
 category = "fresh-herbs"
+image = { version = "a5c9eb8079ca", sizes = [400, 800], alt = "Dill" }
 search_terms = ["dill leaves"]
 
 [[ingredient]]
@@ -3355,6 +3403,7 @@ name = "Lemongrass"
 class = "B"
 diet = "vegan"
 category = "fresh-herbs"
+image = { version = "8fbb111e69af", sizes = [400, 800], alt = "Lemongrass" }
 
 [[ingredient]]
 id = "makrut-lime-leaves"
@@ -3433,6 +3482,7 @@ name = "Thyme"
 class = "B"
 diet = "vegan"
 category = "fresh-herbs"
+image = { version = "8efc5bdd7697", sizes = [400, 800], alt = "Thyme" }
 search_terms = ["fresh thyme"]
 
 # Nuts, seeds & dried fruit
@@ -3460,6 +3510,7 @@ name = "Almonds"
 class = "B"
 diet = "vegan"
 category = "nuts-seeds-and-dried-fruit"
+image = { version = "08babaf2d69d", sizes = [400, 800], alt = "Almonds" }
 search_terms = ["badam"]
 allergens = ["tree-nuts"]
 
@@ -3604,6 +3655,7 @@ name = "Dried coconut"
 class = "B"
 diet = "vegan"
 category = "nuts-seeds-and-dried-fruit"
+image = { version = "6642d2746de2", sizes = [400, 800], alt = "Dried coconut" }
 search_terms = ["copra"]
 allergens = ["sulphites"]
 
@@ -3756,6 +3808,7 @@ name = "Pistachios"
 class = "B"
 diet = "vegan"
 category = "nuts-seeds-and-dried-fruit"
+image = { version = "5b3b83939f58", sizes = [400, 800], alt = "Pistachios" }
 allergens = ["tree-nuts"]
 
 [[ingredient]]
@@ -3786,6 +3839,7 @@ name = "Raisins"
 class = "B"
 diet = "vegan"
 category = "nuts-seeds-and-dried-fruit"
+image = { version = "7095f54f79b3", sizes = [400, 800], alt = "Raisins" }
 search_terms = ["golden raisins", "sultanas", "black raisins"]
 allergens = ["sulphites"]
 
@@ -3851,6 +3905,7 @@ name = "Allspice"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+image = { version = "2c36f5c7551c", sizes = [400, 800], alt = "Allspice" }
 
 [[ingredient]]
 id = "asafoetida"
@@ -3899,6 +3954,7 @@ name = "Black cardamom"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+image = { version = "9c9685c671fb", sizes = [400, 800], alt = "Black cardamom" }
 search_terms = ["badi elaichi", "kali elaichi"]
 
 [[ingredient]]
@@ -3925,6 +3981,7 @@ name = "Black salt"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+image = { version = "c06b2e39fd23", sizes = [400, 800], alt = "Black salt" }
 search_terms = ["kala namak"]
 
 [[ingredient]]
@@ -3948,6 +4005,7 @@ name = "Carom seeds"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+image = { version = "cfba578387bb", sizes = [400, 800], alt = "Carom seeds" }
 search_terms = ["ajwain", "ajowan", "omam"]
 
 [[ingredient]]
@@ -3980,6 +4038,7 @@ name = "Chilli flakes"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+image = { version = "00ee997a3f7c", sizes = [400, 800], alt = "Chilli flakes" }
 search_terms = ["red pepper flakes", "crushed red pepper"]
 
 [[ingredient]]
@@ -4071,6 +4130,7 @@ class = "S"
 kind = "pantry"
 diet = "vegan"
 category = "spices-and-seasonings"
+image = { version = "819c1ab1ef44", sizes = [400, 800], alt = "Curry powder" }
 allergens = ["mustard"]
 
 [[ingredient]]
@@ -4110,6 +4170,7 @@ name = "Dried fenugreek leaves"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+image = { version = "387545eff850", sizes = [400, 800], alt = "Dried fenugreek leaves" }
 search_terms = ["kasuri methi", "kasoori methi", "qasuri methi", "dried methi leaves"]
 
 [[ingredient]]
@@ -4208,6 +4269,7 @@ name = "Dried thyme"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+image = { version = "8094511f1adb", sizes = [400, 800], alt = "Dried thyme" }
 search_terms = ["thyme"]
 
 [[ingredient]]
@@ -4216,6 +4278,7 @@ name = "Dry ginger powder"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+image = { version = "00062b1fe9b2", sizes = [400, 800], alt = "Dry ginger powder" }
 search_terms = ["ground ginger"]
 
 [[ingredient]]
@@ -4224,6 +4287,7 @@ name = "Dry mango powder"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+image = { version = "3d09d68fc035", sizes = [400, 800], alt = "Dry mango powder" }
 search_terms = ["mango powder", "amchur", "amchur powder", "aamchur", "aamchur powder", "amchoor", "amchoor powder"]
 
 [[ingredient]]
@@ -4333,6 +4397,7 @@ name = "Ground cinnamon"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+image = { version = "2d99177efe05", sizes = [400, 800], alt = "Ground cinnamon" }
 search_terms = ["cinnamon powder"]
 
 [[ingredient]]
@@ -4463,6 +4528,7 @@ name = "Nigella seeds"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+image = { version = "9bf7527750a1", sizes = [400, 800], alt = "Nigella seeds" }
 search_terms = ["black onion seeds", "kalonji", "kalaunji"]
 
 [[ingredient]]
@@ -4471,6 +4537,7 @@ name = "Nutmeg"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+image = { version = "3c985725855e", sizes = [400, 800], alt = "Nutmeg" }
 search_terms = ["jaiphal"]
 
 [[ingredient]]
@@ -4533,6 +4600,7 @@ name = "Poppy seeds"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+image = { version = "f2c012263a5d", sizes = [400, 800], alt = "Poppy seeds" }
 search_terms = ["khus khus", "khaskhas"]
 
 [[ingredient]]
@@ -4625,6 +4693,7 @@ name = "Smoked paprika"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+image = { version = "2074ebdb83e8", sizes = [400, 800], alt = "Smoked paprika" }
 
 [[ingredient]]
 id = "star-anise"
@@ -4697,6 +4766,7 @@ name = "White pepper"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+image = { version = "de21f09b2fb8", sizes = [400, 800], alt = "White pepper" }
 
 [[ingredient]]
 id = "yellow-mustard-seeds"
@@ -4746,6 +4816,7 @@ name = "Coconut oil"
 class = "B"
 diet = "vegan"
 category = "oils-and-fats"
+image = { version = "c2c2ceba0a1e", sizes = [400, 800], alt = "Coconut oil" }
 
 [[ingredient]]
 id = "cooking-spray"
@@ -4767,6 +4838,7 @@ name = "Extra-virgin olive oil"
 class = "B"
 diet = "vegan"
 category = "oils-and-fats"
+image = { version = "4a0318d0c779", sizes = [400, 800], alt = "Extra-virgin olive oil" }
 search_terms = ["evoo"]
 
 [[ingredient]]
@@ -4827,6 +4899,7 @@ name = "Sesame oil"
 class = "B"
 diet = "vegan"
 category = "oils-and-fats"
+image = { version = "e83ca04883ec", sizes = [400, 800], alt = "Sesame oil" }
 search_terms = ["gingelly oil"]
 allergens = ["sesame"]
 
@@ -4844,6 +4917,7 @@ name = "Toasted sesame oil"
 class = "B"
 diet = "vegan"
 category = "oils-and-fats"
+image = { version = "d6ef2559ad8e", sizes = [400, 800], alt = "Toasted sesame oil" }
 allergens = ["sesame"]
 
 [[ingredient]]
@@ -4959,6 +5033,7 @@ name = "Dark soy sauce"
 class = "B"
 diet = "vegan"
 category = "sauces-and-condiments"
+image = { version = "c2ef7e3dbae5", sizes = [400, 800], alt = "Dark soy sauce" }
 allergens = ["gluten", "soy"]
 
 [[ingredient]]
@@ -4967,6 +5042,7 @@ name = "Dijon mustard"
 class = "B"
 diet = "vegan"
 category = "sauces-and-condiments"
+image = { version = "80ea8e9bfb80", sizes = [400, 800], alt = "Dijon mustard" }
 allergens = ["mustard", "sulphites"]
 
 [[ingredient]]
@@ -4993,6 +5069,7 @@ name = "Fish sauce"
 class = "B"
 diet = "non_veg"
 category = "sauces-and-condiments"
+image = { version = "1cb234c156a3", sizes = [400, 800], alt = "Fish sauce" }
 allergens = ["fish"]
 
 [[ingredient]]
@@ -5027,6 +5104,7 @@ name = "Green chutney"
 class = "B"
 diet = "vegan"
 category = "sauces-and-condiments"
+image = { version = "bb3d51b74e73", sizes = [400, 800], alt = "Green chutney" }
 search_terms = ["mint chutney", "coriander chutney"]
 jain = false
 
@@ -5087,6 +5165,7 @@ name = "Ketchup"
 class = "B"
 diet = "vegan"
 category = "sauces-and-condiments"
+image = { version = "3623e96c4382", sizes = [400, 800], alt = "Ketchup" }
 search_terms = ["tomato ketchup", "tomato sauce"]
 jain = false
 
@@ -5135,6 +5214,7 @@ name = "Mayonnaise"
 class = "B"
 diet = "egg"
 category = "sauces-and-condiments"
+image = { version = "d4454e02d7b8", sizes = [400, 800], alt = "Mayonnaise" }
 search_terms = ["mayo"]
 allergens = ["egg", "mustard"]
 
@@ -5152,6 +5232,7 @@ name = "Mirin"
 class = "B"
 diet = "vegan"
 category = "sauces-and-condiments"
+image = { version = "8015b39b25fa", sizes = [400, 800], alt = "Mirin" }
 jain = false
 
 [[ingredient]]
@@ -5178,6 +5259,7 @@ name = "Olives"
 class = "B"
 diet = "vegan"
 category = "sauces-and-condiments"
+image = { version = "fd509a6f81b0", sizes = [400, 800], alt = "Olives" }
 search_terms = ["black olives", "green olives"]
 
 [[ingredient]]
@@ -5186,6 +5268,7 @@ name = "Oyster sauce"
 class = "B"
 diet = "non_veg"
 category = "sauces-and-condiments"
+image = { version = "ed3411cefbe6", sizes = [400, 800], alt = "Oyster sauce" }
 allergens = ["gluten", "soy", "molluscs"]
 
 [[ingredient]]
@@ -5229,6 +5312,7 @@ name = "Red wine vinegar"
 class = "B"
 diet = "vegan"
 category = "sauces-and-condiments"
+image = { version = "29836cd29e36", sizes = [400, 800], alt = "Red wine vinegar" }
 allergens = ["sulphites"]
 
 [[ingredient]]
@@ -5278,6 +5362,7 @@ name = "Shaoxing wine"
 class = "B"
 diet = "vegan"
 category = "sauces-and-condiments"
+image = { version = "dc9fd27dc981", sizes = [400, 800], alt = "Shaoxing wine" }
 search_terms = ["chinese cooking wine"]
 allergens = ["gluten", "sulphites"]
 jain = false
@@ -5331,6 +5416,7 @@ name = "Tamarind chutney"
 class = "B"
 diet = "vegan"
 category = "sauces-and-condiments"
+image = { version = "5fd9fed82eb5", sizes = [400, 800], alt = "Tamarind chutney" }
 search_terms = ["sweet chutney"]
 
 [[ingredient]]
@@ -5365,6 +5451,7 @@ name = "Vegetable stock"
 class = "B"
 diet = "vegan"
 category = "sauces-and-condiments"
+image = { version = "6a16e7dcc4f1", sizes = [400, 800], alt = "Vegetable stock" }
 search_terms = ["vegetable broth", "vegetable stock cube", "vegetable bouillon"]
 allergens = ["celery"]
 jain = false
@@ -5375,6 +5462,7 @@ name = "White vinegar"
 class = "B"
 diet = "vegan"
 category = "sauces-and-condiments"
+image = { version = "730f69939a05", sizes = [400, 800], alt = "White vinegar" }
 search_terms = ["distilled vinegar", "synthetic vinegar"]
 
 [[ingredient]]
@@ -5399,6 +5487,7 @@ name = "Worcestershire sauce"
 class = "B"
 diet = "non_veg"
 category = "sauces-and-condiments"
+image = { version = "535ad0703918", sizes = [400, 800], alt = "Worcestershire sauce" }
 allergens = ["gluten", "fish", "sulphites"]
 
 [[ingredient]]
@@ -5426,6 +5515,7 @@ name = "Brown sugar"
 class = "B"
 diet = "vegan"
 category = "sweeteners"
+image = { version = "fa675230121d", sizes = [400, 800], alt = "Brown sugar" }
 search_terms = ["light brown sugar", "dark brown sugar"]
 
 [[ingredient]]
@@ -5507,6 +5597,7 @@ name = "Honey"
 class = "B"
 diet = "vegetarian"
 category = "sweeteners"
+image = { version = "021dbff0ab2d", sizes = [400, 800], alt = "Honey" }
 jain = false
 
 [[ingredient]]
@@ -5515,6 +5606,7 @@ name = "Icing sugar"
 class = "B"
 diet = "vegan"
 category = "sweeteners"
+image = { version = "79a0e247bef1", sizes = [400, 800], alt = "Icing sugar" }
 search_terms = ["powdered sugar", "confectioners sugar"]
 
 [[ingredient]]
@@ -5606,6 +5698,7 @@ name = "Palm sugar"
 class = "B"
 diet = "vegan"
 category = "sweeteners"
+image = { version = "e5172ddac195", sizes = [400, 800], alt = "Palm sugar" }
 
 [[ingredient]]
 id = "rice-syrup"
@@ -5664,6 +5757,7 @@ name = "Active dry yeast"
 class = "B"
 diet = "vegan"
 category = "flours-and-baking"
+image = { version = "cb3308fce134", sizes = [400, 800], alt = "Active dry yeast" }
 search_terms = ["dry yeast", "instant yeast"]
 jain = false
 
@@ -6348,5 +6442,6 @@ name = "White wine"
 class = "B"
 diet = "vegetarian"
 category = "drinks-and-water"
+image = { version = "d1a28945b9b2", sizes = [400, 800], alt = "White wine" }
 allergens = ["sulphites"]
 jain = false
