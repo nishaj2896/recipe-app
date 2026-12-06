@@ -7,6 +7,7 @@ with (ADR-0012 rule 15).
 
 import re
 from pathlib import Path
+from typing import Any
 
 from recipe_app.domain.food_rules import (
     GLUTEN_FREE_OATS_STAND_IN_FOR,
@@ -71,7 +72,7 @@ def test_web_oat_lists_match_the_api() -> None:
     assert _web_list("GLUTEN_FREE_OATS_STAND_IN_FOR") == GLUTEN_FREE_OATS_STAND_IN_FOR
 
 
-def _catalog() -> dict[str, dict]:
+def _catalog() -> dict[str, dict[str, Any]]:
     import tomllib
 
     catalog = tomllib.loads(
