@@ -3,7 +3,7 @@
 - Status: Proposed
 - Date: 2026-12-05
 - Deciders: product owner
-- Related: ADR-0005 (the database is rebuilt from `data/*.toml`), ADR-0021 (photos on Cloudflare R2, names never reused), ADR-0024 rule 12 (the database is not backed up separately), stovekin-mobile ADR-0008 (recorded voice in `stovekin-audio`)
+- Related: stovekin-mobile ADR-0010 (signed app updates in `stovekin-updates`), ADR-0005 (the database is rebuilt from `data/*.toml`), ADR-0021 (photos on Cloudflare R2, names never reused), ADR-0024 rule 12 (the database is not backed up separately), stovekin-mobile ADR-0008 (recorded voice in `stovekin-audio`)
 
 ## Context
 
@@ -13,7 +13,7 @@ Recipes and code are in Git, with full history in every clone. The database is d
 
 Three protections are already in place outside this repository:
 
-- R2 bucket lock rules (`keep-all`, no prefix, indefinite retention) on all three buckets, so no key or dashboard click can delete or replace an object. Anyone who can edit bucket settings in the Cloudflare account can still remove a rule, so the locks guard against mistakes and leaked object keys, not against losing the account.
+- R2 bucket lock rules (`keep-all`, no prefix, indefinite retention) on the three media buckets (and on the immutable prefixes of `stovekin-updates`, rule 10), so no key or dashboard click can delete or replace an object. Anyone who can edit bucket settings in the Cloudflare account can still remove a rule, so the locks guard against mistakes and leaked object keys, not against losing the account.
 - Two-step sign-in and saved recovery codes on the Cloudflare, GitHub and email accounts.
 - A copy on the owner's computer, refreshed by hand (not in this repository).
 
@@ -39,7 +39,7 @@ Sources (5 Dec 2026): [R2 bucket locks](https://developers.cloudflare.com/r2/buc
 
 **5. Each key does one thing, and only `main` sees them.** Both keys are secrets of the GitHub environment `backup`, whose deployment-branch rule allows `main` only, so pull requests, forks and other branches never receive them:
 
-- `R2_BACKUP_ACCESS_KEY_ID` / `R2_BACKUP_SECRET_ACCESS_KEY`: an R2 token with Object Read only on the three buckets, expiring after 12 months. The variable `R2_ACCOUNT_ID` names the account (not secret).
+- `R2_BACKUP_ACCESS_KEY_ID` / `R2_BACKUP_SECRET_ACCESS_KEY`: an R2 token with Object Read only on the four buckets (rule 10), expiring after 12 months. The variable `R2_ACCOUNT_ID` names the account (not secret).
 - `B2_KEY_ID` / `B2_APPLICATION_KEY`: a B2 application key restricted to `stovekin-backup`, made in the web console as Read and Write, expiring after 12 months. That preset includes `deleteFiles`, which the job does not need. It is kept because it adds no reachable harm here: compliance-mode retention means no version of a copied file can be deleted by anyone until its retention ends. What the key can do is hide files (`b2_hide_file`), but that comes with `writeFiles`, which the job does need, so a narrower key made with the B2 CLI would not remove it, and making one needs the account's master key on a computer. A hidden file keeps its locked versions: the next nightly run sees it missing and copies it again, and a restore can read the bucket as it was at any moment with rclone's `--b2-version-at`. The key reaches no other bucket.
 
 Keys are given only to the steps that run rclone, as step-level environment variables; no step that installs packages, runs `actions/checkout` or `setup-uv`, or runs application code receives one. rclone comes from the Ubuntu archive, verified by apt.
@@ -53,6 +53,8 @@ If GitHub were compromised, an attacker could read the photos and clips (public 
 **8. A silent stop is caught.** GitHub disables scheduled workflows in a public repository after 60 days without a commit, and sends no email when it does. The quarterly drill (rule 9) fails if the last successful Backup run is more than two days old. A scheduled drill would be disabled by the same rule, so the drill result is also part of the owner's quarterly five-minute review, which opens the Backup run history directly; re-enabling is one click on the workflow page. While the repository gets commits most weeks, this does not trigger.
 
 **9. Restores are rehearsed every quarter.** `.github/workflows/restore-drill.yml` runs on the first day of January, April, July and October, and on demand. It checks the last successful Backup run is under two days old (rule 8); picks a random sample of 50 files from B2 (30 voice clips, 15 photos, 5 originals) and fails if it finds fewer; checks each is byte-for-byte identical to the live file in R2; restores the sample, with the same headers the restore procedure sets, into a scratch bucket, `stovekin-restore-drill`, compares it again, and fails if any restored object lacks the `Cache-Control` or `Content-Type` the site serves it with; and clones the newest recipe-app bundle and loads its recipe book. The scratch bucket has no lock and is emptied at the end. Its token, `DRILL_R2_ACCESS_KEY_ID` / `DRILL_R2_SECRET_ACCESS_KEY` in the `backup` environment, has Object Read & Write on that one bucket only, so the drill can never write to a live bucket. It reads B2 with its own Read Only key, `B2_DRILL_KEY_ID` / `B2_DRILL_APPLICATION_KEY`, so it never holds a key that can write the backup. The bundle is downloaded in one step and loaded in another that holds no key, using the bundle's own code and lock file. A full rehearsal, restoring everything and serving it from a test hostname, stays a yearly manual exercise.
+
+**10. App updates are backed up too (added 6 Dec 2026).** The bucket `stovekin-updates` (stovekin-mobile ADR-0010) is copied to `updates/` in the same run. Its signed artifacts, assets and `log/` entries are never rewritten, so they are copied with `--immutable` like the media. `control/` and `builds/` are rewritten on every publish, rollout and rollback, so they are copied without `--immutable`; B2 keeps each version, and `log/` holds every control file ever written. The R2 lock on this bucket covers only the `assets/`, `artifacts/` and `log/` prefixes, because a lock on the whole bucket would refuse the control-file rewrites that a rollback needs. Losing this bucket would not harm installed apps, which keep the update they run, but restoring it means rollbacks keep working without a new store release. `R2_BACKUP_ACCESS_KEY_ID` gains Object Read on this bucket; nothing else about the keys changes.
 
 ## Consequences
 
