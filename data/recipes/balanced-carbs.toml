@@ -1,0 +1,2512 @@
+# Balanced-carbs dishes: every one is shown by the "Lighter on carbs" food rule
+# (under 30 g of carbohydrate a serving) and is at least a source of protein
+# (ADR-0020). They are built on vegetables, pulses, paneer, tofu, eggs, meat or
+# fish, with starch only in small, measured amounts, little added sugar, and
+# mains of at least 250 kcal a serving counting the cooking oil (data/recipes,
+# ADR-0008 rules 2 and 3).
+#
+# Recipe ids are published: never change or reuse one. Prep and cook time count
+# hands-on work only; waiting such as soaking, fermenting, marinating, resting,
+# chilling or freezing is left out (ADR-0003 rule 10). Steps never state an
+# amount; the screen scales the ingredient amounts and the steps don't.
+
+
+
+[[recipe]]
+id = "01a245af-e37e-7c9a-bc1a-0e3725580654"
+name = "Methi Paneer Scramble"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["savoury", "spicy"]
+also_known_as = ["methi paneer bhurji scramble"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Kachumber Salad, Cucumber Raita, Mint Chutney
+ingredients = [
+  { id = "paneer", amount = 250, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "fenugreek-leaves", amount = 80, unit = "g" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Crumble the paneer into small pieces and set it aside.",
+  "Finely chop the onion, tomato, green chillies and coriander leaves, and roughly chop the fenugreek leaves.",
+  "Heat the oil in a pan over medium heat, add the onion and cook for 4 minutes, until soft and pale gold.",
+  "Stir in the ginger-garlic paste and green chillies and cook for 1 minute, until the raw smell goes.",
+  "Add the tomato, turmeric, red chilli powder and a little of the salt and cook for 4 minutes, until the tomato breaks down and the oil glistens.",
+  "Add the fenugreek leaves and cook for 3 minutes, until wilted and dry.",
+  "Fold in the crumbled paneer and garam masala and cook for 3 minutes, until hot and evenly coated.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7cb0-9145-c9dfe02e67a8"
+name = "Tawa Tofu Masala"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["spicy", "savoury"]
+also_known_as = ["tawa tofu bhuna"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a18b54-81e2-7b3b-9004-93f5c851d16f", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Kachumber Salad, Coriander Chutney, Cucumber Raita
+ingredients = [
+  { id = "tofu", amount = 300, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
+  "Cut the onion and bell pepper into 2 cm squares, and finely chop the tomato and coriander leaves.",
+  "Heat the oil on a tawa or wide pan over medium-high heat, add the tofu and fry for 6 minutes, turning, until golden on most sides, then lift it out.",
+  "Add the onion and bell pepper to the pan and stir-fry for 3 minutes, until just softened but still crunchy.",
+  "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the tomato, turmeric, red chilli powder, coriander powder and a little of the salt and cook for 4 minutes, until pulpy.",
+  "Return the tofu with the garam masala and toss for 2 minutes, until hot and coated.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-71b1-8528-8835229ab68e"
+name = "Lasooni Palak Tofu"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["savoury", "creamy"]
+also_known_as = ["lehsuni palak tofu"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
+ingredients = [
+  { id = "tofu", amount = 300, unit = "g" },
+  { id = "spinach", amount = 300, unit = "g" },
+  { id = "water", to_taste = true },
+  { id = "garlic", amount = 6, unit = "clove" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
+  "Blanch the spinach in plenty of boiling water for 1 minute, drain, refresh under cold water and blend to a coarse puree.",
+  "Finely chop the garlic, onion and green chillies.",
+  "Heat the oil in a pan over medium heat, add the cumin seeds and let them crackle for 20 seconds.",
+  "Add the garlic and cook for 1 minute, until pale gold.",
+  "Add the onion and green chillies and cook for 3 minutes, until soft.",
+  "Stir in the turmeric and cook for 30 seconds, until fragrant.",
+  "Add the spinach puree and a little of the salt and simmer for 4 minutes, until thickened, loosening with a splash of water if needed.",
+  "Fold in the tofu and garam masala and cook for 3 minutes, until hot through.",
+  "Taste and adjust the salt and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-79c5-9676-7c9c35182598"
+name = "Gobi Tofu Keema"
+serves = 2
+prep_minutes = 15
+cook_minutes = 18
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["spicy", "savoury"]
+also_known_as = ["gobi tofu keema masala"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Kachumber Salad, Cucumber Raita, Mint Chutney
+ingredients = [
+  { id = "cauliflower", amount = 300, unit = "g" },
+  { id = "tofu", amount = 150, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "peas", amount = 60, unit = "g" },
+  { id = "salt", to_taste = true },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Grate the cauliflower on the coarse side of a grater so it looks like mince.",
+  "Crumble the tofu, and finely chop the onion, tomato and coriander leaves.",
+  "Heat the oil in a pan over medium heat, add the onion and cook for 4 minutes, until soft.",
+  "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the tomato, turmeric, red chilli powder and coriander powder and cook for 3 minutes, until pulpy.",
+  "Add the grated cauliflower, peas and a little of the salt and cook for 6 minutes, stirring, until the cauliflower is tender but not mushy.",
+  "Fold in the crumbled tofu and garam masala and cook for 3 minutes, until dry and hot.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-707a-93ed-4cf2d566db72"
+name = "Tofu Chettinad"
+serves = 2
+prep_minutes = 15
+cook_minutes = 18
+cuisine = "south-indian"
+courses = ["mains"]
+moods = ["spicy", "smoky"]
+also_known_as = ["chettinad tofu fry"]
+pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Coconut Chutney, Kachumber Salad, Cucumber Raita
+ingredients = [
+  { id = "tofu", amount = 300, unit = "g" },
+  { id = "coriander-seeds", amount = 1, unit = "tbsp" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "fennel-seeds", amount = 1, unit = "tsp" },
+  { id = "dried-red-chillies", amount = 2, unit = "piece" },
+  { id = "coconut", amount = 3, unit = "tbsp" },
+  { id = "water", to_taste = true },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
+  "Dry-roast the coriander seeds, black pepper, fennel seeds, dried red chillies and coconut in a pan for 2 minutes, until fragrant.",
+  "Grind the roasted spices to a coarse paste with a little water.",
+  "Finely chop the onion, tomato and coriander leaves.",
+  "Heat the oil in the pan over medium heat, add the curry leaves and onion and cook for 4 minutes, until soft.",
+  "Stir in the ginger-garlic paste and turmeric and cook for 1 minute, until the raw smell goes.",
+  "Add the tomato and cook for 3 minutes, until pulpy.",
+  "Add the ground chettinad paste and a little of the salt and cook for 2 minutes, until the raw smell goes.",
+  "Fold in the tofu and cook for 4 minutes, until hot and coated.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7339-aaf0-8c9136ab1553"
+name = "Mushroom Pepper Fry"
+serves = 2
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "south-indian"
+courses = ["sides"]
+moods = ["spicy", "smoky"]
+also_known_as = ["pepper mushroom fry"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Kachumber Salad, Cucumber Raita, Coconut Chutney
+ingredients = [
+  { id = "mushroom", amount = 400, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "black-pepper", amount = 1.5, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "coconut", amount = 2, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Wipe and quarter the mushrooms, finely slice the onion and chop the coriander leaves.",
+  "Coarsely crush the black pepper.",
+  "Heat the oil in a wide pan over high heat, add the curry leaves and onion and cook for 3 minutes, until soft.",
+  "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the mushrooms and cook for 6 minutes, until they release their liquid and it cooks off.",
+  "Add the turmeric, coriander powder, crushed black pepper, grated coconut and a little of the salt and toss for 3 minutes, until dry and glossy.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7880-a82a-dbb278418a3f"
+name = "Tofu Tikka Masala"
+serves = 2
+prep_minutes = 15
+cook_minutes = 20
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["creamy", "spicy"]
+also_known_as = ["tofu makhani masala"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
+ingredients = [
+  { id = "tofu", amount = 300, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "cashews", amount = 20, unit = "g" },
+  { id = "water", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "kashmiri-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "dried-fenugreek-leaves", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
+  "Finely chop the onion, tomato and coriander leaves, and soak the cashews in plenty of warm water for 10 minutes, then drain.",
+  "Heat the oil in a pan over medium-high heat, add the tofu and fry for 6 minutes, turning, until golden, then lift it out.",
+  "Add the onion to the pan and cook for 4 minutes, until soft.",
+  "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the tomato, kashmiri chilli powder, turmeric and coriander powder and cook for 5 minutes, until pulpy.",
+  "Blend the masala with the cashews to a smooth sauce and return it to the pan.",
+  "Simmer the sauce with a little of the salt for 2 minutes, loosening with a splash of water, until it coats the back of a spoon.",
+  "Fold in the tofu, garam masala and dried fenugreek leaves, rubbed between your palms, and cook for 3 minutes, until the tofu is hot through.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-726f-bbd7-7dc71fd9abe9"
+name = "Achari Soya Chunks"
+serves = 2
+prep_minutes = 15
+cook_minutes = 18
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["tangy", "spicy"]
+also_known_as = ["achari soya masala"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
+ingredients = [
+  { id = "soya-chunks", amount = 80, unit = "g" },
+  { id = "water", to_taste = true },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 1, unit = "tsp" },
+  { id = "fennel-seeds", amount = 1, unit = "tsp" },
+  { id = "nigella-seeds", amount = 0.5, unit = "tsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Soak the soya chunks in plenty of hot water for 10 minutes.",
+  "Squeeze the soya chunks dry and halve the larger ones.",
+  "Finely chop the onion, tomato and coriander leaves.",
+  "Heat the oil in a pan over medium heat, add the mustard seeds, fennel seeds and nigella seeds and let them crackle for 30 seconds.",
+  "Add the onion and cook for 4 minutes, until soft.",
+  "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the tomato, turmeric, red chilli powder and a little of the salt and cook for 4 minutes, until pulpy.",
+  "Fold in the soya chunks and a splash of water and simmer for 5 minutes, until the chunks soak up the masala.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7e83-b0b7-9b7fbb90e4fe"
+name = "Baingan Methi Masala"
+serves = 2
+prep_minutes = 15
+cook_minutes = 18
+cuisine = "west-indian"
+courses = ["sides"]
+moods = ["savoury", "spicy"]
+also_known_as = ["baingan methi sabzi"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
+ingredients = [
+  { id = "brinjal", amount = 300, unit = "g" },
+  { id = "water", to_taste = true },
+  { id = "fenugreek-leaves", amount = 60, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "peanuts", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Cut the brinjal into 2 cm cubes and soak them in plenty of salted water for 5 minutes, then drain.",
+  "Roughly chop the fenugreek leaves, finely chop the onion, tomato and coriander leaves, and coarsely crush the peanuts.",
+  "Heat the oil in a pan over medium heat, add the onion and cook for 4 minutes, until soft.",
+  "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the tomato, turmeric, red chilli powder and coriander powder and cook for 3 minutes, until pulpy.",
+  "Add the brinjal and crushed peanuts and cook for 6 minutes, stirring, until the brinjal is soft.",
+  "Add the fenugreek leaves and a little of the salt and cook for 3 minutes, until wilted.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-754e-8532-ae92c3a6724e"
+name = "Paneer Methi Malai"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["creamy", "savoury"]
+also_known_as = ["methi malai paneer"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
+ingredients = [
+  { id = "paneer", amount = 250, unit = "g" },
+  { id = "fenugreek-leaves", amount = 60, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "cashews", amount = 20, unit = "g" },
+  { id = "water", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Cut the paneer into 2 cm cubes, roughly chop the fenugreek leaves, and finely chop the onion and green chillies.",
+  "Soak the cashews in plenty of warm water for 10 minutes.",
+  "Drain the cashews and blend them to a smooth paste with a little water.",
+  "Heat the oil in a pan over medium heat, add the cumin seeds and let them crackle for 20 seconds.",
+  "Add the onion and green chillies and cook for 4 minutes, until soft.",
+  "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the fenugreek leaves and cook for 3 minutes, until wilted.",
+  "Add the cashew paste and a little of the salt and simmer for 3 minutes, loosening with a splash of water, until creamy.",
+  "Fold in the paneer and garam masala and cook for 3 minutes, until hot through.",
+  "Taste and adjust the salt and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7bed-98e1-6bcc151a079e"
+name = "Tofu Kolhapuri"
+serves = 2
+prep_minutes = 15
+cook_minutes = 18
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["spicy", "smoky"]
+also_known_as = ["kolhapuri tofu masala"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
+ingredients = [
+  { id = "tofu", amount = 300, unit = "g" },
+  { id = "coriander-seeds", amount = 1, unit = "tbsp" },
+  { id = "dried-red-chillies", amount = 3, unit = "piece" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "poppy-seeds", amount = 1, unit = "tsp" },
+  { id = "coconut", amount = 3, unit = "tbsp" },
+  { id = "water", to_taste = true },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
+  "Dry-roast the coriander seeds, dried red chillies, black pepper, poppy seeds and coconut for 2 minutes, until fragrant.",
+  "Grind the roasted spices to a paste with a little water.",
+  "Finely chop the onion, tomato and coriander leaves.",
+  "Heat the oil in a pan over medium heat, add the onion and cook for 4 minutes, until soft.",
+  "Stir in the ginger-garlic paste and turmeric and cook for 1 minute, until the raw smell goes.",
+  "Add the tomato and cook for 3 minutes, until pulpy.",
+  "Add the ground paste and a little of the salt and cook for 2 minutes, until the raw smell goes.",
+  "Fold in the tofu with a splash of water and simmer for 4 minutes, until coated and hot.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-70a8-912b-227720a12014"
+name = "Masala Stuffed Capsicum"
+serves = 2
+prep_minutes = 15
+cook_minutes = 18
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["savoury", "spicy"]
+also_known_as = ["bharwa shimla mirch"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Kachumber Salad, Cucumber Raita, Mint Chutney
+ingredients = [
+  { id = "bell-pepper", amount = 4, unit = "small" },
+  { id = "paneer", amount = 150, unit = "g" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "chaat-masala", amount = 0.5, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Slice the tops off the bell peppers and scoop out the seeds to make cups.",
+  "Grate the paneer, and finely chop the onion and coriander leaves.",
+  "Heat half the oil in a pan over medium heat, add the onion and cook for 3 minutes, until soft.",
+  "Stir in the ginger-garlic paste, turmeric and red chilli powder and cook for 1 minute, until the raw smell goes.",
+  "Add the grated paneer, chaat masala, garam masala and a little of the salt and cook for 2 minutes, until hot and well mixed.",
+  "Fold in the coriander leaves and take off the heat.",
+  "Pack the filling into the bell pepper cups.",
+  "Heat the rest of the oil in a lidded pan over low heat, set in the stuffed peppers, cover and cook for 10 minutes, turning now and then, until the peppers are soft and lightly charred.",
+  "Taste the filling and adjust the salt and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-78cb-8ca5-81affc57f30a"
+name = "Rajma Galouti Tikki"
+serves = 2
+prep_minutes = 15
+cook_minutes = 40
+plan_ahead = { wait_minutes = 480, note = "soak the kidney beans overnight" }
+cuisine = "north-indian"
+courses = ["snacks-starters"]
+moods = ["savoury", "spicy"]
+also_known_as = ["rajma kebab tikki"]
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a18b54-81e2-7b3b-9004-93f5c851d16f", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Mint Chutney, Coriander Chutney, Kachumber Salad
+ingredients = [
+  { id = "kidney-beans", amount = 55, unit = "g" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "paneer", amount = 100, unit = "g" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "chaat-masala", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
+  { id = "water", to_taste = true },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Soak the kidney beans overnight in plenty of water.",
+  "Drain the kidney beans, put them in a pressure cooker with plenty of water and cook for 6 to 8 whistles, until completely soft and creamy inside.",
+  "Let the pressure drop on its own, then drain the kidney beans well.",
+  "Grate the paneer, and finely chop the onion, green chillies and coriander leaves.",
+  "Mash the kidney beans with the grated paneer to a smooth, soft mix.",
+  "Mix in the onion, green chillies, ginger-garlic paste, garam masala, chaat masala, red chilli powder, coriander leaves and a little of the salt.",
+  "Shape the mix into flat tikkis about 6 cm across.",
+  "Heat the oil in a non-stick pan over medium heat and shallow-fry the tikkis for 3 minutes on each side, until golden and crisp.",
+  "Taste one tikki for salt, adjust the mix if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7ff4-9b49-fd9f1538fbca"
+name = "Dahi Baingan Masala"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "south-indian"
+courses = ["sides"]
+moods = ["tangy", "savoury"]
+also_known_as = ["dahi baingan sabzi"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
+ingredients = [
+  { id = "brinjal", amount = 250, unit = "g" },
+  { id = "water", to_taste = true },
+  { id = "curd", amount = 100, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "peanuts", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "mustard-seeds", amount = 1, unit = "tsp" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Cut the brinjal into 2 cm cubes and soak them in plenty of salted water for 5 minutes, then drain.",
+  "Whisk the curd until smooth, and finely chop the onion and coriander leaves, and coarsely crush the peanuts.",
+  "Heat the oil in a pan over medium heat, add the mustard seeds and curry leaves and let them crackle for 30 seconds.",
+  "Add the onion and cook for 3 minutes, until soft.",
+  "Add the brinjal, turmeric, red chilli powder and crushed peanuts and cook for 8 minutes, until the brinjal is soft.",
+  "Lower the heat, stir in the whisked curd and a little of the salt and warm through for 2 minutes without boiling.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve warm.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-74b6-b341-f9fefb0225a8"
+name = "Paneer Bharwa Tinda"
+serves = 2
+prep_minutes = 15
+cook_minutes = 20
+cuisine = "west-indian"
+courses = ["sides"]
+moods = ["savoury", "spicy"]
+also_known_as = ["stuffed tinda masala"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Kachumber Salad, Cucumber Raita, Mint Chutney
+ingredients = [
+  { id = "tinda", amount = 350, unit = "g" },
+  { id = "paneer", amount = 100, unit = "g" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "chaat-masala", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "Peel the tinda and scoop out the centres to make cups.",
+  "Grate the paneer, and finely chop the onion and coriander leaves.",
+  "Mix the grated paneer with the onion, coriander powder, chaat masala, half the red chilli powder and a little of the salt.",
+  "Pack the filling into the tinda cups.",
+  "Heat the oil in a lidded pan over medium heat, add the ginger-garlic paste, turmeric and the rest of the red chilli powder and cook for 1 minute, until the raw smell goes.",
+  "Set in the stuffed tinda, add a splash of water, cover and cook for 15 minutes, turning gently, until the tinda are tender.",
+  "Taste the sauce and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-739d-9433-ef269d5ab46a"
+name = "Sprouted Moong Sabzi"
+serves = 2
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "west-indian"
+courses = ["sides"]
+moods = ["savoury", "spicy"]
+also_known_as = ["moong usal"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
+ingredients = [
+  { id = "peanuts", amount = 2, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "mustard-seeds", amount = 1, unit = "tsp" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "sprouted-mung-beans", amount = 250, unit = "g" },
+  { id = "coconut", amount = 2, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "water", to_taste = true },
+]
+steps = [
+  "Coarsely crush the peanuts, and finely chop the onion and coriander leaves.",
+  "Heat the oil in a pan over medium heat, add the mustard seeds and curry leaves and let them crackle for 30 seconds.",
+  "Add the onion and cook for 3 minutes, until soft.",
+  "Stir in the turmeric and red chilli powder and cook for 30 seconds, until fragrant.",
+  "Add the sprouted mung beans, crushed peanuts, grated coconut and a little of the salt with a splash of water, cover and cook for 8 minutes, until the sprouts are just tender.",
+  "Uncover and cook for 2 minutes, until dry.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7ece-9dff-d0fff7180698"
+name = "Paneer Bhuna Masala"
+serves = 2
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["savoury", "spicy"]
+also_known_as = ["bhuna paneer masala"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Kachumber Salad, Cucumber Raita, Mint Chutney
+ingredients = [
+  { id = "paneer", amount = 250, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Cut the paneer into 2 cm cubes, and finely chop the onion, tomato and coriander leaves.",
+  "Heat the oil in a pan over medium heat, add the cumin seeds and let them crackle for 20 seconds.",
+  "Add the onion and cook for 4 minutes, until golden.",
+  "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the tomato, turmeric, red chilli powder and coriander powder and cook for 4 minutes, until the oil separates.",
+  "Add the paneer and a little of the salt and cook for 4 minutes, stirring gently, until coated and hot.",
+  "Stir in the garam masala and cook for 1 minute, until fragrant.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7710-aee3-9a40e0a19eb3"
+name = "Soya Sukka Masala"
+serves = 2
+prep_minutes = 15
+cook_minutes = 18
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["spicy", "smoky"]
+also_known_as = ["soya chunk sukka"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Kachumber Salad, Coconut Chutney, Cucumber Raita
+ingredients = [
+  { id = "soya-chunks", amount = 80, unit = "g" },
+  { id = "water", to_taste = true },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 1, unit = "tsp" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "coconut", amount = 2, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Soak the soya chunks in plenty of hot water for 10 minutes.",
+  "Squeeze the soya chunks dry and halve the larger ones.",
+  "Finely chop the onion and coriander leaves.",
+  "Heat the oil in a pan over medium heat, add the mustard seeds and curry leaves and let them crackle for 30 seconds.",
+  "Add the onion and cook for 4 minutes, until golden.",
+  "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the turmeric, red chilli powder, coriander powder, grated coconut and a little of the salt and cook for 1 minute, until fragrant.",
+  "Add the soya chunks and toss for 5 minutes, until dry and well coated.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-777a-96d7-23c058daeaac"
+name = "Masala Guvar Fry"
+serves = 2
+prep_minutes = 10
+cook_minutes = 18
+cuisine = "west-indian"
+courses = ["sides"]
+moods = ["savoury", "spicy"]
+also_known_as = ["guvar sabzi fry"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Kachumber Salad, Cucumber Raita, Coconut Chutney
+ingredients = [
+  { id = "cluster-beans", amount = 300, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "peanuts", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "mustard-seeds", amount = 1, unit = "tsp" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "coconut", amount = 1, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Trim the cluster beans and cut them into 2 cm pieces, and finely slice the onion.",
+  "Coarsely crush the peanuts.",
+  "Heat the oil in a wide pan over medium heat, add the mustard seeds and curry leaves and let them crackle for 30 seconds.",
+  "Add the onion and cook for 2 minutes, until it starts to soften.",
+  "Add the cluster beans and cook for 10 minutes, stirring now and then, until tender.",
+  "Add the turmeric, red chilli powder, coriander powder, crushed peanuts, grated coconut and a little of the salt and toss for 3 minutes, until dry.",
+  "Taste and adjust the salt and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7a10-b6ee-ec89c78dcb68"
+name = "Pumpkin Chickpea Masala"
+serves = 2
+prep_minutes = 15
+cook_minutes = 40
+plan_ahead = { wait_minutes = 480, note = "soak the chickpeas overnight" }
+cuisine = "north-indian"
+courses = ["sides"]
+moods = ["savoury", "spicy"]
+also_known_as = ["kaddu chana sabzi masala"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
+ingredients = [
+  { id = "chickpeas", amount = 30, unit = "g" },
+  { id = "pumpkin", amount = 200, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "peanuts", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "water", to_taste = true },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Soak the chickpeas overnight in plenty of water.",
+  "Drain the chickpeas, put them in a pressure cooker with plenty of water and cook for 5 to 6 whistles, until a chickpea mashes easily between your fingers.",
+  "Let the pressure drop on its own, then drain the chickpeas.",
+  "Cut the pumpkin into 2 cm cubes, finely chop the onion and coriander leaves, and coarsely crush the peanuts.",
+  "Heat the oil in a pan over medium heat, add the onion and cook for 3 minutes, until soft.",
+  "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the turmeric, red chilli powder, pumpkin and crushed peanuts with a splash of water, cover and cook for 8 minutes, until the pumpkin is tender.",
+  "Add the chickpeas, garam masala and a little of the salt and cook for 3 minutes, until dry.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-771f-8b4c-e976b4d0ad46"
+name = "Dahi Tofu Shimla Mirch"
+serves = 2
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "north-indian"
+courses = ["sides"]
+moods = ["tangy", "savoury"]
+also_known_as = ["dahi tofu capsicum"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Kachumber Salad, Cucumber Raita, Mint Chutney
+ingredients = [
+  { id = "tofu", amount = 250, unit = "g" },
+  { id = "curd", amount = 80, unit = "g" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
+  "Whisk the curd until smooth, cut the bell pepper into 2 cm squares, and finely chop the onion and coriander leaves.",
+  "Heat the oil in a pan over medium heat, add the cumin seeds and let them crackle for 20 seconds.",
+  "Add the onion and cook for 3 minutes, until soft.",
+  "Add the bell pepper and cook for 3 minutes, until just softened.",
+  "Stir in the turmeric, red chilli powder and coriander powder and cook for 30 seconds, until fragrant.",
+  "Add the tofu and cook for 3 minutes, until hot through.",
+  "Lower the heat, stir in the whisked curd and a little of the salt and warm through for 2 minutes without boiling.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve warm.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7df7-a6ab-1041fc560a28"
+name = "Peshawari Paneer Seekh"
+serves = 2
+prep_minutes = 15
+cook_minutes = 12
+cuisine = "north-indian"
+courses = ["snacks-starters"]
+moods = ["smoky", "savoury"]
+also_known_as = ["paneer seekh kebab"]
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a18b54-81e2-7b3b-9004-93f5c851d16f", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Mint Chutney, Coriander Chutney, Kachumber Salad
+ingredients = [
+  { id = "gram-flour", amount = 1, unit = "tbsp" },
+  { id = "paneer", amount = 200, unit = "g" },
+  { id = "cashews", amount = 20, unit = "g" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "chaat-masala", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Toast the gram flour in a dry pan for 2 minutes, until it smells nutty, then set aside.",
+  "Grate the paneer, finely chop the cashews, onion, green chillies and coriander leaves.",
+  "Mix the paneer with the toasted gram flour, cashews, onion, green chillies, ginger-garlic paste, garam masala, chaat masala, red chilli powder, coriander leaves and a little of the salt to a firm mix.",
+  "Shape the mix around skewers or into logs and chill for 10 minutes to firm up.",
+  "Heat the oil in a non-stick pan over medium heat and cook the seekhs for 8 minutes, turning, until golden and lightly charred all over.",
+  "Taste one for salt, adjust the mix if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7467-a0f4-f175ebbe7686"
+name = "Cauliflower Rice Upma"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "south-indian"
+courses = ["breakfast"]
+moods = ["savoury", "comforting"]
+also_known_as = ["gobi upma"]
+pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Coconut Chutney, Cucumber Raita, Kachumber Salad
+ingredients = [
+  { id = "cauliflower", amount = 300, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "peanuts", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 1, unit = "tsp" },
+  { id = "chana-dal", amount = 1, unit = "tbsp" },
+  { id = "urad-dal", amount = 1, unit = "tsp" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "coconut", amount = 1, unit = "tbsp" },
+  { id = "lemon", amount = 15, unit = "g" },
+]
+steps = [
+  "Pulse the cauliflower in a food processor until it looks like fine grains.",
+  "Finely chop the onion, green chillies, ginger and coriander leaves, and coarsely crush the peanuts.",
+  "Heat the oil in a pan over medium heat, add the mustard seeds, chana dal and urad dal and fry for 1 minute, until the dals turn golden.",
+  "Add the curry leaves, onion, green chillies and ginger and cook for 3 minutes, until soft.",
+  "Stir in the turmeric and cook for 30 seconds, until fragrant.",
+  "Add the cauliflower, crushed peanuts and a little of the salt and cook for 6 minutes, stirring, until just tender.",
+  "Stir in the grated coconut, take off the heat and squeeze over the lemon.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7ed0-bbcd-a52c2cc77ffc"
+name = "Dahi Anda Masala"
+serves = 2
+prep_minutes = 12
+cook_minutes = 15
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["tangy", "savoury"]
+also_known_as = ["dahi egg curry"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Kachumber Salad, Cucumber Raita, Mint Chutney
+ingredients = [
+  { id = "egg", amount = 5, unit = "piece" },
+  { id = "curd", amount = 100, unit = "g" },
+  { id = "gram-flour", amount = 5, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "water", to_taste = true },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Lower the eggs into a pan of plenty of boiling water and boil for 8 to 9 minutes, until hard-boiled.",
+  "Cool the eggs in cold water, peel them and halve them lengthways.",
+  "Whisk the curd with the gram flour until smooth, and finely chop the onion and coriander leaves.",
+  "Heat the oil in a pan over medium heat, add the cumin seeds and let them crackle for 20 seconds.",
+  "Add the onion and cook for 4 minutes, until golden.",
+  "Stir in the ginger-garlic paste, turmeric and red chilli powder and cook for 1 minute, until the raw smell goes.",
+  "Lower the heat, pour in the whisked curd with a splash of water and simmer gently for 4 minutes, stirring, until thickened and smooth.",
+  "Slip in the eggs and garam masala with a little of the salt and simmer for 3 minutes, until the eggs are hot through.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-73c2-88a7-3a20dd2da4c5"
+name = "Palak Baked Masala Eggs"
+serves = 2
+prep_minutes = 10
+cook_minutes = 18
+cuisine = "north-indian"
+courses = ["breakfast"]
+moods = ["savoury", "spicy"]
+also_known_as = ["baked masala eggs"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Kachumber Salad, Cucumber Raita, Mint Chutney
+ingredients = [
+  { id = "spinach", amount = 200, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "egg", amount = 4, unit = "piece" },
+]
+steps = [
+  "Heat the oven to 180°C.",
+  "Roughly chop the spinach, and finely chop the onion and tomato.",
+  "Heat the oil in an ovenproof pan over medium heat, add the cumin seeds and let them crackle for 20 seconds.",
+  "Add the onion and cook for 4 minutes, until soft.",
+  "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the tomato, turmeric and red chilli powder and cook for 3 minutes, until pulpy.",
+  "Add the spinach and cook for 3 minutes, until wilted.",
+  "Stir in the garam masala and a little of the salt and cook for 30 seconds, until fragrant.",
+  "Make a well in the masala for each egg and crack an egg into each well.",
+  "Bake for 8 minutes, until the whites are just set but the yolks still soft.",
+  "Taste the masala for salt, adjust if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-76bc-bad2-f0f20ff44b3d"
+name = "Keralan Egg Ularthu"
+serves = 2
+prep_minutes = 12
+cook_minutes = 15
+cuisine = "south-indian"
+courses = ["mains"]
+moods = ["spicy", "smoky"]
+also_known_as = ["egg ularthiyathu"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Kachumber Salad, Cucumber Raita, Coconut Chutney
+ingredients = [
+  { id = "egg", amount = 5, unit = "piece" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "coconut", amount = 2, unit = "tbsp" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "water", to_taste = true },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Lower the eggs into a pan of plenty of boiling water and boil for 8 to 9 minutes, until hard-boiled.",
+  "Cool the eggs in cold water, peel them and halve them lengthways.",
+  "Finely slice the onion, chop the coriander leaves, cut the coconut into thin slivers, and crush the black pepper.",
+  "Heat the oil in a pan over medium heat, add the curry leaves, coconut slivers and onion and cook for 6 minutes, until deep golden.",
+  "Stir in the ginger-garlic paste, turmeric, red chilli powder and crushed black pepper and cook for 1 minute, until the raw smell goes.",
+  "Add the eggs and garam masala with a little of the salt and toss for 3 minutes, until the eggs are dark and coated.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7d53-bdfb-70e63ee9ddd6"
+name = "Tawa Egg Masala"
+serves = 2
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["spicy", "savoury"]
+also_known_as = ["tawa anda masala"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Kachumber Salad, Cucumber Raita, Mint Chutney
+ingredients = [
+  { id = "egg", amount = 5, unit = "piece" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Beat the eggs with a little of the salt and make a thick omelette in a little of the oil.",
+  "Cut the omelette into strips about 1 cm wide.",
+  "Finely chop the onion, tomato and coriander leaves, and cut the bell pepper into thin strips.",
+  "Heat the rest of the oil on a tawa or wide pan over medium-high heat, add the onion and cook for 3 minutes, until soft.",
+  "Stir in the ginger-garlic paste and bell pepper and cook for 3 minutes, until the pepper softens and the raw smell goes.",
+  "Add the tomato, turmeric, red chilli powder and coriander powder and cook for 4 minutes, until pulpy.",
+  "Fold in the omelette strips and garam masala with a little of the salt and toss for 2 minutes, until coated and hot.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7708-8e4f-d351ac6672a3"
+name = "Egg Bharta Masala"
+serves = 2
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "east-indian"
+courses = ["mains"]
+moods = ["spicy", "smoky"]
+also_known_as = ["anda bharta"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Kachumber Salad, Cucumber Raita, Mint Chutney
+ingredients = [
+  { id = "egg", amount = 5, unit = "piece" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "mustard-oil", amount = 1, unit = "tbsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "water", to_taste = true },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Lower the eggs into a pan of plenty of boiling water and boil for 8 to 9 minutes, until hard-boiled.",
+  "Cool the eggs in cold water, peel them and grate them coarsely.",
+  "Finely chop the onion, tomato, green chillies and coriander leaves.",
+  "Heat the mustard oil in a pan over medium heat until it just smokes.",
+  "Add the onion and green chillies and cook for 4 minutes, until golden.",
+  "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the tomato, turmeric and red chilli powder and cook for 4 minutes, until pulpy.",
+  "Add the grated eggs and garam masala with a little of the salt and toss for 3 minutes, until dry and well mixed.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7eec-8f47-26399273674b"
+name = "Kadhai Chicken Bhuna"
+serves = 2
+prep_minutes = 15
+cook_minutes = 20
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["spicy", "savoury"]
+also_known_as = ["kadhai murgh"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Kachumber Salad, Cucumber Raita, Mint Chutney
+ingredients = [
+  { id = "chicken", amount = 350, unit = "g" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "coriander-seeds", amount = 1, unit = "tbsp" },
+  { id = "dried-red-chillies", amount = 2, unit = "piece" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Cut the chicken into 2 cm pieces and the bell pepper into 2 cm squares, and finely chop the onion, tomato and coriander leaves.",
+  "Coarsely crush the coriander seeds and dried red chillies together.",
+  "Heat the oil in a kadhai or wok over high heat, add the crushed coriander and chillies and let them sizzle for 30 seconds.",
+  "Add the onion and cook for 3 minutes, until soft.",
+  "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the chicken and cook for 8 minutes, stirring, until sealed.",
+  "Add the tomato, bell pepper, turmeric and red chilli powder and cook for 6 minutes, until the chicken is cooked through and no longer pink.",
+  "Stir in the garam masala and a little of the salt and toss for 1 minute.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7b82-a119-ee522bfc4fb6"
+name = "Murgh Keema Capsicum"
+serves = 2
+prep_minutes = 15
+cook_minutes = 20
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["spicy", "savoury"]
+also_known_as = ["chicken keema capsicum"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Kachumber Salad, Cucumber Raita, Mint Chutney
+ingredients = [
+  { id = "chicken", amount = 350, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "peas", amount = 40, unit = "g" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Coarsely mince the chicken, finely chop the onion, tomato, bell pepper and coriander leaves.",
+  "Heat the oil in a pan over medium heat, add the onion and cook for 4 minutes, until golden.",
+  "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the tomato, turmeric, red chilli powder and coriander powder and cook for 3 minutes, until pulpy.",
+  "Add the minced chicken and a little of the salt and cook for 8 minutes, breaking up the lumps, until browned.",
+  "Add the bell pepper and peas and cook for 5 minutes, until the chicken is cooked through and no longer pink.",
+  "Stir in the garam masala and cook for 1 minute, until fragrant.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7835-9ab4-002f3f75aafa"
+name = "Kori Gassi"
+serves = 2
+prep_minutes = 15
+cook_minutes = 22
+cuisine = "south-indian"
+courses = ["mains"]
+moods = ["spicy", "creamy"]
+also_known_as = ["mangalorean chicken gassi"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Kachumber Salad, Cucumber Raita, Coconut Chutney
+ingredients = [
+  { id = "chicken", amount = 350, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "coriander-seeds", amount = 1, unit = "tbsp" },
+  { id = "dried-red-chillies", amount = 3, unit = "piece" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "coconut", amount = 4, unit = "tbsp" },
+  { id = "water", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Cut the chicken into 2 cm pieces and finely chop the onion.",
+  "Dry-roast the coriander seeds, dried red chillies, black pepper and coconut for 3 minutes, until fragrant.",
+  "Grind the roasted spices to a smooth paste with a little water.",
+  "Heat the oil in a pan over medium heat, add the curry leaves and onion and cook for 4 minutes, until soft.",
+  "Stir in the ginger-garlic paste and turmeric and cook for 1 minute, until the raw smell goes.",
+  "Add the chicken and a little of the salt and cook for 6 minutes, until sealed.",
+  "Add the ground paste and a splash of water, cover and simmer for 10 minutes, until the chicken is cooked through and no longer pink and the gravy is thick.",
+  "Taste and adjust the salt and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7b50-944d-9de0d6dc56a5"
+name = "Fish Peera Pattichathu"
+serves = 2
+prep_minutes = 12
+cook_minutes = 18
+cuisine = "south-indian"
+courses = ["mains"]
+moods = ["tangy", "savoury"]
+also_known_as = ["meen peera"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Kachumber Salad, Cucumber Raita, Coconut Chutney
+ingredients = [
+  { id = "basa", amount = 350, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 3, unit = "piece" },
+  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "tamarind", amount = 1, unit = "tsp" },
+  { id = "water", to_taste = true },
+  { id = "coconut", amount = 4, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Cut the basa into chunks, finely slice the onion and green chillies, and finely chop the ginger.",
+  "Soak the tamarind in a little warm water.",
+  "Squeeze the tamarind to release its pulp, and discard the seeds.",
+  "Put the coconut, onion, green chillies, ginger, turmeric and curry leaves in a pan and crush lightly together.",
+  "Add the fish, tamarind pulp, a little of the salt and a splash of water, cover and simmer for 10 minutes, until the fish flakes easily.",
+  "Drizzle over the oil, swirl the pan and cook uncovered for 3 minutes, until nearly dry.",
+  "Taste and adjust the salt and tamarind and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7a35-8e01-8f4f02b43554"
+name = "Meen Varuval Masala"
+serves = 2
+prep_minutes = 12
+cook_minutes = 15
+cuisine = "south-indian"
+courses = ["mains"]
+moods = ["spicy", "crispy"]
+also_known_as = ["meen varuval fish fry"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Kachumber Salad, Cucumber Raita, Coconut Chutney
+ingredients = [
+  { id = "kingfish", amount = 350, unit = "g" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "lemon", amount = 15, unit = "g" },
+]
+steps = [
+  "Cut the kingfish into thick steaks.",
+  "Mix the ginger-garlic paste, turmeric, red chilli powder, black pepper, coriander powder and a little of the salt into a thick paste and rub it over the fish.",
+  "Set the fish aside for 10 minutes to take on the spices.",
+  "Heat the oil in a wide pan over medium heat, add the curry leaves and let them crackle for 20 seconds.",
+  "Lay in the fish and fry for 5 minutes each side, until deep golden and cooked through and flaking easily.",
+  "Taste a flake for salt, squeeze over the lemon and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7089-8988-3adbe2e54729"
+name = "Chettinad Pepper Prawn"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "south-indian"
+courses = ["mains"]
+moods = ["spicy", "smoky"]
+also_known_as = ["chettinad eral masala"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Kachumber Salad, Cucumber Raita, Coconut Chutney
+ingredients = [
+  { id = "prawns", amount = 350, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "black-pepper", amount = 1.5, unit = "tsp" },
+  { id = "coriander-seeds", amount = 1, unit = "tbsp" },
+  { id = "dried-red-chillies", amount = 2, unit = "piece" },
+  { id = "fennel-seeds", amount = 1, unit = "tsp" },
+  { id = "coconut", amount = 3, unit = "tbsp" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Peel and devein the prawns, and finely chop the onion and coriander leaves.",
+  "Dry-roast the black pepper, coriander seeds, dried red chillies, fennel seeds and coconut for 2 minutes, until fragrant.",
+  "Grind the roasted spices to a coarse powder.",
+  "Heat the oil in a pan over medium-high heat, add the curry leaves and onion and cook for 4 minutes, until golden.",
+  "Stir in the ginger-garlic paste and turmeric and cook for 1 minute, until the raw smell goes.",
+  "Add the prawns and a little of the salt and cook for 4 minutes, until they turn pink and firm.",
+  "Add the ground chettinad powder and toss for 2 minutes, until dry and coated.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-78f1-a154-87e41414d396"
+name = "Lamb Keema Capsicum"
+serves = 2
+prep_minutes = 15
+cook_minutes = 22
+cuisine = "north-indian"
+courses = ["mains"]
+moods = ["spicy", "savoury"]
+also_known_as = ["keema shimla mirch"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Kachumber Salad, Cucumber Raita, Mint Chutney
+ingredients = [
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "lamb-mince", amount = 300, unit = "g" },
+  { id = "salt", to_taste = true },
+  { id = "peas", amount = 40, unit = "g" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Finely chop the onion, tomato, bell pepper and coriander leaves.",
+  "Heat the oil in a pan over medium heat, add the onion and cook for 4 minutes, until golden.",
+  "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the tomato, turmeric, red chilli powder and coriander powder and cook for 3 minutes, until pulpy.",
+  "Add the lamb mince and a little of the salt and cook for 10 minutes, breaking up the lumps, until browned and the fat runs clear.",
+  "Add the bell pepper and peas and cook for 5 minutes, until the mince is cooked through and no longer pink.",
+  "Stir in the garam masala and cook for 1 minute, until fragrant.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7523-960c-f42478a3e0d0"
+name = "Murgh Kali Mirch Tikka"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "north-indian"
+courses = ["snacks-starters"]
+moods = ["smoky", "spicy"]
+also_known_as = ["pepper chicken tikka"]
+pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a18b54-81e2-7b3b-9004-93f5c851d16f", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Mint Chutney, Coriander Chutney, Kachumber Salad
+ingredients = [
+  { id = "chicken", amount = 350, unit = "g" },
+  { id = "black-pepper", amount = 1.5, unit = "tsp" },
+  { id = "curd", amount = 80, unit = "g" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "gram-flour", amount = 1, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Cut the chicken into 2 cm pieces, and crush the black pepper coarsely.",
+  "Whisk the curd with the ginger-garlic paste, crushed black pepper, chopped green chillies, garam masala, gram flour and a little of the salt.",
+  "Coat the chicken in the marinade and set aside for 20 minutes.",
+  "Thread the chicken onto skewers or spread on a lined tray.",
+  "Heat the oil in a non-stick pan over medium-high heat and cook the tikka for 12 minutes, turning, until charred at the edges and cooked through with no pink inside.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7f7c-a47b-4e96d4d32bf3"
+name = "Bengali Macher Jhuri"
+serves = 2
+prep_minutes = 12
+cook_minutes = 15
+cuisine = "east-indian"
+courses = ["mains"]
+moods = ["spicy", "smoky"]
+also_known_as = ["macher jhuro"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
+ingredients = [
+  { id = "basa", amount = 350, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 3, unit = "piece" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "mustard-oil", amount = 1, unit = "tbsp" },
+  { id = "nigella-seeds", amount = 0.5, unit = "tsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Steam or poach the basa for 6 minutes, until it flakes.",
+  "Cool the fish and flake it finely, removing any bones.",
+  "Finely slice the onion and green chillies, and chop the coriander leaves.",
+  "Heat the mustard oil in a pan over medium heat until it just smokes.",
+  "Add the nigella seeds and let them crackle for 20 seconds.",
+  "Add the onion and green chillies and cook for 4 minutes, until golden.",
+  "Add the flaked fish, turmeric, red chilli powder and a little of the salt and toss for 5 minutes, until dry and crumbly.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7952-86ff-81816a43448c"
+name = "Doi Chingri Masala"
+serves = 2
+prep_minutes = 12
+cook_minutes = 18
+cuisine = "east-indian"
+courses = ["mains"]
+moods = ["tangy", "creamy"]
+also_known_as = ["doi prawn curry"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
+ingredients = [
+  { id = "prawns", amount = 350, unit = "g" },
+  { id = "curd", amount = 100, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "mustard-oil", amount = 1.5, unit = "tbsp" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "water", to_taste = true },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Peel and devein the prawns, whisk the curd until smooth, and finely chop the onion, green chillies and coriander leaves.",
+  "Heat the mustard oil in a pan over medium heat until it just smokes.",
+  "Add the onion and green chillies and cook for 4 minutes, until golden.",
+  "Stir in the ginger-garlic paste, turmeric and red chilli powder and cook for 1 minute, until the raw smell goes.",
+  "Add the prawns and a little of the salt and cook for 3 minutes, until they turn pink.",
+  "Lower the heat, stir in the whisked curd with a splash of water and simmer gently for 5 minutes, until thickened and the prawns are just firm.",
+  "Stir in the garam masala and cook for 1 minute, until fragrant.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7c26-a22e-8e85b50ab54d"
+name = "Goan Rechado Prawns"
+serves = 2
+prep_minutes = 15
+cook_minutes = 12
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["spicy", "tangy"]
+also_known_as = ["rechado prawn fry"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Kachumber Salad, Cucumber Raita, Coconut Chutney
+ingredients = [
+  { id = "prawns", amount = 400, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "dried-red-chillies", amount = 4, unit = "piece" },
+  { id = "water", to_taste = true },
+  { id = "garlic", amount = 6, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "rice-vinegar", amount = 1, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Peel and devein the prawns, and finely chop the onion and coriander leaves.",
+  "Soak the dried red chillies in plenty of warm water for 10 minutes.",
+  "Drain the chillies and grind them with the garlic, ginger, rice vinegar, cumin seeds, turmeric and black pepper to a smooth rechado paste.",
+  "Heat the oil in a pan over medium heat, add the onion and cook for 4 minutes, until soft.",
+  "Add the rechado paste and a little of the salt and cook for 3 minutes, until the raw smell goes and the oil glistens.",
+  "Add the prawns and cook for 5 minutes, turning, until they turn pink and firm and are coated in the masala.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7e19-9899-4716dec1fe43"
+name = "Coorg Pork Chukka"
+serves = 2
+prep_minutes = 12
+cook_minutes = 28
+cuisine = "south-indian"
+courses = ["mains"]
+moods = ["spicy", "smoky"]
+also_known_as = ["coorg pandi chukka"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Kachumber Salad, Cucumber Raita, Coconut Chutney
+ingredients = [
+  { id = "pork", amount = 350, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "black-pepper", amount = 1.5, unit = "tsp" },
+  { id = "tamarind", amount = 1, unit = "tsp" },
+  { id = "water", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "coconut", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Cut the pork into 2 cm pieces, finely slice the onion and chop the coriander leaves, and crush the black pepper.",
+  "Soak the tamarind in a little warm water.",
+  "Squeeze the tamarind to release its pulp, and discard the fibres.",
+  "Heat the oil in a pan over medium heat, add the curry leaves and onion and cook for 4 minutes, until golden.",
+  "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Add the pork, turmeric, red chilli powder, coriander powder and a little of the salt and cook for 6 minutes, until sealed.",
+  "Add the tamarind pulp and a splash of water, cover and simmer for 18 minutes, until the pork is tender.",
+  "Add the grated coconut and crushed black pepper and toss over high heat for 4 minutes, until dry and glossy.",
+  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-783e-864d-9e5c38ab1f6e"
+name = "Grilled Harissa Tofu"
+serves = 2
+prep_minutes = 15
+cook_minutes = 12
+cuisine = "middle-eastern"
+courses = ["mains"]
+moods = ["spicy", "smoky"]
+also_known_as = ["harissa grilled tofu"]
+pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2fc871e11814", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Shirazi Salad, Greek Salad, Kachumber Salad
+ingredients = [
+  { id = "tofu", amount = 350, unit = "g" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "harissa", amount = 2, unit = "tbsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "lemon", amount = 15, unit = "g" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into thick slabs.",
+  "Crush the garlic, and mix it with the harissa, cumin powder, oil and a little of the salt into a marinade.",
+  "Coat the tofu in the marinade and leave for 10 minutes.",
+  "Heat a griddle pan over medium-high heat and grill the tofu for 4 minutes each side, until charred and hot through.",
+  "Squeeze over the lemon and scatter with the chopped coriander leaves.",
+  "Taste for salt, adjust if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7817-b2fa-42e2c906bae5"
+name = "Miso Tofu Eggplant"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "japanese"
+courses = ["mains"]
+moods = ["savoury", "smoky"]
+also_known_as = ["miso glazed eggplant tofu"]
+pairs_with = ["01a18c12-05a3-729e-b778-26e6d8ef394a", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c12-058a-7d1f-979e-239d8d907c5e"]  # Cucumber Sunomono, Smashed Cucumber Salad, Miso Soup
+ingredients = [
+  { id = "tofu", amount = 200, unit = "g" },
+  { id = "brinjal", amount = 250, unit = "g" },
+  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "miso", amount = 2, unit = "tbsp" },
+  { id = "rice-vinegar", amount = 1, unit = "tbsp" },
+  { id = "sesame-oil", amount = 1, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "sesame-seeds", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes, and cut the brinjal into 2 cm cubes.",
+  "Grate the ginger and slice the spring onions.",
+  "Whisk the miso with the rice vinegar and grated ginger into a glaze.",
+  "Heat the sesame oil in a pan over medium-high heat, add the brinjal and cook for 6 minutes, until soft and browned.",
+  "Add the tofu and cook for 4 minutes, turning, until golden.",
+  "Stir in the miso glaze and cook for 2 minutes, until sticky and coated.",
+  "Taste for salt, adjust if needed, scatter with the spring onions and sesame seeds, and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7024-a3c2-04f1568b6ac8"
+name = "Thai Basil Tofu Stir-Fry"
+serves = 2
+prep_minutes = 12
+cook_minutes = 10
+cuisine = "thai"
+courses = ["mains"]
+moods = ["spicy", "savoury"]
+also_known_as = ["pad krapow tofu"]
+pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18ba9-fdbf-7184-9155-c47cc6706208"]  # Thai Cucumber Salad, Smashed Cucumber Salad, Hot and Sour Soup
+ingredients = [
+  { id = "tofu", amount = 300, unit = "g" },
+  { id = "french-beans", amount = 100, unit = "g" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "thai-basil", amount = 1, unit = "cup" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
+  "Trim the french beans, cut the bell pepper into strips, and finely chop the garlic and green chillies.",
+  "Heat the oil in a wok over high heat, add the tofu and stir-fry for 5 minutes, until golden, then push it to one side.",
+  "Add the garlic and green chillies and stir-fry for 30 seconds, until fragrant.",
+  "Add the french beans and bell pepper and stir-fry for 3 minutes, until crisp-tender.",
+  "Add the soy sauce and toss everything for 1 minute, until coated.",
+  "Take off the heat and fold through the thai basil until just wilted.",
+  "Taste for salt, adjust with a little more soy sauce if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-74a4-911e-9f63814d7044"
+name = "Gochujang Glazed Tofu"
+serves = 2
+prep_minutes = 12
+cook_minutes = 10
+cuisine = "korean"
+courses = ["mains"]
+moods = ["spicy", "savoury"]
+also_known_as = ["spicy korean tofu"]
+pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-058a-7d1f-979e-239d8d907c5e"]  # Smashed Cucumber Salad, Cucumber Sunomono, Miso Soup
+ingredients = [
+  { id = "tofu", amount = 300, unit = "g" },
+  { id = "broccoli", amount = 150, unit = "g" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "gochujang", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tsp" },
+  { id = "water", to_taste = true },
+  { id = "sesame-oil", amount = 1, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "sesame-seeds", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
+  "Cut the broccoli into small florets, cut the bell pepper into strips, and finely chop the garlic and spring onions.",
+  "Whisk the gochujang with the soy sauce and a splash of water into a sauce.",
+  "Heat the sesame oil in a wok over high heat, add the tofu and stir-fry for 5 minutes, until golden, then lift it out.",
+  "Add the garlic, broccoli and bell pepper and stir-fry for 4 minutes, until crisp-tender.",
+  "Return the tofu, pour in the sauce and toss for 2 minutes, until glossy.",
+  "Taste for salt, adjust if needed, scatter with the spring onions and sesame seeds, and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-72d1-9bf0-0cf841ed40c7"
+name = "Tofu Red Coconut Curry"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "thai"
+courses = ["mains"]
+moods = ["spicy", "creamy"]
+weather = ["rainy-day-cosy"]
+also_known_as = ["red curry tofu"]
+pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a24127-c9d3-751b-94a1-6d989c3c58f3"]  # Thai Cucumber Salad, Smashed Cucumber Salad, Thai Mango Salad
+ingredients = [
+  { id = "tofu", amount = 300, unit = "g" },
+  { id = "dried-red-chillies", amount = 3, unit = "piece" },
+  { id = "water", to_taste = true },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "lemongrass", amount = 1, unit = "piece" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "french-beans", amount = 80, unit = "g" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "coconut-milk", amount = 1, unit = "cup" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "thai-basil", amount = 0.5, unit = "cup" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
+  "Soak the dried red chillies in plenty of warm water for 10 minutes.",
+  "Drain the chillies and grind them with the garlic, ginger and lemongrass to a coarse spice paste.",
+  "Cut the bell pepper into strips and trim the french beans.",
+  "Heat the oil in a pan over medium heat, add the ground paste and cook for 2 minutes, until fragrant.",
+  "Pour in the coconut milk and bring to a gentle simmer.",
+  "Add the tofu, bell pepper and french beans and simmer for 6 minutes, until the vegetables are crisp-tender, then stir in the soy sauce.",
+  "Take off the heat and fold through the thai basil.",
+  "Taste for salt, adjust if needed and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7159-becb-097d5963e829"
+name = "Vietnamese Lemongrass Tofu"
+serves = 2
+prep_minutes = 15
+cook_minutes = 12
+cuisine = "southeast-asian"
+courses = ["mains"]
+moods = ["savoury", "tangy"]
+also_known_as = ["sa ot tofu"]
+pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a24127-c9d3-751b-94a1-6d989c3c58f3"]  # Thai Cucumber Salad, Smashed Cucumber Salad, Thai Mango Salad
+ingredients = [
+  { id = "tofu", amount = 350, unit = "g" },
+  { id = "lemongrass", amount = 2, unit = "piece" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "lime", amount = 1, unit = "piece" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
+  "Finely chop the lemongrass, garlic, green chillies, spring onions and coriander leaves.",
+  "Heat the oil in a pan over medium-high heat, add the tofu and fry for 6 minutes, turning, until golden on all sides, then lift it out.",
+  "Add the lemongrass, garlic and green chillies to the pan and stir-fry for 1 minute, until fragrant.",
+  "Return the tofu, add the soy sauce and toss for 2 minutes, until coated, then squeeze over the lime.",
+  "Taste for salt, adjust if needed, scatter with the spring onions and coriander leaves, and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7af1-8314-77a39b4f70b7"
+name = "Chinese Garlic Tofu Eggplant"
+serves = 2
+prep_minutes = 12
+cook_minutes = 15
+cuisine = "chinese"
+courses = ["mains"]
+moods = ["savoury", "spicy"]
+also_known_as = ["garlic eggplant tofu"]
+pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18ba9-fdbf-7184-9155-c47cc6706208"]  # Smashed Cucumber Salad, Cucumber Sunomono, Hot and Sour Soup
+ingredients = [
+  { id = "tofu", amount = 200, unit = "g" },
+  { id = "brinjal", amount = 250, unit = "g" },
+  { id = "garlic", amount = 6, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "sesame-oil", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "rice-vinegar", amount = 5, unit = "g" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes, and cut the brinjal into batons.",
+  "Finely chop the garlic, ginger, green chillies and spring onions.",
+  "Heat the sesame oil in a wok over high heat, add the brinjal and stir-fry for 6 minutes, until soft and browned, then push to one side.",
+  "Add the tofu and stir-fry for 4 minutes, until golden.",
+  "Add the garlic, ginger and green chillies and stir-fry for 1 minute, until fragrant.",
+  "Add the soy sauce and rice vinegar and toss everything for 2 minutes, until glossy and coated.",
+  "Taste for salt, adjust if needed, scatter with the spring onions and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7620-8edf-07b7e3fe0aa6"
+name = "Sichuan Mushroom Stir-Fry"
+serves = 2
+prep_minutes = 10
+cook_minutes = 10
+cuisine = "chinese"
+courses = ["sides"]
+moods = ["spicy", "smoky"]
+also_known_as = ["spicy sichuan mushrooms"]
+pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18ba9-fdbf-7184-9155-c47cc6706208"]  # Smashed Cucumber Salad, Cucumber Sunomono, Hot and Sour Soup
+ingredients = [
+  { id = "mushroom", amount = 400, unit = "g" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "dried-red-chillies", amount = 3, unit = "piece" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "sesame-oil", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Wipe and halve the mushrooms, and finely chop the garlic, ginger, dried red chillies and spring onions.",
+  "Heat the sesame oil in a wok over high heat until shimmering.",
+  "Add the dried red chillies, garlic and ginger and stir-fry for 30 seconds, until fragrant.",
+  "Add the mushrooms and stir-fry for 6 minutes, until browned and any liquid has cooked off.",
+  "Add the soy sauce and black pepper and toss for 1 minute, until glossy.",
+  "Taste for salt, adjust if needed, scatter with the spring onions and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7805-b44e-9978adebc17a"
+name = "Edamame Sesame Stir-Fry"
+serves = 2
+prep_minutes = 8
+cook_minutes = 8
+cuisine = "japanese"
+courses = ["sides"]
+moods = ["savoury", "light"]
+also_known_as = ["sesame edamame toss"]
+pairs_with = ["01a18c12-05a3-729e-b778-26e6d8ef394a", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c12-058a-7d1f-979e-239d8d907c5e"]  # Cucumber Sunomono, Smashed Cucumber Salad, Miso Soup
+ingredients = [
+  { id = "edamame", amount = 200, unit = "g" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "green-chillies", amount = 1, unit = "piece" },
+  { id = "sesame-oil", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tsp" },
+  { id = "sesame-seeds", amount = 1, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Shell the edamame if needed, and finely chop the garlic, spring onions and green chilli.",
+  "Heat the sesame oil in a wok over high heat, add the garlic and green chilli and stir-fry for 30 seconds, until fragrant.",
+  "Add the edamame and stir-fry for 4 minutes, until hot and lightly blistered.",
+  "Add the soy sauce and toss for 1 minute.",
+  "Take off the heat and scatter with the sesame seeds and spring onions.",
+  "Taste for salt, adjust if needed, and serve warm.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7844-96cf-335c0fc38461"
+name = "Garlic Sauteed Greens"
+serves = 2
+prep_minutes = 8
+cook_minutes = 8
+cuisine = "mediterranean"
+courses = ["sides"]
+moods = ["savoury", "light"]
+also_known_as = ["sauteed garlic spinach"]
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a240e7-1a06-7837-82e1-a93e72f1e749"]  # Greek Salad, Shirazi Salad, Roasted Red Pepper Soup
+ingredients = [
+  { id = "spinach", amount = 400, unit = "g" },
+  { id = "garlic", amount = 5, unit = "clove" },
+  { id = "almonds", amount = 20, unit = "g" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "lemon", amount = 15, unit = "g" },
+]
+steps = [
+  "Roughly chop the spinach, finely slice the garlic and coarsely chop the almonds.",
+  "Toast the almonds in a dry pan for 2 minutes, until golden, then set aside.",
+  "Heat the oil in a wide pan over medium heat, add the garlic and chilli flakes and cook for 1 minute, until the garlic is pale gold.",
+  "Add the spinach and a little of the salt and cook for 3 minutes, tossing, until just wilted.",
+  "Squeeze over the lemon and scatter with the toasted almonds.",
+  "Taste and adjust the salt and serve warm.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-79c0-9017-a3384e0c7daf"
+name = "Charred Broccoli with Peanuts"
+serves = 2
+prep_minutes = 8
+cook_minutes = 12
+cuisine = "mediterranean"
+courses = ["sides"]
+moods = ["smoky", "savoury"]
+also_known_as = ["chilli broccoli with peanuts"]
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a240e7-1a06-7837-82e1-a93e72f1e749"]  # Greek Salad, Shirazi Salad, Roasted Red Pepper Soup
+ingredients = [
+  { id = "broccoli", amount = 350, unit = "g" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "peanuts", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
+  { id = "water", to_taste = true },
+  { id = "lemon", amount = 15, unit = "g" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Cut the broccoli into small florets, finely slice the garlic and coarsely crush the peanuts.",
+  "Heat the oil in a wide pan over high heat, add the broccoli and cook for 6 minutes, turning, until charred at the edges.",
+  "Add the garlic and chilli flakes and cook for 2 minutes, until fragrant and the broccoli is crisp-tender.",
+  "Add a splash of water, cover and steam for 1 minute, until the broccoli is just tender.",
+  "Uncover and cook for 1 minute, until the pan is dry.",
+  "Scatter over the crushed peanuts and squeeze on the lemon.",
+  "Taste and adjust the salt and serve warm.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7123-9200-ca45255982a4"
+name = "Tofu Shashlik Skewers"
+serves = 2
+prep_minutes = 15
+cook_minutes = 12
+cuisine = "middle-eastern"
+courses = ["mains"]
+moods = ["smoky", "spicy"]
+also_known_as = ["harissa tofu skewers"]
+pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2fc871e11814", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Shirazi Salad, Greek Salad, Kachumber Salad
+ingredients = [
+  { id = "tofu", amount = 300, unit = "g" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "zucchini", amount = 100, unit = "g" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "harissa", amount = 1, unit = "tbsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "lemon", amount = 15, unit = "g" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
+  "Cut the bell pepper, onion and zucchini into 2 cm pieces, and crush the garlic.",
+  "Mix the harissa, cumin powder, garlic, oil and a little of the salt into a marinade and toss the tofu and vegetables through it.",
+  "Thread the tofu and vegetables onto skewers.",
+  "Heat a griddle pan over medium-high heat and cook the skewers for 10 minutes, turning, until charred and the vegetables are crisp-tender.",
+  "Squeeze over the lemon, taste for salt and adjust if needed, scatter with the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7c1c-8288-94f3d009ca47"
+name = "Mexican Tofu Fajita Skillet"
+serves = 2
+prep_minutes = 12
+cook_minutes = 12
+cuisine = "mexican-latin"
+courses = ["mains"]
+moods = ["smoky", "spicy"]
+also_known_as = ["tofu fajitas"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2fc871e11814"]  # Kachumber Salad, Shirazi Salad, Greek Salad
+ingredients = [
+  { id = "tofu", amount = 300, unit = "g" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "smoked-paprika", amount = 1, unit = "tsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "lime", amount = 1, unit = "piece" },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into thick strips.",
+  "Cut the bell pepper and onion into strips, and finely chop the garlic and coriander leaves.",
+  "Heat the oil in a skillet over high heat, add the tofu and cook for 5 minutes, until golden, then push to one side.",
+  "Add the onion, bell pepper and garlic and cook for 4 minutes, until softened and lightly charred.",
+  "Stir in the smoked paprika, cumin powder, chilli flakes and a little of the salt and toss for 1 minute.",
+  "Squeeze over the lime, taste for salt and adjust if needed, scatter with the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7150-8076-6bc928af5129"
+name = "Chipotle Black Bean Lettuce Tacos"
+serves = 2
+prep_minutes = 12
+cook_minutes = 12
+cuisine = "mexican-latin"
+courses = ["snacks-starters"]
+moods = ["smoky", "spicy"]
+also_known_as = ["black bean lettuce tacos"]
+pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2fc871e11814"]  # Kachumber Salad, Shirazi Salad, Greek Salad
+ingredients = [
+  { id = "black-beans", amount = 130, unit = "g" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "lettuce", amount = 8, unit = "leaf" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "smoked-paprika", amount = 1, unit = "tsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "pumpkin-seeds", amount = 20, unit = "g" },
+  { id = "lime", amount = 1, unit = "piece" },
+]
+steps = [
+  "Rinse and drain the black beans, and finely chop the onion, garlic and coriander leaves.",
+  "Separate the lettuce into cups.",
+  "Heat the oil in a pan over medium heat, add the onion and garlic and cook for 3 minutes, until soft.",
+  "Add the black beans, smoked paprika, cumin powder, chilli flakes and a little of the salt and cook for 5 minutes, mashing some of the beans, until thick.",
+  "Toast the pumpkin seeds in a dry pan for 2 minutes, until they pop.",
+  "Squeeze the lime over the beans and fold through the coriander leaves.",
+  "Taste and adjust the salt, spoon the beans into the lettuce cups, scatter with the toasted pumpkin seeds and serve straight away.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-74de-93a4-1b3df18c634a"
+name = "Smoked Tofu Thai Salad"
+serves = 2
+prep_minutes = 15
+cook_minutes = 6
+cuisine = "southeast-asian"
+courses = ["salads"]
+moods = ["tangy", "spicy"]
+also_known_as = ["thai tofu salad"]
+pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a24127-c9d3-751b-94a1-6d989c3c58f3"]  # Thai Cucumber Salad, Smashed Cucumber Salad, Thai Mango Salad
+ingredients = [
+  { id = "tofu", amount = 250, unit = "g" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "cucumber", amount = 1, unit = "small" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "lime", amount = 1, unit = "piece" },
+  { id = "peanuts", amount = 2, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
+  "Heat the oil in a pan over medium-high heat and fry the tofu for 6 minutes, turning, until deep golden, then set aside to cool a little.",
+  "Cut the cucumber and bell pepper into thin strips, and finely chop the green chillies, spring onions and coriander leaves.",
+  "Whisk the soy sauce and lime into a dressing.",
+  "Toss the tofu, cucumber, bell pepper, green chillies and peanuts with the dressing.",
+  "Taste and adjust the salt and lime, scatter with the spring onions and coriander leaves, and serve.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7f80-99df-579acb35483e"
+name = "Thai Tofu Coconut Soup"
+serves = 2
+prep_minutes = 12
+cook_minutes = 15
+cuisine = "thai"
+courses = ["soups"]
+moods = ["creamy", "spicy"]
+weather = ["rainy-day-cosy"]
+also_known_as = ["tom kha tofu"]
+pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a24127-c9d3-751b-94a1-6d989c3c58f3"]  # Thai Cucumber Salad, Smashed Cucumber Salad, Thai Mango Salad
+ingredients = [
+  { id = "tofu", amount = 250, unit = "g" },
+  { id = "mushroom", amount = 150, unit = "g" },
+  { id = "lemongrass", amount = 1, unit = "piece" },
+  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "vegetable-stock", amount = 1, unit = "cup" },
+  { id = "coconut-milk", amount = 1, unit = "cup" },
+  { id = "lime", amount = 1, unit = "piece" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Cut the tofu into 2 cm cubes, slice the mushrooms, bruise the lemongrass, and finely chop the ginger, green chillies and coriander leaves.",
+  "Bring the vegetable stock to a simmer in a pot with the lemongrass, ginger and green chillies and simmer for 3 minutes, until fragrant.",
+  "Pour in the coconut milk and heat for 2 minutes, until small bubbles break at the edges.",
+  "Add the mushrooms and tofu and simmer for 6 minutes, until the mushrooms are soft and the tofu is hot through.",
+  "Take off the heat and squeeze in the lime.",
+  "Taste and adjust the salt and lime, scatter with the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7a29-93a1-51fbc1b51981"
+name = "Burnt Garlic Mushroom Soup"
+serves = 2
+prep_minutes = 10
+cook_minutes = 18
+cuisine = "european"
+courses = ["soups"]
+moods = ["savoury", "comforting"]
+weather = ["rainy-day-cosy"]
+also_known_as = ["mushroom garlic soup"]
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a240e7-1a06-7837-82e1-a93e72f1e749"]  # Greek Salad, Shirazi Salad, Roasted Red Pepper Soup
+ingredients = [
+  { id = "mushroom", amount = 400, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 6, unit = "clove" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "vegetable-stock", amount = 2, unit = "cup" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Wipe and slice the mushrooms, and finely chop the onion, garlic and coriander leaves.",
+  "Heat the oil in a pot over medium heat, add the garlic and cook for 2 minutes, until deep golden and nutty.",
+  "Lift out half the garlic for garnish.",
+  "Add the onion to the pot and cook for 3 minutes, until soft.",
+  "Add the mushrooms and cook for 6 minutes, until browned.",
+  "Pour in the vegetable stock, bring to a simmer and cook for 5 minutes, until the mushrooms are very soft.",
+  "Blend half the soup until smooth, return it to the pot, stir in the black pepper and warm through.",
+  "Taste and adjust the salt, scatter with the reserved garlic and coriander leaves, and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-78a2-9b7e-b42f1931be82"
+name = "Greek Baked Feta Peppers"
+serves = 2
+prep_minutes = 12
+cook_minutes = 20
+cuisine = "mediterranean"
+courses = ["mains"]
+moods = ["savoury", "tangy"]
+also_known_as = ["baked feta stuffed peppers"]
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a15175-3c28-7e20-acbd-34fc9479bf29"]  # Greek Salad, Shirazi Salad, Tomato Soup
+ingredients = [
+  { id = "bell-pepper", amount = 3, unit = "small" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "olives", amount = 30, unit = "g" },
+  { id = "oregano", amount = 1, unit = "tsp" },
+  { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "feta", amount = 150, unit = "g" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Heat the oven to 190°C.",
+  "Halve the bell peppers and remove the seeds, and finely chop the tomato, garlic and olives.",
+  "Mix the tomato, garlic, olives, oregano, chilli flakes and a little of the salt together.",
+  "Crumble the feta and fold it through the tomato mix.",
+  "Pile the filling into the pepper halves and set them in a baking dish.",
+  "Drizzle the peppers with the oil.",
+  "Bake for 18 minutes, until the peppers are soft and the feta is golden.",
+  "Taste the filling for salt, adjust if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7208-8365-cfdd87991dea"
+name = "Shakshuka Verde"
+serves = 2
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "middle-eastern"
+courses = ["breakfast"]
+moods = ["savoury", "spicy"]
+also_known_as = ["green shakshuka"]
+pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2fc871e11814", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Shirazi Salad, Greek Salad, Kachumber Salad
+ingredients = [
+  { id = "spinach", amount = 200, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "egg", amount = 4, unit = "piece" },
+  { id = "feta", amount = 40, unit = "g" },
+]
+steps = [
+  "Roughly chop the spinach, and finely chop the onion, garlic, green chillies and coriander leaves.",
+  "Heat the oil in a wide pan over medium heat, add the onion and green chillies and cook for 4 minutes, until soft.",
+  "Stir in the garlic and cumin powder and cook for 1 minute, until fragrant.",
+  "Add the spinach and cook for 3 minutes, until wilted and most of the liquid has cooked off.",
+  "Stir in a little of the salt and make a well in the greens for each egg.",
+  "Crack an egg into each well, crumble over the feta, cover and cook for 5 minutes, until the whites are set but the yolks still soft.",
+  "Taste the greens for salt, adjust if needed, scatter with the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7306-8573-4e18ad869e0d"
+name = "Zucchini Egg Frittata"
+serves = 2
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "european"
+courses = ["mains"]
+moods = ["savoury", "light"]
+also_known_as = ["courgette frittata"]
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a15175-3c28-7e20-acbd-34fc9479bf29"]  # Greek Salad, Shirazi Salad, Tomato Soup
+ingredients = [
+  { id = "zucchini", amount = 150, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+  { id = "egg", amount = 5, unit = "piece" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "feta", amount = 60, unit = "g" },
+]
+steps = [
+  "Heat the oven to 180°C.",
+  "Coarsely grate the zucchini and squeeze out the excess liquid, and finely chop the onion, garlic and parsley.",
+  "Beat the eggs with the black pepper, parsley and a little of the salt.",
+  "Heat the oil in an ovenproof pan over medium heat, add the onion and garlic and cook for 3 minutes, until soft.",
+  "Add the zucchini and cook for 3 minutes, until softened, then spread it level.",
+  "Pour in the beaten eggs, crumble over the feta and cook for 3 minutes, until the base sets.",
+  "Move the pan to the oven and bake for 6 minutes, until the centre is just set and springs back when pressed.",
+  "Rest the frittata for 2 minutes, then cut into wedges and serve warm.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-714b-b518-7f2938b7a316"
+name = "Mushroom Feta Frittata"
+serves = 2
+prep_minutes = 10
+cook_minutes = 15
+cuisine = "european"
+courses = ["mains"]
+moods = ["savoury", "comforting"]
+also_known_as = ["mushroom frittata"]
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a240e7-1a06-7837-82e1-a93e72f1e749"]  # Greek Salad, Shirazi Salad, Roasted Red Pepper Soup
+ingredients = [
+  { id = "mushroom", amount = 200, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+  { id = "egg", amount = 5, unit = "piece" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "feta", amount = 60, unit = "g" },
+]
+steps = [
+  "Heat the oven to 180°C.",
+  "Wipe and slice the mushrooms, and finely chop the onion, garlic and parsley.",
+  "Beat the eggs with the black pepper, parsley and a little of the salt.",
+  "Heat the oil in an ovenproof pan over medium heat, add the onion and garlic and cook for 3 minutes, until soft.",
+  "Add the mushrooms and cook for 5 minutes, until browned and dry, then spread them level.",
+  "Pour in the beaten eggs, crumble over the feta and cook for 3 minutes, until the base sets.",
+  "Move the pan to the oven and bake for 6 minutes, until the centre is just set and springs back when pressed.",
+  "Rest the frittata for 2 minutes, then cut into wedges and serve warm.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7125-9697-8b99ecc24176"
+name = "Spinach Mushroom Omelette"
+serves = 2
+prep_minutes = 8
+cook_minutes = 10
+cuisine = "european"
+courses = ["breakfast"]
+moods = ["savoury", "light"]
+also_known_as = ["spinach mushroom frittata omelette"]
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a15175-3c28-7e20-acbd-34fc9479bf29"]  # Greek Salad, Shirazi Salad, Tomato Soup
+ingredients = [
+  { id = "spinach", amount = 100, unit = "g" },
+  { id = "mushroom", amount = 100, unit = "g" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "egg", amount = 5, unit = "piece" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "cheddar", amount = 30, unit = "g" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+]
+steps = [
+  "Roughly chop the spinach, slice the mushrooms and finely chop the onion.",
+  "Beat the eggs with the black pepper and a little of the salt, and grate the cheddar.",
+  "Heat half the oil in a pan over medium heat, add the onion and mushrooms and cook for 4 minutes, until softened.",
+  "Add the spinach and cook for 1 minute, until wilted, and tip out.",
+  "Wipe the pan, heat the rest of the oil and pour in the beaten eggs, swirling to cover the base.",
+  "When the base is set, scatter over the mushroom and spinach filling and the grated cheddar.",
+  "Fold the omelette over and cook for 1 minute, until the cheddar melts.",
+  "Cut the omelette in half and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-757a-b22f-c03c418cf3c2"
+name = "Chermoula Baked Fish"
+serves = 2
+prep_minutes = 15
+cook_minutes = 18
+cuisine = "african-caribbean"
+courses = ["mains"]
+moods = ["spicy", "tangy"]
+also_known_as = ["chermoula fish bake"]
+pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2fc871e11814", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Shirazi Salad, Greek Salad, Kachumber Salad
+ingredients = [
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "coriander-leaves", amount = 4, unit = "tbsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "smoked-paprika", amount = 1, unit = "tsp" },
+  { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
+  { id = "lemon", amount = 15, unit = "g" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "cod", amount = 350, unit = "g" },
+]
+steps = [
+  "Heat the oven to 190°C.",
+  "Crush the garlic and finely chop the coriander leaves.",
+  "Blend the garlic, coriander leaves, cumin powder, smoked paprika, chilli flakes, lemon, oil and a little of the salt into a chermoula paste.",
+  "Cut the cod into fillets about 3 cm thick and coat them all over with half the chermoula.",
+  "Set the fish in a lined baking dish.",
+  "Bake for 15 minutes, until the fish is opaque and flakes easily.",
+  "Spoon the rest of the chermoula over the baked fish.",
+  "Taste the sauce for salt, adjust if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-752f-8f4e-bb56f0e47a79"
+name = "Harissa Chicken Traybake"
+serves = 2
+prep_minutes = 12
+cook_minutes = 28
+cuisine = "middle-eastern"
+courses = ["mains"]
+moods = ["spicy", "smoky"]
+also_known_as = ["harissa chicken bake"]
+pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2fc871e11814", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Shirazi Salad, Greek Salad, Kachumber Salad
+ingredients = [
+  { id = "chicken", amount = 350, unit = "g" },
+  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "zucchini", amount = 150, unit = "g" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "harissa", amount = 2, unit = "tbsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "lemon", amount = 15, unit = "g" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Heat the oven to 200°C.",
+  "Cut the chicken into 2 cm pieces, cut the bell pepper, onion and zucchini into chunks, and crush the garlic.",
+  "Mix the harissa, garlic, cumin powder, oil and a little of the salt into a marinade and toss the chicken and vegetables through it.",
+  "Spread everything on a lined baking tray in a single layer.",
+  "Bake for 25 minutes, turning once, until the chicken is cooked through with no pink inside and the vegetables are charred at the edges.",
+  "Squeeze over the lemon.",
+  "Taste for salt, adjust if needed, scatter with the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-77cb-8e6e-d66133854ac7"
+name = "Zaatar Chicken Skewers"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "middle-eastern"
+courses = ["mains"]
+moods = ["smoky", "tangy"]
+also_known_as = ["zaatar chicken kebabs"]
+pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2fc871e11814", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Shirazi Salad, Greek Salad, Kachumber Salad
+ingredients = [
+  { id = "chicken", amount = 350, unit = "g" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "zaatar", amount = 1, unit = "tbsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "lemon", amount = 15, unit = "g" },
+  { id = "salt", to_taste = true },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Cut the chicken into 2 cm pieces and crush the garlic.",
+  "Mix the za'atar, garlic, cumin powder, oil, lemon and a little of the salt into a marinade and coat the chicken in it.",
+  "Leave the chicken to marinate for 15 minutes.",
+  "Thread the chicken onto skewers.",
+  "Heat a griddle pan over medium-high heat and cook the skewers for 12 minutes, turning, until charred and cooked through with no pink inside.",
+  "Rest the skewers for 2 minutes.",
+  "Taste for salt, adjust if needed, scatter with the coriander leaves and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-72c9-8b65-0aec4cc17948"
+name = "Chimichurri Steak Strips"
+serves = 2
+prep_minutes = 15
+cook_minutes = 10
+cuisine = "mexican-latin"
+courses = ["mains"]
+moods = ["savoury", "tangy"]
+also_known_as = ["chimichurri beef strips"]
+pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2fc871e11814", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Shirazi Salad, Greek Salad, Kachumber Salad
+ingredients = [
+  { id = "parsley", amount = 4, unit = "tbsp" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "rice-vinegar", amount = 1, unit = "tbsp" },
+  { id = "oregano", amount = 1, unit = "tsp" },
+  { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "beef", amount = 350, unit = "g" },
+]
+steps = [
+  "Finely chop the parsley and garlic.",
+  "Mix the parsley, garlic, rice vinegar, oregano, chilli flakes, half the oil and a little of the salt into a chimichurri.",
+  "Cut the beef into thin strips and season with a little of the salt.",
+  "Heat the rest of the oil in a pan over high heat and sear the beef for 4 minutes, turning, until browned but still juicy.",
+  "Take off the heat and spoon over half the chimichurri, tossing to coat.",
+  "Taste for salt, adjust if needed, and serve hot with the rest of the chimichurri.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7292-9fce-69bf1caf3dee"
+name = "Ginger Scallion Chicken"
+serves = 2
+prep_minutes = 12
+cook_minutes = 12
+cuisine = "chinese"
+courses = ["mains"]
+moods = ["savoury", "light"]
+also_known_as = ["scallion ginger chicken"]
+pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18ba9-fdbf-7184-9155-c47cc6706208"]  # Smashed Cucumber Salad, Cucumber Sunomono, Hot and Sour Soup
+ingredients = [
+  { id = "chicken", amount = 350, unit = "g" },
+  { id = "ginger", amount = 2, unit = "tbsp" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "spring-onions", amount = 4, unit = "piece" },
+  { id = "sesame-oil", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "rice-vinegar", amount = 5, unit = "g" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Cut the chicken into 2 cm pieces, finely chop the ginger and garlic, and slice the spring onions.",
+  "Heat the sesame oil in a wok over high heat, add the chicken and stir-fry for 7 minutes, until golden and cooked through with no pink inside.",
+  "Add the ginger and garlic and stir-fry for 1 minute, until fragrant.",
+  "Add the soy sauce and rice vinegar and toss for 1 minute, until glossy.",
+  "Take off the heat and fold through the spring onions.",
+  "Taste for salt, adjust with a little more soy sauce if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-75e0-a8c8-0ea9cdbdffb0"
+name = "Cajun Blackened Fish"
+serves = 2
+prep_minutes = 12
+cook_minutes = 10
+cuisine = "american-british"
+courses = ["mains"]
+moods = ["spicy", "smoky"]
+also_known_as = ["blackened cajun fish"]
+pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2fc871e11814", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Shirazi Salad, Greek Salad, Kachumber Salad
+ingredients = [
+  { id = "kingfish", amount = 350, unit = "g" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "smoked-paprika", amount = 1, unit = "tsp" },
+  { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "thyme", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "lemon", amount = 15, unit = "g" },
+]
+steps = [
+  "Cut the kingfish into thick fillets and crush the garlic.",
+  "Mix the smoked paprika, chilli flakes, cumin powder, thyme, crushed garlic, black pepper and a little of the salt into a blackening rub.",
+  "Pat the fish dry and press the rub all over it.",
+  "Heat the oil in a heavy pan over high heat until almost smoking.",
+  "Lay in the fish and cook for 3 minutes each side, until the crust is dark and the fish flakes easily.",
+  "Squeeze over the lemon.",
+  "Taste a flake for salt, adjust if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-71c2-9d26-138bc63a33f6"
+name = "Garlic Chilli Squid"
+serves = 2
+prep_minutes = 12
+cook_minutes = 8
+cuisine = "mediterranean"
+courses = ["mains"]
+moods = ["spicy", "savoury"]
+also_known_as = ["chilli garlic calamari"]
+pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2fc871e11814", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Shirazi Salad, Greek Salad, Kachumber Salad
+ingredients = [
+  { id = "squid", amount = 350, unit = "g" },
+  { id = "garlic", amount = 5, unit = "clove" },
+  { id = "parsley", amount = 3, unit = "tbsp" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "chilli-flakes", amount = 1, unit = "tsp" },
+  { id = "lemon", amount = 15, unit = "g" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Clean the squid and cut it into rings, then pat dry.",
+  "Finely chop the garlic and parsley.",
+  "Heat the oil in a wide pan over high heat until shimmering.",
+  "Add the squid and chilli flakes and cook for 3 minutes, tossing, until the squid is just opaque and firm, being careful not to overcook.",
+  "Add the garlic and cook for 1 minute, until pale gold and fragrant.",
+  "Squeeze over the lemon and scatter with the parsley.",
+  "Taste for salt, adjust if needed, and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-761f-8f29-33ad0740e0a6"
+name = "Tuscan Chicken Skillet"
+serves = 2
+prep_minutes = 12
+cook_minutes = 18
+cuisine = "italian"
+courses = ["mains"]
+moods = ["creamy", "savoury"]
+also_known_as = ["tuscan creamy chicken"]
+pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a240e7-1a06-7837-82e1-a93e72f1e749"]  # Greek Salad, Shirazi Salad, Roasted Red Pepper Soup
+ingredients = [
+  { id = "chicken", amount = 350, unit = "g" },
+  { id = "spinach", amount = 150, unit = "g" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oregano", amount = 1, unit = "tsp" },
+  { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
+  { id = "cream", amount = 50, unit = "g" },
+  { id = "salt", to_taste = true },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Cut the chicken into 2 cm pieces, roughly chop the spinach and tomato, and crush the garlic.",
+  "Heat the oil in a skillet over medium-high heat, add the chicken and cook for 7 minutes, until golden and cooked through with no pink inside, then lift it out.",
+  "Add the garlic and tomato to the skillet and cook for 3 minutes, until pulpy.",
+  "Stir in the oregano and chilli flakes and cook for 30 seconds, until fragrant.",
+  "Pour in the cream and simmer for 2 minutes, until slightly thickened.",
+  "Add the spinach and cook for 2 minutes, until wilted.",
+  "Return the chicken and warm through for 2 minutes.",
+  "Taste for salt, adjust if needed, scatter with the parsley and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7a9c-aaf1-06784258be3b"
+name = "Japanese Ginger Pork Stir-Fry"
+serves = 2
+prep_minutes = 12
+cook_minutes = 10
+cuisine = "japanese"
+courses = ["mains"]
+moods = ["savoury", "tangy"]
+also_known_as = ["buta shogayaki"]
+pairs_with = ["01a18c12-05a3-729e-b778-26e6d8ef394a", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c12-058a-7d1f-979e-239d8d907c5e"]  # Cucumber Sunomono, Smashed Cucumber Salad, Miso Soup
+ingredients = [
+  { id = "pork", amount = 350, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "ginger", amount = 2, unit = "tbsp" },
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "rice-vinegar", amount = 1, unit = "tbsp" },
+  { id = "sesame-oil", amount = 1, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "sesame-seeds", amount = 1, unit = "tsp" },
+]
+steps = [
+  "Cut the pork into thin strips, finely slice the onion, grate the ginger and slice the spring onions.",
+  "Whisk the soy sauce, rice vinegar and grated ginger into a sauce.",
+  "Heat the sesame oil in a wok over high heat, add the pork and stir-fry for 6 minutes, until browned and cooked through.",
+  "Add the onion and stir-fry for 3 minutes, until softened.",
+  "Pour in the sauce and toss for 2 minutes, until the pork is glossy and coated.",
+  "Taste for salt, adjust with a little more soy sauce if needed, scatter with the spring onions and sesame seeds, and serve hot.",
+]
+
+[[recipe]]
+id = "01a245af-e37e-7188-aa6d-7d4755b2cd0a"
+name = "Beef Shawarma Bowl"
+serves = 2
+prep_minutes = 15
+cook_minutes = 15
+cuisine = "middle-eastern"
+courses = ["mains"]
+moods = ["spicy", "smoky"]
+also_known_as = ["beef shawarma salad bowl"]
+pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2fc871e11814", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Shirazi Salad, Greek Salad, Kachumber Salad
+ingredients = [
+  { id = "beef", amount = 350, unit = "g" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "smoked-paprika", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "salt", to_taste = true },
+  { id = "cucumber", amount = 1, unit = "small" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "lettuce", amount = 6, unit = "leaf" },
+  { id = "parsley", amount = 2, unit = "tbsp" },
+  { id = "lemon", amount = 15, unit = "g" },
+]
+steps = [
+  "Cut the beef into thin strips, and crush the garlic.",
+  "Mix the beef with the garlic, cumin powder, smoked paprika, coriander powder, turmeric, half the oil and a little of the salt and leave for 10 minutes.",
+  "Dice the cucumber, tomato and onion, shred the lettuce, and chop the parsley.",
+  "Heat the rest of the oil in a pan over high heat and cook the beef for 6 minutes, turning, until browned and cooked through.",
+  "Pile the lettuce, cucumber, tomato and onion into bowls and top with the shawarma beef.",
+  "Squeeze over the lemon, taste the beef for salt and adjust if needed, scatter with the parsley and serve.",
+]

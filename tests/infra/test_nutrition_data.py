@@ -7,6 +7,7 @@ import pytest
 
 from recipe_app.domain.book import RecipeBook
 from recipe_app.domain.catalog import IngredientCatalog
+from recipe_app.domain.food_rules import LIGHTER_CARBS_BELOW_G
 from recipe_app.domain.nutrition import (
     NutritionTables,
     iron_mg,
@@ -207,3 +208,25 @@ def test_every_recipe_in_the_iron_rich_file_is_iron_rich(
 
     assert ids
     assert below == {}
+
+
+def test_every_recipe_in_the_balanced_carbs_file_is_lighter_on_carbs(
+    seed_book: RecipeBook, facts: dict[str, NutritionFacts]
+) -> None:
+    """The file promises dishes the "Lighter on carbs" rule shows, each at
+    least a source of protein; an edit to an amount can't quietly break that."""
+    raw = tomllib.loads(
+        (DATA_DIR / "recipes" / "balanced-carbs.toml").read_text("utf-8")
+    )
+    ids = {row["id"] for row in raw["recipe"]}
+    protein = {Badge.HIGH_PROTEIN, Badge.SOURCE_OF_PROTEIN}
+    misses = {}
+    for recipe in seed_book.recipes:
+        if str(recipe.id) not in ids:
+            continue
+        found = facts[recipe.name]
+        if found.carbs_g >= LIGHTER_CARBS_BELOW_G or not protein & set(found.badges):
+            misses[recipe.name] = (found.carbs_g, found.badges)
+
+    assert ids
+    assert misses == {}
