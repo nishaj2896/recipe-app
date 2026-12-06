@@ -765,6 +765,28 @@ class StaplesResponse(BaseModel):
     groups: list[StapleKindGroup]
 
 
+class PlatformAppConfig(BaseModel):
+    """Build gates for one platform (stovekin-mobile ADR-0010 rule 10)."""
+
+    min_build: int = Field(
+        ge=0, description="Builds below this show a full-screen update page."
+    )
+    recommended_build: int = Field(
+        ge=0, description="Builds below this show a dismissible update banner."
+    )
+
+
+class AppConfig(BaseModel):
+    """What the mobile app reads at launch. Store links are never sent: the
+    app holds them itself."""
+
+    ios: PlatformAppConfig
+    android: PlatformAppConfig
+    flags: dict[str, bool] = Field(
+        description="Feature switches; a flag the app does not see counts as on."
+    )
+
+
 class Health(BaseModel):
     status: Literal["ok"]
 

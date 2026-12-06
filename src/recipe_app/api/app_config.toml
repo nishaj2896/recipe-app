@@ -1,0 +1,26 @@
+# What the Stovekin mobile app reads at launch from GET /api/v1/app-config
+# (stovekin-mobile ADR-0010 rules 10 and 11). Every change is a reviewed PR
+# and an API deploy. Tests refuse a file where min_build or
+# recommended_build is above the newest released build of its platform.
+#
+# min_build: builds below it show a full-screen "please update" page.
+# recommended_build: builds below it show a dismissible banner.
+# released: every build published to the store, newest last. Add one here
+# in the release checklist, when the store build goes live.
+# Build numbers are the native ones (iOS CFBundleVersion, Android versionCode).
+#
+# Nothing is in the stores yet, so both minimums are 0 (nobody is blocked).
+
+[ios]
+min_build = 0
+recommended_build = 0
+released = []
+
+[android]
+min_build = 0
+recommended_build = 0
+released = []
+
+# Turn a feature off in every app without an update (true = on). An app
+# that does not know a flag ignores it; a flag missing here counts as on.
+[flags]
