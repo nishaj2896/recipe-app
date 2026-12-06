@@ -22,8 +22,10 @@ Since ADR-0003 rule 10 was amended on 30 Oct 2026, prep and cook time count hand
 
 **5. The data arrives in a second pull request.** The loader, database, API and web screens come first, with no recipe using the field. A separate data pull request then adds `plan_ahead` to the recipes that need it, checked by the loader like every other recipe change.
 
+**6. A timed deck keeps its promise.** Amended 5 Dec 2026, after a tester found a dish that needs chicken seasoned overnight in a 30-minute deck. Only when a search sends `max_total_minutes`, a recipe whose `wait_minutes` is 240 (four hours) or more is left out: an overnight soak, marinade or ferment can't be cooked tonight. A recipe with a shorter wait stays, but ranks below every recipe without one, ahead of mood and weather fit, and its card still shows the label. A search with no time limit is unchanged. In the ranking this is a fit of -100 for such a recipe, more than any mood and weather fit can add up to, so the cursor keeps its shape.
+
 ## Consequences
 
 - **Easier:** a cook sees at a glance which dishes need tomorrow's planning, and the hands-on times stay honest.
 - **Harder:** an author must write the wait down as well as in the steps, and the two can drift apart. The data pull request checks every recipe whose steps mention a wait of an hour or more; nothing checks that automatically afterwards.
-- **Deferred:** filtering the deck by "ready tonight", and a "total including waiting" time.
+- **Deferred:** a "total including waiting" time. Rule 6 covers the "ready tonight" case for timed decks.
