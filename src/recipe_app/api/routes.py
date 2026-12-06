@@ -47,7 +47,9 @@ FIND_CACHE_CONTROL = "public, max-age=300"
 MAX_SUMMARY_IDS = 50
 # Store it, but ask before reusing it: a changed catalog is seen on the next load.
 CATALOG_CACHE_CONTROL = "public, no-cache"
-# A changed minimum reaches phones within 5 minutes (stovekin-mobile ADR-0010).
+# Phones and HTTP caches may keep an answer up to 5 minutes, so a changed
+# minimum reaches phones within about 5 minutes (stovekin-mobile ADR-0010).
+# The api Worker does not cache it at the edge; every miss reaches the API.
 APP_CONFIG_CACHE_CONTROL = "public, max-age=300"
 IF_NONE_MATCH_DOC = {
     "parameters": [

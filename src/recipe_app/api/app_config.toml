@@ -9,6 +9,11 @@
 # in the release checklist, when the store build goes live.
 # Build numbers are the native ones (iOS CFBundleVersion, Android versionCode).
 #
+# Raising min_build: list the build under `released` in one PR, and raise
+# min_build in a LATER PR, once the store shows that build to everyone
+# (store review and phased release can take days). Raising it in the same
+# PR would block people who cannot get the new build yet.
+#
 # Nothing is in the stores yet, so both minimums are 0 (nobody is blocked).
 
 [ios]
