@@ -39,6 +39,28 @@
         "title": "AllergenSource",
         "type": "object"
       },
+      "AppConfig": {
+        "description": "What the mobile app reads at launch. Store links are never sent: the\napp holds them itself.",
+        "properties": {
+          "android": {
+            "$ref": "#/components/schemas/PlatformAppConfig"
+          },
+          "flags": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "description": "Feature switches; a flag the app does not see counts as on.",
+            "title": "Flags",
+            "type": "object"
+          },
+          "ios": {
+            "$ref": "#/components/schemas/PlatformAppConfig"
+          }
+        },
+        "required": ["ios", "android", "flags"],
+        "title": "AppConfig",
+        "type": "object"
+      },
       "Badge": {
         "enum": ["high-protein", "source-of-protein", "high-fibre", "source-of-fibre"],
         "title": "Badge",
@@ -1150,6 +1172,26 @@
         "title": "PlateNutrition",
         "type": "object"
       },
+      "PlatformAppConfig": {
+        "description": "Build gates for one platform (stovekin-mobile ADR-0010 rule 10).",
+        "properties": {
+          "min_build": {
+            "description": "Builds below this show a full-screen update page.",
+            "minimum": 0.0,
+            "title": "Min Build",
+            "type": "integer"
+          },
+          "recommended_build": {
+            "description": "Builds below this show a dismissible update banner.",
+            "minimum": 0.0,
+            "title": "Recommended Build",
+            "type": "integer"
+          }
+        },
+        "required": ["min_build", "recommended_build"],
+        "title": "PlatformAppConfig",
+        "type": "object"
+      },
       "Problem": {
         "description": "RFC 9457 problem details; every error response uses this body.",
         "properties": {
@@ -2029,6 +2071,50 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/app-config": {
+      "get": {
+        "description": "Build gates and feature switches for the mobile app (stovekin-mobile\nADR-0010 rule 10). The app ignores this when it can't reach it.",
+        "operationId": "get_app_config_api_v1_app_config_get",
+        "parameters": [
+          {
+            "description": "The ETag from the last response; 304 if unchanged.",
+            "in": "header",
+            "name": "If-None-Match",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppConfig"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "304": {
+            "description": "Not Modified"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Get App Config",
+        "tags": ["app"]
+      }
+    },
     "/api/v1/ingredients": {
       "get": {
         "description": "Every live ingredient for the picker. Send `If-None-Match` on every load.",
