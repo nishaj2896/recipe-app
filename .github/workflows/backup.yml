@@ -1,5 +1,5 @@
 name: Backup
-# ADR-0022: every night, copy anything new in the three R2 buckets to the
+# ADR-0022: every night, copy anything new in the four R2 buckets to the
 # locked B2 bucket at a second provider, then check nothing in R2 is missing
 # there. Copy, never sync: nothing is ever deleted at B2. Keys come only from
 # the `backup` environment, which allows `main` only.
@@ -78,6 +78,18 @@ jobs:
               --stats 60s --stats-one-line --stats-log-level NOTICE || status=1
             echo "::endgroup::"
           done
+          # App updates (ADR-0022 rule 10). Signed artifacts, assets and the log
+          # never change, so they are copied as immutable like the media. The
+          # control files and build records are rewritten in place, so they are
+          # copied without --immutable: B2 keeps every version of them.
+          echo "::group::stovekin-updates -> $B2_BUCKET/updates"
+          rclone copy r2:stovekin-updates "b2:$B2_BUCKET/updates" \
+            --exclude "/control/**" --exclude "/builds/**" \
+            --immutable --size-only --fast-list --transfers 8 --checkers 16 \
+            --stats 60s --stats-one-line --stats-log-level NOTICE || status=1
+          rclone copy r2:stovekin-updates "b2:$B2_BUCKET/updates" \
+            --include "/control/**" --include "/builds/**" --fast-list || status=1
+          echo "::endgroup::"
           exit "$status"
       - name: Check every R2 object is in B2
         env:
@@ -87,7 +99,7 @@ jobs:
           RCLONE_CONFIG_B2_KEY: ${{ secrets.B2_APPLICATION_KEY }}
         run: |
           status=0
-          for pair in stovekin-audio:audio stovekin-photos:photos stovekin-photo-originals:originals; do
+          for pair in stovekin-audio:audio stovekin-photos:photos stovekin-photo-originals:originals stovekin-updates:updates; do
             bucket="${pair%%:*}" prefix="${pair##*:}"
             if rclone check "r2:$bucket" "b2:$B2_BUCKET/$prefix" --one-way --size-only --fast-list --log-level ERROR; then
               count="$(rclone size "b2:$B2_BUCKET/$prefix" --fast-list --json | jq -r '"\(.count) files, \(.bytes / 1e6 | floor) MB"')"
