@@ -16,6 +16,7 @@ from starlette.types import ASGIApp
 
 from recipe_app.api import presenters
 from recipe_app.api.access import RequestContext, log_unfinished_requests
+from recipe_app.api.app_config import load_app_config
 from recipe_app.api.guards import ConcurrencyLimit, Guards, RequestDeadline
 from recipe_app.api.headers import DOCS_PAGES, SecurityHeaders
 from recipe_app.api.limits import BodySizeLimit
@@ -181,6 +182,9 @@ def _serve(
         presenters.ingredients_response(catalog, photos)
     )
     app.state.staples_body = _cache(presenters.staples_response(catalog))
+    app.state.app_config_body = _cache(
+        presenters.app_config_response(load_app_config())
+    )
 
 
 def _document_problems(app: FastAPI) -> None:
