@@ -7,6 +7,7 @@ import { CARD_BADGES, cardLine } from "../nutrition/nutrition";
 import { cardFreeFromTags } from "../rules/freeFrom";
 import { MOODS } from "../rules/labels";
 import { type Mood, useDevice } from "../store/device";
+import { moodPill } from "./handoff";
 import { DIETS } from "./diets";
 import { listNames } from "./names";
 import styles from "./RecipeFace.module.css";
@@ -54,6 +55,8 @@ export function RecipeFace({
   const showCalories = useDevice((state) => state.showCalories);
   const chosen = useChosenPills();
   const fits = moods.filter((mood) => card.moods.includes(mood));
+  const pill = moodPill(card, moods);
+  const otherMoods = pill && !pill.filled ? pill : null;
   // A few of the matched ingredients float over the dish, as garnish.
   const garnish = card.matched_ingredients.slice(0, 3);
   const onlyMissing =
@@ -123,6 +126,9 @@ export function RecipeFace({
               {MOODS[mood]}
             </span>
           ))}
+          {/* Past the hand-off page: its own moods, so it's clear why it is
+              here (ADR-0012 rule 19). */}
+          {otherMoods && <span className={styles.chip}>{otherMoods.label}</span>}
           {card.plan_ahead && (
             <span className={styles.chip} data-plan-ahead>
               <span aria-hidden="true">⏳</span> Plan ahead: {card.plan_ahead.note}

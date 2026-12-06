@@ -13,6 +13,8 @@ import { WEATHER_PICKS } from "../rules/labels";
 import type { MoodScreenState } from "../rules/MoodScreen";
 import { onlyRuleName } from "../rules/onlyShow";
 import { foodRulesSummary, moodSummary, widened } from "../rules/summary";
+import { HandoffPage } from "./HandoffPage";
+import { handoffText, placesFor } from "./handoff";
 import { type MoodPicks, noMood, useDevice } from "../store/device";
 import { dealMessage, saveMessage, stepMessage } from "./announce";
 import { BrowseCards, type BrowseCardsHandle } from "./BrowseCards";
@@ -155,21 +157,34 @@ export function DeckScreen() {
         return true;
       });
   }, [pages]);
-  const current: RecipeCard | undefined = cards[index];
+  // The places in the strip: the recipes, with the hand-off page before the
+  // first one outside the picked mood (ADR-0012 rule 19).
+  const moodPicked = mood.moods.length > 0;
+  const places = useMemo(() => placesFor(cards, moodPicked), [cards, moodPicked]);
+  const here = places[index];
+  const current: RecipeCard | undefined = here?.kind === "card" ? here.card : undefined;
 
   const { hasNextPage, isFetchingNextPage, fetchNextPage } = deck;
   useEffect(() => {
     // After a failure only Try again fetches, so a Retry-After wait is kept.
     if (
       cards.length > 0 &&
-      needsMore(index, cards.length, REFILL_AT) &&
+      needsMore(index, places.length, REFILL_AT) &&
       hasNextPage &&
       !isFetchingNextPage &&
       !deck.isError
     ) {
       void fetchNextPage();
     }
-  }, [index, cards.length, hasNextPage, isFetchingNextPage, fetchNextPage, deck.isError]);
+  }, [
+    index,
+    cards.length,
+    places.length,
+    hasNextPage,
+    isFetchingNextPage,
+    fetchNextPage,
+    deck.isError,
+  ]);
   // The place after the last loaded recipe always exists: the closing page,
   // a note while the next page loads, or why it failed with Try again.
   const atEnd = endFace({ hasNextPage, failed: deck.isError && !isFetchingNextPage });
@@ -235,19 +250,26 @@ export function DeckScreen() {
   // on screen turns that place into a recipe: say which one, as a step would.
   const [waitingAt, setWaitingAt] = useState<string | null>(null);
   const placeKey = `${dealKey}:${String(index)}`;
-  if (!current && atEnd !== "closing" && cards.length > 0 && waitingAt !== placeKey) {
+  if (!here && atEnd !== "closing" && cards.length > 0 && waitingAt !== placeKey) {
     setWaitingAt(placeKey);
   }
-  if (current && waitingAt === placeKey) {
+  if (here && waitingAt === placeKey) {
     setWaitingAt(null);
-    setAnnouncement(stepMessage(current, index, endText));
+    setAnnouncement(placeMessage(index));
+  }
+
+  /** What a screen reader hears on arriving at a place. */
+  function placeMessage(at: number): string {
+    const spot = places[at];
+    if (spot?.kind === "handoff") return `${handoffText(mood, spot.inMood).title}.`;
+    return stepMessage(spot?.card, (spot?.number ?? 0) - 1, endText);
   }
 
   function moved(to: number) {
     setPlace({ deal: dealKey, index: to });
     setSavedNote(null);
     markSwipeHintSeen();
-    setAnnouncement(stepMessage(cards[to], to, endText));
+    setAnnouncement(placeMessage(to));
   }
 
   function toggleSave(card: RecipeCard) {
@@ -397,7 +419,24 @@ export function DeckScreen() {
   }
 
   function renderItem(at: number, isCurrent: boolean) {
-    const card = cards[at];
+    const spot = places[at];
+    if (spot?.kind === "handoff") {
+      const words = handoffText(mood, spot.inMood);
+      return (
+        <div className={styles.closing}>
+          <HandoffPage
+            next={places
+              .slice(at + 1, at + 4)
+              .flatMap((next) => (next.kind === "card" ? [next.card] : []))}
+            title={words.title}
+            message={words.message}
+            button={words.button}
+            onKeepGoing={() => strip.current?.step("left")}
+          />
+        </div>
+      );
+    }
+    const card = spot?.card;
     if (card) {
       return (
         <article
@@ -411,7 +450,7 @@ export function DeckScreen() {
             moods={mood.moods}
             weatherBadge={weatherBadge}
           />
-          {isCurrent && at === 0 && !swipeHintSeen && <SwipeHint />}
+          {isCurrent && spot.number === 1 && !swipeHintSeen && <SwipeHint />}
         </article>
       );
     }
@@ -434,7 +473,9 @@ export function DeckScreen() {
         <Recap
           cards={cards}
           saved={savedHere}
-          onFirst={() => strip.current?.jump(0)}
+          onFirst={() =>
+            strip.current?.jump(places.findIndex((place) => place.kind === "card"))
+          }
           short={short ? { count: firstPage.results.length, onShowMore: showMore } : null}
           byId={byId}
         />
@@ -442,7 +483,7 @@ export function DeckScreen() {
     );
   }
 
-  const position = index + 1;
+  const position = here?.kind === "card" ? here.number : 0;
 
   return (
     <main className={styles.screen}>
@@ -526,7 +567,7 @@ export function DeckScreen() {
                 key={dealKey}
                 ref={strip}
                 index={index}
-                last={cards.length}
+                last={places.length}
                 onIndex={moved}
                 onOpen={() => {
                   if (current) setAbout(current.id);
@@ -586,7 +627,7 @@ export function DeckScreen() {
                   data-kind="next"
                   aria-label="Next recipe"
                   aria-keyshortcuts="ArrowRight"
-                  disabled={index >= cards.length}
+                  disabled={index >= places.length}
                   onClick={() => strip.current?.step("left")}
                 >
                   ›
@@ -651,9 +692,7 @@ export function DeckScreen() {
                     No recipe matches this pantry with these picks.
                   </p>
                   <button type="button" className={styles.primary} onClick={showMore}>
-                    {wider.moods.length < mood.moods.length
-                      ? "Try without moods"
-                      : "Try every course"}
+                    Try every course
                   </button>
                 </>
               ) : picks !== null ? (
