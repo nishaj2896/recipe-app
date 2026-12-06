@@ -9,6 +9,7 @@ from recipe_app.domain.catalog import (
     IngredientCatalog,
     parse_catalog,
 )
+from recipe_app.domain.recipe_search import QueryResolver
 from tests.domain.factories import DATA_FILE, catalog, category, ingredient
 
 
@@ -272,3 +273,12 @@ def test_a_bad_ingredient_photo_names_the_ingredient() -> None:
 
     assert "potato" in str(caught.value)
     assert "image version" in str(caught.value)
+
+
+@pytest.mark.parametrize(
+    "spelling", ["amchur", "amchur powder", "aamchur", "aamchur powder", "amchoor"]
+)
+def test_common_amchur_spellings_name_dry_mango_powder(spelling: str) -> None:
+    real = parse_catalog(DATA_FILE.read_bytes())
+
+    assert "dry-mango-powder" in QueryResolver(real).resolve(spelling).ingredient_ids
