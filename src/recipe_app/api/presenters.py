@@ -2,9 +2,11 @@
 
 from collections.abc import Sequence
 
+from recipe_app.api.app_config import AppConfigFile
 from recipe_app.api.photos import PhotoLinks
 from recipe_app.api.schemas import (
     AllergenSource,
+    AppConfig,
     CardNutrition,
     CatalogIngredient,
     CategoryRef,
@@ -21,6 +23,7 @@ from recipe_app.api.schemas import (
     PlanAlternatives,
     PlannedPlate,
     PlateNutrition,
+    PlatformAppConfig,
     RecipeCard,
     RecipeDetail,
     RecipeIngredient,
@@ -233,6 +236,21 @@ def ingredients_response(
             )
             for item in listed_ingredients(catalog)
         ]
+    )
+
+
+def app_config_response(config: AppConfigFile) -> AppConfig:
+    """The launch config without the release history the app never needs."""
+    return AppConfig(
+        ios=PlatformAppConfig(
+            min_build=config.ios.min_build,
+            recommended_build=config.ios.recommended_build,
+        ),
+        android=PlatformAppConfig(
+            min_build=config.android.min_build,
+            recommended_build=config.android.recommended_build,
+        ),
+        flags=dict(sorted(config.flags.items())),
     )
 
 

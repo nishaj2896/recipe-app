@@ -4,6 +4,27 @@
  */
 
 export interface paths {
+  "/api/v1/app-config": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get App Config
+     * @description Build gates and feature switches for the mobile app (stovekin-mobile
+     *     ADR-0010 rule 10). The app ignores this when it can't reach it.
+     */
+    get: operations["get_app_config_api_v1_app_config_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/ingredients": {
     parameters: {
       query?: never;
@@ -236,6 +257,22 @@ export interface components {
       allergen: components["schemas"]["Allergen"];
       /** Ingredients */
       ingredients: components["schemas"]["IngredientRef"][];
+    };
+    /**
+     * AppConfig
+     * @description What the mobile app reads at launch. Store links are never sent: the
+     *     app holds them itself.
+     */
+    AppConfig: {
+      android: components["schemas"]["PlatformAppConfig"];
+      /**
+       * Flags
+       * @description Feature switches; a flag the app does not see counts as on.
+       */
+      flags: {
+        [key: string]: boolean;
+      };
+      ios: components["schemas"]["PlatformAppConfig"];
     };
     /**
      * Badge
@@ -847,6 +884,22 @@ export interface components {
       protein_g: number;
     };
     /**
+     * PlatformAppConfig
+     * @description Build gates for one platform (stovekin-mobile ADR-0010 rule 10).
+     */
+    PlatformAppConfig: {
+      /**
+       * Min Build
+       * @description Builds below this show a full-screen update page.
+       */
+      min_build: number;
+      /**
+       * Recommended Build
+       * @description Builds below this show a dismissible update banner.
+       */
+      recommended_build: number;
+    };
+    /**
      * Problem
      * @description RFC 9457 problem details; every error response uses this body.
      */
@@ -1257,6 +1310,45 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+  get_app_config_api_v1_app_config_get: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The ETag from the last response; 304 if unchanged. */
+        "If-None-Match"?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AppConfig"];
+        };
+      };
+      /** @description Not Modified */
+      304: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Internal Server Error */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
   list_ingredients_api_v1_ingredients_get: {
     parameters: {
       query?: never;

@@ -18,6 +18,7 @@ from recipe_app.api.problems import (
 )
 from recipe_app.api.readiness import draining
 from recipe_app.api.schemas import (
+    AppConfig,
     FindQuery,
     FoundRecipes,
     Health,
@@ -46,6 +47,10 @@ FIND_CACHE_CONTROL = "public, max-age=300"
 MAX_SUMMARY_IDS = 50
 # Store it, but ask before reusing it: a changed catalog is seen on the next load.
 CATALOG_CACHE_CONTROL = "public, no-cache"
+# Phones and HTTP caches may keep an answer up to 5 minutes, so a changed
+# minimum reaches phones within about 5 minutes (stovekin-mobile ADR-0010).
+# The api Worker does not cache it at the edge; every miss reaches the API.
+APP_CONFIG_CACHE_CONTROL = "public, max-age=300"
 IF_NONE_MATCH_DOC = {
     "parameters": [
         {
@@ -74,6 +79,11 @@ def get_service(request: Request) -> RecipeService:
 
 def get_ingredients_body(request: Request) -> CachedBody:
     body: CachedBody = request.app.state.ingredients_body
+    return body
+
+
+def get_app_config_body(request: Request) -> CachedBody:
+    body: CachedBody = request.app.state.app_config_body
     return body
 
 
@@ -307,6 +317,23 @@ async def list_staples(
     return _cached_response(cached, request.headers.get("if-none-match"))
 
 
+@router.get(
+    "/app-config",
+    tags=["app"],
+    response_model=AppConfig,
+    responses={304: {"description": "Not Modified"}, **problem_responses(500)},
+    openapi_extra=IF_NONE_MATCH_DOC,
+)
+async def get_app_config(
+    request: Request, cached: Annotated[CachedBody, Depends(get_app_config_body)]
+) -> Response:
+    """Build gates and feature switches for the mobile app (stovekin-mobile
+    ADR-0010 rule 10). The app ignores this when it can't reach it."""
+    return _cached_response(
+        cached, request.headers.get("if-none-match"), APP_CONFIG_CACHE_CONTROL
+    )
+
+
 @health_router.get(
     "/healthz", tags=["ops"], response_model=Health, responses=problem_responses(500)
 )
@@ -329,10 +356,14 @@ async def readyz() -> Ready | JSONResponse:
     return Ready(status="ready")
 
 
-def _cached_response(cached: CachedBody, if_none_match: str | None) -> Response:
+def _cached_response(
+    cached: CachedBody,
+    if_none_match: str | None,
+    cache_control: str = CATALOG_CACHE_CONTROL,
+) -> Response:
     # Read from the raw headers, not a Header() parameter: no header value can
     # fail validation, so these routes have no 422 to document.
-    headers = {"ETag": cached.etag, "Cache-Control": CATALOG_CACHE_CONTROL}
+    headers = {"ETag": cached.etag, "Cache-Control": cache_control}
     if if_none_match is not None and _matches(if_none_match, cached.etag):
         return Response(status_code=304, headers=headers)
     return Response(content=cached.body, media_type=JSON, headers=headers)
