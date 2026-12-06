@@ -181,6 +181,26 @@
         "title": "Course",
         "type": "string"
       },
+      "CourseLabel": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "short": {
+            "description": "The chip's shorter form.",
+            "title": "Short",
+            "type": "string"
+          }
+        },
+        "required": ["id", "label", "short"],
+        "title": "CourseLabel",
+        "type": "object"
+      },
       "Cuisine": {
         "enum": [
           "north-indian",
@@ -212,6 +232,31 @@
         "enum": ["vegan", "vegetarian", "egg", "non_veg"],
         "title": "Diet",
         "type": "string"
+      },
+      "DietLabel": {
+        "properties": {
+          "hint": {
+            "description": "The second line on the food rules screen.",
+            "title": "Hint",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "short": {
+            "description": "The chip's shorter form.",
+            "title": "Short",
+            "type": "string"
+          }
+        },
+        "required": ["id", "label", "short", "hint"],
+        "title": "DietLabel",
+        "type": "object"
       },
       "FieldError": {
         "properties": {
@@ -350,6 +395,26 @@
         "title": "FoundRecipes",
         "type": "object"
       },
+      "FreeFromLabel": {
+        "properties": {
+          "hint": {
+            "description": "The second line on the food rules screen.",
+            "title": "Hint",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": ["id", "label", "hint"],
+        "title": "FreeFromLabel",
+        "type": "object"
+      },
       "Goal": {
         "enum": ["high_protein", "lighter_meals", "balanced_carbs", "none"],
         "title": "Goal",
@@ -448,6 +513,95 @@
         },
         "required": ["date", "main_id"],
         "title": "KeepPlate",
+        "type": "object"
+      },
+      "LabelChoice": {
+        "description": "One entry of a fixed list, as both apps show it (ADR-0025).",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": ["id", "label"],
+        "title": "LabelChoice",
+        "type": "object"
+      },
+      "Labels": {
+        "description": "The words for every fixed list, each in display order (ADR-0025).\nAn app shows a value it does not know by its label here, and hides it\nonly when no label is given.",
+        "properties": {
+          "allergens": {
+            "items": {
+              "$ref": "#/components/schemas/LabelChoice"
+            },
+            "title": "Allergens",
+            "type": "array"
+          },
+          "courses": {
+            "items": {
+              "$ref": "#/components/schemas/CourseLabel"
+            },
+            "title": "Courses",
+            "type": "array"
+          },
+          "cuisines": {
+            "items": {
+              "$ref": "#/components/schemas/LabelChoice"
+            },
+            "title": "Cuisines",
+            "type": "array"
+          },
+          "diets": {
+            "items": {
+              "$ref": "#/components/schemas/DietLabel"
+            },
+            "title": "Diets",
+            "type": "array"
+          },
+          "free_from": {
+            "items": {
+              "$ref": "#/components/schemas/FreeFromLabel"
+            },
+            "title": "Free From",
+            "type": "array"
+          },
+          "moods": {
+            "items": {
+              "$ref": "#/components/schemas/LabelChoice"
+            },
+            "title": "Moods",
+            "type": "array"
+          },
+          "times": {
+            "items": {
+              "$ref": "#/components/schemas/LabelChoice"
+            },
+            "title": "Times",
+            "type": "array"
+          },
+          "weather": {
+            "items": {
+              "$ref": "#/components/schemas/WeatherLabel"
+            },
+            "title": "Weather",
+            "type": "array"
+          }
+        },
+        "required": [
+          "diets",
+          "times",
+          "courses",
+          "moods",
+          "weather",
+          "cuisines",
+          "allergens",
+          "free_from"
+        ],
+        "title": "Labels",
         "type": "object"
       },
       "MainProtein": {
@@ -2050,6 +2204,26 @@
         "title": "Weather",
         "type": "string"
       },
+      "WeatherLabel": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "pick": {
+            "description": "The badge on a card that suits this weather.",
+            "title": "Pick",
+            "type": "string"
+          }
+        },
+        "required": ["id", "label", "pick"],
+        "title": "WeatherLabel",
+        "type": "object"
+      },
       "WeekPlan": {
         "properties": {
           "average": {
@@ -2163,6 +2337,50 @@
         },
         "summary": "List Ingredients",
         "tags": ["catalog"]
+      }
+    },
+    "/api/v1/labels": {
+      "get": {
+        "description": "The words for every fixed list, in display order (ADR-0025). Both apps\nkeep a bundled copy for when this can't be reached.",
+        "operationId": "get_labels_api_v1_labels_get",
+        "parameters": [
+          {
+            "description": "The ETag from the last response; 304 if unchanged.",
+            "in": "header",
+            "name": "If-None-Match",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Labels"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "304": {
+            "description": "Not Modified"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Get Labels",
+        "tags": ["app"]
       }
     },
     "/api/v1/plans/alternatives": {

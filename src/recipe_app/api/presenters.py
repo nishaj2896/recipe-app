@@ -3,6 +3,7 @@
 from collections.abc import Sequence
 
 from recipe_app.api.app_config import AppConfigFile
+from recipe_app.api.labels import LabelsFile
 from recipe_app.api.photos import PhotoLinks
 from recipe_app.api.schemas import (
     AllergenSource,
@@ -15,6 +16,7 @@ from recipe_app.api.schemas import (
     IgnoredIngredient,
     IngredientRef,
     IngredientsResponse,
+    Labels,
     Nutrition,
     PairCard,
     PlanAhead,
@@ -376,3 +378,8 @@ def _plan_ahead(recipe: Recipe) -> PlanAhead | None:
 
 def _refs(items: tuple[Ingredient, ...]) -> list[IngredientRef]:
     return [IngredientRef(id=item.id, name=item.name) for item in items]
+
+
+def labels_response(labels: LabelsFile) -> Labels:
+    """The labels file as sent, in the file's order (ADR-0025)."""
+    return Labels.model_validate(labels.model_dump())

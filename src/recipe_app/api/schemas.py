@@ -792,6 +792,45 @@ class AppConfig(BaseModel):
     )
 
 
+class LabelChoice(BaseModel):
+    """One entry of a fixed list, as both apps show it (ADR-0025)."""
+
+    id: str
+    label: str
+
+
+class DietLabel(LabelChoice):
+    short: str = Field(description="The chip's shorter form.")
+    hint: str = Field(description="The second line on the food rules screen.")
+
+
+class CourseLabel(LabelChoice):
+    short: str = Field(description="The chip's shorter form.")
+
+
+class WeatherLabel(LabelChoice):
+    pick: str = Field(description="The badge on a card that suits this weather.")
+
+
+class FreeFromLabel(LabelChoice):
+    hint: str = Field(description="The second line on the food rules screen.")
+
+
+class Labels(BaseModel):
+    """The words for every fixed list, each in display order (ADR-0025).
+    An app shows a value it does not know by its label here, and hides it
+    only when no label is given."""
+
+    diets: list[DietLabel]
+    times: list[LabelChoice]
+    courses: list[CourseLabel]
+    moods: list[LabelChoice]
+    weather: list[WeatherLabel]
+    cuisines: list[LabelChoice]
+    allergens: list[LabelChoice]
+    free_from: list[FreeFromLabel]
+
+
 class Health(BaseModel):
     status: Literal["ok"]
 
