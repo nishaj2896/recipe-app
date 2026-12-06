@@ -20,6 +20,30 @@ interface Props {
   byId: ReadonlyMap<string, CatalogIngredient>;
 }
 
+/** Up to three dishes fanned out like cards: the first on top. */
+export function DishFan({ cards }: { cards: readonly RecipeCard[] }) {
+  return (
+    <div className={styles.fan} aria-hidden="true">
+      {cards.slice(0, 3).map((card, i) => (
+        <div key={card.id} className={styles.fanPhoto} data-place={i}>
+          {card.image ? (
+            <DishPhoto
+              {...card.image}
+              recipeId={card.id}
+              alt=""
+              className={styles.fanImage}
+              displayWidth={240}
+              artSize={150}
+            />
+          ) : (
+            <DishArt recipeId={card.id} size={150} />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /**
  * The page after the last recipe (ADR-0006 rule 11): the deal's first three
  * dishes fanned out, "That's every match for now", a way back to the first,
@@ -48,24 +72,7 @@ export function Recap({ cards, saved, onFirst, short, byId }: Props) {
 
   return (
     <section className={styles.recap} aria-labelledby="recap-title">
-      <div className={styles.fan} aria-hidden="true">
-        {cards.slice(0, 3).map((card, i) => (
-          <div key={card.id} className={styles.fanPhoto} data-place={i}>
-            {card.image ? (
-              <DishPhoto
-                {...card.image}
-                recipeId={card.id}
-                alt=""
-                className={styles.fanImage}
-                displayWidth={240}
-                artSize={150}
-              />
-            ) : (
-              <DishArt recipeId={card.id} size={150} />
-            )}
-          </div>
-        ))}
-      </div>
+      <DishFan cards={cards} />
       <h1 id="recap-title" className={styles.title}>
         That's every match <br />
         for now

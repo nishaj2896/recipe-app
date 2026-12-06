@@ -582,7 +582,7 @@ test("a card that suits the weather picked says so, and shows the picked moods i
     },
   });
   await openDeck(() => ({
-    results: [{ ...matar, weather_fit: true }],
+    results: [{ ...matar, weather_fit: true, moods: ["comforting"], in_mood: true }],
     next_cursor: null,
     ignored_ingredients: [],
   }));
@@ -591,13 +591,14 @@ test("a card that suits the weather picked says so, and shows the picked moods i
   expect(within(topCard()).getByText("Comforting")).toBeInTheDocument();
 });
 
-test("a short first deck offers more: first without moods, then without courses", async () => {
+test("a short first deck offers more without courses, and keeps the moods", async () => {
   useDevice.setState({
     mood: { courses: ["mains"], time: "15", moods: ["spicy"], weather: [] },
   });
+  const inMood = DECK.map((card) => ({ ...card, in_mood: true }));
   const { user, api } = await openDeck((body) => ({
-    // Fewer than 5 with moods, the whole deck without.
-    results: body.moods.length > 0 ? [matar] : DECK,
+    // Fewer than 5 with courses, the whole deck without.
+    results: body.courses.length > 0 ? inMood.slice(0, 1) : inMood,
     next_cursor: null,
     ignored_ingredients: [],
   }));
@@ -612,36 +613,24 @@ test("a short first deck offers more: first without moods, then without courses"
   // Nothing was hidden, so the new deal starts from the first match again.
   await nextCardIs("Matar Paneer");
   expect(api.searches[1]).toMatchObject({
-    moods: [],
-    courses: ["mains"],
+    moods: ["spicy"],
+    courses: [],
     max_total_minutes: 15,
     cursor: null,
   });
   // The chip says what this deck dealt; the saved picks stay as they were.
   expect(
-    screen.getByRole("link", { name: "Your picks: Mains · 15 minutes" }),
+    screen.getByRole("link", { name: "Your picks: 15 minutes · Spicy" }),
   ).toBeInTheDocument();
-  expect(useDevice.getState().mood.moods).toEqual(["spicy"]);
-
-  // Still short with courses: the next offer drops them.
-  await user.click(nextButton());
-  await nextCardIs("Aloo Gobi");
-  await user.click(nextButton());
-  await nextCardIs("Egg Bhurji");
-  await user.click(nextButton());
-  await user.click(await screen.findByRole("button", { name: "Show more" }));
-  await user.click(await screen.findByRole("button", { name: "Skip" }));
-  await waitFor(() => {
-    expect(api.searches[2]).toMatchObject({ moods: [], courses: [] });
-  });
+  expect(useDevice.getState().mood.courses).toEqual(["mains"]);
 });
 
-test("when the picks leave nothing to cook, the deck offers to drop moods", async () => {
+test("when the courses leave nothing to cook, the deck offers every course", async () => {
   useDevice.setState({
-    mood: { courses: [], time: "any", moods: ["smoky"], weather: [] },
+    mood: { courses: ["desserts"], time: "any", moods: [], weather: [] },
   });
   const { user, api } = await openDeck((body) => ({
-    results: body.moods.length > 0 ? [] : DECK,
+    results: body.courses.length > 0 ? [] : DECK,
     next_cursor: null,
     ignored_ingredients: [],
   }));
@@ -649,11 +638,62 @@ test("when the picks leave nothing to cook, the deck offers to drop moods", asyn
   expect(
     screen.getByText("No recipe matches this pantry with these picks."),
   ).toBeInTheDocument();
-  await user.click(screen.getByRole("button", { name: "Try without moods" }));
+  await user.click(screen.getByRole("button", { name: "Try every course" }));
   await user.click(await screen.findByRole("button", { name: "Skip" }));
 
   await nextCardIs("Matar Paneer");
-  expect(api.searches[1]).toMatchObject({ moods: [] });
+  expect(api.searches[1]).toMatchObject({ courses: [] });
+});
+
+test("after the recipes in the mood, a page hands off to the rest", async () => {
+  useDevice.setState({
+    mood: { courses: ["mains"], time: "any", moods: ["savoury"], weather: [] },
+  });
+  const { user } = await openDeck(() => ({
+    results: [
+      { ...matar, moods: ["savoury"], in_mood: true },
+      { ...aloo, moods: ["creamy", "tangy"], in_mood: false },
+    ],
+    next_cursor: null,
+    ignored_ingredients: [],
+  }));
+
+  expect(within(topCard()).getByText("Savoury")).toBeInTheDocument();
+  await user.click(nextButton());
+  expect(
+    await screen.findByRole("heading", { name: "That's every savoury main" }),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText(
+      "You've seen the one savoury main for this pantry. More mains use what you have, in other moods.",
+    ),
+  ).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Change my mood" })).toHaveAttribute(
+    "href",
+    "/mood",
+  );
+  await user.click(screen.getByRole("button", { name: "Keep going" }));
+  await nextCardIs("Aloo Gobi");
+  // Its own moods, so it's clear why it is here; the hand-off took no number.
+  expect(within(topCard()).getByText("Creamy · Tangy")).toBeInTheDocument();
+  expect(screen.getByText("Your deck · 2 of 2")).toBeInTheDocument();
+});
+
+test("when nothing is in the mood, the deal opens with the hand-off page", async () => {
+  useDevice.setState({
+    mood: { courses: [], time: "any", moods: ["smoky"], weather: [] },
+  });
+  const { user } = await openDeck(() => ({
+    results: DECK.map((card) => ({ ...card, in_mood: false })),
+    next_cursor: null,
+    ignored_ingredients: [],
+  }));
+
+  expect(
+    screen.getByRole("heading", { name: "No smoky recipes for this pantry yet" }),
+  ).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Show my recipes" }));
+  await nextCardIs("Matar Paneer");
 });
 
 test("the food rules are never widened: a time limit alone sends you to the picks", async () => {

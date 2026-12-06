@@ -70,11 +70,10 @@ export function pickedCount(mood: MoodPicks): number {
 
 /**
  * The picks for "Show more?" when the first deck runs short (ADR-0012 rule
- * 13): first without moods, then without courses; null when neither is left
- * to drop. Weather never filters and the time is kept, so neither is dropped.
+ * 13): without courses; null when none is picked. Moods and weather never
+ * filter (ADR-0012 rule 19) and the time is kept, so none is dropped.
  */
 export function widened(mood: MoodPicks): MoodPicks | null {
-  if (mood.moods.length > 0) return { ...mood, moods: [] };
   if (mood.courses.length > 0) return { ...mood, courses: [] };
   return null;
 }
