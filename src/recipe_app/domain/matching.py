@@ -21,8 +21,13 @@ class IgnoredReason(StrEnum):
 
 
 # A timed deck puts a recipe with a plan-ahead wait below every recipe
-# without one (ADR-0009 rule 6). Larger than any fit: one per mood plus weather.
+# without one (ADR-0009 rule 6). Larger than any fit: two per mood plus weather.
 WAIT_DEMOTION = 100
+
+# Each picked mood a recipe has counts this much in `fit`, so one mood
+# outranks a weather on its own and every recipe in the mood comes before
+# every recipe outside it (ADR-0012 rule 19).
+MOOD_WEIGHT = 2
 
 
 @dataclass(frozen=True, slots=True)
@@ -61,9 +66,16 @@ class ScoredMatch:
 
     @property
     def fit(self) -> int:
-        """Picked moods it has, plus 1 for a picked weather (ADR-0012 rule 6),
-        less WAIT_DEMOTION when a timed deck must plan ahead (ADR-0009 rule 6)."""
-        return self.mood_fit + self.weather_fit - (WAIT_DEMOTION if self.waits else 0)
+        """MOOD_WEIGHT per picked mood it has, plus 1 for a picked weather
+        (ADR-0012 rules 6 and 19), less WAIT_DEMOTION when a timed deck must
+        plan ahead (ADR-0009 rule 6)."""
+        return _fit(self.mood_fit, self.weather_fit, self.waits)
+
+    @property
+    def in_mood(self) -> bool:
+        """Has a picked mood and is not demoted for a wait: dealt before the
+        rest of the pantry's matches (ADR-0012 rule 19)."""
+        return self.mood_fit > 0 and not self.waits
 
 
 @dataclass(frozen=True, slots=True)
@@ -78,9 +90,20 @@ class AllStaplesMatch:
 
     @property
     def fit(self) -> int:
-        """Picked moods it has, plus 1 for a picked weather (ADR-0012 rule 6),
-        less WAIT_DEMOTION when a timed deck must plan ahead (ADR-0009 rule 6)."""
-        return self.mood_fit + self.weather_fit - (WAIT_DEMOTION if self.waits else 0)
+        """MOOD_WEIGHT per picked mood it has, plus 1 for a picked weather
+        (ADR-0012 rules 6 and 19), less WAIT_DEMOTION when a timed deck must
+        plan ahead (ADR-0009 rule 6)."""
+        return _fit(self.mood_fit, self.weather_fit, self.waits)
+
+    @property
+    def in_mood(self) -> bool:
+        """Has a picked mood and is not demoted for a wait: dealt before the
+        rest of the pantry's matches (ADR-0012 rule 19)."""
+        return self.mood_fit > 0 and not self.waits
+
+
+def _fit(mood_fit: int, weather_fit: bool, waits: bool) -> int:
+    return MOOD_WEIGHT * mood_fit + weather_fit - (WAIT_DEMOTION if waits else 0)
 
 
 class PantryError(ValueError):

@@ -97,6 +97,7 @@ export function recipe(
     courses: ["mains"],
     moods: ["comforting"],
     weather_fit: false,
+    in_mood: false,
     jain: false,
     allergens: [],
     nutrition: null,

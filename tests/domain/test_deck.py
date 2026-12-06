@@ -117,3 +117,76 @@ def test_small_all_staples_deck_fills_to_size() -> None:
 def test_size_out_of_range_raises(size: int) -> None:
     with pytest.raises(ValueError, match="size"):
         build_deck(ranking(1, 1), size)
+
+
+def mood_ranking(scored: tuple[int, int], all_staples: tuple[int, int]) -> Ranking:
+    """Each tier as (in the mood, outside it), already in sort order.
+
+    Scored recipes are numbered from 1, all-staples ones from 1001.
+    """
+
+    def scored_match(n: int, mood_fit: int) -> ScoredMatch:
+        return ScoredMatch(
+            recipe(n), (), (), (), score_int=0, match_tenths=0, mood_fit=mood_fit
+        )
+
+    def staples_match(n: int, mood_fit: int) -> AllStaplesMatch:
+        return AllStaplesMatch(recipe(n), (), mood_fit=mood_fit)
+
+    mood, rest = scored
+    staples_mood, staples_rest = all_staples
+    return Ranking(
+        scored=tuple(
+            scored_match(n, 1 if n <= mood else 0) for n in range(1, mood + rest + 1)
+        ),
+        all_staples=tuple(
+            staples_match(n, 1 if n < 1001 + staples_mood else 0)
+            for n in range(1001, 1001 + staples_mood + staples_rest)
+        ),
+    )
+
+
+def dealt(deck: Deck) -> list[tuple[int, bool]]:
+    return [(m.recipe.id.int, m.in_mood) for m in deck.cards]
+
+
+def test_the_mood_band_is_dealt_before_the_rest() -> None:
+    """ADR-0012 rule 19: in the mood, scored then all-staples, then the rest."""
+    deck = build_deck(mood_ranking(scored=(3, 5), all_staples=(1, 4)), MAX_DECK_SIZE)
+
+    assert dealt(deck) == [
+        (1, True),
+        (2, True),
+        (3, True),
+        (1001, True),
+        (4, False),
+        (5, False),
+        (6, False),
+        (7, False),
+        (8, False),
+        (1002, False),
+        (1003, False),
+    ]
+    assert (deck.in_mood_scored, deck.in_mood_all_staples) == (3, 1)
+
+
+def test_an_unfinished_mood_band_keeps_the_rest_for_later() -> None:
+    """The band's all-staples card would otherwise follow cards outside it."""
+    source = mood_ranking(scored=(25, 5), all_staples=(3, 3))
+
+    first = build_deck(source, MAX_DECK_SIZE)
+    second = build_deck(skip(source, first), MAX_DECK_SIZE)
+
+    assert counts(first) == (18, 2)
+    assert all(in_mood for _, in_mood in dealt(first))
+    assert dealt(second)[:8] == [(n, True) for n in range(19, 26)] + [(1003, True)]
+    assert not any(in_mood for _, in_mood in dealt(second)[8:])
+
+
+def test_with_no_mood_picked_the_deal_is_unchanged() -> None:
+    source = ranking(30, 10)
+
+    deck = build_deck(source, MAX_DECK_SIZE)
+
+    assert (deck.in_mood_scored, deck.in_mood_all_staples) == (0, 0)
+    assert deck.cards == source.scored[:18] + source.all_staples[:2]

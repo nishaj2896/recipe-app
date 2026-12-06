@@ -471,6 +471,11 @@ class RecipeCard(BaseModel):
     weather_fit: bool = Field(
         description="Suits a requested `weather`, for the weather badge."
     )
+    in_mood: bool = Field(
+        description="Has a requested mood and is dealt with them, before every "
+        "card that is not; always false when no mood is requested "
+        "(ADR-0012 rule 19)."
+    )
     jain: bool = Field(
         description="Vegan or vegetarian with no onion, garlic, roots, "
         "mushrooms or honey (ADR-0012 rule 2)."

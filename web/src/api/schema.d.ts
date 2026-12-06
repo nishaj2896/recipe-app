@@ -964,6 +964,11 @@ export interface components {
       id: string;
       image: components["schemas"]["RecipeImage"] | null;
       /**
+       * In Mood
+       * @description Has a requested mood and is dealt with them, before every card that is not; always false when no mood is requested (ADR-0012 rule 19).
+       */
+      in_mood: boolean;
+      /**
        * Jain
        * @description Vegan or vegetarian with no onion, garlic, roots, mushrooms or honey (ADR-0012 rule 2).
        */

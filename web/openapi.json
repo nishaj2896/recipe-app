@@ -1329,6 +1329,11 @@
               }
             ]
           },
+          "in_mood": {
+            "description": "Has a requested mood and is dealt with them, before every card that is not; always false when no mood is requested (ADR-0012 rule 19).",
+            "title": "In Mood",
+            "type": "boolean"
+          },
           "jain": {
             "description": "Vegan or vegetarian with no onion, garlic, roots, mushrooms or honey (ADR-0012 rule 2).",
             "title": "Jain",
@@ -1429,6 +1434,7 @@
           "courses",
           "moods",
           "weather_fit",
+          "in_mood",
           "jain",
           "allergens",
           "gluten_free_oats",
