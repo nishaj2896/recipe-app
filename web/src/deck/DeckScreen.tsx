@@ -690,7 +690,9 @@ export function DeckScreen() {
       </p>
 
       <AnimatePresence>
-        {showScene && !deck.isError && (
+        {/* Only a failed first page ends the scene early: a next page that
+            fails while it plays must not leave the deck hidden behind it. */}
+        {showScene && !(deck.isError && cards.length === 0) && (
           <CookingScene
             key={dealKey}
             ingredients={pantry.flatMap((id) => byId.get(id) ?? [])}
