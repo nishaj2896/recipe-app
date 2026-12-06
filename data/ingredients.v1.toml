@@ -199,7 +199,7 @@ name = "Bitter gourd"
 class = "A"
 diet = "vegan"
 category = "vegetables"
-search_terms = ["bitter melon"]
+search_terms = ["bitter melon", "karela"]
 
 [[ingredient]]
 id = "bok-choy"
@@ -215,7 +215,7 @@ name = "Bottle gourd"
 class = "A"
 diet = "vegan"
 category = "vegetables"
-search_terms = ["calabash"]
+search_terms = ["calabash", "lauki", "doodhi", "ghiya"]
 
 [[ingredient]]
 id = "brinjal"
@@ -223,7 +223,7 @@ name = "Brinjal"
 class = "A"
 diet = "vegan"
 category = "vegetables"
-search_terms = ["aubergine", "eggplant"]
+search_terms = ["aubergine", "eggplant", "baingan"]
 jain = false
 
 [[ingredient]]
@@ -262,7 +262,7 @@ class = "A"
 diet = "vegan"
 category = "vegetables"
 image = { version = "daa36fcf8d09", sizes = [400, 800], alt = "Cabbage" }
-search_terms = ["green cabbage"]
+search_terms = ["green cabbage", "patta gobi", "band gobi"]
 
 [[ingredient]]
 id = "canned-tomatoes"
@@ -296,6 +296,7 @@ name = "Cauliflower"
 class = "A"
 diet = "vegan"
 category = "vegetables"
+search_terms = ["gobi", "phool gobi"]
 jain = false
 
 [[ingredient]]
@@ -351,7 +352,7 @@ name = "Colocasia"
 class = "A"
 diet = "vegan"
 category = "vegetables"
-search_terms = ["taro root", "taro"]
+search_terms = ["taro root", "taro", "arbi", "arvi"]
 jain = false
 
 [[ingredient]]
@@ -433,7 +434,7 @@ name = "Fenugreek leaves"
 class = "A"
 diet = "vegan"
 category = "vegetables"
-search_terms = ["fresh fenugreek"]
+search_terms = ["fresh fenugreek", "methi", "methi leaves", "fresh methi"]
 
 [[ingredient]]
 id = "flat-beans"
@@ -476,6 +477,7 @@ class = "S"
 kind = "fresh"
 diet = "vegan"
 category = "vegetables"
+search_terms = ["lahsun", "lasun"]
 jain = false
 
 [[ingredient]]
@@ -486,7 +488,7 @@ kind = "fresh"
 diet = "vegan"
 category = "vegetables"
 image = { version = "b022e6bb205f", sizes = [400, 800], alt = "Ginger" }
-search_terms = ["fresh ginger"]
+search_terms = ["fresh ginger", "adrak"]
 jain = false
 
 [[ingredient]]
@@ -505,7 +507,7 @@ kind = "fresh"
 diet = "vegan"
 category = "vegetables"
 image = { version = "090a2f253bd4", sizes = [400, 800], alt = "Green chillies" }
-search_terms = ["green chili", "green chilli"]
+search_terms = ["green chili", "green chilli", "hari mirch"]
 
 [[ingredient]]
 id = "green-pigeon-peas"
@@ -593,6 +595,7 @@ name = "Mustard greens"
 class = "A"
 diet = "vegan"
 category = "vegetables"
+search_terms = ["sarson", "sarson ka saag"]
 allergens = ["mustard"]
 
 [[ingredient]]
@@ -609,7 +612,7 @@ name = "Okra"
 class = "A"
 diet = "vegan"
 category = "vegetables"
-search_terms = ["lady finger", "ladies finger"]
+search_terms = ["lady finger", "ladies finger", "bhindi"]
 
 [[ingredient]]
 id = "onion"
@@ -618,7 +621,7 @@ class = "S"
 kind = "fresh"
 diet = "vegan"
 category = "vegetables"
-search_terms = ["red onion", "white onion"]
+search_terms = ["red onion", "white onion", "pyaz", "pyaaz"]
 jain = false
 
 [[ingredient]]
@@ -644,7 +647,7 @@ class = "B"
 diet = "vegan"
 category = "vegetables"
 image = { version = "068d04695d19", sizes = [400, 800], alt = "Peas" }
-search_terms = ["green peas", "frozen peas", "garden peas"]
+search_terms = ["green peas", "frozen peas", "garden peas", "matar", "mutter"]
 
 [[ingredient]]
 id = "pickled-jalapenos"
@@ -666,6 +669,7 @@ name = "Potato"
 class = "A"
 diet = "vegan"
 category = "vegetables"
+search_terms = ["aloo", "alu"]
 image = { version = "4b72ce3e8dee", sizes = [400, 800], alt = "Potato" }
 jain = false
 
@@ -675,7 +679,7 @@ name = "Pumpkin"
 class = "A"
 diet = "vegan"
 category = "vegetables"
-search_terms = ["red pumpkin"]
+search_terms = ["red pumpkin", "kaddu"]
 
 [[ingredient]]
 id = "radish"
@@ -683,7 +687,7 @@ name = "Radish"
 class = "A"
 diet = "vegan"
 category = "vegetables"
-search_terms = ["white radish", "daikon"]
+search_terms = ["white radish", "daikon", "mooli"]
 jain = false
 
 [[ingredient]]
@@ -692,7 +696,7 @@ name = "Raw banana"
 class = "A"
 diet = "vegan"
 category = "vegetables"
-search_terms = ["green banana", "plantain"]
+search_terms = ["green banana", "plantain", "kachha kela"]
 
 [[ingredient]]
 id = "raw-jackfruit"
@@ -708,7 +712,7 @@ name = "Raw mango"
 class = "A"
 diet = "vegan"
 category = "vegetables"
-search_terms = ["green mango"]
+search_terms = ["green mango", "kachi kairi", "kairi"]
 
 [[ingredient]]
 id = "raw-papaya"
@@ -731,7 +735,7 @@ name = "Ridge gourd"
 class = "A"
 diet = "vegan"
 category = "vegetables"
-search_terms = ["luffa"]
+search_terms = ["luffa", "turai", "tori"]
 
 [[ingredient]]
 id = "roasted-red-peppers"
@@ -797,6 +801,7 @@ name = "Spinach"
 class = "A"
 diet = "vegan"
 category = "vegetables"
+search_terms = ["palak"]
 image = { version = "66ca52addd43", sizes = [400, 800], alt = "Spinach" }
 
 [[ingredient]]
@@ -874,6 +879,7 @@ class = "S"
 kind = "fresh"
 diet = "vegan"
 category = "vegetables"
+search_terms = ["tamatar"]
 
 [[ingredient]]
 id = "tomato-paste"
@@ -1444,7 +1450,7 @@ name = "Black chickpeas"
 class = "A"
 diet = "vegan"
 category = "dals-and-pulses"
-search_terms = ["bengal gram", "brown chickpeas"]
+search_terms = ["bengal gram", "brown chickpeas", "kala chana"]
 
 [[ingredient]]
 id = "black-urad-dal"
@@ -1502,7 +1508,7 @@ class = "A"
 diet = "vegan"
 category = "dals-and-pulses"
 image = { version = "eb72a55b3953", sizes = [400, 800], alt = "Chickpeas" }
-search_terms = ["garbanzo beans", "canned chickpeas"]
+search_terms = ["garbanzo beans", "canned chickpeas", "kabuli chana", "safed chana"]
 
 [[ingredient]]
 id = "dried-fava-beans"
@@ -1532,6 +1538,7 @@ name = "Dried white peas"
 class = "A"
 diet = "vegan"
 category = "dals-and-pulses"
+search_terms = ["safed matar", "matar"]
 
 [[ingredient]]
 id = "flageolet-beans"
@@ -1576,7 +1583,7 @@ name = "Kidney beans"
 class = "A"
 diet = "vegan"
 category = "dals-and-pulses"
-search_terms = ["red kidney beans", "canned kidney beans"]
+search_terms = ["red kidney beans", "canned kidney beans", "rajma"]
 
 [[ingredient]]
 id = "masoor-dal"
@@ -1639,7 +1646,7 @@ name = "Toor dal"
 class = "A"
 diet = "vegan"
 category = "dals-and-pulses"
-search_terms = ["split pigeon peas", "pigeon pea lentils"]
+search_terms = ["split pigeon peas", "pigeon pea lentils", "arhar dal", "tuvar dal", "tur dal"]
 
 [[ingredient]]
 id = "urad-dal"
@@ -1793,7 +1800,7 @@ class = "B"
 diet = "vegetarian"
 category = "dairy-and-eggs"
 image = { version = "310b2176384f", sizes = [400, 800], alt = "Curd" }
-search_terms = ["yogurt", "yoghurt", "plain yogurt"]
+search_terms = ["yogurt", "yoghurt", "plain yogurt", "dahi"]
 allergens = ["dairy"]
 
 [[ingredient]]
@@ -2200,7 +2207,7 @@ name = "Flattened rice"
 class = "A"
 diet = "vegan"
 category = "rice-and-grains"
-search_terms = ["beaten rice"]
+search_terms = ["beaten rice", "poha", "aval"]
 
 [[ingredient]]
 id = "fonio"
@@ -2328,6 +2335,7 @@ name = "Puffed rice"
 class = "A"
 diet = "vegan"
 category = "rice-and-grains"
+search_terms = ["murmura", "kurmura", "mamra"]
 
 [[ingredient]]
 id = "quinoa"
@@ -2386,7 +2394,7 @@ name = "Sago"
 class = "A"
 diet = "vegan"
 category = "rice-and-grains"
-search_terms = ["sago pearls", "tapioca pearls", "boba"]
+search_terms = ["sago pearls", "tapioca pearls", "boba", "sabudana"]
 
 [[ingredient]]
 id = "sorghum"
@@ -2522,7 +2530,7 @@ name = "Indian vermicelli"
 class = "A"
 diet = "vegan"
 category = "pasta-and-noodles"
-search_terms = ["roasted vermicelli"]
+search_terms = ["roasted vermicelli", "semiya", "seviyan"]
 allergens = ["gluten"]
 
 [[ingredient]]
@@ -3116,7 +3124,7 @@ kind = "fresh"
 diet = "vegan"
 category = "fruits"
 image = { version = "17fb0c3e5029", sizes = [400, 800], alt = "Lemon" }
-search_terms = ["lemon juice"]
+search_terms = ["lemon juice", "nimbu"]
 
 [[ingredient]]
 id = "lime"
@@ -3314,7 +3322,7 @@ kind = "fresh"
 diet = "vegan"
 category = "fresh-herbs"
 image = { version = "e830825349c6", sizes = [400, 800], alt = "Coriander leaves" }
-search_terms = ["cilantro", "fresh coriander"]
+search_terms = ["cilantro", "fresh coriander", "dhania", "dhaniya", "hara dhania"]
 
 [[ingredient]]
 id = "curry-leaves"
@@ -3323,6 +3331,7 @@ class = "S"
 kind = "fresh"
 diet = "vegan"
 category = "fresh-herbs"
+search_terms = ["kadi patta", "kari patta", "kadhi patta"]
 image = { version = "9b04bd68b9e0", sizes = [400, 800], alt = "Curry leaves" }
 
 [[ingredient]]
@@ -3362,7 +3371,7 @@ class = "B"
 diet = "vegan"
 category = "fresh-herbs"
 image = { version = "9412124962b1", sizes = [400, 800], alt = "Mint" }
-search_terms = ["mint leaves"]
+search_terms = ["mint leaves", "pudina"]
 
 [[ingredient]]
 id = "oregano"
@@ -3451,6 +3460,7 @@ name = "Almonds"
 class = "B"
 diet = "vegan"
 category = "nuts-seeds-and-dried-fruit"
+search_terms = ["badam"]
 allergens = ["tree-nuts"]
 
 [[ingredient]]
@@ -3493,7 +3503,7 @@ class = "B"
 diet = "vegan"
 category = "nuts-seeds-and-dried-fruit"
 image = { version = "ee526695d792", sizes = [400, 800], alt = "Cashews" }
-search_terms = ["cashew nuts"]
+search_terms = ["cashew nuts", "kaju"]
 allergens = ["tree-nuts"]
 
 [[ingredient]]
@@ -3642,7 +3652,7 @@ name = "Fox nuts"
 class = "A"
 diet = "vegan"
 category = "nuts-seeds-and-dried-fruit"
-search_terms = ["lotus seeds", "puffed lotus seeds"]
+search_terms = ["lotus seeds", "puffed lotus seeds", "makhana"]
 
 [[ingredient]]
 id = "garden-cress-seeds"
@@ -3705,6 +3715,7 @@ name = "Melon seeds"
 class = "B"
 diet = "vegan"
 category = "nuts-seeds-and-dried-fruit"
+search_terms = ["magaz"]
 
 [[ingredient]]
 id = "peanut-butter"
@@ -3720,7 +3731,7 @@ name = "Peanuts"
 class = "B"
 diet = "vegan"
 category = "nuts-seeds-and-dried-fruit"
-search_terms = ["groundnuts"]
+search_terms = ["groundnuts", "moongphali", "shengdana"]
 allergens = ["peanuts"]
 
 [[ingredient]]
@@ -3848,6 +3859,7 @@ class = "S"
 kind = "pantry"
 diet = "vegan"
 category = "spices-and-seasonings"
+search_terms = ["hing", "heeng"]
 image = { version = "b5234ab9592c", sizes = [400, 800], alt = "Asafoetida" }
 
 [[ingredient]]
@@ -3865,7 +3877,7 @@ kind = "pantry"
 diet = "vegan"
 category = "spices-and-seasonings"
 image = { version = "836fa3674ba5", sizes = [400, 800], alt = "Bay leaves" }
-search_terms = ["bay leaf", "indian bay leaf"]
+search_terms = ["bay leaf", "indian bay leaf", "tej patta", "tejpatta"]
 
 [[ingredient]]
 id = "berbere"
@@ -3887,6 +3899,7 @@ name = "Black cardamom"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+search_terms = ["badi elaichi", "kali elaichi"]
 
 [[ingredient]]
 id = "black-cumin"
@@ -3904,7 +3917,7 @@ kind = "pantry"
 diet = "vegan"
 category = "spices-and-seasonings"
 image = { version = "a49c6a4bec15", sizes = [400, 800], alt = "Black pepper" }
-search_terms = ["black peppercorns", "ground black pepper", "peppercorns"]
+search_terms = ["black peppercorns", "ground black pepper", "peppercorns", "kali mirch"]
 
 [[ingredient]]
 id = "black-salt"
@@ -3912,6 +3925,7 @@ name = "Black salt"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+search_terms = ["kala namak"]
 
 [[ingredient]]
 id = "cajun-seasoning"
@@ -3934,6 +3948,7 @@ name = "Carom seeds"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+search_terms = ["ajwain", "ajowan", "omam"]
 
 [[ingredient]]
 id = "celery-seeds"
@@ -3991,7 +4006,7 @@ kind = "pantry"
 diet = "vegan"
 category = "spices-and-seasonings"
 image = { version = "1795313c90aa", sizes = [400, 800], alt = "Cinnamon sticks" }
-search_terms = ["cinnamon", "cassia bark"]
+search_terms = ["cinnamon", "cassia bark", "dalchini"]
 
 [[ingredient]]
 id = "citric-acid"
@@ -4007,6 +4022,7 @@ class = "S"
 kind = "pantry"
 diet = "vegan"
 category = "spices-and-seasonings"
+search_terms = ["laung", "lavang"]
 image = { version = "bafb5d26e5fa", sizes = [400, 800], alt = "Cloves" }
 
 [[ingredient]]
@@ -4017,7 +4033,7 @@ kind = "pantry"
 diet = "vegan"
 category = "spices-and-seasonings"
 image = { version = "306519497f3e", sizes = [400, 800], alt = "Coriander powder" }
-search_terms = ["ground coriander"]
+search_terms = ["ground coriander", "dhania powder", "dhaniya powder"]
 
 [[ingredient]]
 id = "coriander-seeds"
@@ -4025,6 +4041,7 @@ name = "Coriander seeds"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+search_terms = ["sabut dhania", "dhania seeds"]
 image = { version = "7a95b3b7f698", sizes = [400, 800], alt = "Coriander seeds" }
 
 [[ingredient]]
@@ -4035,7 +4052,7 @@ kind = "pantry"
 diet = "vegan"
 category = "spices-and-seasonings"
 image = { version = "c0a9668a44e8", sizes = [400, 800], alt = "Cumin powder" }
-search_terms = ["ground cumin"]
+search_terms = ["ground cumin", "jeera powder"]
 
 [[ingredient]]
 id = "cumin-seeds"
@@ -4045,7 +4062,7 @@ kind = "pantry"
 diet = "vegan"
 category = "spices-and-seasonings"
 image = { version = "fbd83c8193cb", sizes = [400, 800], alt = "Cumin seeds" }
-search_terms = ["whole cumin"]
+search_terms = ["whole cumin", "jeera", "zeera"]
 
 [[ingredient]]
 id = "curry-powder"
@@ -4093,6 +4110,7 @@ name = "Dried fenugreek leaves"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+search_terms = ["kasuri methi", "kasoori methi", "qasuri methi", "dried methi leaves"]
 
 [[ingredient]]
 id = "dried-lemongrass"
@@ -4148,6 +4166,7 @@ name = "Dried pomegranate seeds"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+search_terms = ["anardana"]
 
 [[ingredient]]
 id = "dried-red-chillies"
@@ -4157,7 +4176,7 @@ kind = "pantry"
 diet = "vegan"
 category = "spices-and-seasonings"
 image = { version = "0ecadf4789ef", sizes = [400, 800], alt = "Dried red chillies" }
-search_terms = ["whole red chillies", "dried red chilli"]
+search_terms = ["whole red chillies", "dried red chilli", "sukhi lal mirch", "sabut lal mirch"]
 
 [[ingredient]]
 id = "dried-rosemary"
@@ -4230,6 +4249,7 @@ name = "Fennel seeds"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+search_terms = ["saunf", "sounf"]
 image = { version = "22c0215fac05", sizes = [400, 800], alt = "Fennel seeds" }
 
 [[ingredient]]
@@ -4238,6 +4258,7 @@ name = "Fenugreek powder"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+search_terms = ["methi powder"]
 
 [[ingredient]]
 id = "fenugreek-seeds"
@@ -4245,6 +4266,7 @@ name = "Fenugreek seeds"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+search_terms = ["methi seeds", "methi dana"]
 image = { version = "bc8f2efdc36d", sizes = [400, 800], alt = "Fenugreek seeds" }
 
 [[ingredient]]
@@ -4303,7 +4325,7 @@ kind = "pantry"
 diet = "vegan"
 category = "spices-and-seasonings"
 image = { version = "c99128089711", sizes = [400, 800], alt = "Green cardamom" }
-search_terms = ["cardamom"]
+search_terms = ["cardamom", "elaichi", "ilaichi", "hari elaichi"]
 
 [[ingredient]]
 id = "ground-cinnamon"
@@ -4397,6 +4419,7 @@ name = "Mace"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+search_terms = ["javitri"]
 
 [[ingredient]]
 id = "meat-masala"
@@ -4431,7 +4454,7 @@ kind = "pantry"
 diet = "vegan"
 category = "spices-and-seasonings"
 image = { version = "050537ab4266", sizes = [400, 800], alt = "Mustard seeds" }
-search_terms = ["black mustard seeds", "brown mustard seeds"]
+search_terms = ["black mustard seeds", "brown mustard seeds", "rai", "sarson seeds"]
 allergens = ["mustard"]
 
 [[ingredient]]
@@ -4440,7 +4463,7 @@ name = "Nigella seeds"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
-search_terms = ["black onion seeds"]
+search_terms = ["black onion seeds", "kalonji", "kalaunji"]
 
 [[ingredient]]
 id = "nutmeg"
@@ -4448,6 +4471,7 @@ name = "Nutmeg"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+search_terms = ["jaiphal"]
 
 [[ingredient]]
 id = "nutritional-yeast"
@@ -4509,6 +4533,7 @@ name = "Poppy seeds"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+search_terms = ["khus khus", "khaskhas"]
 
 [[ingredient]]
 id = "ras-el-hanout"
@@ -4532,7 +4557,7 @@ kind = "pantry"
 diet = "vegan"
 category = "spices-and-seasonings"
 image = { version = "f5fa8b381fee", sizes = [400, 800], alt = "Red chilli powder" }
-search_terms = ["chilli powder", "cayenne", "cayenne pepper"]
+search_terms = ["chilli powder", "cayenne", "cayenne pepper", "lal mirch powder"]
 
 [[ingredient]]
 id = "rock-salt"
@@ -4540,7 +4565,7 @@ name = "Rock salt"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
-search_terms = ["pink salt", "himalayan salt"]
+search_terms = ["pink salt", "himalayan salt", "sendha namak"]
 
 [[ingredient]]
 id = "saffron"
@@ -4548,6 +4573,7 @@ name = "Saffron"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+search_terms = ["kesar"]
 image = { version = "3c2886b318ff", sizes = [400, 800], alt = "Saffron" }
 
 [[ingredient]]
@@ -4573,6 +4599,7 @@ name = "Sesame seeds"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+search_terms = ["til"]
 image = { version = "cbd4ac0ec251", sizes = [400, 800], alt = "Sesame seeds" }
 allergens = ["sesame"]
 
@@ -4636,7 +4663,7 @@ class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
 image = { version = "69dd5d4805d3", sizes = [400, 800], alt = "Tamarind" }
-search_terms = ["tamarind pulp", "tamarind block"]
+search_terms = ["tamarind pulp", "tamarind block", "imli"]
 
 [[ingredient]]
 id = "tandoori-masala"
@@ -4654,7 +4681,7 @@ kind = "pantry"
 diet = "vegan"
 category = "spices-and-seasonings"
 image = { version = "665e66c0fe7a", sizes = [400, 800], alt = "Turmeric" }
-search_terms = ["turmeric powder", "ground turmeric"]
+search_terms = ["turmeric powder", "ground turmeric", "haldi"]
 
 [[ingredient]]
 id = "vanilla-beans"
@@ -5497,7 +5524,7 @@ class = "B"
 diet = "vegan"
 category = "sweeteners"
 image = { version = "2bdc4297af8b", sizes = [400, 800], alt = "Jaggery" }
-search_terms = ["jaggery powder"]
+search_terms = ["jaggery powder", "gur", "gud"]
 
 [[ingredient]]
 id = "jam"
@@ -5655,7 +5682,7 @@ class = "A"
 diet = "vegan"
 category = "flours-and-baking"
 image = { version = "8ada060818e6", sizes = [400, 800], alt = "All-purpose flour" }
-search_terms = ["plain flour"]
+search_terms = ["plain flour", "maida"]
 allergens = ["gluten"]
 
 [[ingredient]]
@@ -5836,6 +5863,7 @@ name = "Finger millet flour"
 class = "A"
 diet = "vegan"
 category = "flours-and-baking"
+search_terms = ["ragi flour", "nachni"]
 
 [[ingredient]]
 id = "fondant"
@@ -5891,7 +5919,7 @@ class = "A"
 diet = "vegan"
 category = "flours-and-baking"
 image = { version = "0de53ac5e4a1", sizes = [400, 800], alt = "Gram flour" }
-search_terms = ["chickpea flour", "bengal gram flour"]
+search_terms = ["chickpea flour", "bengal gram flour", "besan"]
 
 [[ingredient]]
 id = "grits"
@@ -5985,6 +6013,7 @@ name = "Pearl millet flour"
 class = "A"
 diet = "vegan"
 category = "flours-and-baking"
+search_terms = ["bajra flour", "bajra atta"]
 
 [[ingredient]]
 id = "pectin"
@@ -6077,6 +6106,7 @@ name = "Semolina"
 class = "A"
 diet = "vegan"
 category = "flours-and-baking"
+search_terms = ["sooji", "suji", "rava", "rawa"]
 image = { version = "6c9d6d145f98", sizes = [400, 800], alt = "Semolina" }
 allergens = ["gluten"]
 
@@ -6086,6 +6116,7 @@ name = "Sorghum flour"
 class = "A"
 diet = "vegan"
 category = "flours-and-baking"
+search_terms = ["jowar flour", "jowar atta"]
 
 [[ingredient]]
 id = "soy-flour"
@@ -6166,7 +6197,7 @@ class = "A"
 diet = "vegan"
 category = "flours-and-baking"
 image = { version = "6f1e7a5d502b", sizes = [400, 800], alt = "Whole-wheat flour" }
-search_terms = ["chapati flour", "wholemeal flour"]
+search_terms = ["chapati flour", "wholemeal flour", "atta", "gehun atta"]
 allergens = ["gluten"]
 
 [[ingredient]]
