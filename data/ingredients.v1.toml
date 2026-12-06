@@ -166,6 +166,7 @@ name = "Bean sprouts"
 class = "B"
 diet = "vegan"
 category = "vegetables"
+image = { version = "d5c9c7dac220", sizes = [400, 800], alt = "Bean sprouts" }
 jain = false
 
 [[ingredient]]
@@ -485,6 +486,7 @@ class = "S"
 kind = "fresh"
 diet = "vegan"
 category = "vegetables"
+image = { version = "515162ba8e7e", sizes = [400, 800], alt = "Garlic" }
 search_terms = ["lahsun", "lasun"]
 jain = false
 
@@ -633,6 +635,7 @@ class = "S"
 kind = "fresh"
 diet = "vegan"
 category = "vegetables"
+image = { version = "c66ee8e22c9d", sizes = [400, 800], alt = "Onion" }
 search_terms = ["red onion", "white onion", "pyaz", "pyaaz"]
 jain = false
 
@@ -650,6 +653,7 @@ name = "Passata"
 class = "B"
 diet = "vegan"
 category = "vegetables"
+image = { version = "332aa8f8497d", sizes = [400, 800], alt = "Passata" }
 search_terms = ["tomato passata", "tomato puree", "strained tomatoes"]
 
 [[ingredient]]
@@ -691,6 +695,7 @@ name = "Pumpkin"
 class = "A"
 diet = "vegan"
 category = "vegetables"
+image = { version = "6d6b7648dc32", sizes = [400, 800], alt = "Pumpkin" }
 search_terms = ["red pumpkin", "kaddu"]
 
 [[ingredient]]
@@ -708,6 +713,7 @@ name = "Raw banana"
 class = "A"
 diet = "vegan"
 category = "vegetables"
+image = { version = "c61fda605337", sizes = [400, 800], alt = "Raw banana" }
 search_terms = ["green banana", "plantain", "kachha kela"]
 
 [[ingredient]]
@@ -892,6 +898,7 @@ class = "S"
 kind = "fresh"
 diet = "vegan"
 category = "vegetables"
+image = { version = "25603abc4839", sizes = [400, 800], alt = "Tomato" }
 search_terms = ["tamatar"]
 
 [[ingredient]]
@@ -900,6 +907,7 @@ name = "Tomato paste"
 class = "A"
 diet = "vegan"
 category = "vegetables"
+image = { version = "e3204fe17ad5", sizes = [400, 800], alt = "Tomato paste" }
 
 [[ingredient]]
 id = "turnip"
@@ -949,6 +957,7 @@ name = "Bacon"
 class = "A"
 diet = "non_veg"
 category = "meat-and-poultry"
+image = { version = "88f2a3b9faf7", sizes = [400, 800], alt = "Bacon" }
 
 [[ingredient]]
 id = "beef"
@@ -2732,6 +2741,7 @@ name = "Baguette"
 class = "A"
 diet = "vegan"
 category = "bread-bakery-and-snacks"
+image = { version = "7b522f57dc53", sizes = [400, 800], alt = "Baguette" }
 allergens = ["gluten"]
 jain = false
 
