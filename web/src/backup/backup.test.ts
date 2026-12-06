@@ -22,6 +22,7 @@ const empty: BackupData = {
   avoidAllergens: [],
   avoidIngredients: [],
   noOnionGarlic: false,
+  halal: false,
 };
 
 const file = (data: unknown, extra: object = {}) =>
@@ -180,4 +181,22 @@ test("No onion, garlic is backed up, read as off from older files, and restored"
   );
   // Restore never turns a rule off.
   expect(mergeBackup({ ...empty, noOnionGarlic: true }, before).noOnionGarlic).toBe(true);
+});
+
+test("Halal is backed up, read as off from older files, and restored", () => {
+  const backup = makeBackup({ ...empty, halal: true }, new Date());
+  expect(backup.data.halal).toBe(true);
+
+  const before: BackupData = { ...empty };
+  delete before.halal;
+  expect(parseBackup(file(before), known)).toEqual({ ok: true, data: empty });
+  expect(parseBackup(file({ ...empty, halal: "yes" }), known).ok).toBe(false);
+
+  const parsed = parseBackup(JSON.stringify(backup), known);
+  if (!parsed.ok) throw new Error(parsed.reason);
+  const merged = mergeBackup(empty, parsed.data);
+  expect(merged.halal).toBe(true);
+  expect(describeMerge(empty, merged)).toBe("Adds Halal.");
+  // Restore never turns a rule off.
+  expect(mergeBackup({ ...empty, halal: true }, before).halal).toBe(true);
 });

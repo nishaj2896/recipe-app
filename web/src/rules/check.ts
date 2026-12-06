@@ -1,11 +1,11 @@
 import type { Allergen, DeviceData, Diet } from "../store/device";
-import { allergensWithSwap, ONION_GARLIC_IDS } from "./freeFrom";
+import { allergensWithSwap, NOT_HALAL_IDS, ONION_GARLIC_IDS } from "./freeFrom";
 
 export type FoodRules = Pick<
   DeviceData,
   "diet" | "jain" | "avoidAllergens" | "avoidIngredients"
 > &
-  Partial<Pick<DeviceData, "noOnionGarlic">>;
+  Partial<Pick<DeviceData, "noOnionGarlic" | "halal">>;
 
 /** What the app knows about a recipe to check it against the food rules. */
 export interface Checkable {
@@ -33,6 +33,8 @@ export interface Breaks {
   ingredientIds: string[];
   /** Onion, garlic or other allium ids, when "No onion, garlic" is on (ADR-0012 rule 15). */
   onionGarlic: string[];
+  /** Pork, alcohol, gelatin or rennet ids, when Halal is on (ADR-0012 rule 16). */
+  notHalal: string[];
 }
 
 /** The same test the deck runs on the server (ADR-0012 rule 4), on the device. */
@@ -51,6 +53,10 @@ export function breaks(recipe: Checkable, rules: FoodRules): Breaks {
       rules.noOnionGarlic === true
         ? recipe.ingredient_ids.filter((id) => ONION_GARLIC_IDS.has(id))
         : [],
+    notHalal:
+      rules.halal === true
+        ? recipe.ingredient_ids.filter((id) => NOT_HALAL_IDS.has(id))
+        : [],
   };
 }
 
@@ -61,6 +67,7 @@ export function keepsRules(recipe: Checkable, rules: FoodRules): boolean {
     !found.jain &&
     found.allergens.length === 0 &&
     found.ingredientIds.length === 0 &&
-    found.onionGarlic.length === 0
+    found.onionGarlic.length === 0 &&
+    found.notHalal.length === 0
   );
 }

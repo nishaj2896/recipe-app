@@ -35,6 +35,7 @@ function FoodRulesForm() {
   const [allergens, setAllergens] = useState<readonly Allergen[]>(stored.avoidAllergens);
   const [avoided, setAvoided] = useState<readonly string[]>(stored.avoidIngredients);
   const [noOnionGarlic, setNoOnionGarlic] = useState(stored.noOnionGarlic);
+  const [halal, setHalal] = useState(stored.halal);
   const [nutrition, setNutrition] = useState<NutritionPrefs>({
     showCalories: stored.showCalories,
     highProteinOnly: stored.highProteinOnly,
@@ -81,6 +82,7 @@ function FoodRulesForm() {
       avoidAllergens: [...allergens],
       avoidIngredients: avoided.slice(-MAX_AVOIDED_INGREDIENTS),
       noOnionGarlic,
+      halal,
     });
     setNutritionPrefs(nutrition);
     // Written only when the switch changed, so a "15 m" pick stays.
@@ -133,6 +135,15 @@ function FoodRulesForm() {
                 <span className={styles.dot} aria-hidden="true" />
               </label>
             ))}
+          </div>
+          {/* With any diet, so under the choices (ADR-0012 rule 16). */}
+          <div className={styles.switches}>
+            <Switch
+              label="Halal"
+              hint="No pork, alcohol, gelatin or animal rennet"
+              checked={halal}
+              onChange={setHalal}
+            />
           </div>
         </fieldset>
 

@@ -31,6 +31,7 @@ function currentData(): BackupData {
     avoidAllergens: state.avoidAllergens,
     avoidIngredients: state.avoidIngredients,
     noOnionGarlic: state.noOnionGarlic,
+    halal: state.halal,
   };
 }
 

@@ -73,6 +73,7 @@ export function searchFor(
     | "highProteinOnly"
     | "highFibreOnly"
     | "noOnionGarlic"
+    | "halal"
     | "lighterCarbsOnly"
     | "ironRichOnly"
   >,
@@ -102,6 +103,7 @@ export function searchFor(
     // No onion/garlic, Lighter on carbs and Iron-rich (ADR-0012 rule 15,
     // ADR-0020 rule 9), likewise sent only when on.
     ...(device.noOnionGarlic ? { no_onion_garlic: true } : {}),
+    ...(device.halal ? { halal: true } : {}),
     ...(device.lighterCarbsOnly ? { lighter_carbs: true } : {}),
     ...(device.ironRichOnly ? { iron_rich: true } : {}),
     // The mood screen (rule 5).

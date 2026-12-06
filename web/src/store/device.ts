@@ -80,6 +80,9 @@ export interface DeviceData {
   lighterCarbsOnly: boolean;
   /** "Iron-rich" (ADR-0020 rule 9). */
   ironRichOnly: boolean;
+  /** "Halal" under the diet (ADR-0012 rule 16): no pork, alcohol, gelatin or
+   * animal rennet. */
+  halal: boolean;
 }
 
 /** The nutrition choices on the food rules screen, saved together. */
@@ -122,7 +125,7 @@ interface DeviceActions {
   unhideRecipe: (id: string) => void;
   setFoodRules: (
     rules: Pick<DeviceData, "diet" | "jain" | "avoidAllergens" | "avoidIngredients"> &
-      Partial<Pick<DeviceData, "noOnionGarlic">>,
+      Partial<Pick<DeviceData, "noOnionGarlic" | "halal">>,
   ) => void;
   markFoodRulesSeen: () => void;
   setMood: (mood: MoodPicks) => void;
@@ -136,7 +139,7 @@ interface DeviceActions {
 export type DeviceState = DeviceData & DeviceActions & { hydration: Hydration };
 
 export const DEVICE_STORE_NAME = "device";
-export const DEVICE_STORE_VERSION = 9;
+export const DEVICE_STORE_VERSION = 10;
 /** The most hidden ids the search API accepts (ADR-0006 rule 5). */
 export const MAX_HIDDEN = 200;
 
@@ -162,6 +165,7 @@ export const emptyDevice: DeviceData = {
   noOnionGarlic: false,
   lighterCarbsOnly: false,
   ironRichOnly: false,
+  halal: false,
 };
 
 /** Moves an id to the end of a list, so the list stays oldest first. */
@@ -179,14 +183,19 @@ const without = (list: readonly string[], id: string) =>
  */
 export function migrateDevice(stored: unknown, version: number): DeviceData {
   if (version === DEVICE_STORE_VERSION) return stored as DeviceData;
+  // v9 had no Halal rule.
+  if (version === 9) return { ...(stored as DeviceData), halal: false };
   // v8 had no onion/garlic, carbs or iron rules: every recipe is dealt, as before.
   if (version === 8)
-    return {
-      ...(stored as DeviceData),
-      noOnionGarlic: false,
-      lighterCarbsOnly: false,
-      ironRichOnly: false,
-    };
+    return migrateDevice(
+      {
+        ...(stored as DeviceData),
+        noOnionGarlic: false,
+        lighterCarbsOnly: false,
+        ironRichOnly: false,
+      },
+      9,
+    );
   // v7 had no badge filters either.
   if (version === 7)
     return migrateDevice(
@@ -203,20 +212,23 @@ export function migrateDevice(stored: unknown, version: number): DeviceData {
     const { maxTotalMinutes, ...v5 } = stored as Omit<DeviceData, "jain"> & {
       maxTotalMinutes: number | null;
     };
-    return {
-      ...v5,
-      jain: false,
-      avoidAllergens: [],
-      avoidIngredients: [],
-      foodRulesSeen: false,
-      mood: { ...noMood, time: timeFromMinutes(maxTotalMinutes) },
-      showCalories: true,
-      highProteinOnly: false,
-      highFibreOnly: false,
-      noOnionGarlic: false,
-      lighterCarbsOnly: false,
-      ironRichOnly: false,
-    };
+    return migrateDevice(
+      {
+        ...v5,
+        jain: false,
+        avoidAllergens: [],
+        avoidIngredients: [],
+        foodRulesSeen: false,
+        mood: { ...noMood, time: timeFromMinutes(maxTotalMinutes) },
+        showCalories: true,
+        highProteinOnly: false,
+        highFibreOnly: false,
+        noOnionGarlic: false,
+        lighterCarbsOnly: false,
+        ironRichOnly: false,
+      },
+      9,
+    );
   }
   // v4 had no install nudge.
   if (version === 4)
@@ -381,7 +393,14 @@ export const useDevice = create<DeviceState>()(
       unhideRecipe: (id) => {
         set((state) => ({ hidden: without(state.hidden, id) }));
       },
-      setFoodRules: ({ diet, jain, avoidAllergens, avoidIngredients, noOnionGarlic }) => {
+      setFoodRules: ({
+        diet,
+        jain,
+        avoidAllergens,
+        avoidIngredients,
+        noOnionGarlic,
+        halal,
+      }) => {
         set((state) => ({
           diet,
           jain,
@@ -389,6 +408,7 @@ export const useDevice = create<DeviceState>()(
           avoidIngredients,
           // Left as it is when a caller doesn't say.
           noOnionGarlic: noOnionGarlic ?? state.noOnionGarlic,
+          halal: halal ?? state.halal,
           foodRulesSeen: true,
         }));
       },
@@ -442,6 +462,7 @@ export const useDevice = create<DeviceState>()(
         noOnionGarlic,
         lighterCarbsOnly,
         ironRichOnly,
+        halal,
       }): DeviceData => ({
         pantry,
         outOfStaples,
@@ -462,6 +483,7 @@ export const useDevice = create<DeviceState>()(
         noOnionGarlic,
         lighterCarbsOnly,
         ironRichOnly,
+        halal,
       }),
       migrate: migrateDevice,
       onRehydrateStorage: () => (_state, error) => {
