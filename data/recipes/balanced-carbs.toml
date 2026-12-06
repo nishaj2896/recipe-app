@@ -1045,44 +1045,6 @@ steps = [
 ]
 
 [[recipe]]
-id = "01a245af-e37e-7eec-8f47-26399273674b"
-name = "Kadhai Chicken Bhuna"
-serves = 2
-prep_minutes = 15
-cook_minutes = 20
-cuisine = "north-indian"
-courses = ["mains"]
-moods = ["spicy", "savoury"]
-also_known_as = ["kadhai murgh"]
-pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Kachumber Salad, Cucumber Raita, Mint Chutney
-ingredients = [
-  { id = "chicken", amount = 350, unit = "g" },
-  { id = "bell-pepper", amount = 1, unit = "medium" },
-  { id = "onion", amount = 1, unit = "medium" },
-  { id = "tomato", amount = 1, unit = "medium" },
-  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
-  { id = "coriander-seeds", amount = 1, unit = "tbsp" },
-  { id = "dried-red-chillies", amount = 2, unit = "piece" },
-  { id = "oil", amount = 1, unit = "tbsp" },
-  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
-  { id = "turmeric", amount = 0.5, unit = "tsp" },
-  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
-  { id = "garam-masala", amount = 0.5, unit = "tsp" },
-  { id = "salt", to_taste = true },
-]
-steps = [
-  "Cut the chicken into 2 cm pieces and the bell pepper into 2 cm squares, and finely chop the onion, tomato and coriander leaves.",
-  "Coarsely crush the coriander seeds and dried red chillies together.",
-  "Heat the oil in a kadhai or wok over high heat, add the crushed coriander and chillies and let them sizzle for 30 seconds.",
-  "Add the onion and cook for 3 minutes, until soft.",
-  "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
-  "Add the chicken and cook for 8 minutes, stirring, until sealed.",
-  "Add the tomato, bell pepper, turmeric and red chilli powder and cook for 6 minutes, until the chicken is cooked through and no longer pink.",
-  "Stir in the garam masala and a little of the salt and toss for 1 minute.",
-  "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
-]
-
-[[recipe]]
 id = "01a245af-e37e-7b82-a119-ee522bfc4fb6"
 name = "Murgh Keema Capsicum"
 serves = 2
