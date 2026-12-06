@@ -1,0 +1,48 @@
+import type { Allergen } from "../store/device";
+import { HALAL_MEAT_IDS, RENNET_CHEESE_IDS } from "../rules/freeFrom";
+
+/** The plain oil ingredient: no single oil, so the cook picks one. */
+export const PLAIN_OIL_ID = "oil";
+
+interface Named {
+  id: string;
+  name: string;
+}
+
+/**
+ * What a halal cook must buy with care (ADR-0012 rule 16): the
+ * meat, which must be halal, and cheeses usually set with rennet, which may
+ * be animal rennet. Null when Halal is off or nothing needs care.
+ */
+export function halalBuying(
+  ingredients: readonly Named[],
+  halal: boolean,
+): { meats: string[]; cheeses: string[] } | null {
+  if (!halal) return null;
+  const meats = ingredients
+    .filter((item) => HALAL_MEAT_IDS.has(item.id))
+    .map((item) => item.name);
+  const cheeses = ingredients
+    .filter((item) => RENNET_CHEESE_IDS.has(item.id))
+    .map((item) => item.name);
+  return meats.length > 0 || cheeses.length > 0 ? { meats, cheeses } : null;
+}
+
+/**
+ * Whether to say "use a peanut-free oil": the cook avoids peanuts and the
+ * recipe leaves the oil to them. Groundnut oil is its own ingredient, tagged
+ * peanuts, so a recipe naming it is already hidden (recipe-app ADR-0012).
+ */
+export function needsPeanutFreeOil(
+  ingredientIds: readonly string[],
+  avoidAllergens: readonly Allergen[],
+): boolean {
+  return avoidAllergens.includes("peanuts") && ingredientIds.includes(PLAIN_OIL_ID);
+}
+
+/** "chicken", "chicken and cheddar", "beef, lamb and chicken stock". */
+export function andList(names: readonly string[]): string {
+  const lower = names.map((name) => name.toLowerCase());
+  if (lower.length <= 1) return lower.join("");
+  return `${lower.slice(0, -1).join(", ")} and ${lower.at(-1) ?? ""}`;
+}

@@ -147,6 +147,12 @@ const v9 = (data: Partial<DeviceData>) =>
     version: 9,
   });
 
+const v10 = (data: Partial<DeviceData>) =>
+  JSON.stringify({
+    ...(JSON.parse(v9({ halal: false, ...data })) as object),
+    version: 10,
+  });
+
 test("a first visit starts empty and saves what the user adds", async () => {
   const { device, stored } = await coldStart();
   const { useDevice } = device;
@@ -154,7 +160,7 @@ test("a first visit starts empty and saves what the user adds", async () => {
 
   useDevice.getState().addToPantry(["milk"]);
 
-  expect(await stored()).toBe(v9({ pantry: ["milk"] }));
+  expect(await stored()).toBe(v10({ pantry: ["milk"] }));
 });
 
 test("a return visit gets back what was saved", async () => {
@@ -200,7 +206,7 @@ test("v6 data is upgraded with calories shown and no badge filters", async () =>
   });
 
   expect(await stored()).toBe(
-    v9({ pantry: ["milk"], showCalories: false, highProteinOnly: true }),
+    v10({ pantry: ["milk"], showCalories: false, highProteinOnly: true }),
   );
 });
 
@@ -226,13 +232,35 @@ test("v8 data is upgraded with no onion/garlic, carbs or iron rules", async () =
   });
 
   expect(await stored()).toBe(
-    v9({
+    v10({
       pantry: ["milk"],
       highFibreOnly: true,
       ironRichOnly: true,
       noOnionGarlic: true,
       foodRulesSeen: true,
     }),
+  );
+});
+
+test("v9 data is upgraded with Halal off, and a save without it keeps it", async () => {
+  const { device, stored } = await coldStart(v9({ pantry: ["milk"] }));
+  expect(device.useDevice.getState().halal).toBe(false);
+  device.useDevice.getState().setFoodRules({
+    diet: null,
+    jain: false,
+    avoidAllergens: [],
+    avoidIngredients: [],
+    halal: true,
+  });
+  device.useDevice.getState().setFoodRules({
+    diet: "vegan",
+    jain: false,
+    avoidAllergens: [],
+    avoidIngredients: [],
+  });
+  expect(device.useDevice.getState().halal).toBe(true);
+  expect(await stored()).toBe(
+    v10({ pantry: ["milk"], diet: "vegan", halal: true, foodRulesSeen: true }),
   );
 });
 
@@ -262,7 +290,7 @@ test("data saved before recipes existed (v1) is upgraded, not lost", async () =>
   useDevice.getState().saveRecipe("r1");
 
   expect(await stored()).toBe(
-    v9({
+    v10({
       pantry: ["milk", "egg"],
       outOfStaples: ["salt"],
       saved: ["r1"],
@@ -350,7 +378,7 @@ test.each([
     "from a newer version of the app",
     JSON.stringify({
       state: { pantry: ["milk"], saved: ["r1"], lists: [] },
-      version: 10,
+      version: 11,
     }),
   ],
   ["that isn't valid JSON", "{not json"],
@@ -543,7 +571,7 @@ describe("two tabs", () => {
 
     a.getState().addToPantry(["egg"]);
 
-    expect(await second.stored()).toBe(v9({ pantry: ["milk", "egg"], saved: ["r1"] }));
+    expect(await second.stored()).toBe(v10({ pantry: ["milk", "egg"], saved: ["r1"] }));
   });
 });
 

@@ -337,7 +337,8 @@
 
 /* What the recipe is free from, under its name (ADR-0012 rule 15). */
 .star,
-.hing {
+.hing,
+.noteLabel {
   color: var(--accent);
 }
 

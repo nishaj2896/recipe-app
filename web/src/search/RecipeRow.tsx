@@ -33,6 +33,7 @@ export function RecipeRow({
     ),
     ...(broken.ingredientIds.length > 0 ? ["Has an ingredient you avoid"] : []),
     ...(broken.onionGarlic.length > 0 ? ["Has onion or garlic"] : []),
+    ...(broken.notHalal.length > 0 ? ["Not halal"] : []),
     ...(broken.diet || broken.jain ? ["Not for your diet"] : []),
   ];
   const meta = [

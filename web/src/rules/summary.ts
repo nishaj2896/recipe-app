@@ -22,6 +22,7 @@ export function foodRulesSummary(
     avoidAllergens: readonly Allergen[];
     avoidIngredients: readonly string[];
     noOnionGarlic?: boolean;
+    halal?: boolean;
     highProteinOnly?: boolean;
     highFibreOnly?: boolean;
     ironRichOnly?: boolean;
@@ -32,6 +33,7 @@ export function foodRulesSummary(
   const choice = dietChoice(rules.diet, rules.jain);
   const diet = [
     DIET_CHOICES.find((item) => item.id === choice)?.short ?? "Any diet",
+    ...(rules.halal === true ? ["Halal"] : []),
     ...onlyShowNames(rules),
   ].join(" · ");
   const avoided = [

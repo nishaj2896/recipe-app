@@ -85,6 +85,7 @@ export function DeckScreen() {
   const highProteinOnly = useDevice((state) => state.highProteinOnly);
   const highFibreOnly = useDevice((state) => state.highFibreOnly);
   const noOnionGarlic = useDevice((state) => state.noOnionGarlic);
+  const halal = useDevice((state) => state.halal);
   const lighterCarbsOnly = useDevice((state) => state.lighterCarbsOnly);
   const ironRichOnly = useDevice((state) => state.ironRichOnly);
   const swipeHintSeen = useDevice((state) => state.swipeHintSeen);
@@ -349,6 +350,7 @@ export function DeckScreen() {
       avoidAllergens,
       avoidIngredients,
       noOnionGarlic,
+      halal,
       highProteinOnly,
       highFibreOnly,
       ironRichOnly,
