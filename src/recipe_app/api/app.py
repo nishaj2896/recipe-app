@@ -19,6 +19,7 @@ from recipe_app.api.access import RequestContext, log_unfinished_requests
 from recipe_app.api.app_config import load_app_config
 from recipe_app.api.guards import ConcurrencyLimit, Guards, RequestDeadline
 from recipe_app.api.headers import DOCS_PAGES, SecurityHeaders
+from recipe_app.api.labels import load_labels
 from recipe_app.api.limits import BodySizeLimit
 from recipe_app.api.metrics import Metrics, MetricsServer
 from recipe_app.api.origin import OriginLock
@@ -185,6 +186,7 @@ def _serve(
     app.state.app_config_body = _cache(
         presenters.app_config_response(load_app_config())
     )
+    app.state.labels_body = _cache(presenters.labels_response(load_labels()))
 
 
 def _document_problems(app: FastAPI) -> None:

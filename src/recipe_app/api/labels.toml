@@ -1,0 +1,365 @@
+# The words both apps show for the fixed lists (ADR-0025). The API owns them:
+# a change here is a reviewed PR and an API deploy, and both apps show it on
+# their next launch without an app update.
+#
+# Each list is in display order. Tests refuse a file where a cuisine, course,
+# mood, weather or allergen the recipes use has no label, or a label is
+# listed for one that doesn't exist. Ids are published: never rename one.
+#
+# label: the full words. short: the chip's shorter form. hint: the second
+# line on the food rules screen. pick: the badge on a card that suits the
+# weather picked.
+
+[[diets]]
+id = "any"
+label = "Anything"
+short = "Any diet"
+hint = "Meat, fish, eggs and veg"
+
+[[diets]]
+id = "egg"
+label = "Vegetarian + egg"
+short = "Veg + egg"
+hint = "No meat or fish"
+
+[[diets]]
+id = "vegetarian"
+label = "Vegetarian"
+short = "Veg"
+hint = "No meat, fish or egg"
+
+[[diets]]
+id = "jain"
+label = "Jain"
+short = "Jain"
+hint = "Vegetarian, no onion, garlic, root veg or mushroom"
+
+[[diets]]
+id = "vegan"
+label = "Vegan"
+short = "Vegan"
+hint = "Nothing from animals, no dairy or honey"
+
+[[times]]
+id = "any"
+label = "Any"
+
+[[times]]
+id = "15"
+label = "15 m"
+
+[[times]]
+id = "30"
+label = "30 m"
+
+[[times]]
+id = "60"
+label = "1 h"
+
+[[times]]
+id = "over-60"
+label = "1 h+"
+
+[[courses]]
+id = "breakfast"
+label = "Breakfast"
+short = "Breakfast"
+
+[[courses]]
+id = "snacks-starters"
+label = "Snacks and starters"
+short = "Snacks"
+
+[[courses]]
+id = "soups"
+label = "Soups"
+short = "Soups"
+
+[[courses]]
+id = "salads"
+label = "Salads"
+short = "Salads"
+
+[[courses]]
+id = "mains"
+label = "Mains"
+short = "Mains"
+
+[[courses]]
+id = "rice-breads"
+label = "Rice and breads"
+short = "Rice, breads"
+
+[[courses]]
+id = "sides"
+label = "Sides"
+short = "Sides"
+
+[[courses]]
+id = "desserts"
+label = "Desserts"
+short = "Desserts"
+
+[[courses]]
+id = "drinks"
+label = "Drinks"
+short = "Drinks"
+
+[[moods]]
+id = "spicy"
+label = "Spicy"
+
+[[moods]]
+id = "tangy"
+label = "Tangy"
+
+[[moods]]
+id = "sweet"
+label = "Sweet"
+
+[[moods]]
+id = "savoury"
+label = "Savoury"
+
+[[moods]]
+id = "creamy"
+label = "Creamy"
+
+[[moods]]
+id = "smoky"
+label = "Smoky"
+
+[[moods]]
+id = "fresh-herby"
+label = "Fresh and herby"
+
+[[moods]]
+id = "comforting"
+label = "Comforting"
+
+[[moods]]
+id = "crispy"
+label = "Crispy"
+
+[[moods]]
+id = "sweet-sour"
+label = "Sweet and sour"
+
+[[moods]]
+id = "light"
+label = "Light"
+
+[[moods]]
+id = "hearty"
+label = "Hearty"
+
+[[weather]]
+id = "cool-down"
+label = "Need to cool down"
+pick = "Cooling pick"
+
+[[weather]]
+id = "rainy-day-cosy"
+label = "Rainy-day cosy"
+pick = "Rainy-day pick"
+
+[[weather]]
+id = "warming"
+label = "Want something warming"
+pick = "Warming pick"
+
+[[weather]]
+id = "just-pleasant"
+label = "Just pleasant"
+pick = "Pleasant-day pick"
+
+[[weather]]
+id = "grey-gloomy"
+label = "Grey and gloomy"
+pick = "Grey-day pick"
+
+[[weather]]
+id = "cosy-night-in"
+label = "Cosy night in"
+pick = "Cosy-night pick"
+
+[[weather]]
+id = "sticky-sluggish"
+label = "Sticky and sluggish"
+pick = "Sticky-day pick"
+
+[[weather]]
+id = "breezy-evening"
+label = "Breezy evening"
+pick = "Breezy-evening pick"
+
+[[weather]]
+id = "under-the-weather"
+label = "Under the weather"
+pick = "Feel-better pick"
+
+[[cuisines]]
+id = "north-indian"
+label = "North Indian"
+
+[[cuisines]]
+id = "south-indian"
+label = "South Indian"
+
+[[cuisines]]
+id = "east-indian"
+label = "East Indian"
+
+[[cuisines]]
+id = "west-indian"
+label = "West Indian"
+
+[[cuisines]]
+id = "indo-chinese"
+label = "Indo-Chinese"
+
+[[cuisines]]
+id = "street-food"
+label = "Street food"
+
+[[cuisines]]
+id = "chinese"
+label = "Chinese"
+
+[[cuisines]]
+id = "japanese"
+label = "Japanese"
+
+[[cuisines]]
+id = "korean"
+label = "Korean"
+
+[[cuisines]]
+id = "thai"
+label = "Thai"
+
+[[cuisines]]
+id = "southeast-asian"
+label = "Southeast Asian"
+
+[[cuisines]]
+id = "middle-eastern"
+label = "Middle Eastern"
+
+[[cuisines]]
+id = "mediterranean"
+label = "Mediterranean"
+
+[[cuisines]]
+id = "italian"
+label = "Italian"
+
+[[cuisines]]
+id = "french"
+label = "French"
+
+[[cuisines]]
+id = "spanish-portuguese"
+label = "Spanish and Portuguese"
+
+[[cuisines]]
+id = "european"
+label = "European"
+
+[[cuisines]]
+id = "american-british"
+label = "American and British"
+
+[[cuisines]]
+id = "mexican-latin"
+label = "Mexican and Latin"
+
+[[cuisines]]
+id = "african-caribbean"
+label = "African and Caribbean"
+
+[[cuisines]]
+id = "south-asian"
+label = "South Asian"
+
+[[allergens]]
+id = "peanuts"
+label = "Peanuts"
+
+[[allergens]]
+id = "tree-nuts"
+label = "Tree nuts"
+
+[[allergens]]
+id = "dairy"
+label = "Dairy"
+
+[[allergens]]
+id = "egg"
+label = "Egg"
+
+[[allergens]]
+id = "gluten"
+label = "Gluten"
+
+[[allergens]]
+id = "soy"
+label = "Soy"
+
+[[allergens]]
+id = "sesame"
+label = "Sesame"
+
+[[allergens]]
+id = "fish"
+label = "Fish"
+
+[[allergens]]
+id = "crustaceans"
+label = "Prawns, crab"
+
+[[allergens]]
+id = "molluscs"
+label = "Squid, clams"
+
+[[allergens]]
+id = "mustard"
+label = "Mustard"
+
+[[allergens]]
+id = "celery"
+label = "Celery"
+
+[[allergens]]
+id = "sulphites"
+label = "Sulphites"
+
+[[allergens]]
+id = "lupin"
+label = "Lupin"
+
+[[free_from]]
+id = "gluten"
+label = "Gluten-free"
+hint = "No wheat, barley, rye, oats or regular soy sauce"
+
+[[free_from]]
+id = "dairy"
+label = "Dairy-free"
+hint = "No milk, curd, paneer, ghee, butter or cheese"
+
+[[free_from]]
+id = "nuts"
+label = "Nut-free"
+hint = "No peanuts, cashews, almonds or other nuts"
+
+[[free_from]]
+id = "egg"
+label = "Egg-free"
+hint = "No eggs, mayo or egg noodles"
+
+[[free_from]]
+id = "onion-garlic"
+label = "No onion, garlic"
+hint = "Also leaves out shallots, leeks and chives"
+
