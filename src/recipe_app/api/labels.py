@@ -15,8 +15,15 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from recipe_app.domain.tags import Allergen, Course, Cuisine, Mood, Weather
 
 ID = r"^[a-z0-9]+(-[a-z0-9]+)*$"
-# Plain words only: no markup, no line breaks.
-TEXT = r"^[^<>\n\r\t]+$"
+# Plain words only: no markup, no line breaks, no spaces at either end.
+TEXT = r"^\S(?:[^<>\n\r\t]*\S)?$"
+
+# Choices whose behaviour the apps own (ADR-0025 rule 3): the diet-to-request
+# mapping, time-to-limits and free-from-to-allergens. Changing one of these
+# sets is a deliberate code change made alongside the apps.
+DIET_IDS = frozenset({"any", "egg", "vegetarian", "jain", "vegan"})
+TIME_IDS = frozenset({"any", "15", "30", "60", "over-60"})
+FREE_FROM_IDS = frozenset({"gluten", "dairy", "nuts", "egg", "onion-garlic"})
 
 
 class _Item(BaseModel):
@@ -54,13 +61,15 @@ def _ids(items: Sequence[_Item], name: str) -> list[str]:
     return ids
 
 
-def _matches(items: Sequence[_Item], tags: type[StrEnum], name: str) -> None:
+def _matches(
+    items: Sequence[_Item], tags: type[StrEnum] | frozenset[str], name: str
+) -> None:
     listed = set(_ids(items, name))
-    known = {tag.value for tag in tags}
+    known = set(tags) if isinstance(tags, frozenset) else {t.value for t in tags}
     if missing := sorted(known - listed):
         raise ValueError(f"{name}: no label for {', '.join(missing)}")
     if unknown := sorted(listed - known):
-        raise ValueError(f"{name}: {', '.join(unknown)} is not a known tag")
+        raise ValueError(f"{name}: {', '.join(unknown)} is not a known id")
 
 
 class LabelsFile(BaseModel):
@@ -77,9 +86,9 @@ class LabelsFile(BaseModel):
 
     @model_validator(mode="after")
     def _complete(self) -> "LabelsFile":
-        _ids(self.diets, "diets")
-        _ids(self.times, "times")
-        _ids(self.free_from, "free_from")
+        _matches(self.diets, DIET_IDS, "diets")
+        _matches(self.times, TIME_IDS, "times")
+        _matches(self.free_from, FREE_FROM_IDS, "free_from")
         _matches(self.courses, Course, "courses")
         _matches(self.moods, Mood, "moods")
         _matches(self.weather, Weather, "weather")
