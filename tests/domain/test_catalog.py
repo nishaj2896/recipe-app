@@ -276,9 +276,26 @@ def test_a_bad_ingredient_photo_names_the_ingredient() -> None:
 
 
 @pytest.mark.parametrize(
-    "spelling", ["amchur", "amchur powder", "aamchur", "aamchur powder", "amchoor"]
+    ("spelling", "ingredient_id"),
+    [
+        ("amchur", "dry-mango-powder"),
+        ("amchur powder", "dry-mango-powder"),
+        ("aamchur", "dry-mango-powder"),
+        ("aamchur powder", "dry-mango-powder"),
+        ("amchoor", "dry-mango-powder"),
+        ("amchoor powder", "dry-mango-powder"),
+        ("kasuri methi", "dried-fenugreek-leaves"),
+        ("kasoori methi", "dried-fenugreek-leaves"),
+        ("methi", "fenugreek-leaves"),
+        ("besan", "gram-flour"),
+        ("aloo", "potato"),
+        ("matar", "peas"),
+        ("matar", "dried-white-peas"),
+    ],
 )
-def test_common_amchur_spellings_name_dry_mango_powder(spelling: str) -> None:
+def test_common_indian_names_find_the_ingredient(
+    spelling: str, ingredient_id: str
+) -> None:
     real = parse_catalog(DATA_FILE.read_bytes())
 
-    assert "dry-mango-powder" in QueryResolver(real).resolve(spelling).ingredient_ids
+    assert ingredient_id in QueryResolver(real).resolve(spelling).ingredient_ids
