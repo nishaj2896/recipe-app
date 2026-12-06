@@ -25,6 +25,7 @@ import { type Allergen, useDevice } from "../store/device";
 import styles from "./RecipeDetail.module.css";
 import { MAX_SERVINGS, MIN_SERVINGS, scaledAmount } from "./scale";
 import { formatWait } from "./wait";
+import { andList, halalBuying, needsPeanutFreeOil, rennetSentence } from "./buyingNotes";
 
 interface Props {
   recipeId: string;
@@ -61,6 +62,7 @@ export function RecipeDetail({
   const avoidAllergens = useDevice((state) => state.avoidAllergens);
   const avoidIngredients = useDevice((state) => state.avoidIngredients);
   const noOnionGarlic = useDevice((state) => state.noOnionGarlic);
+  const halal = useDevice((state) => state.halal);
   const chosenPills = useChosenPills();
   const rules: FoodRules = {
     diet,
@@ -68,6 +70,7 @@ export function RecipeDetail({
     avoidAllergens,
     avoidIngredients,
     noOnionGarlic,
+    halal,
   };
   // Not saved: each recipe opens at its written size (ADR-0008 rule 8). The
   // id keeps a choice from carrying over when the deck shows the next recipe.
@@ -161,7 +164,9 @@ export function RecipeDetail({
           source.ingredients.some((ref) => ref.id === item.id),
       )
       .map((source) => ALLERGENS[source.allergen]),
-    ...(broken.ingredientIds.includes(item.id) || broken.onionGarlic.includes(item.id)
+    ...(broken.ingredientIds.includes(item.id) ||
+    broken.onionGarlic.includes(item.id) ||
+    broken.notHalal.includes(item.id)
       ? ["Avoided"]
       : []),
   ];
@@ -177,6 +182,12 @@ export function RecipeDetail({
     : null;
   // The footnote (and the tag's star) only when there is something to check.
   const glutenNote = hingWarning || labelCheck !== null || swapOats;
+  // What to buy with care (ADR-0012 rule 16; groundnut oil split out).
+  const buying = halalBuying(detail.ingredients, halal);
+  const peanutOil = needsPeanutFreeOil(
+    detail.ingredients.map((item) => item.id),
+    avoidAllergens,
+  );
   const pairs = detail.pairs_with.filter((pair) => keepsRules(pair, rules));
   const isSaved = saved.includes(detail.id);
   const serves = detail.serves;
@@ -253,6 +264,20 @@ export function RecipeDetail({
             </>
           )}
           {labelCheck !== null && ` ${labelCheck}`}
+        </p>
+      )}
+      {buying !== null && (
+        <p className={styles.footnote}>
+          <strong className={styles.noteLabel}>Halal</strong>
+          {buying.meats.length > 0 && ` Buy halal ${andList(buying.meats)}.`}
+          {rennetSentence(buying.cheeses)}
+        </p>
+      )}
+      {peanutOil && (
+        <p className={styles.footnote}>
+          <strong className={styles.noteLabel}>Oil</strong> Use sunflower or another
+          peanut-free oil. Blended and filtered oils can contain groundnut oil, so check
+          the label.
         </p>
       )}
       <p className={styles.times}>
@@ -459,6 +484,15 @@ function RulesNote({
             key: "onion-garlic",
             title: `Uses ${namesList(broken.onionGarlic.map((id) => lower(ingredientName(id))))}`,
             text: "Your food rules say no onion or garlic.",
+          },
+        ]
+      : []),
+    ...(broken.notHalal.length > 0
+      ? [
+          {
+            key: "halal",
+            title: `Uses ${namesList(broken.notHalal.map((id) => lower(ingredientName(id))))}`,
+            text: "Your food rules say halal.",
           },
         ]
       : []),

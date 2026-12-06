@@ -41,7 +41,26 @@ test("allergens and avoided ingredients are named", () => {
     allergens: ["dairy"],
     ingredientIds: ["tomato"],
     onionGarlic: [],
+    notHalal: [],
   });
+});
+
+test("Halal names the pork, alcohol or gelatin it finds, and only when on", () => {
+  const recipe = {
+    ...paneer,
+    diet: "non_veg" as const,
+    ingredient_ids: ["bacon", "chicken", "white-wine"],
+  };
+  expect(keepsRules(recipe, none)).toBe(true);
+  expect(breaks(recipe, none).notHalal).toEqual([]);
+  expect(keepsRules(recipe, { ...none, halal: true })).toBe(false);
+  expect(breaks(recipe, { ...none, halal: true }).notHalal).toEqual([
+    "bacon",
+    "white-wine",
+  ]);
+  expect(
+    keepsRules({ ...recipe, ingredient_ids: ["chicken"] }, { ...none, halal: true }),
+  ).toBe(true);
 });
 
 test("No onion, garlic names every allium and ready-made item it finds", () => {

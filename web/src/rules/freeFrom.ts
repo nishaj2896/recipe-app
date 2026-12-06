@@ -300,3 +300,91 @@ export function withOatStandIns(pantry: readonly string[]): string[] {
     ? [...new Set([...pantry, ...GLUTEN_FREE_OATS_STAND_IN_FOR])]
     : [...pantry];
 }
+
+/**
+ * The ingredient ids Halal leaves out: a copy of the API's
+ * domain/food_rules.py NOT_HALAL_IDS (pork, gelatin, lard, alcohol and the
+ * sauces brewed or made with it, animal rennet), for the checks the app runs
+ * itself on saved recipes. The deck asks the API. tests/test_web_food_rules.py
+ * keeps it equal to the API's; Stovekin's scripts/check-label-list.mjs keeps
+ * the phone app's copy, and the two lists below, equal to these.
+ */
+export const NOT_HALAL_IDS: ReadonlySet<string> = new Set([
+  "bacon",
+  "beer",
+  "brandy",
+  "chorizo",
+  "dijon-mustard",
+  "gelatin",
+  "ham",
+  "lard",
+  "mirin",
+  "pepperoni",
+  "ponzu",
+  "pork",
+  "pork-belly",
+  "prosciutto",
+  "red-wine",
+  "rennet",
+  "rum",
+  "sake",
+  "salami",
+  "sausages",
+  "shaoxing-wine",
+  "teriyaki-sauce",
+  "vodka",
+  "white-wine",
+  "wholegrain-mustard",
+]);
+
+/**
+ * What Halal keeps but must be bought halal: the catalog's non-veg meat and
+ * poultry, animal fats and meat-filled pasta, plus chicken stock, less
+ * NOT_HALAL_IDS. Fish-derived items (fish sauce, oyster sauce) need no
+ * halal source and rennet cheeses have their own note. The recipe page names
+ * them in its Halal note (ADR-0012 rule 16).
+ */
+export const HALAL_MEAT_IDS: ReadonlySet<string> = new Set([
+  "beef",
+  "beef-mince",
+  "chicken",
+  "chicken-liver",
+  "chicken-mince",
+  "beef-tallow",
+  "chicken-stock",
+  "duck",
+  "duck-fat",
+  "lamb",
+  "lamb-mince",
+  "meat-filled-pasta",
+  "mutton",
+  "mutton-liver",
+  "turkey",
+  "veal",
+]);
+
+/**
+ * Cheeses usually set with rennet, which may be animal rennet: Halal keeps
+ * them (rule 16) and the recipe page asks for one labelled vegetarian.
+ * Acid-set cheeses (paneer, chhena, ricotta, mascarpone, cream cheese) are
+ * not here; cottage cheese is, as most shop-bought cottage cheese uses a
+ * little rennet.
+ */
+export const RENNET_CHEESE_IDS: ReadonlySet<string> = new Set([
+  "blue-cheese",
+  "brie",
+  "burrata",
+  "camembert",
+  "cheddar",
+  "cottage-cheese",
+  "emmental",
+  "feta",
+  "goat-cheese",
+  "gouda",
+  "gruyere",
+  "halloumi",
+  "mozzarella",
+  "parmesan",
+  "pecorino",
+  "processed-cheese",
+]);

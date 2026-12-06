@@ -6,9 +6,10 @@ import { type Allergen, type DeviceData, type Diet, MAX_HIDDEN } from "../store/
  * ADR-0018 rule 7 adds an optional `useSoon` list to version 1 with the
  * use-it-up stars; files without it stay valid. ADR-0012 rule 15 adds an
  * optional `noOnionGarlic` the same way: like the other food rules, it
- * decides what the deck hides. Older files read as off.
+ * decides what the deck hides. Older files read as off. Rule 16 adds an
+ * optional `halal` the same way.
  */
-export type BackupData = Partial<Pick<DeviceData, "noOnionGarlic">> &
+export type BackupData = Partial<Pick<DeviceData, "noOnionGarlic" | "halal">> &
   Pick<
     DeviceData,
     | "pantry"
@@ -48,6 +49,7 @@ export function makeBackup(device: BackupData, now: Date): BackupFile {
       avoidAllergens: [...device.avoidAllergens],
       avoidIngredients: [...device.avoidIngredients],
       noOnionGarlic: device.noOnionGarlic ?? false,
+      halal: device.halal ?? false,
     },
   };
 }
@@ -111,6 +113,7 @@ export function parseBackup(text: string, known: KnownIds): Parsed {
     avoidAllergens,
     avoidIngredients,
     noOnionGarlic,
+    halal,
   } = data;
   if (
     !isStrings(pantry) ||
@@ -122,7 +125,8 @@ export function parseBackup(text: string, known: KnownIds): Parsed {
     !isStrings(avoidAllergens) ||
     !avoidAllergens.every((item) => item in ALLERGENS) ||
     !isStrings(avoidIngredients) ||
-    !(noOnionGarlic === undefined || typeof noOnionGarlic === "boolean")
+    !(noOnionGarlic === undefined || typeof noOnionGarlic === "boolean") ||
+    !(halal === undefined || typeof halal === "boolean")
   )
     return { ok: false, reason: DAMAGED };
   const savedIds = unique(saved);
@@ -140,6 +144,7 @@ export function parseBackup(text: string, known: KnownIds): Parsed {
         known.ingredients.has(id),
       ),
       noOnionGarlic: noOnionGarlic ?? false,
+      halal: halal ?? false,
     },
   };
 }
@@ -177,6 +182,7 @@ export function mergeBackup(device: BackupData, backup: BackupData): BackupData 
     avoidAllergens: combine(device.avoidAllergens, backup.avoidAllergens),
     avoidIngredients: combine(device.avoidIngredients, backup.avoidIngredients),
     noOnionGarlic: (device.noOnionGarlic ?? false) || (backup.noOnionGarlic ?? false),
+    halal: (device.halal ?? false) || (backup.halal ?? false),
   };
 }
 
@@ -206,6 +212,7 @@ export function describeMerge(device: BackupData, merged: BackupData): string | 
     merged.diet !== device.diet && "a stricter diet",
     merged.jain && !device.jain && "Jain",
     merged.noOnionGarlic === true && device.noOnionGarlic !== true && "No onion, garlic",
+    merged.halal === true && device.halal !== true && "Halal",
   ].filter((part): part is string => typeof part === "string");
   if (parts.length === 0) return null;
   const list =

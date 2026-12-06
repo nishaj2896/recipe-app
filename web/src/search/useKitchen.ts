@@ -15,6 +15,7 @@ export function useKitchen(): {
   const avoidAllergens = useDevice((state) => state.avoidAllergens);
   const avoidIngredients = useDevice((state) => state.avoidIngredients);
   const noOnionGarlic = useDevice((state) => state.noOnionGarlic);
+  const halal = useDevice((state) => state.halal);
   const pantry = useDevice((state) => state.pantry);
   const outOfStaples = useDevice((state) => state.outOfStaples);
   const staples = useStaples();
@@ -32,5 +33,8 @@ export function useKitchen(): {
     const out = new Set(outOfStaples);
     return (ids: readonly string[]) => haveCount(ids, inPantry, stapleIds, out);
   }, [pantry, outOfStaples, stapleIds]);
-  return { rules: { diet, jain, avoidAllergens, avoidIngredients, noOnionGarlic }, have };
+  return {
+    rules: { diet, jain, avoidAllergens, avoidIngredients, noOnionGarlic, halal },
+    have,
+  };
 }
