@@ -21,6 +21,7 @@ from recipe_app.domain.scoring import score_int
 from recipe_app.domain.units import Unit
 from recipe_app.infra import postgres
 from recipe_app.infra.database import create_engine
+from recipe_app.infra.memory import InMemoryRecipeRepository
 from recipe_app.infra.postgres import PostgresRecipeRepository, reachable_core_q
 from recipe_app.infra.sync import sync
 from recipe_app.infra.tables import recipes
@@ -304,6 +305,49 @@ async def test_a_plan_ahead_wait_reaches_the_card_and_the_detail(
     assert detail is not None
     assert detail.recipe == recipe
     assert [card.recipe for card in ranked.scored] == [recipe]
+
+
+async def test_a_timed_deck_hides_long_waits_and_lowers_short_ones_like_the_domain(
+    empty_engine: AsyncEngine,
+) -> None:
+    """ADR-0009 rule 6: the SQL twin of the domain's wait rule."""
+    one = parse_catalog(catalog(category(), ingredient()))
+
+    def potatoes(n: int, name: str, wait: int | None) -> Recipe:
+        return build_recipe(
+            id=UUID(int=n),
+            name=name,
+            prep_minutes=5,
+            cook_minutes=20,
+            ingredient_ids=["potato"],
+            catalog=one,
+            plan_ahead=None if wait is None else {"wait_minutes": wait, "note": "soak"},
+        )
+
+    book = [
+        potatoes(11, "Overnight potatoes", 480),
+        potatoes(12, "Just under four hours", 239),
+        potatoes(13, "Rested potatoes", 60),
+        potatoes(14, "Plain potatoes", None),
+    ]
+    await sync(empty_engine, one, book, now=NOW)
+    repository = await PostgresRecipeRepository.open(empty_engine, one)
+    memory = InMemoryRecipeRepository(book)
+    pantry = resolve_pantry(ingredient_ids=["potato"], excluded_staples=[], catalog=one)
+
+    def names(ranking: Ranking) -> list[str]:
+        return [card.recipe.name for card in ranking.scored]
+
+    timed = SearchFilters(max_total_minutes=30)
+    in_sql = await repository.ranked(pantry, timed, Position(), 20)
+    in_memory = await memory.ranked(pantry, timed, Position(), 20)
+    untimed = await repository.ranked(pantry, SearchFilters(), Position(), 20)
+
+    assert names(in_sql) == names(in_memory)
+    assert names(in_sql)[0] == "Plain potatoes"
+    assert "Overnight potatoes" not in names(in_sql)
+    assert set(names(in_sql)[1:]) == {"Just under four hours", "Rested potatoes"}
+    assert len(untimed.scored) == len(book)
 
 
 async def test_a_recipe_synced_without_content_has_none(
