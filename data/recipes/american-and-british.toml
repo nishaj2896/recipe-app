@@ -218,7 +218,7 @@ pairs_with = ["01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a18c1e-2c47-7cbd-8480-1
 ingredients = [
   { id = "chicken", amount = 1, unit = "kg" },
   { id = "baking-powder", amount = 1, unit = "tbsp" },
-  { id = "hot-sauce", amount = 0.33, unit = "cup" },
+  { id = "cayenne-pepper-sauce", amount = 0.33, unit = "cup" },
   { id = "butter", amount = 3, unit = "tbsp" },
   { id = "blue-cheese", amount = 75, unit = "g" },
   { id = "sour-cream", amount = 0.33, unit = "cup" },
@@ -234,7 +234,7 @@ steps = [
   "Lay them on a rack set over a lined tray. Roast for 45 to 50 minutes, turning once, until deep golden and crisp.",
   "Meanwhile, crumble the blue cheese and mash it with the sour cream, mayonnaise and lemon juice for a dip.",
   "Cut the celery and carrots into sticks.",
-  "Melt the butter with the hot sauce in a large bowl. Toss the hot wings in it until coated.",
+  "Melt the butter with the cayenne pepper sauce in a large bowl. Toss the hot wings in it until coated.",
   "Taste the dip and adjust. Serve the wings straight away with the dip and vegetable sticks.",
 ]
 
@@ -1028,7 +1028,7 @@ moods = ["sweet", "comforting"]
 weather = ["cosy-night-in"]
 ingredients = [
   { id = "shortcrust-pastry", amount = 640, unit = "g" },
-  { id = "apple", amount = 6, unit = "medium" },
+  { id = "apple", amount = 8, unit = "medium" },
   { id = "sugar", amount = 0.5, unit = "cup" },
   { id = "brown-sugar", amount = 0.25, unit = "cup" },
   { id = "ground-cinnamon", amount = 1, unit = "tsp" },
@@ -1189,19 +1189,19 @@ weather = ["cosy-night-in", "grey-gloomy"]
 ingredients = [
   { id = "dates", amount = 1, unit = "cup" },
   { id = "baking-soda", amount = 1, unit = "tsp" },
-  { id = "butter", amount = 0.75, unit = "cup" },
-  { id = "muscovado-sugar", amount = 1, unit = "cup" },
+  { id = "butter", amount = 1, unit = "cup" },
+  { id = "muscovado-sugar", amount = 2, unit = "cup" },
   { id = "egg", amount = 2, unit = "large" },
   { id = "self-raising-flour", amount = 1.25, unit = "cup" },
   { id = "vanilla-extract", amount = 1, unit = "tsp" },
-  { id = "whipping-cream", amount = 1, unit = "cup" },
+  { id = "whipping-cream", amount = 1.5, unit = "cup" },
   { id = "salt", to_taste = true },
   { id = "water", amount = 1, unit = "cup" },
 ]
 steps = [
   "Heat the oven to 180°C and butter a baking dish about 20 by 20 cm.",
   "Chop the dates and pour the water, boiling, over them. Stir in the baking soda and leave for 10 minutes.",
-  "Beat a third of the butter with half the muscovado sugar until creamy. Beat in the eggs and vanilla extract.",
+  "Beat half the butter with a third of the muscovado sugar until creamy. Beat in the eggs and vanilla extract.",
   "Fold in the self-raising flour, then the dates and their liquid, to a loose batter.",
   "Pour into the dish and bake for 30 to 35 minutes, until risen and a skewer comes out clean.",
   "For the toffee sauce, melt the rest of the butter with the rest of the muscovado sugar and half the double cream over medium heat. Simmer for 3 minutes, stirring, until glossy. Add a little salt.",

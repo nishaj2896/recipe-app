@@ -144,7 +144,7 @@ also_known_as = ["puliyogare", "puli sadam"]
 pairs_with = ["01a188ea-3cbf-7aa1-a5c0-abf9daed67f7", "01a15175-3c12-7238-998a-d2b358a0c24e", "01a188ea-3cc1-704c-a751-d4b75825cb38"]  # Potato Roast, Curd Rice, Vazhakkai Fry
 ingredients = [
   { id = "rice", amount = 1.5, unit = "cup" },
-  { id = "tamarind", amount = 2, unit = "tbsp" },
+  { id = "tamarind", amount = 5, unit = "tbsp" },
   { id = "peanuts", amount = 3, unit = "tbsp" },
   { id = "chana-dal", amount = 1, unit = "tbsp" },
   { id = "urad-dal", amount = 1, unit = "tbsp" },
@@ -153,21 +153,23 @@ ingredients = [
   { id = "curry-leaves", amount = 2, unit = "sprig" },
   { id = "asafoetida", amount = 0.25, unit = "tsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
-  { id = "jaggery", amount = 1, unit = "tsp" },
+  { id = "jaggery", amount = 1, unit = "tbsp" },
   { id = "sesame-seeds", amount = 1, unit = "tbsp" },
   { id = "fenugreek-seeds", amount = 0.25, unit = "tsp" },
+  { id = "coriander-seeds", amount = 1, unit = "tbsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
   { id = "sesame-oil", amount = 4, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "water", amount = 4, unit = "cup" },
 ]
 steps = [
   "Rinse the rice. Cook it with most of the water for 15 minutes over low heat, covered, until tender. Spread it out on a wide plate to cool so the grains stay separate.",
-  "Soak the tamarind in the rest of the water, warmed, for 15 minutes. Squeeze and strain a thick pulp.",
-  "Dry roast the sesame seeds and fenugreek seeds over low heat for 2 minutes, until the sesame seeds are golden. Grind to a powder.",
+  "Soak the tamarind in the rest of the water, warmed, for 20 to 30 minutes. Squeeze and strain a thick pulp.",
+  "Dry roast the coriander seeds, black pepper, fenugreek seeds, sesame seeds and half the dried red chillies over low heat for 3 to 4 minutes, until the sesame seeds are golden and it smells toasty. Cool and grind to a fine powder.",
   "Heat the sesame oil in a pan over medium heat. Fry the peanuts for 2 minutes, until crisp. Add the mustard seeds, chana dal and urad dal and fry until the seeds pop and the dals turn golden.",
-  "Add the dried red chillies, curry leaves, asafoetida and turmeric and stir for 10 seconds.",
+  "Add the rest of the dried red chillies, the curry leaves, asafoetida and turmeric and stir for 10 seconds.",
   "Pour in the tamarind pulp with the jaggery and salt. Simmer on low heat for 8 to 10 minutes, stirring now and then, until it is thick like a paste and the sesame oil separates at the edges.",
-  "Stir in the sesame powder. Add the rice and mix gently with your fingers or a fork until every grain is coated.",
+  "Stir in the spice powder. Add the rice and mix gently with your fingers or a fork until every grain is coated.",
   "Taste and add salt if needed. Rest for 30 minutes if you can so the flavour soaks in, then serve.",
 ]
 
@@ -443,7 +445,7 @@ also_known_as = ["malabar biryani"]
 pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Cucumber Raita, Kachumber Salad
 ingredients = [
   { id = "chicken", amount = 1, unit = "kg" },
-  { id = "basmati-rice", amount = 3, unit = "cup" },
+  { id = "seeraga-samba-rice", amount = 3, unit = "cup" },
   { id = "onion", amount = 4, unit = "large" },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "curd", amount = 0.5, unit = "cup" },
@@ -467,15 +469,15 @@ ingredients = [
   { id = "water", amount = 4.5, unit = "cup" },
 ]
 steps = [
-  "Rinse the basmati rice gently, soak it for 20 minutes and drain.",
+  "Use short-grained jeerakasala (kaima) rice, sold in Tamil Nadu as seeraga samba rice. Rinse the seeraga samba rice gently, soak it for 20 minutes and drain.",
   "Slice the onions thinly. Fry them in the oil over medium heat for 15 to 20 minutes, until deep golden and crisp. Lift them out.",
   "In the same oil, fry the cashews for 1 minute and the raisins for 20 seconds. Lift them out.",
   "Crush the ginger, garlic and green chillies into a coarse paste. Chop the tomatoes, mint and coriander leaves.",
   "Heat half the ghee in a heavy pot over medium heat. Add the paste and stir for 2 minutes, until the raw smell goes. Add the tomatoes and turmeric and cook for 5 minutes, until soft.",
   "Add the chicken in large pieces, the curd, half the garam masala, half the fried onion, the lemon juice and salt. Cover and cook on medium-low heat for 25 minutes, until the chicken is tender and the masala is thick. Stir in half the mint and coriander leaves.",
   "In another pot, heat the rest of the ghee over medium heat. Add the fennel seeds, cardamom, cloves and cinnamon and stir for 30 seconds.",
-  "Add the basmati rice and stir gently for 2 minutes. Pour in the water, add salt and bring to a boil. Cover and cook on low heat for 10 minutes, until the water is absorbed and the basmati rice is nearly done.",
-  "Spread the basmati rice over the chicken. Top with the rest of the fried onion, garam masala, mint and coriander leaves, and the cashews and raisins.",
+  "Add the seeraga samba rice and stir gently for 2 minutes. Pour in the water, add salt and bring to a boil. Cover and cook on low heat for 8 to 10 minutes, until the water is absorbed and the grains are nearly done.",
+  "Spread the seeraga samba rice over the chicken. Top with the rest of the fried onion, garam masala, mint and coriander leaves, and the cashews and raisins.",
   "Cover tightly and cook on the lowest heat for 15 minutes. Rest for 5 minutes, then serve with raita and pickle.",
 ]
 
@@ -492,7 +494,7 @@ moods = ["spicy", "savoury"]
 pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a188ea-3ce9-78bd-94f6-1d67a1ae09db"]  # Cucumber Raita, Ennai Kathirikai
 ingredients = [
   { id = "mutton", amount = 1, unit = "kg" },
-  { id = "basmati-rice", amount = 3, unit = "cup" },
+  { id = "seeraga-samba-rice", amount = 3, unit = "cup" },
   { id = "onion", amount = 3, unit = "large" },
   { id = "tomato", amount = 3, unit = "medium" },
   { id = "curd", amount = 0.5, unit = "cup" },
@@ -512,7 +514,7 @@ ingredients = [
 ]
 steps = [
   "Soak the dried red chillies in a little of the water, just off the boil, for 20 minutes. Grind them with their soaking liquid into a smooth red paste.",
-  "Rinse the basmati rice gently, soak it for 20 minutes and drain.",
+  "Rinse the seeraga samba rice gently, soak it for 20 minutes and drain.",
   "Slice the onions and chop the tomatoes, mint and coriander leaves.",
   "Heat the oil and ghee in a heavy pot over medium heat. Add the cardamom, cloves, cinnamon and bay leaves and stir for 30 seconds.",
   "Add the onions and cook for 8 minutes, until light golden. Add the ginger garlic paste and stir for 2 minutes, until the raw smell goes.",
@@ -520,8 +522,8 @@ steps = [
   "Add the tomatoes and half the mint and coriander leaves and cook for 5 minutes, until the tomatoes are mushy.",
   "Add the mutton, curd and salt and stir for 5 minutes. Pour in half the remaining water, cover and simmer on low heat for 45 to 50 minutes, until the mutton is tender.",
   "Add the rest of the water and the lemon juice and bring to a boil. Taste the liquid; it should be quite salty.",
-  "Add the basmati rice and the rest of the mint and coriander leaves. Cook uncovered on medium heat for 5 minutes, until most of the liquid is absorbed.",
-  "Cover tightly and cook on the lowest heat for 15 minutes. Rest for 5 minutes, then serve with onion raita and a tangy curry.",
+  "Add the seeraga samba rice and the rest of the mint and coriander leaves. Cook uncovered on medium heat for 5 to 7 minutes, until the liquid has dropped to the level of the grains.",
+  "Cover tightly and cook on the lowest heat for 15 to 20 minutes, until the grains are cooked through and separate. Rest for 5 minutes, then serve with onion raita and a tangy curry.",
 ]
 
 [[recipe]]
@@ -980,7 +982,7 @@ name = "Qubani ka Meetha"
 serves = 6
 prep_minutes = 10
 cook_minutes = 40
-plan_ahead = { wait_minutes = 480, note = "soak overnight" }
+plan_ahead = { wait_minutes = 600, note = "soak overnight and chill for 2 hours" }
 cuisine = "south-indian"
 courses = ["desserts"]
 moods = ["sweet", "tangy"]
@@ -994,11 +996,11 @@ ingredients = [
 ]
 steps = [
   "Rinse the dried apricots and soak them in the water overnight, until plump.",
-  "Lift them out, keeping the soaking liquid. Split each of the dried apricots, take out the stone and set the stones aside.",
+  "Lift them out, keeping the soaking liquid. If the dried apricots have stones, split them and take the stones out.",
   "Simmer the dried apricots in the soaking liquid over medium heat for 15 minutes, until very soft.",
   "Add the sugar and cook on low heat for 15 to 20 minutes, stirring and mashing, until it turns thick, glossy and jammy.",
-  "If you like, crack a few of the stones and add the kernels for an almond flavour. Otherwise, slice the almonds.",
-  "Cool, then serve chilled, topped with the cream and almonds.",
+  "Slice the almonds.",
+  "Cool, then chill for 2 hours, until cold and set. Serve topped with the cream and almonds.",
 ]
 
 [[recipe]]

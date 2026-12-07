@@ -17,15 +17,15 @@ courses = ["breakfast"]
 moods = ["savoury", "light"]
 also_known_as = ["sooji upma"]
 ingredients = [
-  { id = "semolina", amount = 180, unit = "g" },
+  { id = "semolina", amount = 240, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "mustard-seeds", amount = 1, unit = "tsp" },
   { id = "curry-leaves", amount = 10, unit = "leaf" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "ginger", amount = 10, unit = "g" },
-  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 3, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 500, unit = "ml" },
+  { id = "water", amount = 1, unit = "l" },
 ]
 steps = [
   "Dry roast the semolina in a pan over medium heat for 5 minutes, stirring, until it smells nutty but is still pale. Tip it onto a plate.",
@@ -35,7 +35,7 @@ steps = [
   "Add the onion and cook for 3 minutes, until soft.",
   "Pour in the hot water, add salt and bring back to a boil.",
   "Lower the heat and pour in the semolina in a thin stream with one hand, stirring constantly with the other so no lumps form.",
-  "Cover and cook on low heat for 2 minutes, until the semolina has absorbed the water and looks fluffy. Fluff with a fork and serve hot.",
+  "Cover and cook on the lowest heat for 3 to 4 minutes, until the semolina has absorbed all the water, then rest covered off the heat for 3 to 5 minutes. Fluff with a fork; it should be soft, moist and fluffy, not dry or pasty. Serve hot.",
 ]
 
 [[recipe]]
@@ -260,16 +260,16 @@ courses = ["breakfast"]
 moods = ["light"]
 ingredients = [
   { id = "rice", amount = 1.5, unit = "cup" },
-  { id = "urad-dal", amount = 0.25, unit = "cup" },
-  { id = "flattened-rice", amount = 0.5, unit = "cup" },
+  { id = "urad-dal", amount = 6, unit = "tbsp" },
+  { id = "flattened-rice", amount = 0.75, unit = "cup" },
   { id = "fenugreek-seeds", amount = 0.5, unit = "tsp" },
   { id = "butter", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 2, unit = "cup" },
+  { id = "water", amount = 1.25, unit = "cup" },
 ]
 steps = [
   "Rinse the rice, urad dal and fenugreek seeds together and soak them for 6 hours. Rinse the flattened rice and add it for the last 30 minutes.",
-  "Grind everything with the water to a smooth, thick batter.",
+  "Grind everything with the water to a smooth, thick, frothy batter that falls from the spoon in a ribbon, adding the water a little at a time; it should not be runny.",
   "Mix in the salt and leave overnight in a warm place, until risen and bubbly.",
   "Heat a griddle over medium heat. Pour a ladle of batter in the centre and spread it only a little, into a thick, small round.",
   "Dot with the butter, cover and cook for 2 to 3 minutes, until the top is spongy and full of holes and the underside is golden. Don't flip.",
@@ -829,14 +829,14 @@ ingredients = [
   { id = "curry-leaves", amount = 8, unit = "leaf" },
   { id = "oil", amount = 3, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 2, unit = "cup" },
+  { id = "water", amount = 3.5, unit = "cup" },
 ]
 steps = [
-  "Mix the finger millet flour, rice flour and semolina with the curd, salt and the water into a thin batter. Rest for 15 minutes.",
+  "Whisk the finger millet flour, rice flour and semolina with the curd, salt and the water into a thin, watery batter with no lumps. Rest for 15 minutes.",
   "Finely chop the onion, green chillies and curry leaves.",
   "Stir them into the batter with the cumin seeds.",
   "Heat a griddle over high heat until very hot.",
-  "Stir the batter and pour it from a height onto the griddle, starting at the edge, so it forms a lacy net. Fill any large gaps with a little more batter.",
+  "Stir the batter well before each dosa, as the flours settle. Pour it from a height onto the griddle, starting at the edge, so it forms a lacy net. Fill any large gaps with a little more batter.",
   "Drizzle oil over and cook on medium heat for 3 minutes, until crisp.",
   "Fold and serve straight away.",
 ]
@@ -1058,20 +1058,21 @@ courses = ["mains"]
 moods = ["spicy", "savoury", "hearty"]
 pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c29-7980-a562-3e1ffcc1a26f"]  # Cucumber Raita, Onion Tomato Chutney
 ingredients = [
-  { id = "frozen-parathas", amount = 4, unit = "piece" },
-  { id = "egg", amount = 3, unit = "piece" },
+  { id = "frozen-parathas", amount = 8, unit = "piece" },
+  { id = "egg", amount = 4, unit = "piece" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tsp" },
   { id = "curry-leaves", amount = 10, unit = "leaf" },
   { id = "fennel-seeds", amount = 0.5, unit = "tsp" },
-  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
-  { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
+  { id = "garam-masala", amount = 1, unit = "tsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
-  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "oil", amount = 4, unit = "tbsp" },
   { id = "salt", to_taste = true },
+  { id = "water", amount = 0.25, unit = "cup" },
 ]
 steps = [
   "Cook the frozen parathas as the packet says. Cool slightly, then tear or chop them into small shreds.",
@@ -1080,7 +1081,7 @@ steps = [
   "Add the onions and green chillies and cook for 5 minutes, until soft. Add the ginger garlic paste and stir for 1 minute.",
   "Add the tomatoes, turmeric, red chilli powder, garam masala and salt and cook for 4 minutes, until soft.",
   "Push the masala to one side, crack in the eggs and scramble them for 1 minute.",
-  "Add the shredded parathas. Chop and toss everything together with 2 flat spatulas for 4 to 5 minutes, until well mixed and hot.",
+  "Add the shredded parathas. Chop and toss everything together with 2 flat spatulas for 4 to 5 minutes, until well mixed and hot. If it looks dry, sprinkle over the water and keep chopping until moist and hot.",
   "Scatter the coriander leaves over and serve hot.",
 ]
 
