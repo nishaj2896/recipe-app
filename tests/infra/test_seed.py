@@ -17,6 +17,7 @@ from recipe_app.domain.food_rules import (
 )
 from recipe_app.domain.names import name_problem
 from recipe_app.domain.recipe import Recipe
+from recipe_app.domain.tags import Allergen
 from recipe_app.infra.data import load_catalog, load_recipes
 from tests.domain.factories import DATA_DIR
 
@@ -205,6 +206,20 @@ def test_every_jain_unsafe_sauce_or_seasoning_takes_a_side(
 
     assert unsafe - ONION_GARLIC_IDS == READY_MADE_WITHOUT_ALLIUMS
     assert set(real_catalog.by_id) >= READY_MADE_WITH_ALLIUMS
+
+
+def test_every_ingredient_with_the_egg_allergen_has_an_egg_diet(
+    real_catalog: IngredientCatalog,
+) -> None:
+    """An item that contains egg can't be vegetarian or vegan, or a dish using
+    it would show as egg-free and Jain (vanilla ice cream, 7 Dec 2026)."""
+    wrong = {
+        item.id
+        for item in real_catalog.by_id.values()
+        if Allergen.EGG in item.allergens and item.diet not in {Diet.EGG, Diet.NON_VEG}
+    }
+
+    assert wrong == set()
 
 
 # Catalog ids that look like pork or alcohol but aren't, each with why.
