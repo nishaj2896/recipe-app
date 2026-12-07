@@ -2561,15 +2561,16 @@ ingredients = [
   { id = "kidney-beans", amount = 0.5, unit = "cup" },
   { id = "water", amount = 600, unit = "ml" },
   { id = "baking-soda", amount = 1, unit = "pinch" },
+  { id = "sorghum-leaves", amount = 4, unit = "leaf" },
   { id = "rice", amount = 0.5, unit = "cup" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "The night before, soak the kidney beans in plenty of water for at least 8 hours.",
-  "In the morning, drain the kidney beans and pressure-cook them in most of the water with the baking soda for 12 minutes, until almost soft. Keep the cooking liquid.",
+  "In the morning, drain the kidney beans and pressure-cook them in most of the water with the baking soda and the rinsed sorghum leaves for 12 minutes, until almost soft and the liquid is deep red. Keep the cooking liquid and leaves.",
   "Rinse the rice and add it to the kidney beans with the salt, topping up with the rest of the water so the liquid sits 1 cm above the rice.",
   "Bring to a boil, cover and cook on the lowest heat for 15 minutes, until the rice is tender, the beans are soft and the liquid is absorbed.",
-  "Fluff with a fork. Taste and add more salt if needed.",
+  "Pick out the sorghum leaves and fluff with a fork. Taste and add more salt if needed.",
   "Spread the waakye out to cool completely before closing the tiffin box, so steam doesn't make it soggy.",
 ]
 
@@ -2660,13 +2661,13 @@ ingredients = [
   { id = "cumin-powder", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "mozzarella", amount = 100, unit = "g" },
-  { id = "precooked-cornmeal", amount = 1.75, unit = "cup" },
-  { id = "water", amount = 450, unit = "ml" },
+  { id = "masa-harina", amount = 1.75, unit = "cup" },
+  { id = "water", amount = 330, unit = "ml" },
 ]
 steps = [
   "Drain the black beans. Heat half the oil in a pan and cook the black beans with the cumin powder and a little of the salt for 4 minutes, mashing, until thick and dry. Cool.",
   "Grate the mozzarella and mix it into the beans.",
-  "Mix the precooked cornmeal with the rest of the salt and the water and knead for 1 minute to a soft dough that doesn't crack.",
+  "Mix the masa harina with the rest of the salt and the water and knead for 1 minute to a soft dough that doesn't crack.",
   "Divide the dough and the filling into equal portions. Press each piece of dough into a cupped disc, fill with the beans, close the dough around it and pat into a round about 1 cm thick.",
   "Cook the pupusas on a hot flat pan brushed with the rest of the oil for 4 minutes per side, until golden spots appear and they are hot right through.",
   "Taste one and add a little salt to the dough next time if needed.",
@@ -3709,7 +3710,7 @@ moods = ["savoury", "comforting", "hearty"]
 also_known_as = ["red lentil pulao"]
 pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Cucumber Raita, Kachumber Salad, Mint Chutney
 ingredients = [
-  { id = "masoor-dal", amount = 0.25, unit = "cup" },
+  { id = "whole-masoor", amount = 0.33, unit = "cup" },
   { id = "basmati-rice", amount = 200, unit = "g" },
   { id = "water", to_taste = true },
   { id = "onion", amount = 1, unit = "small" },
@@ -3723,12 +3724,12 @@ ingredients = [
   { id = "coriander-leaves", to_taste = true },
 ]
 steps = [
-  "Rinse the masoor dal. Rinse the basmati rice and soak it in plenty of water for 20 minutes, then drain.",
+  "Rinse the whole masoor and soak it in plenty of water for 30 minutes. Rinse the basmati rice and soak it in plenty of water for 20 minutes. Drain both.",
   "Thinly slice the onion.",
   "Heat the oil in a pan, add the cumin seeds and cinnamon sticks and let them sizzle for 20 seconds.",
   "Add the onion and ginger-garlic paste and cook for 4 minutes, until golden.",
-  "Add the masoor dal, turmeric, garam masala and salt and stir for 1 minute.",
-  "Add the basmati rice and enough of the water to cover by 1 cm, bring to a boil, cover and cook on the lowest heat for 15 to 18 minutes, until the basmati rice and masoor dal are tender and the water is absorbed.",
+  "Add the whole masoor, turmeric, garam masala and salt and stir for 1 minute.",
+  "Add the basmati rice and enough of the water to cover by 1 cm, bring to a boil, cover and cook on the lowest heat for 15 to 18 minutes, until the basmati rice and whole masoor are tender and the water is absorbed.",
   "Pick out the cinnamon sticks and fluff with a fork.",
   "Taste and add more salt if needed, then scatter over the chopped coriander leaves.",
   "Spread it out to cool completely before closing the tiffin box, so steam doesn't make it soggy.",
@@ -7184,16 +7185,15 @@ steps = [
 
 [[recipe]]
 id = "01a2447e-ee2e-740b-9d8c-49d101b91473"
-name = "Steamed Coconut Pitha"
+name = "Enduri Pitha"
 serves = 3
-prep_minutes = 15
-cook_minutes = 15
+prep_minutes = 20
+cook_minutes = 25
 plan_ahead = { wait_minutes = 720, note = "soak and ferment the batter overnight" }
 cuisine = "east-indian"
 courses = ["breakfast", "snacks-starters"]
 moods = ["sweet", "comforting"]
-also_known_as = ["steamed rice lentil cake"]
-pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a18b54-81de-7c22-a0d5-0f614ac75269", "01a18b6c-2314-7050-bfd8-e8715f0078ad"]  # Coconut Chutney, Tomato Chutney, Begun Bhaja
+also_known_as = ["haladi patra pitha", "turmeric leaf pitha"]
 ingredients = [
   { id = "urad-dal", amount = 0.5, unit = "cup" },
   { id = "water", to_taste = true },
@@ -7203,7 +7203,7 @@ ingredients = [
   { id = "jaggery", amount = 3, unit = "tbsp" },
   { id = "green-cardamom", amount = 3, unit = "piece" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
-  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "turmeric-leaves", amount = 6, unit = "leaf" },
 ]
 steps = [
   "The day before, soak the urad dal in plenty of water for 4 hours.",
@@ -7211,10 +7211,10 @@ steps = [
   "In the morning, coarsely crush the black pepper and stir it into the batter.",
   "Grate the coconut and crush the seeds of the green cardamom to a powder.",
   "Cook the coconut, jaggery and cardamom over low heat for 5 to 7 minutes, stirring, until the jaggery melts and coats the coconut, then cool.",
-  "Brush small moulds with the oil, spread in the batter, spoon the coconut filling into the centre of each and cover with more batter.",
-  "Steam the pithas for 12 minutes, until firm and a skewer comes out clean.",
+  "Wash the turmeric leaves and pat them dry. Spread a thin layer of the batter over one half of each leaf, spoon some of the coconut filling along the middle and fold the leaf over to close it, pressing the edges.",
+  "Steam the folded leaves over a medium-high heat for 15 to 20 minutes, until the leaves darken, the pithas are firm and a skewer comes out clean.",
   "Taste one once cool enough and add a little salt to the batter if needed.",
-  "Cool the pithas completely, then pack them in the tiffin box.",
+  "Cool the pithas completely in their leaves, then peel off the turmeric leaves and pack the pithas in the tiffin box.",
 ]
 
 [[recipe]]

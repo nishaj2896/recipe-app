@@ -1355,17 +1355,17 @@ steps = [
 
 [[recipe]]
 id = "01a24539-8dd6-7f96-b0e2-a2444b803150"
-name = "Soya Chunk Kathi Roll"
+name = "Soya Chaap Kathi Roll"
 serves = 2
 prep_minutes = 15
-cook_minutes = 20
+cook_minutes = 25
 cuisine = "north-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "savoury", "smoky"]
-also_known_as = ["soya chunk frankie", "soy chunk roll"]
+also_known_as = ["soya chaap frankie", "soya chaap roll"]
 pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Mint Chutney, Kachumber Salad, Coriander Chutney
 ingredients = [
-  { id = "soya-chunks", amount = 2, unit = "cup" },
+  { id = "soya-chaap", amount = 250, unit = "g" },
   { id = "water", to_taste = true },
   { id = "potato", amount = 1, unit = "medium" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -1380,10 +1380,11 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Boil the soya chunks in plenty of water for 5 minutes, then drain, squeeze and halve them. Boil the potato in plenty of water until soft, then peel and dice it.",
+  "Take the soya chaap off its sticks and cut it into 2 cm pieces. Boil the potato in plenty of water until soft, then peel and dice it.",
   "Slice the onion and bell pepper.",
-  "Heat the oil in a pan, add the ginger-garlic paste and cook for 1 minute, then add the onion and bell pepper and cook for 3 minutes.",
-  "Add the soya chunks, potato, garam masala and red chilli powder and cook for 5 minutes, until browned at the edges, then sprinkle with the chaat masala and coriander leaves.",
+  "Heat the oil in a pan over a medium heat and shallow-fry the soya chaap for 4 to 5 minutes, turning, until golden on all sides, then lift it out.",
+  "Add the ginger-garlic paste to the pan and cook for 1 minute, until fragrant, then add the onion and bell pepper and cook for 3 minutes, until softened.",
+  "Return the soya chaap, add the potato, garam masala and red chilli powder and cook for 4 to 5 minutes, until browned at the edges, then sprinkle with the chaat masala and coriander leaves.",
   "Warm the flour tortillas in a dry pan for 20 seconds each side.",
   "Taste the filling and add more salt if needed, then spoon it along each flour tortilla.",
   "Cool the filling, fill and roll the wrap, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -1622,7 +1623,7 @@ ingredients = [
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "rice", amount = 0.75, unit = "cup" },
+  { id = "seeraga-samba-rice", amount = 0.75, unit = "cup" },
   { id = "water", amount = 300, unit = "ml" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
@@ -1639,10 +1640,10 @@ ingredients = [
 ]
 steps = [
   "Cut the boneless chicken thigh into 3 cm pieces and marinate it with the curd, half the ginger-garlic paste, the red chilli powder and a little of the salt for 15 minutes.",
-  "Rinse the rice and soak it for 20 minutes, then drain.",
+  "Rinse the seeraga samba rice and soak it for 20 minutes, then drain.",
   "Slice the onion, chop the tomato, slit the green chillies and chop the coriander leaves. Heat the oil in a heavy pan, add the bay leaves, green cardamom, cloves, star anise and fennel seeds, then the onion, and cook over medium heat for 8 minutes, until deep brown.",
   "Add the rest of the ginger-garlic paste, the tomato and the chicken and cook for 8 minutes, until the chicken is cooked through with no pink inside.",
-  "Stir in the garam masala, mint, green chillies and coriander leaves, add the drained rice and the water, bring to the boil, then cover tightly and cook on the lowest heat for 15 to 18 minutes, until the rice is tender, separate and the water is absorbed, then spread it out to cool.",
+  "Stir in the garam masala, mint, green chillies and coriander leaves, add the drained seeraga samba rice and the water, bring to the boil, then cover tightly and cook on the lowest heat for 15 to 18 minutes, until the grains are tender, separate and the water is absorbed, then spread it out to cool.",
   "Pick out the bay leaves, green cardamom, cloves and star anise.",
   "Taste and add more salt if needed.",
   "This biryani is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -2552,7 +2553,7 @@ steps = [
 
 [[recipe]]
 id = "01a24539-8dd6-7fa9-86e5-f73f2e10d59d"
-name = "Spiced Chicken Burrito"
+name = "Pollo Asado Burrito"
 serves = 2
 prep_minutes = 20
 cook_minutes = 20
@@ -2560,7 +2561,7 @@ plan_ahead = { wait_minutes = 60, note = "marinate the chicken 1 hour ahead" }
 cuisine = "mexican-latin"
 courses = ["rice-breads", "mains"]
 moods = ["smoky", "savoury", "hearty"]
-also_known_as = ["grilled chicken burrito", "citrus garlic chicken burrito"]
+also_known_as = ["grilled chicken burrito", "pollo asado wrap"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
 ingredients = [
   { id = "rice", amount = 0.333, unit = "cup" },
@@ -2571,6 +2572,7 @@ ingredients = [
   { id = "paprika", amount = 1, unit = "tsp" },
   { id = "lime", amount = 1, unit = "piece" },
   { id = "garlic", amount = 2, unit = "clove" },
+  { id = "achiote-paste", amount = 1, unit = "tbsp" },
   { id = "dried-oregano", amount = 1, unit = "tsp" },
   { id = "bell-pepper", amount = 1, unit = "medium" },
   { id = "cheddar", amount = 50, unit = "g" },
@@ -2582,7 +2584,7 @@ ingredients = [
 ]
 steps = [
   "Rinse the rice, bring it to the boil in the water, then cover and cook on a low heat for 12 to 14 minutes, until the water is absorbed and the grains are tender and separate, then spread it out to cool. Drain and rinse the black beans.",
-  "Cut the boneless chicken thigh into strips and toss with the lime juice, chopped garlic, dried oregano, cumin powder, paprika and a little of the salt, then leave to marinate for at least 1 hour.",
+  "Cut the boneless chicken thigh into strips and toss with the lime juice, chopped garlic, achiote paste, dried oregano, cumin powder, paprika and a little of the salt, then leave to marinate for at least 1 hour.",
   "Slice the bell pepper, grate the cheddar and chop the coriander leaves.",
   "Heat the oil in a pan over a medium heat, add the bell pepper and cook for 3 minutes, then turn the heat to high, add the chicken and cook for 8 to 10 minutes, until charred at the edges with no pink inside.",
   "Fold the rice, black beans, salsa and coriander leaves together.",
@@ -3714,14 +3716,14 @@ ingredients = [
   { id = "ginger", amount = 15, unit = "g" },
   { id = "mustard-oil", amount = 1, unit = "tbsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
-  { id = "baking-soda", amount = 1, unit = "pinch" },
+  { id = "kolakhar", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
   "Cut the boneless chicken thigh into 2 cm pieces, dice the ash gourd, chop the onion, garlic, green chillies and coriander leaves, and grate the ginger.",
   "Heat the mustard oil in a pan until shimmering, add the onion, garlic, ginger and green chillies and cook for 4 minutes.",
-  "Add the chicken and turmeric and cook for 6 minutes, then add the ash gourd, the baking soda and a splash of water and simmer on a low heat for 10 to 12 minutes, until the chicken is cooked through with no pink inside and the ash gourd is soft and starting to break down into the sauce.",
+  "Add the chicken and turmeric and cook for 6 minutes, then add the ash gourd, the kolakhar and a splash of water and simmer on a low heat for 10 to 12 minutes, until the chicken is cooked through with no pink inside and the ash gourd is soft and starting to break down into the sauce.",
   "Fold the chicken khar through the rice with the coriander leaves.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -4034,7 +4036,7 @@ ingredients = [
   { id = "onion", amount = 1, unit = "medium" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "spring-onions", amount = 2, unit = "piece" },
-  { id = "cornmeal", amount = 0.5, unit = "cup" },
+  { id = "cassava-flour", amount = 0.5, unit = "cup" },
   { id = "butter", amount = 1, unit = "tbsp" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "peas", amount = 0.5, unit = "cup" },
@@ -4044,9 +4046,9 @@ ingredients = [
 steps = [
   "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
   "Dice the carrot, chop the onion, garlic and spring onions.",
-  "Melt the butter in the pan on a medium-low heat, add the cornmeal and toast for 6 to 8 minutes, stirring all the time, until loose, lightly browned and fragrant (the farofa), then tip it out.",
+  "Melt the butter in the pan on a medium-low heat, add the cassava flour and toast for 6 to 8 minutes, stirring all the time, until loose, lightly browned and fragrant (the farofa), then tip it out.",
   "Heat the oil in the pan, add the onion, garlic, carrot and peas and cook for 4 minutes, then beat the eggs with a little of the salt, pour them in and scramble gently over a low heat for 3 minutes, until set in soft pieces with no liquid egg left.",
-  "Fold the egg and vegetables through the rice, then stir in the toasted cornmeal and spring onions.",
+  "Fold the egg and vegetables through the rice, then stir in the toasted cassava flour and spring onions.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]

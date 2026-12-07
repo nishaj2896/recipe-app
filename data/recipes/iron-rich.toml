@@ -1383,7 +1383,7 @@ id = "01a2413c-ebc3-704a-9836-40113c1c8bc0"
 name = "Ghormeh Sabzi"
 serves = 4
 prep_minutes = 30
-cook_minutes = 75
+cook_minutes = 90
 plan_ahead = { wait_minutes = 480, note = "soak the kidney beans overnight" }
 cuisine = "middle-eastern"
 courses = ["mains"]
@@ -1404,6 +1404,7 @@ ingredients = [
   { id = "mutton", amount = 600, unit = "g" },
   { id = "turmeric", amount = 1, unit = "tsp" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "dried-limes", amount = 2, unit = "piece" },
   { id = "salt", to_taste = true },
   { id = "lemon", amount = 1, unit = "large" },
 ]
@@ -1414,7 +1415,8 @@ steps = [
   "Slice the onion. Heat the rest of the oil in a pressure cooker over medium heat and cook the onion for 8 minutes, until golden.",
   "Add the mutton, turmeric and black pepper and cook for 8 minutes, stirring, until the meat is browned.",
   "Add the drained kidney beans and the water and pressure-cook for 8 whistles, about 30 minutes, until the beans and mutton are tender.",
-  "Stir in the fried greens and the salt and simmer uncovered for 20 minutes, until the stew thickens and a dark green sheen of oil rises.",
+  "Pierce the dried limes in a few places with a knife tip.",
+  "Stir in the fried greens, the dried limes and the salt and simmer uncovered over low heat for 30 to 40 minutes, until the stew thickens, turns dark green and a sheen of oil rises.",
   "Squeeze in the lemon. Taste and add more salt or lemon if needed. Serve hot.",
 ]
 

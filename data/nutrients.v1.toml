@@ -911,6 +911,19 @@ sugar_g = 1.7
 iron_mg = 0.27
 
 [[nutrients]]
+id = "cassava-flour"
+fdc_id = 169717  # Tapioca, pearl, dry
+state = "dry"
+kcal = 358
+protein_g = 0.2
+carbs_g = 88.7
+fat_g = 0
+fibre_g = 0.9
+sugar_g = 3.4
+proxy = true  # no cassava flour record; 169985 Cassava, raw is the fresh root (about 60% water), so dried cassava starch is the closest dry record
+iron_mg = 1.58
+
+[[nutrients]]
 id = "catla"
 fdc_id = 171952  # Fish, carp, raw
 state = "raw"
@@ -1750,6 +1763,18 @@ fibre_g = 0
 sugar_g = 0
 edible = 0.6  # whole duck; bone and rendered fat
 iron_mg = 2.4
+
+[[nutrients]]
+id = "dumpling-wrappers"
+fdc_id = 172802  # Wonton wrappers (includes egg roll wrappers)
+state = "as-sold"
+kcal = 291
+protein_g = 9.8
+carbs_g = 57.9
+fat_g = 1.5
+fibre_g = 1.8
+proxy = true  # no record for egg-free round dumpling wrappers; wonton wrappers are the same wheat dough
+iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
 
 [[nutrients]]
 id = "edamame"
@@ -2896,6 +2921,18 @@ sugar_g = 60.5
 iron_mg = 0.11
 
 [[nutrients]]
+id = "masa-harina"
+fdc_id = 169696  # Corn flour, masa, unenriched, white
+state = "dry"
+kcal = 363
+protein_g = 8.5
+carbs_g = 76.6
+fat_g = 3.7
+fibre_g = 6.4
+sugar_g = 1.6
+iron_mg = 1.47
+
+[[nutrients]]
 id = "mascarpone"
 fdc_id = 173418  # Cheese, cream
 state = "as-sold"
@@ -4018,6 +4055,18 @@ sugar_g = 2
 iron_mg = 0.36
 
 [[nutrients]]
+id = "ripe-plantain"
+fdc_id = 169130  # Plantains, yellow, raw
+state = "raw"
+kcal = 122
+protein_g = 1.3
+carbs_g = 31.9
+fat_g = 0.4
+fibre_g = 1.7
+sugar_g = 17.5
+iron_mg = 0.55
+
+[[nutrients]]
 id = "roasted-red-peppers"
 fdc_id = 168546  # Peppers, sweet, red, canned, solids and liquids
 state = "as-sold"
@@ -4200,6 +4249,31 @@ fibre_g = 2.2
 sugar_g = 15.1
 proxy = true  # closest record: sriracha
 iron_mg = 1.64
+
+[[nutrients]]
+id = "sea-bass"
+fdc_id = 175142  # Fish, sea bass, mixed species, raw
+state = "raw"
+kcal = 97
+protein_g = 18.4
+carbs_g = 0
+fat_g = 2
+fibre_g = 0
+sugar_g = 0
+iron_mg = 0.29
+
+[[nutrients]]
+id = "seeraga-samba-rice"
+fdc_id = 169756  # Rice, white, long-grain, regular, raw, unenriched
+state = "dry"
+kcal = 365
+protein_g = 7.1
+carbs_g = 80
+fat_g = 0.7
+fibre_g = 1.3
+sugar_g = 0.1
+proxy = true  # no record for seeraga samba, a short-grain white rice; plain unenriched white rice stands in
+iron_mg = 0.8
 
 [[nutrients]]
 id = "self-raising-flour"
@@ -4419,6 +4493,19 @@ sugar_g = 0.4
 iron_mg = 1.45
 
 [[nutrients]]
+id = "soya-chaap"
+fdc_id = 174275  # Soy flour, defatted
+state = "dry"
+kcal = 327
+protein_g = 51.5
+carbs_g = 33.9
+fat_g = 1.2
+fibre_g = 17.5
+sugar_g = 16.4
+proxy = true  # no record for soya chaap; it is a dough of defatted soy flour and wheat flour, so the soya chunks record stands in (likely high for the boiled sticks)
+iron_mg = 9.24
+
+[[nutrients]]
 id = "soya-chunks"
 fdc_id = 174275  # Soy flour, defatted
 state = "dry"
@@ -4562,6 +4649,17 @@ fat_g = 0
 fibre_g = 0
 sugar_g = 99.8
 iron_mg = 0.05
+
+[[nutrients]]
+id = "sun-dried-tomatoes"
+fdc_id = 169384  # Tomatoes, sun-dried, packed in oil, drained
+state = "as-sold"
+kcal = 213
+protein_g = 5.1
+carbs_g = 23.3
+fat_g = 14.1
+fibre_g = 5.8
+iron_mg = 2.68
 
 [[nutrients]]
 id = "sunflower-seeds"
@@ -4875,6 +4973,19 @@ sugar_g = 0.6
 iron_mg = 0.06
 
 [[nutrients]]
+id = "vegetarian-oyster-sauce"
+fdc_id = 174529  # Sauce, oyster, ready-to-serve
+state = "as-sold"
+kcal = 51
+protein_g = 1.4
+carbs_g = 10.9
+fat_g = 0.2
+fibre_g = 0.3
+sugar_g = 0
+proxy = true  # no record for the mushroom-based sauce; it is made to match oyster sauce in sugar, salt and starch
+iron_mg = 0.18
+
+[[nutrients]]
 id = "wakame"
 fdc_id = 170496  # Seaweed, wakame, raw
 state = "raw"
@@ -4982,6 +5093,18 @@ fibre_g = 0
 sugar_g = 0
 proxy = true  # closest record: red wine vinegar
 iron_mg = 0.45
+
+[[nutrients]]
+id = "whole-masoor"
+fdc_id = 172420  # Lentils, raw
+state = "dry"
+kcal = 352
+protein_g = 24.6
+carbs_g = 63.4
+fat_g = 1.1
+fibre_g = 10.7
+sugar_g = 2
+iron_mg = 6.51
 
 [[nutrients]]
 id = "whole-urad"
