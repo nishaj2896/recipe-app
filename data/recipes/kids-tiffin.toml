@@ -4503,6 +4503,7 @@ ingredients = [
   { id = "chana-dal", amount = 0.5, unit = "cup" },
   { id = "water", to_taste = true },
   { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "green-chillies", amount = 1, unit = "piece" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "coriander-leaves", to_taste = true },
@@ -4511,7 +4512,7 @@ ingredients = [
 steps = [
   "The night before, soak the rice and chana dal together in plenty of water overnight.",
   "In the morning, drain and grind them to a thick, smooth batter with a little of the water.",
-  "Grate the ginger and stir it into the batter with the turmeric, salt and chopped coriander leaves.",
+  "Grate the ginger, finely chop the green chilli and stir both into the batter with the turmeric, salt and chopped coriander leaves.",
   "Heat the oil in a deep pan over medium-high heat to about 180°C, until a drop of batter rises to the top at once.",
   "Pour in a small ladle of batter and fry for 2 to 3 minutes, turning once, until puffed and deep golden on both sides.",
   "Lift it out with a slotted spoon and drain on paper. Taste it and add salt to the batter if needed, then fry the rest the same way without crowding the pan.",
@@ -4625,7 +4626,7 @@ id = "01a241f2-3b77-7c18-87ec-a81ffc8d7352"
 name = "Dal Puri"
 serves = 5
 prep_minutes = 20
-cook_minutes = 35
+cook_minutes = 45
 plan_ahead = { wait_minutes = 480, note = "soak the chana dal overnight" }
 cuisine = "east-indian"
 courses = ["rice-breads", "snacks-starters"]
@@ -6638,7 +6639,7 @@ id = "01a2447e-ee17-7b59-b8c8-5a11c1ed2f88"
 name = "Milagu Sadam"
 serves = 3
 prep_minutes = 10
-cook_minutes = 20
+cook_minutes = 25
 cuisine = "south-indian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting"]
@@ -6652,11 +6653,13 @@ ingredients = [
   { id = "ghee", amount = 1, unit = "tbsp" },
   { id = "urad-dal", amount = 1, unit = "tsp" },
   { id = "curry-leaves", to_taste = true },
-  { id = "asafoetida", amount = 0.25, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water, covered, over low heat for 15 minutes, until tender and all the water is absorbed.",
+  "Rinse the rice, add it to the water in a pot and bring it to a boil over high heat.",
+  "Cover, turn the heat to low and cook for 12 to 15 minutes, until the rice is tender and all the water is absorbed.",
+  "Take the pot off the heat and let it rest, covered, for 5 minutes.",
   "Spread the rice on a wide plate so the grains stay separate, and let it cool a little.",
   "Coarsely crush the black pepper and cumin seeds together.",
   "Heat the ghee in a pan over medium heat, add the urad dal and fry for 1 minute, until golden.",
