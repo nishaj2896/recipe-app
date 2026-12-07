@@ -168,14 +168,18 @@ def test_every_onion_or_garlic_ingredient_is_in_the_food_rule(
 READY_MADE_WITHOUT_ALLIUMS: frozenset[str] = frozenset(
     {
         "beef-tallow",  # rendered fat
+        "doenjang",  # soybean and salt, aged months: why it isn't Jain
+        "doubanjiang",  # broad bean, chilli and salt, aged
         "duck-fat",
         "fish-sauce",  # anchovy and salt
         "furikake",  # seaweed, sesame and bonito
+        "gochujang",  # chilli, rice and soybean, aged
         "horseradish-sauce",  # horseradish, vinegar, cream or oil
         "japanese-mayonnaise",  # egg, oil and vinegar
         "lard",
         "mayonnaise",
         "mirin",  # rice wine
+        "miso",  # soybean, koji and salt, aged
         "nutritional-yeast",  # yeast, which is why it isn't Jain
         "oyster-sauce",  # oyster extract, sugar and soy
         "ponzu",  # citrus juice, soy and bonito

@@ -2073,7 +2073,7 @@ allergens = ["dairy"]
 id = "vanilla-ice-cream"
 name = "Vanilla ice cream"
 class = "A"
-diet = "vegetarian"
+diet = "egg"
 category = "dairy-and-eggs"
 search_terms = ["ice cream"]
 allergens = ["dairy", "egg"]
@@ -5064,6 +5064,7 @@ diet = "vegan"
 category = "sauces-and-condiments"
 search_terms = ["korean soybean paste"]
 allergens = ["gluten", "soy"]
+jain = false
 
 [[ingredient]]
 id = "doubanjiang"
@@ -5073,6 +5074,7 @@ diet = "vegan"
 category = "sauces-and-condiments"
 search_terms = ["chilli bean paste"]
 allergens = ["gluten", "soy"]
+jain = false
 
 [[ingredient]]
 id = "fish-sauce"
@@ -5108,6 +5110,7 @@ class = "B"
 diet = "vegan"
 category = "sauces-and-condiments"
 allergens = ["gluten", "soy"]
+jain = false
 
 [[ingredient]]
 id = "green-chutney"
@@ -5254,6 +5257,7 @@ diet = "vegan"
 category = "sauces-and-condiments"
 search_terms = ["miso paste"]
 allergens = ["gluten", "soy"]
+jain = false
 
 [[ingredient]]
 id = "mixed-vegetable-pickle"
