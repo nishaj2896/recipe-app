@@ -18,6 +18,7 @@ from uuid import UUID
 
 from sqlalchemy import (
     ARRAY,
+    CTE,
     REAL,
     ColumnElement,
     Integer,
@@ -328,7 +329,7 @@ class PostgresRecipeRepository:
             if page:
                 total, fit_total = page[0].total, page[0].fit_total
             else:
-                # Past the last match the window has no row to count on.
+                # Past the last match the page has no row to count on.
                 counts = (await connection.execute(find_count(query, rules))).one()
                 total, fit_total = int(counts[0]), int(counts[1])
             ids = [row.recipe_id for row in page]
@@ -845,13 +846,20 @@ def _any_text(
     return any_(bindparam(name, sorted(values), type_=ARRAY(Text)))
 
 
-def _matches(query: RecipeQuery) -> Subquery:
-    """Each matching recipe once, with its best criterion and, for a close
-    spelling, its best similarity (recipe_search.match, in SQL).
+_NO_SIMILARITY = cast(0, REAL)
 
-    Names and aliases come from ix_recipe_search_names_text_trgm, which
-    serves both LIKEs and the % operator. Search keys hold no % or _ (the
-    key folds them to spaces), so neither LIKE needs escaping.
+
+def _named(query: RecipeQuery) -> CTE:
+    """Each recipe whose name or an alias matches, once, with its best
+    criterion (1 to 3) and, for a close spelling, its best similarity
+    (recipe_search.match, in SQL).
+
+    Rows come from ix_recipe_search_names_text_trgm, which serves both LIKEs
+    and the % operator. Search keys hold no % or _ (the key folds them to
+    spaces), so neither LIKE needs escaping. Thousands of recipes at most,
+    even for a two-letter key, so materialized once and read by the counts
+    and the page alike. The counts skip `recipes` without food rules: the
+    foreign keys on both match tables guarantee each id is a recipe.
     """
     names = recipe_search_names.c
     key = bindparam("q", query.key, type_=Text)
@@ -864,16 +872,16 @@ def _matches(query: RecipeQuery) -> Subquery:
         (or_(starts, word_starts), int(Criterion.WORD_STARTS)),
         else_=int(Criterion.CLOSE_SPELLING),
     )
-    no_similarity = cast(0, REAL)
-    parts: list[Select[Any]] = [
+    hits = (
         select(
             names.recipe_id.label("recipe_id"),
             criterion.label("criterion"),
             case(
                 (criterion == int(Criterion.CLOSE_SPELLING), similarity),
-                else_=no_similarity,
+                else_=_NO_SIMILARITY,
             ).label("similarity"),
-        ).where(
+        )
+        .where(
             or_(
                 starts,
                 word_starts,
@@ -882,35 +890,97 @@ def _matches(query: RecipeQuery) -> Subquery:
             if spells_close(query.key)
             else or_(starts, word_starts)
         )
-    ]
-    other = literal(int(Criterion.INGREDIENT_OR_CUISINE))
+        .subquery("hits")
+    )
+    best = func.min(hits.c.criterion)
+    return (
+        select(
+            hits.c.recipe_id,
+            best.label("criterion"),
+            case(
+                (best == int(Criterion.CLOSE_SPELLING), func.max(hits.c.similarity)),
+                else_=_NO_SIMILARITY,
+            ).label("similarity"),
+        )
+        .group_by(hits.c.recipe_id)
+        .cte("named")
+        .prefix_with("MATERIALIZED")
+    )
+
+
+def _by_ingredient_or_cuisine(query: RecipeQuery) -> CTE | None:
+    """Every recipe using a matching ingredient or of a matching cuisine
+    (criterion 4), repeats and recipes also matched by name included; None
+    when nothing can match this way.
+
+    Tens of thousands of rows for a short key ("ch" is 44 ingredients), so
+    left for Postgres to inline: the counts read it once, and the page only
+    when the named recipes don't fill it.
+    """
+    parts: list[Select[Any]] = []
     if query.ingredient_ids:
         parts.append(
-            select(recipe_ingredients.c.recipe_id, other, no_similarity).where(
+            select(recipe_ingredients.c.recipe_id.label("recipe_id")).where(
                 recipe_ingredients.c.ingredient_id
                 == _any_text("q_ingredients", query.ingredient_ids)
             )
         )
     if query.cuisines:
         parts.append(
-            select(recipes.c.id, other, no_similarity).where(
+            select(recipes.c.id.label("recipe_id")).where(
                 recipes.c.cuisine
                 == _any_text("q_cuisines", {c.value for c in query.cuisines})
             )
         )
-    every = union_all(*parts).subquery("every_match")
-    best = func.min(every.c.criterion)
+    if not parts:
+        return None
+    return (
+        union_all(*parts)
+        .cte("by_ingredient_or_cuisine")
+        .prefix_with("NOT MATERIALIZED")
+    )
+
+
+def _find_counts(named: CTE, others: CTE | None, rules: SearchFilters | None) -> CTE:
+    """How many recipes match (`total`), keep the food rules (`fit_total`),
+    match by name (`named`) and match by name and keep the rules
+    (`named_fit`). Without rules every match fits.
+
+    Counting is the one step that reads every match; it needs only ids, so
+    it never touches names.
+    """
+    every: Subquery = (
+        select(named.c.recipe_id).union(select(others.c.recipe_id)).subquery("every")
+        if others is not None
+        else select(named.c.recipe_id).subquery("every")
+    )
+
+    def counted(rows: Subquery | CTE, prefix: str) -> Subquery:
+        source = (
+            rows.join(recipes, recipes.c.id == rows.c.recipe_id)
+            if rules is not None
+            else rows
+        )
+        return (
+            select(
+                func.count().label(prefix),
+                func.count().filter(_fits(rules)).label(f"{prefix}_fit"),
+            )
+            .select_from(source)
+            .subquery(f"{prefix}_counts")
+        )
+
+    every_counts, named_counts = counted(every, "every"), counted(named, "named")
     return (
         select(
-            every.c.recipe_id,
-            best.label("criterion"),
-            case(
-                (best == int(Criterion.CLOSE_SPELLING), func.max(every.c.similarity)),
-                else_=no_similarity,
-            ).label("similarity"),
+            every_counts.c.every.label("total"),
+            every_counts.c.every_fit.label("fit_total"),
+            named_counts.c.named,
+            named_counts.c.named_fit,
         )
-        .group_by(every.c.recipe_id)
-        .subquery("matches")
+        .select_from(every_counts.join(named_counts, true()))
+        .cte("counts")
+        .prefix_with("MATERIALIZED")
     )
 
 
@@ -924,29 +994,90 @@ def find_query(
     them first (ADR-0012 rule 17); then criterion, similarity (highest
     first), the name's search key in code point order, id. Public so the
     gate can EXPLAIN exactly this.
+
+    That order is four runs, each one branch of a UNION ALL: named recipes
+    that fit, criterion 4 recipes that fit, then the same two that don't
+    (two runs without rules). Each branch sorts only its own rows, at most
+    `offset + limit` of them, and runs only when the runs before it hold
+    fewer rows than that; otherwise Postgres skips it as a one-time filter.
+    So a key like "ch", whose 6,000 name matches fill the page, never sorts
+    its 35,000 ingredient matches by name; it only counts them.
     """
-    matches = _matches(query)
-    name = recipe_search_names.alias("name")
-    fits = _fits(rules)
+    named = _named(query)
+    others = _by_ingredient_or_cuisine(query)
+    counts = _find_counts(named, others, rules)
+    end = limit + offset
+
+    def starts_at(rows_before: ColumnElement[int]) -> ColumnElement[int]:
+        return select(rows_before).select_from(counts).scalar_subquery()
+
+    # (fits, by name, how many rows sort before the run); None for the first.
+    runs: list[tuple[bool, bool, ColumnElement[int] | None]] = [(True, True, None)]
+    if others is not None:
+        runs.append((True, False, starts_at(counts.c.named_fit)))
+    if rules is not None:
+        runs.append((False, True, starts_at(counts.c.fit_total)))
+        if others is not None:
+            unfit_named = counts.c.named - counts.c.named_fit
+            runs.append((False, False, starts_at(counts.c.fit_total + unfit_named)))
+
+    branches: list[Select[Any]] = []
+    for run, (fit, by_name, start) in enumerate(runs):
+        if by_name or others is None:
+            rows: Subquery | CTE = named
+            criterion: ColumnElement[Any] = named.c.criterion
+            similarity: ColumnElement[Any] = named.c.similarity
+        else:
+            rows = (
+                select(others.c.recipe_id)
+                .where(~exists().where(named.c.recipe_id == others.c.recipe_id))
+                .distinct()
+                .subquery("only_by_ingredient_or_cuisine")
+            )
+            criterion = literal(int(Criterion.INGREDIENT_OR_CUISINE))
+            similarity = _NO_SIMILARITY
+        name = recipe_search_names.alias(f"name_{run}")
+        source = rows.join(
+            name, and_(name.c.recipe_id == rows.c.recipe_id, name.c.position == 0)
+        )
+        branch = select(
+            literal(run).label("run"),
+            rows.c.recipe_id.label("recipe_id"),
+            criterion.label("criterion"),
+            similarity.label("similarity"),
+            name.c.text.label("name"),
+            literal(fit).label("fits"),
+        )
+        if rules is not None:
+            source = source.join(recipes, recipes.c.id == rows.c.recipe_id)
+            fits = _fits(rules)
+            branch = branch.where(fits if fit else ~fits)
+        if start is not None:
+            branch = branch.where(start < end)
+        branches.append(
+            branch.select_from(source)
+            .order_by(
+                *([criterion, similarity.desc()] if by_name else []),
+                name.c.text.collate("C"),
+                rows.c.recipe_id,
+            )
+            .limit(end)
+        )
+    page = union_all(*branches).subquery("page")
     return (
         select(
-            matches.c.recipe_id,
-            fits.label("fits"),
-            func.count().over().label("total"),
-            func.count().filter(fits).over().label("fit_total"),
+            page.c.recipe_id,
+            page.c.fits,
+            counts.c.total,
+            counts.c.fit_total,
         )
-        .join(
-            name,
-            and_(name.c.recipe_id == matches.c.recipe_id, name.c.position == 0),
-        )
-        .join(recipes, recipes.c.id == matches.c.recipe_id)
+        .select_from(page.join(counts, true()))
         .order_by(
-            # Without food rules every match fits; a constant can't sort.
-            *([fits.desc()] if rules is not None else []),
-            matches.c.criterion,
-            matches.c.similarity.desc(),
-            name.c.text.collate("C"),
-            matches.c.recipe_id,
+            page.c.run,
+            page.c.criterion,
+            page.c.similarity.desc(),
+            page.c.name.collate("C"),
+            page.c.recipe_id,
         )
         .limit(limit)
         .offset(offset)
@@ -957,13 +1088,11 @@ def find_count(
     query: RecipeQuery, rules: SearchFilters | None = None
 ) -> Select[int, int]:
     """Every match and the ones that keep the food rules, for a page past
-    the last match, where the window has no row to count on.
+    the last match, where the page has no row to count on.
     """
-    matches = _matches(query)
-    fits = _fits(rules)
-    return select(func.count(), func.count().filter(fits)).select_from(
-        matches.join(recipes, recipes.c.id == matches.c.recipe_id)
-    )
+    named = _named(query)
+    counts = _find_counts(named, _by_ingredient_or_cuisine(query), rules)
+    return select(counts.c.total, counts.c.fit_total)
 
 
 def _fits(rules: SearchFilters | None) -> ColumnElement[bool]:

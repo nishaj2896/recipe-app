@@ -97,8 +97,7 @@ async def test_recipe_search_reads_names_through_the_trigram_index(
     engine: AsyncEngine, real_catalog: IngredientCatalog, search: str
 ) -> None:
     """Matching reads the GIN index: LIKE and % both need it (ADR-0012
-    rule 10). Sorting by name then reads every name once, a hash join that
-    is cheaper than 30,000 index lookups when "ch" matches that many.
+    rule 10).
     """
     find = FINDS[search]
     query = QueryResolver(real_catalog).resolve(find.text)
@@ -107,6 +106,27 @@ async def test_recipe_search_reads_names_through_the_trigram_index(
 
     assert "ix_recipe_search_names_text_trgm" in {n.get("Index Name") for n in nodes}
     assert "JIT" not in plan
+
+
+@pytest.mark.parametrize("text", ["ch", "chic", "chicken"])
+async def test_name_matches_that_fill_the_page_skip_sorting_the_rest(
+    engine: AsyncEngine, real_catalog: IngredientCatalog, text: str
+) -> None:
+    """Thousands of names start with "ch", and tens of thousands of recipes
+    use an ingredient that does. The first page comes from the names alone,
+    so the ingredient matches are counted but never looked up by name: the
+    branch that would sort them is skipped (a one-time filter), and its
+    lookups never run.
+    """
+    query = QueryResolver(real_catalog).resolve(text)
+    plan = await _plan(
+        engine, find_query(query, limit=8, offset=0), "EXPLAIN (ANALYZE, FORMAT JSON)"
+    )
+    lookups = [n for n in _nodes(plan["Plan"]) if n.get("Alias") == "name_1"]
+
+    assert query.ingredient_ids
+    assert lookups
+    assert all(node["Actual Loops"] == 0 for node in lookups)
 
 
 @pytest.mark.parametrize("search", FINDS)
@@ -139,11 +159,11 @@ def _seq_scanned(nodes: list[dict[str, Any]]) -> list[str]:
     return [node["Relation Name"] for node in nodes if node["Node Type"] == "Seq Scan"]
 
 
-async def _plan(engine: AsyncEngine, query: Select[Any]) -> dict[str, Any]:
+async def _plan(
+    engine: AsyncEngine, query: Select[Any], how: str = "EXPLAIN (FORMAT JSON)"
+) -> dict[str, Any]:
     async with engine.connect() as connection:
-        result = await connection.exec_driver_sql(
-            *explain("EXPLAIN (FORMAT JSON)", query, engine.dialect)
-        )
+        result = await connection.exec_driver_sql(*explain(how, query, engine.dialect))
         [[plan]] = result.all()
     return plan[0]  # type: ignore[no-any-return]
 
