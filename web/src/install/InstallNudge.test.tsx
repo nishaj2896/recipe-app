@@ -40,6 +40,9 @@ function offerInstall(outcome: "accepted" | "dismissed" = "accepted") {
 }
 
 const nudge = () => screen.queryByRole("complementary", { name: "Add to home screen" });
+/** Waits for the nudge: it appears after React commits the install offer. */
+const findNudge = () =>
+  screen.findByRole("complementary", { name: "Add to home screen" });
 
 test("once Chrome offers to install, the cookbook suggests it, and Install opens the dialog", async () => {
   const user = userEvent.setup();
@@ -50,7 +53,7 @@ test("once Chrome offers to install, the cookbook suggests it, and Install opens
   const { prompt, event } = offerInstall();
   // Chrome's own mini-infobar is held back.
   expect(event.defaultPrevented).toBe(true);
-  expect(nudge()).toBeInTheDocument();
+  expect(await findNudge()).toBeInTheDocument();
 
   await user.click(screen.getByRole("button", { name: "Install" }));
 
@@ -77,7 +80,7 @@ test("an iPhone gets the tip to back up first, then restore in the app (#55)", a
   render(<App />);
 
   expect(await screen.findByText("Matar Paneer")).toBeInTheDocument();
-  const tip = nudge() as HTMLElement;
+  const tip = await findNudge();
   expect(tip).toHaveTextContent("Back up here first: the home-screen app starts empty.");
   expect(tip).toHaveTextContent("Add to Home Screen");
   expect(within(tip).getByRole("button", { name: "Back up" })).toBeInTheDocument();
@@ -94,7 +97,7 @@ test("nothing is suggested before the first save, or once installed", async () =
   act(() => {
     useDevice.setState({ saved: [DECK[0]?.id ?? ""] });
   });
-  expect(nudge()).toBeInTheDocument();
+  expect(await findNudge()).toBeInTheDocument();
 
   act(() => {
     window.dispatchEvent(new Event("appinstalled"));
