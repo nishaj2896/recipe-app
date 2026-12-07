@@ -70,6 +70,42 @@ def test_every_recipe_in_the_jain_file_is_jain(seed: tuple[Recipe, ...]) -> None
     assert not_jain == []
 
 
+# Kids' tiffin is nut-free and mild (the header of kids-tiffin.toml).
+KIDS_TIFFIN_CHILLIES = frozenset(
+    {
+        "birds-eye-chillies",
+        "chilli-flakes",
+        "chilli-garlic-sauce",
+        "chilli-oil",
+        "dried-red-chillies",
+        "green-chillies",
+    }
+)
+KIDS_TIFFIN_CHILLI_POWDERS = frozenset({"kashmiri-chilli-powder", "red-chilli-powder"})
+
+
+def test_every_kids_tiffin_recipe_is_nut_free_and_mild(
+    real_catalog: IngredientCatalog,
+) -> None:
+    """No nuts, no green or dried chillies, at most 0.25 tsp chilli powder."""
+    raw = tomllib.loads((DATA_DIR / "recipes" / "kids-tiffin.toml").read_text("utf-8"))
+    broken = []
+    for row in raw["recipe"]:
+        for line in row["ingredients"]:
+            item = real_catalog.by_id[line["id"]]
+            if {Allergen.PEANUTS, Allergen.TREE_NUTS} & set(item.allergens):
+                broken.append(f"{row['name']}: {item.id} is a nut")
+            if item.id in KIDS_TIFFIN_CHILLIES:
+                broken.append(f"{row['name']}: {item.id} is too hot")
+            if item.id in KIDS_TIFFIN_CHILLI_POWDERS and (
+                line.get("unit") != "tsp" or line.get("amount", 1) > 0.25
+            ):
+                broken.append(f"{row['name']}: more than 0.25 tsp {item.id}")
+
+    assert raw["recipe"]
+    assert broken == []
+
+
 def test_no_jain_recipe_sprouts_its_pulses(seed_book: RecipeBook) -> None:
     """Sprouted pulses are not Jain (ADR-0012 rule 2), even when a step sprouts them."""
     sprouting = [
