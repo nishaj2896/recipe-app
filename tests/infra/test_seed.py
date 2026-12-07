@@ -77,8 +77,17 @@ KIDS_TIFFIN_CHILLIES = frozenset(
         "chilli-flakes",
         "chilli-garlic-sauce",
         "chilli-oil",
+        "doubanjiang",
         "dried-red-chillies",
+        "gochugaru",
+        "gochujang",
         "green-chillies",
+        "harissa",
+        "hot-sauce",
+        "jalapeno",
+        "pickled-jalapenos",
+        "schezwan-sauce",
+        "sriracha",
     }
 )
 KIDS_TIFFIN_CHILLI_POWDERS = frozenset({"kashmiri-chilli-powder", "red-chilli-powder"})

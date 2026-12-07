@@ -4494,16 +4494,15 @@ iron_mg = 1.45
 
 [[nutrients]]
 id = "soya-chaap"
-fdc_id = 174275  # Soy flour, defatted
-state = "dry"
-kcal = 327
-protein_g = 51.5
-carbs_g = 33.9
-fat_g = 1.2
-fibre_g = 17.5
-sugar_g = 16.4
-proxy = true  # no record for soya chaap; it is a dough of defatted soy flour and wheat flour, so the soya chunks record stands in (likely high for the boiled sticks)
-iron_mg = 9.24
+fdc_id = 172475  # Tofu, raw, firm, prepared with calcium sulfate
+state = "as-sold"
+kcal = 144
+protein_g = 17.3
+carbs_g = 2.8
+fat_g = 8.7
+fibre_g = 2.3
+proxy = true  # no record for soya chaap; the sticks are sold as a wet, ready-cooked soy and wheat dough, closest to firm tofu, not to dry soy flour
+iron_mg = 2.66
 
 [[nutrients]]
 id = "soya-chunks"
