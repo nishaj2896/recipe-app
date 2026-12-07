@@ -255,14 +255,23 @@ def build(
 # The image tool puts its sparkle 83.5 % to 93 % of the way along both sides
 # of a square picture. An ingredient photo keeps the centred square from 18 %
 # to 82 %: clear of the mark with a margin, and a tighter frame than the
-# prompt's, which suits a small tile (ADR-0021 rule 13).
+# prompt's, which suits a small tile (ADR-0021 rule 13). A wide picture
+# (the tool's 1408 x 768) frames the ingredient at the full height and puts
+# the sparkle in its far bottom-right corner, so it keeps the centred square
+# as tall as the picture, which leaves the mark out by a wide margin.
 INGREDIENT_CROP = (0.18, 0.82)
+# A wide picture is at least this much wider than tall (1408 / 768 = 1.83).
+WIDE = 1.5
 
 
 def ingredient_square(picture: PILImage.Image) -> PILImage.Image:
+    rgb = picture.convert("RGB")
+    if picture.width >= WIDE * picture.height:
+        left = (picture.width - picture.height) // 2
+        return rgb.crop((left, 0, left + picture.height, picture.height))
     side = min(picture.size)
     start, end = (round(share * side) for share in INGREDIENT_CROP)
-    return picture.convert("RGB").crop((start, start, end, end))
+    return rgb.crop((start, start, end, end))
 
 
 def ingredients(data_dir: Path = DATA_DIR) -> dict[str, str]:
@@ -302,12 +311,15 @@ def build_ingredients(
         version = hashlib.sha256(raw).hexdigest()[:12]
         with PILImage.open(io.BytesIO(raw)) as picture:
             picture.load()
-            if abs(picture.width - picture.height) > picture.width // 50:
+            square_ish = abs(picture.width - picture.height) <= picture.width // 50
+            if not (square_ish or picture.width >= WIDE * picture.height):
                 raise PhotoError(
-                    f"{path.name} is {picture.width}x{picture.height}, not square"
+                    f"{path.name} is {picture.width}x{picture.height},"
+                    " neither square nor wide"
                 )
             square = ingredient_square(picture)
-            notes = [f"cropped {INGREDIENT_CROP} of {picture.width}x{picture.height}"]
+            kept = "centre" if not square_ish else str(INGREDIENT_CROP)
+            notes = [f"cropped {kept} of {picture.width}x{picture.height}"]
             if square.width < max(REQUIRED):
                 # Every photo has an 800 px file (rule 3); a 1024 px picture's
                 # crop is enlarged a little to make it. Generate at 2K to avoid it.

@@ -498,15 +498,38 @@ def test_ingredient_pictures_match_by_id_and_leave_out_the_mark(
     )
 
 
-def test_a_picture_that_is_not_square_stops_the_ingredient_build(
+def test_a_tall_or_nearly_square_picture_stops_the_ingredient_build(
     photos: ModuleType, tmp_path: Path
 ) -> None:
     source = tmp_path / "in"
     source.mkdir()
-    Image.new("RGB", (1408, 768)).save(source / "onion.png")
+    for size in ((768, 1408), (1200, 1024)):
+        Image.new("RGB", size).save(source / "onion.png")
+        with pytest.raises(photos.PhotoError, match="neither square nor wide"):
+            photos.build_ingredients(source, tmp_path / "out", {"onion": "onion"}, {})
 
-    with pytest.raises(photos.PhotoError, match="not square"):
-        photos.build_ingredients(source, tmp_path / "out", {"onion": "onion"}, {})
+
+def test_a_wide_ingredient_picture_keeps_its_centre_clear_of_the_sparkle(
+    photos: ModuleType, tmp_path: Path
+) -> None:
+    picture = Image.new("RGB", (1408, 768), (40, 40, 40))
+    # The tool's mark sits in the bottom-right corner of a wide picture.
+    picture.paste((255, 255, 255), (1270, 630, 1330, 700))
+    # And the ingredient in the middle.
+    picture.paste((200, 60, 60), (680, 360, 728, 408))
+    square = photos.ingredient_square(picture)
+
+    assert square.size == (768, 768)
+    assert (255, 255, 255) not in {c for _, c in square.getcolors(1_000_000) or []}
+    assert square.getpixel((384, 384)) == (200, 60, 60)
+
+    source = tmp_path / "in"
+    source.mkdir()
+    picture.save(source / "onion.png")
+    (entry,) = photos.build_ingredients(
+        source, tmp_path / "out", {"onion": "onion"}, {"onion": "Onion"}
+    )
+    assert entry.notes[0] == "cropped centre of 1408x768"
 
 
 def without_photos(catalog: str) -> str:
