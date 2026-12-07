@@ -128,13 +128,10 @@ def match(recipe: Recipe, query: RecipeQuery) -> tuple[Criterion, float] | None:
         return Criterion.NAME_STARTS, 0.0
     if any(_word_starts(name, query.key) for name in names):
         return Criterion.WORD_STARTS, 0.0
-    similarity = (
-        max(trigram_similarity(name, query.key) for name in names)
-        if spells_close(query.key)
-        else 0.0
-    )
-    if spells_close(query.key) and similarity >= _real(MIN_SIMILARITY):
-        return Criterion.CLOSE_SPELLING, similarity
+    if spells_close(query.key):
+        similarity = max(trigram_similarity(name, query.key) for name in names)
+        if similarity >= _real(MIN_SIMILARITY):
+            return Criterion.CLOSE_SPELLING, similarity
     if recipe.tags.cuisine in query.cuisines or any(
         item.id in query.ingredient_ids for item in recipe.ingredients
     ):
