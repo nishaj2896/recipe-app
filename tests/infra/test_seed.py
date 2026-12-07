@@ -17,6 +17,7 @@ from recipe_app.domain.food_rules import (
 )
 from recipe_app.domain.names import name_problem
 from recipe_app.domain.recipe import Recipe
+from recipe_app.domain.tags import Allergen
 from recipe_app.infra.data import load_catalog, load_recipes
 from tests.domain.factories import DATA_DIR
 
@@ -67,6 +68,42 @@ def test_every_recipe_in_the_jain_file_is_jain(seed: tuple[Recipe, ...]) -> None
 
     assert ids
     assert not_jain == []
+
+
+# Kids' tiffin is nut-free and mild (the header of kids-tiffin.toml).
+KIDS_TIFFIN_CHILLIES = frozenset(
+    {
+        "birds-eye-chillies",
+        "chilli-flakes",
+        "chilli-garlic-sauce",
+        "chilli-oil",
+        "dried-red-chillies",
+        "green-chillies",
+    }
+)
+KIDS_TIFFIN_CHILLI_POWDERS = frozenset({"kashmiri-chilli-powder", "red-chilli-powder"})
+
+
+def test_every_kids_tiffin_recipe_is_nut_free_and_mild(
+    real_catalog: IngredientCatalog,
+) -> None:
+    """No nuts, no green or dried chillies, at most 0.25 tsp chilli powder."""
+    raw = tomllib.loads((DATA_DIR / "recipes" / "kids-tiffin.toml").read_text("utf-8"))
+    broken = []
+    for row in raw["recipe"]:
+        for line in row["ingredients"]:
+            item = real_catalog.by_id[line["id"]]
+            if {Allergen.PEANUTS, Allergen.TREE_NUTS} & set(item.allergens):
+                broken.append(f"{row['name']}: {item.id} is a nut")
+            if item.id in KIDS_TIFFIN_CHILLIES:
+                broken.append(f"{row['name']}: {item.id} is too hot")
+            if item.id in KIDS_TIFFIN_CHILLI_POWDERS and (
+                line.get("unit") != "tsp" or line.get("amount", 1) > 0.25
+            ):
+                broken.append(f"{row['name']}: more than 0.25 tsp {item.id}")
+
+    assert raw["recipe"]
+    assert broken == []
 
 
 def test_no_jain_recipe_sprouts_its_pulses(seed_book: RecipeBook) -> None:
@@ -168,14 +205,18 @@ def test_every_onion_or_garlic_ingredient_is_in_the_food_rule(
 READY_MADE_WITHOUT_ALLIUMS: frozenset[str] = frozenset(
     {
         "beef-tallow",  # rendered fat
+        "doenjang",  # soybean and salt, aged months: why it isn't Jain
+        "doubanjiang",  # broad bean, chilli and salt, aged
         "duck-fat",
         "fish-sauce",  # anchovy and salt
         "furikake",  # seaweed, sesame and bonito
+        "gochujang",  # chilli, rice and soybean, aged
         "horseradish-sauce",  # horseradish, vinegar, cream or oil
         "japanese-mayonnaise",  # egg, oil and vinegar
         "lard",
         "mayonnaise",
         "mirin",  # rice wine
+        "miso",  # soybean, koji and salt, aged
         "nutritional-yeast",  # yeast, which is why it isn't Jain
         "oyster-sauce",  # oyster extract, sugar and soy
         "ponzu",  # citrus juice, soy and bonito
@@ -201,6 +242,20 @@ def test_every_jain_unsafe_sauce_or_seasoning_takes_a_side(
 
     assert unsafe - ONION_GARLIC_IDS == READY_MADE_WITHOUT_ALLIUMS
     assert set(real_catalog.by_id) >= READY_MADE_WITH_ALLIUMS
+
+
+def test_every_ingredient_with_the_egg_allergen_has_an_egg_diet(
+    real_catalog: IngredientCatalog,
+) -> None:
+    """An item that contains egg can't be vegetarian or vegan, or a dish using
+    it would show as egg-free and Jain (vanilla ice cream, 7 Dec 2026)."""
+    wrong = {
+        item.id
+        for item in real_catalog.by_id.values()
+        if Allergen.EGG in item.allergens and item.diet not in {Diet.EGG, Diet.NON_VEG}
+    }
+
+    assert wrong == set()
 
 
 # Catalog ids that look like pork or alcohol but aren't, each with why.

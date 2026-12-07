@@ -3552,35 +3552,39 @@ id = "01a24564-2dbb-7c2b-afa9-9b34116a098c"
 name = "Manipuri Chagem Pomba Rice"
 serves = 2
 prep_minutes = 15
-cook_minutes = 25
+cook_minutes = 35
 cuisine = "east-indian"
 courses = ["rice-breads", "mains"]
 moods = ["comforting", "savoury", "hearty"]
-also_known_as = ["manipuri rice and dal porridge", "chagem pomba"]
+also_known_as = ["chagem pomba", "manipuri rice with mustard greens and hawaijar"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "toor-dal", amount = 0.75, unit = "cup" },
-  { id = "pumpkin", amount = 150, unit = "g" },
-  { id = "french-beans", amount = 80, unit = "g" },
+  { id = "mustard-greens", amount = 150, unit = "g" },
+  { id = "french-beans", amount = 60, unit = "g" },
+  { id = "fermented-soybeans", amount = 0.5, unit = "cup" },
   { id = "ginger", amount = 15, unit = "g" },
-  { id = "onion", amount = 1, unit = "medium" },
-  { id = "green-chillies", amount = 2, unit = "piece" },
-  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
-  { id = "oil", amount = 2, unit = "tsp" },
-  { id = "bay-leaves", amount = 1, unit = "piece" },
+  { id = "dried-red-chillies", amount = 2, unit = "piece" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
-  { id = "water", amount = 650, unit = "ml" },
+  { id = "water", amount = 600, unit = "ml" },
   { id = "salt", to_taste = true },
+  { id = "mustard-oil", amount = 1.5, unit = "tbsp" },
+  { id = "bay-leaves", amount = 1, unit = "piece" },
+  { id = "onion", amount = 1, unit = "small" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
 ]
 steps = [
-  "Rinse the rice and the toor dal together. Cut the pumpkin into 2 cm pieces, trim and chop the french beans, grate the ginger, and chop the onion, green chillies and coriander leaves.",
-  "Heat the oil in a heavy pan, add the bay leaves, onion, ginger and green chillies and cook for 3 minutes.",
-  "Add the pumpkin and french beans and cook for 2 minutes, then add the rice, toor dal, turmeric and the water.",
-  "Cover and cook for 20 minutes, stirring once, until soft and porridge-like.",
-  "Rest for 3 minutes, pick out the bay leaves, fold in the coriander leaves and spread it out to cool.",
-  "Taste and add more salt if needed.",
-  "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
+  "Rinse the rice. Wash and finely chop the mustard greens, cut the french beans into 1 cm pieces, crush the ginger, and coarsely crush the dried red chillies.",
+  "Put the rice, mustard greens, french beans, ginger, dried red chillies, turmeric, salt and the water in a heavy pot and bring to a boil over high heat.",
+  "Turn the heat to low and simmer, partly covered, for 25 to 30 minutes, stirring often, until the rice breaks down and the pot is soft, loose and gravy-like.",
+  "Stir in the fermented soybeans and simmer for 2 minutes.",
+  "Meanwhile, heat the mustard oil in a small pan over medium-high heat until it just smokes, then lower the heat to medium.",
+  "Add the bay leaves and cumin seeds and let them sizzle for 20 seconds, then add the thinly sliced onion and fry for 4 to 5 minutes, until golden brown.",
+  "Stir in the coriander powder for 30 seconds, then tip the pan into the pot and cook for 1 minute.",
+  "Pick out the bay leaves, chop and stir in the coriander leaves, then taste and add salt if needed.",
+  "Let it cool completely, then pack it in the tiffin box. Warm it in the microwave for 1 to 2 minutes before eating, loosening it with a splash of hot water if it has thickened.",
 ]
 
 [[recipe]]

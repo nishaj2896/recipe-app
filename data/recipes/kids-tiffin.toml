@@ -4503,7 +4503,6 @@ ingredients = [
   { id = "chana-dal", amount = 0.5, unit = "cup" },
   { id = "water", to_taste = true },
   { id = "ginger", amount = 1, unit = "tsp" },
-  { id = "green-chillies", amount = 1, unit = "piece" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "coriander-leaves", to_taste = true },
@@ -4512,7 +4511,7 @@ ingredients = [
 steps = [
   "The night before, soak the rice and chana dal together in plenty of water overnight.",
   "In the morning, drain and grind them to a thick, smooth batter with a little of the water.",
-  "Grate the ginger, finely chop the green chilli and stir both into the batter with the turmeric, salt and chopped coriander leaves.",
+  "Grate the ginger and stir it into the batter with the turmeric, salt and chopped coriander leaves.",
   "Heat the oil in a deep pan over medium-high heat to about 180°C, until a drop of batter rises to the top at once.",
   "Pour in a small ladle of batter and fry for 2 to 3 minutes, turning once, until puffed and deep golden on both sides.",
   "Lift it out with a slotted spoon and drain on paper. Taste it and add salt to the batter if needed, then fry the rest the same way without crowding the pan.",
@@ -8852,33 +8851,37 @@ steps = [
 id = "01a2447e-ee77-7937-af29-4ed2d65ad9b2"
 name = "Hashweh Rice"
 serves = 3
-prep_minutes = 10
-cook_minutes = 20
+prep_minutes = 15
+cook_minutes = 35
 cuisine = "middle-eastern"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting", "hearty"]
-also_known_as = ["spiced chickpea rice", "lebanese hashweh rice"]
+also_known_as = ["lebanese hashweh rice", "lebanese rice with meat", "hashweh"]
 pairs_with = ["01a18c16-b1f7-7efc-a15b-2215d35ab4bd", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c16-b1fe-74e7-bca1-bb959369b478"]  # Hummus, Shirazi Salad, Tabbouleh
 ingredients = [
   { id = "basmati-rice", amount = 0.75, unit = "cup" },
-  { id = "chickpeas", amount = 1, unit = "can" },
+  { id = "lamb-mince", amount = 250, unit = "g" },
   { id = "onion", amount = 1, unit = "small" },
-  { id = "carrot", amount = 1, unit = "medium" },
-  { id = "olive-oil", amount = 2, unit = "tsp" },
+  { id = "garlic", amount = 1, unit = "clove" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "allspice", amount = 1, unit = "tsp" },
   { id = "ground-cinnamon", amount = 0.5, unit = "tsp" },
-  { id = "allspice", amount = 0.5, unit = "tsp" },
-  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "cloves", amount = 2, unit = "piece" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "water", to_taste = true },
+  { id = "water", amount = 1.25, unit = "cup" },
   { id = "parsley", to_taste = true },
 ]
 steps = [
-  "Rinse the basmati rice and soak it for 10 minutes. Drain and rinse the chickpeas.",
-  "Finely chop the onion and dice the carrot.",
-  "Heat the olive oil in a pan and cook the onion and carrot for 4 minutes, then add the ground cinnamon, allspice, cumin powder, chickpeas and salt and cook for 2 minutes.",
-  "Add the drained basmati rice and twice its volume of the water and cook for 14 minutes, until the basmati rice is tender and dry.",
-  "Taste and add a little salt if needed, then chop and fork through the parsley.",
-  "Rest the basmati rice off the heat for 5 minutes, then fluff it up.",
+  "Rinse the basmati rice, then soak it in cold water for 15 minutes and drain well.",
+  "Finely chop the onion and mince the garlic. Grind the cloves to a fine powder and mix with the allspice, ground cinnamon and black pepper.",
+  "Heat half the olive oil in a heavy pot over medium heat and cook the onion for 2 minutes, until soft.",
+  "Add the lamb mince and garlic with two-thirds of the spice mix and some salt. Cook for 8 to 10 minutes, breaking up the meat, until browned with no pink left.",
+  "Spread the drained basmati rice over the meat. Sprinkle with the rest of the spice mix and a little salt, then pour in the water and the rest of the olive oil.",
+  "Bring to a rolling boil over high heat and boil for 3 to 4 minutes, until most of the water on top has gone.",
+  "Cover, turn the heat to low and cook for 18 to 20 minutes, until the basmati rice is tender and all the water is absorbed.",
+  "Take the pot off the heat and let it rest, covered, for 10 minutes.",
+  "Fluff the basmati rice and meat together, then chop and fork through the parsley.",
   "Spread it out to cool completely before closing the tiffin box.",
 ]
 
