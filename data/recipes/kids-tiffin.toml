@@ -2521,7 +2521,7 @@ id = "01a241cb-ccf2-783d-a08a-8f82c108af71"
 name = "Akara"
 serves = 2
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 25
 plan_ahead = { wait_minutes = 480, note = "soak the black-eyed peas overnight" }
 cuisine = "african-caribbean"
 courses = ["snacks-starters", "breakfast"]
@@ -3703,7 +3703,7 @@ id = "01a241f2-3b59-7792-af04-8f36f4108f51"
 name = "Masoor Pulao"
 serves = 3
 prep_minutes = 10
-cook_minutes = 20
+cook_minutes = 30
 cuisine = "north-indian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting", "hearty"]
@@ -3725,10 +3725,11 @@ ingredients = [
 ]
 steps = [
   "Rinse the whole masoor and soak it in plenty of water for 30 minutes. Rinse the basmati rice and soak it in plenty of water for 20 minutes. Drain both.",
+  "Simmer the drained whole masoor in a pan of fresh water over medium heat for 10 to 12 minutes, until it is half-cooked and just yields when pressed, then drain.",
   "Thinly slice the onion.",
   "Heat the oil in a pan, add the cumin seeds and cinnamon sticks and let them sizzle for 20 seconds.",
   "Add the onion and ginger-garlic paste and cook for 4 minutes, until golden.",
-  "Add the whole masoor, turmeric, garam masala and salt and stir for 1 minute.",
+  "Add the parboiled whole masoor, turmeric, garam masala and salt and stir for 1 minute.",
   "Add the basmati rice and enough of the water to cover by 1 cm, bring to a boil, cover and cook on the lowest heat for 15 to 18 minutes, until the basmati rice and whole masoor are tender and the water is absorbed.",
   "Pick out the cinnamon sticks and fluff with a fork.",
   "Taste and add more salt if needed, then scatter over the chopped coriander leaves.",
@@ -5755,7 +5756,7 @@ steps = [
   "Squeeze the cabbage dry, then mix it with the carrot, tofu, spring onions, garlic, ginger, soy sauce, sesame oil and the rest of the salt.",
   "Roll the dough into a log, cut it into 2 cm pieces and roll each into a thin 8 cm round.",
   "Put a spoon of filling in each round, fold into a half-moon and pleat the edges to seal.",
-  "Steam the jiaozi in batches over high heat for 12 to 15 minutes, until the wrappers are cooked through, glossy and slightly translucent.",
+  "Steam the jiaozi in batches over high heat for 8 to 10 minutes, until the wrappers are cooked through, glossy and slightly translucent.",
   "Taste one and add a little soy sauce to the filling next time if needed.",
   "Cool the jiaozi completely, then pack them in the tiffin box.",
 ]
@@ -5934,7 +5935,7 @@ id = "01a241f2-3ba6-7b58-8259-13703d75a2f6"
 name = "Kolokithopita"
 serves = 4
 prep_minutes = 20
-cook_minutes = 20
+cook_minutes = 28
 plan_ahead = { wait_minutes = 480, note = "make the filling the night before" }
 cuisine = "mediterranean"
 courses = ["snacks-starters", "mains"]
@@ -7222,7 +7223,7 @@ id = "01a2447e-ee2f-7e0f-800e-51fa16a537b1"
 name = "Baked Matar Kachori"
 serves = 4
 prep_minutes = 20
-cook_minutes = 15
+cook_minutes = 30
 cuisine = "east-indian"
 courses = ["snacks-starters", "rice-breads"]
 moods = ["savoury", "comforting", "crispy"]
@@ -7237,15 +7238,16 @@ ingredients = [
   { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
   { id = "asafoetida", amount = 0.25, unit = "tsp" },
   { id = "sugar", amount = 0.5, unit = "tsp" },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 3, unit = "tbsp" },
 ]
 steps = [
   "Boil the peas in plenty of water for 3 minutes, until just soft, then drain well.",
   "Heat the oven to 200°C and line a tray with baking paper.",
-  "Mix the whole-wheat flour, half the oil and a little of the salt, then add the water a little at a time to make a soft dough.",
+  "Rub two-thirds of the oil and a little of the salt into the whole-wheat flour with your fingertips for 2 minutes, until it holds together when pressed in a fist, then add the water a little at a time to make a firm but smooth dough.",
+  "Peel and finely grate the ginger.",
   "Coarsely grind the boiled peas with the grated ginger, cumin seeds, asafoetida, sugar and the rest of the salt.",
   "Cook the pea paste in a dry pan for 2 minutes, until dry, then divide the dough into balls about 4 cm across, stuff each with the paste and roll out gently.",
-  "Brush the kachoris with the rest of the oil and bake for 10 minutes, until puffed and golden.",
+  "Brush the kachoris with the rest of the oil and bake for 20 to 25 minutes, turning them over once halfway, until crisp and golden on both sides.",
   "Taste one and add a little salt to the filling if needed.",
   "Cool the kachoris on a rack, then pack them in the tiffin box.",
 ]
@@ -7794,8 +7796,8 @@ courses = ["snacks-starters", "breakfast"]
 moods = ["sweet", "comforting"]
 also_known_as = ["french yogurt cake", "yogurt loaf cake"]
 ingredients = [
-  { id = "curd", amount = 1, unit = "cup" },
-  { id = "egg", amount = 2, unit = "piece" },
+  { id = "curd", amount = 0.5, unit = "cup" },
+  { id = "egg", amount = 3, unit = "piece" },
   { id = "sugar", amount = 5, unit = "tbsp" },
   { id = "oil", amount = 0.333, unit = "cup" },
   { id = "vanilla-extract", amount = 1, unit = "tsp" },

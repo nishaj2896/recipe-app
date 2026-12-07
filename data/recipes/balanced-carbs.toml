@@ -2270,12 +2270,12 @@ moods = ["savoury", "tangy"]
 also_known_as = ["chimichurri beef strips"]
 pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2fc871e11814", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Shirazi Salad, Greek Salad, Kachumber Salad
 ingredients = [
-  { id = "parsley", amount = 4, unit = "tbsp" },
+  { id = "parsley", amount = 0.5, unit = "cup" },
   { id = "garlic", amount = 4, unit = "clove" },
-  { id = "red-wine-vinegar", amount = 1, unit = "tbsp" },
+  { id = "red-wine-vinegar", amount = 1.5, unit = "tbsp" },
   { id = "oregano", amount = 1, unit = "tsp" },
   { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
-  { id = "oil", amount = 5, unit = "tbsp" },
+  { id = "oil", amount = 4, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "beef", amount = 350, unit = "g" },
 ]
@@ -2432,8 +2432,8 @@ ingredients = [
   { id = "onion", amount = 1, unit = "medium" },
   { id = "ginger", amount = 2, unit = "tbsp" },
   { id = "spring-onions", amount = 2, unit = "piece" },
-  { id = "soy-sauce", amount = 1, unit = "tbsp" },
-  { id = "mirin", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 2, unit = "tbsp" },
+  { id = "mirin", amount = 2, unit = "tbsp" },
   { id = "sake", amount = 2, unit = "tbsp" },
   { id = "sugar", amount = 1, unit = "tsp" },
   { id = "oil", amount = 1, unit = "tbsp" },

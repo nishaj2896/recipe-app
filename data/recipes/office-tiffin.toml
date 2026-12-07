@@ -485,7 +485,7 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in most of the water for 12 minutes, until tender, then spread it out to cool.",
+  "Rinse the rice and cook it in half the water for 12 minutes, until tender, then spread it out to cool.",
   "Cut the boneless chicken thigh into 3 cm pieces. Dice the potato, slice the onion and chop the tomato.",
   "Heat the oil in a pan, add the potato and fry for 4 minutes, until golden, then lift it out.",
   "Add the onion and cook for 5 minutes, then add the ginger-garlic paste and cook for 1 minute.",
@@ -1689,7 +1689,7 @@ id = "01a24539-8dd6-7010-95e1-d122c8590ead"
 name = "Andhra Mutton Pulao"
 serves = 2
 prep_minutes = 20
-cook_minutes = 50
+cook_minutes = 58
 cuisine = "south-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "savoury", "hearty"]
@@ -1712,10 +1712,11 @@ ingredients = [
   { id = "mint", amount = 3, unit = "tbsp" },
 ]
 steps = [
-  "Cut the mutton into 3 cm pieces and marinate it with the curd, half the ginger-garlic paste and a little of the salt for 15 minutes.",
+  "Cut the boneless mutton (leg) into 3 cm pieces and marinate it with the curd, half the ginger-garlic paste and a little of the salt for 15 minutes.",
   "Rinse the rice and soak it for 20 to 30 minutes. Slice the onion, slit the green chillies and chop the tomato.",
   "Heat the oil in a heavy pan, add the bay leaves and cloves, then the onion and green chillies, and cook for 6 minutes.",
   "Add the remaining ginger-garlic paste, the tomato and the mutton and cook for 6 minutes, then add half the water and pressure-cook for 5 to 6 whistles, about 20 minutes, or simmer covered over a low heat for 50 to 60 minutes, until the mutton is tender enough to break with a spoon.",
+  "Open the lid and cook uncovered over a medium heat for 6 to 8 minutes, stirring and scraping the base, until the gravy is thick and clings to the mutton.",
   "Stir in the garam masala and mint, drain and add the rice with the rest of the water, cover and cook for 14 minutes, until tender, then spread it out to cool.",
   "Pick out the bay leaves and cloves.",
   "Taste and add more salt if needed.",
@@ -1906,7 +1907,7 @@ id = "01a24539-8dd6-73a4-870b-94f92933e356"
 name = "Kolhapuri Mutton Pulao"
 serves = 2
 prep_minutes = 20
-cook_minutes = 65
+cook_minutes = 80
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "smoky", "hearty"]
@@ -1927,7 +1928,7 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and soak it. Cut the mutton into 3 cm pieces and slice the onion.",
+  "Rinse the rice and soak it. Cut the boneless mutton (leg) into 3 cm pieces and slice the onion.",
   "Dry-roast the coconut and coriander seeds for 2 minutes, then grind them with the red chilli powder into a kolhapuri masala.",
   "Heat the oil in a heavy pan, add the onion and cook for 6 minutes, then add the ginger-garlic paste and mutton and cook for 6 minutes.",
   "Stir in the kolhapuri masala and garam masala, add half the water, cover and simmer over a low heat for 45 to 60 minutes, stirring now and then and adding a splash of water if it catches, until the mutton is tender enough to break with a spoon (or pressure-cook for 5 to 6 whistles, about 20 minutes).",
@@ -2112,7 +2113,7 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and soak it. Cut the mutton into 3 cm pieces and marinate with the curd, half the ginger-garlic paste, the turmeric and red chilli powder for 15 minutes. Slice the onion.",
+  "Rinse the rice and soak it. Cut the boneless mutton (leg) into 3 cm pieces and marinate with the curd, half the ginger-garlic paste, the turmeric and red chilli powder for 15 minutes. Slice the onion.",
   "Heat the oil in a heavy pan, add the onion and cook for 6 minutes, until golden, then add the rest of the ginger-garlic paste and cook for 1 minute.",
   "Add the mutton with its marinade and the cumin powder and fry over a medium-high heat for 5 to 6 minutes, then add half the water and pressure-cook for 5 to 6 whistles, about 20 minutes, until the mutton is tender.",
   "Open the lid and stir over a medium heat for 6 to 8 minutes, scraping the base, until the masala is deep brown, thick and clinging, then stir in the garam masala.",
@@ -2338,7 +2339,7 @@ also_known_as = ["massaman chicken curry rice", "thai massaman box"]
 pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a24127-c9d3-751b-94a1-6d989c3c58f3"]  # Thai Cucumber Salad, Thai Mango Salad
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 200, unit = "ml" },
+  { id = "water", amount = 400, unit = "ml" },
   { id = "chicken", amount = 300, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "potato", amount = 1, unit = "small" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -2350,7 +2351,7 @@ ingredients = [
   { id = "galangal", amount = 1, unit = "piece" },
   { id = "cumin-powder", amount = 1, unit = "tsp" },
   { id = "coriander-powder", amount = 1, unit = "tsp" },
-  { id = "coconut-milk", amount = 1, unit = "cup" },
+  { id = "coconut-milk", amount = 0.5, unit = "cup" },
   { id = "cinnamon-sticks", amount = 1, unit = "piece" },
   { id = "green-cardamom", amount = 2, unit = "piece" },
   { id = "palm-sugar", amount = 1.5, unit = "tsp" },
@@ -2358,11 +2359,11 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it, covered, in the water over a low heat for 12 to 14 minutes, until the water is absorbed and the grains are tender and separate, then spread it out to cool.",
+  "Rinse the rice and cook it, covered, in half the water over a low heat for 12 to 14 minutes, until the water is absorbed and the grains are tender and separate, then spread it out to cool.",
   "Cut the boneless chicken thigh into 2 cm pieces, dice the potato, slice half the onion and chop the peanuts.",
   "Soak the dried red chillies in a little hot water for 10 minutes, until soft, then drain and blend them with the rest of the onion, the garlic, lemongrass, galangal, cumin powder and coriander powder into a thick massaman curry paste.",
   "Heat the oil with a splash of the coconut milk over a medium heat, add the sliced onion and cook for 4 minutes, until soft, then add the massaman curry paste and fry for 3 to 5 minutes, stirring, until thick, fragrant and the oil separates.",
-  "Add the chicken and potato and cook for 5 minutes, then add the rest of the coconut milk, the cinnamon sticks, green cardamom, palm sugar, tamarind and peanuts and simmer over a low heat for 15 to 20 minutes, until the chicken is cooked through with no pink inside, the potato is tender and the sauce is a medium-thick, reddish-brown gravy.",
+  "Add the chicken and potato and cook for 5 minutes, then add the rest of the coconut milk and water, the cinnamon sticks, green cardamom, palm sugar, tamarind and peanuts and simmer over a low heat for 15 to 20 minutes, until the chicken is cooked through with no pink inside, the potato is tender and the sauce is a medium-thick, reddish-brown gravy.",
   "Pick out the cinnamon sticks and green cardamom, then spoon the massaman over the rice.",
   "Taste and add more salt if needed.",
   "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -2487,7 +2488,7 @@ also_known_as = ["chicken rendang box", "ayam rendang rice"]
 pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a24127-c9d3-751b-94a1-6d989c3c58f3"]  # Thai Cucumber Salad, Thai Mango Salad
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 200, unit = "ml" },
+  { id = "water", amount = 450, unit = "ml" },
   { id = "chicken", amount = 300, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "oil", amount = 2, unit = "tsp" },
@@ -2505,11 +2506,11 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it, covered, in the water over a low heat for 12 to 14 minutes, until the water is absorbed and the grains are tender and separate, then spread it out to cool.",
+  "Rinse the rice and cook it, covered, in half the water over a low heat for 12 to 14 minutes, until the water is absorbed and the grains are tender and separate, then spread it out to cool.",
   "Cut the boneless chicken thigh into 2 cm pieces and finely shred the makrut lime leaves. Blend the onion, ginger, garlic, the tender part of the lemongrass, the galangal and red chilli powder with a splash of water into a smooth paste.",
   "Dry-roast the desiccated coconut over a medium-low heat for 4 to 5 minutes, stirring, until deep golden, then pound or grind it until oily.",
   "Heat the oil in a pan over a medium heat, add the paste and fry for 6 to 8 minutes, stirring, until thick, fragrant and the oil separates, then add the turmeric and coriander powder and cook for 1 minute.",
-  "Add the chicken and cook for 5 minutes, then add the coconut milk and tamarind and simmer over a low heat for 25 to 30 minutes, stirring often, until the chicken is cooked through with no pink inside.",
+  "Add the chicken and cook for 5 minutes, then add the coconut milk, tamarind and the rest of the water and simmer over a low heat for 25 to 30 minutes, stirring often, until the chicken is cooked through with no pink inside and the sauce has reduced to a thick gravy.",
   "Add the toasted desiccated coconut and makrut lime leaves and stir-fry over a medium heat for 8 to 10 minutes, until the sauce has cooked away and the chicken is dark brown and coated.",
   "Spoon the rendang over the rice.",
   "Taste and add more salt if needed.",
@@ -3084,7 +3085,7 @@ id = "01a24564-2d94-7640-9bf0-7f06626d0307"
 name = "Rajasthani Safed Maas Pulao"
 serves = 2
 prep_minutes = 20
-cook_minutes = 55
+cook_minutes = 63
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["creamy", "savoury", "hearty"]
@@ -3106,11 +3107,12 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and soak it. Cut the mutton into 3 cm pieces and slice the onion.",
+  "Rinse the rice and soak it. Cut the boneless mutton (leg) into 3 cm pieces and slice the onion.",
   "Soak the cashews, then blend them with the curd into a smooth paste.",
   "Heat the oil in a heavy pan, add the green cardamom and onion and cook for 6 minutes, until soft but pale, then add the ginger-garlic paste and cook for 1 minute.",
   "Add the mutton and cook for 5 minutes, then stir in the cashew-curd paste, white pepper and half the water.",
-  "Pressure cook on a medium heat for 7 to 8 whistles and let the pressure drop by itself (or cover and simmer on a low heat for 60 to 75 minutes, stirring now and then and adding a splash of water if it catches), until the mutton is tender enough to break with a spoon, then stir in the garam masala.",
+  "Pressure cook on a medium heat for 7 to 8 whistles and let the pressure drop by itself (or cover and simmer on a low heat for 60 to 75 minutes, stirring now and then and adding a splash of water if it catches), until the mutton is tender enough to break with a spoon.",
+  "Open the lid and cook uncovered over a medium heat for 6 to 8 minutes, stirring and scraping the base so it stays pale, until the gravy is thick and clings to the mutton, then stir in the garam masala.",
   "Drain and add the rice with the rest of the water, cover and cook for 14 minutes, until tender, then spread it out to cool.",
   "Pick out the green cardamom, then fold in the coriander leaves.",
   "Taste and add more salt if needed.",
@@ -3157,7 +3159,7 @@ id = "01a24564-2d9a-76ab-922c-f98482aece68"
 name = "Kashmiri Rogan Josh Pulao"
 serves = 2
 prep_minutes = 20
-cook_minutes = 60
+cook_minutes = 68
 cuisine = "north-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "smoky", "hearty"]
@@ -3173,16 +3175,17 @@ ingredients = [
   { id = "oil", amount = 2, unit = "tsp" },
   { id = "fennel-seeds", amount = 1, unit = "tsp" },
   { id = "green-cardamom", amount = 3, unit = "piece" },
-  { id = "water", amount = 550, unit = "ml" },
+  { id = "water", amount = 450, unit = "ml" },
   { id = "garam-masala", amount = 1, unit = "tsp" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and soak it. Cut the lamb into 3 cm pieces and marinate with the curd, half the ginger-garlic paste and the red chilli powder for 15 minutes. Slice the onion.",
+  "Rinse the rice and soak it. Cut the boneless lamb (leg) into 3 cm pieces and marinate with the curd, half the ginger-garlic paste and the red chilli powder for 15 minutes. Slice the onion.",
   "Heat the oil in a heavy pan, add the fennel seeds and green cardamom and let them sizzle for 30 seconds, then add the onion and cook for 6 minutes, until golden.",
   "Add the rest of the ginger-garlic paste and the lamb with its marinade and half the water.",
-  "Pressure cook on a medium-high heat until the first whistle, then on a low heat for 20 minutes and let the pressure drop by itself (or cover and simmer on a low heat for 90 minutes to 2 hours, stirring now and then and adding hot water if it catches), until the lamb is tender enough to break with a spoon and the gravy is deep red with red oil on top, then stir in the garam masala.",
+  "Pressure cook on a medium-high heat until the first whistle, then on a low heat for 20 minutes and let the pressure drop by itself (or cover and simmer on a low heat for 90 minutes to 2 hours, stirring now and then and adding hot water if it catches), until the lamb is tender enough to break with a spoon and the gravy is deep red with red oil on top.",
+  "Open the lid and cook uncovered over a medium heat for 6 to 8 minutes, stirring and scraping the base, until the gravy is thick and clings to the lamb, then stir in the garam masala.",
   "Drain and add the rice with the rest of the water, cover and cook for 14 minutes, until tender, then spread it out to cool.",
   "Pick out the green cardamom, then fold in the coriander leaves.",
   "Taste and add more salt if needed.",
@@ -3301,7 +3304,7 @@ id = "01a24564-2daa-72e6-80ab-b7a47d870742"
 name = "Sindhi Teevan Mutton Rice"
 serves = 2
 prep_minutes = 20
-cook_minutes = 55
+cook_minutes = 63
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "smoky", "hearty"]
@@ -3322,10 +3325,11 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and soak it. Cut the mutton into 3 cm pieces, slice the onion and chop the tomato and coriander leaves.",
+  "Rinse the rice and soak it. Cut the boneless mutton (leg) into 3 cm pieces, slice the onion and chop the tomato and coriander leaves.",
   "Heat the oil in a heavy pan, add the onion and cook for 6 minutes, until golden, then add the ginger-garlic paste, red chilli powder and coriander powder and cook for 1 minute.",
   "Add the mutton and tomato and cook for 5 minutes, until the oil starts to separate, then add half the water.",
-  "Pressure cook on a medium heat for 7 to 8 whistles and let the pressure drop by itself (or cover and simmer on a low heat for 60 to 75 minutes, stirring now and then and adding a splash of water if it catches), until the mutton is tender enough to break with a spoon, then stir in the garam masala.",
+  "Pressure cook on a medium heat for 7 to 8 whistles and let the pressure drop by itself (or cover and simmer on a low heat for 60 to 75 minutes, stirring now and then and adding a splash of water if it catches), until the mutton is tender enough to break with a spoon.",
+  "Open the lid and cook uncovered over a medium heat for 6 to 8 minutes, stirring and scraping the base, until the gravy is thick and clings to the mutton, then stir in the garam masala.",
   "Drain and add the rice with the rest of the water, cover and cook for 14 minutes, until tender, then fold in the coriander leaves and spread it out to cool.",
   "Taste and add more salt if needed.",
   "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -3444,7 +3448,7 @@ id = "01a24564-2db1-7661-a2f5-191dc78b1481"
 name = "Konkani Mutton Gashi Rice"
 serves = 2
 prep_minutes = 20
-cook_minutes = 55
+cook_minutes = 63
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "hearty", "smoky"]
@@ -3466,9 +3470,10 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and soak it. Cut the mutton into 3 cm pieces and slice the onion. Dry-roast the coconut and coriander seeds for 2 minutes, then grind them with the red chilli powder and tamarind into a paste.",
+  "Rinse the rice and soak it. Cut the boneless mutton (leg) into 3 cm pieces and slice the onion. Dry-roast the coconut and coriander seeds for 2 minutes, then grind them with the red chilli powder and tamarind into a paste.",
   "Heat the oil in a heavy pan, add the onion and cook for 6 minutes, then add the ginger-garlic paste and mutton and cook for 5 minutes.",
-  "Stir in the ground paste and half the water. Pressure cook on a medium heat for 7 to 8 whistles and let the pressure drop by itself (or cover and simmer on a low heat for 60 to 75 minutes, stirring now and then and adding a splash of water if it catches), until the mutton is tender enough to break with a spoon and the gravy is thick and red, then add the garam masala.",
+  "Stir in the ground paste and half the water. Pressure cook on a medium heat for 7 to 8 whistles and let the pressure drop by itself (or cover and simmer on a low heat for 60 to 75 minutes, stirring now and then and adding a splash of water if it catches), until the mutton is tender enough to break with a spoon.",
+  "Open the lid and cook uncovered over a medium heat for 6 to 8 minutes, stirring and scraping the base, until the gravy is thick, red and clings to the mutton, then add the garam masala.",
   "Drain and add the rice with the rest of the water, cover and cook for 14 minutes, until tender, then fold in the coriander leaves and spread it out to cool.",
   "Taste and add more salt if needed.",
   "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -3844,7 +3849,7 @@ id = "01a24564-2dca-7145-82d7-88d916337fc1"
 name = "Coorg Pandi Pork Rice"
 serves = 2
 prep_minutes = 15
-cook_minutes = 50
+cook_minutes = 55
 cuisine = "south-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "tangy", "smoky"]
@@ -3852,7 +3857,7 @@ also_known_as = ["coorg pork curry rice", "kodava pandi curry rice"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Kachumber Salad, Cucumber Raita, Coconut Chutney
 ingredients = [
   { id = "rice", amount = 0.75, unit = "cup" },
-  { id = "water", amount = 450, unit = "ml" },
+  { id = "water", amount = 600, unit = "ml" },
   { id = "pork", amount = 220, unit = "g" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "oil", amount = 2, unit = "tsp" },
@@ -3866,11 +3871,12 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
+  "Rinse the rice and cook it in two-thirds of the water for 14 minutes, until tender, then spread it out to cool.",
   "Cut the pork into 2 cm pieces and slice the onion.",
   "Heat the oil in a pan, add the onion and cook for 6 minutes, until golden, then add the ginger-garlic paste and cook for 1 minute.",
-  "Add the pork and cook for 6 minutes, until browned with no pink left, then add the red chilli powder, coriander powder, black pepper and a splash of water. Pressure cook on a low heat for 20 minutes and let the pressure drop by itself (or cover and simmer on a low heat for 40 to 45 minutes, stirring now and then and adding a splash of water if it catches), until the pork is tender.",
-  "Stir in the apple cider vinegar and simmer for 2 minutes, until the sauce is dark and clinging.",
+  "Add the pork and cook for 6 minutes, until browned with no pink left, then add the red chilli powder, coriander powder, black pepper and the rest of the water, which should come about a third of the way up the pork.",
+  "Pressure cook on a medium-high heat until the first whistle, then on a low heat for 20 minutes and let the pressure drop by itself (or cover and simmer on a low heat for 40 to 45 minutes, stirring now and then and adding a splash of water if it catches), until the pork is tender.",
+  "Stir in the apple cider vinegar and simmer uncovered for 4 to 6 minutes, stirring, until the sauce is dark and clinging.",
   "Stir in the garam masala, then fold the pandi curry through the rice with the coriander leaves.",
   "Taste and add more salt if needed.",
   "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -4180,7 +4186,7 @@ ingredients = [
   { id = "ginger", amount = 10, unit = "g" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "berbere", amount = 2, unit = "tsp" },
-  { id = "gram-flour", amount = 0.5, unit = "cup" },
+  { id = "gram-flour", amount = 0.75, unit = "cup" },
   { id = "salt", to_taste = true },
 ]
 steps = [
@@ -4558,9 +4564,9 @@ moods = ["creamy", "savoury", "comforting"]
 also_known_as = ["kaju maluwa rice", "sri lankan cashew nut curry"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
 ingredients = [
-  { id = "rice", amount = 0.75, unit = "cup" },
-  { id = "water", amount = 400, unit = "ml" },
-  { id = "cashews", amount = 150, unit = "g" },
+  { id = "rice", amount = 0.5, unit = "cup" },
+  { id = "water", amount = 250, unit = "ml" },
+  { id = "cashews", amount = 90, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
@@ -4569,7 +4575,7 @@ ingredients = [
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
   { id = "peas", amount = 0.5, unit = "cup" },
-  { id = "coconut-milk", amount = 0.75, unit = "cup" },
+  { id = "coconut-milk", amount = 0.5, unit = "cup" },
   { id = "salt", to_taste = true },
 ]
 steps = [
