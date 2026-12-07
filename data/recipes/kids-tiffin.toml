@@ -4491,7 +4491,7 @@ id = "01a241f2-3b73-70f3-bcc8-07f7316cfab1"
 name = "Dhuska"
 serves = 3
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 20
 plan_ahead = { wait_minutes = 480, note = "soak the rice and chana dal overnight" }
 cuisine = "east-indian"
 courses = ["snacks-starters", "breakfast"]
@@ -4499,23 +4499,23 @@ moods = ["savoury", "crispy", "hearty"]
 also_known_as = ["jharkhand dhuska"]
 pairs_with = ["01a18b54-81e2-7b3b-9004-93f5c851d16f", "01a18b54-81de-7c22-a0d5-0f614ac75269", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Coriander Chutney, Tomato Chutney, Coconut Chutney
 ingredients = [
-  { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "chana-dal", amount = 0.75, unit = "cup" },
+  { id = "rice", amount = 1, unit = "cup" },
+  { id = "chana-dal", amount = 0.5, unit = "cup" },
   { id = "water", to_taste = true },
   { id = "ginger", amount = 1, unit = "tsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "coriander-leaves", to_taste = true },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "cup" },
 ]
 steps = [
   "The night before, soak the rice and chana dal together in plenty of water overnight.",
   "In the morning, drain and grind them to a thick, smooth batter with a little of the water.",
   "Grate the ginger and stir it into the batter with the turmeric, salt and chopped coriander leaves.",
-  "Heat a flat non-stick pan and brush it well with a little of the oil.",
-  "Pour a ladle of batter, spread it into a 14 cm round, drizzle a little of the oil around the edge and cook for 4 minutes per side, until deep golden and crisp.",
-  "Make the rest the same way. Taste a little and add salt to the batter if needed.",
-  "Cool the dhuska on a rack, then stack and pack them in the tiffin box.",
+  "Heat the oil in a deep pan over medium-high heat to about 180°C, until a drop of batter rises to the top at once.",
+  "Pour in a small ladle of batter and fry for 2 to 3 minutes, turning once, until puffed and deep golden on both sides.",
+  "Lift it out with a slotted spoon and drain on paper. Taste it and add salt to the batter if needed, then fry the rest the same way without crowding the pan.",
+  "Cool the dhuska on a rack, then pack them in the tiffin box.",
 ]
 
 [[recipe]]
@@ -4625,12 +4625,12 @@ id = "01a241f2-3b77-7c18-87ec-a81ffc8d7352"
 name = "Dal Puri"
 serves = 5
 prep_minutes = 20
-cook_minutes = 15
+cook_minutes = 35
 plan_ahead = { wait_minutes = 480, note = "soak the chana dal overnight" }
 cuisine = "east-indian"
 courses = ["rice-breads", "snacks-starters"]
 moods = ["savoury", "comforting", "hearty"]
-also_known_as = ["bengali dal puri", "radhaballavi"]
+also_known_as = ["bihari dal puri", "chana dal puri"]
 pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a18b54-81de-7c22-a0d5-0f614ac75269"]  # Cucumber Raita, Mint Chutney, Tomato Chutney
 ingredients = [
   { id = "chana-dal", amount = 1, unit = "cup" },
@@ -4640,15 +4640,16 @@ ingredients = [
   { id = "fennel-seeds", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "whole-wheat-flour", amount = 2, unit = "cup" },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "cup" },
 ]
 steps = [
   "The night before, soak the chana dal in plenty of water overnight.",
-  "In the morning, drain the chana dal and grind it to a dry, coarse paste. Grate the ginger and mix it in with the cumin powder, fennel seeds and a little of the salt.",
-  "Knead the whole-wheat flour with the rest of the salt, a little of the oil and enough of the water to a soft dough. Rest for 10 minutes.",
-  "Divide the dough into balls about 4 cm across and the filling into as many portions. Stuff each dough ball, seal and roll out gently to a 14 cm round.",
-  "Cook each puri on a hot flat pan with a little of the oil for 2 minutes per side, until golden spots appear and it is cooked through.",
-  "Taste a torn piece and add more salt to the filling next time if needed.",
+  "In the morning, drain the chana dal and simmer it in plenty of fresh water over medium heat for 15 to 20 minutes, until it mashes easily between two fingers but is not mushy. Drain very well and mash coarsely.",
+  "Grate the ginger. Heat a little of the oil in a pan over medium heat, add the mashed dal with the ginger, cumin powder, fennel seeds and a little of the salt, and stir for 3 to 4 minutes, until dry and crumbly. Cool completely.",
+  "Knead the whole-wheat flour with the rest of the salt, a little of the oil and enough of the water to a firm, smooth dough. Rest for 10 minutes.",
+  "Divide the dough into balls about 4 cm across and the filling into as many portions. Stuff each ball, seal it well and roll it out gently to a 10 cm round, keeping the filling inside.",
+  "Heat the rest of the oil in a deep pan over medium-high heat to about 180°C, until a small piece of dough rises to the top at once.",
+  "Slide in one puri, press it gently with a slotted spoon so it puffs, and fry for about 1 minute per side, until golden. Drain on paper and fry the rest the same way.",
   "Cool the puris completely on a rack, then stack and pack them in the tiffin box.",
 ]
 
@@ -4756,7 +4757,7 @@ id = "01a241f2-3b7e-71a0-bcb7-726e9436a5ed"
 name = "Ram Ladoo"
 serves = 3
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 20
 plan_ahead = { wait_minutes = 480, note = "soak the dals overnight" }
 cuisine = "street-food"
 courses = ["snacks-starters"]
@@ -4764,24 +4765,24 @@ moods = ["savoury", "crispy"]
 also_known_as = ["ram laddu", "moong dal fritters"]
 pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Mint Chutney, Kachumber Salad, Coriander Chutney
 ingredients = [
-  { id = "moong-dal", amount = 1, unit = "cup" },
+  { id = "moong-dal", amount = 0.5, unit = "cup" },
   { id = "chana-dal", amount = 0.25, unit = "cup" },
   { id = "water", to_taste = true },
   { id = "ginger", amount = 1, unit = "tsp" },
   { id = "asafoetida", amount = 1, unit = "pinch" },
   { id = "salt", to_taste = true },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "cup" },
   { id = "radish", amount = 100, unit = "g" },
   { id = "coriander-leaves", to_taste = true },
 ]
 steps = [
   "The night before, soak the moong dal and chana dal together in plenty of water overnight.",
   "In the morning, drain and grind them to a thick, fluffy batter with a little of the water, then whisk in the grated ginger, asafoetida and salt and beat for 2 minutes to lighten it.",
-  "Heat a flat non-stick pan and brush it well with a little of the oil.",
-  "Drop small spoonfuls of batter onto the pan, flatten each into a 5 cm round and drizzle with a little of the oil.",
-  "Cook for 3 minutes per side, until golden and cooked through. Make the rest the same way.",
+  "Heat the oil in a deep pan over medium heat to about 175°C, until a drop of batter rises to the top at once.",
+  "Drop small spoonfuls of batter into the oil without crowding and fry for 3 to 4 minutes, turning a few times, until round, crisp and golden all over.",
+  "Lift them out with a slotted spoon, drain on paper and fry the rest the same way.",
   "Finely grate the radish and chop the coriander leaves.",
-  "Taste a ladoo and add a little salt to the batter next time if needed.",
+  "Taste a ladoo and sprinkle a little salt over the rest if needed.",
   "Cool the ladoos, then pack them with the grated radish and coriander leaves in the tiffin box.",
 ]
 
@@ -6637,29 +6638,30 @@ id = "01a2447e-ee17-7b59-b8c8-5a11c1ed2f88"
 name = "Milagu Sadam"
 serves = 3
 prep_minutes = 10
-cook_minutes = 15
+cook_minutes = 20
 cuisine = "south-indian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting"]
 also_known_as = ["pepper rice", "milagu sadham"]
 pairs_with = ["01a188ea-3cb6-7424-9dce-c1297ddd5716", "01a188ea-3cb8-7efa-b715-9dacb5dc0100", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Thoran (Cabbage), Beans Poriyal, Cucumber Raita
 ingredients = [
-  { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "moong-dal", amount = 0.5, unit = "cup" },
-  { id = "water", to_taste = true },
+  { id = "rice", amount = 0.75, unit = "cup" },
+  { id = "water", amount = 1.5, unit = "cup" },
   { id = "black-pepper", amount = 1, unit = "tsp" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
   { id = "ghee", amount = 1, unit = "tbsp" },
+  { id = "urad-dal", amount = 1, unit = "tsp" },
   { id = "curry-leaves", to_taste = true },
   { id = "asafoetida", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and moong dal together and cook them in three times their volume of the water for 15 minutes, until soft, then lightly mash and cool a little.",
+  "Rinse the rice and cook it in the water, covered, over low heat for 15 minutes, until tender and all the water is absorbed.",
+  "Spread the rice on a wide plate so the grains stay separate, and let it cool a little.",
   "Coarsely crush the black pepper and cumin seeds together.",
-  "Heat the ghee in a pan and fry the crushed pepper and cumin for 1 minute, until fragrant.",
-  "Add the curry leaves and asafoetida and let them crackle for 20 seconds.",
-  "Fold this over the rice and dal with the salt and mix well.",
+  "Heat the ghee in a pan over medium heat, add the urad dal and fry for 1 minute, until golden.",
+  "Add the crushed pepper and cumin and fry for 30 seconds, until fragrant, then add the curry leaves and asafoetida and let them crackle for 20 seconds.",
+  "Gently fold this through the rice with the salt, without mashing, until every grain is coated.",
   "Taste and add a little salt if needed.",
   "Spread it out to cool completely before closing the tiffin box.",
 ]
