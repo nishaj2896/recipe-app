@@ -58,7 +58,7 @@ id = "01a2450d-23d7-7e16-a108-f7b4ea1bc89b"
 name = "Rajma Saag Grain Bowl"
 serves = 2
 prep_minutes = 15
-cook_minutes = 25
+cook_minutes = 45
 cuisine = "north-indian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting", "hearty"]
@@ -81,7 +81,7 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the brown rice and cook it in the water for 22 minutes, until the water is absorbed and the brown rice is tender, then spread it out to cool.",
+  "Rinse the brown rice and simmer it, covered, in the water over low heat for 40 to 45 minutes, until the water is absorbed and the grains are tender and split slightly, then spread it out to cool.",
   "Drain and rinse the kidney beans. Finely chop the onion, tomato and spinach.",
   "Heat the oil in a pan over medium heat, add the cumin seeds and let them sizzle for 30 seconds.",
   "Add the onion and cook for 6 minutes, until golden, then add the ginger-garlic paste and cook for 1 minute.",
@@ -89,7 +89,7 @@ steps = [
   "Add the kidney beans, mash a few, then add the spinach and cook for 4 minutes, until the spinach is soft and the mix is dry.",
   "Fold the brown rice through the rajma saag for 1 minute, until evenly mixed, and scatter over the coriander leaves.",
   "Taste and add more salt if needed.",
-  "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
+  "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
 
 [[recipe]]
@@ -97,7 +97,7 @@ id = "01a2450d-23d7-78bf-b02e-63b69bc20b79"
 name = "Sambar Sadam Veg Bowl"
 serves = 2
 prep_minutes = 15
-cook_minutes = 25
+cook_minutes = 35
 cuisine = "south-indian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "tangy", "hearty"]
@@ -120,13 +120,13 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and toor dal together and cook them in most of the water for 20 minutes, until very soft.",
+  "Rinse the rice and toor dal together and pressure-cook them in most of the water over medium heat for 3 to 4 whistles, about 15 minutes, until both are very soft and mash easily, then mash lightly.",
   "Chop the onion, carrot and brinjal. Soak the tamarind in a little warm water and squeeze out the pulp.",
   "Add the onion, carrot, brinjal, turmeric and sambar powder to the rice and dal and simmer for 8 minutes, until the vegetables are tender.",
   "Stir in the tamarind pulp and a little more of the water and simmer for 3 minutes, until thick and spoonable.",
   "Heat the oil in a small pan, add the mustard seeds and curry leaves and fry for 30 seconds, then pour over and fold in the coriander leaves.",
   "Taste and add more salt if needed.",
-  "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
+  "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
 
 [[recipe]]
@@ -134,7 +134,7 @@ id = "01a2450d-23d7-7ba4-b62c-af24d35ac85d"
 name = "Nadan Egg Curry Rice Bowl"
 serves = 2
 prep_minutes = 15
-cook_minutes = 20
+cook_minutes = 25
 cuisine = "south-indian"
 courses = ["rice-breads", "mains"]
 moods = ["creamy", "savoury", "comforting"]
@@ -152,16 +152,18 @@ ingredients = [
   { id = "curry-leaves", amount = 1, unit = "sprig" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "kashmiri-chilli-powder", amount = 1, unit = "tsp" },
   { id = "garam-masala", amount = 1, unit = "tsp" },
   { id = "coconut-milk", amount = 0.5, unit = "cup" },
 ]
 steps = [
   "Rinse the rice and cook it in the water for 12 minutes, until tender, then spread it out to cool.",
-  "Beat the eggs with a little of the salt, cook them in a lightly oiled pan for 4 minutes into a firm omelette with no liquid egg left, then cut into pieces.",
+  "Lower the eggs into boiling water and cook over medium heat for 10 to 12 minutes, until hard-boiled with a firm yolk, then cool, peel and halve them.",
   "Thinly slice the onion and chop the tomato.",
   "Heat the oil in a pan, add the fennel seeds and curry leaves and let them sizzle for 30 seconds, then add the onion and cook for 6 minutes, until golden.",
-  "Add the ginger-garlic paste and cook for 1 minute, then add the tomato, turmeric and garam masala and cook for 3 minutes.",
-  "Pour in the coconut milk, add the omelette pieces and simmer for 3 minutes, until the sauce thickens, then fold the rice through.",
+  "Add the ginger-garlic paste and cook for 1 minute, then add the tomato, turmeric, coriander powder, kashmiri chilli powder and garam masala and cook over medium heat for 3 to 4 minutes, until the tomato breaks down and the oil glistens.",
+  "Pour in the coconut milk, add the egg halves and simmer over low heat for 3 minutes, until the sauce thickens, then gently fold the rice through.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
@@ -423,11 +425,11 @@ id = "01a2450d-23d7-78ae-b886-f97406d89cf2"
 name = "Parsi Egg Curry Rice Bowl"
 serves = 2
 prep_minutes = 15
-cook_minutes = 20
+cook_minutes = 25
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["tangy", "savoury", "comforting"]
-also_known_as = ["parsi akoori curry rice", "sweet and tangy egg rice"]
+also_known_as = ["sweet and tangy egg rice"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
 ingredients = [
   { id = "rice", amount = 0.75, unit = "cup" },
@@ -442,15 +444,16 @@ ingredients = [
   { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
   { id = "garam-masala", amount = 1, unit = "tsp" },
   { id = "jaggery", amount = 1, unit = "tsp" },
+  { id = "coconut-milk", amount = 0.5, unit = "cup" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
 ]
 steps = [
   "Rinse the rice and cook it in the water for 12 minutes, until tender, then spread it out to cool.",
-  "Beat the eggs with a little of the salt, cook them in a lightly oiled pan for 4 minutes into a firm omelette with no liquid egg left, then cut into pieces.",
+  "Lower the eggs into boiling water and cook over medium heat for 10 to 12 minutes, until hard-boiled with a firm yolk, then cool, peel and halve them.",
   "Slice the onion and chop the tomato.",
   "Heat the oil in a pan, add the onion and cook for 5 minutes, then add the ginger-garlic paste and cook for 1 minute.",
-  "Add the tomato, turmeric, red chilli powder, garam masala and jaggery and cook for 5 minutes, until thick and glossy.",
-  "Fold in the omelette pieces and coat them, then fold the rice through with the coriander leaves.",
+  "Add the tomato, turmeric, red chilli powder, garam masala and jaggery and cook for 5 minutes, until thick and glossy, then stir in the coconut milk and simmer over low heat for 2 minutes, until creamy.",
+  "Add the egg halves, spooning the masala over them, then gently fold the rice through with the coriander leaves.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
@@ -468,7 +471,7 @@ also_known_as = ["bengali chicken curry rice", "patla murgir jhol bowl"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81de-7c22-a0d5-0f614ac75269"]  # Kachumber Salad, Cucumber Raita, Tomato Chutney
 ingredients = [
   { id = "rice", amount = 0.75, unit = "cup" },
-  { id = "water", amount = 450, unit = "ml" },
+  { id = "water", amount = 600, unit = "ml" },
   { id = "chicken", amount = 260, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "potato", amount = 1, unit = "medium" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -482,7 +485,7 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in half the water for 12 minutes, until tender, then spread it out to cool.",
+  "Rinse the rice and cook it in most of the water for 12 minutes, until tender, then spread it out to cool.",
   "Cut the boneless chicken thigh into 3 cm pieces. Dice the potato, slice the onion and chop the tomato.",
   "Heat the oil in a pan, add the potato and fry for 4 minutes, until golden, then lift it out.",
   "Add the onion and cook for 5 minutes, then add the ginger-garlic paste and cook for 1 minute.",
@@ -1352,14 +1355,14 @@ steps = [
 
 [[recipe]]
 id = "01a24539-8dd6-7f96-b0e2-a2444b803150"
-name = "Soya Chaap Kathi Roll"
+name = "Soya Chunk Kathi Roll"
 serves = 2
 prep_minutes = 15
 cook_minutes = 20
 cuisine = "north-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "savoury", "smoky"]
-also_known_as = ["soya chaap frankie", "soy chunk roll"]
+also_known_as = ["soya chunk frankie", "soy chunk roll"]
 pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Mint Chutney, Kachumber Salad, Coriander Chutney
 ingredients = [
   { id = "soya-chunks", amount = 2, unit = "cup" },
@@ -1498,7 +1501,7 @@ id = "01a24539-8dd6-764e-b392-180ea503cbb8"
 name = "Kathirikai Rasavangi Rice"
 serves = 2
 prep_minutes = 15
-cook_minutes = 25
+cook_minutes = 30
 cuisine = "south-indian"
 courses = ["rice-breads", "mains"]
 moods = ["tangy", "savoury", "spicy"]
@@ -1506,12 +1509,12 @@ also_known_as = ["brinjal rasavangi rice", "eggplant lentil rice"]
 pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a18b54-81de-7c22-a0d5-0f614ac75269", "01a15175-3c0c-7410-9068-956c67818f62"]  # Coconut Chutney, Tomato Chutney, Sambar
 ingredients = [
   { id = "rice", amount = 0.75, unit = "cup" },
-  { id = "water", amount = 800, unit = "ml" },
-  { id = "toor-dal", amount = 120, unit = "g" },
+  { id = "water", amount = 900, unit = "ml" },
+  { id = "toor-dal", amount = 60, unit = "g" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
-  { id = "brinjal", amount = 1, unit = "small" },
+  { id = "brinjal", amount = 3, unit = "small" },
   { id = "coconut", amount = 0.25, unit = "cup" },
-  { id = "tamarind", amount = 1, unit = "tsp" },
+  { id = "tamarind", amount = 1.5, unit = "tsp" },
   { id = "sambar-powder", amount = 2, unit = "tsp" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "mustard-seeds", amount = 1, unit = "tsp" },
@@ -1519,13 +1522,13 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in a third of the water for 12 minutes, until tender, then spread it out to cool.",
-  "Rinse the toor dal and cook it in the rest of the water with the turmeric for 16 minutes, until soft.",
+  "Rinse the rice and cook it in a little under half the water for 12 minutes, until tender, then spread it out to cool.",
+  "Rinse the toor dal and pressure-cook it in the rest of the water with the turmeric over medium heat for 3 to 4 whistles, about 15 minutes, until it mashes easily, then mash well.",
   "Cut the brinjal into 2 cm pieces and grind the coconut with a splash of water into a paste.",
   "Add the brinjal, tamarind and sambar powder to the dal and simmer for 8 minutes, until the brinjal is soft, then stir in the coconut paste and cook for 2 minutes.",
   "Heat the oil in a small pan with the mustard seeds and curry leaves, pour it over the rasavangi, then spoon it over the rice.",
   "Taste and add more salt if needed.",
-  "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
+  "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
 
 [[recipe]]
@@ -1607,7 +1610,7 @@ id = "01a24539-8dd6-76d6-800d-9cdaeeb2c7b1"
 name = "Dindigul Thalappakatti Biryani"
 serves = 2
 prep_minutes = 20
-cook_minutes = 30
+cook_minutes = 40
 cuisine = "south-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "savoury", "hearty"]
@@ -1620,23 +1623,27 @@ ingredients = [
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "rice", amount = 0.75, unit = "cup" },
-  { id = "water", amount = 250, unit = "ml" },
+  { id = "water", amount = 300, unit = "ml" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "bay-leaves", amount = 1, unit = "piece" },
   { id = "green-cardamom", amount = 3, unit = "piece" },
   { id = "cloves", amount = 3, unit = "piece" },
+  { id = "star-anise", amount = 1, unit = "piece" },
+  { id = "fennel-seeds", amount = 0.5, unit = "tsp" },
+  { id = "green-chillies", amount = 3, unit = "piece" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
   { id = "garam-masala", amount = 1.5, unit = "tsp" },
   { id = "mint", amount = 3, unit = "tbsp" },
 ]
 steps = [
   "Cut the boneless chicken thigh into 3 cm pieces and marinate it with the curd, half the ginger-garlic paste, the red chilli powder and a little of the salt for 15 minutes.",
-  "Rinse the rice and parboil it in plenty of water with a little of the salt for 7 minutes, then drain.",
-  "Slice the onion and chop the tomato. Heat the oil in a heavy pan, add the bay leaves, green cardamom and cloves, then the onion, and cook for 8 minutes, until deep brown.",
+  "Rinse the rice and soak it for 20 minutes, then drain.",
+  "Slice the onion, chop the tomato, slit the green chillies and chop the coriander leaves. Heat the oil in a heavy pan, add the bay leaves, green cardamom, cloves, star anise and fennel seeds, then the onion, and cook over medium heat for 8 minutes, until deep brown.",
   "Add the rest of the ginger-garlic paste, the tomato and the chicken and cook for 8 minutes, until the chicken is cooked through with no pink inside.",
-  "Stir in the garam masala and mint, layer the rice on top with the water, cover and cook on low for 8 minutes, then spread it out to cool.",
-  "Pick out the bay leaves, green cardamom and cloves.",
+  "Stir in the garam masala, mint, green chillies and coriander leaves, add the drained rice and the water, bring to the boil, then cover tightly and cook on the lowest heat for 15 to 18 minutes, until the rice is tender, separate and the water is absorbed, then spread it out to cool.",
+  "Pick out the bay leaves, green cardamom, cloves and star anise.",
   "Taste and add more salt if needed.",
   "This biryani is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
@@ -1681,7 +1688,7 @@ id = "01a24539-8dd6-7010-95e1-d122c8590ead"
 name = "Andhra Mutton Pulao"
 serves = 2
 prep_minutes = 20
-cook_minutes = 30
+cook_minutes = 50
 cuisine = "south-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "savoury", "hearty"]
@@ -1705,9 +1712,9 @@ ingredients = [
 ]
 steps = [
   "Cut the mutton into 3 cm pieces and marinate it with the curd, half the ginger-garlic paste and a little of the salt for 15 minutes.",
-  "Rinse the rice and soak it. Slice the onion, slit the green chillies and chop the tomato.",
+  "Rinse the rice and soak it for 20 to 30 minutes. Slice the onion, slit the green chillies and chop the tomato.",
   "Heat the oil in a heavy pan, add the bay leaves and cloves, then the onion and green chillies, and cook for 6 minutes.",
-  "Add the rest of the ginger-garlic paste, the tomato and the mutton and cook for 6 minutes, then add half the water, cover and simmer for 18 minutes, until the mutton is tender.",
+  "Add the remaining ginger-garlic paste, the tomato and the mutton and cook for 6 minutes, then add half the water and pressure-cook for 5 to 6 whistles, about 20 minutes, or simmer covered over a low heat for 50 to 60 minutes, until the mutton is tender enough to break with a spoon.",
   "Stir in the garam masala and mint, drain and add the rice with the rest of the water, cover and cook for 14 minutes, until tender, then spread it out to cool.",
   "Pick out the bay leaves and cloves.",
   "Taste and add more salt if needed.",
@@ -1898,7 +1905,7 @@ id = "01a24539-8dd6-73a4-870b-94f92933e356"
 name = "Kolhapuri Mutton Pulao"
 serves = 2
 prep_minutes = 20
-cook_minutes = 30
+cook_minutes = 65
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "smoky", "hearty"]
@@ -1922,7 +1929,7 @@ steps = [
   "Rinse the rice and soak it. Cut the mutton into 3 cm pieces and slice the onion.",
   "Dry-roast the coconut and coriander seeds for 2 minutes, then grind them with the red chilli powder into a kolhapuri masala.",
   "Heat the oil in a heavy pan, add the onion and cook for 6 minutes, then add the ginger-garlic paste and mutton and cook for 6 minutes.",
-  "Stir in the kolhapuri masala and garam masala, add half the water, cover and simmer for 18 minutes, until the mutton is tender.",
+  "Stir in the kolhapuri masala and garam masala, add half the water, cover and simmer over a low heat for 45 to 60 minutes, stirring now and then and adding a splash of water if it catches, until the mutton is tender enough to break with a spoon (or pressure-cook for 5 to 6 whistles, about 20 minutes).",
   "Drain and add the rice with the rest of the water, cover and cook for 14 minutes, until tender, then fold in the coriander leaves and spread it out to cool.",
   "Taste and add more salt if needed.",
   "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -1971,7 +1978,7 @@ id = "01a24539-8dd6-7190-a057-ba2b2ef2861a"
 name = "Enchor Aloo Rice"
 serves = 2
 prep_minutes = 15
-cook_minutes = 25
+cook_minutes = 45
 cuisine = "east-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "hearty", "savoury"]
@@ -1996,11 +2003,12 @@ ingredients = [
 steps = [
   "Rinse the rice and cook it in half the water for 12 minutes, until tender, then spread it out to cool. Drain and rinse the chickpeas.",
   "Cut the raw jackfruit and potato into 2 cm pieces and chop the onion and tomato.",
+  "Boil the raw jackfruit in salted water with a little of the turmeric over a medium heat for 8 to 10 minutes, until slightly softened, then drain.",
   "Heat the oil in a pan, add the onion and cook for 4 minutes, then add the ginger-garlic paste, turmeric, cumin powder and garam masala and cook for 1 minute.",
-  "Add the raw jackfruit, potato and tomato and cook for 4 minutes, then add the chickpeas and the rest of the water and simmer for 10 minutes, until tender.",
+  "Add the raw jackfruit, potato and tomato and cook for 4 minutes, then add the chickpeas and the rest of the water and simmer covered for 15 to 20 minutes, until the jackfruit and potato are soft right through and the masala is thick.",
   "Fold the enchor aloo through the rice with the coriander leaves.",
   "Taste and add more salt if needed.",
-  "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
+  "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
 
 [[recipe]]
@@ -2081,7 +2089,7 @@ id = "01a24539-8dd6-7f30-9a5a-ec0b4a414f71"
 name = "Mutton Kosha Pulao"
 serves = 2
 prep_minutes = 20
-cook_minutes = 30
+cook_minutes = 55
 cuisine = "east-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "smoky", "hearty"]
@@ -2105,7 +2113,8 @@ ingredients = [
 steps = [
   "Rinse the rice and soak it. Cut the mutton into 3 cm pieces and marinate with the curd, half the ginger-garlic paste, the turmeric and red chilli powder for 15 minutes. Slice the onion.",
   "Heat the oil in a heavy pan, add the onion and cook for 6 minutes, until golden, then add the rest of the ginger-garlic paste and cook for 1 minute.",
-  "Add the mutton with its marinade and the cumin powder, half the water, cover and simmer for 20 minutes, until the mutton is tender and darkly coated, then stir in the garam masala.",
+  "Add the mutton with its marinade and the cumin powder and fry over a medium-high heat for 5 to 6 minutes, then add half the water and pressure-cook for 5 to 6 whistles, about 20 minutes, until the mutton is tender.",
+  "Open the lid and stir over a medium heat for 6 to 8 minutes, scraping the base, until the masala is deep brown, thick and clinging, then stir in the garam masala.",
   "Drain and add the rice with the rest of the water, cover and cook for 14 minutes, until tender, then fold in the coriander leaves and spread it out to cool.",
   "Taste and add more salt if needed.",
   "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -2320,7 +2329,7 @@ id = "01a24539-8dd6-7f2d-bc0b-339674b06673"
 name = "Thai Massaman Chicken Rice"
 serves = 2
 prep_minutes = 15
-cook_minutes = 25
+cook_minutes = 35
 cuisine = "thai"
 courses = ["rice-breads", "mains"]
 moods = ["creamy", "savoury", "hearty"]
@@ -2328,27 +2337,34 @@ also_known_as = ["massaman chicken curry rice", "thai massaman box"]
 pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a24127-c9d3-751b-94a1-6d989c3c58f3"]  # Thai Cucumber Salad, Thai Mango Salad
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 450, unit = "ml" },
+  { id = "water", amount = 200, unit = "ml" },
   { id = "chicken", amount = 300, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "potato", amount = 1, unit = "small" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "peanuts", amount = 2, unit = "tbsp" },
   { id = "oil", amount = 2, unit = "tsp" },
-  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
-  { id = "curry-powder", amount = 1.5, unit = "tsp" },
+  { id = "dried-red-chillies", amount = 3, unit = "piece" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "lemongrass", amount = 1, unit = "piece" },
+  { id = "galangal", amount = 1, unit = "piece" },
   { id = "cumin-powder", amount = 1, unit = "tsp" },
-  { id = "coconut-milk", amount = 0.333, unit = "cup" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "coconut-milk", amount = 1, unit = "cup" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "green-cardamom", amount = 2, unit = "piece" },
+  { id = "palm-sugar", amount = 1.5, unit = "tsp" },
   { id = "tamarind", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
-  "Cut the boneless chicken thigh into 2 cm pieces, dice the potato and onion, and chop the peanuts.",
-  "Heat the oil in a pan, add the onion and cook for 4 minutes, then add the ginger-garlic paste, curry powder and cumin powder and cook for 1 minute.",
-  "Add the chicken and potato and cook for 5 minutes, then add the coconut milk, tamarind and peanuts and simmer for 10 minutes, until the chicken is cooked through with no pink inside.",
-  "Spoon the massaman over the rice.",
+  "Rinse the rice and cook it, covered, in the water over a low heat for 12 to 14 minutes, until the water is absorbed and the grains are tender and separate, then spread it out to cool.",
+  "Cut the boneless chicken thigh into 2 cm pieces, dice the potato, slice half the onion and chop the peanuts.",
+  "Soak the dried red chillies in a little hot water for 10 minutes, until soft, then drain and blend them with the rest of the onion, the garlic, lemongrass, galangal, cumin powder and coriander powder into a thick massaman curry paste.",
+  "Heat the oil with a splash of the coconut milk over a medium heat, add the sliced onion and cook for 4 minutes, until soft, then add the massaman curry paste and fry for 3 to 5 minutes, stirring, until thick, fragrant and the oil separates.",
+  "Add the chicken and potato and cook for 5 minutes, then add the rest of the coconut milk, the cinnamon sticks, green cardamom, palm sugar, tamarind and peanuts and simmer over a low heat for 15 to 20 minutes, until the chicken is cooked through with no pink inside, the potato is tender and the sauce is a medium-thick, reddish-brown gravy.",
+  "Pick out the cinnamon sticks and green cardamom, then spoon the massaman over the rice.",
   "Taste and add more salt if needed.",
-  "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
+  "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
 
 [[recipe]]
@@ -2462,7 +2478,7 @@ id = "01a24539-8dd6-789d-b3d2-eb33cc5d1f4e"
 name = "Indonesian Chicken Rendang Rice"
 serves = 2
 prep_minutes = 15
-cook_minutes = 25
+cook_minutes = 55
 cuisine = "southeast-asian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "creamy", "hearty"]
@@ -2470,26 +2486,33 @@ also_known_as = ["chicken rendang box", "ayam rendang rice"]
 pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a24127-c9d3-751b-94a1-6d989c3c58f3"]  # Thai Cucumber Salad, Thai Mango Salad
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 400, unit = "ml" },
+  { id = "water", amount = 200, unit = "ml" },
   { id = "chicken", amount = 300, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "oil", amount = 2, unit = "tsp" },
-  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "ginger", amount = 1, unit = "piece" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "lemongrass", amount = 1, unit = "piece" },
+  { id = "galangal", amount = 1, unit = "piece" },
   { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "coriander-powder", amount = 1, unit = "tsp" },
   { id = "coconut-milk", amount = 0.333, unit = "cup" },
   { id = "tamarind", amount = 1, unit = "tbsp" },
+  { id = "desiccated-coconut", amount = 3, unit = "tbsp" },
+  { id = "makrut-lime-leaves", amount = 3, unit = "leaf" },
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
-  "Cut the boneless chicken thigh into 2 cm pieces and slice the onion.",
-  "Heat the oil in a pan, add the onion and cook for 5 minutes, then add the ginger-garlic paste, red chilli powder, turmeric and coriander powder and cook for 1 minute.",
-  "Add the chicken and cook for 5 minutes, then add the coconut milk and tamarind and simmer for 12 minutes, until the chicken is cooked through with no pink inside and the sauce is thick.",
+  "Rinse the rice and cook it, covered, in the water over a low heat for 12 to 14 minutes, until the water is absorbed and the grains are tender and separate, then spread it out to cool.",
+  "Cut the boneless chicken thigh into 2 cm pieces and finely shred the makrut lime leaves. Blend the onion, ginger, garlic, the tender part of the lemongrass, the galangal and red chilli powder with a splash of water into a smooth paste.",
+  "Dry-roast the desiccated coconut over a medium-low heat for 4 to 5 minutes, stirring, until deep golden, then pound or grind it until oily.",
+  "Heat the oil in a pan over a medium heat, add the paste and fry for 6 to 8 minutes, stirring, until thick, fragrant and the oil separates, then add the turmeric and coriander powder and cook for 1 minute.",
+  "Add the chicken and cook for 5 minutes, then add the coconut milk and tamarind and simmer over a low heat for 25 to 30 minutes, stirring often, until the chicken is cooked through with no pink inside.",
+  "Add the toasted desiccated coconut and makrut lime leaves and stir-fry over a medium heat for 8 to 10 minutes, until the sauce has cooked away and the chicken is dark brown and coated.",
   "Spoon the rendang over the rice.",
   "Taste and add more salt if needed.",
-  "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
+  "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
 
 [[recipe]]
@@ -2529,22 +2552,26 @@ steps = [
 
 [[recipe]]
 id = "01a24539-8dd6-7fa9-86e5-f73f2e10d59d"
-name = "Pollo Asado Burrito"
+name = "Spiced Chicken Burrito"
 serves = 2
 prep_minutes = 20
 cook_minutes = 20
+plan_ahead = { wait_minutes = 60, note = "marinate the chicken 1 hour ahead" }
 cuisine = "mexican-latin"
 courses = ["rice-breads", "mains"]
 moods = ["smoky", "savoury", "hearty"]
-also_known_as = ["grilled chicken burrito", "pollo asado wrap"]
+also_known_as = ["grilled chicken burrito", "citrus garlic chicken burrito"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
 ingredients = [
   { id = "rice", amount = 0.333, unit = "cup" },
-  { id = "water", amount = 250, unit = "ml" },
+  { id = "water", amount = 170, unit = "ml" },
   { id = "black-beans", amount = 150, unit = "g" },
   { id = "chicken", amount = 260, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "cumin-powder", amount = 1, unit = "tsp" },
   { id = "paprika", amount = 1, unit = "tsp" },
+  { id = "lime", amount = 1, unit = "piece" },
+  { id = "garlic", amount = 2, unit = "clove" },
+  { id = "dried-oregano", amount = 1, unit = "tsp" },
   { id = "bell-pepper", amount = 1, unit = "medium" },
   { id = "cheddar", amount = 50, unit = "g" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
@@ -2554,9 +2581,10 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 12 minutes, until tender, then spread it out to cool. Drain and rinse the black beans.",
-  "Cut the boneless chicken thigh into strips and toss with the cumin powder and paprika. Slice the bell pepper, grate the cheddar and chop the coriander leaves.",
-  "Heat the oil in a pan, add the bell pepper and cook for 3 minutes, then add the chicken and cook for 8 minutes, until cooked through with no pink inside.",
+  "Rinse the rice, bring it to the boil in the water, then cover and cook on a low heat for 12 to 14 minutes, until the water is absorbed and the grains are tender and separate, then spread it out to cool. Drain and rinse the black beans.",
+  "Cut the boneless chicken thigh into strips and toss with the lime juice, chopped garlic, dried oregano, cumin powder, paprika and a little of the salt, then leave to marinate for at least 1 hour.",
+  "Slice the bell pepper, grate the cheddar and chop the coriander leaves.",
+  "Heat the oil in a pan over a medium heat, add the bell pepper and cook for 3 minutes, then turn the heat to high, add the chicken and cook for 8 to 10 minutes, until charred at the edges with no pink inside.",
   "Fold the rice, black beans, salsa and coriander leaves together.",
   "Warm the flour tortillas in a dry pan for 20 seconds each side, then fill with the rice mixture, chicken and cheddar and roll into burritos.",
   "Taste the filling and add more salt if needed.",
@@ -2576,7 +2604,7 @@ also_known_as = ["spanish garbanzos con espinacas rice", "chickpea spinach pilaf
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 400, unit = "ml" },
+  { id = "water", amount = 250, unit = "ml" },
   { id = "chickpeas", amount = 180, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
@@ -2589,7 +2617,7 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool. Drain and rinse the chickpeas.",
+  "Rinse the rice, bring it to the boil in the water, then cover and cook on a low heat for 12 to 14 minutes, until the water is absorbed and the grains are tender and separate, then spread it out to cool. Drain and rinse the chickpeas.",
   "Chop the onion, tomato and garlic, and roughly chop the spinach.",
   "Heat the oil in a pan, add the onion and garlic and cook for 4 minutes, then add the paprika, smoked paprika and cumin powder and cook for 1 minute.",
   "Add the tomato and cook for 2 minutes, then add the chickpeas and spinach and cook for 4 minutes, until the spinach wilts.",
@@ -2783,7 +2811,7 @@ also_known_as = ["lamb souvlaki rice box", "greek lamb skewers rice"]
 pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18c16-b1fe-74e7-bca1-bb959369b478"]  # Greek Salad, Tabbouleh
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 400, unit = "ml" },
+  { id = "water", amount = 250, unit = "ml" },
   { id = "lamb", amount = 250, unit = "g" },
   { id = "curd", amount = 0.25, unit = "cup" },
   { id = "lemon", amount = 1, unit = "piece" },
@@ -2796,7 +2824,7 @@ ingredients = [
   { id = "oil", amount = 2, unit = "tsp" },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
+  "Rinse the rice, bring it to the boil in the water, then cover and cook on a low heat for 12 to 14 minutes, until the water is absorbed and the grains are tender and separate, then spread it out to cool.",
   "Cut the lamb into 2 cm pieces and marinate with the curd, half the lemon juice, the dried oregano, chopped garlic and a little of the salt for 15 minutes.",
   "Slice the spring onions, dice the tomato and chop the parsley.",
   "Heat the oil in a pan, add the lamb and cook for 10 minutes, until cooked through with no pink left and charred at the edges.",
@@ -2892,7 +2920,7 @@ ingredients = [
   { id = "pine-nuts", amount = 2, unit = "tbsp" },
   { id = "basil", amount = 1, unit = "cup" },
   { id = "garlic", amount = 2, unit = "clove" },
-  { id = "olive-oil", amount = 2, unit = "tsp" },
+  { id = "olive-oil", amount = 3, unit = "tbsp" },
   { id = "lemon", amount = 1, unit = "piece" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
   { id = "tomato", amount = 1, unit = "medium" },
@@ -2902,7 +2930,7 @@ ingredients = [
 steps = [
   "Cook the orzo until just tender, then drain, rinse and cool it. Drain and rinse the chickpeas.",
   "Toast the pine nuts in a dry pan for 2 minutes, until golden, then cool them.",
-  "Blend the basil, half the pine nuts, the garlic, olive oil, lemon juice and black pepper into a basil sauce.",
+  "Blend the basil, half the pine nuts, the garlic, lemon juice and black pepper, then pour in the olive oil with the blender running until it is a smooth, bright green, spoonable sauce.",
   "Dice the tomato and bell pepper.",
   "In the tiffin box, fold the orzo, chickpeas, tomato and bell pepper together with the rest of the pine nuts.",
   "Taste and add more salt if needed, then pack the basil sauce in a separate pot.",
@@ -3054,7 +3082,7 @@ id = "01a24564-2d94-7640-9bf0-7f06626d0307"
 name = "Rajasthani Safed Maas Pulao"
 serves = 2
 prep_minutes = 20
-cook_minutes = 30
+cook_minutes = 55
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["creamy", "savoury", "hearty"]
@@ -3079,7 +3107,8 @@ steps = [
   "Rinse the rice and soak it. Cut the mutton into 3 cm pieces and slice the onion.",
   "Soak the cashews, then blend them with the curd into a smooth paste.",
   "Heat the oil in a heavy pan, add the green cardamom and onion and cook for 6 minutes, until soft but pale, then add the ginger-garlic paste and cook for 1 minute.",
-  "Add the mutton and cook for 5 minutes, then stir in the cashew-curd paste, white pepper and half the water, cover and simmer for 20 minutes, until the mutton is tender, and stir in the garam masala.",
+  "Add the mutton and cook for 5 minutes, then stir in the cashew-curd paste, white pepper and half the water.",
+  "Pressure cook on a medium heat for 7 to 8 whistles and let the pressure drop by itself (or cover and simmer on a low heat for 60 to 75 minutes, stirring now and then and adding a splash of water if it catches), until the mutton is tender enough to break with a spoon, then stir in the garam masala.",
   "Drain and add the rice with the rest of the water, cover and cook for 14 minutes, until tender, then spread it out to cool.",
   "Pick out the green cardamom, then fold in the coriander leaves.",
   "Taste and add more salt if needed.",
@@ -3126,7 +3155,7 @@ id = "01a24564-2d9a-76ab-922c-f98482aece68"
 name = "Kashmiri Rogan Josh Pulao"
 serves = 2
 prep_minutes = 20
-cook_minutes = 30
+cook_minutes = 60
 cuisine = "north-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "smoky", "hearty"]
@@ -3150,7 +3179,8 @@ ingredients = [
 steps = [
   "Rinse the rice and soak it. Cut the lamb into 3 cm pieces and marinate with the curd, half the ginger-garlic paste and the red chilli powder for 15 minutes. Slice the onion.",
   "Heat the oil in a heavy pan, add the fennel seeds and green cardamom and let them sizzle for 30 seconds, then add the onion and cook for 6 minutes, until golden.",
-  "Add the rest of the ginger-garlic paste and the lamb with its marinade, half the water, cover and simmer for 22 minutes, until the lamb is tender and the gravy deep red, then stir in the garam masala.",
+  "Add the rest of the ginger-garlic paste and the lamb with its marinade and half the water.",
+  "Pressure cook on a medium-high heat until the first whistle, then on a low heat for 20 minutes and let the pressure drop by itself (or cover and simmer on a low heat for 90 minutes to 2 hours, stirring now and then and adding hot water if it catches), until the lamb is tender enough to break with a spoon and the gravy is deep red with red oil on top, then stir in the garam masala.",
   "Drain and add the rice with the rest of the water, cover and cook for 14 minutes, until tender, then spread it out to cool.",
   "Pick out the green cardamom, then fold in the coriander leaves.",
   "Taste and add more salt if needed.",
@@ -3197,7 +3227,7 @@ id = "01a24564-2da5-7f2c-ab13-327d0b12a71e"
 name = "Sindhi Aloo Tuk Masala Rice"
 serves = 2
 prep_minutes = 15
-cook_minutes = 20
+cook_minutes = 30
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "crispy", "tangy"]
@@ -3205,10 +3235,10 @@ also_known_as = ["aloo tuk chana rice", "sindhi crispy potato rice"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 400, unit = "ml" },
+  { id = "water", amount = 250, unit = "ml" },
   { id = "chickpeas", amount = 120, unit = "g" },
   { id = "potato", amount = 2, unit = "small" },
-  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "cup" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
@@ -3219,13 +3249,14 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 12 minutes, until tender, then spread it out to cool. Drain and rinse the chickpeas.",
-  "Halve the potatoes, boil them for 8 minutes, then flatten and fry in the oil for 6 minutes, until crisp and golden (the tuk), and lift out.",
+  "Rinse the rice, bring it to the boil in the water, then cover and cook on a low heat for 12 to 14 minutes, until the water is absorbed and the grains are tender and separate, then spread it out to cool. Drain and rinse the chickpeas.",
+  "Halve the potatoes and boil them for 8 minutes, until just tender, then drain and pat dry. Heat the oil in a deep pan over a medium heat and fry them for 4 to 5 minutes, until light golden, then lift out and press each flat with the back of a ladle.",
+  "Fry the flattened potatoes again in the hot oil for 3 to 4 minutes, turning, until crisp and deep golden (the tuk), then drain on paper.",
   "Chop the onion, tomato and coriander leaves.",
-  "In the same pan cook the onion for 3 minutes, then add the ginger-garlic paste, tomato, red chilli powder and garam masala and cook for 3 minutes, and stir in the chickpeas.",
+  "Pour off all but a little of the oil, then cook the onion for 3 minutes, then add the ginger-garlic paste, tomato, red chilli powder and garam masala and cook for 3 minutes, and stir in the chickpeas.",
   "Fold the chickpea masala through the rice, top with the aloo tuk, chaat masala and coriander leaves.",
   "Taste and add more salt if needed.",
-  "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
+  "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
 
 [[recipe]]
@@ -3268,7 +3299,7 @@ id = "01a24564-2daa-72e6-80ab-b7a47d870742"
 name = "Sindhi Teevan Mutton Rice"
 serves = 2
 prep_minutes = 20
-cook_minutes = 30
+cook_minutes = 55
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "smoky", "hearty"]
@@ -3291,7 +3322,8 @@ ingredients = [
 steps = [
   "Rinse the rice and soak it. Cut the mutton into 3 cm pieces, slice the onion and chop the tomato and coriander leaves.",
   "Heat the oil in a heavy pan, add the onion and cook for 6 minutes, until golden, then add the ginger-garlic paste, red chilli powder and coriander powder and cook for 1 minute.",
-  "Add the mutton and tomato and cook for 5 minutes, then add half the water, cover and simmer for 20 minutes, until the mutton is tender, and stir in the garam masala.",
+  "Add the mutton and tomato and cook for 5 minutes, until the oil starts to separate, then add half the water.",
+  "Pressure cook on a medium heat for 7 to 8 whistles and let the pressure drop by itself (or cover and simmer on a low heat for 60 to 75 minutes, stirring now and then and adding a splash of water if it catches), until the mutton is tender enough to break with a spoon, then stir in the garam masala.",
   "Drain and add the rice with the rest of the water, cover and cook for 14 minutes, until tender, then fold in the coriander leaves and spread it out to cool.",
   "Taste and add more salt if needed.",
   "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -3299,18 +3331,18 @@ steps = [
 
 [[recipe]]
 id = "01a24564-2dab-7d88-a471-623e330b25ea"
-name = "Konkani Sol Kadhi Veg Rice"
+name = "Konkani Kokum Coconut Chickpea Rice"
 serves = 2
 prep_minutes = 15
 cook_minutes = 20
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["tangy", "creamy", "light"]
-also_known_as = ["sol kadhi chickpea rice", "konkani kokum coconut rice"]
+also_known_as = ["kokum coconut chickpea rice", "konkani kokum coconut rice"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Kachumber Salad, Cucumber Raita, Coconut Chutney
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 400, unit = "ml" },
+  { id = "water", amount = 350, unit = "ml" },
   { id = "chickpeas", amount = 180, unit = "g" },
   { id = "kokum", amount = 6, unit = "piece" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -3319,16 +3351,15 @@ ingredients = [
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "oil", amount = 2, unit = "tsp" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
-  { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "coconut-milk", amount = 0.25, unit = "cup" },
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 12 minutes, until tender, then spread it out to cool. Drain and rinse the chickpeas.",
-  "Soak the kokum in a little warm water for 10 minutes. Chop the onion, garlic, green chillies and coriander leaves.",
-  "Heat the oil in a pan, add the cumin seeds, garlic and green chillies and cook for 1 minute, then add the onion and turmeric and cook for 3 minutes.",
-  "Add the chickpeas, the kokum with its soaking water and the coconut milk and simmer for 6 minutes, until lightly thickened, then lift out the kokum.",
-  "Fold the sol kadhi vegetables through the rice with the coriander leaves.",
+  "Rinse the rice, bring it to the boil in most of the water, then cover and cook on a low heat for 12 to 14 minutes, until the water is absorbed and the grains are tender and separate, then spread it out to cool. Drain and rinse the chickpeas.",
+  "Soak the kokum in the rest of the water, warmed, for 10 minutes. Chop the onion, garlic, green chillies and coriander leaves.",
+  "Heat the oil in a pan, add the cumin seeds, garlic and green chillies and cook for 1 minute, then add the onion and cook for 3 minutes, until soft.",
+  "Add the chickpeas and the kokum with its soaking water and simmer over a low heat for 4 minutes, then take off the heat, lift out the kokum and stir in the coconut milk without boiling it, until pale pink and creamy.",
+  "Fold the kokum chickpeas through the rice with the coriander leaves.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
@@ -3381,25 +3412,26 @@ moods = ["spicy", "smoky", "hearty"]
 also_known_as = ["kombdi vade", "konkani chicken curry with vade"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Kachumber Salad, Cucumber Raita, Coconut Chutney
 ingredients = [
-  { id = "whole-wheat-flour", amount = 0.75, unit = "cup" },
-  { id = "rice-flour", amount = 0.25, unit = "cup" },
+  { id = "whole-wheat-flour", amount = 0.25, unit = "cup" },
+  { id = "rice-flour", amount = 0.75, unit = "cup" },
   { id = "salt", to_taste = true },
   { id = "water", amount = 200, unit = "ml" },
   { id = "chicken", amount = 300, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "coconut", amount = 0.25, unit = "cup" },
   { id = "coriander-seeds", amount = 1, unit = "tsp" },
+  { id = "fenugreek-seeds", amount = 0.25, unit = "tsp" },
   { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 1.5, unit = "cup" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "garam-masala", amount = 1, unit = "tsp" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
 ]
 steps = [
-  "Knead the whole-wheat flour and rice flour with a little of the salt and the water into a soft dough, then rest it for 10 minutes.",
-  "Cut the boneless chicken thigh into 2 cm pieces and slice the onion. Dry-roast the coconut and coriander seeds for 2 minutes, then grind them with the red chilli powder into a paste.",
-  "Heat half the oil in a pan, add the onion and cook for 5 minutes, then add the ginger-garlic paste and chicken and cook for 8 minutes, until cooked through with no pink inside, and stir in the coconut paste, garam masala and a splash of water.",
-  "Roll the dough into vade discs about 8 cm across and cook each in the rest of the oil for 2 minutes each side, until golden.",
+  "Grind the fenugreek seeds and half the coriander seeds, then knead with the rice flour, whole-wheat flour, a little of the salt and the water, warm, into a stiff dough, then rest it for 10 minutes.",
+  "Cut the boneless chicken thigh into 2 cm pieces and slice the onion. Dry-roast the coconut and the rest of the coriander seeds over a medium heat for 2 minutes, until golden, then grind them with the red chilli powder into a paste.",
+  "Heat a little of the oil in a pan, add the onion and cook for 5 minutes, then add the ginger-garlic paste and chicken and cook for 8 minutes, until cooked through with no pink inside, and stir in the coconut paste, garam masala and a splash of water.",
+  "Heat the rest of the oil in a deep pan to 180°C. Pat balls of the dough into discs about 8 cm across on an oiled sheet and fry them for 1 to 2 minutes, turning, until puffed, crisp and golden, then drain on paper.",
   "Fold the coriander leaves through the kombdi.",
   "Taste the kombdi and add more salt if needed.",
   "Cool the kombdi and vade, then pack them in the tiffin box. Eat at room temperature, or warm in the microwave for 1 to 2 minutes.",
@@ -3410,7 +3442,7 @@ id = "01a24564-2db1-7661-a2f5-191dc78b1481"
 name = "Konkani Mutton Gashi Rice"
 serves = 2
 prep_minutes = 20
-cook_minutes = 30
+cook_minutes = 55
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "hearty", "smoky"]
@@ -3434,7 +3466,7 @@ ingredients = [
 steps = [
   "Rinse the rice and soak it. Cut the mutton into 3 cm pieces and slice the onion. Dry-roast the coconut and coriander seeds for 2 minutes, then grind them with the red chilli powder and tamarind into a paste.",
   "Heat the oil in a heavy pan, add the onion and cook for 6 minutes, then add the ginger-garlic paste and mutton and cook for 5 minutes.",
-  "Stir in the ground paste and half the water, cover and simmer for 22 minutes, until the mutton is tender, and add the garam masala.",
+  "Stir in the ground paste and half the water. Pressure cook on a medium heat for 7 to 8 whistles and let the pressure drop by itself (or cover and simmer on a low heat for 60 to 75 minutes, stirring now and then and adding a splash of water if it catches), until the mutton is tender enough to break with a spoon and the gravy is thick and red, then add the garam masala.",
   "Drain and add the rice with the rest of the water, cover and cook for 14 minutes, until tender, then fold in the coriander leaves and spread it out to cool.",
   "Taste and add more salt if needed.",
   "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -3489,7 +3521,7 @@ also_known_as = ["assamese tomato masoor dal rice", "bilahi dal rice"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 550, unit = "ml" },
+  { id = "water", amount = 850, unit = "ml" },
   { id = "masoor-dal", amount = 0.75, unit = "cup" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "tomato", amount = 2, unit = "medium" },
@@ -3502,8 +3534,8 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in half the water for 12 minutes, until tender, then spread it out to cool.",
-  "Rinse the masoor dal and simmer it in the rest of the water with the turmeric for 16 minutes, until soft, then whisk smooth.",
+  "Rinse the rice and cook it in a little under a third of the water for 12 minutes, until tender, then spread it out to cool.",
+  "Rinse the masoor dal and simmer it in the rest of the water with the turmeric on a medium heat for 16 to 18 minutes, stirring now and then, until soft and collapsing, then whisk smooth.",
   "Chop the tomato, onion, garlic, green chillies and coriander leaves.",
   "Heat the mustard oil in a pan until shimmering, add the panch phoron, garlic and green chillies and cook for 1 minute, then add the onion and tomato and cook for 4 minutes.",
   "Stir the tempered mixture into the dal, simmer for 3 minutes, then fold the bilahi dal through the rice with the coriander leaves.",
@@ -3682,13 +3714,14 @@ ingredients = [
   { id = "ginger", amount = 15, unit = "g" },
   { id = "mustard-oil", amount = 1, unit = "tbsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "baking-soda", amount = 1, unit = "pinch" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
   "Cut the boneless chicken thigh into 2 cm pieces, dice the ash gourd, chop the onion, garlic, green chillies and coriander leaves, and grate the ginger.",
   "Heat the mustard oil in a pan until shimmering, add the onion, garlic, ginger and green chillies and cook for 4 minutes.",
-  "Add the chicken and turmeric and cook for 6 minutes, then add the ash gourd and a splash of water and simmer for 8 minutes, until the chicken is cooked through with no pink inside and the ash gourd soft.",
+  "Add the chicken and turmeric and cook for 6 minutes, then add the ash gourd, the baking soda and a splash of water and simmer on a low heat for 10 to 12 minutes, until the chicken is cooked through with no pink inside and the ash gourd is soft and starting to break down into the sauce.",
   "Fold the chicken khar through the rice with the coriander leaves.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -3699,7 +3732,7 @@ id = "01a24564-2dc5-7af3-af5b-5b6b5452bacc"
 name = "Mangalorean Egg Ghee Roast Rice"
 serves = 2
 prep_minutes = 15
-cook_minutes = 20
+cook_minutes = 25
 cuisine = "south-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "tangy", "smoky"]
@@ -3709,23 +3742,25 @@ ingredients = [
   { id = "rice", amount = 0.75, unit = "cup" },
   { id = "water", amount = 450, unit = "ml" },
   { id = "egg", amount = 4, unit = "piece" },
-  { id = "coconut", amount = 2, unit = "tbsp" },
+  { id = "dried-red-chillies", amount = 6, unit = "piece" },
   { id = "coriander-seeds", amount = 1, unit = "tsp" },
-  { id = "red-chilli-powder", amount = 2, unit = "tsp" },
+  { id = "cumin-seeds", amount = 0.25, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "fenugreek-seeds", amount = 0.25, unit = "tsp" },
+  { id = "garlic", amount = 3, unit = "clove" },
   { id = "tamarind", amount = 1, unit = "tbsp" },
-  { id = "ghee", amount = 1, unit = "tbsp" },
+  { id = "ghee", amount = 3, unit = "tbsp" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "curry-leaves", amount = 1, unit = "sprig" },
-  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
-  "Beat the eggs with a little of the salt, cook them in a pan with a little of the ghee for 4 minutes into a firm omelette with no liquid egg left, then cut it into pieces.",
-  "Dry-roast the coconut and coriander seeds for 2 minutes, then grind them with the red chilli powder and tamarind into a ghee roast paste. Chop the onion and coriander leaves.",
-  "Heat the ghee in a pan with the curry leaves, add the onion and cook for 4 minutes, then add the ginger-garlic paste and the ground paste and cook for 3 minutes, until dark and glossy.",
-  "Add the omelette pieces and turn them in the masala for 2 minutes, then spoon the egg ghee roast over the rice with the coriander leaves.",
+  "Lower the eggs into boiling water and cook on a medium heat for 10 to 12 minutes, until hard-boiled with a firm yolk, then cool in cold water, peel and halve them.",
+  "Dry-roast the dried red chillies, coriander seeds, cumin seeds, black pepper and fenugreek seeds on a low heat for 2 to 3 minutes, until fragrant, then grind them with the garlic, tamarind and a splash of water into a thick, smooth paste. Chop the onion and coriander leaves.",
+  "Heat the ghee in a pan over a medium heat with the curry leaves, add the onion and cook for 4 minutes, until soft, then add the ground paste and fry for 4 to 5 minutes, stirring, until the ghee separates and the masala is deep red and glossy.",
+  "Add the egg halves and turn them gently in the masala for 2 minutes, then spoon the egg ghee roast over the rice with the coriander leaves.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
@@ -3735,7 +3770,7 @@ id = "01a24564-2dc7-7010-a659-a6d6ef589b94"
 name = "Parsi Sali Par Eeda Rice"
 serves = 2
 prep_minutes = 15
-cook_minutes = 20
+cook_minutes = 25
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "crispy", "comforting"]
@@ -3745,7 +3780,7 @@ ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
   { id = "water", amount = 450, unit = "ml" },
   { id = "potato", amount = 2, unit = "small" },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "cup" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
@@ -3758,10 +3793,10 @@ ingredients = [
 ]
 steps = [
   "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
-  "Cut the potatoes into thin matchsticks and fry them in half the oil for 6 minutes, until crisp and golden (the sali), then lift out.",
-  "Chop the onion, tomato and coriander leaves. Heat the rest of the oil, add the onion and cook for 4 minutes, then add the ginger-garlic paste, tomato, turmeric, red chilli powder and garam masala and cook for 3 minutes.",
-  "Beat the eggs with a little of the salt, pour them over the masala and scramble for 3 minutes, until fully set with no liquid egg left.",
-  "Fold the scrambled eggs through the rice, top with the sali and coriander leaves.",
+  "Cut the potatoes into thin matchsticks, rinse and pat dry. Heat the oil in a deep pan over a medium heat and fry them in batches for 4 to 6 minutes, until crisp and golden (the sali), then drain on paper.",
+  "Chop the onion, tomato and coriander leaves. Heat a little of the oil in a wide pan, add the onion and cook for 4 minutes, then add the ginger-garlic paste, tomato, turmeric, red chilli powder and garam masala and cook for 3 minutes.",
+  "Spread the sali over the masala and press into an even bed, make wells, crack the eggs into them with a little of the salt, cover and cook on a low heat for 5 to 6 minutes, until the whites and yolks are fully set.",
+  "Cut into portions and lift them over the rice, then scatter the coriander leaves.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
@@ -3807,7 +3842,7 @@ id = "01a24564-2dca-7145-82d7-88d916337fc1"
 name = "Coorg Pandi Pork Rice"
 serves = 2
 prep_minutes = 15
-cook_minutes = 25
+cook_minutes = 50
 cuisine = "south-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "tangy", "smoky"]
@@ -3832,10 +3867,11 @@ steps = [
   "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
   "Cut the pork into 2 cm pieces and slice the onion.",
   "Heat the oil in a pan, add the onion and cook for 6 minutes, until golden, then add the ginger-garlic paste and cook for 1 minute.",
-  "Add the pork and cook for 6 minutes, until browned with no pink left, then add the red chilli powder, coriander powder, black pepper, apple cider vinegar and a splash of water and simmer for 10 minutes, until dark and tender.",
+  "Add the pork and cook for 6 minutes, until browned with no pink left, then add the red chilli powder, coriander powder, black pepper and a splash of water. Pressure cook on a low heat for 20 minutes and let the pressure drop by itself (or cover and simmer on a low heat for 40 to 45 minutes, stirring now and then and adding a splash of water if it catches), until the pork is tender.",
+  "Stir in the apple cider vinegar and simmer for 2 minutes, until the sauce is dark and clinging.",
   "Stir in the garam masala, then fold the pandi curry through the rice with the coriander leaves.",
   "Taste and add more salt if needed.",
-  "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
+  "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
 
 [[recipe]]
@@ -3985,7 +4021,7 @@ id = "01a24564-2dd2-7851-888d-3df4e894af43"
 name = "Brazilian Egg Farofa Rice"
 serves = 2
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 20
 cuisine = "mexican-latin"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting", "crispy"]
@@ -3999,6 +4035,7 @@ ingredients = [
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "spring-onions", amount = 2, unit = "piece" },
   { id = "cornmeal", amount = 0.5, unit = "cup" },
+  { id = "butter", amount = 1, unit = "tbsp" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "peas", amount = 0.5, unit = "cup" },
   { id = "egg", amount = 4, unit = "piece" },
@@ -4007,8 +4044,8 @@ ingredients = [
 steps = [
   "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
   "Dice the carrot, chop the onion, garlic and spring onions.",
-  "Toast the cornmeal in a dry pan for 4 minutes, stirring, until golden and sandy (the farofa), then tip it out.",
-  "Heat the oil in the pan, add the onion, garlic, carrot and peas and cook for 4 minutes, then beat the eggs with a little of the salt, pour them in and scramble for 3 minutes, until fully set.",
+  "Melt the butter in the pan on a medium-low heat, add the cornmeal and toast for 6 to 8 minutes, stirring all the time, until loose, lightly browned and fragrant (the farofa), then tip it out.",
+  "Heat the oil in the pan, add the onion, garlic, carrot and peas and cook for 4 minutes, then beat the eggs with a little of the salt, pour them in and scramble gently over a low heat for 3 minutes, until set in soft pieces with no liquid egg left.",
   "Fold the egg and vegetables through the rice, then stir in the toasted cornmeal and spring onions.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -4125,7 +4162,7 @@ id = "01a24564-2dd8-7e26-a26a-fb9280bca529"
 name = "Ethiopian Shiro Wat Rice"
 serves = 2
 prep_minutes = 15
-cook_minutes = 20
+cook_minutes = 30
 cuisine = "african-caribbean"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "savoury", "hearty"]
@@ -4133,7 +4170,7 @@ also_known_as = ["shiro wat with rice", "ethiopian chickpea flour stew rice"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
 ingredients = [
   { id = "rice", amount = 0.667, unit = "cup" },
-  { id = "water", amount = 550, unit = "ml" },
+  { id = "water", amount = 750, unit = "ml" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "garlic", amount = 4, unit = "clove" },
@@ -4141,17 +4178,17 @@ ingredients = [
   { id = "ginger", amount = 10, unit = "g" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "berbere", amount = 2, unit = "tsp" },
-  { id = "gram-flour", amount = 1, unit = "cup" },
+  { id = "gram-flour", amount = 0.5, unit = "cup" },
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in half the water for 12 minutes, until tender, then spread it out to cool.",
+  "Rinse the rice and cook it in a third of the water for 12 minutes, until tender, then spread it out to cool.",
   "Finely chop the onion, tomato, garlic and coriander leaves, and grate the ginger.",
   "Heat the oil in a pan, add the onion and cook for 6 minutes, until soft, then add the garlic, ginger, tomato and berbere and cook for 2 minutes.",
-  "Whisk the gram flour into the rest of the water, pour it in and stir for 6 minutes, until thick and smooth (the shiro).",
+  "Whisk the gram flour into the rest of the water, pour it in, bring to the boil, then cover and simmer on a medium-low heat for 12 to 15 minutes, stirring often, until thick but silky and pourable, no longer tasting raw, with small droplets of oil on top (the shiro).",
   "Fold in the coriander leaves and serve the shiro over the rice.",
   "Taste and add more salt if needed.",
-  "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
+  "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
 
 [[recipe]]
@@ -4511,17 +4548,17 @@ id = "01a24564-2dea-744f-a9bc-3ef481467e2e"
 name = "Sri Lankan Cashew Curry Rice"
 serves = 2
 prep_minutes = 15
-cook_minutes = 20
+cook_minutes = 35
+plan_ahead = { wait_minutes = 120, note = "soak the cashews 2 hours ahead" }
 cuisine = "south-asian"
 courses = ["rice-breads", "mains"]
 moods = ["creamy", "savoury", "comforting"]
 also_known_as = ["kaju maluwa rice", "sri lankan cashew nut curry"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
 ingredients = [
-  { id = "rice", amount = 0.333, unit = "cup" },
-  { id = "water", amount = 450, unit = "ml" },
-  { id = "cashews", amount = 60, unit = "g" },
-  { id = "chickpeas", amount = 120, unit = "g" },
+  { id = "rice", amount = 0.75, unit = "cup" },
+  { id = "water", amount = 400, unit = "ml" },
+  { id = "cashews", amount = 150, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
@@ -4530,17 +4567,18 @@ ingredients = [
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
   { id = "peas", amount = 0.5, unit = "cup" },
-  { id = "coconut-milk", amount = 0.25, unit = "cup" },
+  { id = "coconut-milk", amount = 0.75, unit = "cup" },
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 12 minutes, until tender, then spread it out to cool. Soak the cashews in plenty of warm water for 10 minutes, then drain, and drain and rinse the chickpeas.",
+  "Soak the cashews in plenty of hot water for at least 2 hours, then drain.",
+  "Rinse the rice, bring it to the boil in the water, then cover and cook on a low heat for 12 to 14 minutes, until the water is absorbed and the grains are tender and separate, then spread it out to cool.",
   "Chop the onion, garlic and coriander leaves.",
   "Heat the oil in a pan with the curry leaves, add the onion and garlic and cook for 4 minutes, then add the turmeric and red chilli powder and cook for 1 minute.",
-  "Add the cashews, chickpeas, peas, coconut milk and a splash of water and simmer for 8 minutes, until the cashews are soft and the sauce is creamy.",
+  "Add the cashews, peas, coconut milk and a splash of water, cover and simmer on a low heat for 20 to 25 minutes, stirring now and then, until the cashews are plump and soft and the sauce is creamy and yellow.",
   "Fold the cashew curry through the rice with the coriander leaves.",
   "Taste and add more salt if needed.",
-  "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
+  "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
 
 [[recipe]]
@@ -4616,14 +4654,14 @@ steps = [
 
 [[recipe]]
 id = "01a24564-2dee-7758-aea9-2968440de48e"
-name = "Burmese Chickpea Tofu Thoke Salad"
+name = "Burmese-Style Tofu and Chickpea Salad"
 serves = 2
 prep_minutes = 20
 cook_minutes = 10
 cuisine = "southeast-asian"
 courses = ["salads", "mains"]
 moods = ["tangy", "fresh-herby", "crispy"]
-also_known_as = ["burmese tofu thoke", "chickpea tofu salad"]
+also_known_as = ["burmese-style tofu salad", "tofu and chickpea salad"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Kachumber Salad, Cucumber Raita
 ingredients = [
   { id = "chickpeas", amount = 170, unit = "g" },
@@ -4802,7 +4840,7 @@ ingredients = [
   { id = "salt", to_taste = true },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
   { id = "oil", amount = 2, unit = "tsp" },
-  { id = "cheddar", amount = 25, unit = "g" },
+  { id = "parmesan", amount = 25, unit = "g" },
   { id = "lettuce", amount = 60, unit = "g" },
   { id = "curd", amount = 0.25, unit = "cup" },
   { id = "dijon-mustard", amount = 1, unit = "tsp" },
@@ -4813,8 +4851,8 @@ ingredients = [
 steps = [
   "Cut the boneless chicken thigh into strips and season with a little of the salt and black pepper.",
   "Heat the oil in a pan, add the chicken and cook for 10 minutes, until cooked through with no pink inside, then cool.",
-  "Grate the cheddar and shred the lettuce.",
-  "Whisk the curd with the dijon mustard, grated garlic, lemon juice and cheddar to make a creamy dressing.",
+  "Finely grate the parmesan and shred the lettuce.",
+  "Whisk the curd with the dijon mustard, grated garlic, lemon juice and parmesan to make a creamy dressing.",
   "Warm the flour tortillas in a dry pan for 20 seconds each side, then fill them with the chicken and lettuce and roll them up.",
   "Taste and add more salt if needed.",
   "Pack the wraps in the tiffin box with the dressing in a separate pot. Spoon the dressing in just before eating, at room temperature.",
