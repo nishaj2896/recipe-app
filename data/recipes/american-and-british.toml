@@ -10,7 +10,7 @@ id = "01a15175-3c22-7b07-abf6-87ad9705c184"
 name = "Macaroni and Cheese"
 serves = 4
 prep_minutes = 5
-cook_minutes = 20
+cook_minutes = 25
 image = { version = "49a9a64f7918", sizes = [400, 800], alt = "Macaroni and cheese in a dark bowl" }
 cuisine = "american-british"
 courses = ["mains"]
@@ -23,15 +23,17 @@ ingredients = [
   { id = "cheddar", amount = 200, unit = "g" },
   { id = "milk", amount = 500, unit = "ml" },
   { id = "butter", amount = 2, unit = "tbsp" },
+  { id = "all-purpose-flour", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "black-pepper", to_taste = true },
   { id = "water", amount = 3, unit = "l" },
 ]
 steps = [
   "Bring the water to a rolling boil and add a good handful of salt.",
-  "Add the pasta and cook, stirring now and then, until just tender with a slight bite, about 1 minute less than the packet says. Drain.",
+  "Use elbow macaroni. Add the pasta and cook, stirring now and then, until just tender with a slight bite, about 1 minute less than the packet says. Drain.",
   "Grate the cheddar.",
-  "In the same pot, melt the butter over medium heat. Pour in the milk and heat until small bubbles appear at the edge, without letting it boil.",
+  "In the same pot, melt the butter over medium heat, stir in the all-purpose flour and cook for 1 minute, until foaming.",
+  "Whisk in the milk a little at a time and simmer for 3 to 4 minutes, stirring, until smooth and it lightly coats the back of a spoon.",
   "Take the pot off the heat and stir in the cheddar a handful at a time, until it melts into a smooth sauce.",
   "Return the pasta to the pot and stir over low heat for 1 minute, until every piece is coated and the sauce is creamy.",
   "Season with salt and black pepper and serve hot.",
@@ -922,9 +924,9 @@ courses = ["mains", "breakfast"]
 moods = ["savoury", "sweet", "crispy"]
 pairs_with = ["01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a18c22-48d6-73e1-ad5e-9405ad8e716c"]  # Coleslaw, Iced Lemon Tea
 ingredients = [
-  { id = "chicken", amount = 600, unit = "g", nutrients = "chicken-thigh-boneless" },
-  { id = "buttermilk", amount = 1, unit = "cup" },
-  { id = "all-purpose-flour", amount = 2.5, unit = "cup" },
+  { id = "chicken", amount = 900, unit = "g", nutrients = "chicken-thigh-boneless" },
+  { id = "buttermilk", amount = 1.5, unit = "cup" },
+  { id = "all-purpose-flour", amount = 3, unit = "cup" },
   { id = "paprika", amount = 1, unit = "tsp" },
   { id = "garlic-powder", amount = 1, unit = "tsp" },
   { id = "red-chilli-powder", amount = 0.25, unit = "tsp" },
@@ -932,7 +934,7 @@ ingredients = [
   { id = "baking-powder", amount = 2, unit = "tsp" },
   { id = "sugar", amount = 1, unit = "tbsp" },
   { id = "egg", amount = 2, unit = "large" },
-  { id = "milk", amount = 1.5, unit = "cup" },
+  { id = "milk", amount = 1.25, unit = "cup" },
   { id = "butter", amount = 0.33, unit = "cup" },
   { id = "maple-syrup", amount = 0.33, unit = "cup" },
   { id = "hot-sauce", amount = 1, unit = "tbsp" },

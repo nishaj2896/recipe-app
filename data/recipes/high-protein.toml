@@ -3074,7 +3074,7 @@ id = "01a240b6-781b-7301-b781-6bc24e821bd3"
 name = "Kai Look Keuy"
 serves = 4
 prep_minutes = 15
-cook_minutes = 25
+cook_minutes = 30
 cuisine = "thai"
 courses = ["snacks-starters"]
 moods = ["sweet-sour", "crispy", "spicy"]
@@ -3086,10 +3086,10 @@ ingredients = [
   { id = "shallot", amount = 4, unit = "piece" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "dried-red-chillies", amount = 3, unit = "piece" },
-  { id = "tamarind", amount = 1, unit = "tbsp" },
-  { id = "oil", amount = 1, unit = "tbsp" },
-  { id = "palm-sugar", amount = 1, unit = "tbsp" },
-  { id = "soy-sauce", amount = 2, unit = "tbsp" },
+  { id = "tamarind", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 250, unit = "ml" },
+  { id = "palm-sugar", amount = 5, unit = "tbsp" },
+  { id = "fish-sauce", amount = 2, unit = "tbsp" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
 ]
 steps = [
@@ -3098,12 +3098,13 @@ steps = [
   "Thinly slice the shallots and garlic and snip the dried red chillies into pieces.",
   "Warm the water and soak the tamarind in it for 10 minutes, until soft.",
   "Squeeze the tamarind in the water and strain out the juice, discarding the pulp.",
-  "Heat the oil in a wok over medium heat. Fry the eggs for 5 minutes, turning, until blistered and golden all over, then lift out.",
-  "Fry the shallots in the same oil for 3 minutes, until golden and crisp, then lift out.",
+  "Heat the oil in a wok over medium-high heat until shimmering. Fry the eggs a few at a time for 2 to 3 minutes, turning, until blistered and golden all over, then lift out.",
+  "Lower the heat and fry the shallots in the same oil for 4 to 5 minutes, until golden and crisp, then lift out.",
+  "Pour off all but a thin film of the oil into a heatproof bowl.",
   "Add the garlic and dried red chillies and fry for 30 seconds, until fragrant.",
-  "Add the tamarind juice, palm sugar and soy sauce and simmer for 3 minutes, until syrupy.",
+  "Add the tamarind juice, palm sugar and fish sauce and simmer for 3 minutes, until syrupy.",
   "Halve the eggs, spoon over the sauce and top with the crisp shallots and coriander leaves.",
-  "Taste the sauce and add a dash more soy sauce if needed. Serve warm.",
+  "Taste the sauce and add a dash more fish sauce if needed. Serve warm.",
 ]
 
 [[recipe]]
@@ -3209,6 +3210,7 @@ name = "Tangdi Kebab"
 serves = 4
 prep_minutes = 25
 cook_minutes = 30
+plan_ahead = { wait_minutes = 135, note = "marinate the chicken for 2 hours" }
 cuisine = "north-indian"
 courses = ["snacks-starters"]
 moods = ["smoky", "spicy", "tangy"]
@@ -3232,7 +3234,7 @@ steps = [
   "Pull the skin off the chicken legs and cut three deep slashes into each one.",
   "Rub the chicken with half the lemon juice, half the salt and half the ginger-garlic paste, and leave for 15 minutes.",
   "Mix the hung curd with the rest of the ginger-garlic paste, the kashmiri chilli powder, garam masala, cumin powder, crushed dried fenugreek leaves, half the mustard oil and most of the rest of the salt.",
-  "Coat the chicken in the marinade, working it into the slashes, and leave for 45 minutes.",
+  "Coat the chicken in the marinade, working it into the slashes, cover and chill for at least 2 hours, or overnight.",
   "Heat the oven to 230°C.",
   "Lay the chicken on a rack over a lined tray and roast for 15 minutes, until the marinade starts to set.",
   "Baste with the rest of the mustard oil, turn and roast for 12 to 15 minutes more, until charred at the edges and the juices run clear when pierced.",

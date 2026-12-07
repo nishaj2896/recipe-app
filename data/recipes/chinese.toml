@@ -105,7 +105,7 @@ ingredients = [
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "ketchup", amount = 3, unit = "tbsp" },
   { id = "rice-vinegar", amount = 3, unit = "tbsp" },
-  { id = "sugar", amount = 2, unit = "tbsp" },
+  { id = "sugar", amount = 4, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
   { id = "oil", amount = 2, unit = "cup" },
   { id = "salt", to_taste = true },
@@ -144,7 +144,7 @@ ingredients = [
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "ketchup", amount = 3, unit = "tbsp" },
   { id = "rice-vinegar", amount = 3, unit = "tbsp" },
-  { id = "sugar", amount = 2, unit = "tbsp" },
+  { id = "sugar", amount = 5, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
   { id = "shaoxing-wine", amount = 1, unit = "tbsp" },
   { id = "oil", amount = 2, unit = "cup" },
@@ -175,12 +175,13 @@ pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c84-72c3-9cb7-3
 ingredients = [
   { id = "beef", amount = 400, unit = "g" },
   { id = "broccoli", amount = 1, unit = "medium" },
+  { id = "chicken-stock", amount = 0.75, unit = "cup" },
   { id = "oyster-sauce", amount = 3, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
   { id = "dark-soy-sauce", amount = 1, unit = "tsp" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "ginger", amount = 1, unit = "piece" },
-  { id = "cornflour", amount = 1.5, unit = "tbsp" },
+  { id = "cornflour", amount = 2.5, unit = "tbsp" },
   { id = "sugar", amount = 1, unit = "tsp" },
   { id = "toasted-sesame-oil", amount = 1, unit = "tsp" },
   { id = "baking-soda", amount = 0.25, unit = "tsp" },
@@ -191,10 +192,10 @@ ingredients = [
 steps = [
   "Use flank or sirloin steak. Slice it thinly against the grain and toss with the baking soda, half the cornflour, half the soy sauce and a splash of the water. Leave for 15 minutes.",
   "Cut the broccoli into small florets. Finely chop the garlic and ginger.",
-  "Whisk the oyster sauce, dark soy sauce, the rest of the soy sauce and cornflour, the sugar and a little of the water into a sauce.",
+  "Whisk the chicken stock, oyster sauce, dark soy sauce, the rest of the soy sauce and cornflour and the sugar into a smooth sauce.",
   "Bring the rest of the water to a boil with salt and blanch the broccoli for 1 minute, until bright green. Drain.",
   "Heat the oil in a wok over high heat until smoking. Sear the beef in a single layer for 1 minute per side, until browned. Lift it out.",
-  "Stir-fry the garlic and ginger for 20 seconds, then add the broccoli, beef and sauce and toss for 1 minute, until glossy.",
+  "Stir-fry the garlic and ginger for 20 seconds. Stir the sauce, pour it in and bubble for 30 seconds to 1 minute, until it thickens and turns glossy. Add the broccoli and beef and toss for 1 minute, until coated.",
   "Drizzle the toasted sesame oil over, taste for salt and serve hot.",
 ]
 
@@ -296,7 +297,7 @@ ingredients = [
   { id = "white-pepper", amount = 0.25, unit = "tsp" },
   { id = "oil", amount = 3, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 3, unit = "cup" },
+  { id = "water", amount = 2, unit = "cup" },
 ]
 steps = [
   "Rinse the rice in several changes of water. Simmer it in the water in a covered pan over low heat for 15 minutes, until tender, then spread it on a tray and chill it uncovered in the fridge for at least 30 minutes, covering it once cold if you keep it longer. Leftover cooked rice works too.",
@@ -389,7 +390,7 @@ image = { version = "d5f6e43f2350", sizes = [400, 800], alt = "Steamed pork dump
 cuisine = "chinese"
 courses = ["snacks-starters"]
 moods = ["savoury"]
-also_known_as = ["siu mai", "shumai"]
+also_known_as = ["zheng jiao", "steamed jiaozi"]
 pairs_with = ["01a18c0c-0c86-76cd-838f-e85d444f482c", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Wonton Soup, Garlic Bok Choy
 ingredients = [
   { id = "wonton-wrappers", amount = 30, unit = "piece" },

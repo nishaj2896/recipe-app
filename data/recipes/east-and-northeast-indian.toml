@@ -1027,7 +1027,7 @@ id = "01a18b6e-6492-7b61-aed4-3332d9ef6f29"
 name = "Pakhala Bhata"
 serves = 4
 prep_minutes = 10
-cook_minutes = 0
+cook_minutes = 20
 plan_ahead = { wait_minutes = 480, note = "ferment the rice overnight" }
 image = { version = "56592b44cf23", sizes = [400, 800], alt = "Pakhala bhata, fermented rice in water with a tempering and mint" }
 cuisine = "east-indian"
@@ -1051,7 +1051,7 @@ ingredients = [
   { id = "water", amount = 6, unit = "cup" },
 ]
 steps = [
-  "Cook the rice in half the water until soft, then cool it completely.",
+  "Cook the rice in half the water over medium heat for 12 to 15 minutes, until very soft, then cool it completely.",
   "Add the rest of the water to the cold rice and leave it covered at room temperature overnight, until it smells lightly sour.",
   "Whisk in the curd and salt.",
   "Heat the oil in a small pan. Add the mustard seeds and cumin seeds and let them pop, then the dried red chillies and curry leaves.",
@@ -1138,7 +1138,7 @@ ingredients = [
   { id = "potato", amount = 1, unit = "medium" },
   { id = "raw-banana", amount = 1, unit = "small" },
   { id = "pumpkin", amount = 150, unit = "g" },
-  { id = "papaya", amount = 1, unit = "small" },
+  { id = "raw-papaya", amount = 1, unit = "small" },
   { id = "small-brinjal", amount = 2, unit = "piece" },
   { id = "milk", amount = 0.5, unit = "cup" },
   { id = "green-chillies", amount = 2, unit = "piece" },
@@ -1150,7 +1150,7 @@ ingredients = [
   { id = "water", amount = 1, unit = "cup" },
 ]
 steps = [
-  "Use unripe papaya. Peel and cube the potato, raw banana, pumpkin and papaya. Cube the small brinjals.",
+  "Peel and cube the potato, raw banana, pumpkin and raw papaya. Cube the small brinjals.",
   "Boil the vegetables in the water with the turmeric and salt for 10 to 12 minutes, until just tender.",
   "Heat the ghee in a pan over medium heat. Add the panch phoron, crushed garlic and slit green chillies and stir for 30 seconds.",
   "Add the vegetables with their cooking liquid and the milk. Simmer for 4 minutes, until lightly creamy.",

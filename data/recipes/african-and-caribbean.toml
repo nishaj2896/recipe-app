@@ -18,12 +18,12 @@ moods = ["spicy", "savoury", "hearty"]
 also_known_as = ["jollof", "jolof rice"]
 pairs_with = ["01a18c4a-5fb3-7bd1-9db2-f8d7f9200fcb", "01a18c4a-5f9e-7bee-8ce8-4ef55d36a07c", "01a18c4a-5fa3-749b-91ba-ee309bcc42dc"]  # Fried Plantains, Suya, Chakalaka
 ingredients = [
-  { id = "parboiled-rice", amount = 2, unit = "cup" },
+  { id = "parboiled-rice", amount = 3, unit = "cup" },
   { id = "tomato", amount = 4, unit = "medium" },
   { id = "bell-pepper", amount = 2, unit = "medium" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "birds-eye-chillies", amount = 1, unit = "piece" },
-  { id = "tomato-paste", amount = 3, unit = "tbsp" },
+  { id = "tomato-paste", amount = 4, unit = "tbsp" },
   { id = "chicken-stock", amount = 3, unit = "cup" },
   { id = "curry-powder", amount = 1, unit = "tsp" },
   { id = "dried-thyme", amount = 1, unit = "tsp" },
@@ -33,13 +33,15 @@ ingredients = [
   { id = "oil", amount = 0.33, unit = "cup" },
   { id = "butter", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
+  { id = "water", to_taste = true },
 ]
 steps = [
   "Blend the tomatoes, red bell peppers, one of the onions, the bird's eye chillies, garlic and ginger until smooth.",
   "Slice the other onion. Rinse the parboiled rice until the rinsing runs clear and drain.",
   "Heat the oil in a heavy pot over medium heat. Fry the sliced onion for 5 minutes, then stir in the tomato paste and fry for 3 minutes, until it darkens.",
   "Add the blended mixture, curry powder, dried thyme, bay leaves and salt. Simmer for 15 to 20 minutes, stirring often, until reduced by half and the oil rises to the top.",
-  "Stir in the parboiled rice and chicken stock. Bring to a boil, then cover tightly and cook on the lowest heat for 25 to 30 minutes, until the parboiled rice is tender. Don't stir; let a little crust form on the base.",
+  "Stir in the parboiled rice and chicken stock. Bring to a boil over high heat, then cover tightly and cook on the lowest heat for 25 to 30 minutes, until the liquid is absorbed and the grains are tender, separate and evenly red. Don't stir; let a little crust form on the base.",
+  "If the grains are still firm when the pot looks dry, sprinkle over a splash of hot water, cover again and cook on the lowest heat for 5 to 10 minutes more, until tender.",
   "Stir in the butter and fluff the parboiled rice.",
   "Taste and adjust the salt. Pick out the bay leaves and serve hot.",
 ]
@@ -534,7 +536,7 @@ ingredients = [
   { id = "water", amount = 1.5, unit = "cup" },
 ]
 steps = [
-  "For the bara, stir the dry yeast and sugar into a third of the water, warm, and leave for 5 minutes. Mix the all-purpose flour with half the turmeric, half the cumin powder and salt, add the yeast and knead into a soft, sticky dough. Cover and leave for 1 hour.",
+  "For the bara, stir the dry yeast and sugar into half the water, warm, and leave for 5 minutes, until frothy. Mix the all-purpose flour with half the turmeric, half the cumin powder and salt, add the yeast and knead into a soft, slightly sticky dough, adding a splash more water if it feels stiff. Cover and leave for 1 hour, until puffy.",
   "For the channa, chop the onion and garlic. Heat a spoonful of the oil in a pot over medium heat and fry them for 5 minutes. Add the curry powder and the rest of the turmeric and cumin powder for 1 minute.",
   "Add the drained chickpeas, the rest of the water and salt. Simmer for 20 minutes, mashing some chickpeas, until soft and saucy.",
   "With oiled hands, pinch off balls of dough about 4 cm across and press each into a thin round about 10 cm across.",
