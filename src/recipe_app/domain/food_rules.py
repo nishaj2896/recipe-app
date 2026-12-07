@@ -81,6 +81,7 @@ NOT_HALAL_IDS: frozenset[str] = frozenset(
         "gelatin",
         "ham",
         "lard",
+        "meat-filled-pasta",  # classic tortellini filling: pork, prosciutto, mortadella
         "mirin",
         "pepperoni",
         "pork",

@@ -319,6 +319,7 @@ export const NOT_HALAL_IDS: ReadonlySet<string> = new Set([
   "gelatin",
   "ham",
   "lard",
+  "meat-filled-pasta",
   "mirin",
   "pepperoni",
   "ponzu",
@@ -340,7 +341,7 @@ export const NOT_HALAL_IDS: ReadonlySet<string> = new Set([
 
 /**
  * What Halal keeps but must be bought halal: the catalog's non-veg meat and
- * poultry, animal fats and meat-filled pasta, plus chicken stock, less
+ * poultry and animal fats, plus chicken stock, less
  * NOT_HALAL_IDS. Fish-derived items (fish sauce, oyster sauce) need no
  * halal source and rennet cheeses have their own note. The recipe page names
  * them in its Halal note (ADR-0012 rule 16).
@@ -357,7 +358,6 @@ export const HALAL_MEAT_IDS: ReadonlySet<string> = new Set([
   "duck-fat",
   "lamb",
   "lamb-mince",
-  "meat-filled-pasta",
   "mutton",
   "mutton-liver",
   "turkey",

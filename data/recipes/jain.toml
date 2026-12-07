@@ -3839,43 +3839,6 @@ steps = [
 ]
 
 [[recipe]]
-id = "01a24127-c9bb-7ab3-898f-d32abfeab432"
-name = "Jain Sabudana Khichdi"
-serves = 4
-prep_minutes = 15
-cook_minutes = 25
-plan_ahead = { wait_minutes = 300, note = "soak the sago" }
-cuisine = "west-indian"
-courses = ["breakfast"]
-moods = ["comforting", "savoury"]
-also_known_as = ["jain sabudana khichadi", "jain sago khichdi"]
-pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c2a-7329-8454-367648dbe421"]  # Cucumber Raita, Nimbu Pani
-ingredients = [
-  { id = "sago", amount = 1, unit = "cup" },
-  { id = "water", amount = 200, unit = "ml" },
-  { id = "peanuts", amount = 0.5, unit = "cup" },
-  { id = "raw-banana", amount = 1, unit = "medium" },
-  { id = "rock-salt", amount = 1, unit = "tsp" },
-  { id = "sugar", amount = 1, unit = "tsp" },
-  { id = "ghee", amount = 2, unit = "tbsp" },
-  { id = "cumin-seeds", amount = 1, unit = "tsp" },
-  { id = "green-chillies", amount = 3, unit = "piece" },
-  { id = "curry-leaves", amount = 10, unit = "leaf" },
-  { id = "lemon", amount = 1, unit = "medium" },
-  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
-]
-steps = [
-  "Rinse the sago until the water runs clear, then soak it in the water for 5 hours, until a pearl crushes easily.",
-  "Dry-roast the peanuts for 4 to 5 minutes, until golden, then rub off the skins and crush them coarsely.",
-  "Boil the raw banana in its skin in plenty of water for 15 minutes, until tender, then peel and cube it.",
-  "Toss the drained sago with the crushed peanuts, rock salt and sugar.",
-  "Heat the ghee in a wide pan over medium heat, add the cumin seeds and let them sizzle for 20 seconds, then add the slit green chillies and curry leaves.",
-  "Add the raw banana and toss for 2 minutes, until golden at the edges.",
-  "Add the sago mixture and cook over low heat for 5 to 7 minutes, stirring gently, until the pearls turn translucent.",
-  "Squeeze over the lemon juice and scatter with chopped coriander leaves. Taste and add more rock salt or lemon juice if needed, and serve hot.",
-]
-
-[[recipe]]
 id = "01a24127-c9bc-76bc-afbe-25fc86df3781"
 name = "Seyal Phulka"
 serves = 4
@@ -4052,42 +4015,6 @@ steps = [
   "Knead the dough smooth with oiled hands and squeeze handfuls into ovals, leaving finger marks.",
   "Steam for 10 to 12 minutes, until shiny and no longer sticky.",
   "Taste one and sprinkle a little more salt over the rest if needed. Serve warm.",
-]
-
-[[recipe]]
-id = "01a24127-c9c1-7838-9385-5907bd80274d"
-name = "Jain Sabudana Vada"
-serves = 4
-prep_minutes = 30
-cook_minutes = 25
-plan_ahead = { wait_minutes = 300, note = "soak the sago" }
-cuisine = "west-indian"
-courses = ["snacks-starters"]
-moods = ["crispy", "savoury"]
-weather = ["rainy-day-cosy"]
-also_known_as = ["jain sago vada", "jain sabudana vade"]
-pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c2a-7329-8454-367648dbe421"]  # Cucumber Raita, Nimbu Pani
-ingredients = [
-  { id = "sago", amount = 1, unit = "cup" },
-  { id = "water", amount = 200, unit = "ml" },
-  { id = "raw-banana", amount = 2, unit = "medium" },
-  { id = "peanuts", amount = 0.5, unit = "cup" },
-  { id = "green-chillies", amount = 3, unit = "piece" },
-  { id = "cumin-seeds", amount = 1, unit = "tsp" },
-  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
-  { id = "lemon", amount = 1, unit = "medium" },
-  { id = "sugar", amount = 1, unit = "tsp" },
-  { id = "salt", to_taste = true },
-  { id = "oil", amount = 500, unit = "ml" },
-]
-steps = [
-  "Rinse the sago until the water runs clear and soak it in the water for 5 hours, until a pearl crushes easily.",
-  "Boil the raw bananas in their skins in plenty of water for 15 minutes, until tender, then peel and mash them.",
-  "Dry-roast the peanuts for 4 to 5 minutes, until golden, then rub off the skins and crush them coarsely.",
-  "Mix the drained sago with the raw banana, peanuts, chopped green chillies, cumin seeds, chopped coriander leaves, lemon juice, sugar and salt, and knead well.",
-  "Shape the mixture into flat patties about 6 cm across with damp hands.",
-  "Heat the oil in a deep pan to 175°C and fry the vadas in batches for 4 to 5 minutes, turning, until crisp and golden.",
-  "Drain on paper. Taste one and sprinkle a little more salt over the rest if needed, and serve hot.",
 ]
 
 [[recipe]]
