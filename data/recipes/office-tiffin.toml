@@ -3204,7 +3204,7 @@ id = "01a24564-2d9d-7323-a7e1-01044bac3b66"
 name = "Kashmiri Kokur Yakhni Rice"
 serves = 2
 prep_minutes = 15
-cook_minutes = 30
+cook_minutes = 25
 cuisine = "north-indian"
 courses = ["rice-breads", "mains"]
 moods = ["creamy", "savoury", "comforting"]
@@ -3217,6 +3217,7 @@ ingredients = [
   { id = "dried-mint", amount = 1, unit = "tbsp" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "fennel-seeds", amount = 1.5, unit = "tsp" },
+  { id = "dry-ginger-powder", amount = 0.5, unit = "tsp" },
   { id = "asafoetida", amount = 0.25, unit = "tsp" },
   { id = "bay-leaves", amount = 1, unit = "leaf" },
   { id = "cloves", amount = 2, unit = "piece" },
@@ -3225,9 +3226,9 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
+  "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool. Make the yakhni while the rice cooks.",
   "Cut the boneless chicken thigh into 2 cm pieces, grind the fennel seeds to a fine powder, whisk the curd until smooth and crush the dried mint.",
-  "Heat the oil in a pan over a medium heat, add the bay leaves, cloves, green cardamom and asafoetida for a few seconds, then add the chicken, ground fennel seeds and a little of the salt and cook for 5 to 6 minutes, until sealed.",
+  "Heat the oil in a pan over a medium heat, add the bay leaves, cloves, green cardamom and asafoetida for a few seconds, then add the chicken, ground fennel seeds, dry ginger powder and a little of the salt and cook for 5 to 6 minutes, until sealed.",
   "Turn the heat to low, stir in the whisked curd and keep stirring until it comes to a simmer so it does not split, then simmer for 10 to 12 minutes, until the chicken is cooked through with no pink inside and the gravy is creamy and pale.",
   "Pick out the bay leaves, cloves and green cardamom, then fold the kokur yakhni through the rice and scatter with the crushed dried mint.",
   "Taste and add more salt if needed.",

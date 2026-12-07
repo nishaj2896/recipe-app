@@ -5124,18 +5124,18 @@ ingredients = [
   { id = "smoked-paprika", amount = 0.5, unit = "tsp" },
   { id = "rice", amount = 0.5, unit = "cup" },
   { id = "salt", to_taste = true },
-  { id = "water", to_taste = true },
+  { id = "water", amount = 250, unit = "ml" },
   { id = "parsley", to_taste = true },
 ]
 steps = [
   "Drain and rinse the kidney beans. Finely chop the onion, crush the garlic and chop the tomato.",
   "Heat the olive oil in a pan and cook the onion and garlic for 4 minutes, until soft.",
   "Add the tomato, bay leaves and smoked paprika and cook for 2 minutes, until pulpy.",
-  "Rinse the rice and add it with the kidney beans, salt and enough of the water to cover generously, about three times the volume of the rice.",
-  "Bring to a boil, then simmer uncovered on low heat for 15 to 18 minutes, stirring now and then and adding a splash of hot water if it gets dry, until the rice is tender and the beans and rice sit in a thick, creamy red sauce.",
+  "Rinse the rice and add it with the kidney beans, salt and the water.",
+  "Bring to a boil, then cover and cook on low heat for 15 to 18 minutes, until the rice is tender and has absorbed the water, with the beans and rice moist and red but not saucy.",
   "Pick out the bay leaves.",
   "Taste and add a little salt if needed, then stir in the chopped parsley.",
-  "Let it cool, stirring in a splash of hot water if it has set too firm, then pack it in a leak-proof tiffin box.",
+  "Let it cool, then pack it in the tiffin box.",
 ]
 
 [[recipe]]
