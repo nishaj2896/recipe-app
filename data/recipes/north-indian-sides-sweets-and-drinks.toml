@@ -105,6 +105,7 @@ ingredients = [
   { id = "sugar", amount = 4, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "water", amount = 1, unit = "l" },
+  { id = "ice", to_taste = true },
 ]
 steps = [
   "Roll the lemons on the counter, pressing firmly, so they give more juice. Squeeze them into a jug.",
@@ -126,6 +127,7 @@ weather = ["cool-down"]
 also_known_as = ["kachumber"]
 pairs_with = ["01a188e4-2ccc-7d84-a054-9790a3a27f41", "01a15175-3c1a-7713-b024-befd853a33b0", "01a18bba-7837-7a19-8c57-dc1766a2eb87", "01a15175-3c07-7f8f-85c3-388e5af7e04a"]  # Rajma Chawal, Chicken Curry, Dhansak, Dal Tadka
 ingredients = [
+  { id = "cucumber", amount = 250, unit = "g" },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "green-chillies", amount = 1, unit = "piece" },
@@ -134,7 +136,7 @@ ingredients = [
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
 ]
 steps = [
-  "Finely dice the tomatoes and onion. Finely chop the green chilli and coriander leaves.",
+  "Peel and finely dice the cucumber, and finely dice the tomatoes and onion. Finely chop the green chilli and coriander leaves.",
   "Put everything in a bowl.",
   "Just before serving, add the salt and the lemon juice and toss.",
   "Serve straight away, before the salt draws out too much juice.",
@@ -252,6 +254,7 @@ ingredients = [
   { id = "mint", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "water", amount = 2, unit = "cup" },
+  { id = "ice", to_taste = true },
 ]
 steps = [
   "Slice the onions into thin rings and separate them.",
@@ -613,18 +616,19 @@ cuisine = "north-indian"
 courses = ["drinks"]
 moods = ["creamy", "tangy"]
 weather = ["cool-down", "sticky-sluggish"]
-also_known_as = ["salted lassi", "namkeen lassi"]
+also_known_as = ["meethi lassi", "punjabi lassi"]
 ingredients = [
   { id = "curd", amount = 2, unit = "cup" },
   { id = "sugar", amount = 3, unit = "tbsp" },
   { id = "green-cardamom", amount = 2, unit = "piece" },
   { id = "water", amount = 0.5, unit = "cup" },
+  { id = "ice", to_taste = true },
 ]
 steps = [
   "Crush the green cardamom and grind the seeds.",
   "Put the chilled curd, sugar, cardamom and cold water in a blender.",
   "Blend for 1 minute, until smooth and frothy.",
-  "Pour into tall glasses over ice and serve straight away.",
+  "Half-fill tall glasses with the ice, pour over the lassi and serve straight away, very cold.",
 ]
 
 [[recipe]]
@@ -675,6 +679,7 @@ ingredients = [
   { id = "sugar", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "water", amount = 1, unit = "l" },
+  { id = "ice", to_taste = true },
 ]
 steps = [
   "Soak the tamarind in a little of the water for 10 minutes, then squeeze it and strain the pulp.",

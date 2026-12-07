@@ -112,7 +112,7 @@ id = "01a18c12-0583-7039-8ac5-f83074f83c43"
 name = "Katsu Curry"
 serves = 4
 prep_minutes = 25
-cook_minutes = 45
+cook_minutes = 50
 image = { version = "c547fffd1ace", sizes = [400, 800], alt = "Sliced chicken katsu with a curry sauce of carrot and potato" }
 cuisine = "japanese"
 courses = ["mains"]
@@ -137,8 +137,11 @@ ingredients = [
   { id = "honey", amount = 1, unit = "tbsp" },
   { id = "ketchup", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
+  { id = "sushi-rice", amount = 1.5, unit = "cup" },
+  { id = "water", amount = 1.75, unit = "cup" },
 ]
 steps = [
+  "Rinse the sushi rice until the rinsing runs clear, then bring it to a boil in the water, cover and simmer on low heat for 15 minutes. Rest it covered off the heat for 10 minutes, until tender and sticky.",
   "Dice the onion. Peel the carrot and potato and cut them into chunks about 2 cm across. Grate the garlic and ginger.",
   "Melt the butter in a pan over medium heat. Fry the onion for 8 to 10 minutes, until soft and golden.",
   "Add the garlic and ginger for 1 minute. Stir in a quarter of the all-purpose flour and the curry powder and cook for 2 minutes, stirring, until it smells toasty.",
@@ -147,7 +150,7 @@ steps = [
   "Meanwhile, use boneless chicken breasts and slice each in half horizontally into cutlets about 1.5 cm thick. Season with salt.",
   "Coat the cutlets in the rest of the all-purpose flour, then the beaten eggs, then the panko, pressing it on firmly.",
   "Heat the oil in a deep pan to 170°C. Fry the cutlets in batches for 5 to 6 minutes, turning once, until deep golden and cooked through. Drain on a rack and slice.",
-  "Taste the curry sauce and adjust. Spoon it beside the sliced katsu and serve hot.",
+  "Taste the curry sauce and adjust. Spoon the sushi rice onto one side of each plate, lay the sliced katsu against it and pour the curry sauce alongside. Serve hot.",
 ]
 
 [[recipe]]
@@ -545,6 +548,7 @@ ingredients = [
   { id = "radish", amount = 100, unit = "g" },
   { id = "salt", to_taste = true },
   { id = "water", amount = 1.5, unit = "cup" },
+  { id = "ice", to_taste = true },
 ]
 steps = [
   "Simmer the soy sauce, mirin and a third of the water for 1 minute for a dipping sauce. Grate the radish and squeeze out the liquid.",

@@ -77,8 +77,17 @@ KIDS_TIFFIN_CHILLIES = frozenset(
         "chilli-flakes",
         "chilli-garlic-sauce",
         "chilli-oil",
+        "doubanjiang",
         "dried-red-chillies",
+        "gochugaru",
+        "gochujang",
         "green-chillies",
+        "harissa",
+        "hot-sauce",
+        "jalapeno",
+        "pickled-jalapenos",
+        "schezwan-sauce",
+        "sriracha",
     }
 )
 KIDS_TIFFIN_CHILLI_POWDERS = frozenset({"kashmiri-chilli-powder", "red-chilli-powder"})
@@ -222,6 +231,7 @@ READY_MADE_WITHOUT_ALLIUMS: frozenset[str] = frozenset(
         "ponzu",  # citrus juice, soy and bonito
         "sake",
         "shaoxing-wine",
+        "vegetarian-oyster-sauce",  # mushroom extract, soy and sugar
     }
 )
 READY_MADE = {"sauces-and-condiments", "spices-and-seasonings", "oils-and-fats"}
@@ -393,6 +403,7 @@ HALAL_READY_MADE: frozenset[str] = frozenset(
         "tartar-sauce",
         "thai-curry-paste",
         "vegetable-stock",
+        "vegetarian-oyster-sauce",
         "worcestershire-sauce",  # anchovy, malt vinegar
         "yellow-mustard",
     }

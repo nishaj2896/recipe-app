@@ -878,14 +878,14 @@ name = "Ceviche"
 serves = 4
 prep_minutes = 25
 cook_minutes = 0
-image = { version = "eaecfef2c650", sizes = [400, 800], alt = "Ceviche of cod with red onion, tomato, jalapeno, avocado and coriander" }
+image = { version = "eaecfef2c650", sizes = [400, 800], alt = "Ceviche of white fish with red onion, tomato, jalapeno, avocado and coriander" }
 cuisine = "mexican-latin"
 courses = ["snacks-starters"]
 moods = ["tangy", "fresh-herby", "light"]
 weather = ["cool-down", "sticky-sluggish"]
 pairs_with = ["01a18c16-b1e0-7d3b-b9f3-01fe6b89235a", "01a18c16-b1ec-76ee-b4de-eb918ca0f587"]  # Elote, Empanadas
 ingredients = [
-  { id = "cod", amount = 500, unit = "g" },
+  { id = "sea-bass", amount = 500, unit = "g" },
   { id = "lime", amount = 6, unit = "medium" },
   { id = "onion", amount = 0.5, unit = "medium" },
   { id = "jalapeno", amount = 1, unit = "piece" },
@@ -895,9 +895,9 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Use very fresh, skinless cod. Cut it into cubes about 1.5 cm across and keep it cold.",
+  "Lime juice does not kill parasites, so use only sashimi-grade skinless sea bass, or skinless sea bass that has been frozen first at -20°C for at least 7 days, then thawed in the fridge. Cut it into cubes about 1.5 cm across and keep it cold.",
   "Slice the onion paper-thin, rinse under the cold tap and drain. Finely chop the jalapeno.",
-  "Toss the cod with salt, then pour over enough lime juice to cover. Add the onion and jalapeno.",
+  "Toss the sea bass with salt, then pour over enough lime juice to cover. Add the onion and jalapeno.",
   "Chill for 15 to 20 minutes, until the outside of the fish turns opaque but the centre is still slightly translucent.",
   "Dice the tomato and avocado and chop the coriander leaves. Fold them in gently.",
   "Taste and adjust the salt and lime. Serve straight away, very cold.",

@@ -756,6 +756,14 @@ category = "vegetables"
 search_terms = ["luffa", "turai", "tori"]
 
 [[ingredient]]
+id = "ripe-plantain"
+name = "Ripe plantain"
+class = "A"
+diet = "vegan"
+category = "vegetables"
+search_terms = ["sweet plantain", "yellow plantain", "maduros", "dodo"]
+
+[[ingredient]]
 id = "roasted-red-peppers"
 name = "Roasted red peppers"
 class = "B"
@@ -1336,6 +1344,15 @@ category = "fish-and-seafood"
 allergens = ["molluscs"]
 
 [[ingredient]]
+id = "sea-bass"
+name = "Sea bass"
+class = "A"
+diet = "non_veg"
+category = "fish-and-seafood"
+search_terms = ["seabass", "branzino", "european sea bass"]
+allergens = ["fish"]
+
+[[ingredient]]
 id = "smoked-salmon"
 name = "Smoked salmon"
 class = "A"
@@ -1403,6 +1420,15 @@ class = "A"
 diet = "vegan"
 category = "tofu-and-plant-proteins"
 allergens = ["soy"]
+
+[[ingredient]]
+id = "soya-chaap"
+name = "Soya chaap"
+class = "A"
+diet = "vegan"
+category = "tofu-and-plant-proteins"
+search_terms = ["soy chaap", "chaap sticks", "soya chaap sticks"]
+allergens = ["gluten", "soy"]
 
 [[ingredient]]
 id = "soya-chunks"
@@ -2454,6 +2480,14 @@ search_terms = ["sago pearls", "tapioca pearls", "boba", "sabudana"]
 jain = false
 
 [[ingredient]]
+id = "seeraga-samba-rice"
+name = "Seeraga samba rice"
+class = "A"
+diet = "vegan"
+category = "rice-and-grains"
+search_terms = ["jeeraga samba rice", "jeera samba rice"]
+
+[[ingredient]]
 id = "sorghum"
 name = "Sorghum"
 class = "A"
@@ -2531,6 +2565,15 @@ name = "Couscous"
 class = "A"
 diet = "vegan"
 category = "pasta-and-noodles"
+allergens = ["gluten"]
+
+[[ingredient]]
+id = "dumpling-wrappers"
+name = "Dumpling wrappers"
+class = "A"
+diet = "vegan"
+category = "pasta-and-noodles"
+search_terms = ["round dumpling wrappers", "jiaozi wrappers", "gyoza wrappers", "potsticker wrappers", "dumpling skins"]
 allergens = ["gluten"]
 
 [[ingredient]]
@@ -3506,6 +3549,14 @@ category = "fresh-herbs"
 image = { version = "8efc5bdd7697", sizes = [400, 800], alt = "Thyme" }
 search_terms = ["fresh thyme"]
 
+[[ingredient]]
+id = "turmeric-leaves"
+name = "Turmeric leaves"
+class = "B"
+diet = "vegan"
+category = "fresh-herbs"
+search_terms = ["haldi leaves", "haladi patra", "manjal ilai"]
+
 # Nuts, seeds & dried fruit
 
 [[ingredient]]
@@ -3921,6 +3972,15 @@ category = "nuts-seeds-and-dried-fruit"
 # Spices & seasonings
 
 [[ingredient]]
+id = "achiote-paste"
+name = "Achiote paste"
+class = "B"
+diet = "vegan"
+category = "spices-and-seasonings"
+search_terms = ["recado rojo", "annatto paste", "achiote"]
+jain = false
+
+[[ingredient]]
 id = "allspice"
 name = "Allspice"
 class = "B"
@@ -4200,6 +4260,14 @@ name = "Dried lemongrass"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+
+[[ingredient]]
+id = "dried-limes"
+name = "Dried limes"
+class = "B"
+diet = "vegan"
+category = "spices-and-seasonings"
+search_terms = ["loomi", "limoo amani", "black lime", "omani lime"]
 
 [[ingredient]]
 id = "dried-makrut-lime-leaves"
@@ -4485,6 +4553,14 @@ category = "spices-and-seasonings"
 search_terms = ["dried kokum"]
 
 [[ingredient]]
+id = "kolakhar"
+name = "Kolakhar"
+class = "B"
+diet = "vegan"
+category = "spices-and-seasonings"
+search_terms = ["kola khar", "banana ash water", "khar water"]
+
+[[ingredient]]
 id = "lemon-pepper"
 name = "Lemon pepper"
 class = "B"
@@ -4715,6 +4791,14 @@ class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
 image = { version = "2074ebdb83e8", sizes = [400, 800], alt = "Smoked paprika" }
+
+[[ingredient]]
+id = "sorghum-leaves"
+name = "Dried sorghum leaves"
+class = "B"
+diet = "vegan"
+category = "spices-and-seasonings"
+search_terms = ["sorghum leaves", "waakye leaves", "millet leaves"]
 
 [[ingredient]]
 id = "star-anise"
@@ -5482,6 +5566,16 @@ allergens = ["celery"]
 jain = false
 
 [[ingredient]]
+id = "vegetarian-oyster-sauce"
+name = "Vegetarian oyster sauce"
+class = "B"
+diet = "vegan"
+category = "sauces-and-condiments"
+search_terms = ["vegan oyster sauce", "mushroom oyster sauce", "vegetarian stir-fry sauce"]
+allergens = ["gluten", "soy"]
+jain = false
+
+[[ingredient]]
 id = "white-vinegar"
 name = "White vinegar"
 class = "B"
@@ -5876,6 +5970,15 @@ class = "A"
 diet = "vegan"
 category = "flours-and-baking"
 allergens = ["gluten"]
+
+[[ingredient]]
+id = "cassava-flour"
+name = "Cassava flour"
+class = "A"
+diet = "vegan"
+category = "flours-and-baking"
+search_terms = ["farinha de mandioca", "manioc flour", "farofa flour"]
+jain = false
 
 [[ingredient]]
 id = "chocolate-chips"
@@ -6398,6 +6501,15 @@ class = "A"
 diet = "vegan"
 category = "drinks-and-water"
 search_terms = ["filter coffee"]
+
+[[ingredient]]
+id = "ice"
+name = "Ice"
+class = "S"
+kind = "pantry"
+diet = "vegan"
+category = "drinks-and-water"
+search_terms = ["ice cubes", "crushed ice"]
 
 [[ingredient]]
 id = "instant-coffee"

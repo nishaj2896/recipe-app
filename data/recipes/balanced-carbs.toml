@@ -353,7 +353,7 @@ id = "01a245af-e37e-754e-8532-ae92c3a6724e"
 name = "Paneer Methi Malai"
 serves = 2
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 22
 cuisine = "north-indian"
 courses = ["mains"]
 moods = ["creamy", "savoury"]
@@ -365,23 +365,26 @@ ingredients = [
   { id = "onion", amount = 1, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "cashews", amount = 20, unit = "g" },
-  { id = "water", to_taste = true },
+  { id = "water", amount = 0.75, unit = "cup" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "cream", amount = 3, unit = "tbsp" },
+  { id = "sugar", amount = 0.25, unit = "tsp" },
 ]
 steps = [
   "Cut the paneer into 2 cm cubes, roughly chop the fenugreek leaves, and finely chop the onion and green chillies.",
-  "Soak the cashews in plenty of warm water for 10 minutes.",
-  "Drain the cashews and blend them to a smooth paste with a little water.",
-  "Heat the oil in a pan over medium heat, add the cumin seeds and let them crackle for 20 seconds.",
-  "Add the onion and green chillies and cook for 4 minutes, until soft.",
-  "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
+  "Soak the cashews in a little of the water, warm, for 10 minutes.",
+  "Heat half the oil in a pan over medium heat, add the cumin seeds and let them crackle for 20 seconds.",
+  "Add the onion and green chillies and cook over medium-low heat for 5 to 6 minutes, until soft and lightly golden, then cool slightly.",
+  "Drain the cashews and blend them with the softened onion and green chillies to a smooth paste with a little of the water.",
+  "Heat the rest of the oil in the same pan over medium heat, stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
   "Add the fenugreek leaves and cook for 3 minutes, until wilted.",
-  "Add the cashew paste and a little of the salt and simmer for 3 minutes, loosening with a splash of water, until creamy.",
-  "Fold in the paneer and garam masala and cook for 3 minutes, until hot through.",
+  "Add the ground paste and cook over low heat for 4 to 5 minutes, stirring, until the oil starts to show at the edges.",
+  "Add the rest of the water and a little of the salt and simmer for 3 minutes, until a smooth gravy that coats the spoon.",
+  "Stir in the cream, sugar, paneer and garam masala and warm through over low heat for 2 minutes without boiling, until creamy and pale.",
   "Taste and adjust the salt and serve hot.",
 ]
 
@@ -1086,7 +1089,7 @@ id = "01a245af-e37e-7835-9ab4-002f3f75aafa"
 name = "Kori Gassi"
 serves = 2
 prep_minutes = 15
-cook_minutes = 22
+cook_minutes = 32
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "creamy"]
@@ -1096,9 +1099,12 @@ ingredients = [
   { id = "chicken", amount = 350, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "coriander-seeds", amount = 1, unit = "tbsp" },
-  { id = "dried-red-chillies", amount = 3, unit = "piece" },
+  { id = "dried-red-chillies", amount = 5, unit = "piece" },
+  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
+  { id = "fenugreek-seeds", amount = 1, unit = "pinch" },
   { id = "black-pepper", amount = 1, unit = "tsp" },
-  { id = "coconut", amount = 4, unit = "tbsp" },
+  { id = "coconut", amount = 0.75, unit = "cup" },
+  { id = "tamarind", amount = 1, unit = "tsp" },
   { id = "water", to_taste = true },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "curry-leaves", amount = 1, unit = "sprig" },
@@ -1108,12 +1114,13 @@ ingredients = [
 ]
 steps = [
   "Cut the chicken into 2 cm pieces and finely chop the onion.",
-  "Dry-roast the coriander seeds, dried red chillies, black pepper and coconut for 3 minutes, until fragrant.",
-  "Grind the roasted spices to a smooth paste with a little water.",
+  "Dry-roast the coriander seeds, cumin seeds, fenugreek seeds, black pepper and dried red chillies in a pan over medium heat for 2 to 3 minutes, until fragrant and a shade darker.",
+  "Add the coconut and tamarind to the pan and roast over medium-low heat for 4 to 5 minutes, stirring, until the coconut is golden brown.",
+  "Grind the roasted spices, coconut and tamarind with a little water to a thick, smooth, brick-red paste.",
   "Heat the oil in a pan over medium heat, add the curry leaves and onion and cook for 4 minutes, until soft.",
   "Stir in the ginger-garlic paste and turmeric and cook for 1 minute, until the raw smell goes.",
   "Add the chicken and a little of the salt and cook for 6 minutes, until sealed.",
-  "Add the ground paste and a splash of water, cover and simmer for 10 minutes, until the chicken is cooked through and no longer pink and the gravy is thick.",
+  "Add the ground paste and enough water for a pourable gravy, bring to a boil, then cover and simmer over medium-low heat for 15 to 18 minutes, until the chicken is cooked through with no pink inside and the gravy is a medium-thick, glossy brick red with oil showing at the edges.",
   "Taste and adjust the salt and serve hot.",
 ]
 
@@ -1135,7 +1142,7 @@ ingredients = [
   { id = "ginger", amount = 1, unit = "tbsp" },
   { id = "tamarind", amount = 1, unit = "tsp" },
   { id = "water", to_taste = true },
-  { id = "coconut", amount = 4, unit = "tbsp" },
+  { id = "coconut", amount = 0.75, unit = "cup" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "curry-leaves", amount = 1, unit = "sprig" },
   { id = "salt", to_taste = true },
@@ -1145,9 +1152,9 @@ steps = [
   "Cut the basa into chunks, finely slice the onion and green chillies, and finely chop the ginger.",
   "Soak the tamarind in a little warm water.",
   "Squeeze the tamarind to release its pulp, and discard the seeds.",
-  "Put the coconut, onion, green chillies, ginger, turmeric and curry leaves in a pan and crush lightly together.",
+  "Put the coconut, onion, green chillies, ginger and turmeric in a pan and crush lightly together.",
   "Add the fish, tamarind pulp, a little of the salt and a splash of water, cover and simmer for 10 minutes, until the fish flakes easily.",
-  "Drizzle over the oil, swirl the pan and cook uncovered for 3 minutes, until nearly dry.",
+  "Drizzle over the oil, scatter in the curry leaves, swirl the pan and cook uncovered over medium heat for 2 to 3 minutes, until the coconut is moist and clinging to the fish with no liquid pooling.",
   "Taste and adjust the salt and tamarind and serve hot.",
 ]
 
@@ -1399,7 +1406,7 @@ id = "01a245af-e37e-7e19-9899-4716dec1fe43"
 name = "Coorg Pork Chukka"
 serves = 2
 prep_minutes = 12
-cook_minutes = 28
+cook_minutes = 55
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "smoky"]
@@ -1428,7 +1435,7 @@ steps = [
   "Heat the oil in a pan over medium heat, add the curry leaves and onion and cook for 4 minutes, until golden.",
   "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
   "Add the pork, turmeric, red chilli powder, coriander powder and a little of the salt and cook for 6 minutes, until sealed.",
-  "Add the tamarind pulp and a splash of water, cover and simmer for 18 minutes, until the pork is tender.",
+  "Add the tamarind pulp and a splash of water, cover and simmer over low heat for 40 to 45 minutes, stirring now and then, until the pork is very tender.",
   "Add the grated coconut and crushed black pepper and toss over high heat for 4 minutes, until dry and glossy.",
   "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
 ]
@@ -1685,15 +1692,15 @@ ingredients = [
   { id = "spring-onions", amount = 2, unit = "piece" },
   { id = "sesame-oil", amount = 1, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
-  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "sichuan-peppercorns", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Wipe and halve the mushrooms, and finely chop the garlic, ginger, dried red chillies and spring onions.",
   "Heat the sesame oil in a wok over high heat until shimmering.",
-  "Add the dried red chillies, garlic and ginger and stir-fry for 30 seconds, until fragrant.",
+  "Add the sichuan peppercorns and dried red chillies and stir-fry for 20 seconds, until fragrant and the chillies darken slightly, then add the garlic and ginger and stir-fry for 30 seconds more.",
   "Add the mushrooms and stir-fry for 6 minutes, until browned and any liquid has cooked off.",
-  "Add the soy sauce and black pepper and toss for 1 minute, until glossy.",
+  "Add the soy sauce and toss for 1 minute, until glossy.",
   "Taste for salt, adjust if needed, scatter with the spring onions and serve hot.",
 ]
 
@@ -1937,7 +1944,8 @@ ingredients = [
   { id = "tofu", amount = 250, unit = "g" },
   { id = "mushroom", amount = 150, unit = "g" },
   { id = "lemongrass", amount = 1, unit = "piece" },
-  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "galangal", amount = 25, unit = "g" },
+  { id = "makrut-lime-leaves", amount = 3, unit = "leaf" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "vegetable-stock", amount = 1, unit = "cup" },
@@ -1946,8 +1954,8 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Cut the tofu into 2 cm cubes, slice the mushrooms, bruise the lemongrass, and finely chop the ginger, green chillies and coriander leaves.",
-  "Bring the vegetable stock to a simmer in a pot with the lemongrass, ginger and green chillies and simmer for 3 minutes, until fragrant.",
+  "Cut the tofu into 2 cm cubes, slice the mushrooms, bruise the lemongrass, slice the galangal into thin coins, tear the makrut lime leaves, and finely chop the green chillies and coriander leaves.",
+  "Bring the vegetable stock to a simmer in a pot over medium heat with the lemongrass, galangal, makrut lime leaves and green chillies and simmer for 3 minutes, until fragrant.",
   "Pour in the coconut milk and heat for 2 minutes, until small bubbles break at the edges.",
   "Add the mushrooms and tofu and simmer for 6 minutes, until the mushrooms are soft and the tofu is hot through.",
   "Take off the heat and squeeze in the lime.",
@@ -1992,7 +2000,7 @@ id = "01a245af-e37e-78a2-9b7e-b42f1931be82"
 name = "Greek Baked Feta Peppers"
 serves = 2
 prep_minutes = 12
-cook_minutes = 20
+cook_minutes = 40
 cuisine = "mediterranean"
 courses = ["mains"]
 moods = ["savoury", "tangy"]
@@ -2016,7 +2024,7 @@ steps = [
   "Crumble the feta and fold it through the tomato mix.",
   "Pile the filling into the pepper halves and set them in a baking dish.",
   "Drizzle the peppers with the oil.",
-  "Bake for 18 minutes, until the peppers are soft and the feta is golden.",
+  "Bake for 35 to 40 minutes, until the peppers are completely tender and slumped, charred at the edges, and the feta is golden in places.",
   "Taste the filling for salt, adjust if needed, and serve hot.",
 ]
 
@@ -2164,7 +2172,8 @@ also_known_as = ["chermoula fish bake"]
 pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2fc871e11814", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Shirazi Salad, Greek Salad, Kachumber Salad
 ingredients = [
   { id = "garlic", amount = 4, unit = "clove" },
-  { id = "coriander-leaves", amount = 4, unit = "tbsp" },
+  { id = "coriander-leaves", amount = 40, unit = "g" },
+  { id = "parsley", amount = 15, unit = "g" },
   { id = "cumin-powder", amount = 1, unit = "tsp" },
   { id = "smoked-paprika", amount = 1, unit = "tsp" },
   { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
@@ -2175,8 +2184,8 @@ ingredients = [
 ]
 steps = [
   "Heat the oven to 190°C.",
-  "Crush the garlic and finely chop the coriander leaves.",
-  "Blend the garlic, coriander leaves, cumin powder, smoked paprika, chilli flakes, lemon, oil and a little of the salt into a chermoula paste.",
+  "Crush the garlic and roughly chop the coriander leaves and parsley, soft stems included.",
+  "Blend the garlic, coriander leaves, parsley, cumin powder, smoked paprika, chilli flakes, lemon, oil and a little of the salt into a thick, bright green chermoula paste.",
   "Cut the cod into fillets about 3 cm thick and coat them all over with half the chermoula.",
   "Set the fish in a lined baking dish.",
   "Bake for 15 minutes, until the fish is opaque and flakes easily.",
@@ -2261,20 +2270,20 @@ moods = ["savoury", "tangy"]
 also_known_as = ["chimichurri beef strips"]
 pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2fc871e11814", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Shirazi Salad, Greek Salad, Kachumber Salad
 ingredients = [
-  { id = "parsley", amount = 4, unit = "tbsp" },
+  { id = "parsley", amount = 0.5, unit = "cup" },
   { id = "garlic", amount = 4, unit = "clove" },
-  { id = "rice-vinegar", amount = 1, unit = "tbsp" },
+  { id = "red-wine-vinegar", amount = 1.5, unit = "tbsp" },
   { id = "oregano", amount = 1, unit = "tsp" },
   { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
-  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 4, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "beef", amount = 350, unit = "g" },
 ]
 steps = [
   "Finely chop the parsley and garlic.",
-  "Mix the parsley, garlic, rice vinegar, oregano, chilli flakes, half the oil and a little of the salt into a chimichurri.",
+  "Mix the parsley, garlic, red wine vinegar, oregano, chilli flakes, most of the oil and a little of the salt into a loose, glossy chimichurri, and leave it to sit while you prepare the beef.",
   "Cut the beef into thin strips and season with a little of the salt.",
-  "Heat the rest of the oil in a pan over high heat and sear the beef for 4 minutes, turning, until browned but still juicy.",
+  "Heat the rest of the oil in a pan over high heat and sear the beef for 3 to 4 minutes, turning, until browned outside but still pink and juicy inside.",
   "Take off the heat and spoon over half the chimichurri, tossing to coat.",
   "Taste for salt, adjust if needed, and serve hot with the rest of the chimichurri.",
 ]
@@ -2386,21 +2395,22 @@ pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23c28-3e95-75ce-8fdd-f
 ingredients = [
   { id = "chicken", amount = 350, unit = "g" },
   { id = "spinach", amount = 150, unit = "g" },
-  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "sun-dried-tomatoes", amount = 30, unit = "g" },
   { id = "garlic", amount = 4, unit = "clove" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "oregano", amount = 1, unit = "tsp" },
   { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
   { id = "cream", amount = 50, unit = "g" },
+  { id = "parmesan", amount = 25, unit = "g" },
   { id = "salt", to_taste = true },
   { id = "parsley", amount = 2, unit = "tbsp" },
 ]
 steps = [
-  "Cut the chicken into 2 cm pieces, roughly chop the spinach and tomato, and crush the garlic.",
+  "Cut the chicken into 2 cm pieces, roughly chop the spinach, drain and chop the sun-dried tomatoes, grate the parmesan and crush the garlic.",
   "Heat the oil in a skillet over medium-high heat, add the chicken and cook for 7 minutes, until golden and cooked through with no pink inside, then lift it out.",
-  "Add the garlic and tomato to the skillet and cook for 3 minutes, until pulpy.",
+  "Lower the heat to medium, add the garlic and sun-dried tomatoes and cook for 1 minute, until fragrant.",
   "Stir in the oregano and chilli flakes and cook for 30 seconds, until fragrant.",
-  "Pour in the cream and simmer for 2 minutes, until slightly thickened.",
+  "Pour in the cream, scatter in the parmesan and simmer for 2 to 3 minutes, stirring, until the sauce is smooth and thick enough to coat a spoon.",
   "Add the spinach and cook for 2 minutes, until wilted.",
   "Return the chicken and warm through for 2 minutes.",
   "Taste for salt, adjust if needed, scatter with the parsley and serve hot.",
@@ -2411,10 +2421,10 @@ id = "01a245af-e37e-7a9c-aaf1-06784258be3b"
 name = "Japanese Ginger Pork Stir-Fry"
 serves = 2
 prep_minutes = 12
-cook_minutes = 10
+cook_minutes = 15
 cuisine = "japanese"
 courses = ["mains"]
-moods = ["savoury", "tangy"]
+moods = ["savoury", "sweet"]
 also_known_as = ["buta shogayaki"]
 pairs_with = ["01a18c12-05a3-729e-b778-26e6d8ef394a", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c12-058a-7d1f-979e-239d8d907c5e"]  # Cucumber Sunomono, Smashed Cucumber Salad, Miso Soup
 ingredients = [
@@ -2422,18 +2432,20 @@ ingredients = [
   { id = "onion", amount = 1, unit = "medium" },
   { id = "ginger", amount = 2, unit = "tbsp" },
   { id = "spring-onions", amount = 2, unit = "piece" },
-  { id = "soy-sauce", amount = 1, unit = "tbsp" },
-  { id = "rice-vinegar", amount = 1, unit = "tbsp" },
-  { id = "sesame-oil", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 2, unit = "tbsp" },
+  { id = "mirin", amount = 2, unit = "tbsp" },
+  { id = "sake", amount = 2, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "sesame-seeds", amount = 1, unit = "tsp" },
 ]
 steps = [
-  "Cut the pork into thin strips, finely slice the onion, grate the ginger and slice the spring onions.",
-  "Whisk the soy sauce, rice vinegar and grated ginger into a sauce.",
-  "Heat the sesame oil in a wok over high heat, add the pork and stir-fry for 6 minutes, until browned and cooked through.",
-  "Add the onion and stir-fry for 3 minutes, until softened.",
-  "Pour in the sauce and toss for 2 minutes, until the pork is glossy and coated.",
+  "Slice the pork very thinly into wide slices, finely slice the onion, grate the ginger and slice the spring onions.",
+  "Whisk the soy sauce, mirin, sake, sugar and grated ginger into a sauce.",
+  "Heat the oil in a frying pan over medium-high heat and lay the pork in a single layer. Cook for 1 to 2 minutes a side, in batches, until golden at the edges and no longer pink, then lift out.",
+  "Add the onion to the pan and cook over medium heat for 4 to 5 minutes, until soft and lightly golden.",
+  "Return the pork, pour in the sauce and toss for 1 to 2 minutes, until the sauce reduces to a glossy glaze that coats the pork.",
   "Taste for salt, adjust with a little more soy sauce if needed, scatter with the spring onions and sesame seeds, and serve hot.",
 ]
 

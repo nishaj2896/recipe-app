@@ -29,6 +29,7 @@ ALLIUMS: frozenset[str] = frozenset(
 # seasoning take a side; Jain-flagged ones (pesto, kimchi) are listed by hand.
 READY_MADE_WITH_ALLIUMS: frozenset[str] = frozenset(
     {
+        "achiote-paste",
         "barbecue-sauce",
         "black-bean-sauce",
         "cajun-seasoning",

@@ -1054,14 +1054,14 @@ ingredients = [
   { id = "active-dry-yeast", amount = 1.5, unit = "tsp" },
   { id = "honey", amount = 1, unit = "tbsp" },
   { id = "salt", amount = 2, unit = "tsp" },
-  { id = "water", amount = 300, unit = "ml" },
+  { id = "water", amount = 2.3, unit = "l" },
   { id = "baking-soda", amount = 1, unit = "tbsp" },
   { id = "egg", amount = 1, unit = "large" },
   { id = "sesame-seeds", amount = 2, unit = "tbsp" },
 ]
 steps = [
-  "Warm most of the water until lukewarm.",
-  "Mix the bread flour, active dry yeast, salt and half the honey with the warm water.",
+  "Warm some of the water until lukewarm.",
+  "Mix the bread flour, active dry yeast, salt and half the honey, then add the warm water gradually, mixing, until a stiff dough forms.",
   "Knead for 10 minutes, until very smooth and stiff.",
   "Cover and leave for 1 hour, until puffy.",
   "Divide into equal pieces, one per serving, and roll each into a tight ball.",
@@ -1502,19 +1502,19 @@ moods = ["sweet", "comforting"]
 image = { version = "af004647cfbc", sizes = [400, 800], alt = "Dorayaki pancakes, one cut to show the red bean filling" }
 ingredients = [
   { id = "egg", amount = 3, unit = "large" },
-  { id = "sugar", amount = 120, unit = "g" },
+  { id = "sugar", amount = 260, unit = "g" },
   { id = "honey", amount = 2, unit = "tbsp" },
   { id = "all-purpose-flour", amount = 160, unit = "g" },
   { id = "baking-powder", amount = 1, unit = "tsp" },
-  { id = "water", amount = 3, unit = "tbsp" },
+  { id = "water", amount = 1.5, unit = "l" },
   { id = "oil", amount = 1, unit = "tsp" },
-  { id = "adzuki-beans", amount = 120, unit = "g" },
+  { id = "adzuki-beans", amount = 180, unit = "g" },
   { id = "salt", amount = 1, unit = "pinch" },
 ]
 steps = [
   "Soak the adzuki beans in plenty of the water for 8 hours, then drain.",
   "Simmer the beans in more of the water for 60 to 90 minutes, topping up as needed, until soft. Drain.",
-  "Return the beans to the pan with half the sugar and the salt and cook, stirring, for 15 minutes, until thick. Cool.",
+  "Return the beans to the pan with most of the sugar and the salt and cook over medium-low heat, stirring, for 15 to 20 minutes, until thick enough to hold a ridge. Cool.",
   "Whisk the eggs, the rest of the sugar and the honey for 2 minutes, until pale and slightly thick.",
   "Sift in the all-purpose flour and baking powder and whisk until smooth.",
   "Cover and rest for 15 minutes, then whisk in a little of the water to a thick but pourable batter.",

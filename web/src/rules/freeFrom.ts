@@ -97,6 +97,7 @@ export const ONION_GARLIC_IDS: ReadonlySet<string> = new Set([
   "shallot",
   "spring-garlic",
   "spring-onions",
+  "achiote-paste",
   "barbecue-sauce",
   "black-bean-sauce",
   "cajun-seasoning",

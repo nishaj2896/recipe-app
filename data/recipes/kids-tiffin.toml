@@ -506,10 +506,11 @@ pairs_with = ["01a188ea-3cba-7699-b681-9cf8fa635c20", "01a188ea-3cb8-7efa-b715-9
 ingredients = [
   { id = "rice", amount = 0.667, unit = "cup" },
   { id = "water", amount = 400, unit = "ml" },
-  { id = "toor-dal", amount = 0.333, unit = "cup" },
-  { id = "chana-dal", amount = 0.333, unit = "cup" },
-  { id = "cumin-seeds", amount = 1, unit = "tsp" },
-  { id = "black-pepper", amount = 1, unit = "tsp" },
+  { id = "toor-dal", amount = 2, unit = "tbsp" },
+  { id = "chana-dal", amount = 1, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 0.25, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
   { id = "garlic", amount = 1, unit = "clove" },
   { id = "salt", to_taste = true },
   { id = "ghee", amount = 1, unit = "tbsp" },
@@ -518,7 +519,7 @@ steps = [
   "Rinse the rice and cook it in the water for 15 minutes, until soft and all the water is absorbed. Spread it out to cool a little.",
   "Meanwhile, dry-roast the toor dal and chana dal in a heavy pan over medium-low heat for 6 minutes, until golden and nutty.",
   "Add the cumin seeds and black pepper for the last minute, until fragrant, then tip onto a plate to cool.",
-  "Grind the roasted dals and spices with the garlic and salt to a fine powder.",
+  "Grind the roasted dals and spices with the garlic, asafoetida and salt to a fine powder.",
   "Warm the ghee and mix it through the rice, then fold in the powder until every grain is coated.",
   "Taste and add more salt if needed.",
   "Let the rice cool completely before closing the tiffin box, so steam doesn't make it soggy.",
@@ -1349,7 +1350,7 @@ moods = ["savoury", "comforting", "hearty"]
 also_known_as = ["bakery egg puff", "egg puffs"]
 pairs_with = ["01a18b6c-22f9-7a57-91ea-b67fd75e931c", "01a240e7-1a05-7120-bf74-4bbd01fea9fb"]  # Masala Chaas, Kakdi Koshimbir
 ingredients = [
-  { id = "egg", amount = 5, unit = "piece" },
+  { id = "egg", amount = 3, unit = "piece" },
   { id = "water", amount = 800, unit = "ml" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 1, unit = "small" },
@@ -1358,14 +1359,14 @@ ingredients = [
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
-  { id = "puff-pastry", amount = 160, unit = "g" },
+  { id = "puff-pastry", amount = 320, unit = "g" },
 ]
 steps = [
   "The night before, boil all but one of the eggs in the water for 10 minutes, until hard-boiled. Cool, peel and cut each in half lengthways.",
   "Still the night before, thinly slice the onion and chop the tomato. Heat the oil in a pan and cook the onion for 6 minutes, until soft and golden.",
   "Add the tomato, turmeric, garam masala and salt and cook for 3 minutes, until thick and dry. Stir in the coriander leaves, cool and chill with the eggs overnight.",
   "In the morning, heat the oven to 200°C and line a tray with baking paper.",
-  "Cut the puff pastry into rectangles about 12 x 10 cm. Put a spoonful of the onion masala and two egg halves on one side of each, fold over and press the edges with a fork.",
+  "Cut the puff pastry into four squares. Put a spoonful of the onion masala and one egg half, yolk side down, in the middle of each, fold over and press the edges with a fork.",
   "Beat the last egg and brush it over the puffs.",
   "Bake for 20 minutes, until puffed, deep golden and crisp underneath.",
   "Taste a little of the masala before filling the next batch and add salt if needed.",
@@ -1559,7 +1560,7 @@ pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5
 ingredients = [
   { id = "whole-wheat-flour", amount = 1.5, unit = "cup" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 200, unit = "ml" },
+  { id = "water", amount = 130, unit = "ml" },
   { id = "onion", amount = 1, unit = "small" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "oil", amount = 1, unit = "tsp" },
@@ -1570,7 +1571,7 @@ ingredients = [
   { id = "ghee", amount = 1, unit = "tbsp" },
 ]
 steps = [
-  "Knead the whole-wheat flour with a little of the salt and the water to a soft dough. Cover and rest for 10 minutes.",
+  "Knead the whole-wheat flour with a little of the salt, adding the water a little at a time, for 3 minutes to a soft, smooth dough that doesn't stick. Cover and rest for 10 minutes.",
   "Finely chop the onion and coriander leaves.",
   "Heat the oil in a pan over medium heat and cook the onion for 3 minutes, until soft. Stir in the ginger-garlic paste for 30 seconds.",
   "Add the chicken mince, garam masala, turmeric and the rest of the salt. Cook for 6 minutes, breaking it up, until no pink remains and the pan is dry. Stir in the coriander leaves and let it cool.",
@@ -2417,7 +2418,7 @@ name = "Tofu Baozi"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
-plan_ahead = { wait_minutes = 480, note = "make the dough the night before" }
+plan_ahead = { wait_minutes = 510, note = "chill dough overnight, prove the buns" }
 cuisine = "chinese"
 courses = ["snacks-starters", "breakfast"]
 moods = ["savoury", "comforting"]
@@ -2444,7 +2445,8 @@ steps = [
   "Heat the oil in a pan and cook the tofu, chinese cabbage, carrot and ginger for 4 minutes, until dry. Stir in the spring onions, soy sauce, sesame oil and salt, then cool for 5 minutes.",
   "Divide the dough into balls about 4 cm across and roll each into a 10 cm round, thinner at the edges.",
   "Put a spoonful of the filling in the middle of each round, gather the edges up in pleats and twist to seal. Set each on a square of baking paper.",
-  "Steam the buns over boiling water for 12 minutes, until puffed and springy, then leave the lid on for 2 minutes.",
+  "Cover the buns and leave them in a warm spot for 20 to 30 minutes, until puffy and they spring back slowly when pressed.",
+  "Steam the buns over boiling water on medium heat for 12 minutes, until puffed and springy, then turn off the heat and leave the lid on for 5 minutes.",
   "Taste a little of the filling and add salt next time if needed.",
   "Cool the baozi completely on a rack before closing the tiffin box, so steam doesn't make them soggy.",
 ]
@@ -2519,7 +2521,7 @@ id = "01a241cb-ccf2-783d-a08a-8f82c108af71"
 name = "Akara"
 serves = 2
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 25
 plan_ahead = { wait_minutes = 480, note = "soak the black-eyed peas overnight" }
 cuisine = "african-caribbean"
 courses = ["snacks-starters", "breakfast"]
@@ -2531,14 +2533,14 @@ ingredients = [
   { id = "water", amount = 30, unit = "ml" },
   { id = "onion", amount = 1, unit = "small" },
   { id = "salt", to_taste = true },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "cup" },
 ]
 steps = [
   "The night before, soak the black-eyed peas in plenty of water for at least 8 hours.",
   "In the morning, rub the black-eyed peas between your hands in a bowl of plenty of water to loosen the skins, and pour off the floating skins until most are gone.",
   "Roughly chop the onion and blend it with the black-eyed peas and the water to a thick, fluffy paste. Whisk it hard for 2 minutes to beat in air, then stir in the salt.",
-  "Heat the oil in a wide non-stick pan over medium heat and drop in spoonfuls of the batter, flattening each into a 6 cm round.",
-  "Cook for 3 minutes per side, until golden and cooked through. Make the rest the same way.",
+  "Heat the oil in a deep pan over medium-high heat to about 180°C, until a drop of batter rises at once, and drop in small spoonfuls of the batter without flattening them or crowding the pan.",
+  "Fry for 4 to 5 minutes, turning once or twice, until puffed, deep golden and cooked through. Drain on paper and fry the rest the same way.",
   "Taste one and add a little salt to the batter if needed.",
   "Cool the akara on a rack, then pack them in the tiffin box.",
 ]
@@ -2559,15 +2561,16 @@ ingredients = [
   { id = "kidney-beans", amount = 0.5, unit = "cup" },
   { id = "water", amount = 600, unit = "ml" },
   { id = "baking-soda", amount = 1, unit = "pinch" },
+  { id = "sorghum-leaves", amount = 4, unit = "leaf" },
   { id = "rice", amount = 0.5, unit = "cup" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "The night before, soak the kidney beans in plenty of water for at least 8 hours.",
-  "In the morning, drain the kidney beans and pressure-cook them in most of the water with the baking soda for 12 minutes, until almost soft. Keep the cooking liquid.",
+  "In the morning, drain the kidney beans and pressure-cook them in most of the water with the baking soda and the rinsed sorghum leaves for 12 minutes, until almost soft and the liquid is deep red. Keep the cooking liquid and leaves.",
   "Rinse the rice and add it to the kidney beans with the salt, topping up with the rest of the water so the liquid sits 1 cm above the rice.",
   "Bring to a boil, cover and cook on the lowest heat for 15 minutes, until the rice is tender, the beans are soft and the liquid is absorbed.",
-  "Fluff with a fork. Taste and add more salt if needed.",
+  "Pick out the sorghum leaves and fluff with a fork. Taste and add more salt if needed.",
   "Spread the waakye out to cool completely before closing the tiffin box, so steam doesn't make it soggy.",
 ]
 
@@ -2646,26 +2649,26 @@ id = "01a241cb-ccf6-7945-802d-b9e182d51211"
 name = "Bean and Cheese Pupusas"
 serves = 3
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 25
 cuisine = "mexican-latin"
 courses = ["mains", "snacks-starters"]
 moods = ["savoury", "comforting"]
 also_known_as = ["pupusas de frijol con queso"]
 pairs_with = ["01a18c16-b1ba-71d5-a397-f131b301bc3c", "01a24108-f338-7849-8f0e-173415bbbd0f"]  # Pico de Gallo, Mexican Corn Salad
 ingredients = [
-  { id = "black-beans", amount = 1, unit = "can" },
+  { id = "black-beans", amount = 120, unit = "g" },
   { id = "oil", amount = 2, unit = "tsp" },
   { id = "cumin-powder", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "mozzarella", amount = 40, unit = "g" },
-  { id = "precooked-cornmeal", amount = 1, unit = "cup" },
-  { id = "water", amount = 250, unit = "ml" },
+  { id = "mozzarella", amount = 100, unit = "g" },
+  { id = "masa-harina", amount = 1.75, unit = "cup" },
+  { id = "water", amount = 330, unit = "ml" },
 ]
 steps = [
   "Drain the black beans. Heat half the oil in a pan and cook the black beans with the cumin powder and a little of the salt for 4 minutes, mashing, until thick and dry. Cool.",
   "Grate the mozzarella and mix it into the beans.",
-  "Mix the precooked cornmeal with the rest of the salt and the water and knead for 1 minute to a soft dough that doesn't crack.",
-  "Divide the dough into balls about 5 cm across. Make a deep hollow in each, fill with the beans and close the dough around it, then pat into a 10 cm round.",
+  "Mix the masa harina with the rest of the salt and the water and knead for 1 minute to a soft dough that doesn't crack.",
+  "Divide the dough and the filling into equal portions. Press each piece of dough into a cupped disc, fill with the beans, close the dough around it and pat into a round about 1 cm thick.",
   "Cook the pupusas on a hot flat pan brushed with the rest of the oil for 4 minutes per side, until golden spots appear and they are hot right through.",
   "Taste one and add a little salt to the dough next time if needed.",
   "Let the pupusas cool completely on a rack, then pack them in the tiffin box.",
@@ -2882,7 +2885,7 @@ moods = ["savoury", "crispy"]
 also_known_as = ["shan tofu", "to hpu"]
 pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a23c28-3e9c-7a90-ae15-f1d392ec132e"]  # Thai Cucumber Salad, Smashed Cucumber Salad
 ingredients = [
-  { id = "gram-flour", amount = 2.25, unit = "cup" },
+  { id = "gram-flour", amount = 1.25, unit = "cup" },
   { id = "water", amount = 750, unit = "ml" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
@@ -3231,8 +3234,8 @@ ingredients = [
   { id = "milk-powder", amount = 4, unit = "tbsp" },
   { id = "ground-cinnamon", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "butter", amount = 2, unit = "tbsp" },
-  { id = "honey", amount = 4, unit = "tbsp" },
+  { id = "butter", amount = 5, unit = "tbsp" },
+  { id = "honey", amount = 6, unit = "tbsp" },
   { id = "vanilla-extract", amount = 0.5, unit = "tsp" },
 ]
 steps = [
@@ -3484,7 +3487,7 @@ id = "01a241f2-3b53-7e9c-a25f-d221fa9d77b7"
 name = "Kala Chana Pulao"
 serves = 3
 prep_minutes = 10
-cook_minutes = 20
+cook_minutes = 35
 plan_ahead = { wait_minutes = 480, note = "soak the black chickpeas overnight" }
 cuisine = "north-indian"
 courses = ["rice-breads", "mains"]
@@ -3492,9 +3495,9 @@ moods = ["savoury", "comforting", "hearty"]
 also_known_as = ["kala chana rice"]
 pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Cucumber Raita, Kachumber Salad, Mint Chutney
 ingredients = [
-  { id = "black-chickpeas", amount = 1, unit = "cup" },
+  { id = "black-chickpeas", amount = 0.5, unit = "cup" },
   { id = "water", to_taste = true },
-  { id = "basmati-rice", amount = 70, unit = "g" },
+  { id = "basmati-rice", amount = 150, unit = "g" },
   { id = "onion", amount = 1, unit = "small" },
   { id = "oil", amount = 2, unit = "tsp" },
   { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
@@ -3591,7 +3594,7 @@ id = "01a241f2-3b56-7849-8b74-218d5c552014"
 name = "Sabut Moong Pulao"
 serves = 3
 prep_minutes = 10
-cook_minutes = 20
+cook_minutes = 30
 plan_ahead = { wait_minutes = 480, note = "soak the mung beans overnight" }
 cuisine = "north-indian"
 courses = ["rice-breads", "mains"]
@@ -3599,9 +3602,9 @@ moods = ["savoury", "comforting", "hearty"]
 also_known_as = ["whole moong pulao", "green gram rice"]
 pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Cucumber Raita, Kachumber Salad, Mint Chutney
 ingredients = [
-  { id = "mung-beans", amount = 1, unit = "cup" },
+  { id = "mung-beans", amount = 0.5, unit = "cup" },
   { id = "water", to_taste = true },
-  { id = "basmati-rice", amount = 70, unit = "g" },
+  { id = "basmati-rice", amount = 150, unit = "g" },
   { id = "onion", amount = 1, unit = "small" },
   { id = "oil", amount = 2, unit = "tsp" },
   { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
@@ -3614,7 +3617,7 @@ ingredients = [
 ]
 steps = [
   "The night before, soak the mung beans in plenty of water overnight.",
-  "In the morning, drain the mung beans. Rinse the basmati rice and soak it in plenty of water for 10 minutes, then drain.",
+  "In the morning, drain the mung beans and pressure-cook them in plenty of fresh water for 2 whistles, about 8 minutes, until just tender but still whole. Drain. Rinse the basmati rice and soak it in plenty of water for 10 minutes, then drain.",
   "Thinly slice the onion.",
   "Heat the oil in a pan, add the cumin seeds and bay leaves and let them sizzle for 20 seconds.",
   "Add the onion and ginger-garlic paste and cook for 4 minutes, until golden.",
@@ -3700,15 +3703,15 @@ id = "01a241f2-3b59-7792-af04-8f36f4108f51"
 name = "Masoor Pulao"
 serves = 3
 prep_minutes = 10
-cook_minutes = 20
+cook_minutes = 30
 cuisine = "north-indian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting", "hearty"]
 also_known_as = ["red lentil pulao"]
 pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Cucumber Raita, Kachumber Salad, Mint Chutney
 ingredients = [
-  { id = "masoor-dal", amount = 1, unit = "cup" },
-  { id = "basmati-rice", amount = 70, unit = "g" },
+  { id = "whole-masoor", amount = 0.33, unit = "cup" },
+  { id = "basmati-rice", amount = 200, unit = "g" },
   { id = "water", to_taste = true },
   { id = "onion", amount = 1, unit = "small" },
   { id = "oil", amount = 2, unit = "tsp" },
@@ -3721,12 +3724,13 @@ ingredients = [
   { id = "coriander-leaves", to_taste = true },
 ]
 steps = [
-  "Rinse the masoor dal and the basmati rice separately. Soak the basmati rice in plenty of water for 10 minutes, then drain.",
+  "Rinse the whole masoor and soak it in plenty of water for 30 minutes. Rinse the basmati rice and soak it in plenty of water for 20 minutes. Drain both.",
+  "Simmer the drained whole masoor in a pan of fresh water over medium heat for 10 to 12 minutes, until it is half-cooked and just yields when pressed, then drain.",
   "Thinly slice the onion.",
   "Heat the oil in a pan, add the cumin seeds and cinnamon sticks and let them sizzle for 20 seconds.",
   "Add the onion and ginger-garlic paste and cook for 4 minutes, until golden.",
-  "Add the masoor dal, turmeric, garam masala and salt and stir for 1 minute.",
-  "Add the basmati rice and enough of the water to cover by 1 cm, bring to a boil, cover and cook on the lowest heat for 13 minutes, until the basmati rice and masoor dal are tender and the water is absorbed.",
+  "Add the parboiled whole masoor, turmeric, garam masala and salt and stir for 1 minute.",
+  "Add the basmati rice and enough of the water to cover by 1 cm, bring to a boil, cover and cook on the lowest heat for 15 to 18 minutes, until the basmati rice and whole masoor are tender and the water is absorbed.",
   "Pick out the cinnamon sticks and fluff with a fork.",
   "Taste and add more salt if needed, then scatter over the chopped coriander leaves.",
   "Spread it out to cool completely before closing the tiffin box, so steam doesn't make it soggy.",
@@ -3844,7 +3848,7 @@ id = "01a241f2-3b5d-7608-a880-27e2cda65162"
 name = "Ragi Adai"
 serves = 3
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 30
 plan_ahead = { wait_minutes = 480, note = "soak the chana dal overnight" }
 cuisine = "south-indian"
 courses = ["breakfast", "rice-breads"]
@@ -3869,7 +3873,7 @@ steps = [
   "Finely chop the onion, ginger, curry leaves and coriander leaves.",
   "Mix the finger millet flour, chana dal, onion, ginger, curry leaves, cumin seeds, coriander leaves and salt, adding enough of the water to make a thick, spreadable dough.",
   "Heat a flat non-stick pan and brush it with a little of the oil.",
-  "Press a ball of dough into a 15 cm round on the pan, make a hole in the middle and drizzle in a little of the oil. Cook for 4 minutes per side, until golden and crisp.",
+  "Press a ball of dough into a thin 15 cm round on the pan, make a hole in the middle and drizzle in a little of the oil. Cook over medium heat for 2 to 3 minutes per side, until the edges are crisp and there are dark brown spots underneath.",
   "Make the rest the same way. Taste a little and add more salt to the dough next time if needed.",
   "Cool the adai on a rack, then stack and pack them in the tiffin box.",
 ]
@@ -3879,7 +3883,7 @@ id = "01a241f2-3b5e-7e47-956b-0b3d608da430"
 name = "Paneer Uttapam"
 serves = 4
 prep_minutes = 10
-cook_minutes = 20
+cook_minutes = 40
 plan_ahead = { wait_minutes = 780, note = "ferment the batter overnight" }
 cuisine = "south-indian"
 courses = ["breakfast", "snacks-starters"]
@@ -3914,7 +3918,7 @@ id = "01a241f2-3b5f-7364-bbae-1c28b1e0a4dd"
 name = "Thavala Adai"
 serves = 3
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 35
 plan_ahead = { wait_minutes = 480, note = "soak the dals overnight" }
 cuisine = "south-indian"
 courses = ["breakfast", "snacks-starters"]
@@ -4020,7 +4024,7 @@ id = "01a241f2-3b62-71bc-8aac-fb9ccb4d490a"
 name = "Keerai Adai"
 serves = 3
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 35
 plan_ahead = { wait_minutes = 480, note = "soak the dals overnight" }
 cuisine = "south-indian"
 courses = ["breakfast", "rice-breads"]
@@ -4160,7 +4164,7 @@ id = "01a241f2-3b68-7575-98cf-b28adee4f9ab"
 name = "Patra"
 serves = 2
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 30
 cuisine = "west-indian"
 courses = ["snacks-starters", "breakfast"]
 moods = ["savoury", "tangy", "comforting"]
@@ -4170,8 +4174,8 @@ ingredients = [
   { id = "colocasia-leaves", amount = 8, unit = "piece" },
   { id = "ginger", amount = 1, unit = "tsp" },
   { id = "gram-flour", amount = 1.5, unit = "cup" },
-  { id = "tamarind", amount = 1, unit = "tsp" },
-  { id = "jaggery", amount = 1, unit = "tbsp" },
+  { id = "tamarind", amount = 2.5, unit = "tsp" },
+  { id = "jaggery", amount = 2, unit = "tbsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "water", to_taste = true },
@@ -4181,9 +4185,9 @@ ingredients = [
 ]
 steps = [
   "Wash the colocasia leaves and trim off the thick stems.",
-  "Grate the ginger. Mix the gram flour, tamarind, jaggery, ginger, turmeric, salt and enough of the water to a thick, spreadable paste.",
+  "Soak the tamarind in a little hot water for 10 minutes and squeeze out the pulp. Grate the ginger. Mix the gram flour, tamarind pulp, jaggery, ginger, turmeric, salt and enough of the water to a thick, spreadable paste.",
   "Lay out the colocasia leaves, spread each with paste, stack them in two piles and roll each pile up tightly into a log.",
-  "Steam the rolls for 12 minutes, until firm, then cool and cut into 1.5 cm slices.",
+  "Steam the rolls over medium-high heat for 20 to 25 minutes, until firm and a knife comes out clean, then cool and cut into slices.",
   "Heat the oil in a pan, pop the mustard seeds for 20 seconds and add the sesame seeds.",
   "Add the patra slices and toss for 3 minutes, until crisp at the edges.",
   "Taste one and add a little salt if needed.",
@@ -4270,7 +4274,7 @@ id = "01a241f2-3b6b-72ef-9af8-0afb27397857"
 name = "Vatana Pattice"
 serves = 4
 prep_minutes = 20
-cook_minutes = 15
+cook_minutes = 40
 plan_ahead = { wait_minutes = 480, note = "soak the peas overnight" }
 cuisine = "west-indian"
 courses = ["snacks-starters", "mains"]
@@ -4291,7 +4295,7 @@ ingredients = [
 ]
 steps = [
   "The night before, soak the dried white peas overnight and boil the potatoes until soft, then peel and chill the potatoes.",
-  "In the morning, drain the dried white peas and cook them in plenty of water for 20 minutes, until very soft. Drain and mash coarsely.",
+  "In the morning, drain the dried white peas and pressure-cook them in plenty of fresh water for 6 whistles, about 20 minutes, until very soft and easily crushed between your fingers. Drain and mash coarsely.",
   "Grate the ginger. Mash the potatoes and mix in the breadcrumbs and a little of the salt.",
   "Mix the dried white peas with the ginger, cumin powder, garam masala, the rest of the salt and the chopped coriander leaves to a thick filling.",
   "Take a ball of potato, flatten it, put some pea filling in the middle, close it and pat into a tikki about 6 cm across. Make the rest the same way.",
@@ -4396,7 +4400,7 @@ id = "01a241f2-3b70-795e-b0cc-2f1940c155d3"
 name = "Chicken Farcha"
 serves = 3
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 25
 plan_ahead = { wait_minutes = 480, note = "marinate the chicken overnight" }
 cuisine = "west-indian"
 courses = ["snacks-starters", "mains"]
@@ -4589,7 +4593,7 @@ id = "01a241f2-3b76-7943-83c0-f2d33ab7e401"
 name = "Ghugni Roll"
 serves = 4
 prep_minutes = 15
-cook_minutes = 20
+cook_minutes = 40
 plan_ahead = { wait_minutes = 480, note = "soak the peas overnight" }
 cuisine = "east-indian"
 courses = ["snacks-starters", "mains"]
@@ -4607,7 +4611,7 @@ ingredients = [
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "coriander-leaves", to_taste = true },
-  { id = "frozen-parathas", amount = 3, unit = "piece" },
+  { id = "frozen-parathas", amount = 4, unit = "piece" },
 ]
 steps = [
   "The night before, soak the dried white peas in plenty of water overnight.",
@@ -4842,7 +4846,7 @@ ingredients = [
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "chaat-masala", amount = 0.5, unit = "tsp" },
-  { id = "frozen-parathas", amount = 3, unit = "piece" },
+  { id = "frozen-parathas", amount = 4, unit = "piece" },
 ]
 steps = [
   "Finely chop the onion and coriander leaves.",
@@ -4876,7 +4880,7 @@ ingredients = [
   { id = "black-pepper", to_taste = true },
   { id = "salt", to_taste = true },
   { id = "oil", amount = 2, unit = "tsp" },
-  { id = "frozen-parathas", amount = 3, unit = "piece" },
+  { id = "frozen-parathas", amount = 4, unit = "piece" },
 ]
 steps = [
   "Finely chop half the onion and the coriander leaves.",
@@ -4911,7 +4915,7 @@ ingredients = [
   { id = "chicken-mince", amount = 250, unit = "g" },
   { id = "peas", amount = 0.25, unit = "cup" },
   { id = "salt", to_taste = true },
-  { id = "pav", amount = 2, unit = "piece" },
+  { id = "pav", amount = 4, unit = "piece" },
 ]
 steps = [
   "Finely chop the onion, tomato and coriander leaves.",
@@ -4992,7 +4996,7 @@ id = "01a241f2-3b87-758a-bfc5-733904ad5dfa"
 name = "Galettes de Lentilles"
 serves = 3
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 35
 cuisine = "french"
 courses = ["snacks-starters", "mains"]
 moods = ["savoury", "crispy", "hearty"]
@@ -5039,7 +5043,7 @@ ingredients = [
   { id = "cannellini-beans", amount = 1, unit = "can" },
   { id = "basil", to_taste = true },
   { id = "garlic", amount = 2, unit = "clove" },
-  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "olive-oil", amount = 3, unit = "tbsp" },
   { id = "cheddar", amount = 50, unit = "g" },
 ]
 steps = [
@@ -5582,7 +5586,7 @@ ingredients = [
 steps = [
   "Press the tofu very dry with a clean cloth, then mash it well.",
   "Finely chop the french beans, spring onions, garlic and coriander leaves.",
-  "Mix the tofu with the french beans, spring onions, garlic, cornflour, soy sauce, a little white pepper and the salt to a firm mixture.",
+  "Mix the tofu with the french beans, spring onions, garlic, coriander leaves, cornflour, soy sauce, a little white pepper and the salt to a firm mixture.",
   "Shape into flat cakes about 7 cm across.",
   "Heat the oil in a non-stick pan and cook the cakes for 4 minutes per side, until golden and crisp.",
   "Taste one and add a little salt to the mixture next time if needed.",
@@ -5726,12 +5730,12 @@ steps = [
 id = "01a241f2-3b9f-79c6-881e-4d6cfc86dd14"
 name = "Vegetable Jiaozi"
 serves = 4
-prep_minutes = 20
-cook_minutes = 10
+prep_minutes = 50
+cook_minutes = 30
 cuisine = "chinese"
 courses = ["snacks-starters", "mains"]
 moods = ["savoury", "comforting"]
-also_known_as = ["vegetable dumplings", "veg potstickers"]
+also_known_as = ["vegetable dumplings", "steamed vegetable dumplings"]
 pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6", "01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7"]  # Smashed Cucumber Salad, Garlic Bok Choy, Vegetable Fried Rice
 ingredients = [
   { id = "all-purpose-flour", amount = 2, unit = "cup" },
@@ -5752,7 +5756,7 @@ steps = [
   "Squeeze the cabbage dry, then mix it with the carrot, tofu, spring onions, garlic, ginger, soy sauce, sesame oil and the rest of the salt.",
   "Roll the dough into a log, cut it into 2 cm pieces and roll each into a thin 8 cm round.",
   "Put a spoon of filling in each round, fold into a half-moon and pleat the edges to seal.",
-  "Steam the jiaozi for 10 minutes, until the wrappers are cooked through and glossy.",
+  "Steam the jiaozi in batches over high heat for 8 to 10 minutes, until the wrappers are cooked through, glossy and slightly translucent.",
   "Taste one and add a little soy sauce to the filling next time if needed.",
   "Cool the jiaozi completely, then pack them in the tiffin box.",
 ]
@@ -5931,7 +5935,7 @@ id = "01a241f2-3ba6-7b58-8259-13703d75a2f6"
 name = "Kolokithopita"
 serves = 4
 prep_minutes = 20
-cook_minutes = 20
+cook_minutes = 28
 plan_ahead = { wait_minutes = 480, note = "make the filling the night before" }
 cuisine = "mediterranean"
 courses = ["snacks-starters", "mains"]
@@ -5939,10 +5943,10 @@ moods = ["savoury", "crispy", "comforting"]
 also_known_as = ["greek zucchini pie", "courgette filo pie"]
 pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a23c28-3e99-7e7e-8f2a-02b4310a5ada"]  # Greek Salad, Shirazi Salad, Carottes Rapees
 ingredients = [
-  { id = "zucchini", amount = 1, unit = "small" },
+  { id = "zucchini", amount = 3, unit = "medium" },
   { id = "salt", to_taste = true },
   { id = "onion", amount = 1, unit = "small" },
-  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "olive-oil", amount = 4, unit = "tbsp" },
   { id = "feta", amount = 150, unit = "g" },
   { id = "egg", amount = 2, unit = "piece" },
   { id = "dill", to_taste = true },
@@ -5951,12 +5955,12 @@ ingredients = [
 ]
 steps = [
   "The night before, grate the zucchini, salt it lightly and leave it to drain, then squeeze it very dry. Finely chop the onion.",
-  "Heat the olive oil and cook the onion for 3 minutes, then mix it with the zucchini and chill overnight.",
+  "Heat a little of the olive oil and cook the onion for 3 minutes, then mix it with the zucchini and chill overnight.",
   "In the morning, heat the oven to 190°C and line a tray with baking paper.",
   "Crumble the feta into the zucchini, beat in the eggs and add the chopped dill and some crushed black pepper.",
-  "Lay out the filo pastry, spoon the filling along one edge of each sheet and roll into ropes, then coil each into a spiral.",
-  "Lay the coils on the tray and bake for 20 minutes, until golden and crisp.",
-  "Taste a little of the filling before baking the next batch and add salt if needed.",
+  "Lay out a sheet of filo pastry and brush it with some of the olive oil, spoon filling along one edge, roll it into a rope and coil it into a spiral. Make the rest the same way.",
+  "Lay the coils on the tray, brush the tops with the rest of the olive oil and bake for 20 to 25 minutes, until deep golden and crisp.",
+  "Taste a cooled piece and add a little salt to the filling next time if needed.",
   "Cool the kolokithopita on a rack before closing the tiffin box, so steam doesn't soften the pastry.",
 ]
 
@@ -5965,7 +5969,7 @@ id = "01a241f2-3ba7-7e09-9ec5-5c8805b38d2d"
 name = "Lentil Keftedes"
 serves = 3
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 35
 cuisine = "mediterranean"
 courses = ["snacks-starters", "mains"]
 moods = ["savoury", "crispy", "hearty"]
@@ -6009,7 +6013,7 @@ ingredients = [
   { id = "onion", amount = 1, unit = "small" },
   { id = "garlic", amount = 2, unit = "clove" },
   { id = "olive-oil", amount = 1, unit = "tbsp" },
-  { id = "mozzarella", amount = 120, unit = "g" },
+  { id = "parmesan", amount = 60, unit = "g" },
   { id = "egg", amount = 2, unit = "piece" },
   { id = "salt", to_taste = true },
   { id = "black-pepper", to_taste = true },
@@ -6019,7 +6023,7 @@ steps = [
   "The night before, wash and chop the spinach, finely chop the onion and crush the garlic.",
   "Heat the olive oil and cook the onion and garlic for 3 minutes, then add the spinach and cook for 3 minutes, until wilted and dry. Cool and chill overnight.",
   "In the morning, heat the oven to 190°C and line a tray with baking paper.",
-  "Grate the mozzarella into the spinach, beat in the eggs and season with a little of the salt and some crushed black pepper.",
+  "Finely grate the parmesan into the spinach, beat in the eggs and season with a little of the salt and some crushed black pepper.",
   "Roll out the shortcrust pastry into two thin rectangles. Lay one on the tray, spread over the filling and cover with the other, pressing the edges to seal.",
   "Prick the top and bake for 20 minutes, until golden and set.",
   "Taste a cut edge and add a little salt to the filling next time if needed.",
@@ -6171,11 +6175,11 @@ ingredients = [
   { id = "spinach", amount = 4, unit = "cup" },
   { id = "onion", amount = 1, unit = "small" },
   { id = "olive-oil", amount = 1, unit = "tbsp" },
-  { id = "feta", amount = 250, unit = "g" },
+  { id = "feta", amount = 150, unit = "g" },
   { id = "sumac", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "black-pepper", to_taste = true },
-  { id = "shortcrust-pastry", amount = 140, unit = "g" },
+  { id = "shortcrust-pastry", amount = 300, unit = "g" },
   { id = "milk", amount = 1, unit = "tbsp" },
 ]
 steps = [
@@ -6195,7 +6199,8 @@ id = "01a241f2-3bae-7f31-81d6-92bd6a8150e6"
 name = "Falafel Pita"
 serves = 4
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 30
+plan_ahead = { wait_minutes = 480, note = "soak the chickpeas overnight" }
 cuisine = "middle-eastern"
 courses = ["mains", "snacks-starters"]
 moods = ["savoury", "hearty", "fresh-herby"]
@@ -6203,6 +6208,7 @@ also_known_as = ["baked falafel pockets", "falafel in pita"]
 pairs_with = ["01a18c16-b1f7-7efc-a15b-2215d35ab4bd", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c16-b1fe-74e7-bca1-bb959369b478"]  # Hummus, Shirazi Salad, Tabbouleh
 ingredients = [
   { id = "chickpeas", amount = 1, unit = "cup" },
+  { id = "water", to_taste = true },
   { id = "onion", amount = 1, unit = "small" },
   { id = "garlic", amount = 2, unit = "clove" },
   { id = "parsley", to_taste = true },
@@ -6210,16 +6216,17 @@ ingredients = [
   { id = "coriander-powder", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
-  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "oil", amount = 3, unit = "tbsp" },
   { id = "tomato", amount = 1, unit = "small" },
-  { id = "pita-bread", amount = 3, unit = "piece" },
+  { id = "pita-bread", amount = 4, unit = "piece" },
 ]
 steps = [
-  "Drain and rinse the chickpeas. Roughly chop the onion and garlic and chop the parsley.",
+  "The night before, soak the dried chickpeas in plenty of cold water overnight.",
+  "In the morning, drain the chickpeas very well and pat them dry, then roughly chop the onion and garlic and chop the parsley.",
   "Blend the chickpeas, onion, garlic, parsley, cumin powder, coriander powder, salt and all-purpose flour to a coarse, firm mixture.",
-  "Heat the oven to 200°C and line a tray with baking paper brushed with a little of the oil.",
+  "Heat the oven to 190°C, line a tray with baking paper and brush it generously with most of the oil.",
   "Shape the mixture into patties about 5 cm across, lay them on the tray and drizzle with the rest of the oil.",
-  "Bake for 15 minutes, turning once, until golden and firm.",
+  "Bake for 25 to 30 minutes, turning halfway, until deep golden and crisp on both sides.",
   "Dice the tomato. Warm the pita bread in a dry pan for 20 seconds per side and open each into a pocket.",
   "Taste a falafel and add a little salt to the mixture next time if needed.",
   "Fill each pita with falafel and tomato, then cool and pack them in the tiffin box.",
@@ -6430,7 +6437,7 @@ id = "01a2447e-ee0d-78c0-91e6-2e09d2f12098"
 name = "Aloo Gobi Paratha"
 serves = 4
 prep_minutes = 20
-cook_minutes = 10
+cook_minutes = 35
 plan_ahead = { wait_minutes = 480, note = "boil and grate the potato overnight" }
 cuisine = "north-indian"
 courses = ["rice-breads", "mains"]
@@ -6448,12 +6455,13 @@ ingredients = [
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "cumin-powder", amount = 0.5, unit = "tsp" },
   { id = "coriander-leaves", to_taste = true },
-  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
 ]
 steps = [
   "The night before, boil the potato until soft, then peel, grate and chill it overnight.",
   "In the morning, mix the whole-wheat flour, gram flour and a little of the salt, then add the water a little at a time to make a soft dough.",
-  "Grate the cauliflower and mix it with the grated potato, grated ginger, turmeric, cumin powder, chopped coriander leaves and the rest of the salt.",
+  "Grate the cauliflower and the ginger. Heat a little of the oil in a pan over medium heat and saute the grated cauliflower and ginger for 5 to 6 minutes, until dry and no longer raw-smelling, then cool.",
+  "Mix the cooled cauliflower with the grated potato, turmeric, cumin powder, chopped coriander leaves and the rest of the salt.",
   "Divide the dough into balls about 5 cm across and the filling into as many portions, stuff each dough ball with filling and roll out gently into 16 cm parathas.",
   "Cook each paratha on a hot tawa for 2 minutes per side, brushing with a little of the oil, until golden brown spots form.",
   "Taste a torn edge and add a little salt to the filling if needed.",
@@ -6465,7 +6473,7 @@ id = "01a2447e-ee0e-774c-bfe0-e6c969b2692d"
 name = "Beetroot Paratha"
 serves = 3
 prep_minutes = 20
-cook_minutes = 10
+cook_minutes = 28
 cuisine = "north-indian"
 courses = ["rice-breads", "breakfast"]
 moods = ["savoury", "comforting"]
@@ -6580,19 +6588,19 @@ ingredients = [
   { id = "water", to_taste = true },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "onion", amount = 1, unit = "small" },
-  { id = "chana-dal", amount = 0.25, unit = "cup" },
+  { id = "chana-dal", amount = 1, unit = "tsp" },
   { id = "oil", amount = 2, unit = "tsp" },
   { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
   { id = "urad-dal", amount = 1, unit = "tbsp" },
   { id = "curry-leaves", to_taste = true },
-  { id = "peas", amount = 0.75, unit = "cup" },
+  { id = "peas", amount = 0.333, unit = "cup" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Boil the rice vermicelli in plenty of water for 3 minutes, until just soft, then drain and rinse under cold water.",
   "Finely chop the tomato and onion.",
-  "Soak the chana dal in plenty of warm water for 10 minutes, then drain. Heat the oil in a pan and fry the mustard seeds, urad dal and chana dal for 2 minutes, until golden, then add the curry leaves.",
+  "Heat the oil in a pan over medium heat and fry the mustard seeds, urad dal and chana dal for 1 to 2 minutes, until the dals turn golden, then add the curry leaves.",
   "Add the onion and cook for 3 minutes, then add the tomato, peas, turmeric and salt and cook for 5 minutes, until the tomato is jammy and the peas tender.",
   "Fold in the drained rice vermicelli and toss for 2 minutes, until hot and evenly coated.",
   "Taste and add a little salt if needed.",
@@ -6707,7 +6715,7 @@ id = "01a2447e-ee19-7e27-91f6-6849d526334b"
 name = "Pearl Millet Pongal"
 serves = 3
 prep_minutes = 10
-cook_minutes = 20
+cook_minutes = 25
 cuisine = "south-indian"
 courses = ["breakfast", "mains"]
 moods = ["savoury", "comforting", "hearty"]
@@ -6726,8 +6734,8 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the pearl millet and moong dal together and soak for 10 minutes.",
-  "Cook the pearl millet and moong dal in four times their volume of the water for 18 minutes, until very soft, then lightly mash.",
+  "Pulse the pearl millet in a mixer to a coarse, gritty texture, then rinse it two or three times with the moong dal and drain.",
+  "Pressure-cook the pearl millet and moong dal with four times their volume of the water over medium heat for 6 to 7 whistles, about 15 minutes, until very soft and porridge-like, let the pressure drop, then mash lightly, adding hot water if it is stiff.",
   "Coarsely crush the black pepper and cumin seeds and grate the ginger.",
   "Heat the ghee in a pan and fry the crushed pepper and cumin for 1 minute, then add the ginger, curry leaves and asafoetida and cook for 30 seconds, until fragrant.",
   "Fold this over the mash with the salt and mix well.",
@@ -6881,14 +6889,12 @@ name = "Tendli Bhaat"
 serves = 3
 prep_minutes = 10
 cook_minutes = 20
-plan_ahead = { wait_minutes = 480, note = "soak the chana dal overnight" }
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting", "hearty"]
 also_known_as = ["tondli bhaat", "ivy gourd rice"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Kachumber Salad, Cucumber Raita, Mint Chutney
 ingredients = [
-  { id = "chana-dal", amount = 0.5, unit = "cup" },
   { id = "water", to_taste = true },
   { id = "rice", amount = 0.75, unit = "cup" },
   { id = "ivy-gourd", amount = 200, unit = "g" },
@@ -6901,10 +6907,9 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "The night before, soak the chana dal in plenty of water overnight.",
-  "In the morning, rinse the rice and soak it for 10 minutes. Drain the chana dal.",
+  "Rinse the rice and soak it for 10 minutes, then drain.",
   "Slice the ivy gourd lengthways and finely chop the onion.",
-  "Heat the oil in a pan and fry the mustard seeds for 30 seconds, then add the curry leaves, onion, ivy gourd and drained chana dal and cook for 5 minutes.",
+  "Heat the oil in a pan and fry the mustard seeds for 30 seconds, then add the curry leaves, onion and ivy gourd and cook for 5 minutes, until the onion is soft and the ivy gourd edges soften.",
   "Add the goda masala, turmeric, salt, the drained rice and twice the rice's volume of the water and cook for 14 minutes, until tender and dry.",
   "Taste and add a little salt if needed.",
   "Spread it out to cool completely before closing the tiffin box.",
@@ -7050,15 +7055,13 @@ id = "01a2447e-ee2a-771d-a2b3-0051dfb067d8"
 name = "Labra Rice"
 serves = 3
 prep_minutes = 10
-cook_minutes = 20
-plan_ahead = { wait_minutes = 480, note = "soak the chana dal overnight" }
+cook_minutes = 30
 cuisine = "east-indian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting", "hearty"]
 also_known_as = ["bengali labra bhat", "mixed vegetable rice"]
 pairs_with = ["01a18b6c-2314-7050-bfd8-e8715f0078ad", "01a18b54-81de-7c22-a0d5-0f614ac75269", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Begun Bhaja, Tomato Chutney, Cucumber Raita
 ingredients = [
-  { id = "chana-dal", amount = 0.5, unit = "cup" },
   { id = "water", to_taste = true },
   { id = "rice", amount = 0.75, unit = "cup" },
   { id = "pumpkin", amount = 150, unit = "g" },
@@ -7069,13 +7072,13 @@ ingredients = [
   { id = "panch-phoron", amount = 0.5, unit = "tsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
+  { id = "sugar", amount = 0.5, unit = "tsp" },
 ]
 steps = [
-  "The night before, soak the chana dal in plenty of water overnight.",
-  "In the morning, rinse the rice and cook it in twice its volume of the water for 14 minutes, until tender, then spread it out to cool.",
-  "Drain the chana dal. Dice the pumpkin and brinjal and cut the french beans small. Grate the ginger.",
-  "Heat the mustard oil until it just smokes, fry the panch phoron for 30 seconds, then add the ginger, drained chana dal and all the vegetables with the turmeric and salt.",
-  "Cover and cook for 10 minutes, until the vegetables are soft and dry, then fold them through the rice.",
+  "Rinse the rice and cook it in twice its volume of the water for 14 minutes, until tender, then spread it out to cool.",
+  "Dice the pumpkin and brinjal and cut the french beans small. Grate the ginger.",
+  "Heat the mustard oil until it just smokes, fry the panch phoron for 30 seconds, then add the ginger and all the vegetables with the turmeric and salt.",
+  "Cover and cook over low heat for 12 to 15 minutes, stirring now and then, until the vegetables are very soft and just holding their shape, then stir in the sugar and fold through the rice.",
   "Taste and add a little salt if needed.",
   "Spread it out to cool completely before closing the tiffin box.",
 ]
@@ -7117,7 +7120,7 @@ id = "01a2447e-ee2c-75c5-afc3-fb4f4ae7680e"
 name = "Dalma Khichdi"
 serves = 3
 prep_minutes = 10
-cook_minutes = 20
+cook_minutes = 25
 cuisine = "east-indian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting", "hearty"]
@@ -7139,7 +7142,7 @@ ingredients = [
 steps = [
   "Rinse the rice and toor dal together and soak for 10 minutes.",
   "Dice the pumpkin and the raw banana. Grate the ginger.",
-  "Cook the rice and dal with the pumpkin, raw banana, turmeric and salt in four times their volume of the water for 16 minutes, until soft, then lightly mash.",
+  "Pressure-cook the rice and dal with the pumpkin, raw banana, turmeric, salt and four times their volume of the water over medium heat for 3 to 4 whistles, about 12 minutes, let the pressure drop, then mash lightly until soft and porridge-like.",
   "Heat the ghee in a small pan and fry the cumin seeds for 30 seconds, then add the ginger and curry leaves and cook for 30 seconds, until fragrant.",
   "Fold the tempering through the khichdi.",
   "Taste and add a little salt if needed.",
@@ -7185,67 +7188,68 @@ steps = [
 id = "01a2447e-ee2e-740b-9d8c-49d101b91473"
 name = "Enduri Pitha"
 serves = 3
-prep_minutes = 15
-cook_minutes = 15
-plan_ahead = { wait_minutes = 480, note = "soak the urad dal overnight" }
+prep_minutes = 20
+cook_minutes = 25
+plan_ahead = { wait_minutes = 720, note = "soak and ferment the batter overnight" }
 cuisine = "east-indian"
 courses = ["breakfast", "snacks-starters"]
-moods = ["savoury", "comforting"]
-also_known_as = ["bhapa pitha", "steamed rice lentil cake"]
-pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a18b54-81de-7c22-a0d5-0f614ac75269", "01a18b6c-2314-7050-bfd8-e8715f0078ad"]  # Coconut Chutney, Tomato Chutney, Begun Bhaja
+moods = ["sweet", "comforting"]
+also_known_as = ["haladi patra pitha", "turmeric leaf pitha"]
 ingredients = [
   { id = "urad-dal", amount = 0.5, unit = "cup" },
   { id = "water", to_taste = true },
   { id = "rice-flour", amount = 1, unit = "cup" },
   { id = "salt", to_taste = true },
   { id = "coconut", amount = 0.333, unit = "cup" },
-  { id = "ginger", amount = 1, unit = "tsp" },
-  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
-  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "jaggery", amount = 3, unit = "tbsp" },
+  { id = "green-cardamom", amount = 3, unit = "piece" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "turmeric-leaves", amount = 6, unit = "leaf" },
 ]
 steps = [
-  "The night before, soak the urad dal in plenty of water overnight.",
-  "In the morning, drain the urad dal and grind it with a little of the water to a smooth, thick batter, then mix in the rice flour and salt.",
-  "Grate the coconut and ginger and mix them with the cumin seeds.",
-  "Heat the oil in a small pan and cook the coconut mixture for 2 minutes, until fragrant.",
-  "Spread the batter into greased small moulds, spoon the coconut filling into the centre of each and cover with more batter.",
-  "Steam the pithas for 12 minutes, until firm and a skewer comes out clean.",
+  "The day before, soak the urad dal in plenty of water for 4 hours.",
+  "In the evening, drain the urad dal and grind it with a little of the water to a smooth, thick batter, then mix in the rice flour and salt. Cover and leave in a warm spot overnight to ferment, until risen and lightly sour.",
+  "In the morning, coarsely crush the black pepper and stir it into the batter.",
+  "Grate the coconut and crush the seeds of the green cardamom to a powder.",
+  "Cook the coconut, jaggery and cardamom over low heat for 5 to 7 minutes, stirring, until the jaggery melts and coats the coconut, then cool.",
+  "Wash the turmeric leaves and pat them dry. Spread a thin layer of the batter over one half of each leaf, spoon some of the coconut filling along the middle and fold the leaf over to close it, pressing the edges.",
+  "Steam the folded leaves over a medium-high heat for 15 to 20 minutes, until the leaves darken, the pithas are firm and a skewer comes out clean.",
   "Taste one once cool enough and add a little salt to the batter if needed.",
-  "Cool the pithas completely, then pack them in the tiffin box.",
+  "Cool the pithas completely in their leaves, then peel off the turmeric leaves and pack the pithas in the tiffin box.",
 ]
 
 [[recipe]]
 id = "01a2447e-ee2f-7e0f-800e-51fa16a537b1"
-name = "Matar Kochuri"
+name = "Baked Matar Kachori"
 serves = 4
 prep_minutes = 20
-cook_minutes = 10
-plan_ahead = { wait_minutes = 480, note = "boil the peas overnight" }
+cook_minutes = 30
 cuisine = "east-indian"
 courses = ["snacks-starters", "rice-breads"]
 moods = ["savoury", "comforting", "crispy"]
-also_known_as = ["koraishutir kochuri", "green pea kachori"]
+also_known_as = ["green pea kachori"]
 pairs_with = ["01a18b54-81de-7c22-a0d5-0f614ac75269", "01a18b6c-2314-7050-bfd8-e8715f0078ad", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Tomato Chutney, Begun Bhaja, Cucumber Raita
 ingredients = [
   { id = "peas", amount = 1.5, unit = "cup" },
   { id = "whole-wheat-flour", amount = 2, unit = "cup" },
-  { id = "gram-flour", amount = 0.25, unit = "cup" },
   { id = "salt", to_taste = true },
   { id = "water", to_taste = true },
   { id = "ginger", amount = 1, unit = "tsp" },
   { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
   { id = "asafoetida", amount = 0.25, unit = "tsp" },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 0.5, unit = "tsp" },
+  { id = "oil", amount = 3, unit = "tbsp" },
 ]
 steps = [
-  "The night before, boil the peas in plenty of water until soft, then drain and chill overnight.",
-  "In the morning, heat the oven to 200°C and line a tray with baking paper.",
-  "Mix the whole-wheat flour, gram flour and a little of the salt, then add the water a little at a time to make a soft dough.",
-  "Coarsely grind the boiled peas with the grated ginger, cumin seeds, asafoetida and the rest of the salt.",
+  "Boil the peas in plenty of water for 3 minutes, until just soft, then drain well.",
+  "Heat the oven to 200°C and line a tray with baking paper.",
+  "Rub two-thirds of the oil and a little of the salt into the whole-wheat flour with your fingertips for 2 minutes, until it holds together when pressed in a fist, then add the water a little at a time to make a firm but smooth dough.",
+  "Peel and finely grate the ginger.",
+  "Coarsely grind the boiled peas with the grated ginger, cumin seeds, asafoetida, sugar and the rest of the salt.",
   "Cook the pea paste in a dry pan for 2 minutes, until dry, then divide the dough into balls about 4 cm across, stuff each with the paste and roll out gently.",
-  "Brush the kochuris with a little of the oil and bake for 10 minutes, until puffed and golden.",
+  "Brush the kachoris with the rest of the oil and bake for 20 to 25 minutes, turning them over once halfway, until crisp and golden on both sides.",
   "Taste one and add a little salt to the filling if needed.",
-  "Cool the kochuris on a rack, then pack them in the tiffin box.",
+  "Cool the kachoris on a rack, then pack them in the tiffin box.",
 ]
 
 [[recipe]]
@@ -7786,7 +7790,7 @@ id = "01a2447e-ee4b-7fff-be77-2f39c40d9b72"
 name = "Gateau au Yaourt"
 serves = 5
 prep_minutes = 10
-cook_minutes = 20
+cook_minutes = 40
 cuisine = "french"
 courses = ["snacks-starters", "breakfast"]
 moods = ["sweet", "comforting"]
@@ -7794,19 +7798,18 @@ also_known_as = ["french yogurt cake", "yogurt loaf cake"]
 ingredients = [
   { id = "curd", amount = 0.5, unit = "cup" },
   { id = "egg", amount = 3, unit = "piece" },
-  { id = "sugar", amount = 0.25, unit = "cup" },
-  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "sugar", amount = 5, unit = "tbsp" },
+  { id = "oil", amount = 0.333, unit = "cup" },
   { id = "vanilla-extract", amount = 1, unit = "tsp" },
   { id = "all-purpose-flour", amount = 1.5, unit = "cup" },
-  { id = "milk-powder", amount = 5, unit = "tbsp" },
   { id = "baking-powder", amount = 2, unit = "tsp" },
 ]
 steps = [
   "Heat the oven to 180°C and line a small loaf tin with baking paper.",
   "Whisk the curd, eggs and sugar together for 2 minutes, until smooth.",
   "Whisk in the oil and vanilla extract.",
-  "Fold in the all-purpose flour, milk powder and baking powder to a smooth batter.",
-  "Pour into the tin and bake for 20 minutes, until risen, golden and a skewer comes out clean.",
+  "Fold in the all-purpose flour and baking powder to a smooth, thick batter, without overmixing.",
+  "Pour into the tin and bake for 35 to 40 minutes, until risen, golden on top and a skewer pushed into the centre comes out clean.",
   "Taste a little once cooled and note if the next one needs a touch more vanilla extract.",
   "Cool the cake completely, cut into slices, and pack them in the tiffin box.",
 ]
@@ -7884,7 +7887,7 @@ id = "01a2447e-ee4e-793b-8fde-73a1f83e24bb"
 name = "Pimientos Rellenos de Arroz"
 serves = 3
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 45
 cuisine = "spanish-portuguese"
 courses = ["mains", "rice-breads"]
 moods = ["savoury", "comforting", "hearty"]
@@ -7898,7 +7901,7 @@ ingredients = [
   { id = "tomato", amount = 1, unit = "small" },
   { id = "onion", amount = 1, unit = "small" },
   { id = "garlic", amount = 2, unit = "clove" },
-  { id = "olive-oil", amount = 2, unit = "tsp" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
   { id = "paprika", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "cheddar", amount = 80, unit = "g" },
@@ -7907,8 +7910,9 @@ steps = [
   "Cook the rice in twice its volume of the water for 14 minutes, until tender, then spread it out to cool.",
   "Heat the oven to 200°C and line a tray with baking paper.",
   "Halve the bell peppers lengthways and remove the seeds. Drain and rinse the chickpeas. Finely chop the tomato, onion and garlic.",
-  "Heat the olive oil in a pan and cook the onion and garlic for 3 minutes, then add the tomato, paprika, chickpeas and salt and cook for 3 minutes.",
-  "Fold the rice into the chickpea mixture, spoon it into the bell pepper halves and top with the grated cheddar, then bake for 15 minutes, until the peppers are soft and the cheddar is golden.",
+  "Brush the bell pepper halves with a little of the olive oil and bake them cut side up for 15 to 20 minutes, until they start to soften and wrinkle.",
+  "Heat the rest of the olive oil in a pan and cook the onion and garlic for 3 minutes, then add the tomato, paprika, chickpeas and salt and cook for 3 minutes.",
+  "Fold the rice into the chickpea mixture, spoon it into the bell pepper halves and top with the grated cheddar, then bake for 15 to 20 minutes, until the peppers are soft when pierced and the cheddar is golden.",
   "Taste a little of the filling and add a little salt if needed.",
   "Cool the stuffed peppers completely, then pack them in the tiffin box.",
 ]
@@ -8165,14 +8169,14 @@ ingredients = [
   { id = "butter", amount = 1, unit = "tbsp" },
   { id = "all-purpose-flour", amount = 1, unit = "cup" },
   { id = "milk", amount = 0.5, unit = "cup" },
-  { id = "egg", amount = 6, unit = "piece" },
+  { id = "egg", amount = 7, unit = "piece" },
   { id = "sugar", amount = 1, unit = "tbsp" },
   { id = "baking-powder", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Heat the oven to 180°C and grease a muffin tin with a little of the butter.",
-  "Whisk the all-purpose flour, milk, some of the eggs (keep one for each muffin hole), the sugar, baking powder and a little of the salt to a smooth batter.",
+  "Whisk the all-purpose flour, milk, one of the eggs, the sugar, baking powder and a little of the salt to a smooth, pourable batter.",
   "Melt the rest of the butter and whisk it in.",
   "Spoon the batter into the muffin holes until half full, then crack one whole egg into each hole.",
   "Sprinkle the eggs with the rest of the salt and bake for 18 minutes, until risen, golden and the egg is fully set.",
@@ -8453,28 +8457,27 @@ id = "01a2447e-ee66-7cca-9ba1-69dcd23f061a"
 name = "Ciambellone"
 serves = 6
 prep_minutes = 10
-cook_minutes = 20
+cook_minutes = 40
 cuisine = "italian"
 courses = ["snacks-starters", "breakfast"]
 moods = ["sweet", "comforting"]
 also_known_as = ["italian ring cake", "ciambella cake"]
 ingredients = [
   { id = "egg", amount = 4, unit = "piece" },
-  { id = "sugar", amount = 0.333, unit = "cup" },
+  { id = "sugar", amount = 6, unit = "tbsp" },
   { id = "milk", amount = 0.5, unit = "cup" },
-  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 0.5, unit = "cup" },
   { id = "vanilla-extract", amount = 1, unit = "tsp" },
   { id = "lemon", amount = 1, unit = "small" },
   { id = "all-purpose-flour", amount = 2, unit = "cup" },
-  { id = "milk-powder", amount = 6, unit = "tbsp" },
   { id = "baking-powder", amount = 1, unit = "tbsp" },
 ]
 steps = [
   "Heat the oven to 175°C and grease a ring tin.",
   "Whisk the eggs and sugar together for 3 minutes, until pale and thick.",
   "Whisk in the milk, oil, vanilla extract and the grated zest of the lemon.",
-  "Fold in the all-purpose flour, milk powder and baking powder to a smooth batter.",
-  "Pour into the tin and bake for 20 minutes, until risen, golden and a skewer comes out clean.",
+  "Fold in the all-purpose flour and baking powder until just smooth, without overmixing.",
+  "Pour into the tin and bake for 35 to 40 minutes, until risen, golden and a skewer pushed into the thickest part comes out clean.",
   "Taste a little once cooled and note if the next one needs a touch more lemon zest.",
   "Cool the cake completely, cut into slices, and pack them in the tiffin box.",
 ]
@@ -8582,7 +8585,7 @@ id = "01a2447e-ee6b-7ab4-9541-0d11a4e94036"
 name = "Papoutsakia"
 serves = 3
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 50
 cuisine = "mediterranean"
 courses = ["mains", "snacks-starters"]
 moods = ["savoury", "comforting", "hearty"]
@@ -8604,8 +8607,9 @@ steps = [
   "Rinse the masoor dal and cook it in plenty of water for 12 minutes, until soft, then drain.",
   "Heat the oven to 200°C and line a tray with baking paper.",
   "Halve the brinjals lengthways, scoop out some flesh and chop it. Finely chop the tomato, onion and chopped brinjal flesh and crush the garlic.",
-  "Heat the olive oil in a pan and cook the onion, garlic and brinjal flesh for 4 minutes, then add the tomato, oregano, cooked masoor dal and salt and cook for 3 minutes, until thick.",
-  "Spoon the filling into the brinjal halves, crumble the feta on top and bake for 15 minutes, until the brinjal is soft and the top is golden.",
+  "Brush the brinjal halves with a little of the olive oil and roast them cut side down for 30 to 35 minutes, until very soft and a knife slides through easily.",
+  "Heat the rest of the olive oil in a pan and cook the onion, garlic and brinjal flesh for 4 minutes, then add the tomato, oregano, cooked masoor dal and salt and cook for 3 minutes, until thick.",
+  "Spoon the filling into the brinjal halves, crumble the feta on top and bake for 15 to 20 minutes, until the top is golden.",
   "Taste a little of the filling and add a little salt if needed.",
   "Cool the stuffed brinjals completely, then pack them in the tiffin box.",
 ]

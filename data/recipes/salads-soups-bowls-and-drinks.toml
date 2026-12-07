@@ -518,16 +518,16 @@ ingredients = [
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "ginger", amount = 1, unit = "piece" },
   { id = "soy-sauce", amount = 2, unit = "tbsp" },
-  { id = "oyster-sauce", amount = 1, unit = "tbsp" },
+  { id = "vegetarian-oyster-sauce", amount = 1, unit = "tbsp" },
   { id = "cornflour", amount = 1, unit = "tsp" },
   { id = "toasted-sesame-oil", amount = 1, unit = "tsp" },
   { id = "oil", amount = 2, unit = "tbsp" },
   { id = "water", amount = 0.25, unit = "cup" },
 ]
 steps = [
-  "Cut the broccoli into small florets, slice the bell pepper, cut the carrot into thin slices on the diagonal and slice the mushrooms.",
-  "Chop the garlic and ginger. Whisk the soy sauce, oyster sauce, cornflour and the water into a sauce.",
-  "Heat the oil in a wok over high heat. Stir-fry the broccoli, carrot and french beans, cut into lengths, for 3 minutes.",
+  "Cut the broccoli into small florets, slice the bell pepper, cut the carrot into thin slices on the diagonal, cut the french beans into short lengths and slice the mushrooms.",
+  "Chop the garlic and ginger. Whisk the soy sauce, vegetarian oyster sauce, cornflour and the water into a sauce.",
+  "Heat the oil in a wok over high heat. Stir-fry the broccoli, carrot and french beans for 3 minutes, until bright and starting to soften.",
   "Add the bell pepper and mushrooms and toss for 2 minutes, until just tender but still crisp.",
   "Add the garlic and ginger for 30 seconds, then pour in the sauce and toss for 1 minute, until glossy.",
   "Taste and adjust. Drizzle with the toasted sesame oil and serve hot.",
@@ -771,6 +771,7 @@ ingredients = [
   { id = "sugar", amount = 0.33, unit = "cup" },
   { id = "mint", amount = 4, unit = "sprig" },
   { id = "water", amount = 5, unit = "cup" },
+  { id = "ice", to_taste = true },
 ]
 steps = [
   "Bring half the water to a boil. Take it off the heat, add the black tea and steep for 4 minutes. Do not steep longer or it turns bitter.",
@@ -797,6 +798,7 @@ ingredients = [
   { id = "sugar", amount = 0.75, unit = "cup" },
   { id = "mint", amount = 4, unit = "sprig" },
   { id = "water", amount = 6, unit = "cup" },
+  { id = "ice", to_taste = true },
 ]
 steps = [
   "Heat the sugar with a little of the water in a pan over low heat for 2 to 3 minutes, stirring, until dissolved. Cool.",
