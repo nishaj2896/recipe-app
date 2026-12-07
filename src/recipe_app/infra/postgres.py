@@ -856,8 +856,10 @@ def _named(query: RecipeQuery) -> CTE:
 
     Rows come from ix_recipe_search_names_text_trgm, which serves both LIKEs
     and the % operator. Search keys hold no % or _ (the key folds them to
-    spaces), so neither LIKE needs escaping. A few thousand recipes at most,
-    so materialized once and read by the counts and the page alike.
+    spaces), so neither LIKE needs escaping. Thousands of recipes at most,
+    even for a two-letter key, so materialized once and read by the counts
+    and the page alike. The counts skip `recipes` without food rules: the
+    foreign keys on both match tables guarantee each id is a recipe.
     """
     names = recipe_search_names.c
     key = bindparam("q", query.key, type_=Text)
