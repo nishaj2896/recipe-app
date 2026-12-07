@@ -15,8 +15,10 @@ jobs:
   check:
     name: every photo is on images.stovekin.app
     runs-on: ubuntu-latest
-    # About 1,400 requests spaced 0.15 s apart, to stay under the rate limit.
-    timeout-minutes: 15
+    # About 2,300 requests (dish and ingredient photos) spaced 0.15 s apart,
+    # to stay under the rate limit: about 15 minutes, so this leaves room
+    # for the catalog to roughly double.
+    timeout-minutes: 40
     steps:
       # Actions are pinned to a full commit SHA, because a tag can be moved to different code.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
