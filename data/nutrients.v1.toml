@@ -2909,6 +2909,19 @@ sugar_g = 13.7
 iron_mg = 0.16
 
 [[nutrients]]
+id = "mangodi"
+fdc_id = 174256  # Mung beans, mature seeds, raw
+state = "dry"
+kcal = 347
+protein_g = 23.9
+carbs_g = 62.6
+fat_g = 1.1
+fibre_g = 16.3
+sugar_g = 6.6
+proxy = true  # no USDA record for sun-dried moong dal nuggets; they are ground moong dal dried
+iron_mg = 6.74
+
+[[nutrients]]
 id = "maple-syrup"
 fdc_id = 169661  # Syrups, maple
 state = "as-sold"
