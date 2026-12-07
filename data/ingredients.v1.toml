@@ -393,6 +393,14 @@ category = "vegetables"
 image = { version = "4d12db743b64", sizes = [400, 800], alt = "Cucumber" }
 
 [[ingredient]]
+id = "dried-gunda"
+name = "Dried gunda"
+class = "A"
+diet = "vegan"
+category = "vegetables"
+search_terms = ["gunda", "lasoda", "lasora", "dried lasoda"]
+
+[[ingredient]]
 id = "dried-mushrooms"
 name = "Dried mushrooms"
 class = "B"
@@ -572,6 +580,14 @@ diet = "vegan"
 category = "vegetables"
 image = { version = "39ec93ebc1b7", sizes = [400, 800], alt = "Kombu" }
 search_terms = ["dried kelp"]
+
+[[ingredient]]
+id = "kumatiya"
+name = "Kumatiya"
+class = "A"
+diet = "vegan"
+category = "vegetables"
+search_terms = ["kumat", "kumtiya", "dried acacia seeds"]
 
 [[ingredient]]
 id = "leek"
@@ -879,6 +895,16 @@ category = "vegetables"
 allergens = ["sulphites"]
 
 [[ingredient]]
+id = "sundakkai-vathal"
+name = "Sundakkai vathal"
+class = "A"
+diet = "vegetarian"
+category = "vegetables"
+allergens = ["dairy"]
+search_terms = ["dried turkey berries", "sundaikkai vathal", "sundakkai vatral", "turkey berry vathal"]
+jain = false
+
+[[ingredient]]
 id = "sweet-potato"
 name = "Sweet potato"
 class = "A"
@@ -987,6 +1013,14 @@ class = "A"
 diet = "non_veg"
 category = "meat-and-poultry"
 image = { version = "4d4a01f58da3", sizes = [400, 800], alt = "Beef" }
+
+[[ingredient]]
+id = "beef-bones"
+name = "Beef bones"
+class = "A"
+diet = "non_veg"
+category = "meat-and-poultry"
+search_terms = ["marrow bones", "soup bones", "beef marrow bones"]
 
 [[ingredient]]
 id = "beef-mince"
@@ -1678,6 +1712,14 @@ diet = "vegan"
 category = "dals-and-pulses"
 image = { version = "4c037df5e6e2", sizes = [400, 800], alt = "Kidney beans" }
 search_terms = ["red kidney beans", "canned kidney beans", "rajma"]
+
+[[ingredient]]
+id = "mangodi"
+name = "Mangodi"
+class = "A"
+diet = "vegan"
+category = "dals-and-pulses"
+search_terms = ["mangori", "moong wadi", "moong dal wadi", "moong badi", "sun-dried moong dal nuggets"]
 
 [[ingredient]]
 id = "masoor-dal"
@@ -2517,7 +2559,7 @@ name = "Seeraga samba rice"
 class = "A"
 diet = "vegan"
 category = "rice-and-grains"
-search_terms = ["jeeraga samba rice", "jeera samba rice"]
+search_terms = ["jeeraga samba rice", "jeera samba rice", "jeerakasala rice", "kaima rice"]
 
 [[ingredient]]
 id = "sorghum"
@@ -4375,6 +4417,14 @@ category = "spices-and-seasonings"
 search_terms = ["anardana"]
 
 [[ingredient]]
+id = "dried-raw-mango"
+name = "Dried raw mango"
+class = "A"
+diet = "vegan"
+category = "spices-and-seasonings"
+search_terms = ["dried raw mango slices", "amchur slices", "aam ki khatai", "sukhi kairi"]
+
+[[ingredient]]
 id = "dried-red-chillies"
 name = "Dried red chillies"
 class = "S"
@@ -5175,6 +5225,15 @@ class = "B"
 diet = "vegan"
 category = "sauces-and-condiments"
 image = { version = "95bc33cb7134", sizes = [400, 800], alt = "Capers" }
+
+[[ingredient]]
+id = "cayenne-pepper-sauce"
+name = "Cayenne pepper sauce"
+class = "B"
+diet = "vegan"
+category = "sauces-and-condiments"
+search_terms = ["buffalo hot sauce", "louisiana-style hot sauce"]
+jain = false
 
 [[ingredient]]
 id = "chicken-stock"

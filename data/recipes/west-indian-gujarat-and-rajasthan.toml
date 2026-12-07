@@ -33,11 +33,11 @@ ingredients = [
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "oil", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 0.75, unit = "cup" },
+  { id = "water", amount = 0.25, unit = "cup" },
 ]
 steps = [
   "Rinse the rice and urad dal and soak them together for 5 hours. Drain.",
-  "Grind them with the curd and the water into a slightly grainy batter, like fine sand. Cover and leave in a warm place for 8 hours or overnight, until risen and sour.",
+  "Grind them with the curd, adding the water a little at a time, into a thick, slightly grainy batter like idli batter. Cover and leave in a warm place for 8 hours or overnight, until risen and sour.",
   "Grind the ginger and green chillies to a paste and stir it into the batter with the salt and a spoonful of the oil.",
   "Bring a steamer to a boil and grease a round plate or tin about 20 cm across.",
   "Just before steaming, stir the fruit salt into the batter. It will froth up. Pour it into the plate at once, about 1.5 cm deep.",
@@ -1167,7 +1167,9 @@ pairs_with = ["01a18b5a-d343-7c1d-a464-f1e946eea2e3", "01a188a8-fea6-7a2f-b1f7-7
 ingredients = [
   { id = "ker", amount = 2, unit = "tbsp" },
   { id = "sangri", amount = 0.5, unit = "cup" },
-  { id = "dried-mango", amount = 4, unit = "piece" },
+  { id = "kumatiya", amount = 2, unit = "tbsp" },
+  { id = "dried-gunda", amount = 2, unit = "tbsp" },
+  { id = "dried-raw-mango", amount = 4, unit = "piece" },
   { id = "dried-red-chillies", amount = 4, unit = "piece" },
   { id = "raisins", amount = 1, unit = "tbsp" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
@@ -1183,7 +1185,7 @@ ingredients = [
   { id = "water", amount = 4, unit = "cup" },
 ]
 steps = [
-  "Rinse the ker, sangri and dried mango in several changes of water and soak them in plenty of water overnight.",
+  "Rinse the ker, sangri, kumatiya, dried gunda and dried raw mango in several changes of water and soak them in plenty of water overnight.",
   "Drain, then boil them in the water for 10 to 12 minutes, until the sangri are tender. Drain well.",
   "Heat the oil in a heavy pan over medium heat. Add the cumin seeds, fennel seeds, dried red chillies and asafoetida and let them sizzle for 20 seconds.",
   "Add the soaked vegetables with the turmeric, red chilli powder, coriander powder and salt. Fry for 5 minutes, stirring.",

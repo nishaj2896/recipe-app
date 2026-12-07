@@ -342,6 +342,7 @@ also_known_as = ["beef pho"]
 pairs_with = ["01a18c12-05d7-74e6-b16d-95b0ded08ba3", "01a18c12-05d5-7522-b0bf-1c1591a91e41"]  # Vietnamese Spring Rolls, Banh Mi
 ingredients = [
   { id = "beef", amount = 1, unit = "kg" },
+  { id = "beef-bones", amount = 1.5, unit = "kg" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "ginger", amount = 1, unit = "piece" },
   { id = "star-anise", amount = 4, unit = "piece" },
@@ -363,11 +364,11 @@ ingredients = [
   { id = "water", amount = 4, unit = "l" },
 ]
 steps = [
-  "Use beef brisket or shin, left whole, plus a small sirloin steak for slicing. Put the brisket in a pot of cold tap water, boil for 5 minutes, then drain and rinse.",
+  "Use beef brisket or shin, left whole, plus a small sirloin steak for slicing. Put the beef bones and brisket in a pot of cold tap water, boil hard for 5 minutes, then drain and rinse each piece well.",
   "Char the unpeeled onions and ginger directly over a gas flame or under a hot grill for 8 to 10 minutes, turning, until blackened in places. Rinse off the burnt skin.",
   "Toast the star anise, cinnamon sticks, cloves and coriander seeds in a dry pan for 2 minutes, until fragrant.",
-  "Put the brisket, onions, ginger, spices and the water in a large pot. Bring to a boil, then simmer uncovered on the lowest heat for 2 and a half hours, skimming often, until the brisket is tender.",
-  "Lift out the brisket and slice it thinly. Strain the broth and season with the fish sauce, rock sugar and salt.",
+  "Put the beef bones, brisket, onions, ginger, spices and the water in a large pot. Bring to a boil, then simmer uncovered on the lowest heat for 2 and a half hours, skimming often, until the brisket is tender.",
+  "Lift out the brisket and slice it thinly. Strain the broth, discarding the bones and spices, and season with the fish sauce, rock sugar and salt.",
   "Freeze the sirloin for 20 minutes, then slice it paper-thin. Soak the flat rice noodles as the packet says and blanch them for 30 seconds in boiling tap water.",
   "Divide the noodles between bowls and top with the brisket and raw sirloin. Ladle the boiling broth over so it cooks the sirloin.",
   "Taste the broth and adjust. Serve with the bean sprouts, thai basil, coriander leaves, lime wedges, sliced bird's eye chillies, sliced spring onions, hoisin sauce and sriracha at the table.",

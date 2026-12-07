@@ -101,6 +101,7 @@ export const ONION_GARLIC_IDS: ReadonlySet<string> = new Set([
   "barbecue-sauce",
   "black-bean-sauce",
   "cajun-seasoning",
+  "cayenne-pepper-sauce",
   "chicken-stock",
   "chilli-oil",
   "everything-bagel-seasoning",
@@ -181,6 +182,7 @@ export const GLUTEN_LABEL_CHECK_IDS: ReadonlySet<string> = new Set([
   "berbere",
   "biryani-masala",
   "cajun-seasoning",
+  "cayenne-pepper-sauce",
   "chaat-masala",
   "chai-masala",
   "chicken-stock",
@@ -349,6 +351,7 @@ export const NOT_HALAL_IDS: ReadonlySet<string> = new Set([
  */
 export const HALAL_MEAT_IDS: ReadonlySet<string> = new Set([
   "beef",
+  "beef-bones",
   "beef-mince",
   "beef-tallow",
   "chicken",

@@ -405,7 +405,7 @@ ingredients = [
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "garam-masala", amount = 1.5, unit = "tsp" },
-  { id = "water", amount = 450, unit = "ml" },
+  { id = "water", amount = 320, unit = "ml" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
@@ -846,7 +846,7 @@ also_known_as = ["ginger tofu donburi", "soy tofu rice bowl"]
 pairs_with = ["01a18c12-059c-795e-86e7-3cf49987770d", "01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-05ba-797e-a429-511c8aa7595c"]  # Edamame with Sea Salt, Cucumber Sunomono, Kongnamul Muchim
 ingredients = [
   { id = "sushi-rice", amount = 0.75, unit = "cup" },
-  { id = "water", amount = 400, unit = "ml" },
+  { id = "water", amount = 210, unit = "ml" },
   { id = "tofu", amount = 220, unit = "g" },
   { id = "carrot", amount = 1, unit = "medium" },
   { id = "ginger", amount = 15, unit = "g" },
@@ -859,7 +859,7 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the sushi rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
+  "Rinse the sushi rice until the water runs almost clear, then bring it to the boil with the water over medium heat, cover tightly and cook over low heat for 12 to 13 minutes, until the water is absorbed. Leave it covered off the heat for 10 minutes, then fluff it into tender, slightly sticky grains and spread it out to cool.",
   "Cut the tofu into cubes, shred the carrot, grate the ginger, crush the garlic and slice the spring onions.",
   "Heat the sesame oil in a pan, add the ginger, garlic and tofu and cook for 5 minutes, until golden.",
   "Add the edamame, carrot, soy sauce and mirin and cook for 3 minutes, then spoon it over the sushi rice and scatter with the spring onions.",
@@ -1213,7 +1213,7 @@ id = "01a2450d-23d7-7e9c-adf1-e33eaf30d074"
 name = "Caribbean Veg Rice Bowl"
 serves = 2
 prep_minutes = 15
-cook_minutes = 20
+cook_minutes = 25
 cuisine = "african-caribbean"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting", "hearty"]
@@ -1230,13 +1230,13 @@ ingredients = [
   { id = "allspice", amount = 1, unit = "tsp" },
   { id = "thyme", amount = 1, unit = "tsp" },
   { id = "coconut-milk", amount = 0.333, unit = "cup" },
-  { id = "water", amount = 220, unit = "ml" },
+  { id = "water", amount = 130, unit = "ml" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Rinse the rice. Chop the bell pepper and onion, crush the garlic and slice the spring onions. Drain and rinse the kidney beans.",
   "Heat the oil in a pan, add the onion, bell pepper and garlic and cook for 4 minutes, then stir in the allspice and thyme.",
-  "Add the rice, kidney beans, coconut milk and water and simmer, covered, for 14 minutes, until the rice is tender.",
+  "Add the rice, kidney beans, coconut milk and water, bring to the boil, then cover and simmer over low heat for 16 to 18 minutes, until the liquid is absorbed and the rice is tender and fluffy.",
   "Fluff the rice and fold in the spring onions, then spread it out to cool.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -1392,14 +1392,14 @@ steps = [
 
 [[recipe]]
 id = "01a24539-8dd6-7346-9f99-7e6c00362e30"
-name = "Rajma Stuffed Kulcha"
+name = "Masala Rajma Paratha"
 serves = 2
 prep_minutes = 20
 cook_minutes = 15
 cuisine = "north-indian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "spicy", "hearty"]
-also_known_as = ["rajma kulcha", "kidney bean stuffed flatbread"]
+also_known_as = ["spicy rajma paratha", "kidney bean stuffed flatbread"]
 pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Cucumber Raita, Kachumber Salad, Mint Chutney
 ingredients = [
   { id = "whole-wheat-flour", amount = 1, unit = "cup" },
@@ -1417,10 +1417,9 @@ ingredients = [
 steps = [
   "Knead the whole-wheat flour with a little of the oil, a little of the salt and the water into a soft dough, then rest it for 15 minutes.",
   "Drain and rinse the kidney beans, then mash them. Finely chop the onion and coriander leaves.",
-  "Mix the mashed kidney beans with the onion, ginger-garlic paste, garam masala, red chilli powder, chaat masala, coriander leaves and a little of the salt into a filling.",
-  "Divide the dough, stuff each piece with the filling and roll out into oval kulchas.",
-  "Cook each kulcha on a hot griddle with a little of the oil for 3 minutes each side, until golden spots appear.",
-  "Taste a little of the filling and add more salt if needed.",
+  "Mix the mashed kidney beans with the onion, ginger-garlic paste, garam masala, red chilli powder, chaat masala, coriander leaves and a little of the salt into a filling, then taste and add more salt if needed.",
+  "Divide the dough, stuff each piece with the filling and roll out into parathas.",
+  "Cook each paratha on a hot griddle with a little of the oil for 3 minutes each side, until golden spots appear.",
   "Cool the bread completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 20 to 30 seconds.",
 ]
 
@@ -1800,7 +1799,7 @@ steps = [
 id = "01a24539-8dd6-7281-a24c-b3401d1de9be"
 name = "Undhiyu Pulao"
 serves = 2
-prep_minutes = 20
+prep_minutes = 25
 cook_minutes = 25
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
@@ -1817,18 +1816,26 @@ ingredients = [
   { id = "brinjal", amount = 1, unit = "small" },
   { id = "raw-banana", amount = 1, unit = "small" },
   { id = "french-beans", amount = 80, unit = "g" },
-  { id = "coconut", amount = 15, unit = "g" },
+  { id = "potato", amount = 1, unit = "small" },
+  { id = "sweet-potato", amount = 1, unit = "small" },
+  { id = "coconut", amount = 30, unit = "g" },
+  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "ginger", amount = 10, unit = "g" },
   { id = "oil", amount = 1, unit = "tbsp" },
-  { id = "garam-masala", amount = 1, unit = "tsp" },
+  { id = "carom-seeds", amount = 0.25, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
 ]
 steps = [
   "Rinse the rice and cook it in half the water for 12 minutes, until tender, then spread it out to cool. Drain and rinse the butter beans.",
   "Mix the gram flour with half the fenugreek leaves, a little of the salt and a splash of the rest of the water into a stiff dough, then shape into small muthia dumplings.",
-  "Cut the brinjal and raw banana into 2 cm pieces, and trim and chop the french beans. Grind the coconut, green chillies and ginger into a coarse paste.",
-  "Heat the oil in a pan and cook the muthia for 4 minutes, until golden, then lift them out. Add the vegetables and the rest of the fenugreek leaves and cook for 7 minutes.",
-  "Add the coconut paste, garam masala, butter beans, muthia and the rest of the water and simmer for 5 minutes, until tender, then fold the undhiyu through the rice.",
+  "Cut the brinjal, raw banana, potato and sweet potato into 2 cm pieces, and trim and chop the french beans. Chop the coriander leaves, crush the green chillies and ginger, and squeeze the lemon. Mix the coconut, coriander leaves, crushed green chillies and ginger, coriander powder, cumin powder, sugar, lemon juice and a little of the salt into a green masala.",
+  "Heat the oil in a pan over a medium heat and fry the muthia for 4 to 5 minutes, turning, until golden, then lift them out. Add the carom seeds and asafoetida and let them sizzle for 20 seconds, then add the vegetables, the rest of the fenugreek leaves and half the green masala and cook for 7 minutes, stirring gently.",
+  "Add the rest of the green masala, butter beans, muthia and the rest of the water and simmer for 5 minutes, until tender, then fold the undhiyu through the rice.",
   "Taste and add more salt if needed.",
   "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
@@ -2709,11 +2716,12 @@ moods = ["tangy", "fresh-herby", "savoury"]
 also_known_as = ["gigantes plaki salad", "greek giant bean salad"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
 ingredients = [
-  { id = "butter-beans", amount = 600, unit = "g" },
+  { id = "butter-beans", amount = 300, unit = "g" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "spring-onions", amount = 3, unit = "piece" },
   { id = "olives", amount = 40, unit = "g" },
   { id = "feta", amount = 110, unit = "g" },
+  { id = "pita-bread", amount = 2, unit = "piece" },
   { id = "garlic", amount = 1, unit = "clove" },
   { id = "parsley", amount = 3, unit = "tbsp" },
   { id = "olive-oil", amount = 1, unit = "tbsp" },
@@ -2728,7 +2736,7 @@ steps = [
   "In the tiffin box, fold the butter beans, tomato, spring onions, olives and parsley together.",
   "Scatter the feta over the top.",
   "Taste and add more salt if needed, then pack the dressing in a separate pot.",
-  "Pack the salad in the tiffin box, keeping the dressing in a separate pot. Dress it and eat at room temperature.",
+  "Pack the salad in the tiffin box with the pita bread alongside, keeping the dressing in a separate pot. Dress it and eat at room temperature.",
 ]
 
 [[recipe]]
@@ -3047,23 +3055,22 @@ steps = [
 id = "01a24564-2d92-7560-bf0a-d18489e54304"
 name = "Rajasthani Mangodi Aloo Rice"
 serves = 2
-prep_minutes = 20
+prep_minutes = 15
 cook_minutes = 20
-plan_ahead = { wait_minutes = 120, note = "soak the moong dal 2 hours ahead" }
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "hearty", "savoury"]
 also_known_as = ["moong mangodi aloo rice", "rajasthani moong dumpling rice"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
 ingredients = [
-  { id = "moong-dal", amount = 0.5, unit = "cup" },
+  { id = "mangodi", amount = 0.5, unit = "cup" },
   { id = "rice", amount = 0.5, unit = "cup" },
   { id = "water", amount = 450, unit = "ml" },
   { id = "potato", amount = 2, unit = "small" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
-  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
@@ -3071,11 +3078,11 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Soak the moong dal for 2 hours, then drain and grind it into a coarse paste, shape into mangodi dumplings about 2 cm across and steam them for 8 minutes.",
+  "Heat the oil in a pan over a medium heat, add the mangodi and fry for 2 to 3 minutes, stirring, until golden brown, then lift them out.",
   "Rinse the rice and cook it in half the water for 12 minutes, until tender, then spread it out to cool.",
   "Dice the potato, chop the onion and tomato, and chop the coriander leaves.",
-  "Heat the oil in a pan, add the onion and cook for 4 minutes, then add the ginger-garlic paste, turmeric, red chilli powder and garam masala and cook for 1 minute.",
-  "Add the tomato and potato and cook for 4 minutes, then add the mangodi and the rest of the water and simmer for 8 minutes, until the potato is tender, and fold it through the rice with the coriander leaves.",
+  "Add the onion to the same oil over a medium heat and cook for 4 to 5 minutes, until soft and light golden, then add the ginger-garlic paste, turmeric, red chilli powder and garam masala and cook for 1 minute, until fragrant.",
+  "Add the tomato and potato and cook for 4 minutes, then add the mangodi and the rest of the water and simmer for 8 to 10 minutes, until the potato and mangodi are tender, and fold it through the rice with the coriander leaves.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
@@ -3194,35 +3201,36 @@ steps = [
 
 [[recipe]]
 id = "01a24564-2d9d-7323-a7e1-01044bac3b66"
-name = "Kashmiri Murgh Kokur Rice"
+name = "Kashmiri Kokur Yakhni Rice"
 serves = 2
 prep_minutes = 15
 cook_minutes = 25
 cuisine = "north-indian"
 courses = ["rice-breads", "mains"]
-moods = ["savoury", "spicy", "hearty"]
+moods = ["creamy", "savoury", "comforting"]
 also_known_as = ["kashmiri chicken yakhni rice", "murgh kokur rice"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Kachumber Salad, Cucumber Raita, Mint Chutney
 ingredients = [
   { id = "rice", amount = 0.75, unit = "cup" },
   { id = "water", amount = 450, unit = "ml" },
   { id = "chicken", amount = 300, unit = "g", nutrients = "chicken-thigh-boneless" },
-  { id = "onion", amount = 2, unit = "medium" },
-  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+  { id = "dried-mint", amount = 1, unit = "tbsp" },
   { id = "oil", amount = 1, unit = "tbsp" },
-  { id = "fennel-seeds", amount = 1, unit = "tsp" },
-  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
-  { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
-  { id = "curd", amount = 0.333, unit = "cup" },
-  { id = "garam-masala", amount = 1, unit = "tsp" },
+  { id = "fennel-seeds", amount = 1.5, unit = "tsp" },
+  { id = "dry-ginger-powder", amount = 0.5, unit = "tsp" },
+  { id = "asafoetida", amount = 0.25, unit = "tsp" },
+  { id = "bay-leaves", amount = 1, unit = "leaf" },
+  { id = "cloves", amount = 2, unit = "piece" },
+  { id = "green-cardamom", amount = 2, unit = "piece" },
+  { id = "curd", amount = 1.5, unit = "cup" },
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
-  "Cut the boneless chicken thigh into 2 cm pieces, slice the onion and chop the coriander leaves.",
-  "Heat the oil in a pan, add the fennel seeds, then the onion, and cook for 5 minutes, until golden, then add the ginger-garlic paste and red chilli powder and cook for 1 minute.",
-  "Add the chicken and cook for 5 minutes, then whisk in the curd on a low heat and simmer for 8 minutes, until cooked through with no pink inside, and stir in the garam masala.",
-  "Fold the murgh kokur through the rice with the coriander leaves.",
+  "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool. Make the yakhni while the rice cooks.",
+  "Cut the boneless chicken thigh into 2 cm pieces, grind the fennel seeds to a fine powder, whisk the curd until smooth and crush the dried mint.",
+  "Heat the oil in a pan over a medium heat, add the bay leaves, cloves, green cardamom and asafoetida for a few seconds, then add the chicken, ground fennel seeds, dry ginger powder and a little of the salt and cook for 5 to 6 minutes, until sealed.",
+  "Turn the heat to low, stir in the whisked curd and keep stirring until it comes to a simmer so it does not split, then simmer for 10 to 12 minutes, until the chicken is cooked through with no pink inside and the gravy is creamy and pale.",
+  "Pick out the bay leaves, cloves and green cardamom, then fold the kokur yakhni through the rice and scatter with the crushed dried mint.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
@@ -3573,7 +3581,7 @@ ingredients = [
   { id = "oil", amount = 2, unit = "tsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "black-pepper", amount = 1, unit = "tsp" },
-  { id = "water", amount = 450, unit = "ml" },
+  { id = "water", amount = 250, unit = "ml" },
   { id = "salt", to_taste = true },
 ]
 steps = [
@@ -3937,7 +3945,7 @@ ingredients = [
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 4, unit = "tbsp" },
   { id = "soy-sauce", amount = 2, unit = "tbsp" },
   { id = "red-wine-vinegar", amount = 1, unit = "tbsp" },
   { id = "cumin-powder", amount = 1, unit = "tsp" },
@@ -3946,7 +3954,7 @@ ingredients = [
 steps = [
   "Rinse the rice and cook it in the water for 12 minutes, until tender, then spread it out to cool.",
   "Cut the beef into thin strips, cut the potato into matchsticks, slice the onion and tomato into wedges, and chop the garlic and coriander leaves.",
-  "Fry the potato matchsticks in half the oil for 6 minutes, until crisp, then lift out.",
+  "Heat most of the oil in a frying pan over a medium-high heat and fry the potato matchsticks for 6 to 8 minutes, turning, until golden and crisp, then lift them out onto kitchen paper.",
   "Heat the rest of the oil in a wok, add the beef and garlic and cook for 5 minutes, until browned with no pink left, then add the onion and tomato and stir-fry for 3 minutes.",
   "Stir in the soy sauce, red wine vinegar and cumin powder, fold in the potato matchsticks and coriander leaves, then serve over the rice.",
   "Taste and add more salt if needed.",
@@ -4002,7 +4010,7 @@ also_known_as = ["xinxim de galinha rice", "brazilian peanut chicken rice"]
 pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Cucumber Raita, Kachumber Salad
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 400, unit = "ml" },
+  { id = "water", amount = 250, unit = "ml" },
   { id = "chicken", amount = 300, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "peanuts", amount = 3, unit = "tbsp" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -4274,32 +4282,32 @@ id = "01a24564-2de0-788a-8260-6a81c23df3ac"
 name = "Moroccan Lamb Mrouzia Rice"
 serves = 2
 prep_minutes = 20
-cook_minutes = 45
+cook_minutes = 85
 cuisine = "mediterranean"
 courses = ["rice-breads", "mains"]
 moods = ["sweet", "savoury", "hearty"]
 also_known_as = ["lamb mrouzia with rice", "moroccan honey lamb rice"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
 ingredients = [
-  { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 400, unit = "ml" },
+  { id = "rice", amount = 0.333, unit = "cup" },
+  { id = "water", amount = 450, unit = "ml" },
   { id = "lamb", amount = 240, unit = "g" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "ginger", amount = 10, unit = "g" },
   { id = "almonds", amount = 1, unit = "tbsp" },
-  { id = "oil", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
   { id = "ras-el-hanout", amount = 2, unit = "tsp" },
   { id = "ground-cinnamon", amount = 0.5, unit = "tsp" },
-  { id = "raisins", amount = 2, unit = "tbsp" },
-  { id = "honey", amount = 1, unit = "tbsp" },
+  { id = "raisins", amount = 0.333, unit = "cup" },
+  { id = "honey", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in half the water for 12 minutes, until tender, then spread it out to cool.",
+  "Rinse the rice and cook it in a third of the water for 12 minutes, until tender, then spread it out to cool.",
   "Cut the lamb into 2 cm pieces, chop the onion and coriander leaves, grate the ginger and roughly chop the almonds.",
   "Heat the oil in a pan, add the onion and cook for 5 minutes, then add the ginger, ras el hanout and ground cinnamon and cook for 1 minute.",
-  "Add the lamb and the rest of the water, cover and simmer gently for 35 minutes, until very tender, then stir in the raisins and honey and cook for 3 minutes, until glossy.",
+  "Add the lamb and the rest of the water. Cover and simmer gently over low heat for 60 to 70 minutes, until the lamb is very tender and yields to a spoon, adding a splash of water if the pan gets dry. Stir in the raisins and honey and cook uncovered over medium-low heat for 10 to 12 minutes, until the sauce is thick, sticky and dark amber and coats the lamb.",
   "Fold the mrouzia through the rice with the almonds and coriander leaves.",
   "Taste and add more salt if needed.",
   "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -4423,7 +4431,7 @@ also_known_as = ["ginataang gulay rice", "filipino coconut vegetable rice"]
 pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Cucumber Raita, Kachumber Salad
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 400, unit = "ml" },
+  { id = "water", amount = 300, unit = "ml" },
   { id = "tofu", amount = 250, unit = "g" },
   { id = "pumpkin", amount = 200, unit = "g" },
   { id = "french-beans", amount = 100, unit = "g" },
@@ -4431,15 +4439,15 @@ ingredients = [
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "ginger", amount = 10, unit = "g" },
   { id = "oil", amount = 2, unit = "tsp" },
-  { id = "coconut-milk", amount = 0.25, unit = "cup" },
+  { id = "coconut-milk", amount = 1, unit = "cup" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 12 minutes, until tender, then spread it out to cool.",
+  "Rinse the rice, bring it to the boil with most of the water, then cover and cook on low heat for 12 to 15 minutes, until the water is absorbed and the grains are tender and separate, then spread it out to cool.",
   "Press and cube the tofu, dice the pumpkin, trim and halve the french beans, chop the onion and garlic and grate the ginger.",
-  "Heat the oil in a pan, add the onion, garlic and ginger and cook for 3 minutes, then add the pumpkin and a splash of water and cook for 6 minutes.",
-  "Add the french beans, tofu, coconut milk and soy sauce and simmer for 6 minutes, until the vegetables are tender and the sauce is creamy.",
+  "Heat the oil in a pan, add the onion, garlic and ginger and cook for 3 minutes, then add the pumpkin and a splash of the rest of the water and cook for 6 minutes.",
+  "Add the french beans, tofu, coconut milk and soy sauce and simmer for 6 to 8 minutes, until the pumpkin is soft and the sauce is creamy and coats the vegetables.",
   "Spoon the ginataang gulay over the rice.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -4459,7 +4467,8 @@ pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c2e-777b-bda3-6
 ingredients = [
   { id = "rice", amount = 0.75, unit = "cup" },
   { id = "coconut-milk", amount = 0.25, unit = "cup" },
-  { id = "water", amount = 400, unit = "ml" },
+  { id = "water", amount = 200, unit = "ml" },
+  { id = "pandan-leaves", amount = 2, unit = "leaf" },
   { id = "tofu", amount = 250, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "garlic", amount = 3, unit = "clove" },
@@ -4471,10 +4480,10 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it with the coconut milk and the water for 14 minutes, until tender, then spread it out to cool.",
+  "Rinse the rice and bring it to the boil with the coconut milk, the water, a little of the salt and the knotted pandan leaves, then cover and cook on low heat for 12 to 14 minutes, until the liquid is absorbed and the grains are fluffy and separate. Pick out the pandan leaves and spread the rice out to cool.",
   "Press and cube the tofu, chop the onion and garlic, slice the cucumber.",
   "Heat the oil in a pan, add the tofu and cook for 6 minutes, until golden, then lift it out and toast the peanuts in the pan for 2 minutes.",
-  "Add the onion and garlic and cook for 4 minutes, then stir in the red chilli powder and tamarind and cook for 2 minutes, until a thick sambal forms.",
+  "Add the onion and garlic and cook for 4 minutes, then stir in the red chilli powder and tamarind and cook for 2 minutes, until a thick sambal forms, then return the tofu and toss it in the sambal for 2 minutes, until coated.",
   "Pack the rice with the sambal tofu, peanuts and cucumber alongside.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -4646,15 +4655,15 @@ ingredients = [
   { id = "oil", amount = 2, unit = "tsp" },
   { id = "curry-leaves", amount = 1, unit = "sprig" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
-  { id = "coconut-milk", amount = 0.25, unit = "cup" },
+  { id = "coconut-milk", amount = 1, unit = "cup" },
   { id = "lime", amount = 1, unit = "piece" },
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
-  "Beat the eggs with a little of the salt, cook them in a pan with a little of the oil for 4 minutes into a firm omelette with no liquid egg left, then cut it into pieces. Slice the onion, chop the garlic, green chillies and coriander leaves.",
+  "Rinse the rice and cook it in most of the water for 14 minutes, until tender, then spread it out to cool.",
+  "Boil the eggs for 10 to 12 minutes, until the yolks are firm, then cool them in cold water, peel and halve them. Slice the onion, chop the garlic, green chillies and coriander leaves.",
   "Heat the oil in a pan with the curry leaves, add the onion, garlic and green chillies and cook for 4 minutes, then stir in the turmeric.",
-  "Add the coconut milk and a splash of water and simmer for 4 minutes, until it thickens slightly (the kiri hodi), then squeeze in the lime and add the omelette pieces for 2 minutes.",
+  "Add the coconut milk and a splash of the rest of the water and simmer gently over low heat for 5 to 6 minutes without letting it boil hard, until it is smooth, pale yellow and lightly thickened (the kiri hodi), then squeeze in the lime and add the halved eggs for 2 minutes.",
   "Spoon the egg kiri hodi over the rice with the coriander leaves.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -4872,6 +4881,7 @@ name = "American Deli Roast Beef Sandwich"
 serves = 2
 prep_minutes = 15
 cook_minutes = 15
+plan_ahead = { wait_minutes = 60, note = "chill the beef before slicing" }
 cuisine = "american-british"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "tangy", "hearty"]
@@ -4890,7 +4900,8 @@ ingredients = [
 ]
 steps = [
   "Season the beef with a little of the salt and the black pepper. Thinly slice the onion and tomato, and shred the lettuce.",
-  "Heat the oil in a pan, add the beef and cook for 10 minutes, turning, until browned and cooked through, then rest and slice it thinly.",
+  "Heat the oil in a heavy pan over medium-high heat and sear the beef whole for 8 to 10 minutes, turning every 2 minutes, until well browned outside and 55 to 57°C in the centre, still rosy pink inside.",
+  "Rest the beef for 10 minutes, then chill it for 1 to 2 hours, until cold, and slice it as thinly as you can across the grain.",
   "Cook the onion in the same pan for 4 minutes, until soft and golden.",
   "Spread the dijon mustard over half the white bread slices.",
   "Pile the sliced beef, onion, tomato and lettuce on top and close with the rest of the white bread, then cut each sandwich in half.",

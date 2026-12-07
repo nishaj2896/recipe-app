@@ -371,6 +371,7 @@ HALAL_READY_MADE: frozenset[str] = frozenset(
         "barbecue-sauce",
         "black-bean-sauce",
         "capers",
+        "cayenne-pepper-sauce",
         "chicken-stock",  # the meat question, as for any meat
         "chilli-garlic-sauce",
         "cranberry-sauce",

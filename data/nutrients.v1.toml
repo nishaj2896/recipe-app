@@ -345,6 +345,19 @@ sugar_g = 0
 iron_mg = 2.12
 
 [[nutrients]]
+id = "beef-bones"
+fdc_id = 172883  # Soup, stock, beef, home-prepared
+state = "raw"
+kcal = 13
+protein_g = 2
+carbs_g = 1.2
+fat_g = 0.1
+fibre_g = 0
+sugar_g = 0.5
+proxy = true  # the bones are strained out; what they give the broth is about stock's per gram of bone
+iron_mg = 0.27
+
+[[nutrients]]
 id = "beef-mince"
 fdc_id = 174036  # Beef, ground, 80% lean meat / 20% fat, raw
 state = "raw"
@@ -947,6 +960,18 @@ fat_g = 0.3
 fibre_g = 2
 sugar_g = 1.9
 iron_mg = 0.42
+
+[[nutrients]]
+id = "cayenne-pepper-sauce"
+fdc_id = 174527  # Sauce, ready-to-serve, pepper or hot
+state = "as-sold"
+kcal = 11
+protein_g = 0.5
+carbs_g = 1.8
+fat_g = 0.4
+fibre_g = 0.3
+sugar_g = 1.3
+iron_mg = 0.48
 
 [[nutrients]]
 id = "celeriac"
@@ -1691,16 +1716,16 @@ sugar_g = 0
 iron_mg = 2.5
 
 [[nutrients]]
-id = "dried-mango"
-fdc_id = 169091  # Mango, dried, sweetened
+id = "dried-gunda"
+fdc_id = 168152  # Jujube, Chinese, fresh, dried
 state = "dry"
-kcal = 319
-protein_g = 2.5
-carbs_g = 78.6
-fat_g = 1.2
-fibre_g = 2.4
-sugar_g = 66.3
-iron_mg = 0.23
+kcal = 281
+protein_g = 4.7
+carbs_g = 72.5
+fat_g = 0.5
+fibre_g = 6
+proxy = true  # no record for gunda (lasoda); dried jujube is the closest dried drupe
+iron_mg = 5.09
 
 [[nutrients]]
 id = "dried-mushrooms"
@@ -2752,6 +2777,19 @@ proxy = true  # closest record: glutinous rice, uncooked (tteok is denser than c
 iron_mg = 1.6
 
 [[nutrients]]
+id = "kumatiya"
+fdc_id = 172428  # Peas, green, split, mature seeds, raw
+state = "dry"
+kcal = 364
+protein_g = 23.1
+carbs_g = 61.6
+fat_g = 3.9
+fibre_g = 22.2
+sugar_g = 3.1
+proxy = true  # no record for kumatiya (dried acacia seeds); dried split peas, a dry legume seed, stand in
+iron_mg = 4.73
+
+[[nutrients]]
 id = "ladyfingers"
 fdc_id = 172821  # Cookies, ladyfingers, without lemon juice and rind
 state = "as-sold"
@@ -2907,6 +2945,19 @@ fat_g = 0.4
 fibre_g = 1.6
 sugar_g = 13.7
 iron_mg = 0.16
+
+[[nutrients]]
+id = "mangodi"
+fdc_id = 174256  # Mung beans, mature seeds, raw
+state = "dry"
+kcal = 347
+protein_g = 23.9
+carbs_g = 62.6
+fat_g = 1.1
+fibre_g = 16.3
+sugar_g = 6.6
+proxy = true  # no USDA record for sun-dried moong dal nuggets; they are ground moong dal dried
+iron_mg = 6.74
 
 [[nutrients]]
 id = "maple-syrup"
@@ -4659,6 +4710,19 @@ carbs_g = 23.3
 fat_g = 14.1
 fibre_g = 5.8
 iron_mg = 2.68
+
+[[nutrients]]
+id = "sundakkai-vathal"
+fdc_id = 168567  # Tomatoes, sun-dried
+state = "dry"
+kcal = 258
+protein_g = 14.1
+carbs_g = 55.8
+fat_g = 3
+fibre_g = 12.3
+sugar_g = 37.6
+proxy = true  # no record for turkey berries; sun-dried tomato, a sun-dried nightshade fruit, stands in
+iron_mg = 9.09
 
 [[nutrients]]
 id = "sunflower-seeds"
