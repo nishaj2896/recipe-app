@@ -209,42 +209,6 @@ steps = [
 ]
 
 [[recipe]]
-id = "01a2413c-eba4-7b09-8250-26a462ff3176"
-name = "Lal Mathachi Bhaji"
-serves = 3
-prep_minutes = 20
-cook_minutes = 20
-cuisine = "west-indian"
-courses = ["sides"]
-moods = ["savoury", "fresh-herby", "light"]
-also_known_as = ["red amaranth bhaji", "lal math bhaji"]
-pairs_with = ["01a18b58-52f8-7dc1-aa5b-d45b61ab1754", "01a18b5a-d32d-7abf-acf8-0c6a378df2fa", "01a18b58-52fa-742f-b1e2-58aca6a96e01"]  # Varan Bhaat, Bajra Rotla, Masale Bhaat
-ingredients = [
-  { id = "moong-dal", amount = 3, unit = "tbsp" },
-  { id = "water", amount = 60, unit = "ml" },
-  { id = "amaranth-leaves", amount = 600, unit = "g" },
-  { id = "onion", amount = 1, unit = "medium" },
-  { id = "garlic", amount = 4, unit = "clove" },
-  { id = "green-chillies", amount = 2, unit = "piece" },
-  { id = "oil", amount = 1, unit = "tbsp" },
-  { id = "mustard-seeds", amount = 1, unit = "tsp" },
-  { id = "turmeric", amount = 0.25, unit = "tsp" },
-  { id = "salt", to_taste = true },
-  { id = "coconut", amount = 3, unit = "tbsp" },
-]
-steps = [
-  "Rinse the moong dal and soak it in plenty of water for 20 minutes.",
-  "Wash the amaranth leaves in several changes of water to get rid of any grit, then chop them finely with their tender stems. Chop the onion, garlic and green chillies.",
-  "Heat the oil in a wide pan over medium heat, add the mustard seeds and let them pop for 30 seconds, until they stop crackling.",
-  "Add the garlic and green chillies and fry for 1 minute, until the garlic turns golden.",
-  "Add the onion and cook for 4 minutes, until soft.",
-  "Drain the moong dal, add it with the turmeric and cook for 2 minutes, until the dal is coated.",
-  "Add the amaranth leaves, the water and the salt, cover and cook on low heat for 8 to 10 minutes, stirring now and then, until the leaves are soft and the dal is tender.",
-  "Uncover and cook for 2 minutes, until any liquid has dried up.",
-  "Stir in the coconut. Taste and add more salt if needed. Serve hot.",
-]
-
-[[recipe]]
 id = "01a2413c-eba5-7354-b5f9-c4d6b18790e1"
 name = "Aluchi Patal Bhaji"
 serves = 3
@@ -464,7 +428,7 @@ also_known_as = ["chole saag", "chickpeas with spinach"]
 pairs_with = ["01a15175-3c10-76ca-bf43-23fffb096acd", "01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a188e4-2cd3-7853-8804-0034c2b6a9f7"]  # Jeera Rice, Phulka, Boondi Raita
 ingredients = [
   { id = "chickpeas", amount = 1, unit = "cup" },
-  { id = "water", amount = 700, unit = "ml" },
+  { id = "water", amount = 500, unit = "ml" },
   { id = "spinach", amount = 2, unit = "bunch" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 2, unit = "medium" },
@@ -828,16 +792,16 @@ ingredients = [
   { id = "salt", to_taste = true },
   { id = "cumin-powder", amount = 1.5, unit = "tsp" },
   { id = "paprika", amount = 1, unit = "tsp" },
-  { id = "olive-oil", amount = 1.5, unit = "tbsp" },
+  { id = "olive-oil", amount = 4, unit = "tbsp" },
   { id = "lemon", amount = 1, unit = "medium" },
 ]
 steps = [
   "Rinse the skinless dried fava beans and soak them overnight in plenty of water.",
-  "Drain the dried fava beans and put them in a pot with most of the water and the peeled garlic.",
+  "Drain the dried fava beans and put them in a pot with most of the water, the peeled garlic and half the olive oil.",
   "Bring to the boil and simmer for 40 minutes, stirring now and then, until the dried fava beans collapse.",
   "Blend until smooth with the salt, most of the ground cumin and the paprika.",
   "Return the bissara to the pot and simmer for 3 minutes, until thick but still pourable, adding the rest of the water, hot, if needed.",
-  "Ladle into bowls, drizzle with the olive oil and dust with the rest of the ground cumin.",
+  "Ladle into bowls, drizzle with the rest of the olive oil and dust with the rest of the ground cumin.",
   "Squeeze over the lemon. Taste and add more salt if needed. Serve hot.",
 ]
 
@@ -1359,7 +1323,7 @@ ingredients = [
   { id = "parsley", amount = 2, unit = "bunch" },
   { id = "coriander-leaves", amount = 1, unit = "bunch" },
   { id = "chives", amount = 0.5, unit = "cup" },
-  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 4, unit = "tbsp" },
   { id = "dried-fenugreek-leaves", amount = 2, unit = "tbsp" },
   { id = "onion", amount = 1, unit = "large" },
   { id = "mutton", amount = 600, unit = "g" },
@@ -1372,7 +1336,7 @@ ingredients = [
 steps = [
   "Rinse the kidney beans and soak them overnight in plenty of water.",
   "Wash the spinach, parsley, coriander leaves and chives and chop them very finely.",
-  "Heat half the oil in a wide pan over medium heat, add the chopped greens and dried fenugreek leaves and fry for 10 to 12 minutes, stirring often, until they turn dark green and smell toasty. Tip them out.",
+  "Heat most of the oil in a wide pan over medium heat, add the chopped greens and dried fenugreek leaves and fry for 10 to 12 minutes, stirring often, until they turn dark green and smell toasty. Tip them out.",
   "Slice the onion. Heat the rest of the oil in a pressure cooker over medium heat and cook the onion for 8 minutes, until golden.",
   "Add the mutton, turmeric and black pepper and cook for 8 minutes, stirring, until the meat is browned.",
   "Add the drained kidney beans and the water and pressure-cook for 8 whistles, about 30 minutes, until the beans and mutton are tender.",
@@ -1440,7 +1404,7 @@ ingredients = [
   { id = "parsley", amount = 3, unit = "tbsp" },
   { id = "olive-oil", amount = 2, unit = "tbsp" },
   { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
-  { id = "passata", amount = 1, unit = "cup" },
+  { id = "passata", amount = 1.75, unit = "cup" },
   { id = "salt", to_taste = true },
   { id = "black-pepper", amount = 0.25, unit = "tsp" },
 ]
@@ -1448,10 +1412,10 @@ steps = [
   "Scrub the mussels under the cold tap and pull off the beards. Throw away any that stay open when tapped.",
   "Slice the garlic and chop the parsley.",
   "Heat the olive oil in a wide pot over medium heat, add the garlic and chilli flakes and cook for 1 minute, until the garlic turns golden.",
-  "Add the passata and a little of the salt and simmer for 8 minutes, until it thickens.",
+  "Add the passata and a little of the salt and simmer over medium-low heat for 8 to 10 minutes, until it thickens slightly but is still saucy.",
   "Add the mussels, cover and cook over high heat for 5 to 6 minutes, shaking the pot, until the mussels open. Throw away any that stay shut.",
   "Add the parsley and black pepper and toss for 1 minute, until the mussels are coated.",
-  "Taste the sauce and add more salt if needed. Serve hot in deep bowls.",
+  "Taste the sauce and add more salt only if needed, as the mussel juices are salty. Serve hot in deep bowls with plenty of the sauce.",
 ]
 
 [[recipe]]
