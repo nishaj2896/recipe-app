@@ -380,7 +380,7 @@ ingredients = [
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
-  { id = "goda-masala", amount = 2, unit = "tsp" },
+  { id = "malvani-masala", amount = 2, unit = "tsp" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
@@ -389,7 +389,7 @@ steps = [
   "Cut the boneless chicken thigh into 3 cm pieces. Slice the onion and chop the tomato.",
   "Dry-roast the coconut for 2 minutes, until golden, then grind with a little water to a paste.",
   "Heat the oil in a pan, add the onion and cook for 6 minutes, until golden, then add the ginger-garlic paste and cook for 1 minute.",
-  "Add the chicken, turmeric, red chilli powder and goda masala and cook for 6 minutes, then add the tomato, coconut paste and the rest of the water and simmer for 7 minutes, until the chicken is cooked through with no pink inside.",
+  "Add the chicken, turmeric, red chilli powder and malvani masala powder and cook for 6 minutes, then add the tomato, coconut paste and the rest of the water and simmer for 7 minutes, until the chicken is cooked through with no pink inside.",
   "Spoon the rassa over the rice and scatter with the coriander leaves.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -2288,9 +2288,11 @@ ingredients = [
   { id = "bell-pepper", amount = 1, unit = "medium" },
   { id = "spring-onions", amount = 2, unit = "piece" },
   { id = "oil", amount = 1, unit = "tbsp" },
-  { id = "soy-sauce", amount = 2, unit = "tbsp" },
-  { id = "hoisin-sauce", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 0.5, unit = "tbsp" },
+  { id = "japanese-worcestershire-sauce", amount = 2, unit = "tbsp" },
+  { id = "vegetarian-oyster-sauce", amount = 1, unit = "tbsp" },
   { id = "ketchup", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
@@ -2298,7 +2300,7 @@ steps = [
   "Cut the boneless chicken thigh into thin strips, shred the cabbage, and cut the carrot and bell pepper into thin strips. Slice the spring onions.",
   "Heat the oil in a wok, add the chicken and cook for 6 minutes, until cooked through with no pink inside.",
   "Add the cabbage, carrot and bell pepper and stir-fry for 4 minutes, then add the noodles.",
-  "Stir in the soy sauce, hoisin sauce and ketchup and toss for 2 minutes, then scatter with the spring onions.",
+  "Stir in the japanese worcestershire sauce, vegetarian oyster sauce, ketchup, soy sauce and sugar and toss over a medium heat for 1 to 2 minutes, until the noodles are evenly coated and glossy, then scatter with the spring onions.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
@@ -3735,13 +3737,14 @@ cook_minutes = 20
 cuisine = "east-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "savoury", "hearty"]
-also_known_as = ["naga bamboo shoot veg rice"]
+also_known_as = ["naga bamboo shoot veg rice", "nagaland bastenga veg rice"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
   { id = "water", amount = 450, unit = "ml" },
   { id = "black-eyed-peas", amount = 160, unit = "g" },
-  { id = "bamboo-shoots", amount = 150, unit = "g" },
+  { id = "bamboo-shoots", amount = 100, unit = "g" },
+  { id = "fermented-bamboo-shoots", amount = 60, unit = "g" },
   { id = "potato", amount = 1, unit = "small" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "garlic", amount = 3, unit = "clove" },
@@ -3754,9 +3757,9 @@ ingredients = [
 ]
 steps = [
   "Rinse the rice and cook it in half the water for 12 minutes, until tender, then spread it out to cool. Drain and rinse the black-eyed peas.",
-  "Rinse and slice the bamboo shoots, dice the potato, chop the onion, garlic, green chillies and coriander leaves, and grate the ginger.",
+  "Rinse and slice the bamboo shoots and fermented bamboo shoots, dice the potato, chop the onion, garlic, green chillies and coriander leaves, and grate the ginger.",
   "Heat the oil in a pan, add the onion, garlic, ginger and green chillies and cook for 4 minutes.",
-  "Add the bamboo shoots, potato and turmeric and cook for 4 minutes, then add the black-eyed peas and the rest of the water and simmer for 6 minutes, until the potato is tender.",
+  "Add the bamboo shoots, fermented bamboo shoots, potato and turmeric and cook for 4 minutes, then add the black-eyed peas and the rest of the water and simmer for 6 minutes, until the potato is tender.",
   "Fold the bamboo shoot vegetables through the rice with the coriander leaves.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -3974,7 +3977,7 @@ ingredients = [
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
   { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
   { id = "black-pepper", amount = 1, unit = "tsp" },
-  { id = "apple-cider-vinegar", amount = 2, unit = "tbsp" },
+  { id = "kachampuli", amount = 1, unit = "tsp" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
@@ -3985,7 +3988,7 @@ steps = [
   "Heat the oil in a pan, add the onion and cook for 6 minutes, until golden, then add the ginger-garlic paste and cook for 1 minute.",
   "Add the pork and cook for 6 minutes, until browned with no pink left, then add the red chilli powder, the ground pandi powder and the rest of the water, which should come about a third of the way up the pork.",
   "Pressure cook on a medium-high heat until the first whistle, then on a low heat for 20 minutes and let the pressure drop by itself (or cover and simmer on a low heat for 40 to 45 minutes, stirring now and then and adding a splash of water if it catches), until the pork is tender.",
-  "Stir in the apple cider vinegar and simmer uncovered for 4 to 6 minutes, stirring, until the sauce is dark and clinging.",
+  "Stir in the kachampuli and simmer uncovered for 4 to 6 minutes, stirring, until the sauce is dark and clinging.",
   "Fold the pandi curry through the rice with the coriander leaves.",
   "Taste and add more salt if needed.",
   "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -4122,6 +4125,7 @@ ingredients = [
   { id = "oil", amount = 2, unit = "tsp" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "coconut-milk", amount = 0.333, unit = "cup" },
+  { id = "red-palm-oil", amount = 1, unit = "tbsp" },
   { id = "lime", amount = 1, unit = "piece" },
   { id = "salt", to_taste = true },
 ]
@@ -4129,7 +4133,7 @@ steps = [
   "Rinse the rice and cook it in the water for 12 minutes, until tender, then spread it out to cool.",
   "Cut the boneless chicken thigh into 2 cm pieces. Grind the peanuts into a coarse powder, and chop the onion, tomato and coriander leaves.",
   "Heat the oil in a pan, add the onion and cook for 4 minutes, then add the ginger-garlic paste and chicken and cook for 6 minutes.",
-  "Add the tomato, ground peanuts and coconut milk and simmer for 8 minutes, until the chicken is cooked through with no pink inside and the sauce thick, then squeeze in the lime.",
+  "Add the tomato, ground peanuts and coconut milk and simmer for 8 minutes, until the chicken is cooked through with no pink inside and the sauce thick, then stir in the red palm oil and squeeze in the lime.",
   "Fold the xinxim through the rice with the coriander leaves.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",

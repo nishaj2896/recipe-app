@@ -3387,6 +3387,7 @@ also_known_as = ["gnudi di ricotta e spinaci", "spinach ricotta gnudi"]
 pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a240e7-1a06-7837-82e1-a93e72f1e749"]  # Caprese Salad, Roasted Red Pepper Soup
 ingredients = [
   { id = "ricotta", amount = 400, unit = "g" },
+  { id = "vegetarian-hard-cheese", amount = 50, unit = "g" },
   { id = "spinach", amount = 200, unit = "g" },
   { id = "water", amount = 3, unit = "l" },
   { id = "all-purpose-flour", amount = 0.5, unit = "cup" },
@@ -3400,7 +3401,7 @@ ingredients = [
 steps = [
   "Drain the ricotta in a sieve for 30 minutes.",
   "Blanch the spinach in plenty of boiling water for 1 minute, until wilted, then squeeze it very dry and chop it finely.",
-  "Mix the ricotta, spinach, all-purpose flour, grated nutmeg, a little of the salt and the black pepper into a soft dough.",
+  "Mix the ricotta, spinach, grated vegetarian hard cheese, all-purpose flour, grated nutmeg, a little of the salt and the black pepper into a soft dough.",
   "Spread the semolina on a tray, roll the mixture into walnut balls and roll them in the semolina.",
   "Chill the gnudi on the tray, uncovered, for 2 hours, so a thin semolina skin forms.",
   "Boil the gnudi in batches in the water, well salted, for 3 to 4 minutes, until they float and feel firm.",
@@ -3454,7 +3455,7 @@ moods = ["creamy", "smoky", "spicy"]
 also_known_as = ["rajas poblanas", "rajas con crema y elote"]
 pairs_with = ["01a24127-c9d2-7284-b4a6-79eb56d88906", "01a18c4a-5fb3-7bd1-9db2-f8d7f9200fcb"]  # Calabacitas, Fried Plantains
 ingredients = [
-  { id = "bell-pepper", amount = 4, unit = "medium" },
+  { id = "poblano-peppers", amount = 4, unit = "large" },
   { id = "jalapeno", amount = 2, unit = "piece" },
   { id = "oil", amount = 2, unit = "tbsp" },
   { id = "asafoetida", amount = 1, unit = "pinch" },
@@ -3466,7 +3467,7 @@ ingredients = [
   { id = "corn-tortillas", amount = 8, unit = "piece" },
 ]
 steps = [
-  "Char the bell peppers and jalapenos over an open flame for 8 to 10 minutes, turning, until blackened all over. Use green bell peppers, which stand in for poblanos.",
+  "Char the poblano peppers and jalapenos over an open flame for 8 to 10 minutes, turning, until blackened all over.",
   "Put them in a bowl and cover for 10 minutes, until the skins loosen, then peel, deseed and slice them into thin strips.",
   "Heat the oil in a pan over medium heat, add the asafoetida and sweetcorn and cook for 4 minutes, until lightly browned.",
   "Add the pepper strips, dried oregano and salt and cook for 2 minutes, until hot.",
@@ -3500,6 +3501,7 @@ ingredients = [
   { id = "coriander-seeds", amount = 1, unit = "tbsp" },
   { id = "dried-red-chillies", amount = 6, unit = "piece" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "tirphal", amount = 8, unit = "piece" },
   { id = "coconut", amount = 1, unit = "cup" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
@@ -3514,7 +3516,7 @@ steps = [
   "Rinse the toor dal and simmer it in some of the water over medium heat for 20 to 25 minutes, until soft, then whisk it smooth.",
   "Add the corn, drumsticks and flat beans with most of the rest of the water and the salt to the dal and simmer for 10 minutes, until half tender.",
   "Add the raw banana and pumpkin and simmer for 8 minutes, until everything is tender.",
-  "Add the coconut paste, tamarind pulp, jaggery and the rest of the water and simmer for 5 minutes, until thick enough to coat the vegetables.",
+  "Add the coconut paste, tamarind pulp, jaggery, the lightly crushed tirphal and the rest of the water and simmer for 5 minutes, until thick enough to coat the vegetables.",
   "Drizzle the coconut oil over the top.",
   "Taste and add more salt or tamarind if needed, and serve hot.",
 ]
@@ -4105,7 +4107,7 @@ weather = ["rainy-day-cosy"]
 also_known_as = ["jain jodhpuri mirchi bada", "jain mirchi bada"]
 pairs_with = ["01a188e4-2cd7-70b5-a340-42122d9c8976", "01a18bae-8f44-7c2a-a430-1b91b02ba245"]  # Imli Chutney, Kokum Sharbat
 ingredients = [
-  { id = "green-chillies", amount = 8, unit = "piece" },
+  { id = "bhavnagri-chillies", amount = 8, unit = "piece" },
   { id = "raw-banana", amount = 2, unit = "medium" },
   { id = "water", amount = 150, unit = "ml" },
   { id = "dry-mango-powder", amount = 1, unit = "tsp" },
@@ -4120,11 +4122,11 @@ ingredients = [
   { id = "oil", amount = 500, unit = "ml" },
 ]
 steps = [
-  "Pick the thickest, mildest green chillies, slit them lengthwise without cutting through and scrape out the seeds.",
+  "Slit the bhavnagri chillies lengthwise without cutting through and scrape out the seeds.",
   "Boil the raw bananas in their skins in plenty of water for 15 minutes, until tender, then peel and mash them.",
-  "Mix the raw banana with the dry mango powder, coriander powder, crushed fennel seeds, half the turmeric, a little salt and the chopped coriander leaves, and stuff the green chillies.",
+  "Mix the raw banana with the dry mango powder, coriander powder, crushed fennel seeds, half the turmeric, a little salt and the chopped coriander leaves, and stuff the bhavnagri chillies.",
   "Whisk the gram flour with the carom seeds, baking soda, the rest of the turmeric, the rest of the salt adding the water a little at a time, for a thick coating batter.",
-  "Heat the oil in a deep pan to 175°C, dip the stuffed green chillies in the batter and fry them for 4 to 5 minutes, turning, until crisp and golden.",
+  "Heat the oil in a deep pan to 175°C, dip the stuffed bhavnagri chillies in the batter and fry them for 4 to 5 minutes, turning, until crisp and golden.",
   "Drain on paper, then fry them again for 1 minute at 190°C, until extra crisp.",
   "Taste one and sprinkle a little more salt over the rest if needed, and serve hot.",
 ]

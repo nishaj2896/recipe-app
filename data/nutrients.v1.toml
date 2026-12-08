@@ -382,6 +382,18 @@ sugar_g = 0
 iron_mg = 1.94
 
 [[nutrients]]
+id = "beef-stock"
+fdc_id = 172883  # Soup, stock, beef, home-prepared
+state = "as-sold"
+kcal = 13
+protein_g = 1.97
+carbs_g = 1.2
+fat_g = 0.09
+fibre_g = 0
+sugar_g = 0.54
+iron_mg = 0.27
+
+[[nutrients]]
 id = "beetroot"
 fdc_id = 169145  # Beets, raw
 state = "raw"
@@ -404,6 +416,19 @@ fat_g = 0.3
 fibre_g = 2.1
 sugar_g = 4.2
 iron_mg = 0.43
+
+[[nutrients]]
+id = "bhavnagri-chillies"
+fdc_id = 170497  # Peppers, hot chili, green, raw
+state = "raw"
+kcal = 40
+protein_g = 2
+carbs_g = 9.46
+fat_g = 0.2
+fibre_g = 1.5
+sugar_g = 5.1
+proxy = true  # closest record: green chillies; SR Legacy has no bhavnagri, a long mild green chilli
+iron_mg = 1.2
 
 [[nutrients]]
 id = "birds-eye-chillies"
@@ -588,6 +613,18 @@ fibre_g = 10.8
 sugar_g = 10.8
 proxy = true  # closest record: fried chickpea-flour pearls; besan before frying
 iron_mg = 4.86
+
+[[nutrients]]
+id = "bori"
+fdc_id = 174259  # Mungo beans, mature seeds, raw
+state = "dry"
+kcal = 341
+protein_g = 25.21
+carbs_g = 58.99
+fat_g = 1.64
+fibre_g = 18.3
+proxy = true  # no USDA record for sun-dried lentil dumplings; they are ground urad dal (black gram) dried
+iron_mg = 7.57
 
 [[nutrients]]
 id = "borlotti-beans"
@@ -1023,6 +1060,19 @@ proxy = true  # closest record: whole chickpeas
 iron_mg = 4.31
 
 [[nutrients]]
+id = "chanachur"
+fdc_id = 168856  # Snacks, sesame sticks, wheat-based, salted
+state = "as-sold"
+kcal = 541
+protein_g = 10.9
+carbs_g = 46.5
+fat_g = 36.7
+fibre_g = 2.8
+sugar_g = 0.19
+proxy = true  # closest record: a fried savoury snack mix; SR Legacy has no chanachur (fried gram-flour sev, peanuts and lentils)
+iron_mg = 0.74
+
+[[nutrients]]
 id = "charoli"
 fdc_id = 170562  # Seeds, sunflower seed kernels, dried
 state = "dry"
@@ -1272,6 +1322,19 @@ sugar_g = 54.5
 iron_mg = 3.13
 
 [[nutrients]]
+id = "choricero-pepper-paste"
+fdc_id = 170459  # Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)
+state = "as-sold"
+kcal = 82
+protein_g = 4.32
+carbs_g = 18.91
+fat_g = 0.47
+fibre_g = 4.1
+sugar_g = 12.18
+proxy = true  # closest record: tomato paste, a vegetable paste of similar density; SR Legacy has no choricero pepper paste
+iron_mg = 2.98
+
+[[nutrients]]
 id = "chorizo"
 fdc_id = 173859  # Sausage, pork, chorizo, link or ground, raw
 state = "raw"
@@ -1319,6 +1382,18 @@ fibre_g = 2.7
 sugar_g = 3.3
 proxy = true  # closest record: green beans
 iron_mg = 1.03
+
+[[nutrients]]
+id = "coarse-bulgur"
+fdc_id = 170688  # Bulgur, dry
+state = "dry"
+kcal = 342
+protein_g = 12.29
+carbs_g = 75.87
+fat_g = 1.33
+fibre_g = 12.5
+sugar_g = 0.41
+iron_mg = 2.46
 
 [[nutrients]]
 id = "cocoa-powder"
@@ -1947,6 +2022,19 @@ proxy = true  # closest record: spinach
 iron_mg = 2.71
 
 [[nutrients]]
+id = "fermented-bamboo-shoots"
+fdc_id = 169212  # Bamboo shoots, canned, drained solids
+state = "as-sold"
+kcal = 19
+protein_g = 1.72
+carbs_g = 3.22
+fat_g = 0.4
+fibre_g = 1.4
+sugar_g = 1.89
+proxy = true  # closest record: canned bamboo shoots; SR Legacy has no fermented bamboo shoots
+iron_mg = 0.32
+
+[[nutrients]]
 id = "fermented-soybeans"
 fdc_id = 172443  # Natto; hawaijar is the same Bacillus-fermented whole soybean
 state = "as-sold"
@@ -2300,6 +2388,18 @@ proxy = true  # closest record: spinach
 iron_mg = 2.71
 
 [[nutrients]]
+id = "gouda"
+fdc_id = 171241  # Cheese, gouda
+state = "as-sold"
+kcal = 356
+protein_g = 24.94
+carbs_g = 2.22
+fat_g = 27.44
+fibre_g = 0
+sugar_g = 2.22
+iron_mg = 0.24
+
+[[nutrients]]
 id = "graham-crackers"
 fdc_id = 174957  # Cookies, graham crackers, plain or honey (includes cinnamon)
 state = "as-sold"
@@ -2421,6 +2521,19 @@ sugar_g = 0.4
 iron_mg = 0.17
 
 [[nutrients]]
+id = "guanciale"
+fdc_id = 168269  # Pork, fresh, variety meats and by-products, jowl, raw
+state = "raw"
+kcal = 655
+protein_g = 6.38
+carbs_g = 0
+fat_g = 69.61
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: raw pork jowl, the cut guanciale is cured from; SR Legacy has no guanciale
+iron_mg = 0.42
+
+[[nutrients]]
 id = "guava"
 fdc_id = 173044  # Guavas, common, raw
 state = "raw"
@@ -2509,6 +2622,19 @@ proxy = true  # closest record: american shad
 iron_mg = 0.97
 
 [[nutrients]]
+id = "hoagie-rolls"
+fdc_id = 172795  # Rolls, french
+state = "as-sold"
+kcal = 277
+protein_g = 8.6
+carbs_g = 50.2
+fat_g = 4.3
+fibre_g = 3.2
+sugar_g = 0.31
+proxy = true  # closest record: French rolls; SR Legacy has no hoagie roll
+iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
+
+[[nutrients]]
 id = "hoisin-sauce"
 fdc_id = 172886  # Sauce, hoisin, ready-to-serve
 state = "as-sold"
@@ -2543,18 +2669,6 @@ fat_g = 0
 fibre_g = 0.2
 sugar_g = 82.1
 iron_mg = 0.42
-
-[[nutrients]]
-id = "hot-dog-buns"
-fdc_id = 172796  # Rolls, hamburger or hotdog, plain
-state = "as-sold"
-kcal = 279
-protein_g = 9.8
-carbs_g = 50.1
-fat_g = 3.9
-fibre_g = 1.8
-sugar_g = 7.3
-iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
 
 [[nutrients]]
 id = "hot-sauce"
@@ -2690,6 +2804,19 @@ sugar_g = 0.6
 iron_mg = 0.21
 
 [[nutrients]]
+id = "japanese-worcestershire-sauce"
+fdc_id = 171610  # Sauce, worcestershire
+state = "as-sold"
+kcal = 77
+protein_g = 0
+carbs_g = 19.17
+fat_g = 0
+fibre_g = 0
+sugar_g = 10.03
+proxy = true  # closest record: worcestershire sauce; SR Legacy has no Japanese (fish-free) Worcestershire sauce
+iron_mg = 5.3
+
+[[nutrients]]
 id = "jasmine-rice"
 fdc_id = 168877  # Rice, white, long-grain, regular, raw, enriched
 state = "dry"
@@ -2700,6 +2827,18 @@ fat_g = 0.7
 fibre_g = 1.3
 sugar_g = 0.1
 iron_mg = 0.8  # unenriched: 169756 Rice, white, long-grain, regular, raw, unenriched
+
+[[nutrients]]
+id = "kachampuli"
+fdc_id = 172241  # Vinegar, balsamic
+state = "as-sold"
+kcal = 88
+protein_g = 0.49
+carbs_g = 17.03
+fat_g = 0
+sugar_g = 14.95
+proxy = true  # closest record: balsamic vinegar, a dark fruit-based souring liquid; SR Legacy has no kachampuli (garcinia extract)
+iron_mg = 0.72
 
 [[nutrients]]
 id = "kale"
@@ -2836,6 +2975,19 @@ fat_g = 0.6
 fibre_g = 2.8
 proxy = true  # closest record: glutinous rice, uncooked (tteok is denser than cooked rice)
 iron_mg = 1.6
+
+[[nutrients]]
+id = "krachai"
+fdc_id = 169231  # Ginger root, raw
+state = "raw"
+kcal = 80
+protein_g = 1.82
+carbs_g = 17.77
+fat_g = 0.75
+fibre_g = 2
+sugar_g = 1.7
+proxy = true  # closest record: ginger; SR Legacy has no fingerroot
+iron_mg = 0.6
 
 [[nutrients]]
 id = "kumatiya"
@@ -3120,6 +3272,16 @@ proxy = true  # closest record: cheese tortellini
 iron_mg = 0.5  # unenriched: 168928 Pasta, cooked, unenriched, without added salt
 
 [[nutrients]]
+id = "medium-grain-rice"
+fdc_id = 169760  # Rice, white, medium-grain, raw, unenriched
+state = "dry"
+kcal = 360
+protein_g = 6.61
+carbs_g = 79.34
+fat_g = 0.58
+iron_mg = 0.8
+
+[[nutrients]]
 id = "melon-seeds"
 fdc_id = 169407  # Seeds, watermelon seed kernels, dried
 state = "dry"
@@ -3189,6 +3351,18 @@ fat_g = 1.1
 fibre_g = 16.3
 sugar_g = 6.6
 iron_mg = 6.74
+
+[[nutrients]]
+id = "morcilla"
+fdc_id = 171618  # Blood sausage
+state = "as-sold"
+kcal = 379
+protein_g = 14.6
+carbs_g = 1.29
+fat_g = 34.5
+fibre_g = 0
+sugar_g = 1.29
+iron_mg = 6.4
 
 [[nutrients]]
 id = "moth-beans"
@@ -3294,6 +3468,19 @@ fat_g = 2.3
 fibre_g = 0
 proxy = true  # closest record: goat
 iron_mg = 2.83
+
+[[nutrients]]
+id = "nam-prik-pao"
+fdc_id = 172886  # Sauce, hoisin, ready-to-serve
+state = "as-sold"
+kcal = 220
+protein_g = 3.31
+carbs_g = 44.08
+fat_g = 3.39
+fibre_g = 2.8
+sugar_g = 27.26
+proxy = true  # closest record: hoisin, a sweet thick paste; SR Legacy has no Thai chilli jam
+iron_mg = 1.01
 
 [[nutrients]]
 id = "nannari-syrup"
@@ -3430,6 +3617,19 @@ fibre_g = 0
 sugar_g = 97
 proxy = true  # closest record: brown sugar
 iron_mg = 0.71
+
+[[nutrients]]
+id = "panang-curry-paste"
+fdc_id = 171186  # Sauce, hot chile, sriracha
+state = "as-sold"
+kcal = 93
+protein_g = 1.93
+carbs_g = 19.16
+fat_g = 0.93
+fibre_g = 2.2
+sugar_g = 15.11
+proxy = true  # closest record: sriracha; SR Legacy has no Thai curry paste
+iron_mg = 1.64
 
 [[nutrients]]
 id = "paneer"
@@ -3697,6 +3897,19 @@ sugar_g = 2.1
 iron_mg = 1.88
 
 [[nutrients]]
+id = "pickled-mustard-greens"
+fdc_id = 169279  # Sauerkraut, canned, solids and liquids
+state = "as-sold"
+kcal = 19
+protein_g = 0.91
+carbs_g = 4.28
+fat_g = 0.14
+fibre_g = 2.9
+sugar_g = 1.78
+proxy = true  # closest record: sauerkraut, brined fermented greens; SR Legacy has no pickled mustard greens
+iron_mg = 1.47
+
+[[nutrients]]
 id = "pine-nuts"
 fdc_id = 170591  # Nuts, pine nuts, dried
 state = "dry"
@@ -3755,6 +3968,19 @@ fat_g = 1.2
 fibre_g = 2.2
 sugar_g = 1.3
 iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
+
+[[nutrients]]
+id = "poblano-peppers"
+fdc_id = 170427  # Peppers, sweet, green, raw
+state = "raw"
+kcal = 20
+protein_g = 0.86
+carbs_g = 4.64
+fat_g = 0.17
+fibre_g = 1.7
+sugar_g = 2.4
+proxy = true  # closest record: green bell pepper; SR Legacy has no fresh poblano, a mild thick-walled pepper
+iron_mg = 0.34
 
 [[nutrients]]
 id = "pointed-gourd"
@@ -3866,6 +4092,19 @@ sugar_g = 1.6
 iron_mg = 1.1  # unenriched: 172015 Cornmeal, degermed, unenriched, white
 
 [[nutrients]]
+id = "preserved-lemon"
+fdc_id = 167749  # Lemon peel, raw
+state = "as-sold"
+kcal = 47
+protein_g = 1.5
+carbs_g = 16
+fat_g = 0.3
+fibre_g = 10.6
+sugar_g = 4.17
+proxy = true  # closest record: lemon peel, the part eaten; SR Legacy has no preserved lemon
+iron_mg = 0.8
+
+[[nutrients]]
 id = "processed-cheese"
 fdc_id = 171290  # Cheese, pasteurized process, American, without added vitamin D
 state = "as-sold"
@@ -3901,6 +4140,16 @@ fat_g = 0.4
 fibre_g = 7.1
 sugar_g = 38.1
 iron_mg = 0.93
+
+[[nutrients]]
+id = "pudding-rice"
+fdc_id = 168931  # Rice, white, short-grain, raw, unenriched
+state = "dry"
+kcal = 358
+protein_g = 6.5
+carbs_g = 79.15
+fat_g = 0.52
+iron_mg = 0.8
 
 [[nutrients]]
 id = "puff-pastry"
@@ -4033,6 +4282,18 @@ sugar_g = 4.4
 iron_mg = 0.69
 
 [[nutrients]]
+id = "raspberry-jam"
+fdc_id = 169641  # Jams and preserves
+state = "as-sold"
+kcal = 278
+protein_g = 0.37
+carbs_g = 68.86
+fat_g = 0.07
+fibre_g = 1.1
+sugar_g = 48.5
+iron_mg = 0.49
+
+[[nutrients]]
 id = "raw-banana"
 fdc_id = 168215  # Plantains, green, raw
 state = "raw"
@@ -4092,6 +4353,18 @@ fat_g = 0.2
 fibre_g = 2.1
 sugar_g = 3.8
 iron_mg = 0.8
+
+[[nutrients]]
+id = "red-palm-oil"
+fdc_id = 171015  # Oil, palm
+state = "as-sold"
+kcal = 884
+protein_g = 0
+carbs_g = 0
+fat_g = 100
+fibre_g = 0
+sugar_g = 0
+iron_mg = 0.01
 
 [[nutrients]]
 id = "red-wine-vinegar"
@@ -4204,6 +4477,19 @@ fat_g = 10.2
 fibre_g = 0
 sugar_g = 0.3
 iron_mg = 0.13
+
+[[nutrients]]
+id = "ricotta-salata"
+fdc_id = 173420  # Cheese, feta
+state = "as-sold"
+kcal = 265
+protein_g = 14.21
+carbs_g = 3.88
+fat_g = 21.49
+fibre_g = 0
+sugar_g = 0
+proxy = true  # closest record: feta, a pressed salted white cheese; SR Legacy has no ricotta salata
+iron_mg = 0.65
 
 [[nutrients]]
 id = "ridge-gourd"
@@ -4859,6 +5145,18 @@ fat_g = 0.5
 iron_mg = 0.8
 
 [[nutrients]]
+id = "swede"
+fdc_id = 168454  # Rutabagas, raw
+state = "raw"
+kcal = 37
+protein_g = 1.08
+carbs_g = 8.62
+fat_g = 0.16
+fibre_g = 2.3
+sugar_g = 4.46
+iron_mg = 0.44
+
+[[nutrients]]
 id = "sweet-chilli-sauce"
 fdc_id = 174066  # Sauce, sweet and sour, ready-to-serve
 state = "as-sold"
@@ -5077,6 +5375,18 @@ fibre_g = 15
 iron_mg = 5.23
 
 [[nutrients]]
+id = "turkey"
+fdc_id = 171480  # Turkey, whole, meat only, raw
+state = "raw"
+kcal = 115
+protein_g = 22.64
+carbs_g = 0.14
+fat_g = 1.93
+fibre_g = 0
+sugar_g = 0.07
+iron_mg = 0.86
+
+[[nutrients]]
 id = "turnip"
 fdc_id = 170465  # Turnips, raw
 state = "raw"
@@ -5087,6 +5397,19 @@ fat_g = 0.1
 fibre_g = 1.8
 sugar_g = 3.8
 iron_mg = 0.3
+
+[[nutrients]]
+id = "twarog"
+fdc_id = 172181  # Cheese, cottage, nonfat, uncreamed, dry, large or small curd
+state = "as-sold"
+kcal = 72
+protein_g = 10.34
+carbs_g = 6.66
+fat_g = 0.29
+fibre_g = 0
+sugar_g = 1.85
+proxy = true  # closest record: dry curd cottage cheese (farmer's cheese); SR Legacy has no twarog
+iron_mg = 0.15
 
 [[nutrients]]
 id = "udon"
@@ -5148,6 +5471,19 @@ sugar_g = 0.6
 iron_mg = 0.06
 
 [[nutrients]]
+id = "vegetarian-hard-cheese"
+fdc_id = 170848  # Cheese, parmesan, hard
+state = "as-sold"
+kcal = 392
+protein_g = 35.75
+carbs_g = 3.22
+fat_g = 25
+fibre_g = 0
+sugar_g = 0.11
+proxy = true  # closest record: parmesan; the vegetarian hard cheeses are made the same way with microbial rennet
+iron_mg = 0.82
+
+[[nutrients]]
 id = "vegetarian-oyster-sauce"
 fdc_id = 174529  # Sauce, oyster, ready-to-serve
 state = "as-sold"
@@ -5159,6 +5495,19 @@ fibre_g = 0.3
 sugar_g = 0
 proxy = true  # no record for the mushroom-based sauce; it is made to match oyster sauce in sugar, salt and starch
 iron_mg = 0.18
+
+[[nutrients]]
+id = "vegetarian-thai-red-curry-paste"
+fdc_id = 171186  # Sauce, hot chile, sriracha
+state = "as-sold"
+kcal = 93
+protein_g = 1.93
+carbs_g = 19.16
+fat_g = 0.93
+fibre_g = 2.2
+sugar_g = 15.11
+proxy = true  # closest record: sriracha; SR Legacy has no Thai curry paste
+iron_mg = 1.64
 
 [[nutrients]]
 id = "wakame"
@@ -5185,6 +5534,18 @@ sugar_g = 2.6
 iron_mg = 2.91
 
 [[nutrients]]
+id = "wasabi"
+fdc_id = 171831  # Wasabi
+state = "as-sold"
+kcal = 292
+protein_g = 2.23
+carbs_g = 46.13
+fat_g = 10.9
+fibre_g = 6.1
+sugar_g = 13.2
+iron_mg = 0.5
+
+[[nutrients]]
 id = "watercress"
 fdc_id = 170068  # Watercress, raw
 state = "raw"
@@ -5207,6 +5568,19 @@ fat_g = 0.1
 fibre_g = 0.4
 sugar_g = 6.2
 iron_mg = 0.24
+
+[[nutrients]]
+id = "wheat-noodles"
+fdc_id = 168927  # Pasta, dry, unenriched
+state = "dry"
+kcal = 371
+protein_g = 13.04
+carbs_g = 74.67
+fat_g = 1.51
+fibre_g = 3.2
+sugar_g = 2.67
+proxy = true  # closest record: dry unenriched pasta, the same wheat flour and water; SR Legacy has no plain Chinese wheat noodles
+iron_mg = 1.3
 
 [[nutrients]]
 id = "whipping-cream"
@@ -5339,6 +5713,19 @@ fat_g = 0
 fibre_g = 0
 sugar_g = 10
 iron_mg = 5.3
+
+[[nutrients]]
+id = "ya-cai"
+fdc_id = 169279  # Sauerkraut, canned, solids and liquids
+state = "as-sold"
+kcal = 19
+protein_g = 0.91
+carbs_g = 4.28
+fat_g = 0.14
+fibre_g = 2.9
+sugar_g = 1.78
+proxy = true  # closest record: sauerkraut, salted fermented greens; SR Legacy has no ya cai
+iron_mg = 1.47
 
 [[nutrients]]
 id = "yellow-mustard"

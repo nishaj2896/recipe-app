@@ -577,7 +577,7 @@ id = "01a2413c-ebae-7249-b04d-cfdc1ca58cfe"
 name = "Palong Shaak Ghonto"
 serves = 3
 prep_minutes = 20
-cook_minutes = 25
+cook_minutes = 30
 cuisine = "east-indian"
 courses = ["sides"]
 moods = ["savoury", "comforting", "light"]
@@ -587,6 +587,7 @@ ingredients = [
   { id = "spinach", amount = 2, unit = "bunch" },
   { id = "pumpkin", amount = 150, unit = "g" },
   { id = "brinjal", amount = 100, unit = "g" },
+  { id = "bori", amount = 10, unit = "piece" },
   { id = "mustard-oil", amount = 1, unit = "tbsp" },
   { id = "panch-phoron", amount = 1, unit = "tsp" },
   { id = "dried-red-chillies", amount = 2, unit = "piece" },
@@ -598,10 +599,11 @@ ingredients = [
 steps = [
   "Wash the spinach and chop it. Cut the pumpkin and brinjal into 2 cm cubes.",
   "Heat the mustard oil in a wide pan over medium-high heat for 1 to 2 minutes, until it smokes lightly, then lower the heat.",
+  "Fry the bori in the hot mustard oil for 1 to 2 minutes, until golden, then lift them out.",
   "Add the panch phoron and dried red chillies and fry for 30 seconds, until the seeds crackle.",
   "Add the pumpkin, brinjal and turmeric, cover and cook for 6 to 8 minutes, until almost tender.",
   "Add the spinach, slit green chillies and salt and cook uncovered for 6 to 8 minutes, stirring, until the spinach collapses and the liquid cooks off.",
-  "Sprinkle in the sugar and cook for 1 minute, until it melts in.",
+  "Sprinkle in the sugar, add the fried bori broken into pieces, cover and cook for 3 minutes, until the bori soften in the juices.",
   "Taste and add more salt if needed. Serve hot.",
 ]
 

@@ -526,7 +526,7 @@ moods = ["sweet", "comforting"]
 also_known_as = ["creamy rice pudding"]
 image = { version = "13806dce720d", sizes = [400, 800], alt = "Creamy rice pudding dusted with nutmeg" }
 ingredients = [
-  { id = "rice", amount = 100, unit = "g" },
+  { id = "pudding-rice", amount = 100, unit = "g" },
   { id = "milk", amount = 1, unit = "l" },
   { id = "sugar", amount = 50, unit = "g" },
   { id = "vanilla-extract", amount = 1, unit = "tsp" },
@@ -535,9 +535,9 @@ ingredients = [
   { id = "salt", amount = 0.25, unit = "tsp" },
 ]
 steps = [
-  "Put the milk, sugar, salt and rice in a heavy-based pan over medium heat.",
+  "Put the milk, sugar, salt and pudding rice in a heavy-based pan over medium heat.",
   "Bring to a gentle simmer, stirring so nothing sticks to the base.",
-  "Lower the heat so the milk barely bubbles. Cook for 40 to 45 minutes, stirring every few minutes, until the rice is very soft and the mixture is creamy, like loose porridge.",
+  "Lower the heat so the milk barely bubbles. Cook for 40 to 45 minutes, stirring every few minutes, until the pudding rice is very soft and the mixture is creamy, like loose porridge.",
   "Stir in the vanilla extract and butter.",
   "Take off the heat and leave for 5 minutes; it thickens as it stands.",
   "Taste, add a little more sugar if you like, and serve warm, dusted with the nutmeg.",
@@ -665,11 +665,12 @@ ingredients = [
   { id = "oil", amount = 1, unit = "tsp" },
   { id = "butter", amount = 2, unit = "tbsp" },
   { id = "baking-soda", amount = 4, unit = "tbsp" },
+  { id = "coarse-sea-salt", amount = 1, unit = "tbsp" },
 ]
 steps = [
   "Warm a little of the water until it feels comfortably warm on your wrist. Stir in the active dry yeast and sugar and leave for 5 minutes, until foamy.",
   "Melt the butter.",
-  "Mix the bread flour and most of the salt in a large bowl. Add the yeast mixture, the butter and enough of the water to make a rough, firm dough.",
+  "Mix the bread flour and the salt in a large bowl. Add the yeast mixture, the butter and enough of the water to make a rough, firm dough.",
   "Knead on a lightly floured surface for 8 minutes, until smooth and elastic.",
   "Put the dough in a bowl brushed with the oil, cover and leave to rise for about 1 hour, until doubled.",
   "Heat the oven to 220°C and line two baking trays with baking parchment.",
@@ -677,7 +678,7 @@ steps = [
   "Roll each piece into a rope about 50 cm long. Form a U shape, cross the ends twice and press them onto the base of the U to make a pretzel shape.",
   "Fill a wide, deep pan with the rest of the water and bring it to a gentle boil. Carefully stir in the baking soda; it will foam.",
   "Lower in the pretzels two at a time and simmer for 30 seconds a side. Lift out with a slotted spatula onto the trays.",
-  "Sprinkle with the rest of the salt and bake for 12 to 15 minutes, until deep mahogany brown.",
+  "Sprinkle with the coarse sea salt and bake for 12 to 15 minutes, until deep mahogany brown.",
   "Cool for 5 minutes and serve warm.",
 ]
 
@@ -889,7 +890,7 @@ ingredients = [
   { id = "shortcrust-pastry", amount = 500, unit = "g" },
   { id = "beef", amount = 300, unit = "g" },
   { id = "potato", amount = 200, unit = "g" },
-  { id = "turnip", amount = 100, unit = "g" },
+  { id = "swede", amount = 100, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "butter", amount = 1, unit = "tbsp" },
   { id = "egg", amount = 1, unit = "large" },
@@ -900,10 +901,10 @@ ingredients = [
 ]
 steps = [
   "Heat the oven to 220°C and line a baking tray with baking parchment.",
-  "Peel the potato and turnip and cut them into small dice.",
+  "Peel the potato and swede and cut them into small dice.",
   "Finely chop the onion.",
   "Cut the beef into 1 cm pieces, trimming away any gristle.",
-  "Mix the beef, potato, turnip and onion with the salt and black pepper until evenly combined.",
+  "Mix the beef, potato, swede and onion with the salt and black pepper until evenly combined.",
   "Divide the shortcrust pastry into four. Dust the surface with a little of the all-purpose flour and roll each piece into a circle about 20 cm across.",
   "Pile a quarter of the filling onto the middle of each circle, dot with a little of the butter and brush the pastry edge with a little of the water.",
   "Fold the pastry over the filling to make a half-moon. Press the edges together firmly and crimp them into a rope-like seam.",
@@ -1241,6 +1242,7 @@ pairs_with = ["01a18c22-48c6-7ff9-93cf-4d1fe32b816f", "01a23b82-983e-7d85-afa9-a
 ingredients = [
   { id = "garlic", amount = 1, unit = "clove" },
   { id = "white-wine", amount = 300, unit = "ml" },
+  { id = "kirsch", amount = 2, unit = "tbsp" },
   { id = "gruyere", amount = 200, unit = "g" },
   { id = "emmental", amount = 200, unit = "g" },
   { id = "cornflour", amount = 1, unit = "tbsp" },
@@ -1254,7 +1256,7 @@ steps = [
   "Cut the garlic clove in half and rub the cut sides all over the inside of a heavy pot or fondue pot. Discard the garlic.",
   "Pour in the white wine and heat over medium-low heat until it steams, just below a simmer.",
   "Add the cheese a handful at a time, stirring in a figure of eight, and let each handful melt before adding the next. Never let it boil, or it turns grainy.",
-  "When the fondue is smooth and thick, stir in the nutmeg and black pepper.",
+  "When the fondue is smooth and thick, stir in the kirsch, nutmeg and black pepper and let it bubble gently for a minute, stirring.",
   "Keep it warm over a low flame at the table. Dip the bread cubes, stirring the pot every so often.",
 ]
 

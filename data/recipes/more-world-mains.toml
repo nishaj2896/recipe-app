@@ -101,7 +101,7 @@ also_known_as = ["bucatini all'amatriciana"]
 pairs_with = ["01a18bbd-3d0b-7ac3-b229-7b08b4010644", "01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4"]  # Panzanella, Caprese Salad
 image = { version = "5532727294ec", sizes = [400, 800], alt = "Pasta all'Amatriciana with crisp bacon and pecorino" }
 ingredients = [
-  { id = "bacon", amount = 150, unit = "g" },
+  { id = "guanciale", amount = 150, unit = "g" },
   { id = "olive-oil", amount = 1, unit = "tbsp" },
   { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
   { id = "white-wine", amount = 60, unit = "ml" },
@@ -112,8 +112,8 @@ ingredients = [
   { id = "water", amount = 4, unit = "l" },
 ]
 steps = [
-  "Cut the bacon into strips about 1 cm wide. Finely grate the pecorino.",
-  "Cook the bacon with the olive oil in a large frying pan over medium-low heat for 8 to 10 minutes, until the fat has melted out and the edges are crisp.",
+  "Cut the guanciale into strips about 1 cm wide. Finely grate the pecorino.",
+  "Cook the guanciale with the olive oil in a large frying pan over medium-low heat for 8 to 10 minutes, until the fat has melted out and the edges are crisp.",
   "Add the chilli flakes and stir for 30 seconds.",
   "Pour in the white wine and let it bubble for 1 minute.",
   "Add the canned tomatoes, crushing them with a spoon, and simmer over medium-low heat for 15 to 20 minutes, until thick and deep red.",
@@ -583,6 +583,7 @@ ingredients = [
   { id = "butter-beans", amount = 500, unit = "g" },
   { id = "water", amount = 2, unit = "l" },
   { id = "chorizo", amount = 200, unit = "g" },
+  { id = "morcilla", amount = 200, unit = "g" },
   { id = "pork-belly", amount = 250, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "garlic", amount = 3, unit = "clove" },
@@ -595,11 +596,11 @@ ingredients = [
 steps = [
   "Soak the butter beans in plenty of cold water for 12 hours, then drain.",
   "Peel and halve the onion and peel the garlic, leaving it whole.",
-  "Put the beans in a large pot with the water, the whole chorizo and pork belly, the onion, garlic, bay leaf and olive oil.",
+  "Put the beans in a large pot with the water, the whole chorizo, morcilla and pork belly, the onion, garlic, bay leaf and olive oil.",
   "Bring slowly to the boil and skim off any foam.",
   "Lower the heat so the liquid barely trembles. Crumble in the saffron and add the paprika.",
   "Simmer uncovered for 2 to 2.5 hours, until the beans are creamy all the way through and the meats are tender. Don't stir; shake the pot gently now and then and add a splash of cold water if the beans peek above the liquid.",
-  "Lift out the meats. Slice the chorizo and cut the pork belly into chunks. Remove the onion and bay leaf.",
+  "Lift out the meats. Slice the chorizo and morcilla and cut the pork belly into chunks. Remove the onion and bay leaf.",
   "Season with the salt, tasting as you go; the meats are salty.",
   "Return the meats to the pot and rest for 15 minutes off the heat so the broth thickens. Serve in deep bowls.",
 ]
@@ -1028,7 +1029,7 @@ pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c16-b200-746a-9aa1-a
 image = { version = "f6c504976d34", sizes = [400, 800], alt = "Koshari with rice, lentils, pasta and chickpeas, tomato sauce and crispy onions" }
 ingredients = [
   { id = "green-lentils", amount = 200, unit = "g" },
-  { id = "basmati-rice", amount = 200, unit = "g" },
+  { id = "medium-grain-rice", amount = 200, unit = "g" },
   { id = "pasta", amount = 200, unit = "g" },
   { id = "chickpeas", amount = 400, unit = "g" },
   { id = "onion", amount = 3, unit = "large" },
@@ -1046,14 +1047,14 @@ steps = [
   "Thinly slice the onions.",
   "Fry the onions in the oil over medium heat for 20 to 25 minutes, stirring often, until deep brown and crisp. Drain on paper towels, salt lightly and keep the oil.",
   "Rinse the green lentils and simmer them in part of the water for 20 to 25 minutes, until tender but not mushy. Drain.",
-  "Rinse the basmati rice. Heat a little of the onion oil in a pot, add the basmati rice and stir for 1 minute.",
+  "Rinse the medium-grain rice. Heat a little of the onion oil in a pot, add the medium-grain rice and stir for 1 minute.",
   "Add twice its volume of the water and a third of the salt. Cover and cook on low for 15 minutes, until tender. Fold in the lentils.",
   "Boil the pasta in the rest of the water with a third of the salt until al dente. Drain.",
   "For the sauce, crush the garlic and cook it in a little of the onion oil for 1 minute, until fragrant.",
   "Add the cumin powder, passata, cinnamon stick, chilli flakes and the rest of the salt and simmer for 15 minutes.",
   "Stir in the white vinegar, remove the cinnamon stick and taste the sauce.",
   "Drain and warm the chickpeas.",
-  "Layer the basmati rice and lentils, then the pasta, then the chickpeas in bowls. Spoon over the sauce and pile the crispy onions on top.",
+  "Layer the medium-grain rice and lentils, then the pasta, then the chickpeas in bowls. Spoon over the sauce and pile the crispy onions on top.",
 ]
 
 [[recipe]]
@@ -1081,6 +1082,7 @@ ingredients = [
   { id = "oil", amount = 250, unit = "ml" },
   { id = "water", amount = 3, unit = "l" },
   { id = "shallot", amount = 4, unit = "medium" },
+  { id = "pickled-mustard-greens", amount = 100, unit = "g" },
   { id = "lime", amount = 2, unit = "medium" },
   { id = "coriander-leaves", amount = 3, unit = "tbsp" },
   { id = "chilli-oil", amount = 2, unit = "tbsp" },
@@ -1091,11 +1093,11 @@ steps = [
   "Add the chicken and turn to coat.",
   "Pour in the rest of the coconut milk and the chicken stock and season with the fish sauce and palm sugar.",
   "Simmer, partly covered, for 25 to 30 minutes, until the chicken is tender and cooked through. Taste the broth and adjust.",
-  "Meanwhile, slice the shallots, cut the limes into wedges and chop the coriander leaves.",
+  "Meanwhile, slice the shallots, chop the pickled mustard greens, cut the limes into wedges and chop the coriander leaves.",
   "Heat the oil to 180°C, when a strand of noodle puffs at once. Deep-fry about a fifth of the egg noodles, untangled, for 30 to 60 seconds, until crisp and golden. Drain on paper towels.",
   "Boil the rest of the egg noodles in the water for 2 to 3 minutes, until just tender. Drain and divide between deep bowls.",
   "Ladle the chicken and broth over the noodles and top with the crispy noodles.",
-  "Serve with the shallots, lime wedges, coriander leaves and chilli oil for each person to add.",
+  "Serve with the shallots, pickled mustard greens, lime wedges, coriander leaves and chilli oil for each person to add.",
 ]
 
 [[recipe]]
@@ -1225,7 +1227,7 @@ ingredients = [
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "fish-sauce", amount = 4, unit = "tbsp" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
-  { id = "tender-coconut", amount = 500, unit = "ml" },
+  { id = "coconut-water", amount = 500, unit = "ml" },
   { id = "water", amount = 2, unit = "l" },
 ]
 steps = [
@@ -1262,7 +1264,7 @@ ingredients = [
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "black-pepper", amount = 1, unit = "tsp" },
   { id = "birds-eye-chillies", amount = 2, unit = "piece" },
-  { id = "tender-coconut", amount = 250, unit = "ml" },
+  { id = "coconut-water", amount = 250, unit = "ml" },
   { id = "spring-onions", amount = 2, unit = "piece" },
 ]
 steps = [
@@ -1800,7 +1802,7 @@ ingredients = [
   { id = "butter", amount = 2, unit = "tbsp" },
   { id = "mushroom", amount = 250, unit = "g" },
   { id = "all-purpose-flour", amount = 2, unit = "tbsp" },
-  { id = "chicken-stock", amount = 500, unit = "ml" },
+  { id = "beef-stock", amount = 500, unit = "ml" },
   { id = "thyme", amount = 2, unit = "sprig" },
 ]
 steps = [
@@ -1810,7 +1812,7 @@ steps = [
   "Heat the oil in a large frying pan over medium-high heat. Brown the patties for 3 to 4 minutes a side. Set aside; they finish cooking in the gravy.",
   "Melt the butter in the pan and cook the sliced onion and mushrooms over medium heat for 8 minutes, until golden.",
   "Sprinkle in the all-purpose flour and stir for 1 minute.",
-  "Whisk in the chicken stock a little at a time with the rest of the Worcestershire sauce. Add the thyme and simmer, stirring, until thickened.",
+  "Whisk in the beef stock a little at a time with the rest of the Worcestershire sauce. Add the thyme and simmer, stirring, until thickened.",
   "Return the patties, cover and simmer for 12 to 15 minutes, spooning the gravy over now and then, until cooked through with no pink in the centre.",
   "Taste the gravy for salt and serve hot with plenty of it.",
 ]

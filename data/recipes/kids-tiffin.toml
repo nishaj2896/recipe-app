@@ -2056,7 +2056,7 @@ ingredients = [
   { id = "butter", amount = 1, unit = "tbsp" },
   { id = "olive-oil", amount = 1, unit = "tsp" },
   { id = "tomato-paste", amount = 1, unit = "tbsp" },
-  { id = "bulgur", amount = 0.75, unit = "cup" },
+  { id = "coarse-bulgur", amount = 0.75, unit = "cup" },
   { id = "paprika", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "water", amount = 350, unit = "ml" },
@@ -2066,7 +2066,7 @@ steps = [
   "Drain and rinse the chickpeas. Finely chop the onion and grate the tomato, discarding the skin.",
   "Melt the butter with the olive oil in a heavy pan over medium heat and cook the onion for 4 minutes, until soft.",
   "Stir in the tomato paste for 1 minute, then add the grated tomato and cook for 2 minutes, until it thickens.",
-  "Add the bulgur, chickpeas, paprika and salt and stir for 1 minute, until the grains are coated.",
+  "Add the coarse bulgur, chickpeas, paprika and salt and stir for 1 minute, until the grains are coated.",
   "Pour in the water, bring to a boil, then cover and cook on the lowest heat for 12 to 15 minutes, until the water is absorbed and the grains are tender.",
   "Take it off the heat, lay a clean cloth under the lid and leave for 10 minutes. Fluff with a fork and stir in the dried mint.",
   "Taste and add more salt if needed.",
@@ -2343,6 +2343,7 @@ ingredients = [
   { id = "panko", amount = 0.75, unit = "cup" },
   { id = "oil", amount = 0.333, unit = "cup" },
   { id = "ketchup", amount = 1, unit = "tbsp" },
+  { id = "japanese-worcestershire-sauce", amount = 1, unit = "tsp" },
   { id = "soy-sauce", amount = 1, unit = "tsp" },
 ]
 steps = [
@@ -2350,7 +2351,7 @@ steps = [
   "Whisk the all-purpose flour with the water to a smooth, thin paste.",
   "Dip each slab in the paste, then press it firmly into the panko on both sides.",
   "Heat the oil about 5 mm deep in a frying pan over medium heat until a crumb of panko sizzles at once, then shallow-fry the tofu for 2 to 3 minutes per side, until deep golden and crisp all over, and drain on a rack.",
-  "Mix the ketchup and soy sauce into a quick katsu sauce.",
+  "Mix the ketchup, Japanese Worcestershire sauce and soy sauce into a quick katsu sauce.",
   "Taste a corner and add a little more salt next time if needed.",
   "Cool the katsu on a rack, cut each slab in half and pack them in the tiffin box with the sauce in a small separate pot.",
 ]
@@ -2935,13 +2936,14 @@ ingredients = [
   { id = "bay-leaves", amount = 2, unit = "leaf" },
   { id = "palm-sugar", amount = 1, unit = "tbsp" },
   { id = "tamarind", amount = 1, unit = "tsp" },
+  { id = "coconut-water", amount = 1, unit = "cup" },
   { id = "salt", to_taste = true },
   { id = "oil", amount = 2, unit = "tsp" },
 ]
 steps = [
   "Rinse the jasmine rice and cook it in twice its volume of the water for 15 minutes, until tender.",
   "Meanwhile, cut the tempeh into 1 cm thick slices. Pound the shallots and garlic to a paste.",
-  "Put the tempeh in a wide pan with the shallot paste, coriander powder, galangal, bay leaves, palm sugar, tamarind, salt and enough of the water to just cover.",
+  "Put the tempeh in a wide pan with the shallot paste, coriander powder, galangal, bay leaves, palm sugar, tamarind, salt and enough of the coconut water to just cover.",
   "Simmer over medium-low heat for 30 to 35 minutes, turning once, until the liquid has cooked down to a sticky glaze and the tempeh is brown right through.",
   "Pick out the galangal and bay leaves.",
   "Heat the oil in a non-stick pan and fry the tempeh for 2 minutes per side, until dark golden.",
@@ -3477,7 +3479,8 @@ ingredients = [
   { id = "mushroom", amount = 4, unit = "piece" },
   { id = "spring-onions", amount = 2, unit = "piece" },
   { id = "oil", amount = 1, unit = "tbsp" },
-  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "vegetarian-oyster-sauce", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tsp" },
   { id = "sugar", amount = 1, unit = "tsp" },
 ]
 steps = [
@@ -3486,7 +3489,7 @@ steps = [
   "Heat the oil in a wok over high heat and stir-fry the garlic and ginger for 30 seconds.",
   "Add the chicken and stir-fry for 4 minutes, until no pink remains.",
   "Add the onion and mushrooms and stir-fry for 3 minutes, until the mushrooms are soft.",
-  "Add the soy sauce, sugar, spring onions and a splash of the water and toss for 1 minute.",
+  "Add the vegetarian oyster sauce, soy sauce, sugar, spring onions and a splash of the water and toss over high heat for 1 minute, until the chicken is glossy and coated.",
   "Taste and add a little more soy sauce if needed.",
   "Cool completely, then pack the chicken beside the jasmine rice in the tiffin box.",
 ]
@@ -5467,7 +5470,7 @@ moods = ["savoury", "crispy", "comforting"]
 also_known_as = ["dutch cheese rolls", "cheese pastry parcels"]
 pairs_with = ["01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a23c28-3e9a-794e-addb-1b357f6cc4a1", "01a18c1e-2c49-7734-b225-6ad66cd5966a"]  # Carottes Rapees, Celeriac Remoulade, Coleslaw
 ingredients = [
-  { id = "cheddar", amount = 130, unit = "g" },
+  { id = "gouda", amount = 130, unit = "g" },
   { id = "milk", amount = 2, unit = "tbsp" },
   { id = "black-pepper", to_taste = true },
   { id = "puff-pastry", amount = 160, unit = "g" },
@@ -5475,9 +5478,9 @@ ingredients = [
 ]
 steps = [
   "Heat the oven to 200°C and line a tray with baking paper.",
-  "Grate the cheddar and mix it with the milk and a little crushed black pepper to a thick paste.",
+  "Grate the gouda and mix it with the milk and a little crushed black pepper to a thick paste.",
   "Roll out the puff pastry and cut it into rectangles about 12 x 10 cm.",
-  "Spoon the cheddar paste onto half of each rectangle, fold over and press the edges with a fork to seal.",
+  "Spoon the gouda paste onto half of each rectangle, fold over and press the edges with a fork to seal.",
   "Lay the parcels on the tray and brush the tops with the beaten egg.",
   "Bake for 15 minutes, until puffed and deep golden.",
   "Taste a corner and add a little crushed black pepper next time if needed.",
@@ -6412,13 +6415,14 @@ ingredients = [
   { id = "bay-leaves", amount = 2, unit = "leaf" },
   { id = "palm-sugar", amount = 1, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "coconut-water", amount = 1.5, unit = "cup" },
   { id = "salt", to_taste = true },
   { id = "oil", amount = 2, unit = "tsp" },
 ]
 steps = [
   "Rinse the jasmine rice and cook it in twice its volume of the water for 15 minutes, until tender, then spread it out to cool.",
   "Press the tofu dry and cut it into thick slices. Pound the shallots, garlic and galangal to a paste.",
-  "Put the tofu in a wide pan with the spice paste, coriander powder, bay leaves, palm sugar, soy sauce, salt and enough of the water to just cover.",
+  "Put the tofu in a wide pan with the spice paste, coriander powder, bay leaves, palm sugar, soy sauce, salt and enough of the coconut water to just cover.",
   "Simmer uncovered over medium-low heat for 35 to 40 minutes, turning the tofu halfway, until the liquid has almost gone and the tofu is brown and sticky with the spices.",
   "Pick out the bay leaves.",
   "Heat the oil in a non-stick pan and fry the tofu for 2 minutes per side, until dark golden.",

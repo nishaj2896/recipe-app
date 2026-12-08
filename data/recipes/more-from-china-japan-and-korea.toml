@@ -224,7 +224,7 @@ moods = ["savoury"]
 also_known_as = ["cong you ban mian", "spring onion oil noodles"]
 pairs_with = ["01a18c0c-0ca6-7663-a3b1-a9bc14bfc4c5", "01a18ba9-fdbf-7184-9155-c47cc6706208", "01a18c0c-0c92-7cb2-8e19-527eff504a2f"]  # Chinese Steamed Egg, Hot and Sour Soup, Scallion Pancakes
 ingredients = [
-  { id = "egg-noodles", amount = 200, unit = "g" },
+  { id = "wheat-noodles", amount = 200, unit = "g" },
   { id = "spring-onions", amount = 8, unit = "piece" },
   { id = "oil", amount = 0.33, unit = "cup" },
   { id = "soy-sauce", amount = 2, unit = "tbsp" },
@@ -236,7 +236,7 @@ steps = [
   "Cut the spring onions into lengths about 6 cm, keeping the white and green parts separate. Pat them dry.",
   "Heat the oil in a small pan over medium-low heat. Fry the white parts for 3 minutes, then the green parts for 6 to 8 minutes, stirring, until dark brown and crisp but not burnt.",
   "Lift out the spring onions. Add the soy sauce, dark soy sauce and sugar to the oil and simmer for 1 minute, until it bubbles and thickens slightly.",
-  "Bring the water to a boil and cook the egg noodles as the packet says. Drain well.",
+  "Bring the water to a boil and cook the wheat noodles as the packet says, until tender with a little bite. Drain well.",
   "Toss the noodles with the scallion oil sauce until every strand is glossy.",
   "Taste and adjust. Top with the crisp spring onions and serve hot.",
 ]
@@ -329,6 +329,7 @@ ingredients = [
   { id = "nori", amount = 1, unit = "piece" },
   { id = "spring-onions", amount = 2, unit = "piece" },
   { id = "radish", amount = 50, unit = "g" },
+  { id = "wasabi", amount = 1, unit = "tsp" },
   { id = "water", amount = 2.5, unit = "l" },
 ]
 steps = [
@@ -337,7 +338,7 @@ steps = [
   "Bring the rest of the water to a boil and cook the soba as the packet says, stirring so it doesn't stick.",
   "Drain and rinse well under the cold tap, rubbing the noodles to remove the starch. Drain again.",
   "Slice the spring onions thinly, grate the radish and cut the nori into thin strips.",
-  "Taste the dipping sauce. Pile the soba on plates, top with the nori and serve with the cold sauce, spring onions and radish to stir in.",
+  "Taste the dipping sauce. Pile the soba on plates, top with the nori and serve with the cold sauce, spring onions, radish and wasabi to stir in.",
 ]
 
 [[recipe]]

@@ -228,10 +228,14 @@ READY_MADE_WITHOUT_ALLIUMS: frozenset[str] = frozenset(
         "miso",  # soybean, koji and salt, aged
         "nutritional-yeast",  # yeast, which is why it isn't Jain
         "oyster-sauce",  # oyster extract, sugar and soy
+        "pickled-mustard-greens",  # mustard greens fermented in brine
         "ponzu",  # citrus juice, soy and bonito
+        "preserved-lemon",  # lemons cured in salt and their juice
         "sake",
         "shaoxing-wine",
         "vegetarian-oyster-sauce",  # mushroom extract, soy and sugar
+        "wasabi",  # horseradish, mustard and wasabi root
+        "ya-cai",  # mustard stems preserved with salt and sugar
     }
 )
 READY_MADE = {"sauces-and-condiments", "spices-and-seasonings", "oils-and-fats"}
@@ -305,12 +309,15 @@ def test_every_pork_or_alcohol_ingredient_is_in_the_halal_rule(
 # each with why. Anything else non-veg there (gelatin, fondant) is hidden.
 HALAL_NON_VEG_KEPT: frozenset[str] = frozenset(
     {
+        "beef-stock",  # the apps say to buy it halal
         "chicken-stock",  # the apps say to buy it halal
         "fish-sauce",  # fish
         "fish-stock",  # fish
         "furikake",  # bonito flakes
         "kimchi",  # fish sauce or salted shrimp
+        "nam-prik-pao",  # dried shrimp and fish sauce
         "oyster-sauce",  # oysters
+        "panang-curry-paste",  # shrimp paste
         "pesto",  # parmesan: cheese stays (rule 16)
         "thai-curry-paste",  # shrimp paste
         "worcestershire-sauce",  # anchovies
@@ -365,17 +372,22 @@ HALAL_READY_MADE: frozenset[str] = frozenset(
         "kecap-manis",
         "kimchi",
         "miso",
+        "pickled-mustard-greens",
+        "preserved-lemon",  # cured in salt
         "sauerkraut",
         "soy-sauce",
         "tamari",
+        "ya-cai",
         # Plant, fish, egg or dairy, with no pork, gelatin or alcohol.
         "barbecue-sauce",
+        "beef-stock",  # the meat question, as for any meat
         "black-bean-sauce",
         "capers",
         "cayenne-pepper-sauce",
         "chicken-stock",  # the meat question, as for any meat
         "chilli-garlic-sauce",
         "chipotle-in-adobo",
+        "choricero-pepper-paste",
         "cranberry-sauce",
         "fish-sauce",
         "fish-stock",
@@ -387,6 +399,8 @@ HALAL_READY_MADE: frozenset[str] = frozenset(
         "horseradish-sauce",
         "hot-sauce",
         "japanese-mayonnaise",
+        "japanese-worcestershire-sauce",  # vinegar, fruit and vegetables
+        "kachampuli",  # garcinia fruit extract, boiled down
         "ketchup",
         "lime-pickle",
         "liquid-smoke",
@@ -395,8 +409,10 @@ HALAL_READY_MADE: frozenset[str] = frozenset(
         "mayonnaise",
         "mint-sauce",
         "mixed-vegetable-pickle",
+        "nam-prik-pao",
         "olives",
         "oyster-sauce",
+        "panang-curry-paste",
         "pasta-sauce",
         "pesto",  # parmesan: cheese follows the rennet rule
         "pizza-sauce",
@@ -409,6 +425,8 @@ HALAL_READY_MADE: frozenset[str] = frozenset(
         "thai-curry-paste",
         "vegetable-stock",
         "vegetarian-oyster-sauce",
+        "vegetarian-thai-red-curry-paste",
+        "wasabi",
         "worcestershire-sauce",  # anchovy, malt vinegar
         "yellow-mustard",
     }
