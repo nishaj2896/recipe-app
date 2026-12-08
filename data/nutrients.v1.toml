@@ -1994,6 +1994,18 @@ sugar_g = 3.6
 iron_mg = 0.78
 
 [[nutrients]]
+id = "fish-stock"
+fdc_id = 172885  # Soup, stock, fish, home-prepared
+state = "as-sold"
+kcal = 16
+protein_g = 2.3
+carbs_g = 0
+fat_g = 0.8
+fibre_g = 0
+sugar_g = 0
+iron_mg = 0.01
+
+[[nutrients]]
 id = "flat-beans"
 fdc_id = 169961  # Beans, snap, green, raw
 state = "raw"
@@ -3231,6 +3243,19 @@ fat_g = 2.3
 fibre_g = 0
 proxy = true  # closest record: goat
 iron_mg = 2.83
+
+[[nutrients]]
+id = "nannari-syrup"
+fdc_id = 169578  # Syrups, table blends, pancake
+state = "as-sold"
+kcal = 234
+protein_g = 0
+carbs_g = 61.5
+fat_g = 0
+fibre_g = 0
+sugar_g = 21.5
+proxy = true  # closest record: pancake syrup, as for rose syrup (sugar syrup with root extract)
+iron_mg = 0.03
 
 [[nutrients]]
 id = "nori"

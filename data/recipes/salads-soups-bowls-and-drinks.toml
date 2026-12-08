@@ -894,7 +894,7 @@ name = "Jigarthanda"
 serves = 4
 prep_minutes = 10
 cook_minutes = 45
-plan_ahead = { wait_minutes = 120, note = "chill the reduced milk" }
+plan_ahead = { wait_minutes = 480, note = "soak the almond gum overnight" }
 cuisine = "south-indian"
 courses = ["drinks", "desserts"]
 moods = ["sweet", "creamy"]
@@ -903,15 +903,19 @@ also_known_as = ["madurai jigarthanda", "jigar thanda"]
 ingredients = [
   { id = "milk", amount = 750, unit = "ml" },
   { id = "sugar", amount = 4, unit = "tbsp" },
-  { id = "rose-syrup", amount = 4, unit = "tbsp" },
+  { id = "almond-gum", amount = 1, unit = "tbsp" },
+  { id = "water", to_taste = true },
+  { id = "nannari-syrup", amount = 4, unit = "tbsp" },
   { id = "vanilla-ice-cream", amount = 2, unit = "cup" },
 ]
 steps = [
+  "The night before, cover the almond gum with plenty of the water and leave it to soak overnight, until it swells into a soft, clear jelly.",
   "Simmer the milk in a heavy pan for 30 to 35 minutes, stirring and scraping often, until it reduces to about half and turns pale beige.",
   "Stir in the sugar and simmer for 5 minutes, until dissolved and lightly caramel in colour.",
   "Cool the milk, then chill it for 2 hours.",
   "Chill the glasses in the freezer for 15 minutes.",
-  "Spoon the rose syrup into the glasses.",
-  "Pour the chilled milk over the syrup.",
+  "Drain the almond gum and spoon the jelly into the chilled glasses.",
+  "Spoon the nannari syrup over the almond gum.",
+  "Pour the chilled milk over the syrup and stir gently, until the milk turns a pale amber.",
   "Top with the vanilla ice cream and serve straight away with a long spoon.",
 ]
