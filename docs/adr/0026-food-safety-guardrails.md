@@ -48,11 +48,11 @@ Migrations and the recipe sync still run before the rollout, against the databas
 
 **5. Recipes that load but are still wrong fail the test suite.** `tests/infra/test_recipe_content_rules.py` adds the mistakes the December 2026 accuracy audit found by hand. It runs with the existing tests, so it blocks a merge today:
 
-- A dish named for an ingredient uses it ("Paneer ...", "Chicken ...", "Mushroom ..." and similar name words, each mapped to the catalog ids or category that satisfy it).
+- A dish named for an ingredient uses it ("Paneer ...", "Chicken ...", "Mushroom ..." and similar name words, each mapped to the catalog ids or category that satisfy it). Ids that contain the word but are a different food (chicken stock, egg noodles, coconut oil, dry mango powder and similar) don't count.
 - No serving takes a spoonful of something strong (salt, chilli powder, turmeric, asafoetida, baking soda and similar), with a cap in teaspoons per serving for each.
 - No serving holds more than 600 g of one solid ingredient, which catches a hundredfold typo in grams.
 - More than 40 g of frying fat per serving appears only in a recipe whose steps fry.
-- The minutes written in the steps, leaving out waits (soak, rest, chill, set, marinate), fit within 1.5 times the total time plus 10 minutes.
+- The minutes written in the steps fit within 1.5 times the total time plus 10 minutes. Each clause counts on its own, and a clause that waits (soak, rest, chill, set, marinate, dry completely) is left out. Wait words match as whole words only, so "chillies", "curry leaves" and "dry roast" still count as cooking.
 - Every recipe serves 1 to 12.
 
 Each rule has an exception list keyed by recipe name, each with its reason, and a test fails if an exception names a recipe that no longer exists. An exception is a reviewed decision, like the keyword exceptions in rule 3. The rules are floors, not a proof that a recipe is right: comparing against published recipes stays a human audit, and an AI review of new recipes is a later decision.
