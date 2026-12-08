@@ -40,23 +40,34 @@ jobs:
           enable-cache: true
       - name: Install dependencies exactly as locked
         run: uv sync --locked
+      # The comparison runs the base branch's copy of safety_diff.py when it
+      # has one, so a pull request can't change the rules it is judged by.
+      # The pull request's own data and code are still what gets snapshotted.
+      - name: Pick the comparison script
+        run: |
+          if [ -f .base/scripts/safety_diff.py ]; then
+            cp .base/scripts/safety_diff.py "$RUNNER_TEMP/safety_diff.py"
+          else
+            echo "::notice::The base branch has no safety_diff.py yet; using this pull request's copy."
+            cp scripts/safety_diff.py "$RUNNER_TEMP/safety_diff.py"
+          fi
       - name: Snapshot the pull request
-        run: uv run --frozen python scripts/safety_diff.py snapshot --data data > "$RUNNER_TEMP/head.json"
+        run: uv run --frozen python "$RUNNER_TEMP/safety_diff.py" snapshot --data data > "$RUNNER_TEMP/head.json"
       # The base side runs the base branch's own code (PYTHONPATH comes
       # first), so a change to a food-rule list in code is compared too.
-      # If the base code can't run this script's snapshot, fall back to the
-      # pull request's code on the base data and say so.
+      # If the base code can't take the snapshot, fall back to the pull
+      # request's code on the base data and say so.
       - name: Snapshot the base branch
         run: |
-          if ! PYTHONPATH="$PWD/.base/src" uv run --frozen python scripts/safety_diff.py \
+          if ! PYTHONPATH="$PWD/.base/src" uv run --frozen python "$RUNNER_TEMP/safety_diff.py" \
               snapshot --data .base/data > "$RUNNER_TEMP/base.json"; then
             echo "::warning::The base branch's code could not take a snapshot; comparing the base data with this pull request's code instead."
-            uv run --frozen python scripts/safety_diff.py snapshot --data .base/data > "$RUNNER_TEMP/base.json"
+            uv run --frozen python "$RUNNER_TEMP/safety_diff.py" snapshot --data .base/data > "$RUNNER_TEMP/base.json"
           fi
       - name: Compare
         id: compare
         run: |
-          uv run --frozen python scripts/safety_diff.py compare \
+          uv run --frozen python "$RUNNER_TEMP/safety_diff.py" compare \
             "$RUNNER_TEMP/base.json" "$RUNNER_TEMP/head.json" \
             --markdown "$RUNNER_TEMP/food-safety.md" --github-output "$GITHUB_OUTPUT"
           cat "$RUNNER_TEMP/food-safety.md" >> "$GITHUB_STEP_SUMMARY"
@@ -90,47 +101,82 @@ jobs:
         with:
           name: food-safety
           path: report
-      - name: Show the table on the pull request
-        id: comment
+      # One step, in this order: decide, take the label off if it no longer
+      # covers the changes, then update the comment, so a cancelled run can
+      # never leave a new digest beside an old label.
+      - name: A person confirms every change that shows food to more people
         run: |
           set -euo pipefail
           [[ "$DIGEST" =~ ^[0-9a-f]{16}$ ]] || { echo "bad digest" >&2; exit 1; }
-          if [ "$SAME_REPO" != "true" ]; then
-            echo "A fork's pull request gets a read-only token: the table is in the run summary."
-            exit 0
+          api="repos/${GITHUB_REPOSITORY}"
+
+          # The files that decide this check. A change to them can switch it
+          # off, so it needs the same confirmation as a looser answer.
+          guarded=""
+          page=1
+          while :; do
+            names="$(gh api "${api}/pulls/${PR}/files?per_page=100&page=${page}" --jq '.[].filename')"
+            [ -n "$names" ] || break
+            guarded+="$(grep -Fx -e scripts/safety_diff.py -e .github/workflows/food-safety.yml \
+              -e tests/infra/test_catalog_keywords.py <<<"$names" || true)"$'\n'
+            page=$((page + 1))
+          done
+          guarded="$(sed '/^$/d' <<<"$guarded" | paste -sd, -)"
+
+          comment_id=""
+          previous=""
+          if [ "$SAME_REPO" = "true" ]; then
+            page=1
+            while [ -z "$comment_id" ]; do
+              comments="$(gh api "${api}/issues/${PR}/comments?per_page=100&page=${page}")"
+              found="$(jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- food-safety-diff -->")))][0] // empty | {id, body}' <<<"$comments")"
+              count="$(jq length <<<"$comments")"
+              if [ -n "$found" ]; then
+                comment_id="$(jq -r .id <<<"$found")"
+                previous="$(jq -r .body <<<"$found" | sed -n 's/^<!-- looser-digest: \([0-9a-f]\{16\}\) -->$/\1/p')"
+              fi
+              [ "$count" -eq 100 ] || break
+              page=$((page + 1))
+            done
           fi
-          existing="$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments?per_page=100" \
-            --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- food-safety-diff -->")))][0] | {id, body}')"
-          id="$(jq -r '.id // empty' <<<"$existing")"
-          previous="$(jq -r '.body // ""' <<<"$existing" | sed -n 's/^<!-- looser-digest: \([0-9a-f]\{16\}\) -->$/\1/p')"
-          echo "previous=${previous}" >> "$GITHUB_OUTPUT"
-          # Nothing to say and nothing said before: stay quiet on code-only changes.
-          if [ -z "$id" ] && [ "$EMPTY" = "true" ]; then exit 0; fi
-          jq -Rs '{body: .}' report/food-safety.md > "$RUNNER_TEMP/body.json"
-          if [ -n "$id" ]; then
-            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${id}" --input "$RUNNER_TEMP/body.json" > /dev/null
+
+          needs_person=false
+          reason=""
+          if [ "$LOOSER" = "true" ]; then
+            needs_person=true
+            reason="Recipes or ingredients are newly shown to people with a food rule. Check each line in the table"
+          fi
+          if [ -n "$guarded" ]; then
+            needs_person=true
+            changed="the food-safety check itself changes (${guarded}): review those changes"
+            if [ -n "$reason" ]; then reason="${reason}; also, ${changed}"; else reason="The food-safety check itself changes (${guarded}): review those changes"; fi
+          fi
+
+          verdict=0
+          if [ "$needs_person" = "true" ] && [ "$LABELLED" = "true" ] && [ "$ACTION" = "synchronize" ] \
+              && { [ -n "$guarded" ] || { [ -n "$previous" ] && [ "$previous" != "$DIGEST" ]; }; }; then
+            # A label given for one set of changes doesn't cover the next.
+            if [ "$SAME_REPO" = "true" ]; then
+              gh api -X DELETE "${api}/issues/${PR}/labels/safety-reviewed" > /dev/null || true
+            fi
+            echo "::error::A new push changed what needs a person's check, so the safety-reviewed label was removed. ${reason}, then add it back."
+            verdict=1
+          elif [ "$needs_person" = "true" ] && [ "$LABELLED" != "true" ]; then
+            echo "::error::${reason}, then add the safety-reviewed label."
+            verdict=1
+          elif [ "$needs_person" = "true" ]; then
+            echo "Confirmed with the safety-reviewed label."
           else
-            gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" --input "$RUNNER_TEMP/body.json" > /dev/null
+            echo "Nothing is newly shown to people with a food rule."
           fi
-      - name: A person confirms every change that shows food to more people
-        env:
-          PREVIOUS: ${{ steps.comment.outputs.previous }}
-        run: |
-          set -euo pipefail
-          if [ "$LOOSER" != "true" ]; then
-            echo "No recipe or ingredient is newly shown to people with a food rule."
-            exit 0
+
+          # Nothing to say and nothing said before: stay quiet on code-only changes.
+          if [ "$SAME_REPO" = "true" ] && { [ -n "$comment_id" ] || [ "$EMPTY" != "true" ] || [ -n "$guarded" ]; }; then
+            jq -Rs '{body: .}' report/food-safety.md > "$RUNNER_TEMP/body.json"
+            if [ -n "$comment_id" ]; then
+              gh api -X PATCH "${api}/issues/comments/${comment_id}" --input "$RUNNER_TEMP/body.json" > /dev/null
+            else
+              gh api -X POST "${api}/issues/${PR}/comments" --input "$RUNNER_TEMP/body.json" > /dev/null
+            fi
           fi
-          # A label given for one set of changes doesn't cover the next: when a
-          # push changes the lines to confirm, the label comes off.
-          if [ "$LABELLED" = "true" ] && [ "$ACTION" = "synchronize" ] \
-              && [ -n "$PREVIOUS" ] && [ "$PREVIOUS" != "$DIGEST" ] && [ "$SAME_REPO" = "true" ]; then
-            gh api -X DELETE "repos/${GITHUB_REPOSITORY}/issues/${PR}/labels/safety-reviewed" > /dev/null || true
-            echo "::error::This push changed what is newly shown to people with a food rule, so the safety-reviewed label was removed. Check the table again, then add it back."
-            exit 1
-          fi
-          if [ "$LABELLED" != "true" ]; then
-            echo "::error::Recipes or ingredients are newly shown to people with a food rule. Check each line in the table, then add the safety-reviewed label."
-            exit 1
-          fi
-          echo "Confirmed with the safety-reviewed label."
+          exit "$verdict"
