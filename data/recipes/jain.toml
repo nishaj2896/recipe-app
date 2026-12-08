@@ -382,7 +382,7 @@ ingredients = [
 steps = [
   "Boil the raw bananas whole in their skins in most of the water for 15 minutes, until a knife slides in easily. Drain and discard the water.",
   "Peel and finely mash the raw bananas, grate the paneer and finely chop the green chilli and the coriander leaves.",
-  "Mix the raw banana, paneer, green chilli, half the coriander leaves, the cornflour, half the garam masala and a little of the salt, and roll into 12 smooth balls.",
+  "Mix the raw banana, paneer, green chilli, half the coriander leaves, the cornflour, half the garam masala and a little of the salt, and roll into smooth balls about 4 cm across.",
   "Heat the oil in a deep pan to 175°C and fry the koftas a few at a time for 3 to 4 minutes, until golden brown. Drain them on paper.",
   "Blend the tomatoes and cashews to a smooth puree with a little of the water.",
   "Heat a little of the frying oil in a pan over medium heat. Add the cumin seeds, bay leaf and asafoetida and let them sizzle for 20 seconds.",
@@ -1197,9 +1197,9 @@ ingredients = [
   { id = "lime", amount = 1, unit = "medium" },
 ]
 steps = [
-  "Finely shred the makrut lime leaves and finely chop the coriander leaves and thai chillies.",
+  "Finely shred the makrut lime leaves and finely chop the coriander leaves and bird's eye chillies.",
   "Blend half the sweetcorn to a coarse paste and tip it into a bowl with the rest of the sweetcorn.",
-  "Mix in the makrut lime leaves, coriander leaves, thai chillies, rice flour, cornflour, soy sauce, sugar, white pepper and salt, adding a splash of the water if needed to make a thick, sticky batter.",
+  "Mix in the makrut lime leaves, coriander leaves, bird's eye chillies, rice flour, cornflour, soy sauce, sugar, white pepper and salt, adding a splash of the water if needed to make a thick, sticky batter.",
   "Heat the oil in a wide frying pan over medium-high heat until a drop of batter sizzles at once.",
   "Drop in spoonfuls of the batter, flatten them slightly and fry for 2 to 3 minutes a side, until golden and crisp at the edges.",
   "Drain the fritters on paper and cut the lime into wedges.",
@@ -1375,7 +1375,7 @@ ingredients = [
 steps = [
   "Rinse the rice until the water runs clear and drain it well.",
   "Roughly chop the jalapeno and the bell pepper, removing the seeds.",
-  "Blend the jalapeno, bell pepper, coriander leaves and spinach with the rest of the water until completely smooth.",
+  "Blend the jalapeno, bell pepper, coriander leaves and spinach with the water until completely smooth.",
   "Heat the oil in a heavy pan over medium heat, add the asafoetida and the rice and fry for 4 to 5 minutes, stirring, until the grains turn opaque and smell toasty.",
   "Pour in the green liquid with the salt and bring to the boil. Cover and cook over very low heat for 15 to 18 minutes, until the liquid is absorbed and the rice is tender.",
   "Take the pan off the heat and leave it covered for 10 minutes.",
@@ -2690,10 +2690,10 @@ steps = [
   "Mix the all-purpose flour with the semolina, crushed dried fenugreek leaves, carom seeds, crushed black pepper and salt.",
   "Rub in the ghee until the mixture holds together when squeezed in your fist.",
   "Add the water slowly and knead to a stiff dough, then cover and rest it for 20 minutes.",
+  "Heat the oil in a deep pan to 150°C. Fry a small test mathri for 8 to 10 minutes, until golden, taste it once cool and knead a little more salt into the dough if needed.",
   "Roll the dough into a sheet about 4 mm thick, cut out rounds about 5 cm across and prick them all over with a fork.",
-  "Heat the oil in a deep pan to 150°C and fry the mathri in batches slowly for 10 to 12 minutes, turning, until golden and crisp right through.",
+  "Fry the mathri in the hot oil in batches, slowly, for 10 to 12 minutes, turning, until golden and crisp right through.",
   "Drain on paper and cool completely before storing them in an airtight tin.",
-  "Taste a mathri once cool and knead a little more salt into the rest of the dough if needed before rolling out the rest.",
 ]
 
 [[recipe]]
@@ -3424,7 +3424,7 @@ pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a240e7-1a06-7837-82e1-a
 ingredients = [
   { id = "broccoli", amount = 400, unit = "g" },
   { id = "olive-oil", amount = 5, unit = "tbsp" },
-  { id = "water", amount = 120, unit = "ml" },
+  { id = "water", amount = 4, unit = "l" },
   { id = "salt", to_taste = true },
   { id = "pasta", amount = 400, unit = "g" },
   { id = "asafoetida", amount = 1, unit = "pinch" },
@@ -3435,10 +3435,10 @@ ingredients = [
 ]
 steps = [
   "Cut the broccoli into small florets, and peel and dice the stalks.",
-  "Bring plenty of water to the boil with plenty of the salt and cook the orecchiette for 5 minutes, then add the broccoli and boil them together for 6 to 7 minutes, until the pasta is al dente and the broccoli is very soft.",
+  "Bring the water to the boil with plenty of the salt and cook the orecchiette for 5 minutes, then add the broccoli and boil them together for 6 to 7 minutes, until the pasta is al dente and the broccoli is very soft.",
   "Meanwhile warm most of the olive oil in a wide pan over low heat with the asafoetida and chilli flakes for 1 minute, until fragrant.",
-  "Ladle the water out of the pot into a jug, then drain the pasta and broccoli and tip them into the pan.",
-  "Toss over medium heat for 2 minutes with the water, crushing some of the broccoli, until a creamy sauce coats the pasta.",
+  "Ladle a little of the cooking water out of the pot into a jug, then drain the pasta and broccoli and tip them into the pan.",
+  "Toss over medium heat for 2 minutes with a splash of the cooking water, crushing some of the broccoli, until a creamy sauce coats the pasta.",
   "Grate in the lemon zest, squeeze in some of the juice and add the black pepper.",
   "Dot with the ricotta and drizzle with the rest of the olive oil. Taste and add more salt or lemon juice if needed, and serve hot.",
 ]
@@ -4203,12 +4203,11 @@ ingredients = [
 steps = [
   "Rub the all-purpose flour and gram flour with a little of the salt and the ghee, melted, then add the water and knead to a stiff dough. Rest it for 20 minutes.",
   "Dry-roast the dried coconut for 3 minutes, until light brown, then the sesame seeds and poppy seeds for 2 minutes, until popping, then the coriander seeds, fennel seeds and cumin seeds for 1 minute, until fragrant.",
-  "Grind them coarsely with the red chilli powder, sugar, dry mango powder, garam masala, asafoetida and the rest of the salt.",
+  "Grind them coarsely with the red chilli powder, sugar, dry mango powder, garam masala, asafoetida and the rest of the salt, then taste and add more red chilli powder, sugar or salt if needed.",
   "Roll the dough into a thin rectangle, spread it thinly with the tamarind chutney, sprinkle the filling evenly over and press it in with the rolling pin.",
   "Roll it up tightly into a log, sealing the edge with water, cut it into 1.5 cm slices and press every slice lightly.",
   "Heat the oil in a deep pan to 160°C and fry the slices in batches for 6 to 8 minutes, until deep golden and crisp.",
   "Drain on paper, cool completely and store in an airtight tin.",
-  "Taste one once cool and add more red chilli powder or salt to the next batch of filling if needed.",
 ]
 
 [[recipe]]

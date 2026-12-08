@@ -10,7 +10,7 @@ id = "01a15175-3c11-7d06-89b9-1b9f415eeffd"
 name = "Lemon Rice"
 serves = 4
 prep_minutes = 10
-cook_minutes = 15
+cook_minutes = 25
 image = { version = "ffb8d3ae116c", sizes = [400, 800], alt = "Lemon rice with peanuts, curry leaves and green chillies" }
 cuisine = "south-indian"
 courses = ["rice-breads"]
@@ -30,7 +30,7 @@ ingredients = [
   { id = "water", amount = 500, unit = "ml" },
 ]
 steps = [
-  "Rinse the rice and cook it in the water until tender. Spread it on a plate and let it cool, so the grains stay separate.",
+  "Rinse the rice and bring it to a boil with the water, then cover and cook on the lowest heat for 15 minutes, until tender and the water is absorbed. Spread it on a plate to cool so the grains stay separate.",
   "Slit the green chillies.",
   "Heat the oil in a wide pan over medium heat. Fry the peanuts for 2 minutes, until golden and crunchy.",
   "Add the mustard seeds and wait until they pop. Add the curry leaves and green chillies.",
@@ -65,7 +65,7 @@ ingredients = [
   { id = "water", amount = 600, unit = "ml" },
 ]
 steps = [
-  "Rinse the rice and cook it in the water until very soft.",
+  "Rinse the rice and bring it to a boil with the water, then cover and simmer on low heat for 18 to 20 minutes, until very soft and the water is absorbed.",
   "Mash it lightly with the back of a spoon and let it cool to room temperature. Hot rice would curdle the curd.",
   "Stir in the curd, milk and salt until creamy. The milk keeps it from turning sour as it sits.",
   "Grate the ginger and finely chop the green chilli.",
@@ -118,15 +118,16 @@ pairs_with = ["01a18b58-52e6-74e8-8b1a-a939423e0b33", "01a18b58-52e9-7d25-bb8c-9
 ingredients = [
   { id = "garlic", amount = 15, unit = "clove" },
   { id = "dried-red-chillies", amount = 6, unit = "piece" },
+  { id = "tamarind", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "water", amount = 0.5, unit = "cup" },
 ]
 steps = [
-  "Heat the water until steaming. Soak the dried red chillies in it for 10 minutes, then drain.",
+  "Heat the water until steaming. Soak the dried red chillies in it for 10 minutes, then drain, keeping the water.",
   "Peel the garlic.",
   "Heat the oil in a small pan over medium-low heat. Fry the garlic for 3 to 4 minutes, stirring, until golden all over.",
-  "Grind the garlic and dried red chillies with salt to a coarse paste.",
+  "Grind the garlic, dried red chillies and tamarind with salt and a spoonful of the soaking water to a coarse paste.",
   "Taste for salt. It keeps in the fridge for a week.",
 ]
 
@@ -187,7 +188,7 @@ also_known_as = ["thengai sadam"]
 pairs_with = ["01a188ea-3cbf-7aa1-a5c0-abf9daed67f7", "01a188ea-3cec-7210-ab93-705e0b4c0ba2", "01a188ea-3ce1-7124-af6c-a6af4494637a"]  # Potato Roast, Vatha Kuzhambu, Kerala Egg Roast
 ingredients = [
   { id = "rice", amount = 1.5, unit = "cup" },
-  { id = "coconut", amount = 1, unit = "cup" },
+  { id = "coconut", amount = 1.75, unit = "cup" },
   { id = "cashews", amount = 12, unit = "piece" },
   { id = "chana-dal", amount = 1, unit = "tbsp" },
   { id = "urad-dal", amount = 1, unit = "tbsp" },
@@ -791,7 +792,7 @@ ingredients = [
 steps = [
   "Rinse the rice and drain it well.",
   "Bring the milk to a boil in a large, heavy pot over medium heat, stirring so it doesn't catch.",
-  "Add the rice and simmer on low heat for 40 to 50 minutes, stirring every few minutes and scraping the bottom, until the rice is very soft and the milk has thickened and turned a pale pink colour.",
+  "Add the rice and simmer on low heat for 40 to 50 minutes, stirring every few minutes and scraping the bottom, until the rice is very soft and breaks when pressed and the milk has thickened to a creamy, pourable, ivory consistency.",
   "Add the sugar and simmer for 5 minutes, until it dissolves and the payasam thickens again.",
   "Crush the cardamom, grind the seeds and stir them in.",
   "Heat the ghee in a small pan and fry the cashews for 1 minute, until golden, then the raisins until they puff. Pour over the payasam and serve warm or chilled.",
@@ -809,7 +810,7 @@ courses = ["desserts"]
 moods = ["sweet", "creamy"]
 also_known_as = ["vermicelli payasam"]
 ingredients = [
-  { id = "indian-vermicelli", amount = 0.5, unit = "cup" },
+  { id = "indian-vermicelli", amount = 1, unit = "cup" },
   { id = "milk", amount = 1, unit = "l" },
   { id = "sugar", amount = 0.5, unit = "cup" },
   { id = "green-cardamom", amount = 4, unit = "piece" },
@@ -838,9 +839,9 @@ courses = ["desserts"]
 moods = ["sweet"]
 ingredients = [
   { id = "gram-flour", amount = 1, unit = "cup" },
-  { id = "sugar", amount = 2, unit = "cup" },
-  { id = "ghee", amount = 2, unit = "cup" },
-  { id = "water", amount = 0.75, unit = "cup" },
+  { id = "sugar", amount = 1.25, unit = "cup" },
+  { id = "ghee", amount = 1.25, unit = "cup" },
+  { id = "water", amount = 0.5, unit = "cup" },
 ]
 steps = [
   "Grease a deep tray, about 20 cm across, with a little of the ghee.",
@@ -872,16 +873,16 @@ ingredients = [
   { id = "green-cardamom", amount = 3, unit = "piece" },
   { id = "cashews", amount = 10, unit = "piece" },
   { id = "raisins", amount = 1, unit = "tbsp" },
-  { id = "pineapple", amount = 0.25, unit = "cup" },
+  { id = "pineapple", amount = 0.5, unit = "cup" },
   { id = "water", amount = 1.5, unit = "cup" },
 ]
 steps = [
   "Heat half the ghee in a heavy pan over medium heat. Fry the cashews for 1 minute, until golden, then the raisins until they puff. Lift them out.",
   "Add the semolina to the same ghee and roast on low heat for 5 to 6 minutes, stirring, until it smells nutty but stays pale.",
-  "Meanwhile, bring the water to a boil with the saffron in another pan. Chop the pineapple into small pieces.",
-  "Pour the boiling saffron water into the semolina slowly, stirring constantly. It will splutter, so stand back.",
+  "Meanwhile, chop the pineapple into small pieces and bring it to a boil with the water and the saffron in another pan. Simmer for 2 to 3 minutes, until the pineapple softens.",
+  "Pour the boiling saffron water and pineapple into the semolina slowly, stirring constantly. It will splutter, so stand back.",
   "Cook on low heat for 3 minutes, stirring, until the semolina absorbs the water and swells.",
-  "Add the sugar and pineapple and stir for 3 to 4 minutes. It will turn runny, then thicken again.",
+  "Add the sugar and stir for 3 to 4 minutes. It will turn runny, then thicken again.",
   "Add the rest of the ghee a spoonful at a time and stir until the kesari leaves the sides of the pan and looks glossy.",
   "Crush the cardamom, grind the seeds and stir them in with the cashews and raisins. Serve warm.",
 ]
@@ -1016,10 +1017,10 @@ moods = ["creamy", "comforting"]
 weather = ["rainy-day-cosy", "grey-gloomy"]
 also_known_as = ["kaapi", "madras coffee"]
 ingredients = [
-  { id = "ground-coffee", amount = 4, unit = "tbsp" },
+  { id = "ground-coffee", amount = 2, unit = "tbsp" },
   { id = "milk", amount = 1, unit = "cup" },
   { id = "sugar", amount = 2, unit = "tsp" },
-  { id = "water", amount = 0.5, unit = "cup" },
+  { id = "water", amount = 0.75, unit = "cup" },
 ]
 steps = [
   "Use a South Indian coffee filter, or a small cafetière. Put the ground coffee in the upper chamber and press it down lightly with the plunger disc.",
@@ -1040,18 +1041,19 @@ courses = ["drinks"]
 moods = ["sweet", "spicy"]
 weather = ["cool-down", "sticky-sluggish"]
 ingredients = [
-  { id = "jaggery", amount = 0.5, unit = "cup" },
+  { id = "jaggery", amount = 0.75, unit = "cup" },
   { id = "lemon", amount = 1, unit = "medium" },
   { id = "dry-ginger-powder", amount = 0.5, unit = "tsp" },
   { id = "green-cardamom", amount = 3, unit = "piece" },
   { id = "black-pepper", amount = 0.25, unit = "tsp" },
-  { id = "water", amount = 4, unit = "cup" },
+  { id = "salt", amount = 1, unit = "pinch" },
+  { id = "water", amount = 3, unit = "cup" },
 ]
 steps = [
   "Grate or crush the jaggery and stir it into the water until it dissolves completely.",
   "Strain through a fine sieve to remove any grit.",
   "Crush the cardamom and grind the seeds. Crush the black pepper coarsely.",
-  "Stir in the dry ginger powder, cardamom, black pepper and the lemon juice.",
+  "Stir in the dry ginger powder, cardamom, black pepper, salt and the lemon juice.",
   "Taste and add more lemon or jaggery to balance it. Serve at room temperature or chilled.",
 ]
 

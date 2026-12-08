@@ -1586,6 +1586,7 @@ diet = "vegan"
 category = "tofu-and-plant-proteins"
 search_terms = ["vegan mince", "meat-free mince"]
 allergens = ["gluten", "soy"]
+jain = false
 
 [[ingredient]]
 id = "seitan"
@@ -2209,6 +2210,7 @@ class = "B"
 diet = "vegetarian"
 category = "dairy-and-eggs"
 allergens = ["dairy"]
+jain = false
 
 [[ingredient]]
 id = "khoa"
@@ -3171,7 +3173,7 @@ class = "A"
 diet = "vegetarian"
 category = "bread-bakery-and-snacks"
 search_terms = ["cream biscuits"]
-allergens = ["gluten", "soy"]
+allergens = ["gluten", "dairy", "soy"]
 
 [[ingredient]]
 id = "corn-tortillas"
@@ -3297,6 +3299,7 @@ class = "A"
 diet = "vegan"
 category = "bread-bakery-and-snacks"
 allergens = ["gluten"]
+jain = false
 
 [[ingredient]]
 id = "marie-biscuits"
@@ -4409,6 +4412,7 @@ class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
 image = { version = "e6758bd31e75", sizes = [400, 800], alt = "Berbere" }
+jain = false
 
 [[ingredient]]
 id = "biryani-masala"
@@ -4839,6 +4843,7 @@ name = "Fish masala"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
+jain = false
 
 [[ingredient]]
 id = "furikake"
@@ -5394,6 +5399,7 @@ diet = "vegan"
 category = "oils-and-fats"
 image = { version = "2dcb12bd9cc2", sizes = [400, 800], alt = "Chilli oil" }
 search_terms = ["chili crisp"]
+allergens = ["sesame", "soy"]
 jain = false
 
 [[ingredient]]
@@ -5520,6 +5526,7 @@ name = "Truffle oil"
 class = "B"
 diet = "vegan"
 category = "oils-and-fats"
+jain = false
 
 [[ingredient]]
 id = "walnut-oil"
@@ -5794,6 +5801,7 @@ diet = "vegan"
 category = "sauces-and-condiments"
 image = { version = "40bfeb21aa33", sizes = [400, 800], alt = "Hot sauce" }
 search_terms = ["chilli sauce"]
+jain = false
 
 [[ingredient]]
 id = "japanese-mayonnaise"
@@ -5937,6 +5945,7 @@ diet = "vegan"
 category = "sauces-and-condiments"
 search_terms = ["mixed pickle"]
 allergens = ["mustard"]
+jain = false
 
 [[ingredient]]
 id = "nam-prik-pao"
@@ -6100,6 +6109,15 @@ class = "B"
 diet = "vegan"
 category = "sauces-and-condiments"
 allergens = ["sulphites"]
+
+[[ingredient]]
+id = "shrimp-paste"
+name = "Shrimp paste"
+class = "B"
+diet = "non_veg"
+category = "sauces-and-condiments"
+search_terms = ["belacan", "terasi", "trassi", "kapi"]
+allergens = ["crustaceans"]
 
 [[ingredient]]
 id = "soy-sauce"

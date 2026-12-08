@@ -1176,7 +1176,7 @@ ingredients = [
   { id = "milk", amount = 0.5, unit = "cup" },
   { id = "oil", amount = 2, unit = "cup" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 0.5, unit = "cup" },
+  { id = "water", amount = 2.5, unit = "cup" },
 ]
 steps = [
   "Rinse the urad dal and soak it in plenty of water for 4 hours. Drain and grind with as little of the water as possible to a thick, fluffy batter. Beat in salt.",
@@ -1203,8 +1203,8 @@ weather = ["rainy-day-cosy"]
 ingredients = [
   { id = "urad-dal", amount = 1, unit = "cup" },
   { id = "tomato", amount = 2, unit = "medium" },
-  { id = "tamarind", amount = 1, unit = "tsp" },
-  { id = "rasam-powder", amount = 2, unit = "tsp" },
+  { id = "tamarind", amount = 1, unit = "tbsp" },
+  { id = "rasam-powder", amount = 4, unit = "tsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
   { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
@@ -1262,7 +1262,7 @@ id = "01a18bb3-797d-78c6-9d5c-0d275f394e61"
 name = "Palada Payasam"
 serves = 4
 prep_minutes = 30
-cook_minutes = 60
+cook_minutes = 95
 image = { version = "6d5b10fe4a0e", sizes = [400, 800], alt = "Palada payasam, a pale pink rice ada and milk pudding" }
 cuisine = "south-indian"
 courses = ["desserts"]
@@ -1281,8 +1281,8 @@ steps = [
   "Mix the rice flour, ghee and enough of the water into a thin, smooth, pourable batter.",
   "Spread a thin layer of batter over the banana leaves, then roll each one up and tie it loosely. Steam for 12 to 15 minutes, until the batter is set and translucent.",
   "Peel the set ada sheets off the leaves, cool them, and cut into small flakes about 1 cm across. Rinse in cold water so they don't stick together.",
-  "Simmer the milk in a heavy pan over medium heat, stirring often, for 25 to 30 minutes, until reduced by a third.",
-  "Add the ada flakes and sugar and simmer on low heat for 15 minutes, stirring often, until the flakes are soft and the payasam turns pale pink and creamy.",
+  "Bring the milk and sugar to a boil in a heavy pan, then simmer over medium-low heat, stirring often and scraping the bottom, for 50 to 60 minutes, until reduced by about half and turning a light pinkish beige.",
+  "Add the ada flakes and simmer on low heat for 20 minutes, stirring often, until the flakes are soft and the payasam is pale pink, thick and creamy.",
   "Stir in the crushed cardamom seeds. Taste for sweetness and serve warm.",
 ]
 
@@ -1292,6 +1292,7 @@ name = "Elaneer Payasam"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
+plan_ahead = { wait_minutes = 60, note = "chill for at least 1 hour" }
 image = { version = "9f9a57527ebb", sizes = [400, 800], alt = "Tender coconut payasam with coconut strips and fried cashews" }
 cuisine = "south-indian"
 courses = ["desserts"]
@@ -1311,8 +1312,8 @@ steps = [
   "Simmer the milk in a heavy pan over medium heat for 12 to 15 minutes, stirring often, until reduced by about a quarter.",
   "Stir in the condensed milk and crushed cardamom seeds and simmer for 3 minutes. Take it off the heat and cool until just warm.",
   "Stir in the blended and chopped tender coconut and enough of the coconut water to make it pourable. Don't heat it again or it may split.",
-  "Fry the cashews in the ghee for 1 minute, until golden, and scatter them over.",
-  "Taste for sweetness and serve chilled.",
+  "Cover and chill in the fridge for at least 1 hour, until cold. Taste for sweetness.",
+  "Fry the cashews in the ghee for 1 minute, until golden, scatter them over just before serving and serve chilled.",
 ]
 
 [[recipe]]
@@ -1328,7 +1329,7 @@ moods = ["sweet", "creamy"]
 ingredients = [
   { id = "rice-flour", amount = 0.5, unit = "cup" },
   { id = "jaggery", amount = 1, unit = "cup" },
-  { id = "coconut-milk", amount = 3, unit = "cup" },
+  { id = "coconut-milk", amount = 2, unit = "cup" },
   { id = "ghee", amount = 3, unit = "tbsp" },
   { id = "green-cardamom", amount = 4, unit = "piece" },
   { id = "dry-ginger-powder", amount = 0.25, unit = "tsp" },
@@ -1365,7 +1366,7 @@ ingredients = [
   { id = "green-cardamom", amount = 3, unit = "piece" },
   { id = "ghee", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 1.25, unit = "cup" },
+  { id = "water", amount = 1.75, unit = "cup" },
 ]
 steps = [
   "For the filling, melt the jaggery with a splash of the water over low heat. Strain, return to the pan and add the coconut. Cook for 6 to 8 minutes, stirring, until thick and sticky. Stir in the crushed cardamom seeds and cool.",
@@ -1381,7 +1382,7 @@ id = "01a18bb3-7986-7c7f-a619-c2637a81aebe"
 name = "Masala Puri"
 serves = 4
 prep_minutes = 25
-cook_minutes = 50
+cook_minutes = 65
 plan_ahead = { wait_minutes = 480, note = "soak overnight" }
 image = { version = "4e220bebc984", sizes = [400, 800], alt = "Masala puri, crushed puris in white pea gravy topped with onion, tomato, carrot and sev" }
 cuisine = "street-food"
@@ -1401,7 +1402,9 @@ ingredients = [
   { id = "garam-masala", amount = 1, unit = "tsp" },
   { id = "chaat-masala", amount = 1, unit = "tsp" },
   { id = "sev", amount = 0.5, unit = "cup" },
-  { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "coriander-leaves", amount = 0.5, unit = "cup" },
+  { id = "mint", amount = 0.25, unit = "cup" },
+  { id = "fennel-seeds", amount = 0.5, unit = "tsp" },
   { id = "lemon", amount = 1, unit = "small" },
   { id = "oil", amount = 2, unit = "cup" },
   { id = "salt", to_taste = true },
@@ -1412,9 +1415,11 @@ steps = [
   "Simmer the dried white peas in most of the water with salt in a covered pan over medium-low heat for 35 to 40 minutes, until very soft.",
   "Knead the all-purpose flour, semolina, salt and a spoonful of the oil with enough of the rest of the water to make a stiff dough. Rest for 15 minutes, roll it out thinly and cut into rounds about 6 cm across. Prick each one with a fork.",
   "Heat the oil for deep frying over medium heat. Fry the rounds in batches for 2 to 3 minutes, until crisp and golden. Drain.",
-  "Heat a spoonful of the frying oil in a pan over medium heat. Fry half the onions, finely chopped, for 4 minutes, then the ginger garlic paste, green chillies, half the tomatoes, chopped, the red chilli powder, coriander powder and garam masala for 4 minutes.",
-  "Add the dried white peas with their liquid, mash half of them and simmer for 5 minutes, until thin and soupy.",
-  "Crush the crisp rounds onto plates. Ladle the hot gravy over, then top with the rest of the onions and tomatoes, finely chopped, the grated carrot, chaat masala, lemon juice, sev and coriander leaves. Taste for salt and serve straight away.",
+  "Heat a spoonful of the frying oil in a pan over medium heat. Fry the fennel seeds for 20 seconds, then half the onions, finely chopped, for 4 minutes, until soft.",
+  "Add the ginger garlic paste, green chillies and half the tomatoes, chopped, and cook for 4 minutes, until soft, then the red chilli powder, coriander powder and garam masala for 1 minute.",
+  "Cool slightly and grind with most of the coriander leaves, the mint and a ladle of the cooked dried white peas to a smooth paste.",
+  "Return the paste to the pan with the rest of the dried white peas and their liquid, mash some of them and simmer for 8 to 10 minutes, stirring, until thick but still pourable, with specks of oil on top. Meanwhile, peel and finely grate the carrot.",
+  "Crush the crisp rounds onto plates. Ladle the hot gravy over, then top with the rest of the onions and tomatoes, finely chopped, the grated carrot, chaat masala, lemon juice, sev and the rest of the coriander leaves. Taste for salt and serve straight away.",
 ]
 
 [[recipe]]

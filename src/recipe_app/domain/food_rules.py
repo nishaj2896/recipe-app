@@ -23,8 +23,9 @@ ALLIUMS: frozenset[str] = frozenset(
     }
 )
 
-# Ready-made sauces, seasonings, stocks, pickles and cured sausages (chorizo)
-# that usually carry onion or garlic, though their names don't say so.
+# Ready-made sauces, seasonings, stocks, pickles, sausages and cured meats
+# (chorizo, salami), meat fillings and plant-based mince that usually carry
+# onion or garlic, though their names don't say so.
 # Best-effort, like allergens: a brand can differ. A seed test makes every new
 # Jain-unsafe sauce or seasoning take a side; Jain-flagged ones (pesto,
 # kimchi) and other ready-made items (chorizo) are listed by hand.
@@ -33,6 +34,7 @@ READY_MADE_WITH_ALLIUMS: frozenset[str] = frozenset(
         "achiote-paste",
         "barbecue-sauce",
         "beef-stock",
+        "berbere",
         "black-bean-sauce",
         "cajun-seasoning",
         "cayenne-pepper-sauce",
@@ -41,10 +43,12 @@ READY_MADE_WITH_ALLIUMS: frozenset[str] = frozenset(
         "chipotle-in-adobo",
         "chorizo",
         "everything-bagel-seasoning",
+        "fish-masala",
         "fish-stock",
         "green-chutney",
         "harissa",
         "hoisin-sauce",
+        "hot-sauce",
         "instant-noodles",
         "japanese-worcestershire-sauce",
         "jerk-seasoning",
@@ -53,14 +57,20 @@ READY_MADE_WITH_ALLIUMS: frozenset[str] = frozenset(
         "kitchen-king-masala",
         "lemon-pepper",
         "mango-chutney",
+        "meat-filled-pasta",
         "meat-masala",
+        "mixed-vegetable-pickle",
         "morcilla",
         "nam-prik-pao",
         "panang-curry-paste",
         "pasta-sauce",
+        "pepperoni",
         "pesto",
         "pizza-sauce",
+        "plant-based-mince",
+        "salami",
         "salsa",
+        "sausages",
         "schezwan-sauce",
         "sriracha",
         "sweet-chilli-sauce",
@@ -111,6 +121,7 @@ NOT_HALAL_IDS: frozenset[str] = frozenset(
         "salami",
         "sausages",
         "shaoxing-wine",
+        "sprinkles",  # some are set with gelatin; check the label
         "teriyaki-sauce",  # soy sauce with mirin, sake or wine
         "vodka",
         "white-wine",

@@ -3074,19 +3074,6 @@ sugar_g = 2.7
 iron_mg = 1.3  # unenriched: 168927 Pasta, dry, unenriched
 
 [[nutrients]]
-id = "lavash"
-fdc_id = 174915  # Bread, pita, white, enriched
-state = "as-sold"
-kcal = 275
-protein_g = 9.1
-carbs_g = 55.7
-fat_g = 1.2
-fibre_g = 2.2
-sugar_g = 1.3
-proxy = true  # closest record: white pita
-iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
-
-[[nutrients]]
 id = "leek"
 fdc_id = 169246  # Leeks, (bulb and lower leaf-portion), raw
 state = "raw"
@@ -4846,6 +4833,17 @@ fat_g = 26.1
 fibre_g = 2.5
 sugar_g = 3.7
 iron_mg = 0.38  # unenriched: 175065 Pie crust, standard-type, frozen, ready-to-bake, unenriched
+
+[[nutrients]]
+id = "shrimp-paste"
+fdc_id = 175180  # Crustaceans, shrimp, cooked
+state = "as-sold"
+kcal = 99
+protein_g = 23.98
+carbs_g = 0.2
+fat_g = 0.28
+proxy = true  # closest record: cooked shrimp; SR Legacy has no fermented shrimp paste (belacan, terasi)
+iron_mg = 0.51
 
 [[nutrients]]
 id = "silken-tofu"

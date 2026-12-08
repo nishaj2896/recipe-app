@@ -435,7 +435,7 @@ pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a188ea-3cba-7699-b681-9
 ingredients = [
   { id = "toor-dal", amount = 0.5, unit = "cup" },
   { id = "chana-dal", amount = 0.5, unit = "cup" },
-  { id = "water", to_taste = true },
+  { id = "water", amount = 3, unit = "cup" },
   { id = "ginger", amount = 1, unit = "tsp" },
   { id = "fennel-seeds", amount = 0.5, unit = "tsp" },
   { id = "asafoetida", amount = 1, unit = "pinch" },
@@ -447,7 +447,7 @@ ingredients = [
   { id = "coconut", amount = 2, unit = "tbsp" },
 ]
 steps = [
-  "Rinse the toor dal and chana dal and soak them together in plenty of water for 2 hours.",
+  "Rinse the toor dal and chana dal and soak them together in the water for 2 hours.",
   "Drain the dals and grind them with the ginger, fennel seeds, asafoetida and salt to a coarse, thick paste without adding water.",
   "Finely chop the onion and curry leaves and mix them into the paste.",
   "Shape the paste into balls about 4 cm across and steam them for 12 minutes, until firm and a knife comes out clean.",
@@ -2403,19 +2403,19 @@ moods = ["savoury", "sweet-sour", "comforting"]
 also_known_as = ["three-colour soboro rice", "soboro bento"]
 pairs_with = ["01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-059c-795e-86e7-3cf49987770d"]  # Cucumber Sunomono, Edamame with Sea Salt
 ingredients = [
-  { id = "sushi-rice", amount = 0.333, unit = "cup" },
-  { id = "water", amount = 100, unit = "ml" },
+  { id = "sushi-rice", amount = 1, unit = "cup" },
+  { id = "water", amount = 280, unit = "ml" },
   { id = "ginger", amount = 1, unit = "tsp" },
-  { id = "chicken-mince", amount = 150, unit = "g" },
-  { id = "soy-sauce", amount = 1, unit = "tbsp" },
-  { id = "sugar", amount = 2, unit = "tsp" },
-  { id = "egg", amount = 2, unit = "piece" },
+  { id = "chicken-mince", amount = 200, unit = "g" },
+  { id = "soy-sauce", amount = 1.5, unit = "tbsp" },
+  { id = "sugar", amount = 1.5, unit = "tbsp" },
+  { id = "egg", amount = 3, unit = "piece" },
   { id = "salt", to_taste = true },
   { id = "oil", amount = 1, unit = "tsp" },
   { id = "peas", amount = 0.333, unit = "cup" },
 ]
 steps = [
-  "Rinse the sushi rice and cook it in the water, covered, for 15 minutes on low heat, until tender.",
+  "Rinse the sushi rice until the water runs clear, bring it to the boil in the water, then cover and cook on low heat for 15 minutes, until tender and the water is absorbed.",
   "Meanwhile, grate the ginger. Put the chicken mince, ginger, soy sauce and half the sugar in a cold pan and stir together.",
   "Cook over medium heat for 6 minutes, stirring with chopsticks, until the chicken mince is in fine crumbs, cooked through with no pink and the pan is dry.",
   "Beat the eggs with the rest of the sugar and a little of the salt. Cook them in the oil in a clean pan over low heat for 3 minutes, stirring, until fully set in small crumbs.",
@@ -2647,12 +2647,11 @@ ingredients = [
 steps = [
   "The night before, finely chop the onion and garlic. Heat the oil in a pan and cook them for 3 minutes, until soft.",
   "Add the chicken mince, curry powder, dried thyme, allspice and salt and cook for 6 minutes, breaking it up, until no pink remains.",
-  "Stir in the breadcrumbs and water and cook for 1 minute, until thick and moist. Cool and chill overnight.",
+  "Stir in the breadcrumbs and water and cook for 1 minute, until thick and moist. Taste and add more salt if needed, then cool and chill overnight.",
   "In the morning, heat the oven to 200°C and line a tray with baking paper.",
   "Dust the work surface with the turmeric and roll the shortcrust pastry out on it, folding it over and rolling again until it is evenly yellow, then roll it out thinly and cut rounds about 12 cm across.",
   "Spoon the filling onto half of each round, fold over and crimp the edges with a fork.",
   "Bake for 22 minutes, until golden and the filling is piping hot.",
-  "Taste a little of the filling before baking the next batch and add salt if needed.",
   "Cool the patties completely on a rack before closing the tiffin box, so steam doesn't make the pastry soggy.",
 ]
 
@@ -2710,7 +2709,7 @@ ingredients = [
 steps = [
   "Rinse the rice and cook it in the water for 15 minutes, until soft and the water is absorbed.",
   "Meanwhile, drain the cannellini beans and finely chop the onion and garlic.",
-  "Heat a little of the oil in a non-stick pan and cook the onion and garlic for 3 minutes, until soft.",
+  "Heat a little of the oil in a non-stick pan over medium heat and cook the onion and garlic for 3 minutes, until soft.",
   "Add the cannellini beans and dried oregano and mash them roughly in the pan, then mix in the rice and salt until it holds together.",
   "Shape into thick patties about 8 cm across. Cook them in the rest of the oil for 4 minutes per side, until a golden crust forms.",
   "Taste one and add a little salt to the mix next time if needed.",
@@ -3224,7 +3223,7 @@ steps = [
   "Spread each one thickly with hummus, leaving a 1 cm border along the top edge.",
   "Scatter over the carrot, cheddar and spinach, then roll up tightly.",
   "Taste a little of the hummus and add salt if needed. Wrap each roll in baking paper and chill for 10 minutes so it holds its shape.",
-  "Cut each roll into 5 pinwheels and pack them snugly, cut side up, in the tiffin box.",
+  "Cut each roll into slices about 2.5 cm thick with a serrated knife and pack them snugly, cut side up, in the tiffin box.",
 ]
 
 [[recipe]]
@@ -3753,7 +3752,7 @@ id = "01a241f2-3b5a-7823-a0a3-64b2ac98a33a"
 name = "Anda Tikki"
 serves = 3
 prep_minutes = 10
-cook_minutes = 15
+cook_minutes = 35
 plan_ahead = { wait_minutes = 480, note = "boil the potatoes the night before" }
 cuisine = "north-indian"
 courses = ["snacks-starters", "mains"]
@@ -3761,20 +3760,20 @@ moods = ["savoury", "hearty", "comforting"]
 also_known_as = ["egg potato cutlet"]
 pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd7-70b5-a340-42122d9c8976", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Mint Chutney, Imli Chutney, Kachumber Salad
 ingredients = [
-  { id = "potato", amount = 2, unit = "medium" },
+  { id = "potato", amount = 3, unit = "medium" },
   { id = "water", to_taste = true },
-  { id = "egg", amount = 5, unit = "piece" },
+  { id = "egg", amount = 4, unit = "piece" },
   { id = "onion", amount = 1, unit = "small" },
   { id = "ginger", amount = 1, unit = "tsp" },
   { id = "cumin-powder", amount = 0.5, unit = "tsp" },
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "coriander-leaves", to_taste = true },
-  { id = "breadcrumbs", amount = 3, unit = "tbsp" },
+  { id = "breadcrumbs", amount = 4, unit = "tbsp" },
   { id = "oil", amount = 2, unit = "tsp" },
 ]
 steps = [
-  "The night before, boil the potatoes in plenty of water until soft, peel and chill them overnight.",
+  "The night before, boil the potatoes in plenty of water for 20 minutes, until a knife slides in easily, then peel and chill them overnight.",
   "In the morning, hard-boil the eggs for 9 minutes, cool, peel and chop them.",
   "Finely chop the onion and grate the ginger. Mash the potatoes.",
   "Mix the potatoes, eggs, onion, ginger, cumin powder, garam masala, salt and chopped coriander leaves to a firm mixture.",
@@ -4370,7 +4369,7 @@ ingredients = [
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "egg", amount = 4, unit = "piece" },
+  { id = "egg", amount = 2, unit = "piece" },
   { id = "coriander-leaves", to_taste = true },
 ]
 steps = [
@@ -4400,7 +4399,7 @@ ingredients = [
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "egg", amount = 6, unit = "piece" },
+  { id = "egg", amount = 4, unit = "piece" },
   { id = "coriander-leaves", to_taste = true },
 ]
 steps = [
@@ -5932,7 +5931,7 @@ id = "01a241f2-3ba4-7a01-b5d1-081177a20cf0"
 name = "Revithada"
 serves = 4
 prep_minutes = 10
-cook_minutes = 20
+cook_minutes = 45
 cuisine = "mediterranean"
 courses = ["mains", "rice-breads"]
 moods = ["savoury", "comforting", "hearty"]
@@ -5955,7 +5954,7 @@ steps = [
   "Heat the oven to 190°C.",
   "Heat the olive oil in an ovenproof pan and cook the onion and garlic for 4 minutes, until soft.",
   "Add the tomato, dried oregano and salt and cook for 2 minutes, then stir in the chickpeas and just enough of the water to come halfway up them.",
-  "Bake for 20 minutes, until the chickpeas are soft and most of the liquid has cooked away, leaving them moist, not wet.",
+  "Bake uncovered for 35 to 40 minutes, stirring once, until the chickpeas are very soft and the liquid has cooked down to a thick, glossy sauce, moist but not wet.",
   "Stir in the lemon juice. Taste and add a little salt if needed, then scatter over the chopped parsley.",
   "Spread it out to cool completely before closing the tiffin box, so it doesn't turn soggy.",
 ]
@@ -6975,12 +6974,14 @@ ingredients = [
   { id = "oil", amount = 2, unit = "tbsp" },
 ]
 steps = [
-  "Mix the whole-wheat flour with a little of the salt and the water to a soft dough, then divide it into balls about 5 cm across, then roll each into a thin 18 cm round and cook it on a hot tawa for 1 minute per side. Set aside.",
+  "Knead the whole-wheat flour with a little of the salt and enough of the water to a soft dough.",
+  "Divide the dough into balls about 5 cm across and roll each into a thin round about 18 cm across.",
+  "Cook each round on a hot tawa on medium-high heat for about 1 minute per side, until brown-spotted, then keep covered.",
   "Wash and dry the okra, trim the ends and slit each one lengthways.",
-  "Dry-roast the gram flour in a pan for 3 minutes, until it smells nutty, then mix it with the coriander powder, crushed fennel seeds, dry mango powder, turmeric and the rest of the salt.",
+  "Lightly crush the fennel seeds. Dry-roast the gram flour in a pan for 3 minutes, until it smells nutty, then mix it with the coriander powder, crushed fennel seeds, dry mango powder, turmeric and the rest of the salt.",
   "Stuff the okra with this gram flour masala.",
   "Heat the oil in a wide pan on medium-low, add the stuffed okra in a single layer and cook uncovered for 15 to 18 minutes, turning gently every few minutes, until fork tender, lightly browned and not slimy.",
-  "Taste one and add a little salt to the masala if needed.",
+  "Taste one okra and sprinkle over a little salt if needed.",
   "Lay the okra along each round, roll up, then cool and wrap each roll in baking paper in the tiffin box.",
 ]
 
@@ -7493,7 +7494,9 @@ ingredients = [
 steps = [
   "The night before, boil the potato for 15 to 20 minutes, until soft, then peel and chill it overnight.",
   "In the morning, soak the soya chunks in plenty of hot water for 10 minutes, then drain, squeeze and grind them coarsely.",
-  "Mix the whole-wheat flour with a little salt and water to a soft dough, then divide it into balls about 5 cm across, then roll each into a thin 18 cm round and cook it on a hot tawa for 1 minute per side.",
+  "Knead the whole-wheat flour with a little salt and enough of the water to a soft dough.",
+  "Divide the dough into balls about 5 cm across and roll each into a thin round about 18 cm across.",
+  "Cook each round on a hot tawa on medium-high heat for about 1 minute per side, until brown-spotted, then keep covered.",
   "Dry-roast the gram flour in a pan for 2 to 3 minutes, until nutty. Grate the boiled potato and paneer and mix with the ground soya, ginger-garlic paste, garam masala, roasted gram flour and the rest of the salt, kneading until it holds firmly around a skewer, then shape around skewers into seekhs.",
   "Heat the oven to 220°C, lay the seekhs on a lined tray brushed with the oil and bake for 20 to 25 minutes, turning every 7 minutes, until golden brown, firm and lightly charred at the edges.",
   "Thinly slice the onion, taste a seekh and add a little salt if needed.",
@@ -7633,7 +7636,9 @@ ingredients = [
 ]
 steps = [
   "The night before, cut the boneless chicken breast into thin strips and mix with the curd, ginger-garlic paste, garam masala, juice from the lemon and salt. Chill overnight.",
-  "In the morning, mix the whole-wheat flour with a little salt and water to a soft dough, then divide it into balls about 5 cm across, then roll each into a thin 18 cm round and cook it on a hot tawa for 1 minute per side.",
+  "In the morning, knead the whole-wheat flour with a little salt and enough of the water to a soft dough.",
+  "Divide the dough into balls about 5 cm across and roll each into a thin round about 18 cm across.",
+  "Cook each round on a hot tawa on medium-high heat for about 1 minute per side, until brown-spotted, then keep covered so they stay soft.",
   "Heat the oil in a pan and cook the chicken for 8 minutes, until golden and cooked through with no pink inside.",
   "Grate the cheddar and thinly slice the onion.",
   "Taste a little of the chicken and add a little salt if needed.",
@@ -8901,22 +8906,23 @@ ingredients = [
   { id = "glass-noodles", amount = 150, unit = "g" },
   { id = "water", to_taste = true },
   { id = "tofu", amount = 250, unit = "g" },
+  { id = "egg", amount = 3, unit = "piece" },
   { id = "carrot", amount = 1, unit = "medium" },
   { id = "cabbage", amount = 1, unit = "cup" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "vegetarian-oyster-sauce", amount = 1.5, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
   { id = "sugar", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "lime", amount = 1, unit = "small" },
   { id = "spring-onions", amount = 2, unit = "piece" },
 ]
 steps = [
   "Soak the glass noodles in plenty of warm water for 8 minutes, until soft, then drain and snip into shorter lengths.",
-  "Press the tofu dry and cut it into cubes. Cut the carrot into thin sticks, shred the cabbage and crush the garlic.",
+  "Press the tofu dry and cut it into cubes. Cut the carrot into thin sticks, shred the cabbage and crush the garlic. Beat the eggs.",
   "Heat the oil in a wok and fry the tofu for 4 minutes, until golden, then add the garlic, carrot and cabbage and stir-fry for 3 minutes.",
-  "Add the glass noodles, soy sauce, sugar and salt with a splash of the water and toss for 2 to 3 minutes, until the noodles are translucent, soft and have absorbed the sauce.",
-  "Squeeze over the lime juice, then slice the spring onions and fork them through.",
+  "Push the vegetables aside, add the beaten eggs to the space, let them half set for 30 seconds, then scramble into soft pieces. Add the glass noodles, vegetarian oyster sauce, soy sauce, sugar, salt and a splash of the water and toss for 2 to 3 minutes, until the noodles are translucent, soft and have absorbed the sauce.",
+  "Slice the spring onions and fork them through.",
   "Taste and add a little salt if needed.",
   "Spread it out to cool completely before closing the tiffin box, so it doesn't clump.",
 ]
