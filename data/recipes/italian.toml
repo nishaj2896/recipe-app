@@ -394,7 +394,7 @@ ingredients = [
   { id = "brinjal", amount = 1, unit = "large" },
   { id = "bell-pepper", amount = 2, unit = "medium" },
   { id = "spinach", amount = 200, unit = "g" },
-  { id = "ricotta", amount = 250, unit = "g" },
+  { id = "ricotta", amount = 500, unit = "g" },
   { id = "passata", amount = 3, unit = "cup" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "basil", amount = 15, unit = "leaf" },
@@ -429,7 +429,7 @@ weather = ["cosy-night-in"]
 pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a18bbd-3d08-74ec-bacd-7d6722e788df"]  # Caprese Salad, Focaccia
 ingredients = [
   { id = "pasta", amount = 450, unit = "g" },
-  { id = "sausages", amount = 300, unit = "g" },
+  { id = "sausages", amount = 450, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "passata", amount = 3, unit = "cup" },
@@ -603,7 +603,7 @@ ingredients = [
   { id = "sugar", amount = 0.5, unit = "tsp" },
   { id = "olive-oil", amount = 3, unit = "tbsp" },
   { id = "canned-tomatoes", amount = 1, unit = "can" },
-  { id = "mozzarella", amount = 250, unit = "g" },
+  { id = "mozzarella", amount = 120, unit = "g" },
   { id = "basil", amount = 12, unit = "leaf" },
   { id = "salt", to_taste = true },
   { id = "water", amount = 1, unit = "cup" },
@@ -1026,7 +1026,7 @@ also_known_as = ["pannacotta"]
 ingredients = [
   { id = "whipping-cream", amount = 2, unit = "cup" },
   { id = "milk", amount = 1, unit = "cup" },
-  { id = "sugar", amount = 0.33, unit = "cup" },
+  { id = "sugar", amount = 6, unit = "tbsp" },
   { id = "gelatin", amount = 2, unit = "tsp" },
   { id = "vanilla-extract", amount = 1, unit = "tsp" },
   { id = "strawberries", amount = 1, unit = "cup" },
@@ -1034,7 +1034,7 @@ ingredients = [
 ]
 steps = [
   "Sprinkle the gelatin over the water in a small bowl and leave for 5 minutes, until spongy.",
-  "Heat the whipping cream, milk and half the sugar in a pan over medium heat for 4 to 5 minutes, stirring, until steaming and the sugar dissolves. Don't let it boil.",
+  "Heat the whipping cream, milk and most of the sugar in a pan over medium heat for 4 to 5 minutes, stirring, until steaming and the sugar dissolves. Don't let it boil.",
   "Take it off the heat and stir in the gelatin until fully dissolved. Stir in the vanilla extract.",
   "Pour into small glasses or moulds and cool, then chill for at least 4 hours, until set with a gentle wobble.",
   "Hull and slice the strawberries and toss them with the rest of the sugar. Leave for 15 minutes, until juicy.",
@@ -1076,7 +1076,7 @@ weather = ["cosy-night-in"]
 also_known_as = ["pasta fazool"]
 pairs_with = ["01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a18bbd-3cf6-7749-91f2-7e78cdf3ef7e"]  # Focaccia, Bruschetta
 ingredients = [
-  { id = "borlotti-beans", amount = 2, unit = "can" },
+  { id = "borlotti-beans", amount = 3, unit = "can" },
   { id = "pasta", amount = 200, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "carrot", amount = 1, unit = "medium" },
