@@ -1,0 +1,30 @@
+{
+  "displayName": "Stovekin API is down",
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "api.stovekin.app/readyz fails from 2 or more regions",
+      "conditionThreshold": {
+        "filter": "metric.type=\"monitoring.googleapis.com/uptime_check/check_passed\" AND metric.label.check_id=\"__CHECK_ID__\" AND resource.type=\"uptime_url\"",
+        "aggregations": [
+          {
+            "alignmentPeriod": "1200s",
+            "perSeriesAligner": "ALIGN_NEXT_OLDER",
+            "crossSeriesReducer": "REDUCE_COUNT_FALSE",
+            "groupByFields": ["resource.label.*"]
+          }
+        ],
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 1,
+        "duration": "600s",
+        "trigger": { "count": 1 }
+      }
+    }
+  ],
+  "alertStrategy": { "autoClose": "1800s" },
+  "notificationChannels": ["__CHANNEL__"],
+  "documentation": {
+    "mimeType": "text/markdown",
+    "content": "The public API address has failed its uptime check from two or more regions for 10 minutes. Check the Cloudflare Worker (stovekin-api), then the Cloud Run service recipe-api (revisions, logs). ADR-0027."
+  }
+}
