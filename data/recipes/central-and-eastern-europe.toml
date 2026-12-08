@@ -265,7 +265,7 @@ name = "Swedish Meatballs"
 serves = 4
 prep_minutes = 25
 cook_minutes = 30
-image = { version = "2d0bde7348cd", sizes = [400, 800], alt = "Swedish meatballs in a cream gravy with cranberry sauce" }
+image = { version = "2d0bde7348cd", sizes = [400, 800], alt = "Swedish meatballs in a cream gravy with lingonberry jam" }
 cuisine = "european"
 courses = ["mains"]
 moods = ["creamy", "savoury", "comforting"]
@@ -282,10 +282,10 @@ ingredients = [
   { id = "nutmeg", amount = 0.25, unit = "tsp" },
   { id = "butter", amount = 3, unit = "tbsp" },
   { id = "all-purpose-flour", amount = 2, unit = "tbsp" },
-  { id = "chicken-stock", amount = 2, unit = "cup" },
+  { id = "chicken-stock", amount = 1.25, unit = "cup" },
   { id = "cream", amount = 0.5, unit = "cup" },
   { id = "soy-sauce", amount = 1, unit = "tsp" },
-  { id = "cranberry-sauce", amount = 0.33, unit = "cup" },
+  { id = "lingonberry-jam", amount = 0.33, unit = "cup" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
 ]
@@ -296,7 +296,7 @@ steps = [
   "Add the rest of the butter to the pan, then the all-purpose flour, and stir for 2 minutes, until light brown.",
   "Whisk in the chicken stock a little at a time, then the cream and soy sauce. Simmer for 5 minutes, until the gravy coats a spoon.",
   "Return the meatballs and simmer for 3 minutes.",
-  "Taste the gravy and adjust. Serve hot with the cranberry sauce on the side.",
+  "Taste the gravy and adjust the salt. Serve hot with the lingonberry jam on the side.",
 ]
 
 [[recipe]]
@@ -390,7 +390,7 @@ also_known_as = ["apfelstrudel", "strudel"]
 ingredients = [
   { id = "filo-pastry", amount = 250, unit = "g" },
   { id = "apple", amount = 5, unit = "medium" },
-  { id = "sugar", amount = 0.33, unit = "cup" },
+  { id = "sugar", amount = 0.5, unit = "cup" },
   { id = "ground-cinnamon", amount = 1, unit = "tsp" },
   { id = "raisins", amount = 0.33, unit = "cup" },
   { id = "walnuts", amount = 0.5, unit = "cup" },
@@ -402,9 +402,10 @@ ingredients = [
 steps = [
   "Heat the oven to 190°C. Melt the butter. Toast the breadcrumbs in some of the butter in a pan over medium heat for 3 to 4 minutes, until golden.",
   "Peel, core and thinly slice the apples. Chop the walnuts. Mix the apples with the sugar, ground cinnamon, raisins, walnuts and the zest and juice of the lemon.",
+  "Taste the apple filling and add a little more sugar if the apples are tart.",
   "Lay the filo pastry on a cloth, overlapping the sheets into a large rectangle and brushing each layer with the rest of the butter. Save a little butter for the top.",
   "Scatter the breadcrumbs along the long edge nearest you, then spread the apple filling over them.",
   "Using the cloth, roll it up tightly, tuck in the ends and lift onto a lined tray seam side down. Brush with the saved butter.",
   "Bake for 35 to 40 minutes, until deep golden and crisp.",
-  "Cool for 15 minutes. Taste the filling for sweetness, dust with the icing sugar, cut into thick slices and serve warm.",
+  "Cool for 15 minutes. Dust with the icing sugar, cut into thick slices and serve warm.",
 ]

@@ -63,7 +63,7 @@ ingredients = [
   { id = "tofu", amount = 300, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "bell-pepper", amount = 1, unit = "medium" },
-  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 2, unit = "medium" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
@@ -2042,7 +2042,7 @@ moods = ["savoury", "spicy"]
 also_known_as = ["green shakshuka"]
 pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2fc871e11814", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Shirazi Salad, Greek Salad, Kachumber Salad
 ingredients = [
-  { id = "spinach", amount = 200, unit = "g" },
+  { id = "spinach", amount = 350, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "green-chillies", amount = 2, unit = "piece" },
@@ -2057,7 +2057,7 @@ steps = [
   "Roughly chop the spinach, and finely chop the onion, garlic, green chillies and coriander leaves.",
   "Heat the oil in a wide pan over medium heat, add the onion and green chillies and cook for 4 minutes, until soft.",
   "Stir in the garlic and cumin powder and cook for 1 minute, until fragrant.",
-  "Add the spinach and cook for 3 minutes, until wilted and most of the liquid has cooked off.",
+  "Add the spinach in handfuls and cook over medium heat for 4 to 5 minutes, until fully wilted, deep green and most of the liquid has cooked off.",
   "Stir in a little of the salt and make a well in the greens for each egg.",
   "Crack an egg into each well, crumble over the feta, cover and cook for 5 minutes, until the whites are set but the yolks still soft.",
   "Taste the greens for salt, adjust if needed, scatter with the coriander leaves and serve hot.",
@@ -2068,14 +2068,14 @@ id = "01a245af-e37e-7306-8573-4e18ad869e0d"
 name = "Zucchini Egg Frittata"
 serves = 2
 prep_minutes = 10
-cook_minutes = 15
+cook_minutes = 17
 cuisine = "european"
 courses = ["mains"]
 moods = ["savoury", "light"]
 also_known_as = ["courgette frittata"]
 pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a15175-3c28-7e20-acbd-34fc9479bf29"]  # Greek Salad, Shirazi Salad, Tomato Soup
 ingredients = [
-  { id = "zucchini", amount = 150, unit = "g" },
+  { id = "zucchini", amount = 300, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "garlic", amount = 2, unit = "clove" },
   { id = "parsley", amount = 2, unit = "tbsp" },
@@ -2090,7 +2090,7 @@ steps = [
   "Coarsely grate the zucchini and squeeze out the excess liquid, and finely chop the onion, garlic and parsley.",
   "Beat the eggs with the black pepper, parsley and a little of the salt.",
   "Heat the oil in an ovenproof pan over medium heat, add the onion and garlic and cook for 3 minutes, until soft.",
-  "Add the zucchini and cook for 3 minutes, until softened, then spread it level.",
+  "Add the zucchini and cook over medium heat for 4 to 5 minutes, until softened, lightly golden and dry, then spread it level.",
   "Pour in the beaten eggs, crumble over the feta and cook for 3 minutes, until the base sets.",
   "Move the pan to the oven and bake for 6 minutes, until the centre is just set and springs back when pressed.",
   "Rest the frittata for 2 minutes, then cut into wedges and serve warm.",
@@ -2243,7 +2243,7 @@ pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2
 ingredients = [
   { id = "chicken", amount = 350, unit = "g" },
   { id = "garlic", amount = 4, unit = "clove" },
-  { id = "zaatar", amount = 1, unit = "tbsp" },
+  { id = "zaatar", amount = 2, unit = "tbsp" },
   { id = "cumin-powder", amount = 1, unit = "tsp" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "lemon", amount = 15, unit = "g" },
@@ -2255,7 +2255,7 @@ steps = [
   "Mix the za'atar, garlic, cumin powder, oil, lemon and a little of the salt into a marinade and coat the chicken in it.",
   "Leave the chicken to marinate for 15 minutes.",
   "Thread the chicken onto skewers.",
-  "Heat a griddle pan over medium-high heat and cook the skewers for 12 minutes, turning, until charred and cooked through with no pink inside.",
+  "Heat a griddle pan over medium-high heat and cook the skewers for 10 to 12 minutes, turning, until charred, crusted with the za'atar and cooked through with no pink inside.",
   "Rest the skewers for 2 minutes.",
   "Taste for salt, adjust if needed, scatter with the coriander leaves and serve hot.",
 ]
@@ -2396,13 +2396,13 @@ also_known_as = ["tuscan creamy chicken"]
 pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a240e7-1a06-7837-82e1-a93e72f1e749"]  # Greek Salad, Shirazi Salad, Roasted Red Pepper Soup
 ingredients = [
   { id = "chicken", amount = 350, unit = "g" },
-  { id = "spinach", amount = 150, unit = "g" },
+  { id = "spinach", amount = 80, unit = "g" },
   { id = "sun-dried-tomatoes", amount = 30, unit = "g" },
   { id = "garlic", amount = 4, unit = "clove" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "oregano", amount = 1, unit = "tsp" },
   { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
-  { id = "cream", amount = 50, unit = "g" },
+  { id = "cream", amount = 100, unit = "ml" },
   { id = "parmesan", amount = 25, unit = "g" },
   { id = "salt", to_taste = true },
   { id = "parsley", amount = 2, unit = "tbsp" },

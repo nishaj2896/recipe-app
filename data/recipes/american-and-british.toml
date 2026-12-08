@@ -722,7 +722,7 @@ ingredients = [
   { id = "potato", amount = 400, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "celery", amount = 1, unit = "piece" },
-  { id = "bacon", amount = 3, unit = "slice" },
+  { id = "bacon", amount = 6, unit = "slice" },
   { id = "butter", amount = 1, unit = "tbsp" },
   { id = "all-purpose-flour", amount = 2, unit = "tbsp" },
   { id = "chicken-stock", amount = 2, unit = "cup" },
@@ -786,7 +786,7 @@ cuisine = "american-british"
 courses = ["salads"]
 moods = ["savoury", "hearty"]
 ingredients = [
-  { id = "lettuce", amount = 1, unit = "small-head" },
+  { id = "lettuce", amount = 2, unit = "small-head" },
   { id = "chicken", amount = 400, unit = "g", nutrients = "chicken-breast-boneless" },
   { id = "bacon", amount = 6, unit = "slice" },
   { id = "egg", amount = 3, unit = "large" },
@@ -830,7 +830,7 @@ ingredients = [
   { id = "onion", amount = 0.5, unit = "small" },
   { id = "mayonnaise", amount = 0.5, unit = "cup" },
   { id = "apple-cider-vinegar", amount = 1, unit = "tbsp" },
-  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tbsp" },
   { id = "dijon-mustard", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
 ]
@@ -880,7 +880,7 @@ id = "01a18c1e-2c4e-7bdf-9eca-a5a35480b940"
 name = "Sloppy Joes"
 serves = 4
 prep_minutes = 10
-cook_minutes = 25
+cook_minutes = 30
 image = { version = "1da13063f350", sizes = [400, 800], alt = "Sloppy joe in a toasted bun" }
 cuisine = "american-british"
 courses = ["mains"]
@@ -892,10 +892,11 @@ ingredients = [
   { id = "onion", amount = 1, unit = "medium" },
   { id = "bell-pepper", amount = 1, unit = "small" },
   { id = "garlic", amount = 2, unit = "clove" },
-  { id = "ketchup", amount = 0.5, unit = "cup" },
+  { id = "ketchup", amount = 0.75, unit = "cup" },
   { id = "worcestershire-sauce", amount = 1, unit = "tbsp" },
   { id = "brown-sugar", amount = 1, unit = "tbsp" },
-  { id = "tomato-paste", amount = 1, unit = "tbsp" },
+  { id = "tomato-paste", amount = 2, unit = "tbsp" },
+  { id = "crushed-tomatoes", amount = 1, unit = "cup" },
   { id = "yellow-mustard", amount = 1, unit = "tsp" },
   { id = "burger-buns", amount = 4, unit = "piece" },
   { id = "oil", amount = 1, unit = "tbsp" },
@@ -906,8 +907,8 @@ steps = [
   "Finely chop the onion, bell pepper and garlic.",
   "Heat the oil in a frying pan over medium-high heat. Brown the beef mince for 6 to 8 minutes, breaking it up.",
   "Add the onion and bell pepper and cook for 5 minutes, until soft, then the garlic for 1 minute.",
-  "Stir in the ketchup, worcestershire sauce, brown sugar, tomato paste, yellow mustard and the water.",
-  "Simmer for 10 minutes, stirring, until thick. Season with salt.",
+  "Stir in the ketchup, crushed tomatoes, worcestershire sauce, brown sugar, tomato paste, yellow mustard and the water.",
+  "Simmer over medium-low heat for 10 to 15 minutes, stirring, until thick and juicy but not runny. Season with salt.",
   "Taste and adjust. Toast the split burger buns, pile the filling in and serve hot.",
 ]
 
