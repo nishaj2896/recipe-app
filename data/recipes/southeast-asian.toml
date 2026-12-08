@@ -825,3 +825,40 @@ steps = [
   "Add the tempeh, tomato, kecap manis, tamarind, palm sugar and salt and toss for 3 minutes, until the sauce turns sticky and coats everything.",
   "Taste and add more salt or kecap manis if needed. Serve hot.",
 ]
+
+[[recipe]]
+id = "01a240b6-7811-7012-a9c3-f5ce8098168e"
+name = "Tempeh Orek"
+serves = 4
+prep_minutes = 15
+cook_minutes = 20
+cuisine = "southeast-asian"
+courses = ["sides"]
+moods = ["sweet", "spicy", "crispy"]
+also_known_as = ["orek tempe", "sweet soy tempeh"]
+pairs_with = ["01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c12-05bc-7ee2-a97d-f619d0729c98"]  # Coconut Rice, Smashed Cucumber Salad, Nasi Goreng
+ingredients = [
+  { id = "tempeh", amount = 300, unit = "g" },
+  { id = "shallot", amount = 4, unit = "piece" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "galangal", amount = 1, unit = "piece" },
+  { id = "green-chillies", amount = 3, unit = "piece" },
+  { id = "tamarind", amount = 1, unit = "tsp" },
+  { id = "water", amount = 3, unit = "tbsp" },
+  { id = "kecap-manis", amount = 3, unit = "tbsp" },
+  { id = "palm-sugar", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 150, unit = "ml" },
+  { id = "bay-leaves", amount = 2, unit = "piece" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Cut the tempeh into thin matchsticks, and thinly slice the shallots, garlic, galangal and green chillies.",
+  "Soak the tamarind in the water for 5 minutes, then squeeze it and strain the juice, discarding the pulp.",
+  "Mix the tamarind juice with the kecap manis and palm sugar.",
+  "Heat the oil in a wok over medium-high heat until a tempeh stick sizzles at once. Fry the tempeh in two batches for 4 to 5 minutes each, stirring, until crisp and golden, then lift out with a slotted spoon.",
+  "Pour off all but a thin film of the oil.",
+  "Fry the shallots, garlic, galangal, green chillies and bay leaves in the oil left in the wok for 3 minutes, until golden and fragrant.",
+  "Pour in the sweet soy mixture and bubble for 1 minute, until syrupy.",
+  "Return the tempeh and toss for 2 minutes, until glossy and the sauce clings and dries.",
+  "Taste and add the salt if needed. Serve warm or at room temperature.",
+]
