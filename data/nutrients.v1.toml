@@ -2226,6 +2226,18 @@ proxy = true  # closest record: cooked pasta
 iron_mg = 0.5  # unenriched: 168928 Pasta, cooked, unenriched, without added salt
 
 [[nutrients]]
+id = "goat-cheese"
+fdc_id = 173435  # Cheese, goat, soft type
+state = "as-sold"
+kcal = 264
+protein_g = 18.5
+carbs_g = 0
+fat_g = 21.1
+fibre_g = 0
+sugar_g = 0
+iron_mg = 1.9
+
+[[nutrients]]
 id = "gobindobhog-rice"
 fdc_id = 168931  # Rice, white, short-grain, raw, unenriched
 state = "dry"
@@ -2981,6 +2993,19 @@ fat_g = 0.4
 fibre_g = 1.6
 sugar_g = 13.7
 iron_mg = 0.16
+
+[[nutrients]]
+id = "mango-chutney"
+fdc_id = 170645  # Jams and preserves, apricot
+state = "as-sold"
+kcal = 242
+protein_g = 0.7
+carbs_g = 64.4
+fat_g = 0.2
+fibre_g = 0.3
+sugar_g = 43.4
+proxy = true  # no chutney record: apricot preserves, a fruit cooked down with sugar, are closest
+iron_mg = 0.49
 
 [[nutrients]]
 id = "mangodi"

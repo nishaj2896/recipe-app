@@ -143,7 +143,7 @@ also_known_as = ["soya chunks paratha", "meal maker paratha"]
 pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a24108-f339-7394-b623-a82bd872c0d1"]  # Cucumber Raita, Mint Chutney, Aam ki Launji
 ingredients = [
   { id = "soya-chunks", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 200, unit = "ml" },
+  { id = "water", amount = 150, unit = "ml" },
   { id = "whole-wheat-flour", amount = 1.5, unit = "cup" },
   { id = "salt", to_taste = true },
   { id = "onion", amount = 1, unit = "small" },
@@ -154,8 +154,8 @@ ingredients = [
   { id = "dry-mango-powder", amount = 0.5, unit = "tsp" },
 ]
 steps = [
-  "Soak the soya chunks in some of the water, just off the boil, for 10 minutes. Squeeze them dry and pulse them in a mixer to a coarse mince.",
-  "Mix the whole-wheat flour with a little of the salt and knead with the rest of the water to a soft dough. Cover and rest it for 10 minutes.",
+  "Soak the soya chunks in plenty of water, just off the boil, for 10 minutes. Squeeze them dry and pulse them in a mixer to a coarse mince.",
+  "Mix the whole-wheat flour with a little of the salt and knead with the water, adding it a little at a time, to a soft dough. Cover and rest it for 10 minutes.",
   "Finely chop the onion and coriander leaves.",
   "Heat a little of the ghee in a pan over medium heat and cook the onion for 3 minutes, until soft. Stir in the ginger-garlic paste for 30 seconds.",
   "Add the soya chunks, garam masala, dry mango powder and the rest of the salt and cook for 4 minutes, until dry and crumbly. Stir in the coriander leaves and let it cool.",
@@ -721,9 +721,9 @@ pairs_with = ["01a240e7-1a05-7120-bf74-4bbd01fea9fb", "01a18b6c-22f9-7a57-91ea-b
 ingredients = [
   { id = "onion", amount = 1, unit = "small" },
   { id = "coriander-leaves", amount = 3, unit = "tbsp" },
-  { id = "sorghum-flour", amount = 0.5, unit = "cup" },
-  { id = "whole-wheat-flour", amount = 0.5, unit = "cup" },
-  { id = "gram-flour", amount = 0.5, unit = "cup" },
+  { id = "sorghum-flour", amount = 0.75, unit = "cup" },
+  { id = "whole-wheat-flour", amount = 0.25, unit = "cup" },
+  { id = "gram-flour", amount = 0.25, unit = "cup" },
   { id = "sesame-seeds", amount = 1, unit = "tsp" },
   { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
@@ -935,9 +935,9 @@ moods = ["savoury", "light"]
 also_known_as = ["chilka pitha", "jharkhand chilka roti"]
 pairs_with = ["01a18b6e-64a1-776c-93f9-48d0d50e9f96", "01a18b6c-2314-7050-bfd8-e8715f0078ad"]  # Aloo Bhujia (Bihar), Begun Bhaja
 ingredients = [
-  { id = "rice", amount = 0.333, unit = "cup" },
+  { id = "rice", amount = 0.5, unit = "cup" },
   { id = "chana-dal", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 200, unit = "ml" },
+  { id = "water", amount = 220, unit = "ml" },
   { id = "onion", amount = 1, unit = "small" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
@@ -1422,10 +1422,10 @@ moods = ["savoury", "comforting"]
 also_known_as = ["egg puttu", "kerala mutta puttu"]
 pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a188ea-3cb6-7424-9dce-c1297ddd5716"]  # Coconut Chutney, Thoran (Cabbage)
 ingredients = [
-  { id = "rice-flour", amount = 0.5, unit = "cup" },
+  { id = "rice-flour", amount = 1, unit = "cup" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 80, unit = "ml" },
-  { id = "coconut", amount = 2, unit = "tbsp" },
+  { id = "water", amount = 150, unit = "ml" },
+  { id = "coconut", amount = 4, unit = "tbsp" },
   { id = "onion", amount = 1, unit = "small" },
   { id = "curry-leaves", amount = 1, unit = "sprig" },
   { id = "oil", amount = 2, unit = "tsp" },
@@ -1502,7 +1502,7 @@ ingredients = [
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "egg", amount = 3, unit = "piece" },
   { id = "salt", to_taste = true },
-  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "oil", amount = 4, unit = "tsp" },
   { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "peas", amount = 0.25, unit = "cup" },
@@ -1511,7 +1511,7 @@ ingredients = [
 steps = [
   "Rinse the flattened rice in a sieve under running water until soft, then leave it to drain for 5 minutes.",
   "Finely chop the onion, curry leaves and coriander leaves. Beat the eggs with a little of the salt.",
-  "Heat half the oil in a wide pan over medium heat, pour in the eggs and scramble for 2 minutes, until fully set. Tip them onto a plate.",
+  "Heat a little of the oil in a wide pan over medium heat, pour in the eggs and scramble for 2 minutes, until fully set. Tip them onto a plate.",
   "Heat the rest of the oil, add the mustard seeds and curry leaves and let them crackle for 20 seconds. Add the onion and cook for 3 minutes, until soft.",
   "Add the turmeric and peas and cook for 2 minutes, then add the flattened rice and the rest of the salt and toss for 2 minutes, until hot and yellow.",
   "Fold in the eggs and coriander leaves and squeeze over the juice from the lemon.",
@@ -1818,7 +1818,7 @@ ingredients = [
   { id = "salt", to_taste = true },
   { id = "onion", amount = 1, unit = "small" },
   { id = "rosemary", amount = 1, unit = "sprig" },
-  { id = "olive-oil", amount = 1.5, unit = "tbsp" },
+  { id = "olive-oil", amount = 3, unit = "tbsp" },
   { id = "black-pepper", amount = 0.25, unit = "tsp" },
 ]
 steps = [
@@ -2634,7 +2634,7 @@ ingredients = [
   { id = "chicken-mince", amount = 250, unit = "g" },
   { id = "curry-powder", amount = 1, unit = "tsp" },
   { id = "dried-thyme", amount = 0.5, unit = "tsp" },
-  { id = "allspice", amount = 1, unit = "pinch" },
+  { id = "allspice", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "breadcrumbs", amount = 2, unit = "tbsp" },
   { id = "water", amount = 60, unit = "ml" },
@@ -2646,7 +2646,7 @@ steps = [
   "Add the chicken mince, curry powder, dried thyme, allspice and salt and cook for 6 minutes, breaking it up, until no pink remains.",
   "Stir in the breadcrumbs and water and cook for 1 minute, until thick and moist. Cool and chill overnight.",
   "In the morning, heat the oven to 200°C and line a tray with baking paper.",
-  "Rub the turmeric into the shortcrust pastry, roll it out thinly and cut rounds about 12 cm across.",
+  "Dust the work surface with the turmeric and roll the shortcrust pastry out on it, folding it over and rolling again until it is evenly yellow, then roll it out thinly and cut rounds about 12 cm across.",
   "Spoon the filling onto half of each round, fold over and crimp the edges with a fork.",
   "Bake for 22 minutes, until golden and the filling is piping hot.",
   "Taste a little of the filling before baking the next batch and add salt if needed.",
@@ -2729,9 +2729,9 @@ ingredients = [
   { id = "sweetcorn", amount = 1.5, unit = "cup" },
   { id = "milk", amount = 0.25, unit = "cup" },
   { id = "precooked-cornmeal", amount = 0.333, unit = "cup" },
-  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "mozzarella", amount = 80, unit = "g" },
+  { id = "mozzarella", amount = 160, unit = "g" },
   { id = "butter", amount = 1, unit = "tsp" },
 ]
 steps = [
@@ -3007,7 +3007,7 @@ ingredients = [
   { id = "bomba-rice", amount = 0.5, unit = "cup" },
   { id = "chickpeas", amount = 1, unit = "can" },
   { id = "saffron", amount = 1, unit = "pinch" },
-  { id = "vegetable-stock", amount = 2, unit = "cup" },
+  { id = "vegetable-stock", amount = 1.5, unit = "cup" },
   { id = "salt", to_taste = true },
   { id = "peas", amount = 0.25, unit = "cup" },
 ]
@@ -3016,7 +3016,7 @@ steps = [
   "Heat the olive oil in a wide pan and cook the onion, garlic and bell pepper for 4 minutes, until soft.",
   "Add the tomato and smoked paprika and cook for 2 minutes, until thick.",
   "Stir in the bomba rice, drained chickpeas, saffron, vegetable stock and salt, and bring to a boil.",
-  "Simmer uncovered without stirring for 14 minutes, scattering in the peas halfway, until the bomba rice is tender and the liquid is absorbed.",
+  "Simmer uncovered without stirring for 15 to 17 minutes, scattering in the peas halfway, until the bomba rice is tender and the liquid is absorbed.",
   "Rest for 3 minutes. Taste and add more salt if needed.",
   "Spread it out to cool completely before closing the tiffin box, so steam doesn't make it soggy.",
 ]
@@ -3039,7 +3039,7 @@ ingredients = [
   { id = "black-pepper", to_taste = true },
   { id = "salt", to_taste = true },
   { id = "water", to_taste = true },
-  { id = "oil", amount = 4, unit = "tsp" },
+  { id = "oil", amount = 2.5, unit = "tbsp" },
   { id = "garlic", amount = 2, unit = "clove" },
   { id = "ginger", amount = 1, unit = "tsp" },
   { id = "spring-onions", amount = 2, unit = "piece" },
@@ -3110,7 +3110,7 @@ ingredients = [
   { id = "garlic", amount = 2, unit = "clove" },
   { id = "green-lentils", amount = 0.667, unit = "cup" },
   { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "olive-oil", amount = 2.5, unit = "tbsp" },
   { id = "tomato-paste", amount = 1, unit = "tbsp" },
   { id = "bay-leaves", amount = 1, unit = "leaf" },
   { id = "dried-oregano", amount = 0.5, unit = "tsp" },
@@ -3272,7 +3272,7 @@ pairs_with = ["01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a18c1a-e245-7f15-8b1f-0
 ingredients = [
   { id = "egg", amount = 3, unit = "piece" },
   { id = "milk", amount = 0.333, unit = "cup" },
-  { id = "olive-oil", amount = 2, unit = "tbsp" },
+  { id = "olive-oil", amount = 0.333, unit = "cup" },
   { id = "all-purpose-flour", amount = 1, unit = "cup" },
   { id = "baking-powder", amount = 2, unit = "tsp" },
   { id = "salt", to_taste = true },
@@ -3341,7 +3341,7 @@ ingredients = [
   { id = "garlic", amount = 1, unit = "clove" },
   { id = "salt", to_taste = true },
   { id = "black-pepper", to_taste = true },
-  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
 ]
 steps = [
   "Rinse the jasmine rice and cook it in twice its volume of the water for 15 minutes, until tender.",
@@ -3642,7 +3642,7 @@ id = "01a241f2-3b57-7a8b-8a67-09803ea31bf6"
 name = "Soya Aloo Tikki"
 serves = 2
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 35
 plan_ahead = { wait_minutes = 480, note = "boil the potatoes the night before" }
 cuisine = "north-indian"
 courses = ["snacks-starters", "mains"]
@@ -3651,7 +3651,7 @@ also_known_as = ["soya potato cutlet"]
 pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd7-70b5-a340-42122d9c8976", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Mint Chutney, Imli Chutney, Kachumber Salad
 ingredients = [
   { id = "potato", amount = 2, unit = "medium" },
-  { id = "soya-chunks", amount = 1, unit = "cup" },
+  { id = "soya-chunks", amount = 0.5, unit = "cup" },
   { id = "water", to_taste = true },
   { id = "ginger", amount = 1, unit = "tsp" },
   { id = "cumin-powder", amount = 0.5, unit = "tsp" },
@@ -3797,7 +3797,7 @@ ingredients = [
   { id = "tomato", amount = 1, unit = "small" },
   { id = "coriander-leaves", to_taste = true },
   { id = "ginger", amount = 1, unit = "tsp" },
-  { id = "egg", amount = 4, unit = "piece" },
+  { id = "egg", amount = 2, unit = "piece" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
@@ -3820,7 +3820,7 @@ id = "01a241f2-3b5c-7616-b69d-98790cba6e01"
 name = "Chicken Shami Kebab"
 serves = 3
 prep_minutes = 15
-cook_minutes = 20
+cook_minutes = 45
 plan_ahead = { wait_minutes = 480, note = "soak the chana dal overnight" }
 cuisine = "north-indian"
 courses = ["snacks-starters", "mains"]
@@ -3828,7 +3828,7 @@ moods = ["savoury", "hearty"]
 also_known_as = ["chicken shami"]
 pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Mint Chutney, Kachumber Salad, Cucumber Raita
 ingredients = [
-  { id = "chana-dal", amount = 0.5, unit = "cup" },
+  { id = "chana-dal", amount = 0.25, unit = "cup" },
   { id = "water", to_taste = true },
   { id = "chicken-mince", amount = 250, unit = "g" },
   { id = "onion", amount = 1, unit = "small" },
@@ -3844,7 +3844,7 @@ ingredients = [
 steps = [
   "The night before, soak the chana dal in plenty of water overnight.",
   "In the morning, drain the chana dal and put it in a pan with the chicken mince, roughly chopped onion, ginger-garlic paste, cumin powder, garam masala, cloves, salt and just enough of the water to cover.",
-  "Cook over medium heat for 15 minutes, until the chicken mince is cooked through, the chana dal is soft and the water has dried up.",
+  "Cover and cook over low heat for 30 to 35 minutes, stirring now and then, until the chicken mince is cooked through and the chana dal is completely soft and crushes easily, then uncover and cook until all the water has dried up.",
   "Pick out the cloves, cool a little and grind everything to a stiff, smooth paste.",
   "Mix in the beaten egg and chopped coriander leaves, then shape into flat kebabs about 6 cm across.",
   "Heat the oil in a non-stick pan and cook the kebabs for 4 minutes per side, until deep golden and firm.",
@@ -4216,7 +4216,8 @@ moods = ["savoury", "light", "comforting"]
 also_known_as = ["chana dal khaman"]
 pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a18b54-81e2-7b3b-9004-93f5c851d16f", "01a18b6c-22f9-7a57-91ea-b67fd75e931c"]  # Coconut Chutney, Coriander Chutney, Masala Chaas
 ingredients = [
-  { id = "chana-dal", amount = 1.5, unit = "cup" },
+  { id = "chana-dal", amount = 1, unit = "cup" },
+  { id = "rice", amount = 0.25, unit = "cup" },
   { id = "water", to_taste = true },
   { id = "ginger", amount = 1, unit = "tsp" },
   { id = "curd", amount = 3, unit = "tbsp" },
@@ -4224,18 +4225,19 @@ ingredients = [
   { id = "salt", to_taste = true },
   { id = "fruit-salt", amount = 1, unit = "tsp" },
   { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
   { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
   { id = "sesame-seeds", to_taste = true },
   { id = "curry-leaves", to_taste = true },
   { id = "coriander-leaves", to_taste = true },
 ]
 steps = [
-  "The morning before, soak the chana dal in plenty of water for 4 to 5 hours.",
-  "In the evening, grate the ginger, then drain and grind the chana dal with the ginger to a thick, pourable batter with a little of the water.",
+  "The morning before, rinse the chana dal and rice and soak them together in plenty of water for 4 to 5 hours.",
+  "In the evening, grate the ginger, then drain and grind the chana dal and rice with the ginger to a thick, pourable batter with a little of the water.",
   "Mix in the curd, turmeric and salt, cover and leave to ferment overnight in a warm place, until tiny bubbles form and it smells faintly sour.",
   "In the morning, stir the fruit salt into the batter just before steaming.",
   "Pour into a greased 20 cm tin and steam over medium heat for 20 to 25 minutes, until spongy and a skewer comes out clean. Cool and cut into squares.",
-  "Heat the oil, pop the mustard seeds for 20 seconds, add the sesame seeds and curry leaves and pour this over the dhokla.",
+  "Heat the oil, pop the mustard seeds for 20 seconds, add the sesame seeds and curry leaves, then take the pan off the heat, carefully add a splash of the water and the sugar, bring to a quick boil and spoon this over the dhokla.",
   "Taste a square and add a little salt next time if needed, then scatter over the chopped coriander leaves.",
   "Cool completely, then pack the dhokla in the tiffin box.",
 ]
@@ -4551,7 +4553,7 @@ ingredients = [
   { id = "cumin-powder", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "whole-wheat-flour", amount = 2, unit = "cup" },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 3, unit = "tbsp" },
   { id = "water", to_taste = true },
 ]
 steps = [
@@ -4673,7 +4675,7 @@ id = "01a241f2-3b78-7239-a54f-4497e42e540a"
 name = "Dimer Devil"
 serves = 3
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 40
 plan_ahead = { wait_minutes = 480, note = "boil eggs and potatoes the night before" }
 cuisine = "east-indian"
 courses = ["snacks-starters", "mains"]
@@ -4683,7 +4685,7 @@ pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a188e4-2cd5-7b59-9694-5
 ingredients = [
   { id = "egg", amount = 5, unit = "piece" },
   { id = "water", to_taste = true },
-  { id = "potato", amount = 2, unit = "medium" },
+  { id = "potato", amount = 3, unit = "medium" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "onion", amount = 1, unit = "small" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tsp" },
@@ -4696,7 +4698,8 @@ steps = [
   "The night before, boil 4 of the eggs for 9 minutes and the potatoes until soft, then peel and chill them overnight.",
   "In the morning, heat the oven to 200°C and line a tray with baking paper brushed with a little of the oil.",
   "Finely chop the onion. Mash the potatoes.",
-  "Mix the potatoes with the onion, ginger-garlic paste, garam masala, salt and chopped coriander leaves to a firm coating.",
+  "Heat a little of the oil in a pan over medium heat and fry the onion for 4 to 5 minutes, until soft and translucent. Add the ginger-garlic paste and garam masala and stir for 1 minute, until the raw smell goes.",
+  "Mix the potatoes with the fried onion masala, salt and chopped coriander leaves to a firm coating, and let it cool.",
   "Halve the boiled eggs. Wrap each half in the potato mixture to make a smooth oval, making 8 in all.",
   "Beat the last egg. Dip each oval in it, roll it in the breadcrumbs and lay it on the tray. Drizzle with the rest of the oil.",
   "Bake for 15 minutes, turning once, until golden and crisp and hot inside.",
@@ -4747,8 +4750,8 @@ moods = ["savoury", "fresh-herby"]
 also_known_as = ["green chutney cheese sandwich", "coriander cheese toastie"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a18b54-81de-7c22-a0d5-0f614ac75269", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Tomato Chutney, Coriander Chutney
 ingredients = [
-  { id = "coriander-leaves", to_taste = true },
-  { id = "mint", to_taste = true },
+  { id = "coriander-leaves", amount = 0.75, unit = "cup" },
+  { id = "mint", amount = 0.25, unit = "cup" },
   { id = "ginger", amount = 1, unit = "tsp" },
   { id = "lemon", amount = 1, unit = "small" },
   { id = "salt", to_taste = true },
@@ -4822,7 +4825,7 @@ ingredients = [
   { id = "chaat-masala", amount = 0.5, unit = "tsp" },
   { id = "lemon", amount = 1, unit = "small" },
   { id = "salt", to_taste = true },
-  { id = "flour-tortillas", amount = 2, unit = "piece" },
+  { id = "flour-tortillas", amount = 4, unit = "piece" },
   { id = "sev", amount = 20, unit = "g" },
 ]
 steps = [
@@ -4831,9 +4834,9 @@ steps = [
   "Finely chop the onion, tomato and coriander leaves.",
   "Mix the sprouted mung beans and chickpeas with the onion, tomato, chaat masala, lemon juice, salt and coriander leaves.",
   "Warm the flour tortillas in a dry pan for 20 seconds per side so they roll without cracking.",
-  "Taste the sprout mix and add a little salt if needed, then scatter over the sev.",
-  "Spoon the mix along each flour tortilla and roll it up tightly.",
-  "Cool a little, cut each wrap in half, wrap in baking paper and pack them in the tiffin box.",
+  "Taste the sprout mix and add a little salt if needed.",
+  "Spoon the mix along each flour tortilla, scatter the sev over just before rolling, and roll it up tightly.",
+  "Cool a little, cut each wrap in half, wrap in baking paper and pack them in the tiffin box, or pack the sev separately to scatter in at lunch.",
 ]
 
 [[recipe]]
@@ -4986,7 +4989,7 @@ ingredients = [
   { id = "bread-flour", amount = 2, unit = "cup" },
   { id = "active-dry-yeast", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 160, unit = "ml" },
+  { id = "water", amount = 190, unit = "ml" },
   { id = "olive-oil", amount = 1, unit = "tbsp" },
   { id = "cheddar", amount = 100, unit = "g" },
   { id = "dried-thyme", amount = 0.5, unit = "tsp" },
@@ -5084,21 +5087,21 @@ ingredients = [
   { id = "water", to_taste = true },
   { id = "chicken", amount = 350, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "onion", amount = 1, unit = "small" },
-  { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "bell-pepper", amount = 2, unit = "medium" },
   { id = "garlic", amount = 2, unit = "clove" },
   { id = "olive-oil", amount = 1, unit = "tbsp" },
-  { id = "passata", amount = 0.5, unit = "cup" },
-  { id = "smoked-paprika", amount = 0.5, unit = "tsp" },
+  { id = "passata", amount = 0.75, unit = "cup" },
+  { id = "paprika", amount = 0.5, unit = "tsp" },
   { id = "dried-thyme", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "parsley", to_taste = true },
 ]
 steps = [
   "Rinse the rice and cook it in twice its volume of the water for 15 minutes, until tender, then spread it out to cool.",
-  "Cut the boneless chicken thighs into 3 cm pieces. Slice the onion and bell pepper and crush the garlic.",
+  "Cut the boneless chicken thighs into 3 cm pieces. Slice the onion and bell peppers, one red and one green if you can, and crush the garlic.",
   "Heat the olive oil in a pan and brown the chicken for 4 minutes, then lift it out.",
   "Cook the onion, bell pepper and garlic in the same pan for 5 minutes, until soft.",
-  "Return the chicken, add the passata, smoked paprika, dried thyme and salt and simmer for 10 minutes, until the chicken is cooked through and the sauce is thick, not runny.",
+  "Return the chicken, add the passata, sweet paprika, dried thyme and salt and simmer for 10 minutes, until the chicken is cooked through and the sauce is thick, not runny.",
   "Taste and add a little salt if needed, then stir in the chopped parsley.",
   "Cool the chicken and rice completely, then pack them side by side in the tiffin box.",
 ]
@@ -5186,18 +5189,17 @@ ingredients = [
   { id = "onion", amount = 1, unit = "small" },
   { id = "garlic", amount = 2, unit = "clove" },
   { id = "olive-oil", amount = 1, unit = "tbsp" },
-  { id = "chickpeas", amount = 0.5, unit = "cup" },
-  { id = "feta", amount = 120, unit = "g" },
+  { id = "goat-cheese", amount = 120, unit = "g" },
   { id = "salt", to_taste = true },
   { id = "black-pepper", to_taste = true },
-  { id = "shortcrust-pastry", amount = 150, unit = "g" },
+  { id = "shortcrust-pastry", amount = 300, unit = "g" },
   { id = "milk", amount = 1, unit = "tbsp" },
 ]
 steps = [
   "The night before, wash and chop the spinach, finely chop the onion and crush the garlic.",
   "Heat the olive oil and cook the onion and garlic for 3 minutes, then add the spinach and cook for 3 minutes, until wilted and dry. Cool and chill overnight.",
   "In the morning, heat the oven to 200°C and line a tray with baking paper.",
-  "Drain and rinse the chickpeas and mash them coarsely, then mix them into the spinach with the crumbled feta, a little of the salt and some crushed black pepper.",
+  "Mix the crumbled goat cheese into the spinach with a little of the salt and some crushed black pepper.",
   "Roll out the shortcrust pastry thinly and cut rounds about 12 cm across.",
   "Spoon the filling onto half of each round, fold over and crimp the edges with a fork, then brush with the milk.",
   "Bake for 15 minutes, until golden and crisp.",
@@ -5274,16 +5276,16 @@ id = "01a241f2-3b8f-7f26-a68d-edf03d541758"
 name = "Paneer Fried Rice"
 serves = 3
 prep_minutes = 10
-cook_minutes = 15
+cook_minutes = 22
 cuisine = "indo-chinese"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting"]
 also_known_as = ["paneer veg fried rice"]
 pairs_with = ["01a15175-3c23-770c-afb9-16d99fa0592d", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18ba9-fd9e-7b63-a4f7-6ab9affd69f7"]  # Vegetable Hakka Noodles, Smashed Cucumber Salad, Vegetable Fried Rice
 ingredients = [
-  { id = "basmati-rice", amount = 0.75, unit = "cup" },
+  { id = "basmati-rice", amount = 1, unit = "cup" },
   { id = "water", to_taste = true },
-  { id = "paneer", amount = 150, unit = "g" },
+  { id = "paneer", amount = 200, unit = "g" },
   { id = "carrot", amount = 1, unit = "medium" },
   { id = "bell-pepper", amount = 0.5, unit = "small" },
   { id = "cabbage", amount = 1, unit = "cup" },
@@ -5320,7 +5322,7 @@ ingredients = [
   { id = "hakka-noodles", amount = 150, unit = "g" },
   { id = "water", to_taste = true },
   { id = "salt", to_taste = true },
-  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
   { id = "paneer", amount = 150, unit = "g" },
   { id = "carrot", amount = 1, unit = "medium" },
   { id = "bell-pepper", amount = 0.5, unit = "small" },
@@ -5328,6 +5330,7 @@ ingredients = [
   { id = "spring-onions", amount = 2, unit = "piece" },
   { id = "garlic", amount = 2, unit = "clove" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "white-vinegar", amount = 1, unit = "tsp" },
   { id = "black-pepper", to_taste = true },
 ]
 steps = [
@@ -5336,7 +5339,7 @@ steps = [
   "Heat the rest of the oil in a wok over high heat and fry the paneer for 3 minutes, until golden. Lift it out.",
   "Add the garlic and the white parts of the spring onions and stir-fry for 30 seconds.",
   "Add the carrot, bell pepper and cabbage and stir-fry for 3 minutes, until just tender.",
-  "Add the hakka noodles, paneer, soy sauce, a little crushed black pepper and the rest of the salt and toss for 2 minutes, until hot.",
+  "Add the hakka noodles, paneer, soy sauce, white vinegar, a little crushed black pepper and the rest of the salt and toss over high heat for 2 minutes, until hot and evenly coated.",
   "Taste and add a little more soy sauce if needed, then scatter over the green parts of the spring onions.",
   "Spread the noodles out to cool completely before closing the tiffin box, so they don't clump.",
 ]
@@ -5356,9 +5359,9 @@ ingredients = [
   { id = "hakka-noodles", amount = 180, unit = "g" },
   { id = "water", to_taste = true },
   { id = "salt", to_taste = true },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
   { id = "tofu", amount = 150, unit = "g" },
-  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "garlic", amount = 6, unit = "clove" },
   { id = "spring-onions", amount = 2, unit = "piece" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
   { id = "white-vinegar", amount = 1, unit = "tsp" },
@@ -5812,7 +5815,7 @@ id = "01a241f2-3ba1-7b70-bf1a-7d5cab64e8e2"
 name = "Burnt Garlic Fried Rice"
 serves = 3
 prep_minutes = 10
-cook_minutes = 15
+cook_minutes = 22
 cuisine = "chinese"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting"]
@@ -5821,10 +5824,10 @@ pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c0c-0c96-7c75-af1b-2
 ingredients = [
   { id = "basmati-rice", amount = 0.75, unit = "cup" },
   { id = "water", to_taste = true },
-  { id = "garlic", amount = 6, unit = "clove" },
+  { id = "garlic", amount = 12, unit = "clove" },
   { id = "spring-onions", amount = 2, unit = "piece" },
   { id = "carrot", amount = 1, unit = "medium" },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
   { id = "egg", amount = 3, unit = "piece" },
   { id = "peas", amount = 0.25, unit = "cup" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
@@ -5834,7 +5837,7 @@ ingredients = [
 steps = [
   "Rinse the basmati rice and cook it in twice its volume of the water for 12 minutes, until just done, then spread it on a tray and chill it uncovered in the fridge for at least 30 minutes, covering it once cold if you keep it longer. Leftover cooked basmati rice works too.",
   "Finely chop the garlic, slice the spring onions and finely dice the carrot.",
-  "Heat the oil in a wok and fry half the garlic for 1 minute, until deep golden, then lift it out to keep crisp.",
+  "Heat the oil in a wok over low heat and fry half the garlic for 2 to 3 minutes, stirring, until deep golden brown and crisp, then lift it out to keep crisp.",
   "Beat the eggs. Add them to the wok and scramble for 1 minute, until just set.",
   "Add the rest of the garlic, the carrot and peas and stir-fry for 3 minutes, until tender.",
   "Add the cooled basmati rice, soy sauce, a little white pepper and the salt and toss for 2 minutes, until hot.",
@@ -5890,9 +5893,9 @@ pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23c28-3e95-75ce-8fdd-f
 ingredients = [
   { id = "onion", amount = 1, unit = "small" },
   { id = "garlic", amount = 2, unit = "clove" },
-  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "olive-oil", amount = 2, unit = "tbsp" },
   { id = "orzo", amount = 1, unit = "cup" },
-  { id = "passata", amount = 0.5, unit = "cup" },
+  { id = "passata", amount = 1, unit = "cup" },
   { id = "water", to_taste = true },
   { id = "dried-oregano", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
@@ -5903,8 +5906,8 @@ steps = [
   "Finely chop the onion and crush the garlic.",
   "Heat the olive oil in a pan and cook the onion and garlic for 4 minutes, until soft.",
   "Stir in the orzo and toast it for 1 minute.",
-  "Add the passata, enough of the water to cover by 1 cm, the dried oregano and salt, and bring to a boil.",
-  "Simmer, stirring now and then, for 12 minutes, until the orzo is tender and the liquid is absorbed but still moist, not wet.",
+  "Add the passata, the dried oregano, salt and enough of the water to make the liquid about twice the orzo's volume, and bring to a boil.",
+  "Simmer over low heat, stirring now and then and adding a splash of hot water if it catches, for 12 to 14 minutes, until the orzo is tender and coated in a thick, loose red sauce.",
   "Crumble in most of the feta and stir until it softens.",
   "Taste and add a little salt if needed, then scatter over the rest of the feta and the chopped parsley.",
   "Spread it out to cool completely before closing the tiffin box, so it doesn't clump.",
@@ -6094,7 +6097,7 @@ ingredients = [
   { id = "salt", to_taste = true },
   { id = "water", amount = 150, unit = "ml" },
   { id = "olive-oil", amount = 2, unit = "tsp" },
-  { id = "spinach", amount = 3, unit = "cup" },
+  { id = "spinach", amount = 6, unit = "cup" },
   { id = "mozzarella", amount = 150, unit = "g" },
   { id = "passata", amount = 0.333, unit = "cup" },
   { id = "dried-oregano", amount = 0.5, unit = "tsp" },
@@ -6102,11 +6105,11 @@ ingredients = [
 steps = [
   "The night before, mix the bread flour, active dry yeast and salt, then add the water and olive oil and knead for 6 minutes to a soft dough. Cover and chill overnight.",
   "In the morning, heat the oven to 220°C and line a tray with baking paper. Let the dough sit at room temperature while the oven heats.",
-  "Wash and chop the spinach and wilt it in a dry pan for 2 minutes, then squeeze it dry. Grate the mozzarella.",
+  "Wash and chop the spinach and wilt it in a dry pan for 2 to 3 minutes, until fully wilted, then squeeze it dry. Grate the mozzarella.",
   "Mix the spinach, mozzarella, passata, dried oregano and a little of the salt to a filling.",
+  "Taste a little of the filling and add salt if needed.",
   "Divide the dough into balls about 6 cm across and roll each into a thin 18 cm round. Spoon the filling onto half of each, fold over and press the edges to seal.",
   "Lay the calzones on the tray and bake for 15 minutes, until golden and cooked through.",
-  "Taste a little of the filling before baking and add salt if needed.",
   "Cool the calzones on a rack, then cut each in half and pack them in the tiffin box.",
 ]
 
@@ -6125,18 +6128,18 @@ ingredients = [
   { id = "sushi-rice", amount = 0.667, unit = "cup" },
   { id = "water", to_taste = true },
   { id = "tofu", amount = 350, unit = "g" },
-  { id = "miso", amount = 2, unit = "tbsp" },
-  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "miso", amount = 3, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tsp" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "sesame-seeds", to_taste = true },
 ]
 steps = [
   "Rinse the sushi rice and cook it in just over its volume of the water for 15 minutes, until tender, then spread it out to cool.",
-  "Press the tofu dry and cut it into thick slices.",
+  "Heat the grill to high. Press the tofu dry and cut it into thick slices.",
   "Mix the miso, sugar, soy sauce and a splash of the water to a thick glaze.",
   "Heat the oil in a non-stick pan and cook the tofu for 3 minutes per side, until golden.",
-  "Brush the tofu with the miso glaze and cook for 1 minute more, until the glaze is set and glossy.",
+  "Lay the tofu on a lined tray, spread the miso glaze over the top of each slice and grill under a hot grill for 2 to 4 minutes, watching closely, until the glaze is bubbling and browned at the edges.",
   "Toast the sesame seeds for 1 minute and scatter them over. Taste a little and add a little soy sauce if needed.",
   "Cool the tofu and sushi rice completely, then pack them side by side in the tiffin box.",
 ]
@@ -6264,15 +6267,15 @@ ingredients = [
   { id = "salt", to_taste = true },
   { id = "oil", amount = 3, unit = "tbsp" },
   { id = "garlic", amount = 2, unit = "clove" },
-  { id = "soy-sauce", amount = 1, unit = "tbsp" },
-  { id = "honey", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1.5, unit = "tbsp" },
+  { id = "honey", amount = 2.5, unit = "tbsp" },
   { id = "sesame-seeds", to_taste = true },
 ]
 steps = [
   "Rinse the sushi rice and cook it in just over its volume of the water for 15 minutes, until tender, then spread it out to cool.",
   "Press the tofu dry, cut it into cubes and toss them in the cornflour and a little of the salt.",
   "Heat the oil in a wide non-stick pan over medium heat and fry the tofu in batches for 6 to 8 minutes, turning every couple of minutes, until golden and crisp on all sides. Drain on kitchen paper.",
-  "Crush the garlic. In a wok, warm the garlic with the soy sauce and honey for 1 minute, until syrupy.",
+  "Crush the garlic. In a wok over medium heat, bubble the garlic with the soy sauce, honey and a splash of the water for 1 to 2 minutes, until thick and syrupy.",
   "Toss the fried tofu in the glaze for 1 minute, until coated, then scatter over the sesame seeds.",
   "Taste and add a little more soy sauce if needed.",
   "Cool the tofu and sushi rice completely, then pack them side by side in the tiffin box.",
@@ -6356,16 +6359,16 @@ also_known_as = ["savoury cheese scones", "cheddar scones"]
 pairs_with = ["01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a23c28-3e92-7ba1-947f-a6821c31c532", "01a23c29-6173-75f4-9a7d-8893db504cfb"]  # Coleslaw, Three-Bean Salad, Honey Glazed Carrots
 ingredients = [
   { id = "all-purpose-flour", amount = 1.75, unit = "cup" },
-  { id = "baking-powder", amount = 2, unit = "tsp" },
+  { id = "baking-powder", amount = 3, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "butter", amount = 2, unit = "tbsp" },
+  { id = "butter", amount = 4, unit = "tbsp" },
   { id = "cheddar", amount = 130, unit = "g" },
   { id = "black-pepper", to_taste = true },
   { id = "milk", amount = 0.5, unit = "cup" },
 ]
 steps = [
   "Heat the oven to 200°C and line a tray with baking paper.",
-  "Mix the all-purpose flour, baking powder and salt, then rub in the butter until it looks like crumbs.",
+  "Mix the all-purpose flour, baking powder and salt, then rub in the cold, cubed butter until it looks like crumbs.",
   "Grate the cheddar and stir most of it in with a little crushed black pepper.",
   "Add the milk and bring together into a soft dough, handling it as little as possible.",
   "Pat the dough out 2 cm thick and cut 6 cm rounds, then lay them on the tray and scatter over the rest of the cheddar.",
@@ -6636,7 +6639,7 @@ ingredients = [
   { id = "water", to_taste = true },
   { id = "onion", amount = 1, unit = "small" },
   { id = "carrot", amount = 1, unit = "medium" },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
   { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
   { id = "chana-dal", amount = 1, unit = "tbsp" },
   { id = "curry-leaves", to_taste = true },
@@ -6741,7 +6744,7 @@ ingredients = [
   { id = "black-pepper", amount = 1, unit = "tsp" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
   { id = "ginger", amount = 1, unit = "tsp" },
-  { id = "ghee", amount = 1, unit = "tbsp" },
+  { id = "ghee", amount = 2, unit = "tbsp" },
   { id = "curry-leaves", to_taste = true },
   { id = "asafoetida", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
@@ -6915,7 +6918,7 @@ ingredients = [
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
   { id = "curry-leaves", to_taste = true },
-  { id = "goda-masala", amount = 1, unit = "tsp" },
+  { id = "goda-masala", amount = 2, unit = "tsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
 ]
@@ -7040,7 +7043,7 @@ steps = [
 
 [[recipe]]
 id = "01a2447e-ee29-704f-baa0-d9e1f0065a85"
-name = "Aloo Posto Bhat"
+name = "Aloo Posto Khichuri"
 serves = 3
 prep_minutes = 10
 cook_minutes = 20
@@ -7048,7 +7051,7 @@ plan_ahead = { wait_minutes = 60, note = "soak the poppy seeds" }
 cuisine = "east-indian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting"]
-also_known_as = ["aloo posto khichuri", "potato poppy rice"]
+also_known_as = ["aloo posto bhat", "potato poppy khichuri"]
 pairs_with = ["01a18b6c-2314-7050-bfd8-e8715f0078ad", "01a18b54-81de-7c22-a0d5-0f614ac75269", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Begun Bhaja, Tomato Chutney, Cucumber Raita
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
@@ -7056,7 +7059,7 @@ ingredients = [
   { id = "water", to_taste = true },
   { id = "poppy-seeds", amount = 3, unit = "tbsp" },
   { id = "potato", amount = 1, unit = "large" },
-  { id = "mustard-oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-oil", amount = 2, unit = "tbsp" },
   { id = "nigella-seeds", amount = 0.5, unit = "tsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
@@ -7699,15 +7702,16 @@ ingredients = [
   { id = "salt", to_taste = true },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "onion", amount = 1, unit = "small" },
+  { id = "garlic", amount = 1, unit = "clove" },
   { id = "bell-pepper", amount = 1, unit = "small" },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 2.5, unit = "tbsp" },
   { id = "curry-powder", amount = 0.5, unit = "tsp" },
   { id = "spring-onions", amount = 2, unit = "piece" },
 ]
 steps = [
   "Cook the rice in twice its volume of the water for 14 minutes, until tender, then spread it out to cool.",
-  "Beat the eggs with a little of the salt. Finely chop the tomato, onion and bell pepper.",
-  "Heat the oil in a pan and cook the onion and bell pepper for 3 minutes, then add the tomato and curry powder and cook for 4 minutes, until jammy.",
+  "Beat the eggs with a little of the salt. Finely chop the tomato, onion and bell pepper, and crush the garlic.",
+  "Heat the oil in a pan on medium heat and cook the onion and bell pepper for 3 minutes, until soft, then add the crushed garlic, tomato and curry powder and cook for 6 to 8 minutes, stirring, until thick, jammy and the oil starts to separate at the edges.",
   "Pour in the eggs and stir for 3 minutes, until just set and dry, not runny.",
   "Taste the egg sauce and add a little salt if needed, then slice the spring onions and fork them through.",
   "Spoon the egg sauce over the rice.",
@@ -8022,13 +8026,15 @@ pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c0c-0c96-7c75-af1b-2
 ingredients = [
   { id = "hakka-noodles", amount = 130, unit = "g" },
   { id = "water", to_taste = true },
-  { id = "paneer", amount = 150, unit = "g" },
+  { id = "paneer", amount = 220, unit = "g" },
   { id = "bell-pepper", amount = 1, unit = "small" },
   { id = "onion", amount = 1, unit = "small" },
   { id = "garlic", amount = 3, unit = "clove" },
-  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
   { id = "ketchup", amount = 2, unit = "tbsp" },
+  { id = "kashmiri-chilli-powder", amount = 0.25, unit = "tsp" },
+  { id = "white-vinegar", amount = 1, unit = "tsp" },
   { id = "paprika", amount = 0.5, unit = "tsp" },
   { id = "spring-onions", amount = 2, unit = "piece" },
   { id = "salt", to_taste = true },
@@ -8037,7 +8043,7 @@ steps = [
   "Boil the hakka noodles in plenty of water for 4 minutes, until just tender, then drain and rinse under cold water.",
   "Cut the paneer into cubes and thickly slice the bell pepper and onion. Crush the garlic.",
   "Heat the oil in a wok and fry the paneer for 3 minutes, until golden, then lift it out.",
-  "Add the garlic, bell pepper and onion and stir-fry for 3 minutes, then stir in the soy sauce, ketchup and paprika.",
+  "Add the garlic, bell pepper and onion and stir-fry for 3 minutes, then stir in the soy sauce, Kashmiri chilli powder, ketchup, white vinegar and paprika and cook for 1 minute, until glossy.",
   "Return the paneer, add the hakka noodles and toss for 2 minutes, until hot and coated, then slice the spring onions and scatter over.",
   "Taste and add a little salt if needed.",
   "Spread it out to cool completely before closing the tiffin box, so it doesn't clump.",
@@ -8330,7 +8336,7 @@ ingredients = [
   { id = "bok-choy", amount = 3, unit = "piece" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "ginger", amount = 1, unit = "tsp" },
-  { id = "oil", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
   { id = "white-pepper", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
@@ -8339,8 +8345,8 @@ ingredients = [
 steps = [
   "Rinse the jasmine rice and cook it in twice its volume of the water for 14 minutes, until tender, then spread it out to cool.",
   "Press the tofu dry and cut it into cubes. Slice the bok choy, crush the garlic and grate the ginger.",
-  "Heat the oil in a wok and fry the tofu for 5 minutes, until golden, then lift it out.",
-  "Add the garlic, ginger and bok choy and stir-fry for 3 minutes, until the bok choy is just tender.",
+  "Heat two thirds of the oil in a non-stick wok or pan over medium-high heat and fry the tofu for 5 to 6 minutes, turning, until golden on all sides, then lift it out.",
+  "Add the rest of the oil, then the garlic, ginger and bok choy and stir-fry for 3 minutes, until the bok choy is just tender.",
   "Return the tofu, add the soy sauce, white pepper and salt and toss for 1 minute, then drizzle over the sesame oil.",
   "Taste and add a little salt if needed, then fold the tofu and bok choy through the jasmine rice.",
   "Spread it out to cool completely before closing the tiffin box.",
@@ -8364,7 +8370,7 @@ ingredients = [
   { id = "salt", to_taste = true },
   { id = "tomato", amount = 3, unit = "medium" },
   { id = "garlic", amount = 2, unit = "clove" },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tsp" },
   { id = "sugar", amount = 0.5, unit = "tsp" },
   { id = "white-pepper", amount = 0.5, unit = "tsp" },
@@ -8373,7 +8379,7 @@ ingredients = [
 steps = [
   "Cook the rice in twice its volume of the water for 14 minutes, until tender, then spread it out to cool.",
   "Beat the eggs with a little of the salt. Cut the tomato into wedges and crush the garlic.",
-  "Heat half the oil in a wok, pour in the eggs and scramble for 2 minutes, until just set, then lift out.",
+  "Heat three quarters of the oil in a wok over high heat until shimmering, pour in the eggs, let the base set for a few seconds, then push and fold for 1 to 2 minutes, until softly set in large, fluffy folds, and lift out.",
   "Add the rest of the oil and the garlic, then the tomato, soy sauce, sugar, white pepper and the rest of the salt and cook for 4 minutes, until saucy but thick.",
   "Return the egg and toss for 1 minute, then fold through the rice.",
   "Taste and add a little salt if needed, then slice the spring onions and fork them through.",
@@ -8412,7 +8418,7 @@ steps = [
 
 [[recipe]]
 id = "01a2447e-ee62-7ca8-8e94-39ac0fd7cc6c"
-name = "Djuvec Rice"
+name = "Djuvec Rice with Beans and Feta"
 serves = 3
 prep_minutes = 10
 cook_minutes = 20
@@ -8423,9 +8429,10 @@ also_known_as = ["balkan vegetable rice", "serbian djuvec rice"]
 pairs_with = ["01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a23c28-3e92-7ba1-947f-a6821c31c532", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Coleslaw, Three-Bean Salad, Kachumber Salad
 ingredients = [
   { id = "butter-beans", amount = 1, unit = "can" },
-  { id = "bell-pepper", amount = 1, unit = "small" },
-  { id = "tomato", amount = 1, unit = "small" },
+  { id = "bell-pepper", amount = 1, unit = "large" },
+  { id = "tomato", amount = 2, unit = "medium" },
   { id = "onion", amount = 1, unit = "small" },
+  { id = "garlic", amount = 2, unit = "clove" },
   { id = "olive-oil", amount = 1, unit = "tbsp" },
   { id = "paprika", amount = 1, unit = "tsp" },
   { id = "peas", amount = 0.5, unit = "cup" },
@@ -8435,9 +8442,9 @@ ingredients = [
   { id = "feta", amount = 100, unit = "g" },
 ]
 steps = [
-  "Drain and rinse the butter beans. Finely chop the bell pepper, tomato and onion.",
+  "Drain and rinse the butter beans. Finely chop the bell pepper, tomato and onion, and crush the garlic.",
   "Heat the olive oil in a wide pan and cook the onion and bell pepper for 4 minutes, until soft.",
-  "Add the tomato, paprika, peas, butter beans and salt and cook for 2 minutes.",
+  "Add the garlic, tomato and paprika and cook for 3 minutes, until the tomato breaks down, then stir in the peas, butter beans and salt.",
   "Add the rice and twice its volume of the water and cook for 15 minutes, until the rice is tender and dry.",
   "Crumble the feta over and fork it through.",
   "Taste and add a little salt if needed.",
@@ -8817,10 +8824,10 @@ plan_ahead = { wait_minutes = 480, note = "marinate the chicken overnight" }
 cuisine = "southeast-asian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "fresh-herby", "hearty"]
-also_known_as = ["vietnamese lemongrass chicken rice", "com ga rice"]
+also_known_as = ["vietnamese lemongrass chicken rice", "ga xao sa"]
 pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a24108-f336-7238-96f9-449dac1ab067", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Smashed Cucumber Salad, Thai Cucumber Salad, Garlic Bok Choy
 ingredients = [
-  { id = "lemongrass", amount = 2, unit = "tbsp" },
+  { id = "lemongrass", amount = 4, unit = "tbsp" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "chicken", amount = 350, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },

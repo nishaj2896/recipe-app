@@ -116,6 +116,7 @@ export const ONION_GARLIC_IDS: ReadonlySet<string> = new Set([
   "kimchi",
   "kitchen-king-masala",
   "lemon-pepper",
+  "mango-chutney",
   "meat-masala",
   "pasta-sauce",
   "pesto",

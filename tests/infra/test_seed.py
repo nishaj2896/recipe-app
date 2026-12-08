@@ -389,6 +389,7 @@ HALAL_READY_MADE: frozenset[str] = frozenset(
         "ketchup",
         "lime-pickle",
         "liquid-smoke",
+        "mango-chutney",
         "mango-pickle",
         "mayonnaise",
         "mint-sauce",
