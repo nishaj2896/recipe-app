@@ -3,6 +3,12 @@
 
     uv run python scripts/safety_queries.py --base-url URL [--data DIR]
         [--origin-key-file FILE]
+    python3 -I scripts/safety_queries.py --base-url URL --snapshot FILE
+        [--origin-key-file FILE]
+
+With `--snapshot` (a file from `safety_diff.py snapshot`) it needs only the
+standard library: the deploy job runs it that way, so no project dependency
+is installed where the deploy credentials are.
 
 The answers come from the recipe data in this checkout, through the same
 snapshot `scripts/safety_diff.py` takes. For each food rule (vegetarian,
@@ -253,12 +259,23 @@ def main(argv: list[str] | None = None) -> int:
         description="Ask a running API the food-safety questions with known answers."
     )
     parser.add_argument("--base-url", required=True)
-    parser.add_argument("--data", type=Path, default=Path("data"))
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument(
+        "--data", type=Path, help="recipe data to snapshot (imports the project)"
+    )
+    source.add_argument(
+        "--snapshot",
+        type=Path,
+        help="a snapshot written by safety_diff.py; needs only the standard library",
+    )
     parser.add_argument("--origin-key-file", type=Path)
     args = parser.parse_args(argv)
 
     key = args.origin_key_file.read_text().strip() if args.origin_key_file else None
-    taken = _snapshot(args.data)
+    if args.snapshot is not None:
+        taken = json.loads(args.snapshot.read_text())
+    else:
+        taken = _snapshot(args.data or Path("data"))
     pantry = [i for i in PANTRY if i in taken["ingredients"]]
     api = Api(args.base_url, key)
     problems = [

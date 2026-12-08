@@ -1,7 +1,12 @@
 """scripts/safety_queries.py: food-safety questions asked of a running API."""
 
+import http.server
 import importlib.util
+import json
+import os
+import subprocess
 import sys
+import threading
 from collections.abc import Iterator
 from pathlib import Path
 from types import ModuleType
@@ -103,3 +108,70 @@ def test_a_missing_ingredient_is_a_problem(script: ModuleType) -> None:
     assert script.check_catalog(FakeApi([]), ingredients) == [
         "ingredient missing from the API: salt"
     ]
+
+
+def test_a_snapshot_file_runs_on_the_standard_library_alone(tmp_path: Path) -> None:
+    """The deploy job runs `python3 -I ... --snapshot`: no project import."""
+    snapshot = {
+        "ingredients": {"rice": {"retired": False}},
+        "recipes": {"safe": entry("Plain Rice")},
+    }
+    snapshot_file = tmp_path / "head.json"
+    snapshot_file.write_text(json.dumps(snapshot))
+
+    class Answers(http.server.BaseHTTPRequestHandler):
+        def _reply(self, body: Any) -> None:
+            data = json.dumps(body).encode()
+            self.send_response(200)
+            self.send_header("content-type", "application/json")
+            self.send_header("content-length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+
+        def do_GET(self) -> None:
+            if self.path.startswith("/api/v1/ingredients"):
+                self._reply({"ingredients": [{"id": "rice"}]})
+            elif "offset=0" in self.path or "offset" not in self.path:
+                self._reply({"results": [{"id": "safe"}], "fit_total": 1})
+            else:
+                self._reply({"results": [], "fit_total": 1})
+
+        def do_POST(self) -> None:
+            self.rfile.read(int(self.headers.get("content-length", 0)))
+            self._reply({"results": [{"id": "safe"}], "next_cursor": None})
+
+        def log_message(self, *args: Any) -> None:
+            pass
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Answers)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        done = subprocess.run(  # noqa: S603
+            [
+                sys.executable,
+                "-I",
+                "-c",
+                # This interpreter has the project installed: make importing
+                # it fail, as it would on the deploy runner's own python3.
+                "import runpy, sys; sys.modules['recipe_app'] = None; "
+                "sys.argv = sys.argv[1:]; "
+                "runpy.run_path(sys.argv[0], run_name='__main__')",
+                str(SCRIPT),
+                "--base-url",
+                f"http://127.0.0.1:{server.server_address[1]}",
+                "--snapshot",
+                str(snapshot_file),
+            ],
+            cwd=tmp_path,
+            env={"PATH": os.environ.get("PATH", "")},
+            capture_output=True,
+            text=True,
+            timeout=60,
+            check=False,
+        )
+    finally:
+        server.shutdown()
+        server.server_close()
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert "Every food-safety answer matches the recipe data." in done.stdout
