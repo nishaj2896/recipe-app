@@ -87,6 +87,9 @@ NOT_THE_ALLERGEN: dict[Allergen, dict[str, str]] = {
         "pearl-millet-flour": "bajra 'atta' is millet flour",
         "sorghum-flour": "jowar 'atta' is sorghum flour",
     },
+    Allergen.TREE_NUTS: {
+        "almond-gum": "badam pisin, a resin from the almond tree's bark, not the nut",
+    },
     Allergen.MOLLUSCS: {
         "mushroom": "oyster mushroom is a fungus",
         "vegetarian-oyster-sauce": "made of mushrooms",
