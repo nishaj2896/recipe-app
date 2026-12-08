@@ -4956,6 +4956,7 @@ class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
 search_terms = ["malwani masala powder", "malvani masala mix"]
+allergens = ["mustard"]
 
 [[ingredient]]
 id = "meat-masala"
@@ -5492,7 +5493,7 @@ class = "B"
 diet = "non_veg"
 category = "sauces-and-condiments"
 search_terms = ["beef broth", "beef stock cube", "beef bouillon"]
-allergens = ["celery"]
+allergens = ["celery", "gluten"]
 
 [[ingredient]]
 id = "black-bean-sauce"
@@ -6165,7 +6166,7 @@ name = "Ya cai"
 class = "B"
 diet = "vegan"
 category = "sauces-and-condiments"
-search_terms = ["sui mi ya cai", "preserved mustard greens", "zha cai", "sichuan preserved vegetable"]
+search_terms = ["sui mi ya cai", "preserved mustard greens", "sichuan preserved vegetable"]
 allergens = ["mustard", "sulphites"]
 jain = false
 

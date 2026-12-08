@@ -189,7 +189,6 @@ export function cardFreeFromTags(
 export const GLUTEN_LABEL_CHECK_IDS: ReadonlySet<string> = new Set([
   "baharat",
   "barbecue-sauce",
-  "beef-stock",
   "berbere",
   "biryani-masala",
   "cajun-seasoning",
