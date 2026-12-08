@@ -94,7 +94,9 @@ jobs:
       DIGEST: ${{ needs.diff.outputs.digest }}
       EMPTY: ${{ needs.diff.outputs.empty }}
       ACTION: ${{ github.event.action }}
-      LABELLED: ${{ contains(github.event.pull_request.labels.*.name, 'safety-reviewed') }}
+      # When this push happened. A re-run replays the original event, so the
+      # labels in its payload can be stale: the step reads them live instead.
+      PUSHED_AT: ${{ github.event.pull_request.updated_at }}
       SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -140,6 +142,28 @@ jobs:
             done
           fi
 
+          # The label as it is now, and when it was last added.
+          labelled=false
+          if gh api "${api}/issues/${PR}/labels?per_page=100" --jq '.[].name' | grep -Fxq safety-reviewed; then
+            labelled=true
+          fi
+          labelled_at=""
+          if [ "$labelled" = "true" ]; then
+            page=1
+            while :; do
+              events="$(gh api "${api}/issues/${PR}/events?per_page=100&page=${page}")"
+              at="$(jq -r '[.[] | select(.event == "labeled" and .label.name == "safety-reviewed") | .created_at] | last // empty' <<<"$events")"
+              [ -z "$at" ] || labelled_at="$at"
+              [ "$(jq length <<<"$events")" -eq 100 ] || break
+              page=$((page + 1))
+            done
+          fi
+          # Given after this push: the person saw what this run checks.
+          label_is_newer=false
+          if [ -n "$labelled_at" ] && [[ "$labelled_at" > "$PUSHED_AT" ]]; then
+            label_is_newer=true
+          fi
+
           needs_person=false
           reason=""
           if [ "$LOOSER" = "true" ]; then
@@ -153,7 +177,8 @@ jobs:
           fi
 
           verdict=0
-          if [ "$needs_person" = "true" ] && [ "$LABELLED" = "true" ] && [ "$ACTION" = "synchronize" ] \
+          if [ "$needs_person" = "true" ] && [ "$labelled" = "true" ] && [ "$ACTION" = "synchronize" ] \
+              && [ "$label_is_newer" != "true" ] \
               && { [ -n "$guarded" ] || { [ -n "$previous" ] && [ "$previous" != "$DIGEST" ]; }; }; then
             # A label given for one set of changes doesn't cover the next.
             if [ "$SAME_REPO" = "true" ]; then
@@ -161,7 +186,7 @@ jobs:
             fi
             echo "::error::A new push changed what needs a person's check, so the safety-reviewed label was removed. ${reason}, then add it back."
             verdict=1
-          elif [ "$needs_person" = "true" ] && [ "$LABELLED" != "true" ]; then
+          elif [ "$needs_person" = "true" ] && [ "$labelled" != "true" ]; then
             echo "::error::${reason}, then add the safety-reviewed label."
             verdict=1
           elif [ "$needs_person" = "true" ]; then
