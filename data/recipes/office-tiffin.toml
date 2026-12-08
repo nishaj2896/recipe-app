@@ -104,9 +104,9 @@ moods = ["savoury", "tangy", "hearty"]
 also_known_as = ["sambar rice bowl", "sambar sadam"]
 pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a24108-f32c-7eb3-82f4-f8f666c9a493"]  # Coconut Chutney, Kachumber Salad, Masala Papad
 ingredients = [
-  { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "toor-dal", amount = 75, unit = "g" },
-  { id = "water", amount = 800, unit = "ml" },
+  { id = "rice", amount = 0.75, unit = "cup" },
+  { id = "toor-dal", amount = 110, unit = "g" },
+  { id = "water", amount = 1200, unit = "ml" },
   { id = "onion", amount = 1, unit = "small" },
   { id = "carrot", amount = 1, unit = "medium" },
   { id = "brinjal", amount = 150, unit = "g" },
@@ -328,7 +328,7 @@ id = "01a2450d-23d7-7bfd-9c3b-3ce1d829c4f8"
 name = "Bombay Masala Veg Wrap"
 serves = 2
 prep_minutes = 15
-cook_minutes = 30
+cook_minutes = 25
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "savoury", "comforting"]
@@ -349,7 +349,7 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Boil the potato over medium-high heat for 15 to 20 minutes, until a knife slides through easily, then peel and mash it. Crumble the paneer, chop the onion and grate the cheddar.",
+  "Peel the potato, cut it into 3 cm pieces and boil it over medium-high heat for 10 to 12 minutes, until a knife slides through easily, then drain and mash it. Crumble the paneer, chop the onion and grate the cheddar.",
   "Heat the oil in a pan, add the onion and cook for 3 minutes, then add the peas and cook for 2 minutes.",
   "Add the turmeric, red chilli powder and pav bhaji masala and cook for 1 minute, then stir in the mashed potato and paneer and cook for 3 minutes, until thick.",
   "Fold in the coriander leaves.",
@@ -838,7 +838,7 @@ ingredients = [
   { id = "carrot", amount = 1, unit = "medium" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "lime", amount = 1, unit = "medium" },
-  { id = "peanut-butter", amount = 4, unit = "tbsp" },
+  { id = "peanut-butter", amount = 3.5, unit = "tbsp" },
   { id = "soy-sauce", amount = 1.5, unit = "tbsp" },
   { id = "sugar", amount = 2, unit = "tsp" },
   { id = "sesame-oil", amount = 1, unit = "tbsp" },
@@ -1163,7 +1163,7 @@ steps = [
   "Add the tomato, smoked paprika and chickpeas and cook over medium heat for 3 minutes, until the tomato breaks down, then stir in the rice until coated in the red fat.",
   "Pour in the water with a little of the salt, bring to the boil, then cover and cook over low heat for 15 to 18 minutes, until the water is absorbed and the rice is tender, then fluff it and fold in the parsley.",
   "Taste and add more salt if needed.",
-  "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
+  "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
 
 [[recipe]]
@@ -1382,7 +1382,7 @@ id = "01a24539-8dd6-7f96-b0e2-a2444b803150"
 name = "Soya Chaap Kathi Roll"
 serves = 2
 prep_minutes = 15
-cook_minutes = 35
+cook_minutes = 25
 cuisine = "north-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "savoury", "smoky"]
@@ -1404,7 +1404,7 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Take the soya chaap off its sticks and cut it into 2 cm pieces. Boil the potato in plenty of water for 15 to 20 minutes, until a knife slides through, then peel and dice it.",
+  "Take the soya chaap off its sticks and cut it into 2 cm pieces. Peel the potato, cut it into 2 cm dice and boil it in plenty of water for 8 to 10 minutes, until a knife slides through, then drain it.",
   "Slice the onion and bell pepper.",
   "Heat the oil in a pan over a medium heat and shallow-fry the soya chaap for 4 to 5 minutes, turning, until golden on all sides, then lift it out.",
   "Add the ginger-garlic paste to the pan and cook for 1 minute, until fragrant, then add the onion and bell pepper and cook for 3 minutes, until softened.",
@@ -2052,7 +2052,7 @@ ingredients = [
   { id = "water", amount = 400, unit = "ml" },
   { id = "chickpeas", amount = 120, unit = "g" },
   { id = "raw-jackfruit", amount = 300, unit = "g" },
-  { id = "potato", amount = 1, unit = "medium" },
+  { id = "potato", amount = 1, unit = "small" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "mustard-oil", amount = 1, unit = "tbsp" },
@@ -2961,7 +2961,7 @@ steps = [
   "Heat the rest of the oil, beat the eggs with a little of the salt, pour them in and scramble for 3 minutes, until fully set, then fold them through the rice.",
   "Swirl the paprika through the curd and pack it in a separate pot, then scatter the rice with the parsley.",
   "Taste and add more salt if needed.",
-  "Cool everything, then pack it in the tiffin box with the dressing in a separate pot. Eat at room temperature, or warm it in the microwave for 1 to 2 minutes, then add the dressing.",
+  "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box with the dressing in a separate pot. Eat at room temperature, or warm it in the microwave for 1 to 2 minutes, then add the dressing.",
 ]
 
 [[recipe]]
@@ -3081,7 +3081,7 @@ also_known_as = ["southwestern quinoa salad", "quinoa black bean salad"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
 ingredients = [
   { id = "quinoa", amount = 0.5, unit = "cup" },
-  { id = "black-beans", amount = 200, unit = "g" },
+  { id = "black-beans", amount = 400, unit = "g" },
   { id = "bell-pepper", amount = 1, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "spring-onions", amount = 3, unit = "piece" },
@@ -3090,7 +3090,7 @@ ingredients = [
   { id = "olive-oil", amount = 1, unit = "tbsp" },
   { id = "cumin-powder", amount = 1, unit = "tsp" },
   { id = "paprika", amount = 1, unit = "tsp" },
-  { id = "sweetcorn", amount = 0.75, unit = "cup" },
+  { id = "sweetcorn", amount = 1, unit = "cup" },
   { id = "salt", to_taste = true },
 ]
 steps = [
@@ -3359,7 +3359,7 @@ steps = [
   "Pour off all but a little of the oil, then cook the onion for 3 minutes, then add the ginger-garlic paste, tomato, red chilli powder and garam masala and cook for 3 minutes, and stir in the chickpeas.",
   "Fold the chickpea masala through the rice with the coriander leaves.",
   "Taste and add more salt if needed.",
-  "Let it cool completely, then pack the rice in the tiffin box and the tuk, sprinkled with the chaat masala, in a separate dry pot. Scatter the tuk over just before eating.",
+  "This dish is best made the night before and chilled; it keeps 2 days. Pack the rice in the tiffin box and the tuk, sprinkled with the chaat masala, in a separate dry pot. Eat at room temperature, or warm the rice in the microwave for 1 to 2 minutes, and scatter the tuk over just before eating.",
 ]
 
 [[recipe]]
@@ -3802,7 +3802,7 @@ steps = [
   "Add the pounded garlic, ginger and green chillies, the turmeric, cumin powder and coriander powder, then the chicken, and cook for 5 minutes, then add the tomato, potato and the rest of the water and simmer, covered, for 10 to 12 minutes, until the chicken is cooked through with no pink inside, the potato is tender and the gravy has thickened.",
   "Pick out the bay leaves, then fold the chicken thongba through the rice with the coriander leaves.",
   "Taste and add more salt if needed.",
-  "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
+  "This dish is best made the night before and chilled; it keeps 2 days. Pack it in the tiffin box and eat at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
 
 [[recipe]]
@@ -4968,17 +4968,17 @@ moods = ["savoury", "creamy", "hearty"]
 also_known_as = ["chicken caesar wrap", "deli caesar chicken roll"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Kachumber Salad, Cucumber Raita
 ingredients = [
-  { id = "chicken", amount = 200, unit = "g", nutrients = "chicken-thigh-boneless" },
+  { id = "chicken", amount = 340, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "salt", to_taste = true },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
   { id = "oil", amount = 2, unit = "tsp" },
   { id = "parmesan", amount = 25, unit = "g" },
-  { id = "lettuce", amount = 120, unit = "g" },
-  { id = "curd", amount = 0.25, unit = "cup" },
+  { id = "lettuce", amount = 240, unit = "g" },
+  { id = "curd", amount = 0.5, unit = "cup" },
   { id = "dijon-mustard", amount = 1, unit = "tsp" },
   { id = "garlic", amount = 2, unit = "clove" },
   { id = "lemon", amount = 1, unit = "piece" },
-  { id = "flour-tortillas", amount = 2, unit = "piece" },
+  { id = "flour-tortillas", amount = 4, unit = "piece" },
 ]
 steps = [
   "Cut the boneless chicken thigh into strips and season with a little of the salt and black pepper.",
