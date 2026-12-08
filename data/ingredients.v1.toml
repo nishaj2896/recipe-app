@@ -1250,6 +1250,15 @@ category = "fish-and-seafood"
 allergens = ["fish"]
 
 [[ingredient]]
+id = "clam-meat"
+name = "Clam meat"
+class = "A"
+diet = "non_veg"
+category = "fish-and-seafood"
+search_terms = ["shelled clams", "kakka irachi"]
+allergens = ["molluscs"]
+
+[[ingredient]]
 id = "clams"
 name = "Clams"
 class = "A"
@@ -5768,6 +5777,14 @@ class = "B"
 diet = "vegan"
 category = "sweeteners"
 search_terms = ["agave nectar"]
+
+[[ingredient]]
+id = "apricot-jam"
+name = "Apricot jam"
+class = "B"
+diet = "vegan"
+category = "sweeteners"
+search_terms = ["apricot preserve", "apricot jelly"]
 
 [[ingredient]]
 id = "brown-sugar"

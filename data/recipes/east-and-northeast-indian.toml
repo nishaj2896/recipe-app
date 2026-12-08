@@ -1072,7 +1072,7 @@ moods = ["sweet", "smoky"]
 also_known_as = ["chenna poda"]
 ingredients = [
   { id = "chhena", amount = 500, unit = "g" },
-  { id = "sugar", amount = 0.5, unit = "cup" },
+  { id = "sugar", amount = 0.75, unit = "cup" },
   { id = "semolina", amount = 2, unit = "tbsp" },
   { id = "green-cardamom", amount = 4, unit = "piece" },
   { id = "cashews", amount = 10, unit = "piece" },
@@ -1281,7 +1281,7 @@ also_known_as = ["ahuna mutton", "handi meat"]
 pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Phulka, Laccha Onion
 ingredients = [
   { id = "mutton", amount = 750, unit = "g" },
-  { id = "onion", amount = 3, unit = "medium" },
+  { id = "onion", amount = 6, unit = "medium" },
   { id = "garlic", amount = 2, unit = "piece" },
   { id = "ginger", amount = 1, unit = "piece" },
   { id = "curd", amount = 0.25, unit = "cup" },
@@ -1295,7 +1295,7 @@ ingredients = [
   { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
   { id = "coriander-powder", amount = 1, unit = "tsp" },
   { id = "garam-masala", amount = 1, unit = "tsp" },
-  { id = "mustard-oil", amount = 0.33, unit = "cup" },
+  { id = "mustard-oil", amount = 0.5, unit = "cup" },
   { id = "ghee", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "all-purpose-flour", amount = 0.5, unit = "cup" },
@@ -1471,7 +1471,7 @@ id = "01a18b6e-64b1-7a0b-9f3c-66585ce83261"
 name = "Duck Curry (Assamese)"
 serves = 4
 prep_minutes = 20
-cook_minutes = 90
+cook_minutes = 95
 image = { version = "2c20cd973ba3", sizes = [400, 800], alt = "Assamese duck curry with ash gourd in a dark gravy" }
 cuisine = "east-indian"
 courses = ["mains"]
@@ -1481,7 +1481,7 @@ also_known_as = ["haah mangxo"]
 pairs_with = ["01a18b6e-64ac-7fa1-a48f-95312700f1b0", "01a18b6e-64af-7f81-b561-631c3610580d"]  # Aloo Pitika, Khar
 ingredients = [
   { id = "duck", amount = 1, unit = "kg" },
-  { id = "ash-gourd", amount = 300, unit = "g" },
+  { id = "ash-gourd", amount = 500, unit = "g" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "ginger-garlic-paste", amount = 2, unit = "tbsp" },
   { id = "tomato", amount = 1, unit = "medium" },
@@ -1494,7 +1494,7 @@ ingredients = [
   { id = "bay-leaves", amount = 2, unit = "leaf" },
   { id = "mustard-oil", amount = 3, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 3, unit = "cup" },
+  { id = "water", amount = 2, unit = "cup" },
 ]
 steps = [
   "Cut the duck into pieces, trimming off loose fat. Rub with the turmeric and salt.",
@@ -1503,7 +1503,7 @@ steps = [
   "Add the ginger garlic paste and cook for 2 minutes. Add the chopped tomato, red chilli powder, cumin powder and coriander powder and cook for 5 minutes, until the mustard oil separates.",
   "Add the duck and cook on medium-high heat for 10 minutes, stirring, until browned.",
   "Add the water, cover and simmer on low heat for 50 to 60 minutes, until the duck is nearly tender.",
-  "Add the ash gourd and cook for 15 minutes, until soft and translucent.",
+  "Add the ash gourd, cover and cook on low heat for 15 to 20 minutes, stirring now and then, until the ash gourd is soft, translucent and starting to melt into a thick, oily gravy.",
   "Stir in the garam masala and crushed black pepper. Taste for salt and serve.",
 ]
 

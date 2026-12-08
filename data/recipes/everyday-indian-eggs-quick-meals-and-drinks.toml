@@ -119,8 +119,8 @@ moods = ["savoury", "hearty"]
 also_known_as = ["egg paratha"]
 ingredients = [
   { id = "whole-wheat-flour", amount = 2, unit = "cup" },
-  { id = "egg", amount = 4, unit = "large" },
-  { id = "onion", amount = 1, unit = "small" },
+  { id = "egg", amount = 8, unit = "large" },
+  { id = "onion", amount = 1, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "red-chilli-powder", amount = 0.25, unit = "tsp" },
@@ -758,13 +758,13 @@ ingredients = [
   { id = "cumin-powder", amount = 1, unit = "tsp" },
   { id = "black-salt", amount = 0.5, unit = "tsp" },
   { id = "mint", amount = 2, unit = "tbsp" },
-  { id = "water", amount = 4, unit = "cup" },
+  { id = "water", amount = 6, unit = "cup" },
 ]
 steps = [
   "Wash the raw mangoes and put them in a pan with half the water.",
   "Boil over medium heat for 12 to 15 minutes, until the skins turn pale and the flesh is completely soft when pressed.",
   "Lift the raw mangoes out and let them cool, then peel them and scrape all the raw mango pulp off the stones.",
-  "Blend the raw mango pulp with the sugar, cumin powder, black salt, mint and the rest of the water until smooth.",
+  "Blend the raw mango pulp with the sugar, cumin powder, black salt, mint and a little of the rest of the water until smooth, then stir in the rest of the water.",
   "Taste and balance the sweet and sour. Strain and serve chilled.",
 ]
 
@@ -802,7 +802,7 @@ moods = ["sweet", "creamy"]
 weather = ["warming", "cosy-night-in"]
 also_known_as = ["badam doodh"]
 ingredients = [
-  { id = "almonds", amount = 20, unit = "piece" },
+  { id = "almonds", amount = 32, unit = "piece" },
   { id = "milk", amount = 3, unit = "cup" },
   { id = "sugar", amount = 3, unit = "tbsp" },
   { id = "saffron", amount = 1, unit = "pinch" },
