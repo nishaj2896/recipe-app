@@ -1,0 +1,43 @@
+# ADR-0026: Food-safety guardrails on every change
+
+- Status: Proposed (rules 1 to 3 built here)
+- Date: 2026-12-08
+- Deciders: product owner
+- Related: ADR-0002 rule 6 (diet order), ADR-0012 (food rules, allergens, Jain), ADR-0020 (nutrition badges), ADR-0024 (deploys)
+
+## Context
+
+People choose recipes by their food rules: vegetarian, Jain, halal, no onion or garlic, and the allergens they avoid. A recipe's answers are worked out from its ingredients (ADR-0012 rule 2), so a recipe can't disagree with its own ingredient list. The catalog flags behind those answers are still typed by hand: each ingredient's diet, allergens and Jain flag in `data/ingredients.v1.toml`, and the halal and onion-and-garlic lists in `recipe_app/domain/food_rules.py`.
+
+A single missing flag shows every recipe that uses that ingredient to people who can't eat it. Several were found only after they merged: a meat-filled pasta missing from the halal rule, sago marked Jain, fondant, and cottage cheese made with rennet. Recipe-data pull requests carry 30 to 120 recipes each, several a day, and each merge goes live on the next deploy. Nothing showed a reviewer which answers a change moved.
+
+Rejected:
+
+- **Review by reading the TOML diff.** A flag changed on one ingredient moves dozens of recipes that the diff never shows, and a code change to a food-rule list moves recipes without touching a data file.
+- **Block every change to an answer.** Most changes make the app stricter (a recipe gains an allergen) or are new recipes. Blocking all of them trains people to approve without reading.
+
+## Decision
+
+**1. Every pull request gets a food-safety diff.** The `Food safety` workflow takes a snapshot of every answer, once with the base branch's code and data and once with the pull request's (`scripts/safety_diff.py snapshot`). It compares them and posts one table on the pull request and in the run summary. The answers covered are diet, allergens, Jain, halal, onion and garlic, gluten-free, nutrition badges, iron-rich and photo. The base side runs the base branch's own code, so a change to a list in `food_rules.py` is compared too. Each change is sorted into one of two directions:
+
+- **Looser**: shown to more people with a food rule. Examples: a recipe became vegetarian, Jain, halal or gluten-free, lost an allergen, or lost onion or garlic; an ingredient did the same; or a published recipe or ingredient is gone.
+- **Stricter**: shown to fewer people.
+
+Badge, iron-rich, photo and name changes are listed for review. New recipes and ingredients are listed with their answers, folded under a summary line.
+
+**2. A looser change needs a person's confirmation.** While any looser change is unconfirmed, the workflow's `food-safety review` job fails. A person checks each line and adds the `safety-reviewed` label. The table carries a digest of the looser lines. If a later push changes those lines, the workflow removes the label and fails again, so one confirmation never covers changes it didn't see. Stricter changes, new recipes and badge changes never block.
+
+The check also needs the label when a pull request changes the files that decide it: `scripts/safety_diff.py`, `.github/workflows/food-safety.yml` or the keyword exceptions in `tests/infra/test_catalog_keywords.py`. The failing check names the changed files. The comparison runs the base branch's copy of `safety_diff.py`, so a pull request can't change the rules it is judged by. Only its data and app code are snapshotted. One limit remains: GitHub runs the pull request's own copy of the workflow file. An edit to `food-safety.yml` is therefore flagged only while the edited file still flags it. Review of that file is the backstop.
+
+Only the product owner adds the label. Automation in this repository may share that account, so the rule is a working agreement, not something GitHub can enforce. The deploy approval is the second, independent look: the deploy run shows the same diff against what is live (planned with the deploy guardrails).
+
+**3. Catalog words that mean an allergen or meat must carry the flag.** `tests/infra/test_catalog_keywords.py` reads each ingredient's name and search terms. A whole word such as paneer, ghee, maida, groundnut, cashew, prawn or mustard means its allergen must be flagged. A meat or fish word means the diet must be non-veg. An animal allergen rules out a plant diet: dairy can't be vegan, and fish can only be non-veg. A word that misleads ("coconut milk", "peanut butter", "rice noodles", "fish masala") is listed as an exception by id, with the reason. That makes each exception a reviewed decision. The rules run in the existing test suite, so they block a merge today.
+
+**4. Out of scope here.** Recipe content checks (amounts per serving, steps that use every ingredient) and the deploy and alerting guardrails are separate decisions with their own pull requests.
+
+## Consequences
+
+- A data pull request that only adds recipes or tightens answers needs nothing extra. One that loosens any answer waits for the label.
+- The table is built from the same loader the app runs, so it can't disagree with what users see.
+- The `food-safety review` check is not yet required by the branch ruleset. Until the ruleset lists it, a failure is visible but does not block the merge button. Requiring all checks is planned separately.
+- The keyword lists will need new words as the catalog grows. A missed word fails open, so the lists are a floor, not a proof.
