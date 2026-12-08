@@ -126,7 +126,7 @@ jobs:
             if [ "$needs_person" != "true" ]; then echo pass; return; fi
             if [ "$labelled" != "true" ]; then echo fail; return; fi
             if [ "$label_is_newer" != "true" ] \
-                && { [ -n "$guarded" ] || { [ -n "$previous" ] && [ "$previous" != "$digest" ]; }; }; then
+                && { [ -n "$guarded" ] || [ -z "$previous" ] || [ "$previous" != "$digest" ]; }; then
               echo remove
               return
             fi

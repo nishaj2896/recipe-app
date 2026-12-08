@@ -59,8 +59,9 @@ def run(function: str, *facts: str) -> str:
         ("true", "true", "false", GUARDED, A, A, "remove"),
         # Guarded files, label given after the push.
         ("true", "true", "true", GUARDED, A, B, "pass"),
-        # First report, label from before it: nothing to compare against.
-        ("true", "true", "false", "", "", A, "pass"),
+        # No earlier report to compare against (a fork PR never has one):
+        # a label older than the push can't be shown to cover it.
+        ("true", "true", "false", "", "", A, "remove"),
     ],
 )
 def test_the_verdict(
