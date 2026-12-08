@@ -258,7 +258,7 @@ moods = ["savoury", "fresh-herby"]
 pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c00-74aa-990d-9f9791e9d729", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Cucumber Raita, Aloo Matar, Masala Chai
 ingredients = [
   { id = "whole-wheat-flour", amount = 2, unit = "cup" },
-  { id = "fenugreek-leaves", amount = 100, unit = "g" },
+  { id = "fenugreek-leaves", amount = 1, unit = "cup" },
   { id = "curd", amount = 0.25, unit = "cup" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "ginger", amount = 10, unit = "g" },
@@ -789,7 +789,7 @@ ingredients = [
   { id = "cauliflower", amount = 0.5, unit = "small-head" },
   { id = "potato", amount = 1, unit = "medium" },
   { id = "peas", amount = 0.5, unit = "cup" },
-  { id = "curd", amount = 0.5, unit = "cup" },
+  { id = "curd", amount = 1, unit = "cup" },
   { id = "onion", amount = 2, unit = "large" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "biryani-masala", amount = 1, unit = "tbsp" },
@@ -960,15 +960,15 @@ moods = ["comforting", "light"]
 weather = ["under-the-weather", "rainy-day-cosy"]
 pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a15175-3c01-7f7f-bbc8-f5c5fce48a60"]  # Cucumber Raita, Jeera Aloo
 ingredients = [
-  { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "moong-dal", amount = 0.5, unit = "cup" },
+  { id = "rice", amount = 1, unit = "cup" },
+  { id = "moong-dal", amount = 1, unit = "cup" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
-  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "cumin-seeds", amount = 1.5, unit = "tsp" },
   { id = "asafoetida", amount = 1, unit = "pinch" },
-  { id = "ginger", amount = 10, unit = "g" },
-  { id = "ghee", amount = 2, unit = "tbsp" },
+  { id = "ginger", amount = 20, unit = "g" },
+  { id = "ghee", amount = 3, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 4, unit = "cup" },
+  { id = "water", amount = 7.5, unit = "cup" },
 ]
 steps = [
   "Rinse the rice and moong dal together in several changes of water. Soak them for 15 minutes and drain.",
