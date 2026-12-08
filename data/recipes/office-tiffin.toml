@@ -279,8 +279,8 @@ steps = [
 id = "01a2450d-23d7-750d-b7d1-0a0a3b5ce824"
 name = "Goan Veg Xacuti Bowl"
 serves = 2
-prep_minutes = 15
-cook_minutes = 25
+prep_minutes = 10
+cook_minutes = 30
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "smoky", "hearty"]
@@ -294,19 +294,26 @@ ingredients = [
   { id = "onion", amount = 1, unit = "medium" },
   { id = "coconut", amount = 3, unit = "tbsp" },
   { id = "poppy-seeds", amount = 1, unit = "tsp" },
+  { id = "dried-red-chillies", amount = 2, unit = "piece" },
+  { id = "coriander-seeds", amount = 2, unit = "tsp" },
+  { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "star-anise", amount = 1, unit = "piece" },
+  { id = "cloves", amount = 2, unit = "piece" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
   { id = "oil", amount = 2, unit = "tsp" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "peas", amount = 0.5, unit = "cup" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
-  { id = "garam-masala", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Rinse the rice and cook it in the water for 12 minutes, until tender, then spread it out to cool.",
   "Drain and rinse the chickpeas. Dice the potato and slice the onion.",
-  "Dry-roast the coconut and poppy seeds for 2 minutes, until golden, then grind with a little water to a smooth paste.",
+  "Dry-roast the dried red chillies, coriander seeds, black pepper, star anise, cloves and cinnamon stick in a heavy pan over medium-low heat for 1 to 2 minutes, stirring, until fragrant and a shade darker.",
+  "Add the coconut and poppy seeds and keep roasting for 5 to 6 minutes, stirring all the time, until the coconut is deep golden brown and smells nutty.",
+  "Grind the roasted coconut and spices with a little water to a smooth paste.",
   "Heat the oil in a pan, add the onion and cook for 5 minutes, then add the ginger-garlic paste and cook for 1 minute.",
-  "Add the potato, peas, red chilli powder and garam masala and cook for 6 minutes, then stir in the coconut paste and chickpeas and simmer for 4 minutes, until thick.",
+  "Add the potato, peas and red chilli powder and cook for 6 minutes, then stir in the coconut paste and chickpeas and simmer for 4 minutes, until thick.",
   "Fold the rice through the xacuti.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -2175,8 +2182,8 @@ moods = ["savoury", "comforting", "light"]
 also_known_as = ["tamagoyaki bento", "japanese egg roll bento"]
 pairs_with = ["01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-058a-7d1f-979e-239d8d907c5e"]  # Cucumber Sunomono, Miso Soup
 ingredients = [
-  { id = "rice", amount = 0.75, unit = "cup" },
-  { id = "water", amount = 450, unit = "ml" },
+  { id = "sushi-rice", amount = 0.75, unit = "cup" },
+  { id = "water", amount = 200, unit = "ml" },
   { id = "broccoli", amount = 150, unit = "g" },
   { id = "carrot", amount = 1, unit = "medium" },
   { id = "edamame", amount = 0.5, unit = "cup" },
@@ -2188,11 +2195,12 @@ ingredients = [
   { id = "sesame-seeds", amount = 1, unit = "tbsp" },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
+  "Rinse the sushi rice until the water runs clear. Bring it to the boil in the water in a covered pan over medium heat, then turn the heat to low and cook for 12 to 14 minutes, until the water is absorbed.",
+  "Take the pan off the heat and leave it covered for 10 minutes, until the sushi rice is tender and slightly sticky, then spread it out to cool.",
   "Cut the broccoli into small florets, dice the carrot and pod the edamame after steaming them for 4 minutes.",
   "Beat the eggs with the mirin, half the soy sauce and a little of the salt. Heat half the sesame oil in a pan and cook the egg in thin layers, rolling it into a tamagoyaki, then slice it.",
   "Heat the rest of the sesame oil, add the carrot and broccoli and cook for 4 minutes, then stir in the edamame and the rest of the soy sauce.",
-  "Taste the vegetables and add more salt if needed, then pack the rice, tamago and vegetables together with the sesame seeds on top.",
+  "Taste the vegetables and add more salt if needed, then pack the sushi rice, tamago and vegetables together with the sesame seeds on top.",
   "Cool everything, then pack it in the tiffin box. Eat at room temperature, or warm in the microwave for 1 to 2 minutes.",
 ]
 
@@ -2242,8 +2250,8 @@ moods = ["spicy", "smoky", "savoury"]
 also_known_as = ["jeyuk bokkeum rice", "korean spicy pork rice"]
 pairs_with = ["01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c12-05ba-797e-a429-511c8aa7595c"]  # Smashed Cucumber Salad, Kongnamul Muchim
 ingredients = [
-  { id = "rice", amount = 0.667, unit = "cup" },
-  { id = "water", amount = 450, unit = "ml" },
+  { id = "sushi-rice", amount = 0.667, unit = "cup" },
+  { id = "water", amount = 180, unit = "ml" },
   { id = "pork", amount = 250, unit = "g" },
   { id = "gochujang", amount = 2, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
@@ -2256,11 +2264,12 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
+  "Rinse the sushi rice until the water runs clear. Bring it to the boil in the water in a covered pan over medium heat, then turn the heat to low and cook for 12 to 14 minutes, until the water is absorbed.",
+  "Take the pan off the heat and leave it covered for 10 minutes, until the sushi rice is tender and slightly sticky, then spread it out to cool.",
   "Thinly slice the pork and toss with the gochujang, soy sauce, honey and ginger-garlic paste. Slice the onion and spring onions.",
   "Heat the sesame oil in a wok, add the onion and cook for 3 minutes.",
   "Add the pork with its marinade and cook for 7 minutes, until cooked through with no pink left and glazed.",
-  "Scatter with the spring onions and sesame seeds, then spoon the bulgogi over the rice.",
+  "Scatter with the spring onions and sesame seeds, then spoon the bulgogi over the sushi rice.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
@@ -4822,20 +4831,21 @@ moods = ["savoury", "creamy", "comforting"]
 also_known_as = ["khachapuri egg boat", "georgian cheese egg bread"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
 ingredients = [
-  { id = "mozzarella", amount = 70, unit = "g" },
-  { id = "feta", amount = 40, unit = "g" },
+  { id = "mozzarella", amount = 120, unit = "g" },
+  { id = "feta", amount = 60, unit = "g" },
   { id = "parsley", amount = 1, unit = "tbsp" },
   { id = "flour-tortillas", amount = 2, unit = "piece" },
-  { id = "egg", amount = 4, unit = "piece" },
+  { id = "egg", amount = 2, unit = "piece" },
   { id = "butter", amount = 1, unit = "tsp" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Grate the mozzarella, crumble the feta and chop the parsley.",
-  "Pinch and fold the edges of each of the flour tortillas into a boat shape, pressing the folds so they hold.",
-  "Fill each boat with the mozzarella and feta, then cover the pan and cook on a low heat for 6 minutes, until the cheese melts.",
-  "Make two wells in the cheese of each boat, crack an egg into each well and cook for 5 minutes, until the whites are fully set with no runny part.",
+  "Heat the oven to 200°C and line a baking tray.",
+  "Lay the flour tortillas on the tray and fold the edges in to make a rim, pinching both ends into a point so each one forms a boat.",
+  "Fill each boat with the mozzarella and feta and bake for 6 to 8 minutes, until the cheese melts and the tortilla edges are crisp.",
+  "Make a well in the cheese of each boat, crack an egg into each well and bake for 6 to 8 minutes more, until the white is fully set with no runny part.",
   "Dot each boat with the butter, scatter the parsley and black pepper, then cut each into pieces once cool.",
   "Taste and add more salt if needed.",
   "Cool the bread completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 20 to 30 seconds.",

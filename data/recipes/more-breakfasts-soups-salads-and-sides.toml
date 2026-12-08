@@ -537,7 +537,7 @@ id = "01a23c26-cf75-76ab-b8ca-97949b00ab23"
 name = "Bouillabaisse"
 serves = 6
 prep_minutes = 40
-cook_minutes = 50
+cook_minutes = 55
 cuisine = "french"
 courses = ["soups", "mains"]
 moods = ["savoury", "fresh-herby", "hearty"]
@@ -555,10 +555,10 @@ ingredients = [
   { id = "saffron", amount = 0.5, unit = "tsp" },
   { id = "thyme", amount = 3, unit = "sprig" },
   { id = "bay-leaves", amount = 2, unit = "leaf" },
-  { id = "water", amount = 1.5, unit = "l" },
+  { id = "fish-stock", amount = 1.5, unit = "l" },
   { id = "salt", amount = 2, unit = "tsp" },
   { id = "potato", amount = 500, unit = "g" },
-  { id = "basa", amount = 600, unit = "g" },
+  { id = "sea-bass", amount = 600, unit = "g" },
   { id = "prawns", amount = 300, unit = "g" },
   { id = "mussels", amount = 500, unit = "g" },
   { id = "mayonnaise", amount = 120, unit = "g" },
@@ -572,11 +572,11 @@ steps = [
   "Heat the olive oil in a large, wide pot over medium heat. Cook the onion and leek for 8 minutes, until soft.",
   "Add the sliced garlic, fennel seeds and orange peel and cook for 1 minute.",
   "Add the tomatoes, tomato paste, half the saffron, the thyme and bay leaves and cook for 5 minutes.",
-  "Pour in the water, add the salt and simmer for 20 minutes, until the broth is full-flavoured.",
+  "Pour in the fish stock, add the salt and simmer for 20 to 25 minutes, until the broth tastes strongly of the sea.",
   "Peel the potatoes, cut them into 1 cm slices and simmer them in the broth for 12 minutes, until almost tender.",
   "For the rouille, soak the rest of the saffron in a spoonful of the hot broth. Stir it into the mayonnaise with the crushed garlic and the red chilli powder.",
-  "Cut the basa into 5 cm chunks. Peel the prawns and scrub the mussels, throwing away any that stay open when tapped.",
-  "Add the fish to the pot and simmer gently for 3 minutes.",
+  "Skin the sea bass fillets and cut them into 5 cm chunks. Peel the prawns and scrub the mussels, throwing away any that stay open when tapped.",
+  "Add the sea bass to the pot and simmer gently for 2 to 3 minutes, without stirring, until the flesh turns white but stays in chunks.",
   "Add the prawns and mussels, cover and cook for 3 to 4 minutes, until the mussels open and the prawns are pink. Throw away any mussels that stay closed.",
   "Remove the orange peel, thyme stems and bay leaves and taste the broth. Serve in wide bowls with the parsley, toasted slices of baguette and the rouille.",
 ]
