@@ -382,7 +382,6 @@ HALAL_READY_MADE: frozenset[str] = frozenset(
         "tamari",
         "ya-cai",
         # Plant, fish, egg or dairy, with no pork, gelatin or alcohol.
-        "aji-amarillo-paste",
         "barbecue-sauce",
         "beef-stock",  # the meat question, as for any meat
         "black-bean-sauce",
