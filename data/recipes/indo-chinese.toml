@@ -26,7 +26,9 @@ ingredients = [
   { id = "soy-sauce", amount = 2, unit = "tbsp" },
   { id = "garlic", amount = 4, unit = "clove" },
   { id = "ginger", amount = 10, unit = "g" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "white-vinegar", amount = 1, unit = "tsp" },
+  { id = "black-pepper", amount = 0.5, unit = "tsp" },
   { id = "oil", amount = 3, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "water", amount = 2, unit = "l" },
@@ -34,11 +36,11 @@ ingredients = [
 steps = [
   "Bring the water to a boil. Cook the hakka noodles until just tender, about 1 minute less than the packet says.",
   "Drain, rinse under cold water and toss with a spoonful of the oil so they don't stick.",
-  "Shred the cabbage. Cut the carrot and bell pepper into thin strips. Slice the spring onions, keeping the white and green parts apart. Finely chop the garlic and ginger.",
+  "Shred the cabbage. Cut the carrot and bell pepper into thin strips. Slice the spring onions, keeping the white and green parts apart. Finely chop the garlic, ginger and green chillies.",
   "Heat the rest of the oil in a wok over the highest heat until it shimmers.",
-  "Add the garlic and ginger and stir-fry for 30 seconds, until fragrant.",
+  "Add the garlic, ginger and green chillies and stir-fry for 30 seconds, until fragrant.",
   "Add the white parts of the spring onions, the cabbage, carrot and bell pepper and stir-fry for 2 minutes, until just tender but still crunchy.",
-  "Add the hakka noodles, soy sauce, white vinegar and salt and toss over high heat for 2 minutes, until hot and evenly coloured.",
+  "Add the hakka noodles, soy sauce, white vinegar, black pepper and salt and toss over high heat for 2 minutes, until hot and evenly coloured.",
   "Scatter the green tops of the spring onions over and serve hot.",
 ]
 
@@ -92,6 +94,7 @@ ingredients = [
   { id = "bell-pepper", amount = 1, unit = "medium" },
   { id = "spring-onions", amount = 4, unit = "piece" },
   { id = "garlic", amount = 4, unit = "clove" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "soy-sauce", amount = 2, unit = "tbsp" },
   { id = "white-vinegar", amount = 1, unit = "tbsp" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
@@ -103,9 +106,9 @@ ingredients = [
 steps = [
   "Bring the water to a boil with salt and cook the hakka noodles in it as the packet says, until just tender. Drain, rinse under the cold tap and toss with a spoonful of the oil so they don't stick.",
   "Cut the chicken into thin strips and toss with the cornflour, a little of the soy sauce and salt.",
-  "Shred the cabbage, cut the carrot and bell pepper into thin strips, finely chop the garlic and slice the spring onions, keeping the greens separate.",
+  "Shred the cabbage, cut the carrot and bell pepper into thin strips, finely chop the garlic and green chillies and slice the spring onions, keeping the greens separate.",
   "Heat the rest of the oil in a wok over high heat until it shimmers. Stir-fry the chicken for 3 to 4 minutes, until cooked and lightly browned.",
-  "Add the garlic and the white parts of the spring onions and toss for 30 seconds.",
+  "Add the garlic, green chillies and the white parts of the spring onions and toss for 30 seconds, until fragrant.",
   "Add the cabbage, carrot and bell pepper and toss for 2 minutes on high heat, so they stay crunchy.",
   "Add the noodles, the rest of the soy sauce, the white vinegar and black pepper. Toss for 2 minutes with two spatulas, until everything is hot and evenly coloured.",
   "Taste for salt, scatter the green parts of the spring onions over and serve straight away.",
@@ -558,7 +561,7 @@ steps = [
   "Heat the oil for deep frying over medium-high heat. Fry the potatoes for 6 to 8 minutes, until very crisp and golden. Drain.",
   "Toast the sesame seeds in a dry pan for 1 minute, until golden.",
   "Heat a spoonful of the frying oil in a wok over medium heat. Stir-fry the chopped garlic and chilli flakes for 30 seconds.",
-  "Add the soy sauce, hot sauce, white vinegar and the rest of the cornflour mixed with a splash of the frying pan's sauce, and stir until glossy. Take it off the heat and stir in the honey.",
+  "Add the soy sauce, hot sauce and white vinegar. Mix the rest of the cornflour with a splash of the water, stir it in and cook for 1 minute, until glossy. Take it off the heat and stir in the honey.",
   "Toss in the potatoes, sprinkle the sesame seeds and spring onions over, taste for salt and serve at once.",
 ]
 
@@ -587,14 +590,14 @@ ingredients = [
   { id = "white-vinegar", amount = 1, unit = "tsp" },
   { id = "oil", amount = 1, unit = "cup" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 0.5, unit = "cup" },
+  { id = "water", amount = 0.25, unit = "cup" },
 ]
 steps = [
   "Wipe the mushrooms clean and halve the large ones. Toss them with most of the cornflour, the all-purpose flour, salt and a splash of the water.",
   "Heat the oil in a wok over medium-high heat and fry the mushrooms for 4 to 5 minutes, until crisp. Lift them out.",
   "Cube the onion and bell pepper, chop the garlic, slit the green chillies and slice the spring onions.",
   "Pour off all but a spoonful of the oil. Stir-fry the garlic and green chillies for 30 seconds, then the onion and bell pepper for 2 minutes.",
-  "Add the soy sauce, hot sauce and white vinegar. Mix the rest of the cornflour with the rest of the water, stir it in and cook until glossy.",
+  "Add the soy sauce, hot sauce and white vinegar. Mix the rest of the cornflour with the rest of the water, stir it in and cook for 1 minute, until the sauce turns thick and glossy.",
   "Toss in the mushrooms, taste for salt and serve with the spring onions scattered over.",
 ]
 
@@ -699,10 +702,10 @@ ingredients = [
 ]
 steps = [
   "Use chicken wings. Cut each wing at the joints and keep the meaty drumette and middle parts.",
-  "Hold the thin end of each piece and push the meat down to the thick end with a knife, scraping the bone clean, so it forms a ball of meat on a stick.",
+  "For the middle sections, twist out and discard the thinner bone. Hold the thin end of each piece and push the meat down to the thick end with a knife, scraping the bone clean, so it forms a ball of meat on a stick.",
   "Mix the chicken with the egg, cornflour, all-purpose flour, ginger garlic paste, Kashmiri chilli powder, soy sauce, hot sauce, white vinegar and salt. Marinate for 30 minutes.",
   "Heat the oil for deep frying over medium heat. Fry the lollipops in batches for 7 to 8 minutes, until deep red, crisp and cooked through to the bone.",
-  "Drain, taste for salt and serve hot with Schezwan dip.",
+  "Drain, taste for salt and serve hot.",
 ]
 
 [[recipe]]
@@ -878,10 +881,11 @@ ingredients = [
   { id = "coriander-leaves", amount = 1, unit = "tbsp" },
   { id = "oil", amount = 1.5, unit = "cup" },
   { id = "salt", to_taste = true },
+  { id = "water", amount = 1, unit = "l" },
 ]
 steps = [
-  "Boil the sweetcorn for 3 minutes, drain and pat it completely dry.",
-  "Toss the corn with the cornflour, rice flour and a little salt until each kernel is coated.",
+  "Boil the sweetcorn in the water with a little salt for 3 minutes. Drain well and spread it out for a few minutes, until no longer dripping but still lightly moist.",
+  "Toss the corn with half the cornflour and rice flour and a little salt, then the rest, until each kernel is coated. Sprinkle in a few drops of water if the flour will not stick, and shake off any loose flour.",
   "Heat the oil for deep frying over medium-high heat. Fry the corn in batches for 3 to 4 minutes, until crisp. Drain on paper.",
   "Finely chop the onion, bell pepper, green chilli and coriander leaves.",
   "Toss the corn with the vegetables, chaat masala, red chilli powder, lemon juice and salt.",

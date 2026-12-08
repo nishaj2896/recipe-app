@@ -456,7 +456,7 @@ ingredients = [
   { id = "shichimi-togarashi", amount = 0.25, unit = "tsp" },
 ]
 steps = [
-  "Chill the silken tofu in its pack for at least 30 minutes, so it is very cold.",
+  "Keep the silken tofu in the fridge until you need it, so it is very cold.",
   "Thinly slice the spring onions and finely grate the ginger.",
   "Stir the soy sauce, mirin and toasted sesame oil together to make the dressing.",
   "Drain the silken tofu carefully and pat it dry with kitchen paper, without pressing.",
@@ -492,14 +492,15 @@ ingredients = [
   { id = "water", amount = 3, unit = "tbsp" },
   { id = "oil", amount = 2, unit = "tbsp" },
   { id = "sichuan-peppercorns", amount = 1, unit = "tsp" },
-  { id = "peanuts", amount = 30, unit = "g" },
+  { id = "peanuts", amount = 50, unit = "g" },
 ]
 steps = [
   "Press the tofu between kitchen paper for 10 minutes, then cut it into 2 cm cubes.",
   "Toss the tofu with half the cornflour.",
   "Cut the bell pepper into squares, slice the garlic, grate the ginger, cut the spring onions into short lengths and snip the dried red chillies in half, shaking out most of the seeds.",
   "Whisk the soy sauce, black vinegar, sugar, Shaoxing wine, the rest of the cornflour and the water to make the sauce.",
-  "Heat most of the oil in a wok over medium-high heat. Fry the tofu for 6 to 8 minutes, turning, until golden and crisp on all sides, then lift out.",
+  "Heat a little of the oil in the wok over medium heat and stir the peanuts for 1 to 2 minutes, until fragrant and a shade darker, then lift them out.",
+  "Add most of the rest of the oil and turn the heat to medium-high. Fry the tofu for 6 to 8 minutes, turning, until golden and crisp on all sides, then lift out.",
   "Add the rest of the oil, the dried red chillies and sichuan peppercorns and stir-fry for 30 seconds, until the chillies darken but don't burn.",
   "Add the garlic, ginger and the white part of the spring onions and stir-fry for 30 seconds, until fragrant.",
   "Add the bell pepper and stir-fry for 2 minutes, until just tender.",
@@ -1246,7 +1247,7 @@ cook_minutes = 15
 cuisine = "japanese"
 courses = ["mains"]
 moods = ["savoury", "light", "hearty"]
-also_known_as = ["goya chanpuru", "okinawan tofu stir-fry", "goya champuru"]
+also_known_as = ["okinawan tofu stir-fry", "vegan tofu champuru"]
 pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-059c-795e-86e7-3cf49987770d"]  # Miso Soup, Cucumber Sunomono, Edamame with Sea Salt
 ingredients = [
   { id = "tofu", amount = 450, unit = "g" },
@@ -1494,6 +1495,7 @@ ingredients = [
   { id = "oil", amount = 6, unit = "tbsp" },
   { id = "soy-sauce", amount = 2, unit = "tbsp" },
   { id = "dark-soy-sauce", amount = 1, unit = "tsp" },
+  { id = "chilli-garlic-sauce", amount = 1.5, unit = "tbsp" },
   { id = "white-vinegar", amount = 1, unit = "tbsp" },
   { id = "sugar", amount = 0.5, unit = "tsp" },
 ]
@@ -1504,7 +1506,7 @@ steps = [
   "Heat most of the oil in a wok over medium-high heat. Shallow-fry the soya chunks in batches for 5 to 6 minutes, turning, until golden and crisp at the edges, then lift out and pour off all but a little of the oil.",
   "Add the garlic, ginger and green chillies to the oil left in the wok and stir-fry for 30 seconds, until fragrant.",
   "Add the onion and bell pepper and stir-fry over high heat for 2 minutes, until charred at the edges but still crisp.",
-  "Add the soy sauce, dark soy sauce, white vinegar, sugar and the soya chunks and toss for 2 minutes, until coated and dry.",
+  "Add the soy sauce, dark soy sauce, chilli garlic sauce, white vinegar, sugar and the soya chunks and toss for 2 minutes, until glossy, coated and dry.",
   "Toss in the spring onions.",
   "Taste and add the rest of the salt if needed. Serve hot.",
 ]
@@ -1695,6 +1697,7 @@ weather = ["rainy-day-cosy", "grey-gloomy"]
 also_known_as = ["san francisco fish stew", "cioppino seafood stew"]
 pairs_with = ["01a23b82-9840-7f73-b29d-60d253b4b40a", "01a18bbd-3d08-74ec-bacd-7d6722e788df"]  # Garlic Bread, Focaccia
 ingredients = [
+  { id = "clams", amount = 500, unit = "g" },
   { id = "mussels", amount = 500, unit = "g" },
   { id = "prawns", amount = 300, unit = "g" },
   { id = "cod", amount = 400, unit = "g" },
@@ -1714,7 +1717,7 @@ ingredients = [
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
 ]
 steps = [
-  "Scrub the mussels and pull off the beards, discarding any that stay open when tapped.",
+  "Scrub the clams and mussels and pull the beards off the mussels, discarding any that stay open when tapped.",
   "Peel and devein the prawns and cut the cod into large chunks.",
   "Finely chop the onion, celery, garlic and parsley.",
   "Heat the olive oil in a large pot over medium heat. Cook the onion and celery for 8 minutes, until soft.",
@@ -1722,8 +1725,8 @@ steps = [
   "Stir in the tomato paste and cook for 1 minute, until it darkens.",
   "Pour in the white wine and simmer for 2 minutes, until reduced by half.",
   "Add the canned tomatoes, water, most of the salt and the black pepper and simmer for 20 minutes, until slightly thick.",
-  "Add the cod and mussels, cover and simmer for 4 minutes, until the mussels start to open.",
-  "Add the prawns, cover and cook for 3 minutes, until the prawns are pink and all the mussels have opened. Discard any that stay shut.",
+  "Add the clams, cod and mussels, cover and simmer for 4 minutes, until the clams and mussels start to open.",
+  "Add the prawns, cover and cook for 3 minutes, until the prawns are pink and all the clams and mussels have opened. Discard any that stay shut.",
   "Taste the broth and add the rest of the salt if needed. Scatter over the parsley and serve hot.",
 ]
 
@@ -2168,7 +2171,8 @@ id = "01a240b6-780b-728b-9e02-ab31feac37a3"
 name = "Soya Dalcha"
 serves = 4
 prep_minutes = 15
-cook_minutes = 50
+cook_minutes = 60
+plan_ahead = { wait_minutes = 60, note = "soak the chana dal for 1 hour" }
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["tangy", "hearty", "comforting"]
@@ -2197,8 +2201,8 @@ ingredients = [
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
 ]
 steps = [
-  "Rinse the chana dal and soak it in plenty of water for 30 minutes, then drain.",
-  "Simmer the dal in most of the water with the turmeric for 35 minutes, until soft, then mash it lightly.",
+  "Rinse the chana dal and soak it in plenty of water for 1 hour, then drain.",
+  "Simmer the dal in most of the water with the turmeric over medium-low heat for 45 to 50 minutes, until soft enough to crush between your fingers, then mash it lightly.",
   "Pour plenty of boiling water over the soya chunks and leave for 10 minutes, until soft.",
   "Squeeze the soya chunks dry and chop them roughly.",
   "Peel and cube the bottle gourd.",
@@ -2761,8 +2765,8 @@ steps = [
   "Add the cracked eggs and simmer gently for 20 minutes, until the cracks have darkened.",
   "Leave the eggs to cool in the liquid.",
   "Cover and chill the eggs in the liquid overnight, until the marbling sets.",
-  "Peel the eggs to show the marbled pattern.",
-  "Taste one and leave the rest in the liquid a little longer if needed. Serve cold or gently warmed.",
+  "Lift out one egg and peel it to check the marbling.",
+  "If the pattern is pale, leave the rest in the liquid a little longer, then peel them and serve cold or gently warmed.",
 ]
 
 [[recipe]]
@@ -2850,7 +2854,6 @@ ingredients = [
   { id = "salt", amount = 0.5, unit = "tsp" },
   { id = "egg", amount = 6, unit = "large" },
   { id = "black-pepper", amount = 0.25, unit = "tsp" },
-  { id = "corn-tortillas", amount = 2, unit = "piece" },
 ]
 steps = [
   "Finely chop the tomato, spring onions and coriander leaves.",
@@ -2858,8 +2861,7 @@ steps = [
   "Add the tomato and most of the salt and cook for 4 minutes, until soft and saucy.",
   "Beat the eggs with the black pepper.",
   "Pour in the eggs, turn the heat to low and stir for 3 minutes, until softly set.",
-  "Warm the corn tortillas in a dry pan for 30 seconds on each side, until soft.",
-  "Scatter the eggs with the coriander leaves, then taste and add the rest of the salt if needed. Serve with the tortillas.",
+  "Scatter the eggs with the coriander leaves, then taste and add the rest of the salt if needed. Serve hot.",
 ]
 
 [[recipe]]
@@ -3104,6 +3106,8 @@ ingredients = [
   { id = "water", amount = 60, unit = "ml" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "kashmiri-chilli-powder", amount = 2, unit = "tsp" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
+  { id = "garam-masala", amount = 1, unit = "tsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "salt", amount = 1.5, unit = "tsp" },
   { id = "lemon", amount = 1, unit = "medium" },
@@ -3114,7 +3118,7 @@ ingredients = [
 steps = [
   "Clean the mackerel, cut two deep slashes on each side and pat dry.",
   "Soak the kokum in the water for 10 minutes, then mash it and strain the juice.",
-  "Mix the kokum juice with the ginger-garlic paste, kashmiri chilli powder, turmeric, most of the salt and half the lemon juice.",
+  "Mix the kokum juice with the ginger-garlic paste, kashmiri chilli powder, coriander powder, garam masala, turmeric, most of the salt and half the lemon juice into a thick paste.",
   "Rub the paste into the slashes and all over the mackerel, and leave for 20 minutes.",
   "Mix the semolina and rice flour and press the mackerel into it to coat both sides.",
   "Heat the oil in a large frying pan over medium heat. Fry the mackerel in batches for 5 minutes on each side, until crisp and the flesh near the bone is opaque.",
@@ -3487,7 +3491,7 @@ cook_minutes = 45
 plan_ahead = { wait_minutes = 1440, note = "soak the salt cod for 24 hours" }
 cuisine = "spanish-portuguese"
 courses = ["mains"]
-moods = ["savoury", "smoky", "hearty"]
+moods = ["savoury", "hearty"]
 also_known_as = ["bacalao a la vizcaina", "bacalao vizcaina"]
 pairs_with = ["01a18c1a-e23e-7160-97b9-408aa2d7c024", "01a18c1a-e240-7717-ba70-99578e6fe513", "01a18c1a-e23c-70c8-a6e4-4dcbb7ff6477"]  # Gazpacho, Patatas Bravas, Vegetable Paella
 ingredients = [
@@ -3498,7 +3502,7 @@ ingredients = [
   { id = "garlic", amount = 4, unit = "clove" },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "olive-oil", amount = 3, unit = "tbsp" },
-  { id = "smoked-paprika", amount = 1, unit = "tsp" },
+  { id = "paprika", amount = 1, unit = "tsp" },
   { id = "bay-leaves", amount = 1, unit = "piece" },
   { id = "parsley", amount = 2, unit = "tbsp" },
   { id = "salt", amount = 0.25, unit = "tsp" },
@@ -3509,8 +3513,8 @@ steps = [
   "Blend the roasted red peppers with a splash of the water until smooth.",
   "Thinly slice the onion and garlic and chop the tomato.",
   "Heat the olive oil in a wide pan over low heat. Cook the onion and garlic for 15 minutes, until very soft and golden.",
-  "Add the tomato, smoked paprika and bay leaf and cook for 5 minutes, until soft.",
-  "Stir in the pepper puree and the rest of the water and simmer for 10 minutes, until thick.",
+  "Add the tomato, paprika and bay leaf and cook for 5 minutes, until soft.",
+  "Stir in the pepper puree and the rest of the water and simmer for 10 minutes, until thick. Take out the bay leaf and blend the sauce until smooth.",
   "Nestle in the salt cod and simmer gently for 8 to 10 minutes, until it flakes easily.",
   "Scatter over the parsley, then taste and add the salt only if needed. Serve hot.",
 ]
@@ -3557,6 +3561,7 @@ name = "Beef Tataki"
 serves = 4
 prep_minutes = 20
 cook_minutes = 10
+plan_ahead = { wait_minutes = 135, note = "rest, sear, then chill the beef 2 hours" }
 cuisine = "japanese"
 courses = ["snacks-starters", "salads"]
 moods = ["fresh-herby", "tangy", "light"]
@@ -3581,7 +3586,7 @@ steps = [
   "Pat the beef dry, season with most of the salt and the black pepper, and leave for 15 minutes.",
   "Heat the oil in a frying pan over high heat until smoking.",
   "Sear the beef for 1 minute on each side, including the edges, until browned outside but still raw in the middle.",
-  "Wrap the beef tightly in cling film and chill for 30 minutes, until firm.",
+  "Wrap the beef tightly in cling film and chill for 2 hours, until firm and cold right through.",
   "Mix the soy sauce, lemon juice, mirin and rice vinegar to make a quick citrus dressing.",
   "Grate the ginger, garlic and radish, and thinly slice the spring onions.",
   "Slice the beef as thinly as you can and fan it out on a plate.",
@@ -3595,6 +3600,7 @@ name = "Chicken Inasal"
 serves = 4
 prep_minutes = 20
 cook_minutes = 35
+plan_ahead = { wait_minutes = 120, note = "marinate the chicken for 2 hours" }
 cuisine = "southeast-asian"
 courses = ["mains"]
 moods = ["smoky", "tangy", "savoury"]
@@ -3617,7 +3623,7 @@ steps = [
   "Cut the chicken legs in two at the joint and slash each piece twice to the bone.",
   "Finely chop the lemongrass, garlic and ginger, and pound them to a rough paste.",
   "Mix the paste with the cane vinegar, lime juice, brown sugar, most of the salt and the black pepper, stirring for 1 minute, until the brown sugar dissolves.",
-  "Rub the marinade into the chicken and leave for 45 minutes.",
+  "Rub the marinade into the chicken and leave it in the fridge for at least 2 hours, or overnight.",
   "Warm the oil with the paprika in a small pan for 1 minute, until it turns red, to make the basting oil.",
   "Heat a griddle pan over medium heat for 5 minutes, until hot.",
   "Cook the chicken for 25 to 30 minutes, turning and brushing with the basting oil every few minutes, until charred and the juices run clear.",

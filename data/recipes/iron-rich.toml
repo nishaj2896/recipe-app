@@ -648,7 +648,7 @@ name = "Texas Caviar"
 serves = 4
 prep_minutes = 25
 cook_minutes = 30
-plan_ahead = { wait_minutes = 480, note = "soak the black-eyed peas overnight" }
+plan_ahead = { wait_minutes = 510, note = "soak the peas overnight, chill the salad" }
 cuisine = "american-british"
 courses = ["salads"]
 moods = ["tangy", "fresh-herby", "light"]
@@ -673,7 +673,7 @@ ingredients = [
 steps = [
   "Rinse the black-eyed peas and soak them overnight in plenty of water.",
   "Drain the black-eyed peas, cover them with the water and a little salt and simmer for 20 to 25 minutes, until tender but holding their shape. Drain and cool.",
-  "Dice the red pepper and the onion, quarter the cherry tomatoes, and finely chop the jalapeno and coriander leaves.",
+  "Dice the bell pepper and the onion, quarter the cherry tomatoes, and finely chop the jalapeno and coriander leaves.",
   "Whisk the olive oil with the red wine vinegar, the juice of the lime, the ground cumin, black pepper and the rest of the salt.",
   "Toss the black-eyed peas with the vegetables, coriander leaves and dressing.",
   "Chill for 30 minutes so the black-eyed peas soak up the dressing.",
@@ -762,8 +762,10 @@ ingredients = [
   { id = "garlic", amount = 1, unit = "clove" },
   { id = "salt", to_taste = true },
   { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "water", amount = 0.5, unit = "cup" },
 ]
 steps = [
+  "Heat the water until steaming, pour it over the raisins and leave for 10 minutes, until plump, then drain and squeeze them dry.",
   "Wash the spinach well and shake it, leaving it just damp.",
   "Toast the pine nuts in a dry pan over medium heat for 2 to 3 minutes, until golden. Tip them out.",
   "Heat the olive oil in the same pan over medium heat and fry the lightly crushed garlic for 1 minute, until golden, then lift it out.",
