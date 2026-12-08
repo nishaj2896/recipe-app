@@ -21,7 +21,7 @@ also_known_as = ["soya chunks keema", "soya keema matar", "meal maker keema"]
 pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a188e4-2cd9-7089-b3e0-c0fefca8075b", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Phulka, Laccha Onion, Kachumber Salad
 ingredients = [
   { id = "soya-chunks", amount = 150, unit = "g" },
-  { id = "water", amount = 250, unit = "ml" },
+  { id = "water", amount = 1.15, unit = "l" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
@@ -39,7 +39,7 @@ ingredients = [
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
 ]
 steps = [
-  "Bring plenty of water to the boil.",
+  "Bring most of the water to the boil.",
   "Pour the boiling water over the soya chunks and leave them for 15 minutes, until soft and doubled in size.",
   "Drain the soya chunks and squeeze out as much water as you can.",
   "Pulse the soya chunks in a food processor for a few seconds at a time, until they look like a coarse mince.",
@@ -53,44 +53,6 @@ steps = [
   "Pour in the rest of the water, cover and simmer for 10 minutes, until the peas are tender and the keema is moist but not wet.",
   "Stir in the garam masala, the lemon juice and most of the coriander leaves and cook for 1 minute, until fragrant.",
   "Taste and add more salt if needed. Scatter over the rest of the coriander leaves and serve hot.",
-]
-
-[[recipe]]
-id = "01a24098-bc2a-7600-bb22-e9cfcf6b954c"
-name = "Edamame Sundal"
-serves = 4
-prep_minutes = 10
-cook_minutes = 10
-cuisine = "south-indian"
-courses = ["snacks-starters"]
-moods = ["savoury", "fresh-herby", "light"]
-also_known_as = ["edamame chundal"]
-pairs_with = ["01a18b54-81fb-7b02-a01b-8336a10cf2c5", "01a18b54-81fd-744c-8908-c227ebd8f78d"]  # Filter Coffee, Panakam
-ingredients = [
-  { id = "water", amount = 1.5, unit = "l" },
-  { id = "salt", amount = 1, unit = "tsp" },
-  { id = "edamame", amount = 500, unit = "g" },
-  { id = "green-chillies", amount = 1, unit = "piece" },
-  { id = "ginger", amount = 1, unit = "tsp" },
-  { id = "coconut-oil", amount = 1, unit = "tbsp" },
-  { id = "mustard-seeds", amount = 1, unit = "tsp" },
-  { id = "urad-dal", amount = 1, unit = "tsp" },
-  { id = "dried-red-chillies", amount = 2, unit = "piece" },
-  { id = "curry-leaves", amount = 2, unit = "sprig" },
-  { id = "asafoetida", amount = 1, unit = "pinch" },
-  { id = "coconut", amount = 4, unit = "tbsp" },
-  { id = "lemon", amount = 0.5, unit = "medium" },
-]
-steps = [
-  "Bring the water to the boil with half the salt.",
-  "Add the edamame and boil for 4 minutes, until tender but still bright green. Drain well.",
-  "Finely chop the green chilli and grate the ginger.",
-  "Heat the coconut oil in a wide pan over medium heat. Add the mustard seeds and fry for 30 seconds, until they pop.",
-  "Add the urad dal, dried red chillies and curry leaves and fry for 1 minute, until the urad dal turns golden.",
-  "Stir in the asafoetida, green chilli and ginger and fry for 30 seconds, until fragrant.",
-  "Add the edamame and the rest of the salt and toss for 2 minutes, until hot and coated in the tempering.",
-  "Take the pan off the heat and stir in the coconut and the lemon juice.",
-  "Taste and add more salt or lemon juice if needed. Serve warm.",
 ]
 
 [[recipe]]
@@ -165,7 +127,7 @@ steps = [
 [[recipe]]
 id = "01a24098-bc2d-7c91-927d-ce0b811b95fb"
 name = "Parsi Poro"
-serves = 3
+serves = 5
 prep_minutes = 10
 cook_minutes = 15
 cuisine = "west-indian"
@@ -183,7 +145,7 @@ ingredients = [
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
   { id = "salt", amount = 0.75, unit = "tsp" },
-  { id = "ghee", amount = 1, unit = "tbsp" },
+  { id = "ghee", amount = 3, unit = "tbsp" },
 ]
 steps = [
   "Finely chop the onion, tomato, green chillies and coriander leaves, and grate the ginger.",
@@ -191,7 +153,7 @@ steps = [
   "Stir the onion, tomato, green chillies, ginger and most of the coriander leaves into the eggs.",
   "Heat a little of the ghee in a frying pan over medium heat until it shimmers.",
   "Pour in enough of the egg mixture for one serving and cook for 3 minutes without stirring, until the base is golden and the top is almost set.",
-  "Fold the poro in half and cook for 1 minute more, until just set in the middle. Slide it onto a warm plate.",
+  "Flip the poro carefully and cook for 1 minute more, until light golden underneath and just set in the middle. Slide it flat onto a warm plate.",
   "Cook the rest of the egg mixture the same way, one poro at a time with a little more of the ghee each time, until golden and just set.",
   "Taste and add the rest of the salt if needed. Scatter over the rest of the coriander leaves and serve hot.",
 ]
@@ -199,7 +161,7 @@ steps = [
 [[recipe]]
 id = "01a24098-bc2e-7c22-a219-c0d27de19914"
 name = "Egg Foo Young"
-serves = 3
+serves = 4
 prep_minutes = 15
 cook_minutes = 25
 cuisine = "chinese"
@@ -252,8 +214,8 @@ ingredients = [
   { id = "lemon", amount = 1, unit = "medium" },
   { id = "salt", amount = 1.5, unit = "tsp" },
   { id = "water", amount = 2, unit = "tbsp" },
-  { id = "shallot", amount = 6, unit = "piece" },
-  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "shallot", amount = 20, unit = "piece" },
+  { id = "tomato", amount = 2, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "coconut-oil", amount = 3, unit = "tbsp" },
   { id = "curry-leaves", amount = 3, unit = "sprig" },
@@ -401,7 +363,7 @@ steps = [
 [[recipe]]
 id = "01a24098-bc33-74bc-809f-bf68b726019a"
 name = "Tofu Bhurji"
-serves = 2
+serves = 3
 prep_minutes = 10
 cook_minutes = 15
 cuisine = "north-indian"
@@ -451,12 +413,12 @@ ingredients = [
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "coriander-leaves", amount = 3, unit = "tbsp" },
   { id = "ginger", amount = 1, unit = "tsp" },
-  { id = "paneer", amount = 150, unit = "g" },
-  { id = "hung-curd", amount = 400, unit = "g" },
+  { id = "paneer", amount = 200, unit = "g" },
+  { id = "hung-curd", amount = 250, unit = "g" },
   { id = "green-cardamom", amount = 0.25, unit = "tsp" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
   { id = "salt", amount = 1, unit = "tsp" },
-  { id = "gram-flour", amount = 3, unit = "tbsp" },
+  { id = "gram-flour", amount = 4, unit = "tbsp" },
   { id = "oil", amount = 1.5, unit = "tbsp" },
 ]
 steps = [
@@ -464,7 +426,7 @@ steps = [
   "Grate the paneer finely into a bowl.",
   "Add the hung curd, onion, green chillies, ginger, coriander leaves, ground green cardamom, black pepper and most of the salt and mix gently.",
   "Toast the gram flour in a dry pan over low heat for 3 minutes, until it smells nutty, then let it cool.",
-  "Stir half the gram flour into the hung curd mixture until it forms a soft dough you can shape.",
+  "Stir most of the gram flour into the hung curd mixture until it forms a soft, non-sticky dough that holds its shape.",
   "Chill the mixture for 30 minutes, until firm.",
   "With damp hands, shape the mixture into small flat patties and dust them with the rest of the gram flour.",
   "Heat the oil in a non-stick frying pan over medium heat. Fry the kebabs in batches for 2 to 3 minutes on each side, until golden and crisp.",
@@ -549,7 +511,7 @@ steps = [
 [[recipe]]
 id = "01a24098-bc38-729d-9d2e-90bb619ac290"
 name = "Anda Keema"
-serves = 3
+serves = 5
 prep_minutes = 15
 cook_minutes = 35
 cuisine = "north-indian"
@@ -601,10 +563,10 @@ moods = ["fresh-herby", "savoury"]
 also_known_as = ["persian herb frittata", "kookoo sabzi"]
 pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c16-b200-746a-9aa1-ae1a0b39d650"]  # Shirazi Salad, Fattoush
 ingredients = [
-  { id = "parsley", amount = 40, unit = "g" },
-  { id = "coriander-leaves", amount = 40, unit = "g" },
-  { id = "dill", amount = 20, unit = "g" },
-  { id = "spinach", amount = 200, unit = "g" },
+  { id = "parsley", amount = 80, unit = "g" },
+  { id = "coriander-leaves", amount = 80, unit = "g" },
+  { id = "dill", amount = 40, unit = "g" },
+  { id = "spinach", amount = 100, unit = "g" },
   { id = "spring-onions", amount = 6, unit = "piece" },
   { id = "garlic", amount = 2, unit = "clove" },
   { id = "walnuts", amount = 20, unit = "g" },
@@ -697,7 +659,7 @@ ingredients = [
   { id = "onion", amount = 2, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "oil", amount = 3, unit = "tbsp" },
-  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tbsp" },
 ]
 steps = [
   "Peel and devein the prawns, toss them with the turmeric and half the salt and set aside for 10 minutes.",
@@ -715,7 +677,7 @@ steps = [
 [[recipe]]
 id = "01a24098-bc3c-7bd0-b85e-677e42076c4d"
 name = "San Choy Bow"
-serves = 4
+serves = 6
 prep_minutes = 20
 cook_minutes = 15
 cuisine = "chinese"
@@ -724,7 +686,7 @@ moods = ["savoury", "fresh-herby", "light"]
 also_known_as = ["sang choy bow", "chicken lettuce cups", "san choi bao"]
 pairs_with = ["01a18ba9-fdbf-7184-9155-c47cc6706208", "01a18c0c-0c7e-7648-8def-906c51a046e5"]  # Hot and Sour Soup, Yangzhou Fried Rice
 ingredients = [
-  { id = "lettuce", amount = 12, unit = "leaf" },
+  { id = "lettuce", amount = 18, unit = "leaf" },
   { id = "mushroom", amount = 150, unit = "g" },
   { id = "bamboo-shoots", amount = 100, unit = "g" },
   { id = "garlic", amount = 2, unit = "clove" },
@@ -922,7 +884,7 @@ moods = ["tangy", "spicy", "comforting"]
 also_known_as = ["andhra egg curry", "egg pulusu", "guddu pulusu"]
 pairs_with = ["01a18b54-81cc-797d-9841-68d1b732760a", "01a188ea-3cb8-7efa-b715-9dacb5dc0100"]  # Ghee Rice, Beans Poriyal
 ingredients = [
-  { id = "egg", amount = 10, unit = "large" },
+  { id = "egg", amount = 6, unit = "large" },
   { id = "water", amount = 300, unit = "ml" },
   { id = "tamarind", amount = 1, unit = "tbsp" },
   { id = "onion", amount = 2, unit = "medium" },
@@ -1251,24 +1213,22 @@ ingredients = [
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "red-cabbage", amount = 100, unit = "g" },
   { id = "radish", amount = 50, unit = "g" },
-  { id = "dried-red-chillies", amount = 2, unit = "piece" },
-  { id = "water", amount = 120, unit = "ml" },
+  { id = "chipotle-in-adobo", amount = 3, unit = "piece" },
+  { id = "water", amount = 60, unit = "ml" },
   { id = "canned-tomatoes", amount = 1, unit = "can" },
-  { id = "smoked-paprika", amount = 2, unit = "tsp" },
   { id = "cumin-powder", amount = 1, unit = "tsp" },
   { id = "oregano", amount = 1, unit = "tsp" },
   { id = "olive-oil", amount = 1.5, unit = "tbsp" },
   { id = "bay-leaves", amount = 2, unit = "piece" },
   { id = "salt", amount = 1, unit = "tsp" },
-  { id = "corn-tortillas", amount = 8, unit = "piece" },
+  { id = "corn-tortillas", amount = 12, unit = "piece" },
   { id = "lime", amount = 1, unit = "medium" },
   { id = "coriander-leaves", amount = 3, unit = "tbsp" },
 ]
 steps = [
   "Press the tofu between kitchen paper for 10 minutes, then crumble it into shreds with your fingers.",
   "Thinly slice the onion, peel the garlic, finely shred the red cabbage and thinly slice the radish.",
-  "Soak the dried red chillies in the water, just off the boil, for 10 minutes, until soft.",
-  "Blend the chillies and their water with the canned tomatoes, garlic, smoked paprika, cumin powder and oregano until smooth.",
+  "Blend the chipotles in adobo with the water, canned tomatoes, garlic, cumin powder and oregano to a coarse puree.",
   "Heat the olive oil in a wide pan over medium heat. Cook the onion for 8 minutes, until soft and golden.",
   "Add the tofu and fry for 5 minutes, until lightly browned in places.",
   "Pour in the blended chilli mixture, add the bay leaves and most of the salt and simmer for 10 minutes, until thick and clinging to the tofu.",
@@ -1591,36 +1551,6 @@ steps = [
   "Stir in the puree and most of the salt and simmer for 8 minutes, stirring, until thick and glossy.",
   "Fold in the tofu and garam masala and simmer for 2 minutes, until hot through.",
   "Taste and add the rest of the salt if needed. Serve hot.",
-]
-
-[[recipe]]
-id = "01a24098-bc55-77e0-b888-ad91ca3603f5"
-name = "Gyeran Jjim"
-serves = 2
-prep_minutes = 5
-cook_minutes = 15
-cuisine = "korean"
-courses = ["sides"]
-moods = ["savoury", "comforting", "light"]
-weather = ["under-the-weather"]
-also_known_as = ["korean steamed eggs", "gyeranjjim"]
-pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b8-7ce9-be22-d87e34acc693", "01a24098-bc2b-7358-8013-57d0896d2b8d"]  # Kongnamul Muchim, Doenjang Jjigae, Dubu Jorim
-ingredients = [
-  { id = "spring-onions", amount = 2, unit = "piece" },
-  { id = "egg", amount = 6, unit = "large" },
-  { id = "water", amount = 180, unit = "ml" },
-  { id = "salt", amount = 0.5, unit = "tsp" },
-  { id = "sesame-oil", amount = 0.5, unit = "tsp" },
-  { id = "sesame-seeds", amount = 0.5, unit = "tsp" },
-]
-steps = [
-  "Finely slice the spring onions.",
-  "Beat the eggs with the water and most of the salt until smooth, then pour through a sieve into a small earthenware or heavy pot.",
-  "Stir in most of the spring onions.",
-  "Set the pot over medium heat and stir gently for 3 minutes, until the eggs start to thicken at the bottom.",
-  "Cover with a lid, turn the heat to low and cook for 8 to 10 minutes, until puffed and just set in the middle.",
-  "Drizzle with the sesame oil and scatter over the rest of the spring onions and the sesame seeds.",
-  "Taste a spoonful and sprinkle over the rest of the salt if needed. Serve hot in the pot.",
 ]
 
 [[recipe]]

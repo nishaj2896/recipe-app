@@ -1458,3 +1458,41 @@ steps = [
   "Stir in the black pepper, garam masala and coconut and fry for 2 minutes, until toasty and dry.",
   "Taste and add more salt or black pepper if needed. Serve hot.",
 ]
+
+[[recipe]]
+id = "01a24098-bc2a-7600-bb22-e9cfcf6b954c"
+name = "Edamame Sundal"
+serves = 4
+prep_minutes = 10
+cook_minutes = 10
+cuisine = "south-indian"
+courses = ["snacks-starters"]
+moods = ["savoury", "fresh-herby", "light"]
+also_known_as = ["edamame chundal"]
+pairs_with = ["01a18b54-81fb-7b02-a01b-8336a10cf2c5", "01a18b54-81fd-744c-8908-c227ebd8f78d"]  # Filter Coffee, Panakam
+ingredients = [
+  { id = "water", amount = 1.5, unit = "l" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "edamame", amount = 300, unit = "g" },
+  { id = "green-chillies", amount = 1, unit = "piece" },
+  { id = "ginger", amount = 1, unit = "tsp" },
+  { id = "coconut-oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 1, unit = "tsp" },
+  { id = "urad-dal", amount = 1, unit = "tsp" },
+  { id = "dried-red-chillies", amount = 2, unit = "piece" },
+  { id = "curry-leaves", amount = 2, unit = "sprig" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+  { id = "coconut", amount = 4, unit = "tbsp" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+]
+steps = [
+  "Bring the water to the boil with half the salt.",
+  "Add the edamame and boil for 4 minutes, until tender but still bright green. Drain well.",
+  "Finely chop the green chilli and grate the ginger.",
+  "Heat the coconut oil in a wide pan over medium heat. Add the mustard seeds and fry for 30 seconds, until they pop.",
+  "Add the urad dal, dried red chillies and curry leaves and fry for 1 minute, until the urad dal turns golden.",
+  "Stir in the asafoetida, green chilli and ginger and fry for 30 seconds, until fragrant.",
+  "Add the edamame and the rest of the salt and toss for 2 minutes, until hot and coated in the tempering.",
+  "Take the pan off the heat and stir in the coconut and the lemon juice.",
+  "Taste and add more salt or lemon juice if needed. Serve warm.",
+]

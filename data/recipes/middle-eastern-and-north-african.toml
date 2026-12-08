@@ -72,7 +72,7 @@ steps = [
 [[recipe]]
 id = "01a18c16-b1f9-7734-b05c-1bd32e66ce7e"
 name = "Baba Ganoush"
-serves = 4
+serves = 6
 prep_minutes = 10
 cook_minutes = 35
 image = { version = "8ed8dd52119e", sizes = [400, 800], alt = "Baba ganoush with olive oil, parsley and a few dried pomegranate seeds" }
@@ -88,7 +88,7 @@ ingredients = [
   { id = "garlic", amount = 1, unit = "clove" },
   { id = "extra-virgin-olive-oil", amount = 2, unit = "tbsp" },
   { id = "parsley", amount = 2, unit = "tbsp" },
-  { id = "dried-pomegranate-seeds", amount = 1, unit = "tbsp" },
+  { id = "pomegranate", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
@@ -97,7 +97,7 @@ steps = [
   "Grate the garlic. Chop the flesh roughly with a knife.",
   "Mix it with the tahini, lemon juice, garlic and salt until creamy but still a little chunky.",
   "Taste and adjust the lemon and salt.",
-  "Spread in a bowl, drizzle with the extra-virgin olive oil and scatter the chopped parsley and the dried pomegranate seeds over.",
+  "Spread in a bowl, swirl the top with the back of a spoon, drizzle with the extra-virgin olive oil and scatter the chopped parsley and the pomegranate seeds over.",
 ]
 
 [[recipe]]
@@ -567,6 +567,7 @@ pairs_with = ["01a18c16-b20b-7687-a8d0-61a4d7a722dc", "01a18c16-b21f-7240-a280-8
 ingredients = [
   { id = "couscous", amount = 1.5, unit = "cup" },
   { id = "vegetable-stock", amount = 4, unit = "cup" },
+  { id = "water", amount = 1.75, unit = "cup" },
   { id = "carrot", amount = 2, unit = "medium" },
   { id = "zucchini", amount = 1, unit = "medium" },
   { id = "turnip", amount = 1, unit = "medium" },
@@ -583,9 +584,9 @@ ingredients = [
 steps = [
   "Peel the carrots and turnip and cut them into chunks about 4 cm long. Cut the zucchini the same size and chop the onion.",
   "Heat the olive oil in a pot over medium heat. Fry the onion for 6 minutes, then stir in the ras el hanout and tomato paste for 1 minute.",
-  "Add the carrots, turnip and most of the vegetable stock. Season with salt and simmer for 15 minutes.",
+  "Add the carrots, turnip and the vegetable stock. Season with salt and simmer for 15 minutes, until the carrots are starting to soften.",
   "Add the zucchini, drained chickpeas and raisins and simmer for 10 to 12 minutes, until all the vegetables are tender.",
-  "Bring the rest of the vegetable stock to a boil and pour it over the couscous with the butter and a little salt. Cover for 5 minutes, then fluff with a fork.",
+  "Bring the water to a boil and pour it over the couscous with the butter and a little salt. Cover for 5 minutes, until all the water is absorbed, then fluff with a fork into light, separate grains.",
   "Taste the vegetable broth and adjust. Mound the couscous on a platter, arrange the vegetables on top, spoon over plenty of broth and scatter the chopped coriander leaves over.",
 ]
 
