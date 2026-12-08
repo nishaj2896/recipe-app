@@ -22,6 +22,7 @@ ingredients = [
   { id = "baking-powder", amount = 2, unit = "tsp" },
   { id = "butter", amount = 2, unit = "tbsp" },
   { id = "sugar", amount = 1, unit = "tbsp" },
+  { id = "maple-syrup", amount = 0.25, unit = "cup" },
   { id = "salt", to_taste = true },
 ]
 steps = [
@@ -32,7 +33,7 @@ steps = [
   "Heat a non-stick pan over medium heat and brush it lightly with the rest of the melted butter.",
   "Pour in a ladleful of batter. Cook for 2 minutes, until bubbles appear on top and the edges look set.",
   "Flip and cook for 1 more minute, until golden underneath. Repeat with the rest of the batter.",
-  "Serve warm, stacked, with fruit or syrup.",
+  "Serve warm, stacked, drizzled with the maple syrup.",
 ]
 
 [[recipe]]
@@ -216,7 +217,7 @@ steps = [
   "Crack the rest of the eggs into small cups. Swirl the water and slide them in one at a time. Poach for 3 minutes, until the whites are set and the yolks runny. Lift out with a slotted spoon and drain.",
   "Meanwhile, split and toast the English muffins and warm the ham in a dry pan for 1 minute.",
   "Taste the hollandaise and adjust the lemon and salt.",
-  "Top each muffin half with ham and a poached egg. Spoon the hollandaise over, dust with the cayenne, scatter the chopped chives over and serve.",
+  "Top each muffin half with ham and a poached egg. Spoon the hollandaise over, dust with the red chilli powder, scatter the chopped chives over and serve.",
 ]
 
 [[recipe]]
@@ -373,7 +374,7 @@ id = "01a18c20-05cd-79b1-ac85-edeb6b23dbae"
 name = "Breakfast Burrito"
 serves = 2
 prep_minutes = 10
-cook_minutes = 12
+cook_minutes = 20
 image = { version = "b57babaebbdf", sizes = [400, 800], alt = "Breakfast burrito cut in half to show egg, potato, chorizo and avocado" }
 cuisine = "american-british"
 courses = ["breakfast"]
@@ -382,7 +383,7 @@ ingredients = [
   { id = "flour-tortillas", amount = 2, unit = "large" },
   { id = "egg", amount = 4, unit = "large" },
   { id = "potato", amount = 1, unit = "medium" },
-  { id = "chorizo", amount = 75, unit = "g" },
+  { id = "chorizo", amount = 120, unit = "g" },
   { id = "cheddar", amount = 0.5, unit = "cup" },
   { id = "avocado", amount = 1, unit = "small" },
   { id = "salsa", amount = 0.25, unit = "cup" },
@@ -390,8 +391,8 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Dice the potato into small cubes about 1 cm across and the chorizo the same.",
-  "Heat the oil in a frying pan over medium heat. Fry the potato with a little salt for 8 to 10 minutes, until golden and tender. Add the chorizo for 2 minutes.",
+  "Dice the potato into small cubes about 1 cm across. Squeeze the chorizo out of its casing.",
+  "Heat the oil in a frying pan over medium heat. Fry the potato with a little salt for 8 to 10 minutes, until golden and tender, and lift it out. Fry the chorizo for 6 to 8 minutes, breaking it up, until well browned and crumbly, then return the potato.",
   "Beat the eggs with a little salt, pour them in and stir gently for 1 to 2 minutes, until just set.",
   "Warm the flour tortillas in a dry pan for 20 seconds a side. Slice the avocado and grate the cheddar.",
   "Taste the filling and adjust. Spoon it onto the tortillas, top with the cheddar, avocado and salsa, fold in the sides and roll up tightly.",
@@ -435,7 +436,7 @@ name = "Cinnamon Rolls"
 serves = 12
 prep_minutes = 30
 cook_minutes = 25
-plan_ahead = { wait_minutes = 60, note = "let the dough rise for 1 hour" }
+plan_ahead = { wait_minutes = 90, note = "rise 1 hour, then proof rolls 30 minutes" }
 image = { version = "82eeaf08f265", sizes = [400, 800], alt = "Two iced cinnamon rolls" }
 cuisine = "american-british"
 courses = ["desserts", "breakfast"]
@@ -761,7 +762,7 @@ name = "Dinner Rolls"
 serves = 12
 prep_minutes = 25
 cook_minutes = 20
-plan_ahead = { wait_minutes = 60, note = "let the dough rise for 1 hour" }
+plan_ahead = { wait_minutes = 100, note = "rise 1 hour, then proof rolls 40 minutes" }
 cuisine = "american-british"
 courses = ["rice-breads"]
 moods = ["savoury"]
@@ -780,7 +781,7 @@ steps = [
   "Warm the milk to lukewarm and stir in the dry yeast and sugar. Leave for 5 minutes, until foamy.",
   "Melt most of the butter. Mix the bread flour and salt, add the yeast mixture, melted butter and one of the eggs, and knead for 10 minutes into a smooth, soft dough.",
   "Cover and leave for 1 hour, until doubled.",
-  "Divide into 12 and roll each into a tight ball. Arrange them in a greased tin about 23 by 33 cm. Cover and leave for 40 minutes, until puffy. Heat the oven to 190°C.",
+  "Divide the dough into equal pieces and roll each into a tight ball. Arrange them in a greased tin about 23 by 33 cm. Cover and leave for 40 minutes, until puffy. Heat the oven to 190°C.",
   "Brush with the other egg, beaten, and bake for 18 to 20 minutes, until deep golden and they sound hollow underneath.",
   "Brush with the rest of the butter, melted. Taste one and serve warm.",
 ]
