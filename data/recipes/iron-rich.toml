@@ -577,7 +577,7 @@ id = "01a2413c-ebae-7249-b04d-cfdc1ca58cfe"
 name = "Palong Shaak Ghonto"
 serves = 3
 prep_minutes = 20
-cook_minutes = 25
+cook_minutes = 30
 cuisine = "east-indian"
 courses = ["sides"]
 moods = ["savoury", "comforting", "light"]
@@ -587,6 +587,7 @@ ingredients = [
   { id = "spinach", amount = 2, unit = "bunch" },
   { id = "pumpkin", amount = 150, unit = "g" },
   { id = "brinjal", amount = 100, unit = "g" },
+  { id = "bori", amount = 10, unit = "piece" },
   { id = "mustard-oil", amount = 1, unit = "tbsp" },
   { id = "panch-phoron", amount = 1, unit = "tsp" },
   { id = "dried-red-chillies", amount = 2, unit = "piece" },
@@ -598,10 +599,11 @@ ingredients = [
 steps = [
   "Wash the spinach and chop it. Cut the pumpkin and brinjal into 2 cm cubes.",
   "Heat the mustard oil in a wide pan over medium-high heat for 1 to 2 minutes, until it smokes lightly, then lower the heat.",
+  "Fry the bori in the hot mustard oil for 1 to 2 minutes, until golden, then lift them out.",
   "Add the panch phoron and dried red chillies and fry for 30 seconds, until the seeds crackle.",
   "Add the pumpkin, brinjal and turmeric, cover and cook for 6 to 8 minutes, until almost tender.",
   "Add the spinach, slit green chillies and salt and cook uncovered for 6 to 8 minutes, stirring, until the spinach collapses and the liquid cooks off.",
-  "Sprinkle in the sugar and cook for 1 minute, until it melts in.",
+  "Sprinkle in the sugar, add the fried bori broken into pieces, cover and cook for 3 minutes, until the bori soften in the juices.",
   "Taste and add more salt if needed. Serve hot.",
 ]
 
@@ -648,7 +650,7 @@ name = "Texas Caviar"
 serves = 4
 prep_minutes = 25
 cook_minutes = 30
-plan_ahead = { wait_minutes = 480, note = "soak the black-eyed peas overnight" }
+plan_ahead = { wait_minutes = 510, note = "soak the peas overnight, chill the salad" }
 cuisine = "american-british"
 courses = ["salads"]
 moods = ["tangy", "fresh-herby", "light"]
@@ -673,7 +675,7 @@ ingredients = [
 steps = [
   "Rinse the black-eyed peas and soak them overnight in plenty of water.",
   "Drain the black-eyed peas, cover them with the water and a little salt and simmer for 20 to 25 minutes, until tender but holding their shape. Drain and cool.",
-  "Dice the red pepper and the onion, quarter the cherry tomatoes, and finely chop the jalapeno and coriander leaves.",
+  "Dice the bell pepper and the onion, quarter the cherry tomatoes, and finely chop the jalapeno and coriander leaves.",
   "Whisk the olive oil with the red wine vinegar, the juice of the lime, the ground cumin, black pepper and the rest of the salt.",
   "Toss the black-eyed peas with the vegetables, coriander leaves and dressing.",
   "Chill for 30 minutes so the black-eyed peas soak up the dressing.",
@@ -762,8 +764,10 @@ ingredients = [
   { id = "garlic", amount = 1, unit = "clove" },
   { id = "salt", to_taste = true },
   { id = "black-pepper", amount = 0.25, unit = "tsp" },
+  { id = "water", amount = 0.5, unit = "cup" },
 ]
 steps = [
+  "Heat the water until steaming, pour it over the raisins and leave for 10 minutes, until plump, then drain and squeeze them dry.",
   "Wash the spinach well and shake it, leaving it just damp.",
   "Toast the pine nuts in a dry pan over medium heat for 2 to 3 minutes, until golden. Tip them out.",
   "Heat the olive oil in the same pan over medium heat and fry the lightly crushed garlic for 1 minute, until golden, then lift it out.",

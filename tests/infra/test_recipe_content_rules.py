@@ -34,6 +34,7 @@ from tests.domain.factories import DATA_DIR
 NOT_THE_NAMED_FOOD = frozenset(
     {
         "chicken-stock",
+        "beef-stock",
         "beef-bones",
         "beef-tallow",
         "egg-noodles",

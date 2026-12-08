@@ -18,10 +18,10 @@ also_known_as = ["vongole", "spaghetti with clams"]
 pairs_with = ["01a18bbd-3d0b-7ac3-b229-7b08b4010644", "01a18bbd-3d08-74ec-bacd-7d6722e788df"]  # Panzanella, Focaccia
 ingredients = [
   { id = "pasta", amount = 200, unit = "g" },
-  { id = "clams", amount = 750, unit = "g" },
+  { id = "clams", amount = 500, unit = "g" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "chilli-flakes", amount = 0.25, unit = "tsp" },
-  { id = "white-wine", amount = 0.5, unit = "cup" },
+  { id = "white-wine", amount = 0.25, unit = "cup" },
   { id = "parsley", amount = 0.25, unit = "cup" },
   { id = "extra-virgin-olive-oil", amount = 0.25, unit = "cup" },
   { id = "salt", to_taste = true },
@@ -115,8 +115,8 @@ moods = ["savoury", "creamy"]
 also_known_as = ["ravioli"]
 pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a18bbd-3d0b-7ac3-b229-7b08b4010644"]  # Caprese Salad, Panzanella
 ingredients = [
-  { id = "cheese-filled-pasta", amount = 400, unit = "g" },
-  { id = "butter", amount = 4, unit = "tbsp" },
+  { id = "cheese-filled-pasta", amount = 250, unit = "g" },
+  { id = "butter", amount = 3, unit = "tbsp" },
   { id = "sage", amount = 12, unit = "leaf" },
   { id = "parmesan", amount = 0.5, unit = "cup" },
   { id = "lemon", amount = 0.5, unit = "small" },
@@ -287,7 +287,7 @@ ingredients = [
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "chilli-flakes", amount = 0.25, unit = "tsp" },
   { id = "basil", amount = 0.5, unit = "cup" },
-  { id = "pecorino", amount = 0.75, unit = "cup" },
+  { id = "ricotta-salata", amount = 75, unit = "g" },
   { id = "olive-oil", amount = 0.5, unit = "cup" },
   { id = "salt", to_taste = true },
   { id = "water", amount = 4, unit = "l" },
@@ -299,7 +299,7 @@ steps = [
   "Add the canned tomatoes and simmer for 15 minutes, until thick. Season with salt and stir in half the basil.",
   "Meanwhile, bring the water to a boil with salt and cook the rigatoni as the packet says. Drain, keeping a little of the cooking water.",
   "Toss the pasta with the sauce, most of the aubergine and a splash of the cooking water.",
-  "Taste and adjust. Top with the rest of the aubergine, the grated pecorino and the rest of the basil and serve.",
+  "Taste and adjust. Top with the rest of the aubergine, the grated ricotta salata and the rest of the basil and serve.",
 ]
 
 [[recipe]]
@@ -413,19 +413,19 @@ also_known_as = ["portuguese custard tart", "pasteis de nata"]
 ingredients = [
   { id = "puff-pastry", amount = 320, unit = "g" },
   { id = "milk", amount = 1, unit = "cup" },
-  { id = "sugar", amount = 0.75, unit = "cup" },
+  { id = "sugar", amount = 1.25, unit = "cup" },
   { id = "egg", amount = 6, unit = "large" },
-  { id = "all-purpose-flour", amount = 2, unit = "tbsp" },
+  { id = "all-purpose-flour", amount = 4, unit = "tbsp" },
   { id = "cinnamon-sticks", amount = 1, unit = "piece" },
   { id = "lemon", amount = 1, unit = "small" },
   { id = "vanilla-extract", amount = 1, unit = "tsp" },
-  { id = "water", amount = 0.33, unit = "cup" },
+  { id = "water", amount = 0.5, unit = "cup" },
 ]
 steps = [
   "Heat the oven to its highest setting, at least 250°C. Roll the puff pastry into a tight log and cut it into slices about 2 cm thick.",
   "Press each slice, cut side up, into the cups of a muffin tin with wet thumbs, working it up the sides until thin. Chill while you make the custard.",
   "Simmer the sugar, the water, the cinnamon sticks and a strip of lemon peel for 3 minutes into a syrup.",
-  "Whisk the all-purpose flour with a little of the milk until smooth, then heat it with the rest of the milk, stirring, for 3 to 4 minutes, until thick. Pour in the syrup through a sieve.",
+  "Whisk the all-purpose flour with a little of the milk until smooth, then heat it with the rest of the milk over medium heat, whisking, for 3 to 4 minutes, until it thickly coats the back of a spoon. Whisk in the syrup through a sieve.",
   "Separate the eggs and whisk the yolks with the vanilla extract. Whisk in the warm milk mixture.",
   "Fill the pastry cases three quarters full. Bake for 12 to 15 minutes, until the pastry is crisp and the tops are blistered and dark in spots.",
   "Cool for 10 minutes, taste one and serve warm.",

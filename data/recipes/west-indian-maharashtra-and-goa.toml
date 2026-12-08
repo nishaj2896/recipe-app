@@ -291,7 +291,7 @@ id = "01a18b58-52e6-74e8-8b1a-a939423e0b33"
 name = "Vada Pav"
 serves = 4
 prep_minutes = 25
-cook_minutes = 25
+cook_minutes = 40
 image = { version = "49a5aa10ad6b", sizes = [400, 800], alt = "Vada pav with green chutney and a fried green chilli" }
 cuisine = "street-food"
 courses = ["snacks-starters"]
@@ -305,14 +305,14 @@ ingredients = [
   { id = "rice-flour", amount = 1, unit = "tbsp" },
   { id = "green-chillies", amount = 11, unit = "piece" },
   { id = "ginger", amount = 1, unit = "piece" },
-  { id = "garlic", amount = 6, unit = "clove" },
+  { id = "garlic", amount = 10, unit = "clove" },
   { id = "mustard-seeds", amount = 1, unit = "tsp" },
   { id = "curry-leaves", amount = 1, unit = "sprig" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "baking-soda", amount = 1, unit = "pinch" },
-  { id = "dried-coconut", amount = 2, unit = "tbsp" },
-  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "dried-coconut", amount = 0.5, unit = "cup" },
+  { id = "red-chilli-powder", amount = 2, unit = "tsp" },
   { id = "green-chutney", amount = 4, unit = "tbsp" },
   { id = "pav", amount = 8, unit = "piece" },
   { id = "oil", amount = 2, unit = "cup" },
@@ -320,7 +320,7 @@ ingredients = [
   { id = "water", amount = 0.5, unit = "cup" },
 ]
 steps = [
-  "Boil the potatoes until tender, then peel and mash them roughly.",
+  "Boil the potatoes for 15 to 20 minutes, until just fork-tender but not waterlogged, then peel and mash them roughly.",
   "Crush a quarter of the green chillies, the ginger and half the garlic into a coarse paste.",
   "Heat a spoonful of the oil in a pan over medium heat. Add the mustard seeds and let them pop, then the curry leaves and the paste, and stir for 1 minute.",
   "Add half the turmeric, the potatoes, coriander leaves and salt and mix well. Let it cool, then shape into balls about the size of a golf ball, flattening them slightly.",

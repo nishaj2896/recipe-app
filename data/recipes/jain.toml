@@ -1179,7 +1179,7 @@ cook_minutes = 20
 cuisine = "thai"
 courses = ["snacks-starters"]
 moods = ["crispy", "fresh-herby", "spicy"]
-also_known_as = ["tod man khao pod", "thai corn cakes"]
+also_known_as = ["thai corn cakes"]
 pairs_with = ["01a240e7-19ef-75cc-873e-b4d852840c31", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Thai Pumpkin Red Curry, Cucumber Sunomono
 ingredients = [
   { id = "makrut-lime-leaves", amount = 4, unit = "leaf" },
@@ -1427,7 +1427,7 @@ cuisine = "west-indian"
 courses = ["salads", "sides"]
 moods = ["fresh-herby", "light", "creamy"]
 weather = ["cool-down", "sticky-sluggish"]
-also_known_as = ["cucumber koshimbir", "khamang kakdi"]
+also_known_as = ["cucumber koshimbir", "dahi kakdi koshimbir"]
 pairs_with = ["01a18b58-52f8-7dc1-aa5b-d45b61ab1754", "01a18b58-52f6-7b8b-b0da-a2c38c50da7b", "01a240e7-19dc-79ba-89a9-7c18b367c87f"]  # Varan Bhaat, Amti, Jain Pithla Bhakri
 ingredients = [
   { id = "peanuts", amount = 3, unit = "tbsp" },
@@ -1678,7 +1678,7 @@ ingredients = [
 ]
 steps = [
   "Rinse the chickpeas and soak them in plenty of water for 8 hours.",
-  "Drain the chickpeas and simmer them in the water with a little of the salt, the bay leaves and the black tea tied in a muslin bag for 50 to 60 minutes, until they crush easily between your fingers.",
+  "Drain the chickpeas and simmer them, covered, in the water with a little of the salt, the bay leaves and the black tea tied in a muslin bag for 50 to 60 minutes, topping up with hot water if they are no longer covered, until they crush easily between your fingers.",
   "Lift out the muslin bag and the bay leaves, keeping the chickpeas in their dark cooking liquid.",
   "Blend the tomatoes and green chillies until smooth.",
   "Heat the oil in a heavy pan over medium heat. Add the cumin seeds and let them sizzle for 20 seconds, then add the asafoetida.",
@@ -2024,8 +2024,8 @@ ingredients = [
   { id = "gram-flour", amount = 1, unit = "cup" },
   { id = "jaggery", amount = 2, unit = "tbsp" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
-  { id = "turmeric", amount = 0.5, unit = "tsp" },
-  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.75, unit = "tsp" },
+  { id = "coriander-powder", amount = 2, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "colocasia-leaves", amount = 6, unit = "piece" },
   { id = "ridge-gourd", amount = 400, unit = "g" },
@@ -2037,12 +2037,12 @@ ingredients = [
 ]
 steps = [
   "Soak the tamarind in a little of the water, hot, for 10 minutes and squeeze out the pulp.",
-  "Mix the gram flour with the tamarind pulp, jaggery, red chilli powder, turmeric, coriander powder and salt, adding most of the rest of the water a little at a time, for a thick paste.",
+  "Mix the gram flour with the tamarind pulp, jaggery, red chilli powder, two-thirds of the turmeric, half the coriander powder and salt, adding most of the rest of the water a little at a time, for a thick paste.",
   "Shave off the thick veins on the back of the colocasia leaves. Spread the paste over the first leaf, lay the next on top, spread again and roll up tightly, then repeat with the rest.",
   "Steam the rolls for 20 to 25 minutes, until a knife comes out clean, then cool and cut them into 1 cm slices.",
   "Peel the ridge gourd in stripes and cut it into 2 cm chunks.",
   "Heat the oil in a pan over medium heat, add the mustard seeds and let them pop for 20 seconds, then add the sesame seeds and asafoetida.",
-  "Add the ridge gourd with a little salt and the rest of the water, cover and cook for 8 to 10 minutes, until soft and juicy.",
+  "Add the ridge gourd with the rest of the turmeric and coriander powder, a little salt and the rest of the water, cover and cook for 8 to 10 minutes, until soft and juicy.",
   "Add the patra slices and toss gently for 3 minutes, until they soak up the juices.",
   "Chop the coriander leaves and scatter them over. Taste and add more salt if needed, and serve hot.",
 ]
@@ -2052,15 +2052,17 @@ id = "01a24108-f319-7a3a-afd2-fbade0fb8e4d"
 name = "Pavakkai Pitlai"
 serves = 4
 prep_minutes = 25
-cook_minutes = 55
+cook_minutes = 65
+plan_ahead = { wait_minutes = 480, note = "soak the chickpeas" }
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["tangy", "spicy", "hearty"]
 also_known_as = ["bitter gourd pitlai", "pagarkai pitlai"]
 pairs_with = ["01a188ea-3cb8-7efa-b715-9dacb5dc0100", "01a15175-3c11-7d06-89b9-1b9f415eeffd"]  # Beans Poriyal, Lemon Rice
 ingredients = [
-  { id = "toor-dal", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 800, unit = "ml" },
+  { id = "chickpeas", amount = 0.25, unit = "cup" },
+  { id = "toor-dal", amount = 0.333, unit = "cup" },
+  { id = "water", amount = 1.3, unit = "l" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "tamarind", amount = 1, unit = "tbsp" },
   { id = "bitter-gourd", amount = 250, unit = "g" },
@@ -2076,14 +2078,15 @@ ingredients = [
   { id = "asafoetida", amount = 1, unit = "pinch" },
 ]
 steps = [
-  "Rinse the toor dal and simmer it in half the water with the turmeric for 30 minutes, until soft, then mash it.",
+  "Rinse the chickpeas and soak them in plenty of water for 8 hours, then drain and simmer them, covered, in a third of the water for 40 to 45 minutes, until soft.",
+  "Rinse the toor dal and simmer it in another third of the water with the turmeric for 30 minutes, until soft, then mash it.",
   "Soak the tamarind in a little of the rest of the water, hot, for 10 minutes and squeeze out the pulp.",
   "Slice the bitter gourd into thin rounds, scrape out the seeds, rub with a little of the salt and leave for 15 minutes, then squeeze dry.",
   "Heat a little of the oil and roast the chana dal, coriander seeds and dried red chillies for 3 to 4 minutes, until the chana dal turns golden, then add the coconut and roast for 1 minute, until fragrant.",
   "Grind the roasted mixture with a little of the rest of the water to a smooth paste.",
   "Heat more of the oil in a pan and fry the bitter gourd for 5 to 6 minutes, until lightly browned.",
   "Add the tamarind liquid, the rest of the water, the jaggery and the rest of the salt and simmer for 8 minutes, until the bitter gourd is tender.",
-  "Stir in the toor dal and the ground paste and simmer for 5 minutes, until thick.",
+  "Stir in the toor dal, the chickpeas and the ground paste and simmer for 5 minutes, until thick.",
   "Heat the rest of the oil, add the mustard seeds and let them pop for 20 seconds, then add the curry leaves and asafoetida and pour it all over the pitlai.",
   "Taste and add more salt or jaggery if needed, and serve hot.",
 ]
@@ -2654,11 +2657,11 @@ steps = [
   "Rub the all-purpose flour with a little of the salt and the ghee until the crumbs hold their shape, then add the water slowly and knead to a stiff dough. Rest it for 20 minutes.",
   "Pulse the green pigeon peas, peas and green chillies coarsely.",
   "Heat a little of the oil in a pan, add the asafoetida and sesame seeds and let them sizzle for 15 seconds, then add the pulsed mixture and cook for 6 to 8 minutes, stirring, until dry and cooked.",
-  "Stir in the sugar, lemon juice, garam masala, chopped coriander leaves and the rest of the salt, then cool.",
+  "Stir in the sugar, lemon juice, garam masala, chopped coriander leaves and the rest of the salt, taste and add more salt or lemon juice if needed, then cool completely.",
   "Roll the dough into thin rounds about 10 cm across, put some filling on every round, fold into half-moons and crimp the edges.",
   "Heat the rest of the oil in a deep pan to 160°C and fry the ghughra in batches for 6 to 8 minutes, until crisp and pale golden.",
   "Drain on paper.",
-  "Taste the first ghughra and stir a little more salt into the rest of the filling if needed before shaping the rest.",
+  "Leave for a few minutes so the crust firms up, and serve warm.",
 ]
 
 [[recipe]]
@@ -2884,8 +2887,8 @@ ingredients = [
   { id = "ghee", amount = 3, unit = "tbsp" },
 ]
 steps = [
-  "Mix the cornmeal with the salt and carom seeds.",
-  "Add the water, warm, a little at a time and knead for 5 minutes with the heel of your hand, until smooth and no longer crumbly.",
+  "Mix the finely ground cornmeal with the salt and carom seeds.",
+  "Add the water, very hot, a little at a time, stirring with a spoon, then knead for 5 minutes with the heel of your hand once cool enough to touch, until smooth and no longer crumbly.",
   "Divide the dough into balls about 5 cm across, keeping them covered.",
   "Pat a ball out between baking paper into a round about 12 cm across and 5 mm thick.",
   "Heat a tawa over medium heat for 2 minutes, until hot.",
@@ -3165,11 +3168,11 @@ ingredients = [
 ]
 steps = [
   "Knead the all-purpose flour with a little of the salt, a little of the ghee and the water to a soft dough, then cover and rest it for 20 minutes.",
-  "Cut the paneer into 1 cm fingers and coat them with the curd, kashmiri chilli powder, garam masala and a little salt. Leave for 15 minutes.",
+  "Cut the paneer into 1 cm fingers and coat them with the curd, kashmiri chilli powder, garam masala and a little salt. Leave for 20 minutes while the dough rests.",
   "Finely shred the cabbage, slice the bell pepper and green chillies, and toss the cabbage with the lemon juice, half the chaat masala and a little salt.",
   "Heat the oil in a pan over high heat and cook the paneer and bell pepper for 4 to 5 minutes, turning, until charred at the edges.",
   "Divide the dough into balls about 5 cm across and roll every ball into a thin round about 20 cm across.",
-  "Cook the rounds in turn on a hot tawa for 1 minute per side, brushing with the rest of the ghee, until golden and flaky.",
+  "Cook the rounds in turn on a hot tawa over medium-high heat for 1 minute per side, brushing with the rest of the ghee, until soft and blistered with golden spots.",
   "Spoon the paneer and bell pepper along the middle, top with the cabbage, chopped green chillies, coriander leaves and mint and the rest of the chaat masala, then roll up tightly.",
   "Taste the filling and add more chaat masala or lemon juice if needed. Wrap the base of every roll in paper and serve hot.",
 ]
@@ -3384,6 +3387,7 @@ also_known_as = ["gnudi di ricotta e spinaci", "spinach ricotta gnudi"]
 pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a240e7-1a06-7837-82e1-a93e72f1e749"]  # Caprese Salad, Roasted Red Pepper Soup
 ingredients = [
   { id = "ricotta", amount = 400, unit = "g" },
+  { id = "vegetarian-hard-cheese", amount = 50, unit = "g" },
   { id = "spinach", amount = 200, unit = "g" },
   { id = "water", amount = 3, unit = "l" },
   { id = "all-purpose-flour", amount = 0.5, unit = "cup" },
@@ -3392,16 +3396,16 @@ ingredients = [
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
   { id = "semolina", amount = 0.5, unit = "cup" },
   { id = "butter", amount = 60, unit = "g" },
-  { id = "dried-sage", amount = 1, unit = "tsp" },
+  { id = "sage", amount = 12, unit = "leaf" },
 ]
 steps = [
   "Drain the ricotta in a sieve for 30 minutes.",
   "Blanch the spinach in plenty of boiling water for 1 minute, until wilted, then squeeze it very dry and chop it finely.",
-  "Mix the ricotta, spinach, all-purpose flour, grated nutmeg, a little of the salt and the black pepper into a soft dough.",
+  "Mix the ricotta, spinach, grated vegetarian hard cheese, all-purpose flour, grated nutmeg, a little of the salt and the black pepper into a soft dough.",
   "Spread the semolina on a tray, roll the mixture into walnut balls and roll them in the semolina.",
   "Chill the gnudi on the tray, uncovered, for 2 hours, so a thin semolina skin forms.",
   "Boil the gnudi in batches in the water, well salted, for 3 to 4 minutes, until they float and feel firm.",
-  "Meanwhile melt the butter in a wide pan with the dried sage for 2 to 3 minutes, until nutty and brown.",
+  "Meanwhile melt the butter in a wide pan over medium heat with the sage leaves for 2 to 3 minutes, until the butter smells nutty and the leaves crisp.",
   "Lift the gnudi with a slotted spoon into the butter and toss for 30 seconds, until coated.",
   "Taste and add more salt or black pepper if needed, and serve hot.",
 ]
@@ -3451,7 +3455,7 @@ moods = ["creamy", "smoky", "spicy"]
 also_known_as = ["rajas poblanas", "rajas con crema y elote"]
 pairs_with = ["01a24127-c9d2-7284-b4a6-79eb56d88906", "01a18c4a-5fb3-7bd1-9db2-f8d7f9200fcb"]  # Calabacitas, Fried Plantains
 ingredients = [
-  { id = "bell-pepper", amount = 4, unit = "medium" },
+  { id = "poblano-peppers", amount = 4, unit = "large" },
   { id = "jalapeno", amount = 2, unit = "piece" },
   { id = "oil", amount = 2, unit = "tbsp" },
   { id = "asafoetida", amount = 1, unit = "pinch" },
@@ -3461,17 +3465,16 @@ ingredients = [
   { id = "sour-cream", amount = 240, unit = "ml" },
   { id = "mozzarella", amount = 100, unit = "g" },
   { id = "corn-tortillas", amount = 8, unit = "piece" },
-  { id = "lime", amount = 1, unit = "medium" },
 ]
 steps = [
-  "Char the bell peppers and jalapenos over an open flame for 8 to 10 minutes, turning, until blackened all over.",
+  "Char the poblano peppers and jalapenos over an open flame for 8 to 10 minutes, turning, until blackened all over.",
   "Put them in a bowl and cover for 10 minutes, until the skins loosen, then peel, deseed and slice them into thin strips.",
   "Heat the oil in a pan over medium heat, add the asafoetida and sweetcorn and cook for 4 minutes, until lightly browned.",
   "Add the pepper strips, dried oregano and salt and cook for 2 minutes, until hot.",
-  "Lower the heat, stir in the sour cream and simmer gently for 3 minutes, until thick and creamy.",
+  "Turn the heat to low, stir in the sour cream and warm it through for 2 minutes without letting it boil, until creamy and coating the strips.",
   "Scatter over the mozzarella, cover and cook for 2 minutes, until melted.",
   "Warm the corn tortillas on a dry tawa for 30 seconds per side, until soft and spotted.",
-  "Taste and add more salt or lime juice if needed, and serve hot with the corn tortillas.",
+  "Taste and add more salt if needed, and serve hot with the corn tortillas.",
 ]
 
 [[recipe]]
@@ -3498,6 +3501,7 @@ ingredients = [
   { id = "coriander-seeds", amount = 1, unit = "tbsp" },
   { id = "dried-red-chillies", amount = 6, unit = "piece" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
+  { id = "tirphal", amount = 8, unit = "piece" },
   { id = "coconut", amount = 1, unit = "cup" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
@@ -3512,7 +3516,7 @@ steps = [
   "Rinse the toor dal and simmer it in some of the water over medium heat for 20 to 25 minutes, until soft, then whisk it smooth.",
   "Add the corn, drumsticks and flat beans with most of the rest of the water and the salt to the dal and simmer for 10 minutes, until half tender.",
   "Add the raw banana and pumpkin and simmer for 8 minutes, until everything is tender.",
-  "Add the coconut paste, tamarind pulp, jaggery and the rest of the water and simmer for 5 minutes, until thick enough to coat the vegetables.",
+  "Add the coconut paste, tamarind pulp, jaggery, the lightly crushed tirphal and the rest of the water and simmer for 5 minutes, until thick enough to coat the vegetables.",
   "Drizzle the coconut oil over the top.",
   "Taste and add more salt or tamarind if needed, and serve hot.",
 ]
@@ -3612,10 +3616,11 @@ ingredients = [
   { id = "ghee", amount = 2, unit = "tbsp" },
   { id = "carom-seeds", amount = 1, unit = "tsp" },
   { id = "asafoetida", amount = 2, unit = "pinch" },
+  { id = "gram-flour", amount = 2, unit = "tbsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
   { id = "coriander-powder", amount = 2, unit = "tsp" },
-  { id = "water", amount = 200, unit = "ml" },
+  { id = "water", amount = 300, unit = "ml" },
   { id = "salt", to_taste = true },
   { id = "jaggery", amount = 1, unit = "tbsp" },
   { id = "lemon", amount = 1, unit = "medium" },
@@ -3624,9 +3629,8 @@ ingredients = [
 steps = [
   "Drain and rinse the butter beans.",
   "Heat the ghee in a pan over medium heat, add the carom seeds and let them sizzle for 15 seconds, then add the asafoetida.",
-  "Add the turmeric, red chilli powder, coriander powder and a splash of the water and cook for 30 seconds, until fragrant.",
+  "Lower the heat, add the gram flour and roast for 1 to 2 minutes, stirring all the time, until light golden and fragrant, then add the turmeric, red chilli powder, coriander powder and a splash of the water and cook for 30 seconds.",
   "Add the butter beans, the rest of the water, the salt and the jaggery, cover and simmer for 8 to 10 minutes, until the butter beans soak up the masala and the gravy thickens.",
-  "Mash some of the butter beans against the pan to thicken the gravy further.",
   "Squeeze in the lemon juice and scatter over the chopped coriander leaves.",
   "Taste and add more salt, jaggery or lemon juice if needed, and serve hot.",
 ]
@@ -3779,9 +3783,10 @@ steps = [
   "Finely chop the green chillies and coriander leaves.",
   "Mix the whole-wheat flour with the cumin seeds, crushed dried pomegranate seeds, black pepper, salt, crushed dried fenugreek leaves, green chillies and coriander leaves.",
   "Rub in half the ghee until crumbly, then add the water a little at a time and knead to a stiff dough. Rest it for 10 minutes.",
-  "Divide the dough into balls about 6 cm across and roll every ball into a thick round about 12 cm across, then prick it all over.",
-  "Heat a tawa over medium-low heat for 2 minutes, until hot, and cook the koki for 2 minutes per side, until set and spotted.",
-  "Drizzle with the rest of the ghee and cook over low heat for 4 to 5 minutes, turning and pressing, until deep golden and crisp right through.",
+  "Divide the dough into balls about 6 cm across and roll every ball into a thick disc about 8 cm across.",
+  "Heat a tawa over medium heat for 2 minutes, until hot, and cook every disc for 1 to 2 minutes per side, until just set and pale spotted, then lift it off.",
+  "Roll every half-cooked disc out again to about 13 cm across, leaving the edges cracked, and prick it all over.",
+  "Return every koki to the tawa, drizzle with the rest of the ghee and cook over low heat for 4 to 5 minutes, turning and pressing, until deep golden and crisp right through.",
   "Taste the first koki and knead a little more salt into the rest of the dough if needed. Serve hot.",
 ]
 
@@ -3942,7 +3947,7 @@ moods = ["savoury", "light", "comforting"]
 also_known_as = ["kara pidi kozhukattai", "uppu kozhukattai"]
 pairs_with = ["01a18b54-81e4-7c4f-bc3c-963a4f227de4", "01a18b54-81fb-7b02-a01b-8336a10cf2c5"]  # Gunpowder (Podi), Filter Coffee
 ingredients = [
-  { id = "ghee", amount = 1, unit = "tbsp" },
+  { id = "ghee", amount = 1.5, unit = "tbsp" },
   { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
   { id = "urad-dal", amount = 1, unit = "tsp" },
   { id = "chana-dal", amount = 1, unit = "tbsp" },
@@ -3955,11 +3960,11 @@ ingredients = [
   { id = "coconut", amount = 0.25, unit = "cup" },
 ]
 steps = [
-  "Heat the ghee in a pan, add the mustard seeds and let them pop for 20 seconds, then add the urad dal and chana dal and fry for 30 seconds, until golden. Add the chopped green chillies, curry leaves and asafoetida.",
+  "Heat most of the ghee in a pan, add the mustard seeds and let them pop for 20 seconds, then add the urad dal and chana dal and fry for 30 seconds, until golden. Add the chopped green chillies, curry leaves and asafoetida.",
   "Pour in the water with the salt and boil for 2 minutes, until it bubbles hard.",
   "Lower the heat, add the rice flour in a stream and cook for 3 to 4 minutes, stirring, until it comes together into a soft dough that leaves the pan.",
   "Stir in the coconut, cover and cool for 10 minutes, until you can handle it.",
-  "Knead the dough smooth with oiled hands and squeeze handfuls into ovals, leaving finger marks.",
+  "Knead the dough smooth with hands greased with the rest of the ghee, and squeeze handfuls into ovals, leaving finger marks.",
   "Steam for 10 to 12 minutes, until shiny and no longer sticky.",
   "Taste one and sprinkle a little more salt over the rest if needed. Serve warm.",
 ]
@@ -3978,7 +3983,7 @@ also_known_as = ["jain raj kachori chaat"]
 pairs_with = ["01a188e4-2cf8-7c0a-8505-3c257a0d73d6", "01a15175-3c2a-7329-8454-367648dbe421"]  # Jaljeera, Nimbu Pani
 ingredients = [
   { id = "all-purpose-flour", amount = 1, unit = "cup" },
-  { id = "semolina", amount = 2, unit = "tbsp" },
+  { id = "semolina", amount = 5, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "baking-soda", amount = 1, unit = "pinch" },
   { id = "oil", amount = 500, unit = "ml" },
@@ -4102,7 +4107,7 @@ weather = ["rainy-day-cosy"]
 also_known_as = ["jain jodhpuri mirchi bada", "jain mirchi bada"]
 pairs_with = ["01a188e4-2cd7-70b5-a340-42122d9c8976", "01a18bae-8f44-7c2a-a430-1b91b02ba245"]  # Imli Chutney, Kokum Sharbat
 ingredients = [
-  { id = "green-chillies", amount = 8, unit = "piece" },
+  { id = "bhavnagri-chillies", amount = 8, unit = "piece" },
   { id = "raw-banana", amount = 2, unit = "medium" },
   { id = "water", amount = 150, unit = "ml" },
   { id = "dry-mango-powder", amount = 1, unit = "tsp" },
@@ -4117,11 +4122,11 @@ ingredients = [
   { id = "oil", amount = 500, unit = "ml" },
 ]
 steps = [
-  "Pick the thickest, mildest green chillies, slit them lengthwise without cutting through and scrape out the seeds.",
+  "Slit the bhavnagri chillies lengthwise without cutting through and scrape out the seeds.",
   "Boil the raw bananas in their skins in plenty of water for 15 minutes, until tender, then peel and mash them.",
-  "Mix the raw banana with the dry mango powder, coriander powder, crushed fennel seeds, half the turmeric, a little salt and the chopped coriander leaves, and stuff the green chillies.",
+  "Mix the raw banana with the dry mango powder, coriander powder, crushed fennel seeds, half the turmeric, a little salt and the chopped coriander leaves, and stuff the bhavnagri chillies.",
   "Whisk the gram flour with the carom seeds, baking soda, the rest of the turmeric, the rest of the salt adding the water a little at a time, for a thick coating batter.",
-  "Heat the oil in a deep pan to 175°C, dip the stuffed green chillies in the batter and fry them for 4 to 5 minutes, turning, until crisp and golden.",
+  "Heat the oil in a deep pan to 175°C, dip the stuffed bhavnagri chillies in the batter and fry them for 4 to 5 minutes, turning, until crisp and golden.",
   "Drain on paper, then fry them again for 1 minute at 190°C, until extra crisp.",
   "Taste one and sprinkle a little more salt over the rest if needed, and serve hot.",
 ]
@@ -4223,10 +4228,9 @@ ingredients = [
   { id = "rice-vinegar", amount = 3, unit = "tbsp" },
   { id = "water", amount = 45, unit = "ml" },
   { id = "salt", to_taste = true },
-  { id = "peanuts", amount = 2, unit = "tbsp" },
+  { id = "peanuts", amount = 3, unit = "tbsp" },
   { id = "birds-eye-chillies", amount = 1, unit = "piece" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
-  { id = "cornflour", amount = 3, unit = "tbsp" },
   { id = "oil", amount = 400, unit = "ml" },
 ]
 steps = [
@@ -4234,7 +4238,7 @@ steps = [
   "Simmer the sugar, rice vinegar, water and a little of the salt for 3 minutes, until syrupy, then cool.",
   "Dry-roast the peanuts for 3 to 4 minutes, until golden, then crush them.",
   "Stir the chopped bird's eye chillies, peanuts and chopped coriander leaves into the syrup to make the dip.",
-  "Pat the tofu dry and toss it in the cornflour with the rest of the salt.",
+  "Pat the tofu very dry with paper and sprinkle it with the rest of the salt.",
   "Heat the oil in a deep pan to 180°C and fry the tofu in batches for 5 to 6 minutes, until puffed, crisp and golden.",
   "Drain on paper. Taste the dip and add more salt or rice vinegar if needed, and serve hot with the dip.",
 ]
@@ -4468,7 +4472,7 @@ steps = [
   "Mix the all-purpose flour, baking powder and salt in a bowl.",
   "Rub in the butter until the mixture looks like crumbs.",
   "Add the water, warm, and knead for 3 to 4 minutes, until smooth.",
-  "Divide the dough into balls about 4 cm across, cover and rest them for 20 minutes.",
+  "Divide the dough into balls about 4 cm across, cover and rest them for 30 minutes, until relaxed and easy to roll.",
   "Roll every ball into a thin round about 20 cm across.",
   "Cook them in turn on a hot dry tawa for 30 to 45 seconds per side, until puffed with brown spots.",
   "Stack them in a clean cloth so they stay soft.",
@@ -4538,7 +4542,7 @@ ingredients = [
   { id = "cumin-powder", amount = 0.5, unit = "tsp" },
   { id = "dried-oregano", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "mozzarella", amount = 60, unit = "g" },
+  { id = "cheddar", amount = 60, unit = "g" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
 ]
 steps = [
@@ -4546,7 +4550,7 @@ steps = [
   "Heat the oil and butter in a pan over medium heat, add the asafoetida and jalapeno and cook for 1 minute, until fragrant.",
   "Add the zucchini and sweetcorn and cook for 5 to 6 minutes, stirring, until the zucchini is lightly browned but still firm.",
   "Add the tomato, cumin powder, dried oregano and salt and cook for 3 minutes, until the tomato collapses.",
-  "Scatter over the mozzarella, cover and cook for 1 to 2 minutes, until melted.",
+  "Scatter over the cheddar, cover and cook over low heat for 1 to 2 minutes, until it melts.",
   "Chop the coriander leaves and scatter them over.",
   "Taste and add more salt if needed, and serve hot.",
 ]
@@ -4628,7 +4632,7 @@ steps = [
 id = "01a24127-c9d5-71d2-8021-e4fc5a94a902"
 name = "Jain Sol Kadhi"
 serves = 4
-prep_minutes = 40
+prep_minutes = 15
 cook_minutes = 0
 cuisine = "west-indian"
 courses = ["drinks"]

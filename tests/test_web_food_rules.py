@@ -99,7 +99,10 @@ def test_web_halal_meat_ids_are_the_catalog_meat_halal_keeps() -> None:
         for i, item in known.items()
         if item.get("diet") == "non_veg" and item["category"] in HALAL_SOURCE_CATEGORIES
     }
-    assert _web_list("HALAL_MEAT_IDS") == (meat - NOT_HALAL_IDS) | {"chicken-stock"}
+    assert _web_list("HALAL_MEAT_IDS") == (meat - NOT_HALAL_IDS) | {
+        "chicken-stock",
+        "beef-stock",
+    }
 
 
 def test_web_rennet_cheese_ids_are_catalog_dairy_halal_keeps() -> None:
@@ -110,14 +113,15 @@ def test_web_rennet_cheese_ids_are_catalog_dairy_halal_keeps() -> None:
     assert ids & NOT_HALAL_IDS == set(), "Halal hides these recipes already"
 
 
-# Dairy that is not set with rennet: milks, creams, butter, eggs and the
-# acid-set cheeses. A new catalog cheese must land in one list or the other.
+# Dairy that is not set with rennet: milks, creams, butter, eggs, the
+# acid-set and whey cheeses, and hard cheese sold as vegetarian (microbial
+# rennet). A new catalog cheese must land in one list or the other.
 NOT_RENNET_DAIRY = {
     "butter", "buttermilk", "chhena", "condensed-milk", "cream", "cream-cheese",
     "creme-fraiche", "curd", "dairy-whitener", "duck-egg", "egg", "evaporated-milk",
     "ghee", "hung-curd", "kefir", "khoa", "malai", "mascarpone", "milk",
-    "milk-powder", "paneer", "quail-egg", "ricotta", "sour-cream",
-    "vanilla-ice-cream", "whipping-cream",
+    "milk-powder", "paneer", "quail-egg", "ricotta", "ricotta-salata", "sour-cream",
+    "vanilla-ice-cream", "vegetarian-hard-cheese", "whipping-cream",
 }  # fmt: skip
 
 

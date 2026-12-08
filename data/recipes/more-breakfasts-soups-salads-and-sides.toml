@@ -327,6 +327,7 @@ ingredients = [
   { id = "white-bread", amount = 4, unit = "slice" },
   { id = "dijon-mustard", amount = 2, unit = "tsp" },
   { id = "ham", amount = 100, unit = "g" },
+  { id = "turkey", amount = 100, unit = "g" },
   { id = "gruyere", amount = 80, unit = "g" },
   { id = "egg", amount = 2, unit = "large" },
   { id = "milk", amount = 60, unit = "ml" },
@@ -337,7 +338,7 @@ ingredients = [
 ]
 steps = [
   "Spread half the white bread slices thinly with the dijon mustard. Slice the gruyere.",
-  "Layer the ham and gruyere on top and close with the other slices, pressing down firmly.",
+  "Layer the ham, turkey and gruyere on top and close with the other slices, pressing down firmly.",
   "Whisk the eggs, milk and salt in a shallow dish.",
   "Melt the butter in a frying pan over medium-low heat until it foams.",
   "Dip each sandwich in the egg mixture for 10 seconds a side, let the excess drip off and lay it in the pan.",
@@ -382,7 +383,7 @@ id = "01a23c25-f91d-7bf9-9f64-fcc73469532a"
 name = "Huevos a La Flamenca"
 serves = 4
 prep_minutes = 15
-cook_minutes = 30
+cook_minutes = 40
 cuisine = "spanish-portuguese"
 courses = ["breakfast", "mains"]
 moods = ["savoury", "smoky", "hearty"]
@@ -395,6 +396,7 @@ ingredients = [
   { id = "chorizo", amount = 120, unit = "g" },
   { id = "ham", amount = 60, unit = "g" },
   { id = "bell-pepper", amount = 1, unit = "medium" },
+  { id = "potato", amount = 2, unit = "medium" },
   { id = "smoked-paprika", amount = 1, unit = "tsp" },
   { id = "canned-tomatoes", amount = 400, unit = "g" },
   { id = "salt", amount = 0.5, unit = "tsp" },
@@ -407,6 +409,7 @@ steps = [
   "Dice the chorizo, ham and bell pepper. Chop the onion, slice the garlic and chop the parsley.",
   "Heat the olive oil in a wide ovenproof pan over medium heat. Cook the chorizo and ham for 3 minutes, until the chorizo releases its red fat.",
   "Lift out half the chorizo and ham for the top.",
+  "Peel and dice the potato into 1 cm cubes and fry it in the chorizo fat for 8 to 10 minutes, until golden and just tender.",
   "Add the onion and bell pepper and cook for 8 minutes, until soft.",
   "Add the garlic and smoked paprika and stir for 1 minute.",
   "Add the canned tomatoes and salt and simmer for 10 minutes, until thick. Stir in the peas and taste.",
@@ -441,7 +444,7 @@ ingredients = [
   { id = "carrot", amount = 2, unit = "medium" },
   { id = "celery", amount = 2, unit = "piece" },
   { id = "chicken-stock", amount = 2, unit = "l" },
-  { id = "pasta", amount = 120, unit = "g" },
+  { id = "orzo", amount = 120, unit = "g" },
   { id = "spinach", amount = 150, unit = "g" },
 ]
 steps = [
@@ -451,7 +454,7 @@ steps = [
   "Dice the onion, carrots and celery.",
   "Heat the olive oil in a large pot over medium heat and cook the onion, carrots and celery for 8 minutes, until soft.",
   "Pour in the chicken stock and bring to the boil. Lower to a simmer, drop in the meatballs and cook for 10 minutes.",
-  "Add the pasta and simmer for 8 to 10 minutes, until the pasta is tender and the meatballs are cooked through.",
+  "Add the orzo and simmer for 8 to 10 minutes, until the orzo is tender and the meatballs are cooked through.",
   "Stir in the spinach for 1 minute, until wilted.",
   "Beat the other egg with a little of the parmesan and drizzle it into the simmering soup, stirring gently, so it sets in thin strands.",
   "Taste for salt and serve with the rest of the parmesan and parsley scattered over.",
@@ -781,7 +784,7 @@ steps = [
 id = "01a23c27-3741-7c75-8c1c-38be79cab59c"
 name = "Miyeok Guk"
 serves = 4
-prep_minutes = 40
+prep_minutes = 10
 cook_minutes = 35
 cuisine = "korean"
 courses = ["soups"]
@@ -814,7 +817,7 @@ steps = [
 id = "01a23c27-3742-75bb-9371-84782d1ebd4c"
 name = "Tteokguk"
 serves = 4
-prep_minutes = 40
+prep_minutes = 15
 cook_minutes = 30
 cuisine = "korean"
 courses = ["soups", "mains"]
