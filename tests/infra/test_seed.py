@@ -233,6 +233,7 @@ READY_MADE_WITHOUT_ALLIUMS: frozenset[str] = frozenset(
         "preserved-lemon",  # lemons cured in salt and their juice
         "sake",
         "shaoxing-wine",
+        "truffle-oil",  # oil with truffle aroma or pieces: a fungus
         "vegetarian-oyster-sauce",  # mushroom extract, soy and sugar
         "wasabi",  # horseradish, mustard and wasabi root
         "ya-cai",  # mustard stems preserved with salt and sugar

@@ -435,7 +435,7 @@ pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a188ea-3cba-7699-b681-9
 ingredients = [
   { id = "toor-dal", amount = 0.5, unit = "cup" },
   { id = "chana-dal", amount = 0.5, unit = "cup" },
-  { id = "water", to_taste = true },
+  { id = "water", amount = 3, unit = "cup" },
   { id = "ginger", amount = 1, unit = "tsp" },
   { id = "fennel-seeds", amount = 0.5, unit = "tsp" },
   { id = "asafoetida", amount = 1, unit = "pinch" },
@@ -447,7 +447,7 @@ ingredients = [
   { id = "coconut", amount = 2, unit = "tbsp" },
 ]
 steps = [
-  "Rinse the toor dal and chana dal and soak them together in plenty of water for 2 hours.",
+  "Rinse the toor dal and chana dal and soak them together in the water for 2 hours.",
   "Drain the dals and grind them with the ginger, fennel seeds, asafoetida and salt to a coarse, thick paste without adding water.",
   "Finely chop the onion and curry leaves and mix them into the paste.",
   "Shape the paste into balls about 4 cm across and steam them for 12 minutes, until firm and a knife comes out clean.",
@@ -2647,12 +2647,11 @@ ingredients = [
 steps = [
   "The night before, finely chop the onion and garlic. Heat the oil in a pan and cook them for 3 minutes, until soft.",
   "Add the chicken mince, curry powder, dried thyme, allspice and salt and cook for 6 minutes, breaking it up, until no pink remains.",
-  "Stir in the breadcrumbs and water and cook for 1 minute, until thick and moist. Cool and chill overnight.",
+  "Stir in the breadcrumbs and water and cook for 1 minute, until thick and moist. Taste and add more salt if needed, then cool and chill overnight.",
   "In the morning, heat the oven to 200°C and line a tray with baking paper.",
   "Dust the work surface with the turmeric and roll the shortcrust pastry out on it, folding it over and rolling again until it is evenly yellow, then roll it out thinly and cut rounds about 12 cm across.",
   "Spoon the filling onto half of each round, fold over and crimp the edges with a fork.",
   "Bake for 22 minutes, until golden and the filling is piping hot.",
-  "Taste a little of the filling before baking the next batch and add salt if needed.",
   "Cool the patties completely on a rack before closing the tiffin box, so steam doesn't make the pastry soggy.",
 ]
 
@@ -3224,7 +3223,7 @@ steps = [
   "Spread each one thickly with hummus, leaving a 1 cm border along the top edge.",
   "Scatter over the carrot, cheddar and spinach, then roll up tightly.",
   "Taste a little of the hummus and add salt if needed. Wrap each roll in baking paper and chill for 10 minutes so it holds its shape.",
-  "Cut each roll into 5 pinwheels and pack them snugly, cut side up, in the tiffin box.",
+  "Cut each roll into slices about 2.5 cm thick with a serrated knife and pack them snugly, cut side up, in the tiffin box.",
 ]
 
 [[recipe]]
@@ -6975,12 +6974,14 @@ ingredients = [
   { id = "oil", amount = 2, unit = "tbsp" },
 ]
 steps = [
-  "Mix the whole-wheat flour with a little of the salt and the water to a soft dough, then divide it into balls about 5 cm across, then roll each into a thin 18 cm round and cook it on a hot tawa for 1 minute per side. Set aside.",
+  "Knead the whole-wheat flour with a little of the salt and enough of the water to a soft dough.",
+  "Roll small balls of dough into thin rounds.",
+  "Cook each round on a hot tawa on medium-high heat for about 1 minute per side, until brown-spotted, then keep covered.",
   "Wash and dry the okra, trim the ends and slit each one lengthways.",
-  "Dry-roast the gram flour in a pan for 3 minutes, until it smells nutty, then mix it with the coriander powder, crushed fennel seeds, dry mango powder, turmeric and the rest of the salt.",
+  "Lightly crush the fennel seeds. Dry-roast the gram flour in a pan for 3 minutes, until it smells nutty, then mix it with the coriander powder, crushed fennel seeds, dry mango powder, turmeric and the rest of the salt.",
   "Stuff the okra with this gram flour masala.",
   "Heat the oil in a wide pan on medium-low, add the stuffed okra in a single layer and cook uncovered for 15 to 18 minutes, turning gently every few minutes, until fork tender, lightly browned and not slimy.",
-  "Taste one and add a little salt to the masala if needed.",
+  "Taste one okra and sprinkle over a little salt if needed.",
   "Lay the okra along each round, roll up, then cool and wrap each roll in baking paper in the tiffin box.",
 ]
 
@@ -7493,7 +7494,9 @@ ingredients = [
 steps = [
   "The night before, boil the potato for 15 to 20 minutes, until soft, then peel and chill it overnight.",
   "In the morning, soak the soya chunks in plenty of hot water for 10 minutes, then drain, squeeze and grind them coarsely.",
-  "Mix the whole-wheat flour with a little salt and water to a soft dough, then divide it into balls about 5 cm across, then roll each into a thin 18 cm round and cook it on a hot tawa for 1 minute per side.",
+  "Knead the whole-wheat flour with a little salt and enough of the water to a soft dough.",
+  "Roll small balls of dough into thin rounds.",
+  "Cook each round on a hot tawa on medium-high heat for about 1 minute per side, until brown-spotted, then keep covered.",
   "Dry-roast the gram flour in a pan for 2 to 3 minutes, until nutty. Grate the boiled potato and paneer and mix with the ground soya, ginger-garlic paste, garam masala, roasted gram flour and the rest of the salt, kneading until it holds firmly around a skewer, then shape around skewers into seekhs.",
   "Heat the oven to 220°C, lay the seekhs on a lined tray brushed with the oil and bake for 20 to 25 minutes, turning every 7 minutes, until golden brown, firm and lightly charred at the edges.",
   "Thinly slice the onion, taste a seekh and add a little salt if needed.",
@@ -7633,7 +7636,9 @@ ingredients = [
 ]
 steps = [
   "The night before, cut the boneless chicken breast into thin strips and mix with the curd, ginger-garlic paste, garam masala, juice from the lemon and salt. Chill overnight.",
-  "In the morning, mix the whole-wheat flour with a little salt and water to a soft dough, then divide it into balls about 5 cm across, then roll each into a thin 18 cm round and cook it on a hot tawa for 1 minute per side.",
+  "In the morning, knead the whole-wheat flour with a little salt and enough of the water to a soft dough.",
+  "Roll small balls of dough into thin rounds.",
+  "Cook each round on a hot tawa on medium-high heat for about 1 minute per side, until brown-spotted, then keep covered so they stay soft.",
   "Heat the oil in a pan and cook the chicken for 8 minutes, until golden and cooked through with no pink inside.",
   "Grate the cheddar and thinly slice the onion.",
   "Taste a little of the chicken and add a little salt if needed.",

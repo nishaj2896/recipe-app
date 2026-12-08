@@ -61,8 +61,8 @@ ingredients = [
 ]
 steps = [
   "Melt most of the butter and keep it warm. Squeeze the lemon.",
-  "Separate two of the eggs, keeping the whites for another use.",
-  "Bring a little of the water to a bare simmer in a pan. Whisk the two yolks with the lemon juice and a little of the salt in a heatproof bowl set over it for 2 to 3 minutes, until thick and pale.",
+  "Separate the eggs for the sauce, keeping the whites for another use.",
+  "Bring a little of the water to a bare simmer in a pan. Whisk the yolks with the lemon juice and a little of the salt in a heatproof bowl set over it for 2 to 3 minutes, until thick and pale.",
   "Take the bowl off the heat and add the warm butter in a thin stream, whisking constantly, until thick and glossy. Add a few drops of warm water if it gets too thick. Keep warm over the pan with the heat off.",
   "Wilt the spinach in the rest of the butter in a frying pan over medium heat for 2 minutes.",
   "Season the spinach with the nutmeg and a little salt, then squeeze out any liquid.",
@@ -190,14 +190,14 @@ ingredients = [
   { id = "coconut-milk", amount = 200, unit = "ml" },
   { id = "pandan-leaves", amount = 3, unit = "leaf" },
   { id = "salt", amount = 1, unit = "pinch" },
-  { id = "water", to_taste = true },
+  { id = "water", amount = 1, unit = "l" },
   { id = "white-bread", amount = 8, unit = "slice" },
   { id = "butter", amount = 60, unit = "g" },
 ]
 steps = [
   "Whisk the eggs and sugar in a heatproof bowl until the sugar mostly dissolves.",
   "Whisk in the coconut milk and salt. Knot the pandan leaves and add them.",
-  "Bring the water to a bare simmer in a pan and set the bowl over it.",
+  "Bring the water to a bare simmer in a pan and set the bowl over it, without the bowl touching the water. Top up with hot water if the pan runs low.",
   "Cook for 35 to 40 minutes, stirring every few minutes and scraping the sides, until thick enough to coat a spoon heavily. Remove the pandan leaves.",
   "Push the kaya through a sieve for a smoother spread. It thickens as it cools; keep it in a clean jar in the fridge for up to a week.",
   "Toast the white bread until golden and crisp. Trim off the crusts.",
@@ -267,7 +267,7 @@ ingredients = [
   { id = "strawberries", amount = 150, unit = "g" },
 ]
 steps = [
-  "Mix the rolled oats, milk, plain yogurt, raisins and honey in a bowl.",
+  "Mix the rolled oats, milk, curd, raisins and honey in a bowl.",
   "Squeeze the lemon.",
   "Coarsely grate half the apples, skin on, straight into the bowl and stir in the lemon juice at once so they don't brown.",
   "Cover and chill for at least 8 hours or overnight, until the oats are soft and creamy.",
