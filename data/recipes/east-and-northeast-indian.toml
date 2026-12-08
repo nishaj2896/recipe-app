@@ -695,7 +695,7 @@ id = "01a18b6e-647b-7878-a77e-44bf0f676105"
 name = "Jhalmuri"
 serves = 2
 prep_minutes = 10
-cook_minutes = 0
+cook_minutes = 15
 image = { version = "8c264bd2f457", sizes = [400, 800], alt = "Jhalmuri, puffed rice with onion, tomato, cucumber, peanuts and sev" }
 cuisine = "east-indian"
 courses = ["snacks-starters"]
@@ -704,6 +704,7 @@ weather = ["rainy-day-cosy", "breezy-evening"]
 also_known_as = ["jhal muri"]
 ingredients = [
   { id = "puffed-rice", amount = 3, unit = "cup" },
+  { id = "potato", amount = 1, unit = "small" },
   { id = "onion", amount = 1, unit = "small" },
   { id = "tomato", amount = 1, unit = "small" },
   { id = "cucumber", amount = 0.5, unit = "medium" },
@@ -718,8 +719,9 @@ ingredients = [
 ]
 steps = [
   "Dry roast the peanuts in a pan over medium heat for 4 minutes, until crisp. Cool.",
+  "Boil the potato for 15 to 20 minutes, until tender. Peel and dice it.",
   "Finely chop the onion, tomato, cucumber, green chilli and coriander leaves.",
-  "Put the puffed rice in a large bowl with the vegetables, peanuts, chaat masala and salt.",
+  "Put the puffed rice in a large bowl with the potato, vegetables, peanuts, chaat masala and salt.",
   "Drizzle the raw mustard oil and lemon juice over and toss quickly with your hands until everything is coated.",
   "Taste and adjust the salt and lemon. Top with the sev and eat straight away, before it goes soft.",
 ]
@@ -797,7 +799,7 @@ id = "01a18b6e-6482-79e4-9f51-d47fa2b22864"
 name = "Kolkata Egg Roll"
 serves = 4
 prep_minutes = 15
-cook_minutes = 20
+cook_minutes = 30
 image = { version = "910ba83cc92f", sizes = [400, 800], alt = "Kolkata egg roll with onion and cucumber, wrapped in white paper" }
 cuisine = "street-food"
 courses = ["snacks-starters"]
@@ -821,8 +823,9 @@ ingredients = [
 steps = [
   "Mix the all-purpose flour with a spoonful of the oil and salt, add the water little by little and knead into a soft dough. Rest for 30 minutes.",
   "Slice the onion and cucumber thinly and chop the green chillies.",
-  "Divide the dough into balls about 5 cm across and roll each into a thin round about 20 cm across.",
-  "Cook a round on a hot griddle over medium heat for 1 minute per side, until spotted, with a little oil.",
+  "Divide the dough into balls about 5 cm across. Roll each into a thin round, brush with a little of the oil, dust with a little of the all-purpose flour, cut from the centre to the edge and roll it up into a cone. Press the cone flat and rest the coils, covered, for 5 minutes.",
+  "Roll each coil into a round about 22 cm across without pressing hard, so the layers stay.",
+  "Cook a paratha on a griddle over medium heat with a little oil for 2 to 3 minutes, turning often and pressing the edges, until golden, flaky and crisp at the edges.",
   "Beat one egg with some of the salt and pour it onto the griddle. Lay the paratha on top straight away and press. Cook for 1 minute, until the egg sets and sticks, then flip and cook for 30 seconds.",
   "Lay the paratha egg side up. Put a line of onion, cucumber and green chillies down the middle, squeeze over lemon juice, sprinkle chaat masala and drizzle the ketchup and hot sauce.",
   "Roll it up tightly and wrap the bottom half in paper. Repeat with the rest and serve hot.",
@@ -873,7 +876,7 @@ id = "01a18b6e-6487-70ca-b8aa-f171aefdac39"
 name = "Mishti Doi"
 serves = 6
 prep_minutes = 10
-cook_minutes = 30
+cook_minutes = 45
 plan_ahead = { wait_minutes = 600, note = "set the curd for 8 hours" }
 image = { version = "3f06128da272", sizes = [400, 800], alt = "Mishti doi in a clay pot with a spoonful taken out" }
 cuisine = "east-indian"
@@ -888,7 +891,7 @@ ingredients = [
   { id = "water", amount = 2, unit = "tbsp" },
 ]
 steps = [
-  "Boil the milk in a heavy pan and simmer on low heat for 20 minutes, stirring often, until reduced by about a third.",
+  "Boil the milk in a heavy pan and simmer on low heat for 35 to 40 minutes, stirring often and scraping the sides, until reduced to about half and slightly thick.",
   "Meanwhile, heat a third of the sugar with the water in a small pan over medium heat, without stirring, until it turns a deep amber caramel.",
   "Pour the caramel carefully into the hot milk with the rest of the sugar. It will hiss. Stir until it all dissolves.",
   "Cool the milk until it feels just warm on your finger, about 40°C.",
@@ -996,7 +999,7 @@ cuisine = "east-indian"
 courses = ["mains"]
 moods = ["savoury", "comforting", "light"]
 also_known_as = ["dalma"]
-pairs_with = ["01a18b6e-6499-77e1-a914-d4c9a399db81", "01a18b6c-2314-7050-bfd8-e8715f0078ad"]  # Santula, Begun Bhaja
+pairs_with = ["01a18b6e-6499-77e1-a914-d4c9a399db81", "01a18b6c-2314-7050-bfd8-e8715f0078ad"]  # Dudha Santula, Begun Bhaja
 ingredients = [
   { id = "toor-dal", amount = 0.75, unit = "cup" },
   { id = "raw-banana", amount = 1, unit = "small" },
@@ -1093,19 +1096,20 @@ id = "01a18b6e-6496-7e21-90e9-1cd2659819ba"
 name = "Machha Besara"
 serves = 4
 prep_minutes = 15
-cook_minutes = 25
+cook_minutes = 35
 image = { version = "8266980d2d79", sizes = [400, 800], alt = "Machha besara, fish in a yellow mustard gravy" }
 cuisine = "east-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
 also_known_as = ["macha besara"]
-pairs_with = ["01a18b6e-6499-77e1-a914-d4c9a399db81", "01a18b6e-6490-7cba-afad-65572d8f90dc"]  # Santula, Dalma (Odisha)
+pairs_with = ["01a18b6e-6499-77e1-a914-d4c9a399db81", "01a18b6e-6490-7cba-afad-65572d8f90dc"]  # Dudha Santula, Dalma (Odisha)
 ingredients = [
   { id = "rohu", amount = 500, unit = "g" },
   { id = "yellow-mustard-seeds", amount = 2, unit = "tbsp" },
   { id = "garlic", amount = 4, unit = "clove" },
   { id = "green-chillies", amount = 3, unit = "piece" },
   { id = "tomato", amount = 1, unit = "medium" },
+  { id = "raw-mango", amount = 0.5, unit = "small" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "panch-phoron", amount = 1, unit = "tsp" },
   { id = "dried-red-chillies", amount = 1, unit = "piece" },
@@ -1119,13 +1123,13 @@ steps = [
   "Heat the mustard oil in a wide pan over high heat until it just smokes, then lower to medium. Fry the fish for 3 minutes per side. Lift it out.",
   "Add the panch phoron and dried red chilli to the mustard oil and let them crackle.",
   "Add the chopped tomato and cook for 3 minutes. Add the mustard paste, the rest of the turmeric and the rest of the water.",
-  "Simmer for 5 minutes, add the fish and the other green chilli, and simmer for 5 minutes more.",
+  "Cover and simmer on low heat for 10 to 12 minutes, until the raw smell of the mustard is gone and the mustard oil shows at the edges, then add the fish, the raw mango, cut into wedges, and the other green chilli, and simmer on low heat for 6 to 8 minutes more, until the raw mango is soft and the gravy is sharp and tangy.",
   "Taste for salt and serve hot.",
 ]
 
 [[recipe]]
 id = "01a18b6e-6499-77e1-a914-d4c9a399db81"
-name = "Santula"
+name = "Dudha Santula"
 serves = 4
 prep_minutes = 15
 cook_minutes = 20
@@ -1134,6 +1138,7 @@ cuisine = "east-indian"
 courses = ["sides"]
 moods = ["light", "savoury"]
 weather = ["under-the-weather"]
+also_known_as = ["milk santula"]
 pairs_with = ["01a18b6e-6490-7cba-afad-65572d8f90dc", "01a18b6e-6492-7b61-aed4-3332d9ef6f29", "01a18b6e-6496-7e21-90e9-1cd2659819ba"]  # Dalma (Odisha), Pakhala Bhata, Machha Besara
 ingredients = [
   { id = "potato", amount = 1, unit = "medium" },

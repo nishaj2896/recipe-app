@@ -40,13 +40,13 @@ ingredients = [
   { id = "ghee", amount = 0.5, unit = "cup" },
   { id = "oil", amount = 0.5, unit = "cup" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 10, unit = "cup" },
+  { id = "water", amount = 7, unit = "cup" },
 ]
 steps = [
   "Rinse the broken wheat, chana dal, masoor dal, moong dal and urad dal together in several changes of water and soak them in plenty of water for 3 hours. Drain.",
   "Thinly slice the onions. Heat the oil in a heavy pan over medium heat and fry them for 15 to 18 minutes, stirring often, until deep brown and crisp. Lift them out and drain. Fry the cashews in the same oil for 1 minute, until golden.",
   "In the same oil, fry the ginger garlic paste and green chillies for 1 minute. Add the mutton, turmeric, red chilli powder and salt and sear for 8 minutes.",
-  "Stir in the curd, half the fried onions, half the garam masala and half the mint and coriander leaves. Add half the water, cover and simmer on low heat for 60 minutes, until the mutton falls off the bone.",
+  "Stir in the curd, half the fried onions, half the garam masala and half the mint and coriander leaves. Add a third of the water, cover and simmer on low heat for 60 minutes, until the mutton falls off the bone.",
   "Meanwhile, simmer the soaked wheat and dals with the rest of the water and salt in a covered pan over low heat for 45 to 50 minutes, until completely soft. Blend or mash to a smooth paste.",
   "Lift the bones out of the mutton and shred the meat finely. Stir the meat and its gravy into the wheat paste.",
   "Cook on low heat for 25 to 30 minutes, beating hard with a wooden spoon or masher every few minutes, until the haleem turns sticky, stretchy and smooth.",
@@ -92,7 +92,7 @@ steps = [
 [[recipe]]
 id = "01a18bb5-de44-75ae-a292-eacaadbb0d01"
 name = "Dum ka Chicken"
-serves = 4
+serves = 6
 prep_minutes = 20
 cook_minutes = 45
 plan_ahead = { wait_minutes = 120, note = "marinate for 2 hours" }
@@ -184,7 +184,7 @@ weather = ["cosy-night-in", "under-the-weather"]
 also_known_as = ["marag"]
 pairs_with = ["01a188ac-05ad-7540-a452-90d483cf792b", "01a18bb5-de47-78dd-bb0e-531c1d8ba79c"]  # Butter Naan, Shikampuri Kebab
 ingredients = [
-  { id = "mutton", amount = 750, unit = "g" },
+  { id = "mutton", amount = 500, unit = "g" },
   { id = "cashews", amount = 20, unit = "piece" },
   { id = "almonds", amount = 15, unit = "piece" },
   { id = "curd", amount = 0.5, unit = "cup" },
@@ -219,7 +219,7 @@ id = "01a18bb5-de4b-7a71-b8ad-29efc0aec3a4"
 name = "Khatti Dal"
 serves = 4
 prep_minutes = 10
-cook_minutes = 35
+cook_minutes = 55
 image = { version = "316f0a2ab242", sizes = [400, 800], alt = "Khatti dal, a tangy yellow toor dal with garlic, red chilli and curry leaf tadka" }
 cuisine = "south-indian"
 courses = ["mains"]
@@ -245,7 +245,7 @@ ingredients = [
 ]
 steps = [
   "Rinse the toor dal in several changes of water. Soak the tamarind in a little of the water for 10 minutes, squeeze it and strain.",
-  "Simmer the dal with most of the rest of the water, the turmeric, the tomatoes, chopped, and the slit green chillies in a covered pan over medium-low heat for 25 minutes, until completely soft. Whisk smooth.",
+  "Simmer the dal with most of the rest of the water, the turmeric, the tomatoes, chopped, and the slit green chillies in a covered pan over medium-low heat for 40 to 45 minutes, stirring now and then and adding a splash of hot water if it catches, until the dal is completely soft and collapses when pressed. Whisk smooth.",
   "Stir in the tamarind liquid, red chilli powder, salt and the rest of the water and simmer for 5 minutes, until the raw tamarind smell goes.",
   "Lightly crush the garlic. Heat the ghee in a small pan over medium heat and fry the garlic for 1 minute, until golden.",
   "Add the mustard seeds, cumin seeds, dried red chillies and curry leaves and fry for 20 seconds, until they crackle. Pour into the dal.",
@@ -462,8 +462,8 @@ courses = ["desserts"]
 moods = ["sweet", "creamy", "comforting"]
 also_known_as = ["sheer korma"]
 ingredients = [
-  { id = "indian-vermicelli", amount = 0.5, unit = "cup" },
-  { id = "milk", amount = 6, unit = "cup" },
+  { id = "indian-vermicelli", amount = 1, unit = "cup" },
+  { id = "milk", amount = 5, unit = "cup" },
   { id = "dates", amount = 8, unit = "piece" },
   { id = "sugar", amount = 0.33, unit = "cup" },
   { id = "ghee", amount = 3, unit = "tbsp" },
@@ -496,7 +496,7 @@ moods = ["creamy", "savoury"]
 also_known_as = ["shahi korma"]
 pairs_with = ["01a188ac-05ad-7540-a452-90d483cf792b", "01a188e4-2cbd-7a25-9b2f-bf0fe50666ef"]  # Butter Naan, Kashmiri Pulao
 ingredients = [
-  { id = "chicken", amount = 1, unit = "kg" },
+  { id = "chicken", amount = 750, unit = "g" },
   { id = "onion", amount = 3, unit = "medium" },
   { id = "curd", amount = 0.75, unit = "cup" },
   { id = "cashews", amount = 15, unit = "piece" },
@@ -539,7 +539,7 @@ moods = ["creamy", "savoury"]
 also_known_as = ["saffron chicken"]
 pairs_with = ["01a188ac-05ad-7540-a452-90d483cf792b", "01a15175-3c10-76ca-bf43-23fffb096acd", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Butter Naan, Jeera Rice, Cucumber Raita
 ingredients = [
-  { id = "chicken", amount = 1, unit = "kg" },
+  { id = "chicken", amount = 700, unit = "g" },
   { id = "saffron", amount = 2, unit = "pinch" },
   { id = "milk", amount = 0.25, unit = "cup" },
   { id = "onion", amount = 2, unit = "medium" },
