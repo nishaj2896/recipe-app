@@ -313,6 +313,74 @@ def test_every_recipe_serves_1_to_12(seed_book: RecipeBook) -> None:
     assert wrong == []
 
 
+# 7. Raw poultry is cooked through, and a step says how to tell. "Tender" or
+# "the leg moves easily" is not enough: undercooked chicken can be tender.
+# Every poultry id in the catalog is raw meat; stock and eggs are other ids.
+RAW_POULTRY = frozenset({"chicken", "chicken-liver", "chicken-mince", "duck", "turkey"})
+POULTRY_WORDS = re.compile(r"\b(?:chicken|duck|turkey|hen|quail|goose|poussin)\b")
+COOKED_THROUGH = re.compile(
+    "|".join(
+        [
+            r"cooked through",
+            r"no pink",
+            r"no longer pink",
+            r"white right through",
+            # "the juices run clear", "the juices at the thigh run clear"
+            r"juices (?:\w+ ){0,3}runs? clear",
+            r"clear juices",
+            # A thermometer in the thickest part: 75°C (74°C is 165°F).
+            r"\b7[45] ?°c",
+        ]
+    ),
+    re.IGNORECASE,
+)
+POULTRY_EXCEPTIONS: dict[str, str] = {
+    "Monte Cristo Sandwich": "sliced roast turkey, already cooked, layered cold",
+}
+
+
+def test_raw_poultry_has_a_cooked_through_cue(seed_book: RecipeBook) -> None:
+    wrong = [
+        recipe.name
+        for recipe in seed_book.recipes
+        if recipe.name not in POULTRY_EXCEPTIONS
+        and any(item.id in RAW_POULTRY for item in recipe.ingredients)
+        and not any(
+            COOKED_THROUGH.search(step) for step in seed_book.content[recipe.id].steps
+        )
+    ]
+    assert wrong == []
+
+
+def test_every_poultry_id_is_listed_as_raw_poultry(
+    real_catalog: IngredientCatalog,
+) -> None:
+    poultry = {
+        item.id
+        for item in real_catalog.by_id.values()
+        if item.category == "meat-and-poultry"
+        and POULTRY_WORDS.search(f"{item.id.replace('-', ' ')} {item.name.lower()}")
+    }
+    assert sorted(poultry ^ RAW_POULTRY) == []
+
+
+@pytest.mark.parametrize(
+    ("step", "cued"),
+    [
+        ("Simmer for 20 minutes, until cooked through with no pink inside.", True),
+        ("Roast for 80 minutes, until the juices at the thigh run clear.", True),
+        ("Fry until the thickest part reads 75°C on a thermometer.", True),
+        ("Cook for 5 minutes, breaking it up, until no pink remains.", True),
+        ("Simmer for 40 minutes, until the leg moves easily at the joint.", False),
+        ("Cover and cook for 25 minutes, until the chicken is tender.", False),
+        ("Rinse the rice until the water runs clear.", False),
+        ("Heat the oil to 175°C.", False),
+    ],
+)
+def test_cooked_through_cues(step: str, cued: bool) -> None:
+    assert bool(COOKED_THROUGH.search(step)) is cued
+
+
 # The rules themselves.
 
 
@@ -323,6 +391,7 @@ def test_every_exception_names_a_recipe(seed: tuple[Recipe, ...]) -> None:
         | {name for name, _ in STRONG_EXCEPTIONS}
         | set(TIME_EXCEPTIONS)
         | set(FAT_EXCEPTIONS)
+        | set(POULTRY_EXCEPTIONS)
     )
     assert sorted(listed - names) == []
 
