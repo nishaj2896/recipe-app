@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { App } from "../app/App";
@@ -42,12 +42,14 @@ test("nothing picked deals today's deck", async () => {
   await user.click(screen.getByRole("button", { name: "Deal my cards" }));
 
   expect(await screen.findByText(/Cooking up ideas/)).toBeInTheDocument();
-  expect(api.searches[0]).toMatchObject({
-    courses: [],
-    moods: [],
-    weather: [],
-    min_total_minutes: null,
-    max_total_minutes: null,
+  await waitFor(() => {
+    expect(api.searches[0]).toMatchObject({
+      courses: [],
+      moods: [],
+      weather: [],
+      min_total_minutes: null,
+      max_total_minutes: null,
+    });
   });
 });
 
@@ -74,12 +76,14 @@ test("picks are counted, remembered and dealt", async () => {
     moods: ["spicy"],
     weather: ["rainy-day-cosy"],
   });
-  expect(api.searches[0]).toMatchObject({
-    courses: ["snacks-starters"],
-    min_total_minutes: 61,
-    max_total_minutes: null,
-    moods: ["spicy"],
-    weather: ["rainy-day-cosy"],
+  await waitFor(() => {
+    expect(api.searches[0]).toMatchObject({
+      courses: ["snacks-starters"],
+      min_total_minutes: 61,
+      max_total_minutes: null,
+      moods: ["spicy"],
+      weather: ["rainy-day-cosy"],
+    });
   });
 });
 
@@ -106,7 +110,9 @@ test("the last picks come back, and Show me everything clears them", async () =>
     moods: [],
     weather: [],
   });
-  expect(api.searches[0]).toMatchObject({ courses: [], moods: [] });
+  await waitFor(() => {
+    expect(api.searches[0]).toMatchObject({ courses: [], moods: [] });
+  });
 });
 
 test("the time choices read in order", async () => {
