@@ -22,7 +22,11 @@ ingredients = [
   { id = "peas", amount = 1, unit = "cup" },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "onion", amount = 1, unit = "medium" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 0.75, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "ghee", amount = 2, unit = "tbsp" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
@@ -35,10 +39,10 @@ steps = [
   "Finely chop the onion and tomato, and slit the green chillies lengthways.",
   "Heat the ghee in a heavy pan over medium heat. Add the cumin seeds and wait until they sizzle and turn a shade darker, about 30 seconds.",
   "Add the onion and cook for 6 to 8 minutes, stirring now and then, until it turns golden.",
-  "Add the green chillies, tomato, turmeric and salt. Cook for 5 minutes, pressing the tomato with the spoon, until it is soft and the ghee shines at the edges of the masala.",
+  "Add the ginger garlic paste and stir for 1 minute, until the raw smell goes. Add the green chillies, tomato, turmeric, red chilli powder, coriander powder and salt and cook for 5 minutes, pressing the tomato with the spoon, until it is soft and the ghee shines at the edges of the masala.",
   "Drain the potatoes. Add the potatoes and peas and stir for 2 minutes so they are coated in the masala.",
   "Pour in the water and bring to a boil. Cover, lower the heat and simmer for 15 minutes, until a knife slides easily through a potato cube.",
-  "Mash a few potato cubes against the side of the pan to thicken the gravy. Taste and adjust the salt.",
+  "Mash a few potato cubes against the side of the pan to thicken the gravy. Stir in the garam masala and taste for salt.",
   "Turn off the heat, scatter the coriander leaves over and serve hot with roti.",
 ]
 
@@ -60,7 +64,10 @@ ingredients = [
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "ginger", amount = 10, unit = "g" },
+  { id = "green-chillies", amount = 1, unit = "piece" },
+  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "kashmiri-chilli-powder", amount = 1, unit = "tsp" },
   { id = "coriander-powder", amount = 1, unit = "tsp" },
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
   { id = "oil", amount = 3, unit = "tbsp" },
@@ -69,10 +76,10 @@ ingredients = [
 ]
 steps = [
   "Cut the cauliflower into small florets and the potatoes into 2 cm cubes. Rinse both and drain them well.",
-  "Finely chop the onion and tomato, and grate the ginger.",
-  "Heat the oil in a wide pan over medium heat. Add the onion and cook for 5 minutes, until soft and lightly golden.",
-  "Add the ginger and stir for 1 minute, until its raw smell is gone.",
-  "Add the turmeric and coriander powder and stir for 30 seconds, then add the tomato and salt. Cook for 4 minutes, until the tomato turns soft and mushy.",
+  "Finely chop the onion and tomato, grate the ginger and slit the green chilli.",
+  "Heat the oil in a wide pan over medium heat. Add the cumin seeds and let them sizzle for 20 seconds, then add the onion and cook for 5 minutes, until soft and lightly golden.",
+  "Add the ginger and green chilli and stir for 1 minute, until the raw smell is gone.",
+  "Add the turmeric, Kashmiri chilli powder and coriander powder and stir for 30 seconds, then add the tomato and salt. Cook for 4 minutes, until the tomato turns soft and mushy.",
   "Add the potatoes and cauliflower and toss until every piece is coated in the masala.",
   "Cover and cook on low heat for 15 to 18 minutes, stirring gently every 5 minutes, until a knife goes easily through both. Keep the lid on and the pan dry so the vegetables roast rather than steam.",
   "Sprinkle over the garam masala and cook uncovered for 2 minutes, until the edges of the florets turn golden.",
@@ -94,23 +101,26 @@ pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c07-7f8f-85c3-3
 ingredients = [
   { id = "okra", amount = 400, unit = "g" },
   { id = "onion", amount = 2, unit = "medium" },
-  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "ginger-garlic-paste", amount = 1, unit = "tsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
   { id = "coriander-powder", amount = 1, unit = "tsp" },
   { id = "dry-mango-powder", amount = 0.5, unit = "tsp" },
+  { id = "garam-masala", amount = 0.5, unit = "tsp" },
   { id = "oil", amount = 3, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Wash the okra and dry every piece completely with a cloth. Any moisture makes it slimy.",
-  "Trim off the tops and tips and cut the okra into 2 cm lengths. Thinly slice the onions and chop the tomato.",
+  "Trim off the tops and tips and cut the okra into 2 cm lengths. Thinly slice the onions and chop the tomatoes.",
   "Heat the oil in a wide pan over medium-high heat. Add the okra in a single layer and fry for 8 to 10 minutes, turning gently, until it is no longer sticky and its edges brown. Lift it out with a slotted spoon.",
   "In the same pan, cook the onions over medium heat for 5 to 6 minutes, until golden.",
+  "Add the ginger garlic paste and stir for 1 minute, until the raw smell goes.",
   "Add the turmeric, red chilli powder, coriander powder and salt and stir for 30 seconds, until fragrant.",
-  "Add the tomato and cook for 3 to 4 minutes, until it breaks down and the oil glistens at the edges of the masala.",
+  "Add the tomatoes and cook for 3 to 4 minutes, until they break down and the oil glistens at the edges of the masala.",
   "Return the okra to the pan and toss gently for 3 minutes, until it is coated and heated through.",
-  "Sprinkle over the dry mango powder, toss once more, taste for salt and serve hot with roti.",
+  "Sprinkle over the dry mango powder and garam masala, toss once more, taste for salt and serve hot with roti.",
 ]
 
 [[recipe]]
@@ -204,13 +214,16 @@ moods = ["savoury", "creamy", "comforting"]
 also_known_as = ["mutter paneer"]
 pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c10-76ca-bf43-23fffb096acd", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Phulka, Jeera Rice, Cucumber Raita
 ingredients = [
-  { id = "paneer", amount = 200, unit = "g" },
+  { id = "paneer", amount = 250, unit = "g" },
   { id = "peas", amount = 1, unit = "cup" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "ginger", amount = 10, unit = "g" },
   { id = "garlic", amount = 4, unit = "clove" },
+  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "kashmiri-chilli-powder", amount = 0.75, unit = "tsp" },
+  { id = "coriander-powder", amount = 0.5, unit = "tsp" },
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
   { id = "oil", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
@@ -219,8 +232,8 @@ ingredients = [
 steps = [
   "Roughly chop the onions and blend them with the ginger and garlic to a smooth paste.",
   "Blend the tomatoes separately to a purée. Cut the paneer into 2 cm cubes.",
-  "Heat the oil in a pan over medium heat. Add the onion paste and cook for 8 minutes, stirring often, until it turns light brown and smells sweet.",
-  "Add the turmeric and stir for 30 seconds.",
+  "Heat the oil in a pan over medium heat. Add the cumin seeds and let them sizzle for 20 seconds, then add the onion paste and cook for 8 minutes, stirring often, until it turns light brown and smells sweet.",
+  "Lower the heat, add the turmeric, Kashmiri chilli powder and coriander powder and stir for 30 seconds.",
   "Add the tomato purée and salt and cook for 6 minutes, until the masala thickens and the oil separates at its edges.",
   "Add the peas and the water and bring to a boil. Cover and simmer for 8 minutes, until the peas are soft.",
   "Add the paneer and garam masala and simmer for 3 minutes, until the paneer is warmed through.",
@@ -282,16 +295,18 @@ ingredients = [
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
   { id = "ginger", amount = 10, unit = "g" },
+  { id = "green-chillies", amount = 1, unit = "piece" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
   { id = "ghee", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "water", amount = 750, unit = "ml" },
 ]
 steps = [
-  "Rinse the moong dal in several changes of water until it runs clear. Grate the ginger and chop the tomato.",
-  "Put the dal in a pan with the water, the turmeric and the ginger and bring it to a boil, skimming off any foam.",
+  "Rinse the moong dal in several changes of water until it runs clear. Grate the ginger, slit the green chilli and chop the tomato.",
+  "Put the dal in a pan with the water, the turmeric, the ginger and the green chilli and bring it to a boil, skimming off any foam.",
   "Lower the heat, partly cover and simmer for 20 minutes, stirring now and then, until the dal is soft and creamy.",
   "Add the tomato and salt and simmer for 5 minutes, whisking, until the tomato softens and the dal is smooth.",
-  "Heat the ghee in a small pan over medium heat. Add the cumin seeds and let them crackle for 20 seconds, until they turn a shade darker.",
+  "Heat the ghee in a small pan over medium heat. Add the cumin seeds and let them crackle for 20 seconds, until they turn a shade darker, then turn off the heat and stir in the asafoetida.",
   "Pour the ghee and cumin seeds over the dal, stir once, taste for salt and serve hot with roti.",
 ]
 
@@ -312,7 +327,10 @@ ingredients = [
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "garlic", amount = 3, unit = "clove" },
+  { id = "green-chillies", amount = 1, unit = "piece" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
@@ -322,10 +340,10 @@ steps = [
   "Rinse the masoor dal in several changes of water until it runs clear.",
   "Put the dal in a pan with the water and the turmeric and bring it to a boil, skimming off any foam.",
   "Lower the heat and simmer for 15 minutes, until the dal falls apart.",
-  "Meanwhile, finely chop the onion, garlic and tomato.",
+  "Meanwhile, finely chop the onion, garlic and tomato, and slit the green chilli.",
   "Heat the oil in another pan over medium heat. Add the cumin seeds and let them crackle for 20 seconds.",
-  "Add the onion and garlic and cook for 5 minutes, until the onion is soft and golden.",
-  "Add the tomato and salt and cook for 3 to 4 minutes, until the tomato is soft and mushy.",
+  "Add the onion, garlic and green chilli and cook for 5 minutes, until the onion is soft and golden.",
+  "Lower the heat, stir in the red chilli powder and asafoetida for 10 seconds, then add the tomato and salt and cook for 3 to 4 minutes, until the tomato is soft and mushy.",
   "Stir the onion and tomato into the dal and simmer for 5 minutes. Taste for salt and serve hot.",
 ]
 
@@ -334,7 +352,7 @@ id = "01a15175-3c0a-725c-9c90-73d0fa294994"
 name = "Chana Masala"
 serves = 4
 prep_minutes = 15
-cook_minutes = 40
+cook_minutes = 55
 plan_ahead = { wait_minutes = 480, note = "soak overnight" }
 image = { version = "242cf89a0620", sizes = [400, 800], alt = "Chana masala with coriander" }
 cuisine = "north-indian"
@@ -410,7 +428,7 @@ id = "01a15175-3c0d-724d-8163-07a8da4afdd6"
 name = "Baingan Bharta"
 serves = 4
 prep_minutes = 10
-cook_minutes = 35
+cook_minutes = 40
 image = { version = "eeaf1959be16", sizes = [400, 800], alt = "Baingan bharta, smoky mashed brinjal with onion, tomato and coriander" }
 cuisine = "north-indian"
 courses = ["mains", "sides"]
@@ -418,22 +436,24 @@ moods = ["smoky", "spicy"]
 also_known_as = ["baingan ka bharta", "bharta"]
 pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c07-7f8f-85c3-388e5af7e04a"]  # Phulka, Dal Tadka
 ingredients = [
-  { id = "brinjal", amount = 1, unit = "large" },
-  { id = "onion", amount = 1, unit = "medium" },
+  { id = "brinjal", amount = 2, unit = "large" },
+  { id = "onion", amount = 2, unit = "medium" },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "garlic", amount = 4, unit = "clove" },
+  { id = "ginger", amount = 10, unit = "g" },
   { id = "green-chillies", amount = 2, unit = "piece" },
-  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "kashmiri-chilli-powder", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
 ]
 steps = [
-  "Rub the brinjal with a few drops of the oil and prick it in a few places with a fork.",
-  "Roast it directly over a gas flame or under a very hot grill for 12 to 15 minutes, turning every few minutes, until the skin is charred all over and the brinjal collapses when pressed.",
-  "Put it in a bowl, cover and let it cool for 10 minutes. Peel off the charred skin and mash the flesh roughly with a fork.",
-  "Finely chop the onion, garlic, green chillies and tomatoes.",
-  "Heat the rest of the oil in a pan over medium heat. Add the onion, garlic and green chillies and cook for 5 minutes, until soft and light golden.",
-  "Add the tomatoes and salt and cook for 4 minutes, until soft and mushy.",
+  "Rub the brinjals with a few drops of the oil and prick them in a few places with a fork.",
+  "Roast them directly over a gas flame or under a very hot grill for 12 to 15 minutes, turning every few minutes, until the skin is charred all over and they collapse when pressed.",
+  "Put them in a bowl, cover and let them cool for 10 minutes. Peel off the charred skin and mash the flesh roughly with a fork.",
+  "Finely chop the onions, garlic, ginger, green chillies and tomatoes.",
+  "Heat the rest of the oil in a pan over medium heat. Add the onions, garlic, ginger and green chillies and cook for 5 minutes, until soft and light golden.",
+  "Add the tomatoes, Kashmiri chilli powder and salt and cook for 4 to 5 minutes, until soft and mushy and the oil separates.",
   "Add the mashed brinjal and cook for 8 minutes, stirring, until the mixture is thick, smoky and leaves the sides of the pan.",
   "Taste for salt, stir in the coriander leaves and serve hot with roti.",
 ]
@@ -456,7 +476,11 @@ ingredients = [
   { id = "potato", amount = 1, unit = "medium" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 2, unit = "medium" },
+  { id = "ginger", amount = 10, unit = "g" },
+  { id = "green-chillies", amount = 1, unit = "piece" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
   { id = "oil", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
@@ -464,9 +488,9 @@ ingredients = [
 ]
 steps = [
   "Peel the carrots and potato and cut them into 1 cm cubes. Trim the french beans and cut them into 1 cm lengths.",
-  "Finely chop the onion and tomatoes.",
-  "Heat the oil in a pan over medium heat. Add the onion and cook for 5 minutes, until soft and light golden.",
-  "Add the turmeric and stir for 10 seconds, then add the tomatoes and salt. Cook for 4 minutes, until the tomatoes are soft and mushy.",
+  "Finely chop the onion, tomatoes, ginger and green chilli.",
+  "Heat the oil in a pan over medium heat. Add the cumin seeds and let them sizzle for 20 seconds, then add the onion, ginger and green chilli and cook for 5 minutes, until soft and light golden.",
+  "Add the turmeric and coriander powder and stir for 10 seconds, then add the tomatoes and salt. Cook for 4 minutes, until the tomatoes are soft and mushy.",
   "Add the carrots, french beans, peas and potato and stir for 2 minutes so they are coated in the masala.",
   "Pour in the water, cover and cook on low heat for 15 minutes, stirring once or twice, until a knife slides easily through a potato cube.",
   "Uncover, stir in the garam masala and cook for 2 minutes, until any liquid has dried up and the masala clings to the vegetables.",
@@ -603,17 +627,21 @@ ingredients = [
   { id = "onion", amount = 2, unit = "medium" },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 1.5, unit = "tsp" },
   { id = "garam-masala", amount = 1, unit = "tsp" },
   { id = "oil", amount = 3, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "water", amount = 0.5, unit = "cup" },
 ]
 steps = [
-  "Finely chop the onions and tomatoes.",
+  "Finely chop the onions and tomatoes, and slit the green chillies.",
   "Heat the oil in a heavy pan over medium heat. Add the onions and cook for 8 minutes, stirring often, until golden.",
-  "Add the ginger garlic paste and stir for 1 minute, until the raw smell goes.",
+  "Add the ginger garlic paste and green chillies and stir for 1 minute, until the raw smell goes.",
   "Turn the heat to high, add the lamb mince and cook for 8 minutes, breaking up the lumps with the spoon, until it is browned and any liquid has dried up.",
-  "Add the tomatoes and salt and cook for 5 minutes, until the tomatoes break down and the oil separates.",
+  "Lower the heat, add the turmeric, red chilli powder and coriander powder and stir for 10 seconds, then add the tomatoes and salt. Cook for 5 minutes, until the tomatoes break down and the oil separates.",
   "Add the peas and the water and bring to a boil. Cover, lower the heat and simmer for 15 minutes, until the lamb mince is tender.",
   "Stir in the garam masala and cook uncovered for 3 to 4 minutes, until the keema is thick and almost dry.",
   "Taste for salt and serve hot with roti.",
@@ -668,7 +696,7 @@ id = "01a18812-66e1-7e53-9639-1744613bb000"
 name = "Kadai Chicken"
 serves = 4
 prep_minutes = 15
-cook_minutes = 35
+cook_minutes = 45
 image = { version = "f07dce28571f", sizes = [400, 800], alt = "Kadai chicken with bell pepper in a black kadai" }
 cuisine = "north-indian"
 courses = ["mains"]
@@ -836,7 +864,7 @@ id = "01a18812-671e-7d3c-8c9d-dc581af533dd"
 name = "Methi Chicken"
 serves = 4
 prep_minutes = 15
-cook_minutes = 40
+cook_minutes = 55
 image = { version = "dc6641313f7d", sizes = [400, 800], alt = "Methi chicken, chicken pieces in a fenugreek leaf gravy" }
 cuisine = "north-indian"
 courses = ["mains"]
@@ -874,9 +902,9 @@ steps = [
 [[recipe]]
 id = "01a18812-6720-7e3c-931f-62ab9d87ce8f"
 name = "Dhaba Chicken Curry"
-serves = 4
+serves = 6
 prep_minutes = 15
-cook_minutes = 50
+cook_minutes = 60
 cuisine = "north-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury", "hearty"]
@@ -920,7 +948,7 @@ id = "01a18812-6723-7412-8bfb-1565d14f7e7f"
 name = "Murgh Musallam"
 serves = 4
 prep_minutes = 30
-cook_minutes = 70
+cook_minutes = 85
 plan_ahead = { wait_minutes = 120, note = "marinate for 2 hours" }
 image = { version = "f36c52cd2cb8", sizes = [400, 800], alt = "Murgh musallam, whole chicken in orange-red gravy with boiled eggs" }
 cuisine = "north-indian"
@@ -948,23 +976,23 @@ ingredients = [
   { id = "water", amount = 1.5, unit = "cup" },
 ]
 steps = [
-  "Prick the whole cleaned chicken all over with a knife. Rub it with the lemon juice, salt, half the ginger garlic paste and half the Kashmiri chilli powder.",
-  "Coat the chicken with half the curd and refrigerate for at least 2 hours.",
   "Boil the eggs for 10 minutes, cool them in cold water and peel. Soak the saffron in the warm milk.",
+  "Prick the whole cleaned chicken all over with a knife. Push half the boiled eggs into the cavity and tie the legs together with kitchen string. Rub it with the lemon juice, salt, half the ginger garlic paste and half the Kashmiri chilli powder.",
+  "Coat the chicken with half the curd and refrigerate for at least 2 hours.",
   "Soak the cashews and almonds in hot water for 15 minutes, then grind them to a smooth paste. Thinly slice the onions and chop the tomatoes.",
   "Heat the ghee in a large heavy pot over medium-high heat. Brown the chicken on all sides for 10 minutes, then lift it out.",
   "In the same ghee, cook the onions for 12 minutes, stirring often, until golden. Add the green cardamom and the rest of the ginger garlic paste and stir for 1 minute.",
   "Add the tomatoes, coriander powder and the rest of the Kashmiri chilli powder and cook for 6 minutes, until thick and the ghee separates.",
   "Lower the heat and stir in the rest of the curd a spoonful at a time, then the nut paste.",
   "Return the chicken, pour in the water and bring to a boil. Cover tightly and cook on low heat for 40 minutes, turning and basting every 10 minutes, until the leg moves easily at the joint.",
-  "Add the eggs, sprinkle over the garam masala and saffron milk and simmer for 5 minutes.",
+  "Halve the rest of the eggs, lay them around the chicken, sprinkle over the garam masala and saffron milk and simmer for 5 minutes.",
   "Taste the gravy for salt and serve the chicken whole with the gravy and eggs around it.",
 ]
 
 [[recipe]]
 id = "01a18812-6725-7086-8370-27cb6d78f9e4"
 name = "Rogan Josh"
-serves = 4
+serves = 6
 prep_minutes = 15
 cook_minutes = 90
 image = { version = "cc265430eca1", sizes = [400, 800], alt = "Rogan josh in a copper bowl with cinnamon, cardamom and a bay leaf" }
@@ -977,9 +1005,9 @@ pairs_with = ["01a15175-3c10-76ca-bf43-23fffb096acd", "01a188ac-05ad-7540-a452-9
 ingredients = [
   { id = "mutton", amount = 1, unit = "kg" },
   { id = "curd", amount = 1, unit = "cup" },
-  { id = "kashmiri-chilli-powder", amount = 1, unit = "tbsp" },
-  { id = "fennel-seeds", amount = 2, unit = "tsp" },
-  { id = "dry-ginger-powder", amount = 1, unit = "tsp" },
+  { id = "kashmiri-chilli-powder", amount = 2.5, unit = "tbsp" },
+  { id = "fennel-seeds", amount = 3, unit = "tsp" },
+  { id = "dry-ginger-powder", amount = 2, unit = "tsp" },
   { id = "green-cardamom", amount = 5, unit = "piece" },
   { id = "black-cardamom", amount = 2, unit = "piece" },
   { id = "cloves", amount = 4, unit = "piece" },
@@ -1006,7 +1034,7 @@ steps = [
 [[recipe]]
 id = "01a18812-6727-7cb4-9f54-7c25a947bee2"
 name = "Mutton Korma"
-serves = 4
+serves = 6
 prep_minutes = 15
 cook_minutes = 90
 plan_ahead = { wait_minutes = 60, note = "marinate for 1 hour" }
@@ -1048,9 +1076,9 @@ steps = [
 [[recipe]]
 id = "01a18812-6729-72de-b1c0-1cd7ec0890d3"
 name = "Bhuna Gosht"
-serves = 4
+serves = 6
 prep_minutes = 15
-cook_minutes = 90
+cook_minutes = 110
 image = { version = "fd59712ab9d0", sizes = [400, 800], alt = "Bhuna gosht, mutton in a dark thick masala with coriander" }
 cuisine = "north-indian"
 courses = ["mains"]
@@ -1116,7 +1144,7 @@ ingredients = [
   { id = "oil", amount = 3, unit = "tbsp" },
   { id = "coriander-leaves", amount = 3, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 1, unit = "cup" },
+  { id = "water", amount = 0.5, unit = "cup" },
 ]
 steps = [
   "Peel the potatoes and cut them into 2 cm cubes. Finely chop the onions and tomatoes, and slit the green chillies.",
@@ -1126,14 +1154,14 @@ steps = [
   "Turn the heat to high, add the lamb mince and cook for 8 minutes, breaking up the lumps, until browned and dry.",
   "Lower the heat, add the turmeric, red chilli powder and coriander powder, then the tomatoes and salt. Cook for 5 minutes, until the tomatoes break down and the oil separates.",
   "Add the potatoes and the water and bring to a boil. Cover and simmer for 20 minutes, stirring once or twice, until the potatoes are tender.",
-  "Stir in the garam masala and cook uncovered for 3 minutes, until the keema is thick.",
+  "Stir in the garam masala and cook uncovered for 3 to 5 minutes on high heat, stirring, until any liquid has dried up and the oil separates from the keema.",
   "Taste for salt, scatter the coriander leaves over and serve hot with roti.",
 ]
 
 [[recipe]]
 id = "01a18812-672e-7e5e-9e18-9973c85d213a"
 name = "Nihari"
-serves = 4
+serves = 6
 prep_minutes = 15
 cook_minutes = 260
 image = { version = "5306ce0d82e1", sizes = [400, 800], alt = "Nihari topped with fried onion, ginger strips and coriander, with lemon wedges" }
@@ -1147,7 +1175,7 @@ ingredients = [
   { id = "mutton", amount = 1, unit = "kg" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "ginger-garlic-paste", amount = 2, unit = "tbsp" },
-  { id = "whole-wheat-flour", amount = 3, unit = "tbsp" },
+  { id = "whole-wheat-flour", amount = 7, unit = "tbsp" },
   { id = "fennel-seeds", amount = 1, unit = "tbsp" },
   { id = "black-cardamom", amount = 2, unit = "piece" },
   { id = "green-cardamom", amount = 4, unit = "piece" },
@@ -1174,7 +1202,7 @@ steps = [
   "Add the mutton and ginger garlic paste and sear on high heat for 10 minutes, until the meat is browned.",
   "Lower the heat and add the turmeric, Kashmiri chilli powder, dry ginger powder and half the ground spices. Stir for 1 minute.",
   "Pour in most of the water, add salt and bring to a boil. Cover tightly and cook on the lowest heat for 3 hours, until the meat almost falls apart.",
-  "Whisk the whole wheat flour with the rest of the water until there are no lumps.",
+  "Dry roast the whole wheat flour in a small pan over low heat for 3 to 4 minutes, stirring, until it smells nutty but has not browned, then whisk it with the rest of the water until there are no lumps.",
   "Stir the flour mixture slowly into the pot and simmer for 15 minutes, stirring often, until the gravy thickens and turns silky.",
   "Stir in the rest of the ground spices and taste for salt.",
   "Serve hot topped with the fried onions, ginger strips, green chillies and coriander leaves, with the lemon wedges on the side.",
@@ -1189,11 +1217,11 @@ cook_minutes = 90
 image = { version = "6346bdbd60f8", sizes = [400, 800], alt = "Laal maas, Rajasthani mutton in a fiery red gravy" }
 cuisine = "west-indian"
 courses = ["mains"]
-moods = ["spicy", "smoky", "hearty"]
+moods = ["spicy", "hearty"]
 also_known_as = ["lal maas"]
 pairs_with = ["01a18b5a-d343-7c1d-a464-f1e946eea2e3", "01a15175-3c10-76ca-bf43-23fffb096acd"]  # Bajre ki Roti, Jeera Rice
 ingredients = [
-  { id = "mutton", amount = 1, unit = "kg" },
+  { id = "mutton", amount = 600, unit = "g" },
   { id = "dried-red-chillies", amount = 15, unit = "piece" },
   { id = "curd", amount = 1, unit = "cup" },
   { id = "onion", amount = 3, unit = "medium" },
@@ -1207,7 +1235,7 @@ ingredients = [
   { id = "bay-leaves", amount = 2, unit = "leaf" },
   { id = "ghee", amount = 6, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 3, unit = "cup" },
+  { id = "water", amount = 2, unit = "cup" },
 ]
 steps = [
   "Soak the dried red chillies in a little hot water for 20 minutes, then grind them with the garlic and ginger to a smooth red paste.",
@@ -1233,7 +1261,7 @@ courses = ["mains"]
 moods = ["creamy", "savoury"]
 pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c10-76ca-bf43-23fffb096acd"]  # Phulka, Jeera Rice
 ingredients = [
-  { id = "mutton", amount = 1, unit = "kg" },
+  { id = "mutton", amount = 600, unit = "g" },
   { id = "curd", amount = 1, unit = "cup" },
   { id = "cashews", amount = 40, unit = "g" },
   { id = "almonds", amount = 30, unit = "g" },
@@ -1250,7 +1278,7 @@ ingredients = [
   { id = "ghee", amount = 5, unit = "tbsp" },
   { id = "kewra-water", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 3, unit = "cup" },
+  { id = "water", amount = 2, unit = "cup" },
 ]
 steps = [
   "Soak the cashews, almonds and melon seeds in hot water for 20 minutes. Peel the almonds, then grind everything with the milk to a very smooth white paste.",
@@ -1469,7 +1497,7 @@ id = "01a18813-9168-7124-87f8-728a0e7c0890"
 name = "Malai Kofta"
 serves = 4
 prep_minutes = 30
-cook_minutes = 40
+cook_minutes = 55
 image = { version = "9b0861e34bc2", sizes = [400, 800], alt = "Malai kofta: three golden koftas in a creamy tomato gravy" }
 cuisine = "north-indian"
 courses = ["mains"]
@@ -1555,7 +1583,7 @@ id = "01a18813-916d-76a8-8e55-04610b474e19"
 name = "Dum Aloo"
 serves = 4
 prep_minutes = 15
-cook_minutes = 40
+cook_minutes = 55
 image = { version = "458414a119f7", sizes = [400, 800], alt = "Dum aloo of baby potatoes in a red gravy, with coriander" }
 cuisine = "north-indian"
 courses = ["mains"]
@@ -1605,7 +1633,7 @@ ingredients = [
   { id = "potato", amount = 600, unit = "g" },
   { id = "curd", amount = 1, unit = "cup" },
   { id = "kashmiri-chilli-powder", amount = 1, unit = "tbsp" },
-  { id = "fennel-seeds", amount = 2, unit = "tsp" },
+  { id = "fennel-seeds", amount = 1, unit = "tbsp" },
   { id = "dry-ginger-powder", amount = 1, unit = "tsp" },
   { id = "green-cardamom", amount = 3, unit = "piece" },
   { id = "cloves", amount = 3, unit = "piece" },
@@ -1918,7 +1946,7 @@ moods = ["spicy", "savoury"]
 also_known_as = ["karahi mushroom"]
 pairs_with = ["01a188ac-05ad-7540-a452-90d483cf792b", "01a188ac-05a9-7419-8d55-e9c12cddd474"]  # Butter Naan, Tandoori Roti
 ingredients = [
-  { id = "mushroom", amount = 400, unit = "g" },
+  { id = "mushroom", amount = 300, unit = "g" },
   { id = "bell-pepper", amount = 1, unit = "large" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "tomato", amount = 2, unit = "medium" },
@@ -2218,7 +2246,7 @@ courses = ["mains"]
 moods = ["comforting", "light"]
 pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c10-76ca-bf43-23fffb096acd"]  # Phulka, Jeera Rice
 ingredients = [
-  { id = "bottle-gourd", amount = 300, unit = "g" },
+  { id = "bottle-gourd", amount = 450, unit = "g" },
   { id = "chana-dal", amount = 0.5, unit = "cup" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
@@ -2231,7 +2259,7 @@ ingredients = [
   { id = "ghee", amount = 2, unit = "tbsp" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 3, unit = "cup" },
+  { id = "water", amount = 1.5, unit = "cup" },
 ]
 steps = [
   "Rinse the chana dal and soak it in plenty of water for 1 hour. Drain.",
@@ -2241,7 +2269,7 @@ steps = [
   "Add the ginger and green chillies and stir for 1 minute.",
   "Add the tomato and red chilli powder and cook for 3 minutes, until soft.",
   "Add the bottle gourd and stir for 2 minutes, then add the dal with its liquid.",
-  "Cover and simmer for 10 to 12 minutes, until the bottle gourd is soft and translucent.",
+  "Cover and simmer for 10 to 12 minutes, until the bottle gourd is soft and translucent and the dal is thick. Add a splash of hot water if it gets too thick.",
   "Stir in the garam masala, taste for salt, scatter the coriander leaves over and serve.",
 ]
 
@@ -2266,8 +2294,8 @@ ingredients = [
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
   { id = "coriander-powder", amount = 1, unit = "tsp" },
-  { id = "dry-mango-powder", amount = 1, unit = "tsp" },
-  { id = "sugar", amount = 2, unit = "tsp" },
+  { id = "dry-mango-powder", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 2, unit = "tbsp" },
   { id = "oil", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
@@ -2295,7 +2323,7 @@ moods = ["sweet", "savoury"]
 also_known_as = ["gajar matar ki sabzi"]
 pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c07-7f8f-85c3-388e5af7e04a", "01a15175-3c08-7c89-b35a-70fd46ca1dcd"]  # Phulka, Dal Tadka, Moong Dal
 ingredients = [
-  { id = "carrot", amount = 3, unit = "medium" },
+  { id = "carrot", amount = 4, unit = "medium" },
   { id = "peas", amount = 1, unit = "cup" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
   { id = "ginger", amount = 10, unit = "g" },
@@ -2469,11 +2497,11 @@ ingredients = [
 steps = [
   "Cut the basa into large chunks. Rub with the lemon juice, salt and half the turmeric and leave for 15 minutes.",
   "Finely chop the onions and tomatoes and slit the green chillies.",
-  "Toss the fish with the gram flour and half the carom seeds.",
+  "Mix the gram flour, half the carom seeds, a third of the ginger garlic paste and a third of the red chilli powder into a thick paste with the lemony juices on the fish, and coat each piece evenly.",
   "Heat half the mustard oil in a pan until it just smokes, then lower the heat to medium. Shallow fry the fish for 2 minutes on each side, until golden. Lift it out.",
   "Add the rest of the mustard oil and the rest of the carom seeds and let them sizzle for 20 seconds.",
-  "Add the onions and cook for 8 minutes, until golden. Add the ginger garlic paste and green chillies and stir for 1 minute.",
-  "Add the tomatoes, the rest of the turmeric, the red chilli powder, coriander powder and salt. Cook for 6 minutes, until the masala thickens and the fat separates.",
+  "Add the onions and cook for 8 minutes, until golden. Add the rest of the ginger garlic paste and the green chillies and stir for 1 minute.",
+  "Add the tomatoes, the rest of the turmeric, the rest of the red chilli powder, the coriander powder and salt. Cook for 6 minutes, until the masala thickens and the fat separates.",
   "Pour in the water, bring to a boil and simmer for 8 minutes.",
   "Slide in the fish and simmer for 3 minutes without stirring.",
   "Stir in the garam masala gently, taste for salt, scatter the coriander leaves over and serve.",
@@ -2534,7 +2562,7 @@ moods = ["spicy", "tangy", "hearty"]
 also_known_as = ["pindi chana"]
 pairs_with = ["01a188ac-05b1-784f-bb14-2bba03c32a18", "01a188ac-05b5-7a2d-a31c-b01c1f9f48d2", "01a188e4-2cf4-7621-bf6d-c0b7d6bd2ae4"]  # Bhatura, Kulcha, Lassi
 ingredients = [
-  { id = "chickpeas", amount = 1, unit = "cup" },
+  { id = "chickpeas", amount = 1.5, unit = "cup" },
   { id = "black-tea", amount = 2, unit = "tsp" },
   { id = "black-cardamom", amount = 2, unit = "piece" },
   { id = "bay-leaves", amount = 2, unit = "leaf" },
@@ -2547,7 +2575,7 @@ ingredients = [
   { id = "ghee", amount = 4, unit = "tbsp" },
   { id = "baking-soda", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 4, unit = "cup" },
+  { id = "water", amount = 5, unit = "cup" },
 ]
 steps = [
   "Rinse the chickpeas and soak them overnight in plenty of water. Drain.",
@@ -2576,7 +2604,7 @@ also_known_as = ["punjabi kadhi"]
 pairs_with = ["01a15175-3c10-76ca-bf43-23fffb096acd", "01a15175-3c01-7f7f-bbc8-f5c5fce48a60"]  # Jeera Rice, Jeera Aloo
 ingredients = [
   { id = "curd", amount = 2, unit = "cup" },
-  { id = "gram-flour", amount = 0.75, unit = "cup" },
+  { id = "gram-flour", amount = 1.25, unit = "cup" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
@@ -2595,7 +2623,7 @@ ingredients = [
   { id = "water", amount = 4, unit = "cup" },
 ]
 steps = [
-  "Whisk the sour curd with a third of the gram flour, the turmeric, half the red chilli powder, salt and most of the water until completely smooth, with no lumps.",
+  "Whisk the sour curd with two fifths of the gram flour, the turmeric, half the red chilli powder, salt and most of the water until completely smooth, with no lumps.",
   "Pour it into a deep pan and bring it to a boil over medium heat, stirring constantly so it doesn't split.",
   "Lower the heat and simmer for 30 minutes, stirring every few minutes, until the kadhi thickens enough to coat the back of a spoon.",
   "Meanwhile, thinly slice the onion. Mix it with the rest of the gram flour, the carom seeds, baking soda, salt and the rest of the water into a thick batter.",
@@ -2658,7 +2686,7 @@ courses = ["mains"]
 moods = ["savoury", "comforting"]
 pairs_with = ["01a15175-3c10-76ca-bf43-23fffb096acd", "01a15175-3c01-7f7f-bbc8-f5c5fce48a60"]  # Jeera Rice, Jeera Aloo
 ingredients = [
-  { id = "toor-dal", amount = 0.75, unit = "cup" },
+  { id = "toor-dal", amount = 1, unit = "cup" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tsp" },
@@ -2739,7 +2767,7 @@ courses = ["mains"]
 moods = ["savoury", "comforting"]
 pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c10-76ca-bf43-23fffb096acd"]  # Phulka, Jeera Rice
 ingredients = [
-  { id = "urad-dal", amount = 0.5, unit = "cup" },
+  { id = "black-urad-dal", amount = 0.5, unit = "cup" },
   { id = "chana-dal", amount = 0.5, unit = "cup" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 2, unit = "medium" },
@@ -2756,8 +2784,8 @@ ingredients = [
   { id = "water", amount = 3, unit = "cup" },
 ]
 steps = [
-  "Rinse the urad dal and chana dal together and soak them for 1 hour. Drain.",
-  "Pressure cook the dals with the turmeric, salt and the water for 4 whistles.",
+  "Rinse the black urad dal and chana dal together and soak them for 1 hour. Drain.",
+  "Pressure cook the dals with the turmeric, salt and the water for 6 whistles and let the pressure drop on its own. The chana dal should crush easily between your fingers.",
   "Finely chop the onion, garlic, green chillies and tomatoes, and cut the ginger into thin strips.",
   "Heat the ghee in a pan over medium heat. Add the cumin seeds and let them sizzle for 20 seconds.",
   "Add the onion, garlic, ginger and green chillies and cook for 6 minutes, until golden.",
@@ -2853,7 +2881,7 @@ id = "01a188a8-feab-7a94-b669-c2287146ded7"
 name = "Kala Chana Curry"
 serves = 4
 prep_minutes = 10
-cook_minutes = 50
+cook_minutes = 60
 plan_ahead = { wait_minutes = 480, note = "soak overnight" }
 image = { version = "3920bf3f7487", sizes = [400, 800], alt = "Kala chana curry, black chickpeas in a thick dark gravy" }
 cuisine = "north-indian"
@@ -2879,7 +2907,7 @@ ingredients = [
 ]
 steps = [
   "Rinse the black chickpeas and soak them overnight. Drain.",
-  "Pressure cook them with salt and the water for 6 whistles, until tender. Keep the cooking liquid.",
+  "Pressure cook them with salt and the water for 10 to 12 whistles and let the pressure drop on its own. A chickpea should crush easily between your fingers; if the centre is still hard, cook for 2 more whistles. Keep the cooking liquid.",
   "Finely chop the onions and tomatoes.",
   "Heat the oil in a pan over medium heat. Add the cumin seeds and bay leaf and let them sizzle for 20 seconds.",
   "Add the onions and cook for 10 minutes, until brown. Add the ginger garlic paste and stir for 1 minute.",
