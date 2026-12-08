@@ -16,15 +16,15 @@ The API, the photo host and the backups run without anyone watching them. Today 
 **2. Google Cloud Monitoring watches the API, defined in `deploy/monitoring/`.**
 
 - An uptime check calls `https://api.stovekin.app/readyz` every 5 minutes from three regions, through Cloudflare as users do. The policy "Stovekin API is down" alerts when two or more regions fail for 10 minutes.
-- The policy "Stovekin API errors above 5%" alerts when more than 5% of Cloud Run requests to `recipe-api` end in a 5xx for 10 minutes. The threshold is high while traffic is low, so one failed request among a handful doesn't page. Lower it at launch.
+- The policy "Stovekin API errors above 5%" alerts when more than 5% of Cloud Run requests to `recipe-api` end in a 5xx for 10 minutes. At low traffic one 5xx among fewer than 20 requests is already above 5%; what keeps a single error from paging is the 10-minute duration across 5-minute windows. If quiet periods start paging, add a second condition (combiner AND) requiring a minimum count of 5xx responses. Revisit both at launch.
 - Both go to an email channel. `deploy/monitoring/apply.sh` creates the channel, the check and the policies once, in Cloud Shell. It asks for the address, which never goes into the repository. The policy files are the source of truth: a change is a reviewed pull request, applied by deleting the policy and running the script again.
 
-The uptime check costs nothing at this volume (Cloud Monitoring includes 1 million uptime check executions a month per project; this is about 26,000).
+The uptime check costs nothing at this volume (Cloud Monitoring includes 1 million uptime check executions a month per project; this is about 26,000). Three probes every 5 minutes also keep one Cloud Run instance from scaling to zero (idle instances retire after about 15 minutes). With request-based billing that costs nothing and removes most cold starts; a move to CPU-always-allocated billing would turn it into a standing cost.
 
 **3. Budget alerts stay in Billing.** The $10 and $25 budget alerts from ADR-0024 are set on the billing account, which the deploy and repository can't reach. Their state is tracked on the hosting page, not here.
 
 ## Consequences
 
 - A broken photo, backup or drill shows up as an open issue the next morning instead of an email that can be missed.
-- An API outage reaches the owner within about 15 minutes, whether or not anyone is using the app.
-- Neither check watches the database by itself. A database outage shows up as the API's `/readyz` failing, which is the signal users feel.
+- An outage of the Worker or Cloud Run reaches the owner within about 15 minutes, whether or not anyone is using the app.
+- The database is watched only through user-facing 5xx. `/readyz` never queries it (ADR-0014 rule 1), so it stays 200 while Neon is down, and a database outage pages only when real requests fail. Making `/readyz` query the database would break ADR-0014's liveness and readiness split and keep Neon's compute awake every 5 minutes. The follow-up is a separate data-path check (a cheap catalog or labels read) once scale-to-zero is off at launch (ADR-0024 rule 9).
