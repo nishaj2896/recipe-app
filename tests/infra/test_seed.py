@@ -307,6 +307,7 @@ HALAL_NON_VEG_KEPT: frozenset[str] = frozenset(
     {
         "chicken-stock",  # the apps say to buy it halal
         "fish-sauce",  # fish
+        "fish-stock",  # fish
         "furikake",  # bonito flakes
         "kimchi",  # fish sauce or salted shrimp
         "oyster-sauce",  # oysters
@@ -376,6 +377,7 @@ HALAL_READY_MADE: frozenset[str] = frozenset(
         "chilli-garlic-sauce",
         "cranberry-sauce",
         "fish-sauce",
+        "fish-stock",
         "gherkins",
         "ginger-garlic-paste",
         "green-chutney",

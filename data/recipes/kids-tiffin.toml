@@ -5922,11 +5922,11 @@ moods = ["savoury", "comforting", "hearty"]
 also_known_as = ["greek baked chickpeas", "chickpea revithada"]
 pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a23c28-3e99-7e7e-8f2a-02b4310a5ada"]  # Greek Salad, Shirazi Salad, Carottes Rapees
 ingredients = [
-  { id = "chickpeas", amount = 1.5, unit = "cup" },
-  { id = "onion", amount = 1, unit = "small" },
+  { id = "chickpeas", amount = 3, unit = "cup" },
+  { id = "onion", amount = 1, unit = "medium" },
   { id = "garlic", amount = 2, unit = "clove" },
-  { id = "tomato", amount = 1, unit = "small" },
-  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "olive-oil", amount = 4, unit = "tbsp" },
   { id = "dried-oregano", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "water", to_taste = true },
@@ -7343,7 +7343,7 @@ cook_minutes = 15
 cuisine = "east-indian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting", "hearty"]
-also_known_as = ["bengali egg scramble rice", "dim bhaja"]
+also_known_as = ["bengali omelette rice", "dim bhaja"]
 pairs_with = ["01a18b6c-2314-7050-bfd8-e8715f0078ad", "01a18b54-81de-7c22-a0d5-0f614ac75269", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Begun Bhaja, Tomato Chutney, Cucumber Raita
 ingredients = [
   { id = "rice", amount = 0.75, unit = "cup" },
@@ -7360,10 +7360,12 @@ ingredients = [
 ]
 steps = [
   "Rinse the rice and cook it in twice its volume of the water for 14 minutes, until tender, then spread it out to cool.",
-  "Beat the eggs with a little of the salt. Finely chop the onion and tomato and grate the ginger.",
-  "Heat the mustard oil until it just smokes, pour in the eggs and scramble for 2 minutes, until just set, then lift out.",
-  "In the same pan cook the onion, ginger and tomato with the turmeric and garam masala for 4 minutes, until soft.",
-  "Return the scrambled egg, add the rest of the salt and toss for 1 minute, then fold through the rice.",
+  "Finely chop the onion and tomato and grate the ginger.",
+  "Beat the eggs with a little of the salt, then stir in the onion and ginger.",
+  "Heat the mustard oil in a frying pan over medium-high heat until it just smokes, then lower the heat to medium and pour in the egg mixture. Fry for 2 to 3 minutes, until the underside is golden and the top is almost set.",
+  "Flip the omelette and fry for 2 minutes more, until golden and fully set with no runny egg. Slide it out and cut it into strips.",
+  "In the same pan cook the tomato with the turmeric and garam masala over medium heat for 3 to 4 minutes, until soft.",
+  "Add the rice and the rest of the salt and toss for 1 to 2 minutes, until hot and evenly coloured, then gently fold through the omelette strips.",
   "Taste and add a little salt if needed, then fork through the chopped coriander leaves.",
   "Spread it out to cool completely before closing the tiffin box.",
 ]
@@ -7658,10 +7660,10 @@ moods = ["savoury", "sweet-sour", "comforting"]
 also_known_as = ["ghanaian kelewele bowl", "spiced plantain and beans"]
 pairs_with = ["01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a23c28-3e92-7ba1-947f-a6821c31c532", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Coleslaw, Three-Bean Salad, Kachumber Salad
 ingredients = [
-  { id = "rice", amount = 0.25, unit = "cup" },
+  { id = "rice", amount = 0.5, unit = "cup" },
   { id = "water", to_taste = true },
   { id = "black-eyed-peas", amount = 140, unit = "g" },
-  { id = "raw-banana", amount = 2, unit = "small" },
+  { id = "ripe-plantain", amount = 2, unit = "large" },
   { id = "ginger", amount = 1, unit = "tsp" },
   { id = "garlic", amount = 2, unit = "clove" },
   { id = "paprika", amount = 0.5, unit = "tsp" },
@@ -7671,12 +7673,12 @@ ingredients = [
 ]
 steps = [
   "Cook the rice in twice its volume of the water for 14 minutes, until tender, then spread it out to cool.",
-  "Drain and rinse the black-eyed peas. Peel the raw banana and cut it into thick cubes.",
+  "Drain and rinse the black-eyed peas. Peel the ripe plantains, choosing yellow ones with black patches, and cut them into thick cubes.",
   "Grate the ginger and crush the garlic, then mix them with the paprika, cumin powder and salt.",
-  "Heat the oven to 210°C, toss the raw banana cubes in the spice mix and the oil, spread on a lined tray and bake for 15 minutes, turning once, until soft and caramelised at the edges.",
+  "Heat the oven to 210°C, toss the ripe plantain cubes in the spice mix and the oil, spread on a lined tray and bake for 15 to 20 minutes, turning once, until soft, golden brown and caramelised at the edges.",
   "Warm the black-eyed peas in a pan for 2 minutes, then fold them through the rice.",
-  "Taste the raw banana and add a little salt if needed.",
-  "Cool the rice and spiced raw banana completely, then pack them side by side in the tiffin box.",
+  "Taste the ripe plantain and add a little salt if needed.",
+  "Cool the rice and spiced ripe plantain completely, then pack them side by side in the tiffin box.",
 ]
 
 [[recipe]]
@@ -7784,16 +7786,15 @@ id = "01a2447e-ee49-7add-8a67-729bd47dca4d"
 name = "Gratin de Courgettes"
 serves = 3
 prep_minutes = 15
-cook_minutes = 15
-plan_ahead = { wait_minutes = 480, note = "boil the potato overnight" }
+cook_minutes = 35
 cuisine = "french"
 courses = ["mains", "rice-breads"]
 moods = ["savoury", "creamy", "comforting"]
 also_known_as = ["zucchini gratin", "courgette bake"]
 pairs_with = ["01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a18c1a-e245-7f15-8b1f-0aedd856d372", "01a23c28-3e9a-794e-addb-1b357f6cc4a1"]  # Carottes Rapees, Ratatouille, Celeriac Remoulade
 ingredients = [
-  { id = "potato", amount = 2, unit = "medium" },
-  { id = "zucchini", amount = 2, unit = "medium" },
+  { id = "zucchini", amount = 4, unit = "medium" },
+  { id = "olive-oil", amount = 1, unit = "tbsp" },
   { id = "garlic", amount = 1, unit = "clove" },
   { id = "butter", amount = 1, unit = "tbsp" },
   { id = "all-purpose-flour", amount = 2, unit = "tbsp" },
@@ -7803,11 +7804,11 @@ ingredients = [
   { id = "cheddar", amount = 120, unit = "g" },
 ]
 steps = [
-  "The night before, boil the potato until just tender, then peel, slice and chill overnight.",
-  "In the morning, heat the oven to 190°C and grease a baking dish.",
-  "Slice the zucchini into rounds and crush the garlic.",
+  "Heat the oven to 190°C and grease a baking dish.",
+  "Slice the zucchini into rounds about 1 cm thick, crush the garlic and grate the cheddar.",
+  "Heat the olive oil in a wide frying pan over medium-high heat and sauté the zucchini for 5 to 6 minutes, turning once, until lightly golden and their liquid has evaporated.",
   "Melt the butter in a pan, stir in the all-purpose flour and cook for 1 minute, then whisk in the milk and cook for 3 minutes, until thick and smooth, adding the garlic, thyme and salt.",
-  "Layer the potato and zucchini in the dish, pour over the white sauce, scatter the grated cheddar on top and bake for 15 minutes, until golden and bubbling.",
+  "Spread the zucchini in the dish, pour over the white sauce, scatter the cheddar on top and bake for 20 to 25 minutes, until golden and bubbling at the edges.",
   "Taste the edge and add a little salt if needed.",
   "Cool the gratin completely, cut into portions and pack them in the tiffin box.",
 ]
@@ -8869,7 +8870,7 @@ steps = [
   "Soak the glass noodles in plenty of warm water for 8 minutes, until soft, then drain and snip into shorter lengths.",
   "Press the tofu dry and cut it into cubes. Cut the carrot into thin sticks, shred the cabbage and crush the garlic.",
   "Heat the oil in a wok and fry the tofu for 4 minutes, until golden, then add the garlic, carrot and cabbage and stir-fry for 3 minutes.",
-  "Add the glass noodles, soy sauce, sugar and salt and toss for 2 minutes, until hot and coated.",
+  "Add the glass noodles, soy sauce, sugar and salt with a splash of the water and toss for 2 to 3 minutes, until the noodles are translucent, soft and have absorbed the sauce.",
   "Squeeze over the lime juice, then slice the spring onions and fork them through.",
   "Taste and add a little salt if needed.",
   "Spread it out to cool completely before closing the tiffin box, so it doesn't clump.",
@@ -8918,7 +8919,7 @@ id = "01a2447e-ee78-73e4-a60e-dd548208e05f"
 name = "Eggah"
 serves = 3
 prep_minutes = 10
-cook_minutes = 20
+cook_minutes = 40
 cuisine = "middle-eastern"
 courses = ["mains", "snacks-starters"]
 moods = ["savoury", "fresh-herby", "comforting"]

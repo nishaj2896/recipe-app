@@ -23,11 +23,13 @@ NOT_COUNTED_CATEGORIES = frozenset(
     {OILS_AND_FATS, "spices-and-seasonings", "fresh-herbs", "drinks-and-water"}
 )
 # Rule 2: additives too small to move any number (leaveners, extracts, flower
-# waters, colouring, setting agents) and shirataki, which has next to none.
+# waters, colouring, setting agents, edible gums) and shirataki, which has
+# next to none.
 NEGLIGIBLE_INGREDIENTS = frozenset(
     {
         "active-dry-yeast",
         "almond-extract",
+        "almond-gum",
         "baking-powder",
         "baking-soda",
         "cream-of-tartar",
