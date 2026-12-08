@@ -437,7 +437,7 @@ steps = [
 [[recipe]]
 id = "01a24098-bc34-7d72-8996-58cc8228266a"
 name = "Soya Pepper Fry"
-serves = 3
+serves = 6
 prep_minutes = 15
 cook_minutes = 35
 cuisine = "south-indian"
@@ -448,7 +448,7 @@ pairs_with = ["01a188e6-a859-75ba-bfec-282fbe3f42b8", "01a188ea-3cb6-7424-9dce-c
 ingredients = [
   { id = "water", amount = 1, unit = "l" },
   { id = "salt", amount = 1, unit = "tsp" },
-  { id = "soya-chunks", amount = 150, unit = "g" },
+  { id = "soya-chunks", amount = 90, unit = "g" },
   { id = "shallot", amount = 150, unit = "g" },
   { id = "tomato", amount = 1, unit = "small" },
   { id = "green-chillies", amount = 2, unit = "piece" },
@@ -1358,7 +1358,7 @@ steps = [
 [[recipe]]
 id = "01a24098-bc4b-75a9-a7bf-331e4d8d55c4"
 name = "Mutta Thoran"
-serves = 2
+serves = 3
 prep_minutes = 10
 cook_minutes = 12
 cuisine = "south-indian"
@@ -1369,14 +1369,14 @@ pairs_with = ["01a188e6-a859-75ba-bfec-282fbe3f42b8", "01a188e6-a85e-7a81-95c3-d
 ingredients = [
   { id = "shallot", amount = 4, unit = "piece" },
   { id = "green-chillies", amount = 2, unit = "piece" },
-  { id = "egg", amount = 7, unit = "large" },
+  { id = "egg", amount = 4, unit = "large" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
   { id = "salt", amount = 0.75, unit = "tsp" },
   { id = "coconut-oil", amount = 0.75, unit = "tbsp" },
   { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
   { id = "curry-leaves", amount = 1, unit = "sprig" },
-  { id = "coconut", amount = 3, unit = "tbsp" },
+  { id = "coconut", amount = 8, unit = "tbsp" },
 ]
 steps = [
   "Finely chop the shallots and green chillies.",
@@ -1384,7 +1384,7 @@ steps = [
   "Heat the coconut oil in a frying pan over medium heat. Add the mustard seeds and curry leaves and fry for 30 seconds, until the seeds pop.",
   "Add the shallots and green chillies and cook for 4 minutes, until soft and lightly golden.",
   "Pour in the eggs and leave for 30 seconds, then stir for 2 to 3 minutes, until they set into small, dry crumbs.",
-  "Add the coconut and toss for 1 minute, until warmed through.",
+  "Add the coconut and toss for 2 minutes, until warmed through and the egg crumbs are evenly coated.",
   "Taste and add the rest of the salt if needed. Serve hot.",
 ]
 
@@ -1440,12 +1440,12 @@ moods = ["crispy", "spicy", "tangy"]
 also_known_as = ["koliwada prawns", "prawns koliwada fry"]
 pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a15175-3c2a-7329-8454-367648dbe421"]  # Mint Chutney, Nimbu Pani
 ingredients = [
-  { id = "prawns", amount = 800, unit = "g" },
+  { id = "prawns", amount = 400, unit = "g" },
   { id = "lemon", amount = 1, unit = "medium" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "salt", amount = 1, unit = "tsp" },
-  { id = "gram-flour", amount = 4, unit = "tbsp" },
-  { id = "rice-flour", amount = 1, unit = "tbsp" },
+  { id = "gram-flour", amount = 6, unit = "tbsp" },
+  { id = "rice-flour", amount = 2, unit = "tbsp" },
   { id = "kashmiri-chilli-powder", amount = 2, unit = "tsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "carom-seeds", amount = 0.5, unit = "tsp" },
@@ -1706,7 +1706,7 @@ steps = [
 [[recipe]]
 id = "01a24098-bc54-788d-aaba-8628de83f46b"
 name = "Dimer Dalna"
-serves = 3
+serves = 4
 prep_minutes = 15
 cook_minutes = 40
 cuisine = "east-indian"
@@ -1715,21 +1715,21 @@ moods = ["spicy", "comforting", "hearty"]
 also_known_as = ["bengali egg curry", "dimer jhol", "egg dalna"]
 pairs_with = ["01a18b6e-647d-7e64-8d07-9f5e19ad4398", "01a18b6c-2314-7050-bfd8-e8715f0078ad"]  # Luchi, Begun Bhaja
 ingredients = [
-  { id = "egg", amount = 10, unit = "large" },
+  { id = "egg", amount = 4, unit = "large" },
   { id = "water", amount = 200, unit = "ml" },
-  { id = "potato", amount = 1, unit = "small" },
+  { id = "potato", amount = 2, unit = "medium" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "turmeric", amount = 1, unit = "tsp" },
   { id = "salt", amount = 1.25, unit = "tsp" },
-  { id = "mustard-oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-oil", amount = 3, unit = "tbsp" },
   { id = "bay-leaves", amount = 2, unit = "piece" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "kashmiri-chilli-powder", amount = 1.5, unit = "tsp" },
   { id = "cumin-powder", amount = 1, unit = "tsp" },
-  { id = "sugar", amount = 0.5, unit = "tsp" },
+  { id = "sugar", amount = 2, unit = "tsp" },
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
 ]
 steps = [
