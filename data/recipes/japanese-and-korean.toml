@@ -165,7 +165,7 @@ moods = ["savoury", "comforting"]
 also_known_as = ["chicken and egg rice bowl"]
 pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Miso Soup, Cucumber Sunomono
 ingredients = [
-  { id = "rice", amount = 1, unit = "cup" },
+  { id = "sushi-rice", amount = 1, unit = "cup" },
   { id = "chicken", amount = 300, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "egg", amount = 3, unit = "large" },
@@ -178,13 +178,13 @@ ingredients = [
   { id = "water", amount = 2, unit = "cup" },
 ]
 steps = [
-  "Rinse the rice until the rinsing runs clear. Simmer it in half the water in a covered pan on low heat for 15 minutes, then rest covered for 10 minutes.",
+  "Rinse the short-grain sushi rice until the rinsing runs clear. Simmer it in half the water in a covered pan on low heat for 15 minutes, then rest covered for 10 minutes, until tender and slightly sticky.",
   "Meanwhile, put the kombu in the rest of the water and warm it over low heat for 8 to 10 minutes, until small bubbles form. Lift out the kombu, add the bonito flakes, simmer for 1 minute, then strain. This is the dashi.",
   "Use boneless chicken thighs and cut them into pieces about 2 cm across. Slice the onion thinly. Beat the eggs lightly, leaving some streaks of white.",
   "Put the dashi, soy sauce, mirin and sugar in a small frying pan and bring to a simmer over medium heat.",
   "Add the onion and simmer for 3 minutes, until soft. Add the chicken and simmer for 5 to 6 minutes, turning once, until cooked through.",
   "Pour the eggs over in a slow circle. Cover and cook on low heat for 1 to 2 minutes, until the egg is just set but still a little runny.",
-  "Spoon the rice into bowls. Taste the sauce, slide the chicken and egg on top with the sauce, scatter the sliced spring onions over and serve straight away.",
+  "Spoon the sushi rice into bowls. Taste the sauce, slide the chicken and egg on top with the sauce, scatter the sliced spring onions over and serve straight away.",
 ]
 
 [[recipe]]
@@ -200,7 +200,7 @@ moods = ["savoury", "sweet", "comforting"]
 also_known_as = ["beef bowl"]
 pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-0597-7e5e-ac40-cfb172a0404a"]  # Miso Soup, Tamagoyaki
 ingredients = [
-  { id = "rice", amount = 1, unit = "cup" },
+  { id = "sushi-rice", amount = 1, unit = "cup" },
   { id = "beef", amount = 300, unit = "g" },
   { id = "onion", amount = 1, unit = "large" },
   { id = "ginger", amount = 1, unit = "piece" },
@@ -214,13 +214,13 @@ ingredients = [
   { id = "water", amount = 2, unit = "cup" },
 ]
 steps = [
-  "Rinse the rice until the rinsing runs clear. Simmer it in half the water in a covered pan on low heat for 15 minutes, then rest covered for 10 minutes.",
+  "Rinse the short-grain sushi rice until the rinsing runs clear. Simmer it in half the water in a covered pan on low heat for 15 minutes, then rest covered for 10 minutes, until tender and slightly sticky.",
   "Meanwhile, warm the kombu in the rest of the water over low heat for 8 to 10 minutes, until small bubbles form. Lift out the kombu, add the bonito flakes, simmer for 1 minute and strain. This is the dashi.",
   "Use beef with some marbling, such as ribeye, and slice it paper-thin across the grain. Partly freezing it first makes this easier. Slice the onion and cut the ginger into fine strips.",
   "Bring the dashi, soy sauce, mirin, sake and sugar to a simmer in a frying pan over medium heat.",
   "Add the onion and ginger and simmer for 5 minutes, until the onion is soft.",
   "Add the beef, separating the slices, and simmer for 2 minutes, skimming any foam, until just cooked.",
-  "Spoon the rice into bowls. Taste the sauce, top the rice with the beef, onion and plenty of sauce, scatter the sliced spring onions over and serve.",
+  "Spoon the sushi rice into bowls. Taste the sauce, top it with the beef, onion and plenty of sauce, scatter the sliced spring onions over and serve.",
 ]
 
 [[recipe]]
@@ -404,7 +404,7 @@ id = "01a18c12-0595-7f2b-a0f4-666ace0866ec"
 name = "Okonomiyaki"
 serves = 2
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 25
 cuisine = "japanese"
 courses = ["mains", "snacks-starters"]
 moods = ["savoury", "crispy"]
@@ -545,13 +545,14 @@ ingredients = [
   { id = "oil", amount = 3, unit = "cup" },
   { id = "soy-sauce", amount = 3, unit = "tbsp" },
   { id = "mirin", amount = 2, unit = "tbsp" },
+  { id = "kombu", amount = 5, unit = "g" },
   { id = "radish", amount = 100, unit = "g" },
   { id = "salt", to_taste = true },
   { id = "water", amount = 1.5, unit = "cup" },
   { id = "ice", to_taste = true },
 ]
 steps = [
-  "Simmer the soy sauce, mirin and a third of the water for 1 minute for a dipping sauce. Grate the radish and squeeze out the liquid.",
+  "Warm the kombu in a third of the water over low heat for 8 to 10 minutes, until small bubbles form, and lift it out. Add the soy sauce and mirin and simmer for 1 minute for the dipping sauce. Grate the radish and squeeze out the liquid.",
   "Peel the sweet potato and cut it into slices about 5 mm thick. Cut the zucchini into slices on the diagonal, halve the mushrooms and cut the broccoli into small florets. Pat everything dry.",
   "Heat the oil in a deep pan to 175°C.",
   "Chill the rest of the water with ice until very cold. Beat the egg into it, then add the all-purpose flour and cornflour and stir with chopsticks for a few seconds only. The batter should stay lumpy.",
@@ -866,7 +867,8 @@ ingredients = [
   { id = "garlic", amount = 4, unit = "clove" },
   { id = "ginger", amount = 1, unit = "piece" },
   { id = "gochujang", amount = 3, unit = "tbsp" },
-  { id = "soy-sauce", amount = 2, unit = "tbsp" },
+  { id = "ketchup", amount = 3, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
   { id = "honey", amount = 3, unit = "tbsp" },
   { id = "rice-vinegar", amount = 1, unit = "tbsp" },
   { id = "sesame-seeds", amount = 1, unit = "tbsp" },
@@ -880,7 +882,7 @@ steps = [
   "Toss the chicken in the potato starch until every piece is evenly coated, then shake off the excess.",
   "Heat the oil in a deep pan to 170°C. Fry the chicken in batches for 8 to 10 minutes, until pale golden and cooked through. Drain on a rack and rest for 5 minutes.",
   "Raise the heat to 185°C and fry the chicken again for 2 to 3 minutes, until deep golden and very crisp. Drain on the rack.",
-  "Meanwhile, simmer the gochujang, soy sauce, honey, rice vinegar, the water and the rest of the garlic and ginger in a wide pan over medium heat for 3 minutes, until thick and glossy.",
+  "Meanwhile, simmer the gochujang, ketchup, soy sauce, honey, rice vinegar, the water and the rest of the garlic and ginger in a wide pan over medium heat for 3 minutes, stirring, until thick, glossy and bubbling.",
   "Toss the hot chicken in the sauce until coated.",
   "Taste the sauce and adjust. Sprinkle with the sesame seeds and serve straight away.",
 ]

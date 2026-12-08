@@ -89,7 +89,7 @@ id = "01a245af-e37e-71b1-8528-8835229ab68e"
 name = "Lasooni Palak Tofu"
 serves = 2
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 22
 cuisine = "north-indian"
 courses = ["mains"]
 moods = ["savoury", "creamy"]
@@ -102,7 +102,7 @@ ingredients = [
   { id = "garlic", amount = 6, unit = "clove" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
@@ -111,14 +111,16 @@ ingredients = [
 steps = [
   "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
   "Blanch the spinach in plenty of boiling water for 1 minute, drain, refresh under cold water and blend to a coarse puree.",
-  "Finely chop the garlic, onion and green chillies.",
-  "Heat the oil in a pan over medium heat, add the cumin seeds and let them crackle for 20 seconds.",
-  "Add the garlic and cook for 1 minute, until pale gold.",
+  "Finely chop most of the garlic and thinly slice the rest. Finely chop the onion and green chillies.",
+  "Heat half the oil in the pan over medium-high heat and fry the tofu for 5 to 6 minutes, turning, until golden on most sides, then lift it out.",
+  "Heat most of the rest of the oil over medium heat, add the cumin seeds and let them crackle for 20 seconds.",
+  "Add the chopped garlic and cook for 1 minute, until pale gold.",
   "Add the onion and green chillies and cook for 3 minutes, until soft.",
   "Stir in the turmeric and cook for 30 seconds, until fragrant.",
   "Add the spinach puree and a little of the salt and simmer for 4 minutes, until thickened, loosening with a splash of water if needed.",
-  "Fold in the tofu and garam masala and cook for 3 minutes, until hot through.",
-  "Taste and adjust the salt and serve hot.",
+  "Fold in the fried tofu and garam masala and cook for 3 minutes, until hot through.",
+  "Heat the last of the oil in a small pan over low heat and fry the sliced garlic for 1 to 2 minutes, until light golden and fragrant. Don't let it burn.",
+  "Taste and adjust the salt, pour the garlic and its oil over and serve hot.",
 ]
 
 [[recipe]]
@@ -316,7 +318,7 @@ id = "01a245af-e37e-7e83-b0b7-9b7fbb90e4fe"
 name = "Baingan Methi Masala"
 serves = 2
 prep_minutes = 15
-cook_minutes = 18
+cook_minutes = 22
 cuisine = "west-indian"
 courses = ["sides"]
 moods = ["savoury", "spicy"]
@@ -343,7 +345,7 @@ steps = [
   "Heat the oil in a pan over medium heat, add the onion and cook for 4 minutes, until soft.",
   "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
   "Add the tomato, turmeric, red chilli powder and coriander powder and cook for 3 minutes, until pulpy.",
-  "Add the brinjal and crushed peanuts and cook for 6 minutes, stirring, until the brinjal is soft.",
+  "Add the brinjal and crushed peanuts with a splash of water, cover and cook over medium-low heat for 8 to 10 minutes, stirring now and then, until the brinjal is soft right through and the pan is almost dry.",
   "Add the fenugreek leaves and a little of the salt and cook for 3 minutes, until wilted.",
   "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
 ]
@@ -1136,26 +1138,26 @@ moods = ["tangy", "savoury"]
 also_known_as = ["meen peera"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Kachumber Salad, Cucumber Raita, Coconut Chutney
 ingredients = [
-  { id = "basa", amount = 350, unit = "g" },
-  { id = "onion", amount = 1, unit = "medium" },
+  { id = "anchovies", amount = 350, unit = "g" },
+  { id = "shallot", amount = 6, unit = "piece" },
+  { id = "garlic", amount = 2, unit = "clove" },
   { id = "green-chillies", amount = 3, unit = "piece" },
   { id = "ginger", amount = 1, unit = "tbsp" },
-  { id = "tamarind", amount = 1, unit = "tsp" },
+  { id = "kokum", amount = 3, unit = "piece" },
   { id = "water", to_taste = true },
   { id = "coconut", amount = 0.75, unit = "cup" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "curry-leaves", amount = 1, unit = "sprig" },
   { id = "salt", to_taste = true },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "coconut-oil", amount = 1, unit = "tbsp" },
 ]
 steps = [
-  "Cut the basa into chunks, finely slice the onion and green chillies, and finely chop the ginger.",
-  "Soak the tamarind in a little warm water.",
-  "Squeeze the tamarind to release its pulp, and discard the seeds.",
-  "Put the coconut, onion, green chillies, ginger and turmeric in a pan and crush lightly together.",
-  "Add the fish, tamarind pulp, a little of the salt and a splash of water, cover and simmer for 10 minutes, until the fish flakes easily.",
-  "Drizzle over the oil, scatter in the curry leaves, swirl the pan and cook uncovered over medium heat for 2 to 3 minutes, until the coconut is moist and clinging to the fish with no liquid pooling.",
-  "Taste and adjust the salt and tamarind and serve hot.",
+  "Clean the anchovies, pulling off the heads and guts, and rinse them well.",
+  "Finely slice the shallots and green chillies, and finely chop the ginger and garlic.",
+  "Put the coconut, shallots, green chillies, ginger, garlic and turmeric in a pan and crush lightly together.",
+  "Add the fish, kokum, a little of the salt and a splash of water, cover and cook over low heat for 12 to 15 minutes, until the fish is cooked through and the coconut is moist and clinging.",
+  "Drizzle over the coconut oil, scatter in the curry leaves, swirl the pan and cook uncovered over medium heat for 2 to 3 minutes, until the coconut is moist and clinging to the fish with no liquid pooling.",
+  "Taste and adjust the salt and serve hot.",
 ]
 
 [[recipe]]
@@ -1301,7 +1303,7 @@ id = "01a245af-e37e-7f7c-a47b-4e96d4d32bf3"
 name = "Bengali Macher Jhuri"
 serves = 2
 prep_minutes = 12
-cook_minutes = 15
+cook_minutes = 22
 cuisine = "east-indian"
 courses = ["mains"]
 moods = ["spicy", "smoky"]
@@ -1310,6 +1312,8 @@ pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c
 ingredients = [
   { id = "basa", amount = 350, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "tomato", amount = 1, unit = "small" },
   { id = "green-chillies", amount = 3, unit = "piece" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "mustard-oil", amount = 2, unit = "tbsp" },
@@ -1321,10 +1325,11 @@ ingredients = [
 steps = [
   "Steam or poach the basa for 6 minutes, until it flakes.",
   "Cool the fish and flake it finely, removing any bones.",
-  "Finely slice the onion and green chillies, and chop the coriander leaves.",
+  "Finely slice the onion and green chillies, crush the garlic to a paste, finely chop the tomato, and chop the coriander leaves.",
   "Heat the mustard oil in a pan over medium heat until it just smokes.",
   "Add the nigella seeds and let them crackle for 20 seconds.",
   "Add the onion and green chillies and cook for 4 minutes, until golden.",
+  "Add the garlic and cook for 1 minute, until the raw smell goes, then add the tomato and cook for 3 minutes, until soft and the mustard oil separates.",
   "Add the flaked fish, turmeric, red chilli powder and a little of the salt and toss for 5 minutes, until dry and crumbly.",
   "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
 ]
@@ -1428,7 +1433,6 @@ ingredients = [
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
   { id = "coriander-powder", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "coconut", amount = 2, unit = "tbsp" },
 ]
 steps = [
   "Cut the pork into 2 cm pieces, finely slice the onion and chop the coriander leaves, and crush the black pepper.",
@@ -1438,7 +1442,7 @@ steps = [
   "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
   "Add the pork, turmeric, red chilli powder, coriander powder and a little of the salt and cook for 6 minutes, until sealed.",
   "Add the tamarind pulp and a splash of water, cover and simmer over low heat for 40 to 45 minutes, stirring now and then, until the pork is very tender.",
-  "Add the grated coconut and crushed black pepper and toss over high heat for 4 minutes, until dry and glossy.",
+  "Add the crushed black pepper and toss over high heat for 4 to 5 minutes, until the pork is dry, dark and glossy and the fat separates.",
   "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
 ]
 
@@ -1489,7 +1493,8 @@ ingredients = [
   { id = "ginger", amount = 1, unit = "tbsp" },
   { id = "spring-onions", amount = 2, unit = "piece" },
   { id = "miso", amount = 2, unit = "tbsp" },
-  { id = "rice-vinegar", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tbsp" },
+  { id = "water", to_taste = true },
   { id = "sesame-oil", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "sesame-seeds", amount = 1, unit = "tsp" },
@@ -1497,7 +1502,7 @@ ingredients = [
 steps = [
   "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes, and cut the brinjal into 2 cm cubes.",
   "Grate the ginger and slice the spring onions.",
-  "Whisk the miso with the rice vinegar and grated ginger into a glaze.",
+  "Whisk the miso with the sugar, grated ginger and a splash of water into a smooth, thick glaze.",
   "Heat the sesame oil in a pan over medium-high heat, add the brinjal and cook for 6 minutes, until soft and browned.",
   "Add the tofu and cook for 4 minutes, turning, until golden.",
   "Stir in the miso glaze and cook for 2 minutes, until sticky and coated.",
@@ -1520,20 +1525,23 @@ ingredients = [
   { id = "french-beans", amount = 100, unit = "g" },
   { id = "bell-pepper", amount = 1, unit = "medium" },
   { id = "garlic", amount = 4, unit = "clove" },
-  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "birds-eye-chillies", amount = 3, unit = "piece" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
-  { id = "thai-basil", amount = 1, unit = "cup" },
+  { id = "vegetarian-oyster-sauce", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 1.5, unit = "tsp" },
+  { id = "water", to_taste = true },
+  { id = "holy-basil", amount = 1, unit = "cup" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
-  "Trim the french beans, cut the bell pepper into strips, and finely chop the garlic and green chillies.",
+  "Trim the french beans, cut the bell pepper into strips, and finely chop the garlic and bird's eye chillies.",
   "Heat the oil in a wok over high heat, add the tofu and stir-fry for 5 minutes, until golden, then push it to one side.",
-  "Add the garlic and green chillies and stir-fry for 30 seconds, until fragrant.",
+  "Add the garlic and bird's eye chillies and stir-fry for 30 seconds, until fragrant.",
   "Add the french beans and bell pepper and stir-fry for 3 minutes, until crisp-tender.",
-  "Add the soy sauce and toss everything for 1 minute, until coated.",
-  "Take off the heat and fold through the thai basil until just wilted.",
+  "Add the soy sauce, vegetarian oyster sauce and sugar with a splash of water and toss for 1 minute, until everything is glossy and coated.",
+  "Take off the heat and fold through the holy basil until just wilted.",
   "Taste for salt, adjust with a little more soy sauce if needed, and serve hot.",
 ]
 
@@ -1556,19 +1564,21 @@ ingredients = [
   { id = "spring-onions", amount = 2, unit = "piece" },
   { id = "gochujang", amount = 1, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tsp" },
+  { id = "sugar", amount = 2, unit = "tsp" },
   { id = "water", to_taste = true },
-  { id = "sesame-oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "sesame-oil", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "sesame-seeds", amount = 1, unit = "tsp" },
 ]
 steps = [
   "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
   "Cut the broccoli into small florets, cut the bell pepper into strips, and finely chop the garlic and spring onions.",
-  "Whisk the gochujang with the soy sauce and a splash of water into a sauce.",
-  "Heat the sesame oil in a wok over high heat, add the tofu and stir-fry for 5 minutes, until golden, then lift it out.",
+  "Whisk the gochujang with the soy sauce, sugar and a splash of water into a smooth sauce.",
+  "Heat the oil in a wok over high heat, add the tofu and stir-fry for 5 minutes, until golden, then lift it out.",
   "Add the garlic, broccoli and bell pepper and stir-fry for 4 minutes, until crisp-tender.",
   "Return the tofu, pour in the sauce and toss for 2 minutes, until glossy.",
-  "Taste for salt, adjust if needed, scatter with the spring onions and sesame seeds, and serve hot.",
+  "Drizzle over the sesame oil, taste for salt, adjust if needed, scatter with the spring onions and sesame seeds, and serve hot.",
 ]
 
 [[recipe]]
@@ -1587,13 +1597,15 @@ ingredients = [
   { id = "tofu", amount = 300, unit = "g" },
   { id = "dried-red-chillies", amount = 3, unit = "piece" },
   { id = "water", to_taste = true },
+  { id = "shallot", amount = 2, unit = "piece" },
   { id = "garlic", amount = 4, unit = "clove" },
-  { id = "ginger", amount = 1, unit = "tbsp" },
+  { id = "galangal", amount = 1, unit = "piece" },
   { id = "lemongrass", amount = 1, unit = "piece" },
   { id = "bell-pepper", amount = 1, unit = "medium" },
   { id = "french-beans", amount = 80, unit = "g" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "coconut-milk", amount = 1, unit = "cup" },
+  { id = "makrut-lime-leaves", amount = 3, unit = "piece" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
   { id = "thai-basil", amount = 0.5, unit = "cup" },
   { id = "salt", to_taste = true },
@@ -1601,10 +1613,10 @@ ingredients = [
 steps = [
   "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
   "Soak the dried red chillies in plenty of warm water for 10 minutes.",
-  "Drain the chillies and grind them with the garlic, ginger and lemongrass to a coarse spice paste.",
+  "Drain the chillies and grind them with the shallots, garlic, galangal and lemongrass to a smooth red spice paste.",
   "Cut the bell pepper into strips and trim the french beans.",
   "Heat the oil in a pan over medium heat, add the ground paste and cook for 2 minutes, until fragrant.",
-  "Pour in the coconut milk and bring to a gentle simmer.",
+  "Pour in the coconut milk, add the torn makrut lime leaves and bring to a gentle simmer.",
   "Add the tofu, bell pepper and french beans and simmer for 6 minutes, until the vegetables are crisp-tender, then stir in the soy sauce.",
   "Take off the heat and fold through the thai basil.",
   "Taste for salt, adjust if needed and serve hot.",
@@ -1660,18 +1672,22 @@ ingredients = [
   { id = "ginger", amount = 1, unit = "tbsp" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "spring-onions", amount = 2, unit = "piece" },
-  { id = "sesame-oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
-  { id = "rice-vinegar", amount = 5, unit = "g" },
+  { id = "vegetarian-oyster-sauce", amount = 1, unit = "tbsp" },
+  { id = "rice-vinegar", amount = 10, unit = "g" },
+  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "sesame-oil", amount = 1, unit = "tsp" },
+  { id = "water", to_taste = true },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes, and cut the brinjal into batons.",
   "Finely chop the garlic, ginger, green chillies and spring onions.",
-  "Heat the sesame oil in a wok over high heat, add the brinjal and stir-fry for 6 minutes, until soft and browned, then push to one side.",
+  "Heat the oil in a wok over high heat, add the brinjal and stir-fry for 6 minutes, until soft and browned, then push to one side.",
   "Add the tofu and stir-fry for 4 minutes, until golden.",
   "Add the garlic, ginger and green chillies and stir-fry for 1 minute, until fragrant.",
-  "Add the soy sauce and rice vinegar and toss everything for 2 minutes, until glossy and coated.",
+  "Add the soy sauce, vegetarian oyster sauce, rice vinegar, sugar and sesame oil with a splash of water and toss everything for 2 minutes, until the sauce is glossy and coats the eggplant.",
   "Taste for salt, adjust if needed, scatter with the spring onions and serve hot.",
 ]
 
@@ -1692,18 +1708,19 @@ ingredients = [
   { id = "ginger", amount = 1, unit = "tbsp" },
   { id = "dried-red-chillies", amount = 3, unit = "piece" },
   { id = "spring-onions", amount = 2, unit = "piece" },
-  { id = "sesame-oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "sesame-oil", amount = 1, unit = "tsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
   { id = "sichuan-peppercorns", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Wipe and halve the mushrooms, and finely chop the garlic, ginger, dried red chillies and spring onions.",
-  "Heat the sesame oil in a wok over high heat until shimmering.",
+  "Heat the oil in a wok over high heat until shimmering.",
   "Add the sichuan peppercorns and dried red chillies and stir-fry for 20 seconds, until fragrant and the chillies darken slightly, then add the garlic and ginger and stir-fry for 30 seconds more.",
   "Add the mushrooms and stir-fry for 6 minutes, until browned and any liquid has cooked off.",
   "Add the soy sauce and toss for 1 minute, until glossy.",
-  "Taste for salt, adjust if needed, scatter with the spring onions and serve hot.",
+  "Taste for salt, drizzle with the sesame oil, scatter with the spring onions and serve hot.",
 ]
 
 [[recipe]]
@@ -1729,8 +1746,8 @@ ingredients = [
 ]
 steps = [
   "Shell the edamame if needed, and finely chop the garlic, spring onions and green chilli.",
-  "Heat the sesame oil in a wok over high heat, add the garlic and green chilli and stir-fry for 30 seconds, until fragrant.",
-  "Add the edamame and stir-fry for 4 minutes, until hot and lightly blistered.",
+  "Heat the sesame oil in a wok over high heat, add the edamame and stir-fry for 4 minutes, until hot and lightly blistered.",
+  "Lower the heat to medium, add the garlic and green chilli and stir-fry for 1 minute, until fragrant and pale gold.",
   "Add the soy sauce and toss for 1 minute.",
   "Take off the heat and scatter with the sesame seeds and spring onions.",
   "Taste for salt, adjust if needed, and serve warm.",
@@ -1880,6 +1897,7 @@ ingredients = [
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "lettuce", amount = 8, unit = "leaf" },
   { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "chipotle-in-adobo", amount = 1, unit = "piece" },
   { id = "smoked-paprika", amount = 1, unit = "tsp" },
   { id = "cumin-powder", amount = 1, unit = "tsp" },
   { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
@@ -1888,10 +1906,10 @@ ingredients = [
   { id = "lime", amount = 1, unit = "piece" },
 ]
 steps = [
-  "Rinse and drain the black beans, and finely chop the onion, garlic and coriander leaves.",
+  "Rinse and drain the black beans, finely chop the chipotles in adobo with a little of its sauce, and finely chop the onion, garlic and coriander leaves.",
   "Separate the lettuce into cups.",
   "Heat the oil in a pan over medium heat, add the onion and garlic and cook for 3 minutes, until soft.",
-  "Add the black beans, smoked paprika, cumin powder, chilli flakes and a little of the salt and cook for 5 minutes, mashing some of the beans, until thick.",
+  "Add the black beans, chopped chipotles in adobo, smoked paprika, cumin powder, chilli flakes and a little of the salt and cook for 5 minutes over medium heat, mashing some of the beans, until thick and no liquid pools in the pan.",
   "Toast the pumpkin seeds in a dry pan for 2 minutes, until they pop.",
   "Squeeze the lime over the beans and fold through the coriander leaves.",
   "Taste and adjust the salt, spoon the beans into the lettuce cups, scatter with the toasted pumpkin seeds and serve straight away.",
@@ -1899,7 +1917,7 @@ steps = [
 
 [[recipe]]
 id = "01a245af-e37e-74de-93a4-1b3df18c634a"
-name = "Smoked Tofu Thai Salad"
+name = "Crispy Tofu Thai Salad"
 serves = 2
 prep_minutes = 15
 cook_minutes = 6
@@ -1918,6 +1936,7 @@ ingredients = [
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
   { id = "lime", amount = 1, unit = "piece" },
+  { id = "sugar", amount = 1, unit = "tsp" },
   { id = "peanuts", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
@@ -1925,7 +1944,7 @@ steps = [
   "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
   "Heat the oil in a pan over medium-high heat and fry the tofu for 6 minutes, turning, until deep golden, then set aside to cool a little.",
   "Cut the cucumber and bell pepper into thin strips, and finely chop the green chillies, spring onions and coriander leaves.",
-  "Whisk the soy sauce and lime into a dressing.",
+  "Whisk the soy sauce, lime and sugar into a dressing until the sugar dissolves.",
   "Toss the tofu, cucumber, bell pepper, green chillies and peanuts with the dressing.",
   "Taste and adjust the salt and lime, scatter with the spring onions and coriander leaves, and serve.",
 ]
@@ -1970,7 +1989,7 @@ name = "Burnt Garlic Mushroom Soup"
 serves = 2
 prep_minutes = 10
 cook_minutes = 18
-cuisine = "european"
+cuisine = "indo-chinese"
 courses = ["soups"]
 moods = ["savoury", "comforting"]
 weather = ["rainy-day-cosy"]
@@ -2101,7 +2120,7 @@ id = "01a245af-e37e-714b-b518-7f2938b7a316"
 name = "Mushroom Feta Frittata"
 serves = 2
 prep_minutes = 10
-cook_minutes = 15
+cook_minutes = 22
 cuisine = "european"
 courses = ["mains"]
 moods = ["savoury", "comforting"]
@@ -2124,8 +2143,8 @@ steps = [
   "Beat the eggs with the black pepper, parsley and a little of the salt.",
   "Heat the oil in an ovenproof pan over medium heat, add the onion and garlic and cook for 3 minutes, until soft.",
   "Add the mushrooms and cook for 5 minutes, until browned and dry, then spread them level.",
-  "Pour in the beaten eggs, crumble over the feta and cook for 3 minutes, until the base sets.",
-  "Move the pan to the oven and bake for 6 minutes, until the centre is just set and springs back when pressed.",
+  "Pour in the beaten eggs, crumble over the feta and cook over low-medium heat for 5 to 6 minutes, lifting the edges now and then, until the base and sides are set but the top is still wet.",
+  "Move the pan to the oven and bake for 8 to 10 minutes, until the centre is just set and springs back when pressed.",
   "Rest the frittata for 2 minutes, then cut into wedges and serve warm.",
 ]
 
@@ -2134,7 +2153,7 @@ id = "01a245af-e37e-7125-9697-8b99ecc24176"
 name = "Spinach Mushroom Omelette"
 serves = 2
 prep_minutes = 8
-cook_minutes = 10
+cook_minutes = 12
 cuisine = "european"
 courses = ["breakfast"]
 moods = ["savoury", "light"]
@@ -2148,17 +2167,17 @@ ingredients = [
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "cheddar", amount = 30, unit = "g" },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
 ]
 steps = [
   "Roughly chop the spinach, slice the mushrooms and finely chop the onion.",
   "Beat the eggs with the black pepper and a little of the salt, and grate the cheddar.",
   "Heat half the oil in a pan over medium heat, add the onion and mushrooms and cook for 4 minutes, until softened.",
   "Add the spinach and cook for 1 minute, until wilted, and tip out.",
-  "Wipe the pan, heat the rest of the oil and pour in the beaten eggs, swirling to cover the base.",
-  "When the base is set, scatter over the mushroom and spinach filling and the grated cheddar.",
-  "Fold the omelette over and cook for 1 minute, until the cheddar melts.",
-  "Cut the omelette in half and serve hot.",
+  "Wipe the pan, heat half the rest of the oil over medium-low heat and pour in half the beaten eggs, swirling to cover the base.",
+  "Cook for 2 minutes, pulling the edges to the centre, until the base is lightly golden and the top is just slightly shiny.",
+  "Scatter half the filling and half the grated cheddar over one side, fold the omelette over and cook for 1 minute, until the cheddar melts, then slide onto a plate.",
+  "Make a second omelette the same way with the rest of the oil, eggs, filling and cheddar, and serve hot.",
 ]
 
 [[recipe]]
@@ -2177,7 +2196,7 @@ ingredients = [
   { id = "coriander-leaves", amount = 40, unit = "g" },
   { id = "parsley", amount = 15, unit = "g" },
   { id = "cumin-powder", amount = 1, unit = "tsp" },
-  { id = "smoked-paprika", amount = 1, unit = "tsp" },
+  { id = "paprika", amount = 1, unit = "tsp" },
   { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
   { id = "lemon", amount = 15, unit = "g" },
   { id = "oil", amount = 2, unit = "tbsp" },
@@ -2187,7 +2206,7 @@ ingredients = [
 steps = [
   "Heat the oven to 190°C.",
   "Crush the garlic and roughly chop the coriander leaves and parsley, soft stems included.",
-  "Blend the garlic, coriander leaves, parsley, cumin powder, smoked paprika, chilli flakes, lemon, oil and a little of the salt into a thick, bright green chermoula paste.",
+  "Blend the garlic, coriander leaves, parsley, cumin powder, paprika, chilli flakes, lemon, oil and a little of the salt into a thick, bright green chermoula paste.",
   "Cut the cod into fillets about 3 cm thick and coat them all over with half the chermoula.",
   "Set the fish in a lined baking dish.",
   "Bake for 15 minutes, until the fish is opaque and flakes easily.",
@@ -2306,17 +2325,17 @@ ingredients = [
   { id = "ginger", amount = 2, unit = "tbsp" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "spring-onions", amount = 4, unit = "piece" },
-  { id = "sesame-oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "sesame-oil", amount = 0.5, unit = "tsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
-  { id = "rice-vinegar", amount = 5, unit = "g" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Cut the chicken into 2 cm pieces, finely chop the ginger and garlic, and slice the spring onions.",
-  "Heat the sesame oil in a wok over high heat, add the chicken and stir-fry for 7 minutes, until golden and cooked through with no pink inside.",
+  "Heat the oil in a wok over high heat until just smoking, add the chicken and stir-fry for 6 to 7 minutes, until golden and cooked through with no pink inside.",
   "Add the ginger and garlic and stir-fry for 1 minute, until fragrant.",
-  "Add the soy sauce and rice vinegar and toss for 1 minute, until glossy.",
-  "Take off the heat and fold through the spring onions.",
+  "Add the soy sauce and toss for 1 minute, until the chicken is glossy and coated.",
+  "Take off the heat, drizzle over the sesame oil and fold through the spring onions.",
   "Taste for salt, adjust with a little more soy sauce if needed, and serve hot.",
 ]
 
@@ -2333,21 +2352,22 @@ also_known_as = ["blackened cajun fish"]
 pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c1a-e21f-7a45-9042-2fc871e11814", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Shirazi Salad, Greek Salad, Kachumber Salad
 ingredients = [
   { id = "kingfish", amount = 350, unit = "g" },
-  { id = "garlic", amount = 3, unit = "clove" },
-  { id = "smoked-paprika", amount = 1, unit = "tsp" },
-  { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
-  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "smoked-paprika", amount = 2, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
+  { id = "garlic-powder", amount = 1, unit = "tsp" },
+  { id = "onion-powder", amount = 1, unit = "tsp" },
   { id = "thyme", amount = 1, unit = "tsp" },
+  { id = "dried-oregano", amount = 0.5, unit = "tsp" },
   { id = "black-pepper", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "oil", amount = 1.5, unit = "tbsp" },
   { id = "lemon", amount = 15, unit = "g" },
 ]
 steps = [
-  "Cut the kingfish into thick fillets and crush the garlic.",
-  "Mix the smoked paprika, chilli flakes, cumin powder, thyme, crushed garlic, black pepper and a little of the salt into a blackening rub.",
-  "Pat the fish dry and press the rub all over it.",
-  "Heat the oil in a heavy pan over high heat until almost smoking.",
+  "Cut the kingfish into thick fillets.",
+  "Mix the smoked paprika, red chilli powder, garlic powder, onion powder, thyme, dried oregano, black pepper and a little of the salt into a blackening rub.",
+  "Pat the fish dry, brush it with a little of the oil and press the rub thickly all over it.",
+  "Heat the rest of the oil in a heavy pan over high heat until almost smoking.",
   "Lay in the fish and cook for 3 minutes each side, until the crust is dark and the fish flakes easily.",
   "Squeeze over the lemon.",
   "Taste a flake for salt, adjust if needed, and serve hot.",
@@ -2466,9 +2486,11 @@ ingredients = [
   { id = "beef", amount = 350, unit = "g" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "cumin-powder", amount = 1, unit = "tsp" },
-  { id = "smoked-paprika", amount = 1, unit = "tsp" },
+  { id = "paprika", amount = 1, unit = "tsp" },
   { id = "coriander-powder", amount = 1, unit = "tsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "ground-cinnamon", amount = 0.25, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 0.25, unit = "tsp" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "cucumber", amount = 1, unit = "small" },
@@ -2476,13 +2498,16 @@ ingredients = [
   { id = "onion", amount = 1, unit = "small" },
   { id = "lettuce", amount = 6, unit = "leaf" },
   { id = "parsley", amount = 2, unit = "tbsp" },
-  { id = "lemon", amount = 15, unit = "g" },
+  { id = "lemon", amount = 1, unit = "small" },
+  { id = "tahini", amount = 2, unit = "tbsp" },
+  { id = "water", to_taste = true },
 ]
 steps = [
-  "Cut the beef into thin strips, and crush the garlic.",
-  "Mix the beef with the garlic, cumin powder, smoked paprika, coriander powder, turmeric, half the oil and a little of the salt and leave for 10 minutes.",
+  "Cut the beef into thin strips, crush the garlic and squeeze the lemon.",
+  "Mix the beef with the garlic, cumin powder, paprika, coriander powder, turmeric, ground cinnamon, red chilli powder, half the lemon juice, half the oil and a little of the salt, and leave to marinate for at least 30 minutes.",
   "Dice the cucumber, tomato and onion, shred the lettuce, and chop the parsley.",
   "Heat the rest of the oil in a pan over high heat and cook the beef for 6 minutes, turning, until browned and cooked through.",
-  "Pile the lettuce, cucumber, tomato and onion into bowls and top with the shawarma beef.",
-  "Squeeze over the lemon, taste the beef for salt and adjust if needed, scatter with the parsley and serve.",
+  "Whisk the tahini with the rest of the lemon juice, a little of the salt and enough water to make a pourable sauce.",
+  "Pile the lettuce, cucumber, tomato and onion into bowls, top with the shawarma beef and drizzle over the tahini sauce.",
+  "Taste the beef for salt and adjust if needed, scatter with the parsley and serve.",
 ]
