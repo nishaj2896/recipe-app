@@ -104,6 +104,7 @@ export const ONION_GARLIC_IDS: ReadonlySet<string> = new Set([
   "cayenne-pepper-sauce",
   "chicken-stock",
   "chilli-oil",
+  "chipotle-in-adobo",
   "chorizo",
   "everything-bagel-seasoning",
   "fish-stock",
@@ -190,6 +191,7 @@ export const GLUTEN_LABEL_CHECK_IDS: ReadonlySet<string> = new Set([
   "chicken-stock",
   "chilli-garlic-sauce",
   "chinese-five-spice",
+  "chipotle-in-adobo",
   "chole-masala",
   "curry-powder",
   "dijon-mustard",
@@ -395,4 +397,5 @@ export const RENNET_CHEESE_IDS: ReadonlySet<string> = new Set([
   "parmesan",
   "pecorino",
   "processed-cheese",
+  "queso-fresco",
 ]);

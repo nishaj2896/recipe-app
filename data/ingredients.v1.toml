@@ -392,6 +392,14 @@ category = "vegetables"
 search_terms = ["sweetcorn cob"]
 
 [[ingredient]]
+id = "crushed-tomatoes"
+name = "Crushed tomatoes"
+class = "B"
+diet = "vegan"
+category = "vegetables"
+search_terms = ["canned crushed tomatoes", "tinned crushed tomatoes"]
+
+[[ingredient]]
 id = "cucumber"
 name = "Cucumber"
 class = "A"
@@ -2203,6 +2211,15 @@ class = "A"
 diet = "egg"
 category = "dairy-and-eggs"
 allergens = ["egg"]
+
+[[ingredient]]
+id = "queso-fresco"
+name = "Queso fresco"
+class = "B"
+diet = "vegetarian"
+category = "dairy-and-eggs"
+search_terms = ["mexican fresh cheese"]
+allergens = ["dairy"]
 
 [[ingredient]]
 id = "ricotta"
@@ -5326,6 +5343,15 @@ category = "sauces-and-condiments"
 jain = false
 
 [[ingredient]]
+id = "chipotle-in-adobo"
+name = "Chipotles in adobo"
+class = "B"
+diet = "vegan"
+category = "sauces-and-condiments"
+search_terms = ["chipotle peppers in adobo sauce", "chipotles en adobo", "chipotle chillies in adobo"]
+jain = false
+
+[[ingredient]]
 id = "cranberry-sauce"
 name = "Cranberry sauce"
 class = "B"
@@ -6002,6 +6028,14 @@ name = "Lime cordial"
 class = "B"
 diet = "vegan"
 category = "sweeteners"
+
+[[ingredient]]
+id = "lingonberry-jam"
+name = "Lingonberry jam"
+class = "B"
+diet = "vegan"
+category = "sweeteners"
+search_terms = ["lingonsylt", "lingonberry preserves", "lingonberries"]
 
 [[ingredient]]
 id = "maple-syrup"

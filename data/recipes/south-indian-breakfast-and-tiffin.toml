@@ -989,9 +989,9 @@ moods = ["crispy", "savoury"]
 also_known_as = ["paddu"]
 pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a18b54-81de-7c22-a0d5-0f614ac75269"]  # Coconut Chutney, Tomato Chutney
 ingredients = [
-  { id = "idli-rice", amount = 1.5, unit = "cup" },
-  { id = "urad-dal", amount = 0.5, unit = "cup" },
-  { id = "fenugreek-seeds", amount = 0.5, unit = "tsp" },
+  { id = "idli-rice", amount = 0.75, unit = "cup" },
+  { id = "urad-dal", amount = 0.25, unit = "cup" },
+  { id = "fenugreek-seeds", amount = 0.25, unit = "tsp" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "curry-leaves", amount = 10, unit = "leaf" },
@@ -1000,7 +1000,7 @@ ingredients = [
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "oil", amount = 3, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 2, unit = "cup" },
+  { id = "water", amount = 1, unit = "cup" },
 ]
 steps = [
   "Rinse the idli rice and soak it for 6 hours. In another bowl, soak the urad dal with the fenugreek seeds.",
