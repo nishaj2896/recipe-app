@@ -18,7 +18,7 @@ id = "01a2450d-23d7-7608-bb41-d838d79af819"
 name = "Chana Palak Pulao"
 serves = 2
 prep_minutes = 15
-cook_minutes = 20
+cook_minutes = 28
 cuisine = "north-indian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting", "hearty"]
@@ -36,7 +36,7 @@ ingredients = [
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "coriander-powder", amount = 1, unit = "tsp" },
   { id = "garam-masala", amount = 1, unit = "tsp" },
-  { id = "water", amount = 400, unit = "ml" },
+  { id = "water", amount = 300, unit = "ml" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
@@ -173,7 +173,7 @@ id = "01a2450d-23d7-7002-a848-278d5afa50d8"
 name = "Andhra Chicken Pulao"
 serves = 2
 prep_minutes = 15
-cook_minutes = 25
+cook_minutes = 32
 cuisine = "south-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "savoury", "hearty"]
@@ -185,23 +185,29 @@ ingredients = [
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "mint", amount = 2, unit = "tbsp" },
+  { id = "green-chillies", amount = 3, unit = "piece" },
   { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "cloves", amount = 3, unit = "piece" },
+  { id = "green-cardamom", amount = 2, unit = "piece" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "bay-leaves", amount = 1, unit = "leaf" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
   { id = "garam-masala", amount = 1, unit = "tsp" },
-  { id = "water", amount = 450, unit = "ml" },
+  { id = "water", amount = 350, unit = "ml" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Rinse the basmati rice and soak it for 15 minutes, then drain it. Cut the boneless chicken thigh into 3 cm pieces.",
-  "Thinly slice the onion, chop the tomato and chop the mint.",
-  "Heat the oil in a heavy pot, add the onion and cook for 6 minutes, until golden, then add the ginger-garlic paste and cook for 1 minute.",
+  "Thinly slice the onion, slit the green chillies, chop the tomato and chop the mint.",
+  "Heat the oil in a heavy pot over medium heat, add the cloves, cardamom, cinnamon stick and bay leaf and let them sizzle for 30 seconds, until fragrant.",
+  "Add the onion and green chillies and cook for 6 minutes, until golden, then add the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
   "Add the chicken, turmeric, red chilli powder and garam masala and cook for 6 minutes, until the chicken colours.",
   "Add the tomato and mint and cook for 2 minutes, then add the basmati rice and the water and bring to the boil.",
   "Cover and cook over the lowest heat for 14 minutes, until the water is absorbed and the chicken is cooked through with no pink inside, then rest it covered for 10 minutes.",
-  "Fluff with a fork, fold in the coriander leaves, then taste and add more salt if needed.",
+  "Pick out the cloves, cardamom, cinnamon stick and bay leaf, fluff with a fork, fold in the coriander leaves, then taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
 
@@ -284,7 +290,7 @@ id = "01a2450d-23d7-750d-b7d1-0a0a3b5ce824"
 name = "Goan Veg Xacuti Bowl"
 serves = 2
 prep_minutes = 10
-cook_minutes = 30
+cook_minutes = 36
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "smoky", "hearty"]
@@ -311,13 +317,14 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 12 minutes, until tender, then spread it out to cool.",
+  "Rinse the rice and cook it in most of the water for 12 minutes, until tender, then spread it out to cool.",
   "Drain and rinse the chickpeas. Dice the potato and slice the onion.",
   "Dry-roast the dried red chillies, coriander seeds, black pepper, star anise, cloves and cinnamon stick in a heavy pan over medium-low heat for 1 to 2 minutes, stirring, until fragrant and a shade darker.",
   "Add the coconut and poppy seeds and keep roasting for 5 to 6 minutes, stirring all the time, until the coconut is deep golden brown and smells nutty.",
-  "Grind the roasted coconut and spices with a little water to a smooth paste.",
+  "Grind the roasted coconut and spices with a splash of the rest of the water to a smooth paste.",
   "Heat the oil in a pan, add the onion and cook for 5 minutes, then add the ginger-garlic paste and cook for 1 minute.",
-  "Add the potato, peas and red chilli powder and cook for 6 minutes, then stir in the coconut paste and chickpeas and simmer for 4 minutes, until thick.",
+  "Add the potato, peas, red chilli powder and the rest of the water, cover and cook over medium-low heat for 10 to 12 minutes, until a knife slides easily through the potato.",
+  "Stir in the coconut paste and chickpeas and simmer for 4 minutes, until thick.",
   "Fold the rice through the xacuti.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
@@ -902,7 +909,7 @@ also_known_as = ["soy egg donburi", "japanese egg rice bowl"]
 pairs_with = ["01a18c12-059c-795e-86e7-3cf49987770d", "01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-05ba-797e-a429-511c8aa7595c"]  # Edamame with Sea Salt, Cucumber Sunomono, Kongnamul Muchim
 ingredients = [
   { id = "sushi-rice", amount = 0.75, unit = "cup" },
-  { id = "water", amount = 400, unit = "ml" },
+  { id = "water", amount = 210, unit = "ml" },
   { id = "ginger", amount = 10, unit = "g" },
   { id = "spring-onions", amount = 3, unit = "piece" },
   { id = "egg", amount = 4, unit = "piece" },
@@ -914,7 +921,8 @@ ingredients = [
   { id = "sesame-seeds", amount = 1, unit = "tsp" },
 ]
 steps = [
-  "Rinse the sushi rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
+  "Rinse the sushi rice until the water runs nearly clear. Bring it to the boil in the water in a covered pan over medium heat, then turn the heat to low and cook for 12 to 13 minutes, until the water is absorbed.",
+  "Leave the sushi rice covered off the heat for 10 minutes, until tender and slightly sticky, then spread it out to cool.",
   "Grate the ginger and slice the spring onions. Beat the eggs with a little of the salt.",
   "Heat the sesame oil in a pan, add the ginger and cook for 30 seconds, then pour in the eggs and scramble for 3 minutes, until fully set with no liquid egg left.",
   "Add the edamame, soy sauce and mirin and warm for 2 minutes, then spoon it over the sushi rice and scatter with the spring onions and sesame seeds.",
@@ -2253,18 +2261,22 @@ ingredients = [
   { id = "carrot", amount = 1, unit = "medium" },
   { id = "edamame", amount = 0.5, unit = "cup" },
   { id = "egg", amount = 5, unit = "piece" },
+  { id = "sugar", amount = 1, unit = "tbsp" },
   { id = "mirin", amount = 1, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tsp" },
   { id = "sesame-oil", amount = 1, unit = "tsp" },
   { id = "sesame-seeds", amount = 1, unit = "tbsp" },
 ]
 steps = [
   "Rinse the sushi rice until the water runs clear. Bring it to the boil in the water in a covered pan over medium heat, then turn the heat to low and cook for 12 to 14 minutes, until the water is absorbed.",
   "Take the pan off the heat and leave it covered for 10 minutes, until the sushi rice is tender and slightly sticky, then spread it out to cool.",
-  "Cut the broccoli into small florets, dice the carrot and pod the edamame after steaming them for 4 minutes.",
-  "Beat the eggs with the mirin, half the soy sauce and a little of the salt. Heat half the sesame oil in a pan and cook the egg in thin layers, rolling it into a tamagoyaki, then slice it.",
-  "Heat the rest of the sesame oil, add the carrot and broccoli and cook for 4 minutes, then stir in the edamame and the rest of the soy sauce.",
+  "Cut the broccoli into small florets and dice the carrot.",
+  "Steam the edamame over high heat for 3 to 4 minutes, until bright green, then pod them.",
+  "Beat the eggs with the sugar, the mirin, half the soy sauce and a little of the salt until the sugar dissolves.",
+  "Wipe a pan with a little of the oil over medium heat and cook the egg in thin layers, oiling the pan each time and rolling it into a tamagoyaki, until set, then slice it.",
+  "Heat the sesame oil, add the carrot and broccoli and cook for 4 minutes, then stir in the edamame and the rest of the soy sauce.",
   "Taste the vegetables and add more salt if needed, then pack the sushi rice, tamago and vegetables together with the sesame seeds on top.",
   "Cool everything, then pack it in the tiffin box. Eat at room temperature, or warm in the microwave for 1 to 2 minutes.",
 ]
