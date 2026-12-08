@@ -961,16 +961,16 @@ name = "Ajitsuke Tamago"
 serves = 4
 prep_minutes = 15
 cook_minutes = 10
-plan_ahead = { wait_minutes = 240, note = "marinate for 4 hours or overnight" }
+plan_ahead = { wait_minutes = 480, note = "marinate for 8 hours or overnight" }
 cuisine = "japanese"
 courses = ["snacks-starters"]
 moods = ["savoury", "sweet"]
 also_known_as = ["ramen eggs", "ajitama", "shoyu tamago"]
 pairs_with = ["01a18c12-058f-7662-80eb-6650ca8f7264", "01a18c12-058c-79a2-bbdb-2322eab198b0", "01a18c12-058a-7d1f-979e-239d8d907c5e"]  # Shoyu Ramen, Vegetable Ramen, Miso Soup
 ingredients = [
-  { id = "soy-sauce", amount = 4, unit = "tbsp" },
-  { id = "mirin", amount = 4, unit = "tbsp" },
-  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "soy-sauce", amount = 8, unit = "tbsp" },
+  { id = "mirin", amount = 8, unit = "tbsp" },
+  { id = "sugar", amount = 2, unit = "tsp" },
   { id = "water", amount = 4, unit = "tbsp" },
   { id = "egg", amount = 8, unit = "large" },
 ]
@@ -982,7 +982,7 @@ steps = [
   "Lift the eggs into a bowl of very cold water and leave for 5 minutes, until cool enough to handle.",
   "Peel the eggs carefully, tapping them all over first.",
   "Put the eggs in a small container or zip bag and pour over the cooled marinade so they are covered.",
-  "Cover and chill for at least 4 hours, or overnight, turning the eggs once.",
+  "Cover and chill for at least 8 hours, or overnight, turning the eggs once.",
   "Lift the eggs out and halve them lengthways.",
   "Taste a half and brush with a little more marinade if needed. Serve cold.",
 ]
@@ -1092,7 +1092,7 @@ ingredients = [
   { id = "olive-oil", amount = 2, unit = "tbsp" },
   { id = "bay-leaves", amount = 2, unit = "piece" },
   { id = "oregano", amount = 1, unit = "tsp" },
-  { id = "canned-tomatoes", amount = 1, unit = "can" },
+  { id = "canned-tomatoes", amount = 2, unit = "can" },
   { id = "pickled-jalapenos", amount = 2, unit = "tbsp" },
   { id = "parsley", amount = 2, unit = "tbsp" },
 ]
@@ -1101,7 +1101,7 @@ steps = [
   "Thinly slice the onion and garlic, halve the olives and rinse the capers.",
   "Heat the olive oil in a wide pan over medium heat. Cook the onion for 6 minutes, until soft and translucent.",
   "Add the garlic, bay leaves and oregano and cook for 1 minute, until fragrant.",
-  "Add the canned tomatoes and the rest of the salt and simmer for 10 minutes, until thick.",
+  "Add the canned tomatoes and the rest of the salt and simmer for 10 to 12 minutes, until slightly thickened but still loose enough to spoon.",
   "Stir in the olives, capers and pickled jalapenos and simmer for 2 minutes, until hot.",
   "Nestle the cod into the sauce, spoon some over, cover and simmer for 8 to 10 minutes, until the cod flakes easily.",
   "Chop the parsley and scatter it over.",
@@ -1166,7 +1166,7 @@ ingredients = [
   { id = "onion", amount = 2, unit = "medium" },
   { id = "tomato", amount = 3, unit = "medium" },
   { id = "cashews", amount = 20, unit = "g" },
-  { id = "gram-flour", amount = 3, unit = "tbsp" },
+  { id = "gram-flour", amount = 6, unit = "tbsp" },
   { id = "garam-masala", amount = 1, unit = "tsp" },
   { id = "oil", amount = 2.5, unit = "tbsp" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
@@ -1180,7 +1180,7 @@ steps = [
   "Drain, cool and squeeze the soya chunks dry.",
   "Pulse the soya chunks in a food processor for a few seconds at a time, until finely minced.",
   "Finely chop the green chillies and coriander leaves, roughly chop the onion and tomato, and soak the cashews in plenty of hot water.",
-  "Mix the soya mince with the gram flour, half the green chillies, half the coriander leaves, half the garam masala and a little more of the salt, and knead for 2 minutes, until it forms a firm dough.",
+  "Mix the soya mince with the gram flour, half the green chillies, half the coriander leaves, half the garam masala and a little more of the salt, and knead for 2 minutes, until it holds together in a firm dough that does not crack when rolled.",
   "Roll the dough into 3 cm koftas.",
   "Heat most of the oil in a non-stick frying pan over medium heat. Fry the koftas for 6 minutes, turning, until browned all over, then lift out.",
   "Blend the onion, tomato and drained cashews to a smooth paste.",
@@ -1334,7 +1334,7 @@ ingredients = [
   { id = "coriander-leaves", amount = 15, unit = "g" },
   { id = "black-pepper", amount = 1, unit = "tsp" },
   { id = "oil", amount = 1, unit = "tbsp" },
-  { id = "palm-sugar", amount = 2, unit = "tbsp" },
+  { id = "palm-sugar", amount = 4, unit = "tbsp" },
   { id = "soy-sauce", amount = 3, unit = "tbsp" },
   { id = "dark-soy-sauce", amount = 1, unit = "tbsp" },
   { id = "chinese-five-spice", amount = 1, unit = "tsp" },
@@ -1347,7 +1347,7 @@ steps = [
   "Cut the tofu into large cubes and pat dry.",
   "Pound the garlic, the coriander stems and the black pepper to a rough paste, keeping the coriander leaves for the end.",
   "Heat the oil in a deep pan over medium heat. Fry the tofu for 6 minutes, turning, until golden, then lift out.",
-  "Fry the garlic paste for 1 minute, until fragrant, then add the palm sugar and stir for 2 minutes, until it melts and turns amber.",
+  "Fry the garlic paste for 1 minute, until fragrant, then add the palm sugar and stir for 2 to 3 minutes, until it melts and turns a deep amber caramel.",
   "Add the soy sauce, dark soy sauce, five spice powder, star anise and cinnamon, then pour in the water.",
   "Add the eggs and tofu and simmer gently for 30 minutes, turning the eggs now and then, until they are deep brown and the broth is fragrant.",
   "Scatter over the coriander leaves.",
@@ -1411,7 +1411,7 @@ ingredients = [
   { id = "gochujang", amount = 2, unit = "tbsp" },
   { id = "gochugaru", amount = 1, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
-  { id = "sugar", amount = 2, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tbsp" },
   { id = "sesame-oil", amount = 1, unit = "tsp" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "sesame-seeds", amount = 1, unit = "tsp" },
@@ -1674,8 +1674,7 @@ also_known_as = ["bengali crab curry", "kankrar jhal", "kakrar jhal"]
 pairs_with = ["01a18b6c-2314-7050-bfd8-e8715f0078ad", "01a18b6c-2312-71f3-9a20-bd2fa3610ad1", "01a18b6e-647d-7e64-8d07-9f5e19ad4398"]  # Begun Bhaja, Shukto, Luchi
 ingredients = [
   { id = "crab", amount = 800, unit = "g" },
-  { id = "mustard-seeds", amount = 1.5, unit = "tbsp" },
-  { id = "poppy-seeds", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 2, unit = "tsp" },
   { id = "water", amount = 250, unit = "ml" },
   { id = "green-chillies", amount = 4, unit = "piece" },
   { id = "onion", amount = 2, unit = "medium" },
@@ -1686,12 +1685,12 @@ ingredients = [
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "kashmiri-chilli-powder", amount = 1.5, unit = "tsp" },
   { id = "cumin-powder", amount = 1, unit = "tsp" },
-  { id = "sugar", amount = 0.5, unit = "tsp" },
+  { id = "sugar", amount = 2, unit = "tsp" },
 ]
 steps = [
   "Clean the crab, remove the spongy gills, halve each body and crack the claws lightly with the back of a heavy knife.",
-  "Soak the mustard seeds and poppy seeds in a little of the water for 15 minutes.",
-  "Grind the soaked seeds with half the green chillies for 2 minutes, until a smooth paste.",
+  "Soak the mustard seeds in a little of the water for 15 minutes.",
+  "Grind the soaked mustard seeds with half the green chillies for 2 minutes, until a smooth paste.",
   "Finely chop the onion and tomato and slit the rest of the green chillies.",
   "Rub the crab with half the turmeric and a little of the salt.",
   "Heat the mustard oil in a wide pan over medium-high heat until it just smokes. Fry the crab for 4 minutes, turning, until it turns red, then lift out.",
@@ -1923,47 +1922,6 @@ steps = [
 ]
 
 [[recipe]]
-id = "01a240b6-7803-7026-b553-702f4bc017eb"
-name = "Dahi Bhindi"
-serves = 3
-prep_minutes = 15
-cook_minutes = 25
-cuisine = "north-indian"
-courses = ["sides"]
-moods = ["tangy", "creamy", "savoury"]
-also_known_as = ["dahi wali bhindi", "okra in yogurt gravy"]
-pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c07-7f8f-85c3-388e5af7e04a", "01a15175-3c10-76ca-bf43-23fffb096acd"]  # Phulka, Dal Tadka, Jeera Rice
-ingredients = [
-  { id = "okra", amount = 400, unit = "g" },
-  { id = "onion", amount = 1, unit = "medium" },
-  { id = "green-chillies", amount = 2, unit = "piece" },
-  { id = "hung-curd", amount = 300, unit = "g" },
-  { id = "gram-flour", amount = 1, unit = "tbsp" },
-  { id = "turmeric", amount = 0.5, unit = "tsp" },
-  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
-  { id = "coriander-powder", amount = 1, unit = "tsp" },
-  { id = "water", amount = 60, unit = "ml" },
-  { id = "oil", amount = 1, unit = "tbsp" },
-  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
-  { id = "cumin-seeds", amount = 1, unit = "tsp" },
-  { id = "asafoetida", amount = 0.25, unit = "tsp" },
-  { id = "dry-mango-powder", amount = 0.5, unit = "tsp" },
-  { id = "salt", amount = 1, unit = "tsp" },
-  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
-]
-steps = [
-  "Wash the okra, dry it completely, trim the ends and cut into 2 cm lengths.",
-  "Slice the onion and slit the green chillies.",
-  "Whisk the hung curd with the gram flour, turmeric, red chilli powder, coriander powder and water until smooth.",
-  "Heat the oil in a wide pan over medium heat. Fry the okra for 8 minutes, stirring now and then, until lightly browned and no longer sticky, then lift out.",
-  "Add the mustard seeds, cumin seeds and asafoetida to the pan and fry for 30 seconds, until they crackle.",
-  "Add the onion and green chillies and cook for 5 minutes, until soft and golden.",
-  "Turn the heat to low, pour in the hung curd mixture and stir for 4 minutes, until it thickens and starts to bubble gently.",
-  "Add the okra, dry mango powder and most of the salt and simmer for 4 minutes, until the okra is tender and coated.",
-  "Scatter over the coriander leaves, then taste and add the rest of the salt if needed. Serve hot.",
-]
-
-[[recipe]]
 id = "01a240b6-7804-7cf1-9f52-24f8782a5489"
 name = "Chhena Paturi"
 serves = 3
@@ -1975,9 +1933,9 @@ moods = ["savoury", "spicy", "smoky"]
 also_known_as = ["chhanar paturi", "chhena in mustard parcels"]
 pairs_with = ["01a18b6c-2312-71f3-9a20-bd2fa3610ad1", "01a18b6c-2314-7050-bfd8-e8715f0078ad", "01a18b6e-647d-7e64-8d07-9f5e19ad4398"]  # Shukto, Begun Bhaja, Luchi
 ingredients = [
-  { id = "mustard-seeds", amount = 1.5, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 3.5, unit = "tbsp" },
   { id = "poppy-seeds", amount = 1, unit = "tbsp" },
-  { id = "water", amount = 60, unit = "ml" },
+  { id = "water", amount = 90, unit = "ml" },
   { id = "coconut", amount = 3, unit = "tbsp" },
   { id = "green-chillies", amount = 4, unit = "piece" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
@@ -2051,6 +2009,7 @@ name = "Tempeh Tikka"
 serves = 4
 prep_minutes = 20
 cook_minutes = 25
+plan_ahead = { wait_minutes = 120, note = "marinate for 2 hours" }
 cuisine = "north-indian"
 courses = ["snacks-starters"]
 moods = ["smoky", "spicy", "tangy"]
@@ -2061,7 +2020,7 @@ ingredients = [
   { id = "water", amount = 750, unit = "ml" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "bell-pepper", amount = 1, unit = "medium" },
-  { id = "hung-curd", amount = 150, unit = "g" },
+  { id = "hung-curd", amount = 250, unit = "g" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "kashmiri-chilli-powder", amount = 2, unit = "tsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
@@ -2078,7 +2037,7 @@ steps = [
   "Drain the tempeh and leave it to cool for 5 minutes.",
   "Cut the onion and bell pepper into squares about the size of the tempeh.",
   "Mix the hung curd, ginger-garlic paste, kashmiri chilli powder, turmeric, garam masala, carom seeds, crushed dried fenugreek leaves, half the lemon juice, half the mustard oil and most of the salt into a thick marinade.",
-  "Toss the tempeh, onion and bell pepper in the marinade and leave for 30 minutes.",
+  "Toss the tempeh, onion and bell pepper in the marinade, cover and chill for 2 hours, until well coated and flavoured.",
   "Heat the oven to 220°C.",
   "Thread everything onto skewers, lay them on a lined tray and drizzle with the rest of the mustard oil.",
   "Roast for 15 minutes, turning once, until charred at the edges.",
@@ -2098,7 +2057,7 @@ moods = ["savoury", "comforting", "hearty"]
 also_known_as = ["soya chunks upma", "meal maker upma"]
 pairs_with = ["01a18b54-81db-76fb-8c2c-f4f8a4475b55", "01a18b54-81fb-7b02-a01b-8336a10cf2c5"]  # Coconut Chutney, Filter Coffee
 ingredients = [
-  { id = "water", amount = 300, unit = "ml" },
+  { id = "water", amount = 250, unit = "ml" },
   { id = "salt", amount = 1.25, unit = "tsp" },
   { id = "soya-chunks", amount = 100, unit = "g" },
   { id = "semolina", amount = 60, unit = "g" },
@@ -2201,7 +2160,7 @@ ingredients = [
   { id = "cinnamon-sticks", amount = 1, unit = "piece" },
   { id = "cloves", amount = 3, unit = "piece" },
   { id = "star-anise", amount = 1, unit = "piece" },
-  { id = "coconut", amount = 3, unit = "tbsp" },
+  { id = "coconut", amount = 6, unit = "tbsp" },
   { id = "shallot", amount = 150, unit = "g" },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "oil", amount = 2, unit = "tbsp" },
@@ -2383,7 +2342,7 @@ ingredients = [
   { id = "cherry-tomatoes", amount = 100, unit = "g" },
   { id = "cucumber", amount = 0.5, unit = "medium" },
   { id = "chives", amount = 1, unit = "tbsp" },
-  { id = "cottage-cheese", amount = 300, unit = "g" },
+  { id = "cottage-cheese", amount = 240, unit = "g" },
   { id = "black-pepper", amount = 0.25, unit = "tsp" },
   { id = "pumpkin-seeds", amount = 1, unit = "tbsp" },
   { id = "sourdough", amount = 2, unit = "slice" },
@@ -2614,7 +2573,7 @@ ingredients = [
   { id = "baking-soda", amount = 0.5, unit = "tsp" },
   { id = "sesame-seeds", amount = 1, unit = "tbsp" },
   { id = "olive-oil", amount = 1, unit = "tbsp" },
-  { id = "tahini", amount = 1, unit = "tbsp" },
+  { id = "tahini", amount = 5, unit = "tbsp" },
   { id = "lemon", amount = 1, unit = "medium" },
 ]
 steps = [
@@ -2646,8 +2605,8 @@ pairs_with = ["01a18b6e-647d-7e64-8d07-9f5e19ad4398", "01a188e4-2cd9-7089-b3e0-c
 ingredients = [
   { id = "egg", amount = 9, unit = "large" },
   { id = "water", amount = 120, unit = "ml" },
-  { id = "onion", amount = 2, unit = "medium" },
-  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "onion", amount = 3, unit = "medium" },
+  { id = "tomato", amount = 2, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "hung-curd", amount = 100, unit = "g" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
@@ -2693,10 +2652,10 @@ pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c10-76ca-bf43-2
 ingredients = [
   { id = "egg", amount = 9, unit = "large" },
   { id = "water", amount = 60, unit = "ml" },
-  { id = "onion", amount = 3, unit = "medium" },
-  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "onion", amount = 5, unit = "medium" },
+  { id = "tomato", amount = 2, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
-  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "oil", amount = 3, unit = "tbsp" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
   { id = "bay-leaves", amount = 1, unit = "piece" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
@@ -2888,7 +2847,7 @@ moods = ["savoury", "sweet", "comforting"]
 also_known_as = ["basque piperade", "piperade with eggs"]
 pairs_with = ["01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a18c1a-e260-7bc3-98fd-78f93a8e5b91"]  # Carottes Rapees, Gratin Dauphinois
 ingredients = [
-  { id = "bell-pepper", amount = 3, unit = "medium" },
+  { id = "bell-pepper", amount = 4, unit = "medium" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "garlic", amount = 2, unit = "clove" },
   { id = "tomato", amount = 2, unit = "medium" },
@@ -2896,7 +2855,7 @@ ingredients = [
   { id = "paprika", amount = 1, unit = "tsp" },
   { id = "thyme", amount = 0.5, unit = "tsp" },
   { id = "salt", amount = 0.75, unit = "tsp" },
-  { id = "egg", amount = 10, unit = "large" },
+  { id = "egg", amount = 8, unit = "large" },
   { id = "black-pepper", amount = 0.25, unit = "tsp" },
   { id = "parsley", amount = 1, unit = "tbsp" },
 ]
@@ -2927,17 +2886,17 @@ ingredients = [
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "spring-onions", amount = 2, unit = "piece" },
   { id = "parsley", amount = 2, unit = "tbsp" },
-  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "olive-oil", amount = 3, unit = "tbsp" },
   { id = "egg", amount = 8, unit = "large" },
   { id = "salt", amount = 0.75, unit = "tsp" },
   { id = "black-pepper", amount = 0.25, unit = "tsp" },
 ]
 steps = [
   "Wipe and slice the mushrooms, slice the garlic and spring onions and chop the parsley.",
-  "Heat the olive oil in a frying pan over medium-high heat. Cook the mushrooms for 6 minutes, until golden and their liquid has gone.",
+  "Heat most of the olive oil in a frying pan over medium-high heat. Cook the mushrooms for 6 minutes, until golden and their liquid has gone.",
   "Add the garlic and spring onions and cook for 1 minute, until fragrant.",
   "Beat the eggs with half the salt and the black pepper.",
-  "Turn the heat to low, pour in the eggs and stir slowly for 2 to 3 minutes, until just set, soft and glossy.",
+  "Turn the heat to low, add the rest of the olive oil, pour in the eggs and stir slowly for 2 to 3 minutes, until just set, soft and glossy.",
   "Fold through most of the parsley.",
   "Taste and add the rest of the salt if needed. Scatter over the rest of the parsley and serve at once.",
 ]
@@ -3366,7 +3325,7 @@ moods = ["spicy", "crispy", "savoury"]
 also_known_as = ["chettinad mutton kola urundai", "mutton kola balls"]
 pairs_with = ["01a188ea-3c9a-72ea-8684-721851036d44", "01a15175-3c11-7d06-89b9-1b9f415eeffd"]  # Rasam, Lemon Rice
 ingredients = [
-  { id = "chana-dal", amount = 25, unit = "g" },
+  { id = "chana-dal", amount = 50, unit = "g" },
   { id = "fennel-seeds", amount = 1, unit = "tsp" },
   { id = "dried-red-chillies", amount = 3, unit = "piece" },
   { id = "cinnamon-sticks", amount = 1, unit = "piece" },
@@ -3458,21 +3417,23 @@ ingredients = [
   { id = "salt", amount = 1.25, unit = "tsp" },
   { id = "cornflour", amount = 2, unit = "tbsp" },
   { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
-  { id = "oil", amount = 2.5, unit = "tbsp" },
+  { id = "oil", amount = 0.5, unit = "cup" },
   { id = "garlic", amount = 4, unit = "clove" },
   { id = "green-chillies", amount = 4, unit = "piece" },
   { id = "curry-leaves", amount = 2, unit = "sprig" },
-  { id = "hung-curd", amount = 150, unit = "g" },
+  { id = "hung-curd", amount = 90, unit = "g" },
+  { id = "kashmiri-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "soy-sauce", amount = 1, unit = "tbsp" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
 ]
 steps = [
   "Cut the boneless chicken into long strips.",
   "Mix the chicken with the ginger-garlic paste, red chilli powder, black pepper and a little of the salt, and leave for 15 minutes.",
   "Toss the chicken with the cornflour and all-purpose flour until lightly coated.",
-  "Heat most of the oil in a large frying pan over medium-high heat. Fry the chicken for 6 to 7 minutes, turning, until golden and cooked through, then lift out.",
+  "Heat most of the oil in a large frying pan over medium-high heat. Fry the chicken in batches for 6 to 7 minutes, turning, until golden, crisp and cooked through, then lift out.",
   "Slice the garlic and slit the green chillies.",
-  "Add the garlic and green chillies to the pan with the rest of the oil and the curry leaves and fry for 1 minute, until fragrant.",
-  "Turn the heat to low, add the whisked hung curd and most of the rest of the salt and stir for 2 minutes, until thick and creamy.",
+  "Pour off all but a spoonful of the oil, then add the garlic and green chillies with the curry leaves and fry for 1 minute, until fragrant.",
+  "Turn the heat to low, stir in the kashmiri chilli powder, then add the whisked hung curd, the soy sauce and most of the rest of the salt and stir for 2 to 3 minutes, until thick and clinging.",
   "Return the chicken and toss for 2 minutes, until coated.",
   "Scatter over the coriander leaves, then taste and add the last of the salt if needed. Serve hot.",
 ]
@@ -3531,11 +3492,11 @@ ingredients = [
   { id = "barramundi", amount = 600, unit = "g" },
   { id = "lemongrass", amount = 2, unit = "piece" },
   { id = "makrut-lime-leaves", amount = 4, unit = "piece" },
-  { id = "water", amount = 2, unit = "tbsp" },
+  { id = "water", amount = 120, unit = "ml" },
   { id = "garlic", amount = 6, unit = "clove" },
   { id = "green-chillies", amount = 4, unit = "piece" },
   { id = "coriander-leaves", amount = 15, unit = "g" },
-  { id = "lime", amount = 3, unit = "medium" },
+  { id = "lime", amount = 2, unit = "medium" },
   { id = "fish-sauce", amount = 2, unit = "tbsp" },
   { id = "palm-sugar", amount = 1, unit = "tsp" },
 ]
@@ -3545,7 +3506,7 @@ steps = [
   "Set the fish on a heatproof plate that fits in your steamer.",
   "Bring plenty of water to the boil in the steamer, then steam the fish for 12 to 15 minutes, until the flesh flakes at the thickest part.",
   "Meanwhile, pound the garlic, green chillies and coriander stems to a rough paste, keeping the coriander leaves for the end.",
-  "Stir in the lime juice, fish sauce, palm sugar and the water until the palm sugar dissolves.",
+  "Heat the water with the palm sugar over medium heat for 1 to 2 minutes, until it boils and the palm sugar dissolves, then stir in the pounded paste, lime juice and fish sauce.",
   "Pour the sauce over the fish as soon as it comes out of the steamer.",
   "Taste the sauce and add a little more lime juice or fish sauce if needed. Scatter over the coriander leaves and serve hot.",
 ]

@@ -2926,3 +2926,44 @@ steps = [
   "Add the soya chunks and the rest of the water and simmer for 10 minutes, so they soak up the gravy.",
   "Stir in the garam masala, taste for salt, scatter the coriander leaves over and serve.",
 ]
+
+[[recipe]]
+id = "01a240b6-7803-7026-b553-702f4bc017eb"
+name = "Dahi Bhindi"
+serves = 3
+prep_minutes = 15
+cook_minutes = 25
+cuisine = "north-indian"
+courses = ["sides"]
+moods = ["tangy", "creamy", "savoury"]
+also_known_as = ["dahi wali bhindi", "okra in yogurt gravy"]
+pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c07-7f8f-85c3-388e5af7e04a", "01a15175-3c10-76ca-bf43-23fffb096acd"]  # Phulka, Dal Tadka, Jeera Rice
+ingredients = [
+  { id = "okra", amount = 400, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "hung-curd", amount = 300, unit = "g" },
+  { id = "gram-flour", amount = 1, unit = "tbsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "water", amount = 60, unit = "ml" },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "asafoetida", amount = 0.25, unit = "tsp" },
+  { id = "dry-mango-powder", amount = 0.5, unit = "tsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Wash the okra, dry it completely, trim the ends and cut into 2 cm lengths.",
+  "Slice the onion and slit the green chillies.",
+  "Whisk the hung curd with the gram flour, turmeric, red chilli powder, coriander powder and water until smooth.",
+  "Heat most of the oil in a wide pan over medium heat. Fry the okra for 8 minutes, stirring now and then, until lightly browned and no longer sticky, then lift out.",
+  "Add the rest of the oil with the mustard seeds, cumin seeds and asafoetida and fry for 30 seconds, until they crackle.",
+  "Add the onion and green chillies and cook for 5 minutes, until soft and golden.",
+  "Turn the heat to low, pour in the hung curd mixture and stir for 4 minutes, until it thickens and starts to bubble gently.",
+  "Add the okra, dry mango powder and most of the salt and simmer for 4 minutes, until the okra is tender and coated.",
+  "Scatter over the coriander leaves, then taste and add the rest of the salt if needed. Serve hot.",
+]

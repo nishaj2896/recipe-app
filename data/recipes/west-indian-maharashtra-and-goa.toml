@@ -1493,3 +1493,39 @@ steps = [
   "Drain on kitchen paper and sprinkle over most of the chaat masala and the rest of the lemon juice.",
   "Taste one and add the rest of the chaat masala if needed. Serve hot.",
 ]
+
+[[recipe]]
+id = "01a2413c-eba4-7b09-8250-26a462ff3176"
+name = "Lal Mathachi Bhaji"
+serves = 3
+prep_minutes = 20
+cook_minutes = 20
+cuisine = "west-indian"
+courses = ["sides"]
+moods = ["savoury", "fresh-herby", "light"]
+also_known_as = ["red amaranth bhaji", "lal math bhaji"]
+pairs_with = ["01a18b58-52f8-7dc1-aa5b-d45b61ab1754", "01a18b5a-d32d-7abf-acf8-0c6a378df2fa", "01a18b58-52fa-742f-b1e2-58aca6a96e01"]  # Varan Bhaat, Bajra Rotla, Masale Bhaat
+ingredients = [
+  { id = "moong-dal", amount = 3, unit = "tbsp" },
+  { id = "water", amount = 60, unit = "ml" },
+  { id = "amaranth-leaves", amount = 350, unit = "g" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "green-chillies", amount = 2, unit = "piece" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "coconut", amount = 3, unit = "tbsp" },
+]
+steps = [
+  "Rinse the moong dal and soak it in plenty of water for 20 minutes.",
+  "Wash the amaranth leaves in several changes of water to get rid of any grit, then chop them finely with their tender stems. Chop the onion, garlic and green chillies.",
+  "Heat the oil in a wide pan over medium heat, add the mustard seeds and let them pop for 30 seconds, until they stop crackling.",
+  "Add the garlic and green chillies and fry for 1 minute, until the garlic turns golden.",
+  "Add the onion and cook for 4 minutes, until soft.",
+  "Drain the moong dal, add it with the turmeric and cook for 2 minutes, until the dal is coated.",
+  "Add the amaranth leaves, the water and the salt, cover and cook on low heat for 8 to 10 minutes, stirring now and then, until the leaves are soft and the dal is tender.",
+  "Uncover and cook for 2 minutes, until any liquid has dried up.",
+  "Stir in the coconut. Taste and add more salt if needed. Serve hot.",
+]
