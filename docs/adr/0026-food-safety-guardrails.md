@@ -1,6 +1,6 @@
 # ADR-0026: Food-safety guardrails on every change
 
-- Status: Proposed (rules 1 to 3 built here)
+- Status: Proposed (rules 1 to 4 built)
 - Date: 2026-12-08
 - Deciders: product owner
 - Related: ADR-0002 rule 6 (diet order), ADR-0012 (food rules, allergens, Jain), ADR-0020 (nutrition badges), ADR-0024 (deploys)
@@ -33,7 +33,19 @@ Only the product owner adds the label. Automation in this repository may share t
 
 **3. Catalog words that mean an allergen or meat must carry the flag.** `tests/infra/test_catalog_keywords.py` reads each ingredient's name and search terms. A whole word such as paneer, ghee, maida, groundnut, cashew, prawn or mustard means its allergen must be flagged. A meat or fish word means the diet must be non-veg. An animal allergen rules out a plant diet: dairy can't be vegan, and fish can only be non-veg. A word that misleads ("coconut milk", "peanut butter", "rice noodles", "fish masala") is listed as an exception by id, with the reason. That makes each exception a reviewed decision. The rules run in the existing test suite, so they block a merge today.
 
-**4. Out of scope here.** Recipe content checks (amounts per serving, steps that use every ingredient) and the deploy and alerting guardrails are separate decisions with their own pull requests.
+**4. A deploy puts only the newest, tested commit live, and asks it the safety questions first.** This amends ADR-0024 rule 8. The Deploy API workflow gains a `preflight` job that runs before the approval prompt:
+
+- It stops unless the run's commit is the tip of main, so an older waiting run can't be approved by mistake.
+- It waits for every CI job on that commit to pass, not only the one the ruleset requires.
+- It writes the food-safety diff between the commit that is live and this one into the run summary, which is what the approver reads.
+
+After approval the deploy job checks again that main hasn't moved. The new revision starts with no traffic, under a `candidate` tag URL. Before any user reaches it, it must pass `/readyz` and the origin lock. It must then answer `scripts/safety_queries.py` correctly. That script deals swipe decks and runs recipe searches for vegetarian, vegan, Jain, halal, no onion or garlic, and the main allergens, and checks every answer against the recipe data of the same commit. It also checks that every ingredient is listed. Only then does traffic move. If `api.stovekin.app` then fails through the Worker, traffic goes back to the revision that served before.
+
+To ask past the origin lock, the deploy account reads the newest Worker key from `origin-auth-keys`. It holds the key in a 0600 file for one step and masks it in the log. This needs `roles/secretmanager.secretAccessor` on that one secret for `recipe-api-deploy`.
+
+Migrations and the recipe sync still run before the rollout, against the database the serving revision reads (ADR-0024 rule 7). A data change is therefore live once the sync runs. The safety questions catch a bad revision, not bad data: rules 1 to 3 and the approval diff are the data's guard.
+
+**5. Out of scope here.** Recipe content checks (amounts per serving, steps that use every ingredient) and alerting are separate decisions with their own pull requests.
 
 ## Consequences
 
