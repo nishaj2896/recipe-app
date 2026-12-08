@@ -890,8 +890,9 @@ cuisine = "street-food"
 courses = ["snacks-starters"]
 moods = ["tangy", "sweet-sour", "crispy"]
 ingredients = [
-  { id = "semolina", amount = 0.5, unit = "cup" },
-  { id = "all-purpose-flour", amount = 0.5, unit = "cup" },
+  { id = "semolina", amount = 1, unit = "cup" },
+  { id = "all-purpose-flour", amount = 2, unit = "tbsp" },
+  { id = "gram-flour", amount = 2, unit = "tbsp" },
   { id = "baking-soda", amount = 1, unit = "pinch" },
   { id = "potato", amount = 2, unit = "medium" },
   { id = "sprouted-mung-beans", amount = 0.5, unit = "cup" },
@@ -911,7 +912,7 @@ ingredients = [
   { id = "water", amount = 0.5, unit = "cup" },
 ]
 steps = [
-  "Mix the semolina, all-purpose flour, baking soda and salt. Add the water a little at a time and knead into a firm dough. Rest for 30 minutes.",
+  "Mix the fine semolina, all-purpose flour, gram flour, baking soda and salt. Add the water a little at a time and knead into a firm dough. Rest for 30 minutes.",
   "Divide the dough into golf-ball-sized balls and roll each into a thin round.",
   "Heat the oil over medium-high heat. Fry the rounds one at a time, pressing gently with a slotted spoon so they puff into large hollow balls.",
   "Lower the heat and fry each for 3 to 4 minutes more, until crisp and golden. Drain and cool.",
