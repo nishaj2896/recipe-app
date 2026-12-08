@@ -3,9 +3,9 @@ import { describe, expect, it } from "vitest";
 import {
   andList,
   halalBuying,
-  jainRennetCheeses,
   needsPeanutFreeOil,
   rennetSentence,
+  vegRennetNote,
 } from "./buyingNotes";
 
 const quesadilla = [
@@ -29,17 +29,23 @@ describe("halalBuying", () => {
   });
 });
 
-describe("jainRennetCheeses", () => {
-  it("names the rennet cheeses when Jain is on and Halal is off", () => {
-    expect(jainRennetCheeses(quesadilla, true, false)).toEqual(["Cheddar"]);
+describe("vegRennetNote", () => {
+  it("names the rennet cheeses for a vegetarian, egg or Jain cook", () => {
+    expect(vegRennetNote(quesadilla, "vegetarian", false, false)).toEqual({
+      label: "Vegetarian",
+      cheeses: ["Cheddar"],
+    });
+    expect(vegRennetNote(quesadilla, "egg", false, false)?.label).toBe("Vegetarian");
+    expect(vegRennetNote(quesadilla, "vegetarian", true, false)?.label).toBe("Jain");
   });
 
-  it("says nothing when Jain is off, when Halal already says it, or for paneer", () => {
-    expect(jainRennetCheeses(quesadilla, false, false)).toEqual([]);
-    expect(jainRennetCheeses(quesadilla, true, true)).toEqual([]);
-    expect(jainRennetCheeses([{ id: "paneer", name: "Paneer" }], true, false)).toEqual(
-      [],
-    );
+  it("says nothing for any diet, non-veg, with Halal on, or for paneer", () => {
+    expect(vegRennetNote(quesadilla, null, false, false)).toBeNull();
+    expect(vegRennetNote(quesadilla, "non_veg", false, false)).toBeNull();
+    expect(vegRennetNote(quesadilla, "vegetarian", true, true)).toBeNull();
+    expect(
+      vegRennetNote([{ id: "paneer", name: "Paneer" }], "vegetarian", false, false),
+    ).toBeNull();
   });
 });
 
