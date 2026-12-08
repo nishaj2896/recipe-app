@@ -1,6 +1,6 @@
 # ADR-0026: Food-safety guardrails on every change
 
-- Status: Proposed (rules 1 to 4 built)
+- Status: Proposed (rules 1 to 5 built)
 - Date: 2026-12-08
 - Deciders: product owner
 - Related: ADR-0002 rule 6 (diet order), ADR-0012 (food rules, allergens, Jain), ADR-0020 (nutrition badges), ADR-0024 (deploys)
@@ -46,7 +46,18 @@ To ask past the origin lock, the deploy account reads the newest Worker key from
 
 Migrations and the recipe sync still run before the rollout, against the database the serving revision reads (ADR-0024 rule 7). A data change is therefore live once the sync runs. The safety questions catch a bad revision, not bad data: rules 1 to 3 and the approval diff are the data's guard.
 
-**5. Out of scope here.** Recipe content checks (amounts per serving, steps that use every ingredient) and alerting are separate decisions with their own pull requests.
+**5. Recipes that load but are still wrong fail the test suite.** `tests/infra/test_recipe_content_rules.py` adds the mistakes the December 2026 accuracy audit found by hand. It runs with the existing tests, so it blocks a merge today:
+
+- A dish named for an ingredient uses it ("Paneer ...", "Chicken ...", "Mushroom ..." and similar name words, each mapped to the catalog ids or category that satisfy it).
+- No serving takes a spoonful of something strong (salt, chilli powder, turmeric, asafoetida, baking soda and similar), with a cap in teaspoons per serving for each.
+- No serving holds more than 600 g of one solid ingredient, which catches a hundredfold typo in grams.
+- More than 40 g of frying fat per serving appears only in a recipe whose steps fry.
+- The minutes written in the steps, leaving out waits (soak, rest, chill, set, marinate), fit within 1.5 times the total time plus 10 minutes.
+- Every recipe serves 1 to 12.
+
+Each rule has an exception list keyed by recipe name, each with its reason, and a test fails if an exception names a recipe that no longer exists. An exception is a reviewed decision, like the keyword exceptions in rule 3. The rules are floors, not a proof that a recipe is right: comparing against published recipes stays a human audit, and an AI review of new recipes is a later decision.
+
+**6. Out of scope here.** Alerting is ADR-0027.
 
 ## Consequences
 
