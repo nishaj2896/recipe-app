@@ -979,3 +979,33 @@ steps = [
   "Toss the sprouts with the garlic, spring onions, toasted sesame oil, sesame seeds, gochugaru and salt.",
   "Taste and add more salt if needed. Serve at room temperature or cold.",
 ]
+
+[[recipe]]
+id = "01a24098-bc55-77e0-b888-ad91ca3603f5"
+name = "Gyeran Jjim"
+serves = 4
+prep_minutes = 5
+cook_minutes = 15
+cuisine = "korean"
+courses = ["sides"]
+moods = ["savoury", "comforting", "light"]
+weather = ["under-the-weather"]
+also_known_as = ["korean steamed eggs", "gyeranjjim"]
+pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b8-7ce9-be22-d87e34acc693", "01a24098-bc2b-7358-8013-57d0896d2b8d"]  # Kongnamul Muchim, Doenjang Jjigae, Dubu Jorim
+ingredients = [
+  { id = "spring-onions", amount = 2, unit = "piece" },
+  { id = "egg", amount = 6, unit = "large" },
+  { id = "water", amount = 240, unit = "ml" },
+  { id = "salt", amount = 0.5, unit = "tsp" },
+  { id = "sesame-oil", amount = 0.5, unit = "tsp" },
+  { id = "sesame-seeds", amount = 0.5, unit = "tsp" },
+]
+steps = [
+  "Finely slice the spring onions.",
+  "Beat the eggs with the water and most of the salt until smooth, then pour through a sieve into a small earthenware or heavy pot.",
+  "Stir in most of the spring onions.",
+  "Set the pot over medium heat and stir gently for 3 minutes, until the eggs start to thicken at the bottom.",
+  "Cover with a lid, turn the heat to low and cook for 8 to 10 minutes, until puffed and just set in the middle.",
+  "Drizzle with the sesame oil and scatter over the rest of the spring onions and the sesame seeds.",
+  "Taste a spoonful and sprinkle over the rest of the salt if needed. Serve hot in the pot.",
+]

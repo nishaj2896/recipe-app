@@ -201,7 +201,7 @@ ingredients = [
 ]
 steps = [
   "Leave most of the butter at room temperature until a finger leaves a clear dent.",
-  "Heat the oven to 180°C. Grease two 18 cm sandwich tins with a little of the butter and line the bases with baking parchment.",
+  "Heat the oven to 180°C. Grease two 20 cm sandwich tins with a little of the butter and line the bases with baking parchment.",
   "Beat the soft butter with the sugar for 4 minutes, until very pale and fluffy.",
   "Beat in the eggs one at a time. If the mixture starts to curdle, add a spoonful of the self-raising flour and keep beating.",
   "Sift in the self-raising flour and baking powder, add the milk and half the vanilla extract, and fold gently until smooth. Don't overmix.",
@@ -230,7 +230,7 @@ ingredients = [
   { id = "sugar", amount = 2, unit = "tbsp" },
   { id = "egg", amount = 4, unit = "large" },
   { id = "condensed-milk", amount = 1, unit = "can" },
-  { id = "lime", amount = 8, unit = "small" },
+  { id = "lime", amount = 4, unit = "medium" },
   { id = "whipping-cream", amount = 240, unit = "ml" },
   { id = "icing-sugar", amount = 2, unit = "tbsp" },
 ]
@@ -241,7 +241,7 @@ steps = [
   "Press the crumbs firmly over the base and up the sides of a 23 cm pie dish.",
   "Bake the crust for 10 minutes, until lightly golden and fragrant. Leave the oven on.",
   "Separate the eggs and keep the whites for another use.",
-  "Grate the zest from about a third of the limes, then squeeze all the limes for their juice.",
+  "Grate the zest from half the limes, then squeeze all the limes for their juice.",
   "Whisk the egg yolks with the zest for 2 minutes, until thick and pale.",
   "Whisk in the condensed milk, then the lime juice, until smooth.",
   "Pour the filling into the warm crust. Bake for 15 minutes, until the edges are set and the centre trembles slightly like set jelly.",
@@ -428,7 +428,7 @@ image = { version = "c89b090a0502", sizes = [400, 800], alt = "Eton mess with me
 ingredients = [
   { id = "egg", amount = 3, unit = "large" },
   { id = "sugar", amount = 170, unit = "g" },
-  { id = "whipping-cream", amount = 300, unit = "ml" },
+  { id = "whipping-cream", amount = 450, unit = "ml" },
   { id = "strawberries", amount = 400, unit = "g" },
   { id = "icing-sugar", amount = 2, unit = "tbsp" },
   { id = "vanilla-extract", amount = 1, unit = "tsp" },
@@ -547,7 +547,7 @@ id = "01a23b82-983b-795d-b3cf-5382e3c65391"
 name = "Madeleines"
 serves = 8
 prep_minutes = 20
-cook_minutes = 12
+cook_minutes = 24
 plan_ahead = { wait_minutes = 60, note = "chill the batter" }
 cuisine = "french"
 courses = ["desserts"]
@@ -568,12 +568,13 @@ steps = [
   "Brush a 12-hole madeleine tin with a little of the butter, dust with a little of the all-purpose flour and tap out the extra.",
   "Whisk the eggs and sugar for 4 minutes, until pale, thick and doubled in volume.",
   "Grate in the zest of the lemon and add the vanilla extract.",
-  "Sift in the rest of the flour, the baking powder and the salt and fold gently until almost combined.",
-  "Fold in the cooled butter until the batter is smooth.",
+  "Sift in most of the rest of the flour, the baking powder and the salt and fold gently until almost combined. Keep a little flour back for the tin.",
+  "Fold in most of the cooled butter until the batter is smooth, keeping a little back for the tin.",
   "Cover and chill for at least 1 hour. Cold batter gives the cakes their hump.",
-  "Heat the oven to 190°C. Spoon the cold batter into the tin, filling each hole about three quarters full without spreading it.",
+  "Heat the oven to 190°C. Spoon the cold batter into the tin, filling each hole about three quarters full without spreading it. Keep the rest of the batter chilled.",
   "Bake for 10 to 12 minutes, until golden at the edges with a raised hump in the middle.",
-  "Turn out at once onto a rack and serve warm.",
+  "Turn out at once onto a rack.",
+  "Wipe the tin, brush it with the kept-back butter, dust it with the kept-back flour and bake the rest of the batter the same way. Serve warm.",
 ]
 
 [[recipe]]
@@ -1409,12 +1410,12 @@ moods = ["crispy", "savoury"]
 pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Miso Soup, Cucumber Sunomono
 image = { version = "6f6abc86c350", sizes = [400, 800], alt = "Sliced tonkatsu pork cutlet on shredded cabbage with sauce" }
 ingredients = [
-  { id = "pork", amount = 500, unit = "g" },
+  { id = "pork", amount = 750, unit = "g" },
   { id = "salt", amount = 0.5, unit = "tsp" },
   { id = "black-pepper", amount = 0.25, unit = "tsp" },
   { id = "all-purpose-flour", amount = 3, unit = "tbsp" },
   { id = "egg", amount = 2, unit = "large" },
-  { id = "panko", amount = 100, unit = "g" },
+  { id = "panko", amount = 120, unit = "g" },
   { id = "oil", amount = 300, unit = "ml" },
   { id = "cabbage", amount = 250, unit = "g" },
   { id = "ketchup", amount = 3, unit = "tbsp" },

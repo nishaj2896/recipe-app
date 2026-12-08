@@ -146,7 +146,7 @@ ingredients = [
   { id = "cloves", amount = 3, unit = "piece" },
   { id = "cinnamon-sticks", amount = 1, unit = "piece" },
   { id = "bay-leaves", amount = 1, unit = "leaf" },
-  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "sugar", amount = 1, unit = "tbsp" },
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
   { id = "ghee", amount = 1, unit = "tbsp" },
   { id = "mustard-oil", amount = 2, unit = "tbsp" },
@@ -161,7 +161,7 @@ steps = [
   "Add the rest of the turmeric, the red chilli powder and the sugar and stir for 1 minute.",
   "Pour in the coconut milk with the slit green chillies and bring to a gentle simmer.",
   "Add the prawns and simmer for 3 to 4 minutes, until cooked and the sauce is creamy.",
-  "Sprinkle the garam masala over, taste for salt and serve hot.",
+  "Sprinkle the garam masala over, taste for salt and sweetness and serve hot.",
 ]
 
 [[recipe]]
@@ -178,14 +178,14 @@ also_known_as = ["fish paturi"]
 pairs_with = ["01a18b6c-2318-7ce3-bf93-e93158d24747", "01a18b6c-230f-778c-af4b-21c7e55dd3ec"]  # Moong Dal (Bengali), Aloo Posto
 ingredients = [
   { id = "barramundi", amount = 500, unit = "g" },
-  { id = "yellow-mustard-seeds", amount = 2, unit = "tbsp" },
+  { id = "yellow-mustard-seeds", amount = 4, unit = "tbsp" },
   { id = "coconut", amount = 0.25, unit = "cup" },
   { id = "green-chillies", amount = 4, unit = "piece" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "mustard-oil", amount = 3, unit = "tbsp" },
   { id = "banana-leaves", amount = 2, unit = "piece" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 0.25, unit = "cup" },
+  { id = "water", amount = 0.33, unit = "cup" },
 ]
 steps = [
   "Bhetki is the Bengali name for barramundi. Cut the fillets into pieces about 6 cm across. Rub with half the turmeric and salt.",
@@ -388,6 +388,7 @@ name = "Aloo Posto"
 serves = 4
 prep_minutes = 10
 cook_minutes = 25
+plan_ahead = { wait_minutes = 120, note = "soak the poppy seeds for 2 hours" }
 image = { version = "93b33af71523", sizes = [400, 800], alt = "Aloo posto, potato cubes in a creamy poppy seed paste with green chillies" }
 cuisine = "east-indian"
 courses = ["sides"]
@@ -396,7 +397,7 @@ also_known_as = ["alu posto", "potato in poppy seed"]
 pairs_with = ["01a18b6c-2318-7ce3-bf93-e93158d24747", "01a18b6c-2316-7333-944f-c7fb46467420", "01a18b6c-22fb-7037-a86e-1fd6c219f189"]  # Moong Dal (Bengali), Cholar Dal, Machher Jhol
 ingredients = [
   { id = "potato", amount = 4, unit = "medium" },
-  { id = "poppy-seeds", amount = 0.25, unit = "cup" },
+  { id = "poppy-seeds", amount = 6, unit = "tbsp" },
   { id = "green-chillies", amount = 3, unit = "piece" },
   { id = "nigella-seeds", amount = 0.5, unit = "tsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
@@ -405,7 +406,7 @@ ingredients = [
   { id = "water", amount = 0.5, unit = "cup" },
 ]
 steps = [
-  "Soak the poppy seeds in a little of the water for 30 minutes. Grind them with two of the green chillies into a smooth paste.",
+  "Soak the poppy seeds in a little of the water for at least 2 hours. Drain and grind them with two of the green chillies into a smooth paste.",
   "Peel the potatoes and cut them into cubes about 2 cm across.",
   "Heat the mustard oil in a pan over high heat until it just smokes, then lower to medium. Add the nigella seeds and the other green chilli, slit.",
   "Add the potatoes, turmeric and salt and fry for 5 minutes, stirring.",
@@ -739,11 +740,11 @@ ingredients = [
   { id = "ghee", amount = 2, unit = "tbsp" },
   { id = "oil", amount = 2, unit = "cup" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 0.75, unit = "cup" },
+  { id = "water", amount = 140, unit = "ml" },
 ]
 steps = [
   "Rub the ghee into the all-purpose flour with some of the salt until it looks like coarse sand.",
-  "Add the water a little at a time and knead for 5 minutes into a soft, smooth dough. Cover and rest for 20 minutes.",
+  "Add the water a little at a time and knead for 5 minutes into a smooth, firm dough that does not stick to your hands. Cover and rest for 20 minutes.",
   "Divide into balls about 3 cm across. Dip each in a little oil and roll into a thin round about 10 cm across. Use oil, not flour, so the oil stays clean.",
   "Heat the oil for deep frying over medium-high heat. A small piece of dough should rise at once.",
   "Slide in one luchi. Press it gently with a slotted spoon until it puffs up like a balloon, about 20 seconds.",

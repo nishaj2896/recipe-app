@@ -325,14 +325,14 @@ pairs_with = ["01a18c0c-0c8b-7ec8-ace2-6083872a7596", "01a18c0c-0c92-7cb2-8e19-5
 ingredients = [
   { id = "chicken-stock", amount = 5, unit = "cup" },
   { id = "egg", amount = 3, unit = "large" },
-  { id = "cornflour", amount = 2, unit = "tbsp" },
+  { id = "cornflour", amount = 3, unit = "tbsp" },
   { id = "ginger", amount = 1, unit = "piece" },
   { id = "spring-onions", amount = 2, unit = "piece" },
   { id = "soy-sauce", amount = 1, unit = "tsp" },
   { id = "white-pepper", amount = 0.25, unit = "tsp" },
   { id = "toasted-sesame-oil", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 3, unit = "tbsp" },
+  { id = "water", amount = 5, unit = "tbsp" },
 ]
 steps = [
   "Slice the ginger into thin coins and the spring onions into thin rounds. Beat the eggs well. Mix the cornflour with the water until smooth.",
@@ -658,7 +658,7 @@ pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2
 ingredients = [
   { id = "pork-belly", amount = 750, unit = "g" },
   { id = "rock-sugar", amount = 2, unit = "tbsp" },
-  { id = "shaoxing-wine", amount = 3, unit = "tbsp" },
+  { id = "shaoxing-wine", amount = 5, unit = "tbsp" },
   { id = "soy-sauce", amount = 2, unit = "tbsp" },
   { id = "dark-soy-sauce", amount = 1, unit = "tbsp" },
   { id = "ginger", amount = 1, unit = "piece" },
@@ -667,7 +667,7 @@ ingredients = [
   { id = "spring-onions", amount = 3, unit = "piece" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 4, unit = "cup" },
+  { id = "water", amount = 3, unit = "cup" },
 ]
 steps = [
   "Cut the pork belly into cubes about 3 cm across. Slice the ginger and cut the spring onions into lengths.",
@@ -757,7 +757,7 @@ moods = ["sweet-sour", "crispy"]
 pairs_with = ["01a15175-3c2c-75c4-a0fb-92fed93ef6e7", "01a18c0c-0c96-7c75-af1b-2b1ccb034cb6"]  # Egg Fried Rice, Garlic Bok Choy
 ingredients = [
   { id = "chicken", amount = 600, unit = "g", nutrients = "chicken-thigh-boneless" },
-  { id = "orange", amount = 2, unit = "medium" },
+  { id = "orange", amount = 3, unit = "medium" },
   { id = "egg", amount = 1, unit = "large" },
   { id = "cornflour", amount = 0.5, unit = "cup" },
   { id = "all-purpose-flour", amount = 2, unit = "tbsp" },
@@ -765,7 +765,7 @@ ingredients = [
   { id = "ginger", amount = 1, unit = "piece" },
   { id = "soy-sauce", amount = 2, unit = "tbsp" },
   { id = "rice-vinegar", amount = 2, unit = "tbsp" },
-  { id = "sugar", amount = 3, unit = "tbsp" },
+  { id = "sugar", amount = 4, unit = "tbsp" },
   { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
   { id = "spring-onions", amount = 2, unit = "piece" },
   { id = "oil", amount = 2, unit = "cup" },
@@ -773,7 +773,7 @@ ingredients = [
 ]
 steps = [
   "Use boneless chicken thighs. Cut them into pieces about 3 cm across and toss with the egg and salt. Mix most of the cornflour with the all-purpose flour and coat the chicken in it.",
-  "Grate the zest of one orange and squeeze the juice from both. Grate the garlic and ginger. Whisk the orange juice and zest with the soy sauce, rice vinegar, sugar, chilli flakes and the rest of the cornflour.",
+  "Grate the zest of one orange and squeeze the juice from all of them. Grate the garlic and ginger. Whisk the orange juice and zest with the soy sauce, rice vinegar, sugar, chilli flakes and the rest of the cornflour.",
   "Heat the oil for deep frying over medium-high heat. Fry the chicken in batches for 4 to 5 minutes, until golden, crisp and cooked through. Drain.",
   "Pour off all but a spoonful of the oil. Fry the garlic and ginger for 30 seconds.",
   "Pour in the orange sauce and simmer for 2 minutes, stirring, until thick and glossy.",
@@ -856,7 +856,7 @@ ingredients = [
   { id = "tahini", amount = 3, unit = "tbsp" },
   { id = "soy-sauce", amount = 3, unit = "tbsp" },
   { id = "black-vinegar", amount = 1, unit = "tbsp" },
-  { id = "sugar", amount = 1, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
   { id = "chilli-oil", amount = 1, unit = "tbsp" },
   { id = "toasted-sesame-oil", amount = 1, unit = "tbsp" },
   { id = "garlic", amount = 2, unit = "clove" },

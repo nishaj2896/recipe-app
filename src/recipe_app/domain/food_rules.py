@@ -37,6 +37,7 @@ READY_MADE_WITH_ALLIUMS: frozenset[str] = frozenset(
         "cayenne-pepper-sauce",
         "chicken-stock",
         "chilli-oil",
+        "chipotle-in-adobo",
         "chorizo",
         "everything-bagel-seasoning",
         "fish-stock",

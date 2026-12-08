@@ -84,7 +84,7 @@ ingredients = [
   { id = "egg", amount = 6, unit = "large" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "tomato", amount = 2, unit = "medium" },
-  { id = "ginger-garlic-paste", amount = 1, unit = "tsp" },
+  { id = "ginger-garlic-paste", amount = 2, unit = "tsp" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
@@ -250,7 +250,7 @@ moods = ["spicy", "savoury", "crispy"]
 pairs_with = ["01a15175-3c27-73b4-819d-e09422b77b02", "01a18bae-8f4d-7d22-8881-78f6ecd7afee"]  # Masala Chai, Cold Coffee
 ingredients = [
   { id = "white-bread", amount = 4, unit = "slice" },
-  { id = "potato", amount = 2, unit = "medium" },
+  { id = "potato", amount = 1, unit = "large" },
   { id = "onion", amount = 1, unit = "small" },
   { id = "green-chillies", amount = 1, unit = "piece" },
   { id = "coriander-leaves", amount = 1, unit = "tbsp" },
@@ -446,7 +446,7 @@ also_known_as = ["oats cheela"]
 ingredients = [
   { id = "rolled-oats", amount = 1, unit = "cup" },
   { id = "gram-flour", amount = 2, unit = "tbsp" },
-  { id = "curd", amount = 2, unit = "tbsp" },
+  { id = "curd", amount = 0.25, unit = "cup" },
   { id = "onion", amount = 1, unit = "small" },
   { id = "tomato", amount = 1, unit = "small" },
   { id = "green-chillies", amount = 1, unit = "piece" },
@@ -454,11 +454,11 @@ ingredients = [
   { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 0.5, unit = "cup" },
+  { id = "water", amount = 0.75, unit = "cup" },
 ]
 steps = [
   "Grind the rolled oats to a coarse powder.",
-  "Mix with the gram flour, curd, finely chopped onion, tomato, green chilli and coriander leaves, cumin seeds, salt and the water into a thick, pourable batter. Rest for 10 minutes.",
+  "Mix with the gram flour, curd, finely chopped onion, tomato, green chilli and coriander leaves, cumin seeds, salt and the water into a thick, pourable batter. Rest for 10 minutes. If the batter thickens too much after resting, whisk in a splash more water until it flows off the ladle.",
   "Heat a griddle over medium heat and grease it with a little of the oil.",
   "Pour a ladle of batter and spread it into a round about 15 cm across. Drizzle oil round the edge.",
   "Cook for 2 to 3 minutes per side, until golden and cooked through. Serve hot.",
@@ -830,14 +830,15 @@ moods = ["sweet", "creamy"]
 weather = ["cool-down", "sticky-sluggish"]
 also_known_as = ["iced coffee"]
 ingredients = [
-  { id = "instant-coffee", amount = 2, unit = "tsp" },
+  { id = "instant-coffee", amount = 1, unit = "tbsp" },
   { id = "sugar", amount = 3, unit = "tbsp" },
   { id = "milk", amount = 2, unit = "cup" },
+  { id = "ice", amount = 6, unit = "piece" },
   { id = "water", amount = 2, unit = "tbsp" },
 ]
 steps = [
   "Stir the instant coffee and sugar into the water until dissolved.",
-  "Blend with the cold milk for 1 minute, until thick and foamy.",
+  "Blend with the cold milk and the ice for 1 to 2 minutes, until thick and foamy.",
   "Taste and add more sugar or coffee. Pour into tall glasses and serve straight away.",
 ]
 
