@@ -153,6 +153,7 @@ diet = "vegan"
 category = "vegetables"
 image = { version = "2fe5ced8e781", sizes = [400, 800], alt = "Bamboo shoots" }
 search_terms = ["canned bamboo shoots"]
+jain = false
 
 [[ingredient]]
 id = "banana-flower"
@@ -450,6 +451,7 @@ name = "Fennel bulb"
 class = "A"
 diet = "vegan"
 category = "vegetables"
+jain = false
 
 [[ingredient]]
 id = "fenugreek-leaves"
@@ -981,6 +983,7 @@ class = "B"
 diet = "vegan"
 category = "vegetables"
 search_terms = ["canned water chestnuts"]
+jain = false
 
 [[ingredient]]
 id = "watercress"
@@ -2924,7 +2927,7 @@ class = "A"
 diet = "vegetarian"
 category = "bread-bakery-and-snacks"
 image = { version = "19480bb6826f", sizes = [400, 800], alt = "Burger buns" }
-allergens = ["gluten"]
+allergens = ["gluten", "sesame"]
 jain = false
 
 [[ingredient]]
@@ -3012,6 +3015,7 @@ class = "A"
 diet = "vegetarian"
 category = "bread-bakery-and-snacks"
 allergens = ["gluten", "dairy"]
+jain = false
 
 [[ingredient]]
 id = "hot-dog-buns"
@@ -5225,6 +5229,7 @@ diet = "vegan"
 category = "sauces-and-condiments"
 image = { version = "eb21b7575a80", sizes = [400, 800], alt = "Black vinegar" }
 search_terms = ["chinkiang vinegar"]
+allergens = ["gluten"]
 
 [[ingredient]]
 id = "cane-vinegar"
@@ -5321,6 +5326,15 @@ diet = "non_veg"
 category = "sauces-and-condiments"
 image = { version = "1cb234c156a3", sizes = [400, 800], alt = "Fish sauce" }
 allergens = ["fish"]
+
+[[ingredient]]
+id = "fish-stock"
+name = "Fish stock"
+class = "B"
+diet = "non_veg"
+category = "sauces-and-condiments"
+search_terms = ["fish broth", "fish fumet", "fish stock cube"]
+allergens = ["fish", "celery"]
 
 [[ingredient]]
 id = "gherkins"
@@ -5971,6 +5985,14 @@ diet = "vegan"
 category = "sweeteners"
 
 [[ingredient]]
+id = "nannari-syrup"
+name = "Nannari syrup"
+class = "B"
+diet = "vegan"
+category = "sweeteners"
+search_terms = ["nannari sarbath", "sarsaparilla syrup", "indian sarsaparilla syrup"]
+
+[[ingredient]]
 id = "palm-sugar"
 name = "Palm sugar"
 class = "B"
@@ -6073,6 +6095,14 @@ diet = "vegan"
 category = "flours-and-baking"
 search_terms = ["ground almonds", "almond meal"]
 allergens = ["tree-nuts"]
+
+[[ingredient]]
+id = "almond-gum"
+name = "Almond gum"
+class = "B"
+diet = "vegan"
+category = "flours-and-baking"
+search_terms = ["badam pisin", "badam gond", "edible gum"]
 
 [[ingredient]]
 id = "amaranth-flour"
