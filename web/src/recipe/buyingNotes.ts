@@ -29,6 +29,22 @@ export function halalBuying(
 }
 
 /**
+ * Cheeses a Jain cook should check (recipe-app ADR-0012 rule 16, amended
+ * 8 Dec 2026): Jain keeps cheese, but some is set with animal rennet. Empty
+ * when Jain is off, or when Halal is on, since the Halal note already says it.
+ */
+export function jainRennetCheeses(
+  ingredients: readonly Named[],
+  jain: boolean,
+  halal: boolean,
+): string[] {
+  if (!jain || halal) return [];
+  return ingredients
+    .filter((item) => RENNET_CHEESE_IDS.has(item.id))
+    .map((item) => item.name);
+}
+
+/**
  * Whether to say "use a peanut-free oil": the cook avoids peanuts and the
  * recipe leaves the oil to them. Groundnut oil is its own ingredient, tagged
  * peanuts, so a recipe naming it is already hidden (recipe-app ADR-0012).

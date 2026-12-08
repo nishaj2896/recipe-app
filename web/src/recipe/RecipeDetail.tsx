@@ -25,7 +25,13 @@ import { type Allergen, useDevice } from "../store/device";
 import styles from "./RecipeDetail.module.css";
 import { MAX_SERVINGS, MIN_SERVINGS, scaledAmount } from "./scale";
 import { formatWait } from "./wait";
-import { andList, halalBuying, needsPeanutFreeOil, rennetSentence } from "./buyingNotes";
+import {
+  andList,
+  halalBuying,
+  jainRennetCheeses,
+  needsPeanutFreeOil,
+  rennetSentence,
+} from "./buyingNotes";
 
 interface Props {
   recipeId: string;
@@ -184,6 +190,7 @@ export function RecipeDetail({
   const glutenNote = hingWarning || labelCheck !== null || swapOats;
   // What to buy with care (ADR-0012 rule 16; groundnut oil split out).
   const buying = halalBuying(detail.ingredients, halal);
+  const jainCheeses = jainRennetCheeses(detail.ingredients, jain, halal);
   const peanutOil = needsPeanutFreeOil(
     detail.ingredients.map((item) => item.id),
     avoidAllergens,
@@ -271,6 +278,12 @@ export function RecipeDetail({
           <strong className={styles.noteLabel}>Halal</strong>
           {buying.meats.length > 0 && ` Buy halal ${andList(buying.meats)}.`}
           {rennetSentence(buying.cheeses)}
+        </p>
+      )}
+      {jainCheeses.length > 0 && (
+        <p className={styles.footnote}>
+          <strong className={styles.noteLabel}>Jain</strong>
+          {rennetSentence(jainCheeses)}
         </p>
       )}
       {peanutOil && (

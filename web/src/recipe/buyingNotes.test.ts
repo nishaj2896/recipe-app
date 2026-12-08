@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { andList, halalBuying, needsPeanutFreeOil, rennetSentence } from "./buyingNotes";
+import {
+  andList,
+  halalBuying,
+  jainRennetCheeses,
+  needsPeanutFreeOil,
+  rennetSentence,
+} from "./buyingNotes";
 
 const quesadilla = [
   { id: "chicken", name: "Chicken" },
@@ -20,6 +26,20 @@ describe("halalBuying", () => {
   it("says nothing when Halal is off, or for acid-set cheese and veg", () => {
     expect(halalBuying(quesadilla, false)).toBeNull();
     expect(halalBuying([{ id: "paneer", name: "Paneer" }], true)).toBeNull();
+  });
+});
+
+describe("jainRennetCheeses", () => {
+  it("names the rennet cheeses when Jain is on and Halal is off", () => {
+    expect(jainRennetCheeses(quesadilla, true, false)).toEqual(["Cheddar"]);
+  });
+
+  it("says nothing when Jain is off, when Halal already says it, or for paneer", () => {
+    expect(jainRennetCheeses(quesadilla, false, false)).toEqual([]);
+    expect(jainRennetCheeses(quesadilla, true, true)).toEqual([]);
+    expect(jainRennetCheeses([{ id: "paneer", name: "Paneer" }], true, false)).toEqual(
+      [],
+    );
   });
 });
 
