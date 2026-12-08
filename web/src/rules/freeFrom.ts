@@ -228,6 +228,7 @@ export const GLUTEN_LABEL_CHECK_IDS: ReadonlySet<string> = new Set([
   "salsa",
   "sambar-powder",
   "shichimi-togarashi",
+  "sri-lankan-roasted-curry-powder",
   "sriracha",
   "sweet-chilli-sauce",
   "taco-seasoning",
@@ -243,7 +244,7 @@ export const GLUTEN_LABEL_CHECK_IDS: ReadonlySet<string> = new Set([
 ]);
 
 /** Words that stay capitalised mid-sentence. */
-const PROPER = new Set(["Cajun", "Dijon", "Japanese", "Thai"]);
+const PROPER = new Set(["Cajun", "Dijon", "Japanese", "Lankan", "Sri", "Thai"]);
 
 const inSentence = (name: string) =>
   name
@@ -379,6 +380,7 @@ export const HALAL_MEAT_IDS: ReadonlySet<string> = new Set([
   "chicken-liver",
   "chicken-mince",
   "chicken-stock",
+  "country-chicken",
   "duck",
   "duck-fat",
   "lamb",

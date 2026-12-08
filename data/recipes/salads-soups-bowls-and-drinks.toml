@@ -592,8 +592,8 @@ steps = [
   "Peel the potatoes and carrots and cut them into chunks. Cut the onions into wedges. Halve the head of garlic across.",
   "Toss the vegetables with the olive oil and salt in a large roasting tin.",
   "Pat the chicken dry. Rub it with the soft butter and season well with salt and the black pepper. Stuff the halved lemon, garlic and half the thyme inside.",
-  "Set the chicken on the vegetables and scatter the rest of the thyme over. Roast for 75 to 90 minutes, turning the vegetables once, until the juices at the thigh run clear.",
-  "Rest the chicken for 15 minutes. Squeeze the roasted garlic over the vegetables.",
+  "Set the chicken on the vegetables and scatter the rest of the thyme over. Roast for 75 to 90 minutes, turning the vegetables once, until the juices at the thigh run clear and a thermometer in the thickest part of the thigh reads 74°C.",
+  "Lift the chicken onto a board, cover loosely with foil and rest for 15 minutes. Squeeze the roasted garlic over the vegetables.",
   "Taste the vegetables and adjust. Carve the chicken and serve with the vegetables and the pan juices.",
 ]
 
@@ -622,7 +622,7 @@ ingredients = [
 steps = [
   "Use boneless chicken breasts. Pound them between sheets of baking paper to an even 2 cm thick.",
   "Grate the garlic and finely chop the rosemary and thyme leaves. Mix them with the zest and juice of one of the lemons, the olive oil, the black pepper and salt.",
-  "Toss the chicken in the marinade and leave for at least 30 minutes.",
+  "Toss the chicken in the marinade, cover and leave in the fridge for at least 30 minutes.",
   "Heat a griddle pan over medium-high heat. Grill the chicken for 5 to 7 minutes a side, until charred and cooked through.",
   "Rest for 5 minutes, then slice.",
   "Taste and adjust. Scatter the chopped parsley over and serve with the other lemon cut into wedges.",
@@ -663,16 +663,16 @@ id = "01a18c22-48cf-7d5b-9142-9176d2eaf297"
 name = "Garlic Butter Prawns"
 serves = 4
 prep_minutes = 10
-cook_minutes = 6
+cook_minutes = 8
 image = { version = "481197322b0d", sizes = [400, 800], alt = "Garlic butter prawns with chilli flakes and parsley in a small pan" }
 cuisine = "european"
 courses = ["mains"]
 moods = ["savoury", "creamy"]
 pairs_with = ["01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a18c1a-e21f-7a45-9042-2fc871e11814"]  # Focaccia, Greek Salad
 ingredients = [
-  { id = "prawns", amount = 500, unit = "g" },
-  { id = "butter", amount = 3, unit = "tbsp" },
-  { id = "garlic", amount = 5, unit = "clove" },
+  { id = "prawns", amount = 750, unit = "g" },
+  { id = "butter", amount = 4, unit = "tbsp" },
+  { id = "garlic", amount = 6, unit = "clove" },
   { id = "chilli-flakes", amount = 0.25, unit = "tsp" },
   { id = "lemon", amount = 0.5, unit = "medium" },
   { id = "parsley", amount = 2, unit = "tbsp" },
@@ -682,8 +682,8 @@ ingredients = [
 steps = [
   "Peel and devein the prawns, leaving the tails on. Pat dry and season with salt.",
   "Chop the garlic and parsley.",
-  "Heat the olive oil and half the butter in a large frying pan over medium-high heat. Add the prawns in a single layer and cook for 1 to 2 minutes, until pink underneath.",
-  "Turn them, add the rest of the butter, the garlic and chilli flakes and cook for 1 to 2 minutes, until the prawns are just cooked and the garlic is fragrant.",
+  "Heat the olive oil and half the butter in a large frying pan over medium-high heat. Add half the prawns in a single layer and cook for 1 to 2 minutes, until pink underneath, then turn and cook for 1 minute more. Lift out and repeat with the rest of the prawns.",
+  "Return all the prawns to the pan with the rest of the butter, the garlic and chilli flakes and toss for 1 to 2 minutes, until the prawns curl into a loose C shape and the garlic is fragrant.",
   "Squeeze the lemon juice over and toss with the parsley.",
   "Taste and adjust the salt. Serve hot with the garlic butter spooned over.",
 ]
@@ -693,7 +693,7 @@ id = "01a18c22-48d2-70bc-8318-07719de80dea"
 name = "Stuffed Bell Peppers"
 serves = 4
 prep_minutes = 20
-cook_minutes = 45
+cook_minutes = 60
 cuisine = "american-british"
 courses = ["mains"]
 moods = ["savoury", "hearty"]
@@ -846,16 +846,16 @@ moods = ["sweet", "creamy"]
 weather = ["cool-down"]
 also_known_as = ["strawberry shake"]
 ingredients = [
-  { id = "strawberries", amount = 1.5, unit = "cup" },
-  { id = "milk", amount = 1, unit = "cup" },
-  { id = "vanilla-ice-cream", amount = 1.5, unit = "cup" },
+  { id = "strawberries", amount = 2, unit = "cup" },
+  { id = "milk", amount = 0.5, unit = "cup" },
+  { id = "vanilla-ice-cream", amount = 2, unit = "cup" },
   { id = "sugar", amount = 1, unit = "tbsp" },
   { id = "vanilla-extract", amount = 0.25, unit = "tsp" },
 ]
 steps = [
   "Hull the strawberries, keeping a couple aside for the top.",
   "Put the rest of the strawberries, the milk, vanilla ice cream, sugar and vanilla extract in a blender.",
-  "Blend for 30 to 45 seconds, until smooth and thick.",
+  "Blend for 30 to 45 seconds, until smooth and thick enough to sip slowly through a straw. Add a splash more milk only if the blender stalls.",
   "Taste and add more sugar if the strawberries are tart.",
   "Pour into tall glasses, top with the set-aside strawberries and serve straight away.",
 ]

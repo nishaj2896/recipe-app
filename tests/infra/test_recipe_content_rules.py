@@ -316,7 +316,9 @@ def test_every_recipe_serves_1_to_12(seed_book: RecipeBook) -> None:
 # 7. Raw poultry is cooked through, and a step says how to tell. "Tender" or
 # "the leg moves easily" is not enough: undercooked chicken can be tender.
 # Every poultry id in the catalog is raw meat; stock and eggs are other ids.
-RAW_POULTRY = frozenset({"chicken", "chicken-liver", "chicken-mince", "duck", "turkey"})
+RAW_POULTRY = frozenset(
+    {"chicken", "chicken-liver", "chicken-mince", "country-chicken", "duck", "turkey"}
+)
 POULTRY_WORDS = re.compile(r"\b(?:chicken|duck|turkey|hen|quail|goose|poussin)\b")
 COOKED_THROUGH = re.compile(
     "|".join(

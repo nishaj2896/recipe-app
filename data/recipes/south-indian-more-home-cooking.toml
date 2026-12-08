@@ -104,7 +104,7 @@ ingredients = [
   { id = "ginger", amount = 1, unit = "piece" },
   { id = "garlic", amount = 4, unit = "clove" },
   { id = "green-chillies", amount = 2, unit = "piece" },
-  { id = "kokum", amount = 3, unit = "piece" },
+  { id = "kudampuli", amount = 2, unit = "piece" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "kashmiri-chilli-powder", amount = 2, unit = "tsp" },
   { id = "coriander-powder", amount = 1, unit = "tsp" },
@@ -116,11 +116,11 @@ ingredients = [
   { id = "water", amount = 0.5, unit = "cup" },
 ]
 steps = [
-  "Peel and devein the prawns. Slice the shallots, chop the tomato, cut the ginger and garlic into thin strips and slit the green chillies. Rinse the kokum and soak it in the water.",
+  "Peel and devein the prawns. Slice the shallots, chop the tomato, cut the ginger and garlic into thin strips and slit the green chillies. Rinse the kudampuli and soak it in the water.",
   "Heat the coconut oil in a clay pot or heavy pan over medium heat. Fry the mustard seeds until they pop, then the fenugreek seeds and half the curry leaves for 20 seconds.",
   "Add the shallots, ginger, garlic and green chillies and fry for 5 minutes, until the shallots are golden.",
   "Lower the heat, stir in the turmeric, Kashmiri chilli powder and coriander powder for 30 seconds, then add the tomato and cook for 3 minutes, until soft.",
-  "Add the kokum with its soaking water and salt and simmer for 3 minutes. Pour in the coconut milk and bring just to a simmer.",
+  "Add the kudampuli with its soaking water and salt and simmer for 3 minutes. Pour in the coconut milk and bring just to a simmer.",
   "Add the prawns and simmer gently for 4 to 5 minutes, until they curl and turn pink. Don't let the curry boil hard or it may split.",
   "Scatter the rest of the curry leaves over, taste for salt and sourness and serve hot.",
 ]
@@ -207,7 +207,7 @@ id = "01a18bb1-05c5-7f08-9a8a-78805b0d5863"
 name = "Kadala Curry"
 serves = 4
 prep_minutes = 15
-cook_minutes = 70
+cook_minutes = 95
 plan_ahead = { wait_minutes = 480, note = "soak overnight" }
 image = { version = "2e8fcd090012", sizes = [400, 800], alt = "Kadala curry, black chickpeas in a coconut gravy with fried shallots and curry leaves" }
 cuisine = "south-indian"
@@ -235,11 +235,11 @@ ingredients = [
 ]
 steps = [
   "Rinse the black chickpeas and soak them overnight in plenty of water. Drain.",
-  "Simmer the black chickpeas in the water with salt and the turmeric in a covered pan over medium-low heat for 45 to 50 minutes, until tender. Keep the cooking liquid.",
+  "Simmer the black chickpeas in the water with salt and the turmeric in a covered pan over medium-low heat for 70 to 80 minutes, until they crush easily between your fingers. Keep the cooking liquid.",
   "Dry-roast the coconut and fennel seeds in a pan over medium-low heat for 8 minutes, stirring, until deep brown. Add the coriander powder and Kashmiri chilli powder for the last 30 seconds. Cool and grind to a smooth paste with a little of the chickpea liquid.",
   "Slice the shallots, chop the tomato and crush the ginger and garlic together.",
   "Heat the coconut oil in a heavy pan over medium heat. Fry the mustard seeds until they pop, then half the curry leaves, then the shallots for 6 minutes, until golden.",
-  "Add the ginger and garlic for 1 minute, then the tomato for 3 minutes, until soft. Add the coconut paste and the black chickpeas with their liquid and simmer for 10 minutes, until the gravy is thick and dark.",
+  "Add the ginger and garlic for 1 minute, then the tomato for 3 minutes, until soft. Add the coconut paste and the black chickpeas with just enough of their liquid to cover them, and simmer for 10 minutes, until the gravy is thick and dark and coats the black chickpeas.",
   "Stir in the garam masala and the rest of the curry leaves. Taste for salt and serve hot with puttu or appam.",
 ]
 
@@ -330,7 +330,7 @@ also_known_as = ["mango pulissery"]
 pairs_with = ["01a188ea-3cb6-7424-9dce-c1297ddd5716", "01a188ea-3cac-71f6-ad23-3ec3ad770d02"]  # Thoran (Cabbage), Olan
 ingredients = [
   { id = "mango", amount = 3, unit = "small" },
-  { id = "curd", amount = 1.5, unit = "cup" },
+  { id = "curd", amount = 0.75, unit = "cup" },
   { id = "coconut", amount = 0.5, unit = "cup" },
   { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
   { id = "green-chillies", amount = 2, unit = "piece" },
@@ -368,7 +368,7 @@ also_known_as = ["theeyal"]
 pairs_with = ["01a18bb3-7944-7d4c-9de4-2e51067a846f", "01a18bb3-793b-75c4-8d52-015913570d99"]  # Beans Mezhukkupuratti, Kerala Parippu Curry
 ingredients = [
   { id = "shallot", amount = 20, unit = "piece" },
-  { id = "coconut", amount = 1, unit = "cup" },
+  { id = "coconut", amount = 0.75, unit = "cup" },
   { id = "tamarind", amount = 1, unit = "tbsp" },
   { id = "coriander-seeds", amount = 1.5, unit = "tbsp" },
   { id = "dried-red-chillies", amount = 5, unit = "piece" },
@@ -379,7 +379,7 @@ ingredients = [
   { id = "curry-leaves", amount = 2, unit = "sprig" },
   { id = "coconut-oil", amount = 3, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 2, unit = "cup" },
+  { id = "water", amount = 1.5, unit = "cup" },
 ]
 steps = [
   "Peel the shallots and halve any large ones. Soak the tamarind in half the water for 10 minutes, squeeze it and strain, keeping the liquid.",
@@ -527,7 +527,7 @@ id = "01a18bb3-794d-76e7-950d-bbc8eae7d228"
 name = "Chickpea Sundal"
 serves = 4
 prep_minutes = 10
-cook_minutes = 50
+cook_minutes = 80
 plan_ahead = { wait_minutes = 480, note = "soak overnight" }
 image = { version = "cb69a2f23cd4", sizes = [400, 800], alt = "Chickpea sundal with coconut, curry leaves and chillies" }
 cuisine = "south-indian"
@@ -549,7 +549,7 @@ ingredients = [
 ]
 steps = [
   "Rinse the chickpeas and soak them overnight in plenty of water. Drain.",
-  "Simmer the chickpeas in the water with salt in a covered pan over medium-low heat for 40 to 45 minutes, until tender but whole. Drain well.",
+  "Simmer the chickpeas in the water with salt in a covered pan over medium-low heat for 60 to 75 minutes, until one crushes easily between your fingers but they still hold their shape. Drain well.",
   "Heat the oil in a wide pan over medium heat. Fry the mustard seeds until they pop, then the urad dal for 1 minute, until golden.",
   "Add the dried red chillies, slit green chilli, curry leaves and asafoetida and fry for 20 seconds.",
   "Add the chickpeas and toss for 2 minutes. Add the coconut and toss for 1 minute.",
@@ -561,12 +561,12 @@ id = "01a18bb3-7950-7488-968b-2e5846ec89e7"
 name = "Rava Kichadi"
 serves = 4
 prep_minutes = 10
-cook_minutes = 20
+cook_minutes = 22
 cuisine = "south-indian"
 courses = ["breakfast"]
 moods = ["savoury"]
 ingredients = [
-  { id = "semolina", amount = 1, unit = "cup" },
+  { id = "semolina", amount = 1.5, unit = "cup" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "carrot", amount = 1, unit = "small" },
@@ -579,9 +579,9 @@ ingredients = [
   { id = "curry-leaves", amount = 1, unit = "sprig" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "cashews", amount = 10, unit = "piece" },
-  { id = "ghee", amount = 3, unit = "tbsp" },
+  { id = "ghee", amount = 4, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 2.5, unit = "cup" },
+  { id = "water", amount = 4.5, unit = "cup" },
 ]
 steps = [
   "Dry-roast the semolina in a pan over low heat for 5 minutes, stirring, until it smells toasty but is still pale. Tip it out.",
@@ -589,7 +589,7 @@ steps = [
   "Heat the ghee in a pan over medium heat. Fry the cashews for 1 minute, until golden, then the mustard seeds until they pop and the urad dal until golden.",
   "Add the curry leaves, onion, ginger and green chillies and fry for 3 minutes, until soft. Add the carrot, french beans, peas and tomato and cook for 4 minutes.",
   "Add the water, turmeric and salt and bring to a boil.",
-  "Lower the heat and pour in the semolina in a thin stream, stirring constantly so no lumps form. Cover and cook on low heat for 3 to 4 minutes, until soft and thick.",
+  "Lower the heat and pour in the semolina in a thin stream, stirring constantly so no lumps form. Cover and cook on low heat for 4 to 5 minutes, until soft, moist and loose enough to slowly settle on a plate.",
   "Taste for salt and serve hot with chutney.",
 ]
 
@@ -602,9 +602,9 @@ cook_minutes = 20
 cuisine = "south-indian"
 courses = ["breakfast"]
 moods = ["tangy", "spicy"]
-also_known_as = ["tomato bhath"]
+also_known_as = ["tomato bhath", "tomato rava bath"]
 ingredients = [
-  { id = "semolina", amount = 1, unit = "cup" },
+  { id = "semolina", amount = 1.5, unit = "cup" },
   { id = "tomato", amount = 3, unit = "medium" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
@@ -615,10 +615,10 @@ ingredients = [
   { id = "curry-leaves", amount = 1, unit = "sprig" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
-  { id = "ghee", amount = 3, unit = "tbsp" },
+  { id = "ghee", amount = 4, unit = "tbsp" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 2.5, unit = "cup" },
+  { id = "water", amount = 4.5, unit = "cup" },
 ]
 steps = [
   "Dry-roast the semolina in a pan over low heat for 5 minutes, stirring, until fragrant. Tip it out.",
@@ -626,7 +626,7 @@ steps = [
   "Heat the ghee in a pan over medium heat. Fry the mustard seeds until they pop, then the chana dal and urad dal for 1 minute, until golden.",
   "Add the curry leaves, onion, ginger and green chillies and fry for 3 minutes. Add the tomatoes, turmeric, red chilli powder and salt and cook for 5 minutes, until pulpy.",
   "Add the water and bring to a boil. Lower the heat and pour in the semolina in a thin stream, stirring constantly.",
-  "Cover and cook on low heat for 3 to 4 minutes, until thick and soft. Taste for salt, scatter the coriander leaves over and serve hot.",
+  "Cover and cook on low heat for 4 to 5 minutes, until soft, moist and loose. Taste for salt, scatter the coriander leaves over and serve hot.",
 ]
 
 [[recipe]]
@@ -639,7 +639,7 @@ image = { version = "87bb81796c96", sizes = [400, 800], alt = "Dondakaya fry, iv
 cuisine = "south-indian"
 courses = ["sides"]
 moods = ["crispy", "spicy"]
-pairs_with = ["01a18b54-81bc-7a52-880f-c3f97db20b9e", "01a18b54-81bf-717b-ba26-18dc1c50374c", "01a188ea-3c9a-72ea-8684-721851036d44"]  # Pappu (Andhra Dal), Tomato Pappu, Rasam
+pairs_with = ["01a18b54-81bc-7a52-880f-c3f97db20b9e", "01a18b54-81bf-717b-ba26-18dc1c50374c", "01a188ea-3c9a-72ea-8684-721851036d44"]  # Palakura Pappu (Andhra Spinach Dal), Tomato Pappu, Rasam
 ingredients = [
   { id = "ivy-gourd", amount = 400, unit = "g" },
   { id = "garlic", amount = 5, unit = "clove" },
@@ -673,7 +673,7 @@ cuisine = "south-indian"
 courses = ["sides"]
 moods = ["crispy", "spicy"]
 also_known_as = ["okra fry", "bhindi fry"]
-pairs_with = ["01a18b54-81bc-7a52-880f-c3f97db20b9e", "01a18b54-81bf-717b-ba26-18dc1c50374c", "01a188ea-3c9a-72ea-8684-721851036d44"]  # Pappu (Andhra Dal), Tomato Pappu, Rasam
+pairs_with = ["01a18b54-81bc-7a52-880f-c3f97db20b9e", "01a18b54-81bf-717b-ba26-18dc1c50374c", "01a188ea-3c9a-72ea-8684-721851036d44"]  # Palakura Pappu (Andhra Spinach Dal), Tomato Pappu, Rasam
 ingredients = [
   { id = "okra", amount = 400, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -705,7 +705,7 @@ cuisine = "south-indian"
 courses = ["sides"]
 moods = ["spicy", "crispy"]
 also_known_as = ["bangaladumpa vepudu"]
-pairs_with = ["01a18b54-81bc-7a52-880f-c3f97db20b9e", "01a18b54-81bf-717b-ba26-18dc1c50374c", "01a188ea-3c9a-72ea-8684-721851036d44"]  # Pappu (Andhra Dal), Tomato Pappu, Rasam
+pairs_with = ["01a18b54-81bc-7a52-880f-c3f97db20b9e", "01a18b54-81bf-717b-ba26-18dc1c50374c", "01a188ea-3c9a-72ea-8684-721851036d44"]  # Palakura Pappu (Andhra Spinach Dal), Tomato Pappu, Rasam
 ingredients = [
   { id = "potato", amount = 4, unit = "medium" },
   { id = "garlic", amount = 5, unit = "clove" },
@@ -734,7 +734,7 @@ id = "01a18bb3-795b-7a85-a6f2-5b5f40cf60c8"
 name = "Natu Kodi Pulusu"
 serves = 4
 prep_minutes = 15
-cook_minutes = 60
+cook_minutes = 85
 image = { version = "7a9773ab4135", sizes = [400, 800], alt = "Natu kodi pulusu, chicken in a tangy orange-red gravy with curry leaves" }
 cuisine = "south-indian"
 courses = ["mains"]
@@ -742,7 +742,7 @@ moods = ["spicy", "tangy", "hearty"]
 also_known_as = ["country chicken curry"]
 pairs_with = ["01a188e6-a874-7436-afac-bc19d73fa001", "01a15175-3c12-7238-998a-d2b358a0c24e"]  # Ragi Mudde, Curd Rice
 ingredients = [
-  { id = "chicken", amount = 1, unit = "kg" },
+  { id = "country-chicken", amount = 1, unit = "kg" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "tamarind", amount = 1, unit = "tbsp" },
@@ -762,8 +762,8 @@ steps = [
   "Cut the country chicken into small pieces. Thinly slice the onions and chop the tomatoes. Soak the tamarind in a little of the water for 10 minutes, squeeze it and strain.",
   "Grind the coconut and poppy seeds to a smooth paste with a little more of the water.",
   "Heat the oil in a heavy pan over medium heat. Fry the curry leaves for a few seconds, then the onions for 8 minutes, until golden.",
-  "Add the ginger garlic paste and fry for 1 minute. Add the chicken, turmeric and salt and fry for 8 minutes, until browned.",
-  "Add the tomatoes, red chilli powder and coriander powder and cook for 5 minutes. Add the rest of the water, cover and simmer for 30 minutes, until the chicken is tender and cooked through with no pink inside. Country chicken is firm, so give it longer if needed.",
+  "Add the ginger garlic paste and fry for 1 minute. Add the country chicken, turmeric and salt and fry for 8 minutes, until browned.",
+  "Add the tomatoes, red chilli powder and coriander powder and cook for 5 minutes. Add the rest of the water, cover and simmer on low heat for 50 to 60 minutes, until the country chicken is tender and cooked through with no pink inside. A broiler bird needs only 20 to 25 minutes.",
   "Stir in the coconut paste and tamarind liquid and simmer for 6 to 8 minutes, until the gravy is thick and tangy.",
   "Stir in the garam masala, taste for salt and sourness and serve hot.",
 ]
@@ -779,7 +779,7 @@ cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
 also_known_as = ["prawn iguru"]
-pairs_with = ["01a18b54-81bc-7a52-880f-c3f97db20b9e", "01a15175-3c12-7238-998a-d2b358a0c24e"]  # Pappu (Andhra Dal), Curd Rice
+pairs_with = ["01a18b54-81bc-7a52-880f-c3f97db20b9e", "01a15175-3c12-7238-998a-d2b358a0c24e"]  # Palakura Pappu (Andhra Spinach Dal), Curd Rice
 ingredients = [
   { id = "prawns", amount = 500, unit = "g" },
   { id = "onion", amount = 2, unit = "medium" },
@@ -814,7 +814,7 @@ cuisine = "south-indian"
 courses = ["mains"]
 moods = ["tangy", "spicy"]
 also_known_as = ["andhra fish curry"]
-pairs_with = ["01a18b54-81bc-7a52-880f-c3f97db20b9e", "01a15175-3c12-7238-998a-d2b358a0c24e"]  # Pappu (Andhra Dal), Curd Rice
+pairs_with = ["01a18b54-81bc-7a52-880f-c3f97db20b9e", "01a15175-3c12-7238-998a-d2b358a0c24e"]  # Palakura Pappu (Andhra Spinach Dal), Curd Rice
 ingredients = [
   { id = "rohu", amount = 600, unit = "g" },
   { id = "onion", amount = 2, unit = "medium" },
@@ -855,7 +855,7 @@ cuisine = "south-indian"
 courses = ["mains", "snacks-starters"]
 moods = ["spicy", "crispy"]
 also_known_as = ["andhra chicken fry"]
-pairs_with = ["01a188ea-3c9a-72ea-8684-721851036d44", "01a18b54-81bc-7a52-880f-c3f97db20b9e"]  # Rasam, Pappu (Andhra Dal)
+pairs_with = ["01a188ea-3c9a-72ea-8684-721851036d44", "01a18b54-81bc-7a52-880f-c3f97db20b9e"]  # Rasam, Palakura Pappu (Andhra Spinach Dal)
 ingredients = [
   { id = "chicken", amount = 750, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -967,7 +967,7 @@ moods = ["spicy", "crispy"]
 ingredients = [
   { id = "rice", amount = 1.5, unit = "cup" },
   { id = "urad-dal", amount = 0.5, unit = "cup" },
-  { id = "chana-dal", amount = 2, unit = "tbsp" },
+  { id = "chana-dal", amount = 4, unit = "tbsp" },
   { id = "fenugreek-seeds", amount = 0.5, unit = "tsp" },
   { id = "flattened-rice", amount = 0.25, unit = "cup" },
   { id = "potato", amount = 4, unit = "medium" },
@@ -985,11 +985,11 @@ ingredients = [
   { id = "water", amount = 2, unit = "cup" },
 ]
 steps = [
-  "Rinse the rice, urad dal, chana dal and fenugreek seeds in several changes of water and soak them in plenty of water for 5 hours. Rinse and soak the flattened rice for the last 15 minutes.",
+  "Rinse the rice, urad dal, half the chana dal and the fenugreek seeds in several changes of water and soak them in plenty of water for 5 hours. Rinse and soak the flattened rice for the last 15 minutes.",
   "Grind everything with as much of the water as needed to a smooth, thick batter. Stir in salt and leave in a warm place overnight, until risen and bubbly.",
   "Boil the potatoes in their skins for 15 to 20 minutes, until tender. Peel and crumble them. Thinly slice the onions and slit the green chillies.",
   "Heat the oil in a pan over medium heat. Fry the mustard seeds until they pop, then the curry leaves, green chillies and onions for 5 minutes, until soft. Add the turmeric, potatoes, salt and a splash of the water and mix well.",
-  "Soak the dried red chillies in a little hot water for 10 minutes, drain and grind with the garlic, shallots and salt to a thick red paste.",
+  "Dry-roast the rest of the chana dal and the dried red chillies in a pan over medium-low heat for 3 to 4 minutes, until the dal is golden. Cool, then grind with the garlic, shallots, salt and a splash of the water to a thick, spreadable red paste.",
   "Heat a griddle over medium-high heat. Pour a ladle of batter in the middle and spread it in circles into a thin round about 22 cm across. Drizzle ghee round the edge.",
   "When the underside is golden, after 2 to 3 minutes, spread a thin layer of the red paste over and put a spoonful of potato filling in the middle.",
   "Fold the dosa over and serve hot with chutney. Repeat with the rest of the batter.",
