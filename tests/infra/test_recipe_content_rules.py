@@ -246,12 +246,13 @@ def test_a_pan_of_fat_is_only_there_to_fry_in(
 # Whole words only: "chilli", "curry leaves" and "dry roast" are cooking, not
 # waiting, so a prefix match would skip real cooking time.
 WAITS = re.compile(
-    r"\b(?:soak(?:s|ed|ing)?|marinat(?:e|es|ed|ing)|rest(?:s|ed|ing)?"
+    r"\b(?:soak(?:s|ed|ing)?|marinat(?:e|es|ed|ing)|rest(?!\s+of\b)(?:s|ed|ing)?"
     r"|chill(?:s|ed|ing)?|ferment(?:s|ed|ing)?|refrigerat(?:e|ed|ing)|fridge"
     r"|freez(?:e|es|ing)|frozen|cool(?:s|ed|ing)?|set(?:s|ting)?|stand(?:s|ing)?"
     r"|overnight|prove(?:s|d)?|proving|proof(?:s|ed|ing)?|rise(?:s|n)?|rising"
     r"|double(?:s|d)?|steep(?:s|ed|ing)?|infuse(?:s|d)?|infusing|cure(?:s|d)?|curing"
-    r"|leave|let|sun[- ]dry|(?:to|dry) (?:dry|out|completely|in the sun))\b",
+    r"|leave|let (?:it |them )?(?:rest|stand|cool|sit|set)|sun[- ]dry"
+    r"|to dry|dry (?:out|completely|in the sun))\b",
     re.IGNORECASE,
 )
 # A step can cook and then wait ("Bake 25 minutes, then let stand 10"): each
@@ -348,6 +349,9 @@ def test_every_strong_ingredient_is_in_the_catalog(
         (("Add the green chillies and fry for 2 minutes.",), 2),
         (("Add the curry leaves and saute for 1 minute.",), 1),
         (("Dry roast the spices for 3 minutes.",), 3),
+        # "The rest of" is what is left over, not a wait.
+        (("Heat the rest of the oil and fry for 2 minutes.",), 2),
+        (("Let it sit for 10 minutes.",), 0),
         # A wait in one clause leaves the cooking in the others.
         (("Bake for 25 minutes, then let stand 10 minutes.",), 25),
         (("Spread on a cloth to dry completely for about 3 hours.",), 0),
