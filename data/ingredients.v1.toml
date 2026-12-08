@@ -1147,6 +1147,14 @@ category = "meat-and-poultry"
 image = { version = "03af530e62e9", sizes = [400, 800], alt = "Chorizo" }
 
 [[ingredient]]
+id = "country-chicken"
+name = "Country chicken"
+class = "A"
+diet = "non_veg"
+category = "meat-and-poultry"
+search_terms = ["natu kodi", "naatu kozhi", "desi chicken", "free-range chicken"]
+
+[[ingredient]]
 id = "duck"
 name = "Duck"
 class = "A"
@@ -4976,6 +4984,14 @@ category = "spices-and-seasonings"
 search_terms = ["kola khar", "banana ash water", "khar water"]
 
 [[ingredient]]
+id = "kudampuli"
+name = "Kudampuli"
+class = "B"
+diet = "vegan"
+category = "spices-and-seasonings"
+search_terms = ["malabar tamarind", "kodampuli", "garcinia"]
+
+[[ingredient]]
 id = "lemon-pepper"
 name = "Lemon pepper"
 class = "B"
@@ -5241,6 +5257,15 @@ class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
 search_terms = ["sorghum leaves", "waakye leaves", "millet leaves"]
+
+[[ingredient]]
+id = "sri-lankan-roasted-curry-powder"
+name = "Sri Lankan roasted curry powder"
+class = "B"
+diet = "vegan"
+category = "spices-and-seasonings"
+search_terms = ["roasted curry powder", "sri lankan curry powder", "thuna paha"]
+allergens = ["mustard"]
 
 [[ingredient]]
 id = "star-anise"

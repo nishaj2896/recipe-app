@@ -1584,6 +1584,20 @@ sugar_g = 2.7
 iron_mg = 0.07
 
 [[nutrients]]
+id = "country-chicken"
+fdc_id = 172402  # Chicken, stewing, meat only, raw
+state = "raw"
+kcal = 148
+protein_g = 21.3
+carbs_g = 0
+fat_g = 6.3
+fibre_g = 0
+sugar_g = 0
+proxy = true  # no USDA record for Indian free-range (natu kodi) birds; the older, leaner stewing bird is closest
+edible = 0.75  # bone-in pieces, as for chicken
+iron_mg = 1.09
+
+[[nutrients]]
 id = "couscous"
 fdc_id = 169699  # Couscous, dry
 state = "dry"
