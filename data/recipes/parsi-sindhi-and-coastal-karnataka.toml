@@ -104,9 +104,9 @@ moods = ["fresh-herby", "savoury"]
 also_known_as = ["patra ni macchi"]
 pairs_with = ["01a15175-3c10-76ca-bf43-23fffb096acd", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Jeera Rice, Kachumber Salad
 ingredients = [
-  { id = "pomfret", amount = 2, unit = "medium" },
-  { id = "coconut", amount = 1, unit = "cup" },
-  { id = "coriander-leaves", amount = 1, unit = "cup" },
+  { id = "pomfret", amount = 4, unit = "medium" },
+  { id = "coconut", amount = 1.5, unit = "cup" },
+  { id = "coriander-leaves", amount = 1.5, unit = "cup" },
   { id = "mint", amount = 0.25, unit = "cup" },
   { id = "green-chillies", amount = 4, unit = "piece" },
   { id = "garlic", amount = 4, unit = "clove" },
@@ -399,7 +399,7 @@ steps = [
 id = "01a18bba-784e-7e6c-8228-61ed25d38540"
 name = "Kori Rotti"
 serves = 4
-prep_minutes = 20
+prep_minutes = 25
 cook_minutes = 45
 image = { version = "6202d30dcfd0", sizes = [400, 800], alt = "Kori rotti, chicken curry with crisp rice wafers and curry leaves" }
 cuisine = "south-indian"
@@ -411,6 +411,7 @@ ingredients = [
   { id = "chicken", amount = 750, unit = "g" },
   { id = "rice-wafers", amount = 12, unit = "piece" },
   { id = "coconut-milk", amount = 2, unit = "cup" },
+  { id = "coconut", amount = 0.5, unit = "cup" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "dried-red-chillies", amount = 8, unit = "piece" },
@@ -428,7 +429,7 @@ ingredients = [
 ]
 steps = [
   "Cut the chicken into pieces. Thinly slice the onions and chop the tomato.",
-  "Dry-roast the dried red chillies, coriander seeds, cumin seeds, black pepper and fenugreek seeds in a pan over low heat for 2 to 3 minutes, until fragrant. Grind them with the garlic, tamarind, turmeric and a little of the water to a smooth red paste.",
+  "Dry-roast the dried red chillies, coriander seeds, cumin seeds, black pepper and fenugreek seeds in a pan over low heat for 2 to 3 minutes, until fragrant. Add the coconut and roast for 4 to 5 minutes more, until lightly browned and toasty. Grind with the garlic, tamarind, turmeric and a little of the water to a smooth red paste.",
   "Heat the ghee in a heavy pan over medium heat. Fry the curry leaves for a few seconds, then the onions for 8 minutes, until golden.",
   "Add the masala paste and fry for 4 to 5 minutes, until the ghee separates. Add the tomato and cook for 3 minutes.",
   "Add the chicken and salt and fry for 5 minutes. Add the rest of the water, cover and simmer for 15 minutes, until the chicken is nearly cooked.",
@@ -488,7 +489,8 @@ also_known_as = ["kundapura chicken"]
 pairs_with = ["01a188e6-a84e-70a4-8c8d-c3da512978e1", "01a18b54-81cc-797d-9841-68d1b732760a"]  # Neer Dosa, Ghee Rice
 ingredients = [
   { id = "chicken", amount = 750, unit = "g" },
-  { id = "coconut-milk", amount = 1.5, unit = "cup" },
+  { id = "coconut", amount = 0.75, unit = "cup" },
+  { id = "coconut-milk", amount = 0.75, unit = "cup" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "dried-red-chillies", amount = 10, unit = "piece" },
   { id = "coriander-seeds", amount = 2, unit = "tbsp" },
@@ -502,14 +504,14 @@ ingredients = [
   { id = "curry-leaves", amount = 1, unit = "sprig" },
   { id = "ghee", amount = 3, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 1, unit = "cup" },
+  { id = "water", amount = 1.5, unit = "cup" },
 ]
 steps = [
   "Cut the chicken into pieces. Thinly slice the onions.",
   "Dry-roast the dried red chillies, coriander seeds, cumin seeds, black pepper, fenugreek seeds and fennel seeds in a pan over low heat for 2 to 3 minutes, until fragrant. Cool and grind to a fine powder with the turmeric. This is the Kundapur masala.",
-  "Grind the garlic and tamarind with a little of the water to a paste.",
+  "Grind the coconut, garlic and tamarind with a little of the water to a smooth paste.",
   "Heat the ghee in a heavy pan over medium heat. Fry the curry leaves for a few seconds, then the onions for 8 minutes, until golden brown.",
-  "Add the garlic paste and the Kundapur masala and fry for 2 minutes, adding a splash of the water if it catches.",
+  "Add the coconut paste and the Kundapur masala and fry for 3 to 4 minutes, adding a splash of the water if it catches, until it smells toasty and the ghee starts to separate.",
   "Add the chicken and salt and fry for 5 minutes. Add the rest of the water, cover and simmer for 15 minutes, until nearly cooked.",
   "Stir in the coconut milk and simmer gently for 6 to 8 minutes, until the chicken is tender and cooked through with no pink inside, and the gravy is red and glossy. Taste for salt and serve hot with neer dosa.",
 ]
