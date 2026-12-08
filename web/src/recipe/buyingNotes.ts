@@ -1,4 +1,4 @@
-import type { Allergen } from "../store/device";
+import type { Allergen, Diet } from "../store/device";
 import { HALAL_MEAT_IDS, RENNET_CHEESE_IDS } from "../rules/freeFrom";
 
 /** The plain oil ingredient: no single oil, so the cook picks one. */
@@ -29,19 +29,22 @@ export function halalBuying(
 }
 
 /**
- * Cheeses a Jain cook should check (recipe-app ADR-0012 rule 16, amended
- * 8 Dec 2026): Jain keeps cheese, but some is set with animal rennet. Empty
- * when Jain is off, or when Halal is on, since the Halal note already says it.
+ * Cheeses a vegetarian or Jain cook should check (recipe-app ADR-0012 rule
+ * 16, amended 8 Dec 2026): the catalog keeps these cheeses vegetarian and
+ * Jain, but some are set with animal rennet. Null for any diet or non-veg,
+ * when Halal is on (its note already says it), or with no such cheese.
  */
-export function jainRennetCheeses(
+export function vegRennetNote(
   ingredients: readonly Named[],
+  diet: Diet | null,
   jain: boolean,
   halal: boolean,
-): string[] {
-  if (!jain || halal) return [];
-  return ingredients
+): { label: "Jain" | "Vegetarian"; cheeses: string[] } | null {
+  if (diet === null || diet === "non_veg" || halal) return null;
+  const cheeses = ingredients
     .filter((item) => RENNET_CHEESE_IDS.has(item.id))
     .map((item) => item.name);
+  return cheeses.length > 0 ? { label: jain ? "Jain" : "Vegetarian", cheeses } : null;
 }
 
 /**
