@@ -86,7 +86,8 @@ steps = [
   "Pressure-cook the toor dal with the spinach, amaranth leaves, tomato, turmeric and most of the water for 3 whistles, about 12 minutes, until the dal is soft.",
   "Dry-roast the coriander seeds, cumin seeds, black pepper and dried red chillies in a pan over low heat for 2 minutes, until fragrant.",
   "Grind the roasted spices with the coconut, onion, garlic, tamarind and a splash of the rest of the water to a smooth paste.",
-  "Mash the dal and greens lightly, stir in the paste, the rest of the water and the salt, and simmer for 8 to 10 minutes, until the raw smell is gone and it thickens slightly.",
+  "Pour the cooked dal and greens into a colander set over a pan and let the thin stock drain through. Keep the dal and greens aside for palya.",
+  "Stir the paste, the rest of the water and the salt into the stock and simmer over medium heat for 8 to 10 minutes, until the raw smell is gone.",
   "Heat the oil in a small pan over medium heat, add the mustard seeds and curry leaves and fry for 30 seconds, until the seeds pop.",
   "Pour the tempering over the bassaru and stir it in.",
   "Taste and add more salt if needed. Serve hot.",
@@ -790,9 +791,9 @@ moods = ["savoury", "sweet-sour", "light"]
 also_known_as = ["roman spinach with raisins and pine nuts", "spinach roman style"]
 pairs_with = ["01a18c1a-e288-768d-bc77-b7c37f3da4d9", "01a15175-3c20-7774-8764-e8cf6dcf654a", "01a18bbd-3d08-74ec-bacd-7d6722e788df"]  # Saltimbocca, Pasta Aglio e Olio, Focaccia
 ingredients = [
-  { id = "raisins", amount = 2, unit = "tbsp" },
+  { id = "raisins", amount = 3, unit = "tbsp" },
   { id = "spinach", amount = 1.5, unit = "bunch" },
-  { id = "pine-nuts", amount = 1, unit = "tbsp" },
+  { id = "pine-nuts", amount = 3, unit = "tbsp" },
   { id = "olive-oil", amount = 1, unit = "tbsp" },
   { id = "garlic", amount = 1, unit = "clove" },
   { id = "salt", to_taste = true },
@@ -873,47 +874,6 @@ steps = [
   "Toss the green lentils with the onion, green chillies, tomato and dressing.",
   "Leave for 15 minutes so the green lentils take up the dressing.",
   "Taste and add more salt or lemon juice if needed. Serve at room temperature.",
-]
-
-[[recipe]]
-id = "01a2413c-ebb6-78bd-b237-bb7a373777bf"
-name = "Sambal Goreng Tempeh"
-serves = 3
-prep_minutes = 25
-cook_minutes = 25
-cuisine = "southeast-asian"
-courses = ["mains"]
-moods = ["spicy", "sweet-sour", "crispy"]
-also_known_as = ["tempeh in sambal", "indonesian sambal tempeh"]
-pairs_with = ["01a2413c-ebb1-7b57-8798-d4ca756f81c9", "01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a18c12-05cc-7f07-8dd1-2c174ad6bd82"]  # Sayur Bayam, Coconut Rice, Gado-Gado
-ingredients = [
-  { id = "tempeh", amount = 500, unit = "g" },
-  { id = "dried-red-chillies", amount = 6, unit = "piece" },
-  { id = "water", amount = 150, unit = "ml" },
-  { id = "shallot", amount = 6, unit = "piece" },
-  { id = "garlic", amount = 4, unit = "clove" },
-  { id = "birds-eye-chillies", amount = 3, unit = "piece" },
-  { id = "galangal", amount = 1, unit = "piece" },
-  { id = "french-beans", amount = 150, unit = "g" },
-  { id = "tomato", amount = 1, unit = "medium" },
-  { id = "lemongrass", amount = 1, unit = "piece" },
-  { id = "oil", amount = 1.5, unit = "tbsp" },
-  { id = "makrut-lime-leaves", amount = 3, unit = "piece" },
-  { id = "kecap-manis", amount = 2, unit = "tbsp" },
-  { id = "tamarind", amount = 1, unit = "tsp" },
-  { id = "palm-sugar", amount = 1, unit = "tsp" },
-  { id = "salt", to_taste = true },
-]
-steps = [
-  "Cut the tempeh into batons about 1 cm thick and 4 cm long.",
-  "Soak the dried red chillies in the hot water for 15 minutes, until soft. Keep the water.",
-  "Blend the shallots, garlic, soaked chillies, thai chillies and galangal to a coarse paste with half the soaking water.",
-  "Cut the french beans into 3 cm lengths, slice the tomato and bruise the lemongrass.",
-  "Heat half the oil in a wok over medium-high heat and fry the tempeh for 6 to 8 minutes, turning, until golden and crisp. Lift it out.",
-  "Add the rest of the oil, the spice paste, lemongrass and makrut lime leaves and cook for 5 minutes, stirring, until the paste darkens and smells sweet.",
-  "Add the french beans and the rest of the soaking water and cook for 3 minutes, until bright green.",
-  "Add the tempeh, tomato, kecap manis, tamarind, palm sugar and salt and toss for 3 minutes, until the sauce turns sticky and coats everything.",
-  "Taste and add more salt or kecap manis if needed. Serve hot.",
 ]
 
 [[recipe]]
@@ -1157,7 +1117,7 @@ id = "01a2413c-ebbd-7b29-bf66-8f27257f51ba"
 name = "Boti Kebab"
 serves = 4
 prep_minutes = 30
-cook_minutes = 20
+cook_minutes = 40
 plan_ahead = { wait_minutes = 240, note = "marinate for 4 hours" }
 cuisine = "north-indian"
 courses = ["snacks-starters"]
@@ -1183,8 +1143,9 @@ steps = [
   "Cut the boneless mutton into 3 cm cubes and finely grate the raw papaya.",
   "Mix the curd with the raw papaya, ginger garlic paste, kashmiri chilli powder, ground cumin, garam masala, the juice of the lemon, the salt and half the mustard oil.",
   "Coat the mutton in the marinade, cover and chill for 4 hours.",
+  "Put the mutton and its marinade in a heavy pan, cover and cook over low heat for 25 to 30 minutes, stirring now and then, until almost tender and the liquid has dried.",
   "Thread the mutton onto skewers, leaving small gaps between the cubes.",
-  "Heat a griddle pan over medium-high heat and cook the skewers for 12 to 15 minutes, turning and brushing with the rest of the mustard oil, until charred at the edges and cooked through.",
+  "Heat a griddle pan over medium-high heat and cook the skewers for 6 to 8 minutes, turning and brushing with the rest of the mustard oil, until charred at the edges.",
   "Slice the onion into thin rings.",
   "Taste one cube and sprinkle over a little more salt if needed. Serve hot with the onion rings and green chutney.",
 ]
@@ -1232,7 +1193,7 @@ id = "01a2413c-ebbf-72e7-a8ba-205fbbe9bf9b"
 name = "Jungli Maas"
 serves = 4
 prep_minutes = 15
-cook_minutes = 75
+cook_minutes = 115
 cuisine = "west-indian"
 courses = ["mains"]
 moods = ["spicy", "smoky", "hearty"]
@@ -1252,8 +1213,8 @@ steps = [
   "Break the dried red chillies in half and shake out some of the seeds if you want it milder.",
   "Heat the ghee in a heavy pot over medium heat, add the dried red chillies and garlic and fry for 1 minute, until the chillies darken a shade. Don't let them burn.",
   "Add the mutton and salt and cook for 10 minutes, stirring, until the meat is browned and its juices have dried.",
-  "Add half the water, cover and cook over low heat for 25 minutes, until it has almost dried up.",
-  "Add the rest of the water, cover and cook for 25 to 30 minutes more, until the mutton is tender and the ghee floats clear.",
+  "Add half the water, cover and cook over low heat for 45 minutes, stirring now and then, until it has almost dried up.",
+  "Pour in the other half of the water, cover and cook for 45 to 60 minutes more, until the mutton is tender and the ghee floats clear.",
   "Uncover and cook for 3 to 4 minutes, stirring, until the ghee coats the meat.",
   "Taste and add more salt if needed. Serve hot.",
 ]
@@ -1506,7 +1467,7 @@ weather = ["sticky-sluggish", "just-pleasant"]
 also_known_as = ["choros a la chalaca", "peruvian mussels chalaca style", "choritos a la chalaca"]
 pairs_with = ["01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1e9-7a48-ba14-1a3179ba3f75"]  # Guacamole, Black Beans and Rice
 ingredients = [
-  { id = "mussels", amount = 1.6, unit = "kg" },
+  { id = "mussels", amount = 600, unit = "g" },
   { id = "water", amount = 250, unit = "ml" },
   { id = "sweetcorn", amount = 0.5, unit = "cup" },
   { id = "onion", amount = 1, unit = "medium" },

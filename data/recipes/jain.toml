@@ -18,7 +18,7 @@ moods = ["tangy", "spicy", "comforting"]
 also_known_as = ["jain sev tamatar", "jain sev tameta"]
 pairs_with = ["01a18b5a-d32d-7abf-acf8-0c6a378df2fa", "01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Bajra Rotla, Phulka, Cucumber Raita
 ingredients = [
-  { id = "tomato", amount = 5, unit = "medium" },
+  { id = "tomato", amount = 3, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "oil", amount = 2, unit = "tbsp" },
   { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
@@ -29,7 +29,7 @@ ingredients = [
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
   { id = "coriander-powder", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "jaggery", amount = 1, unit = "tbsp" },
+  { id = "jaggery", amount = 1, unit = "tsp" },
   { id = "water", amount = 120, unit = "ml" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "sev", amount = 1, unit = "cup" },
@@ -953,9 +953,9 @@ moods = ["savoury", "light", "tangy"]
 also_known_as = ["sweetcorn dhokla", "corn dhokla"]
 pairs_with = ["01a188e4-2cd7-70b5-a340-42122d9c8976", "01a18bae-8f44-7c2a-a430-1b91b02ba245"]  # Imli Chutney, Kokum Sharbat
 ingredients = [
-  { id = "sweetcorn", amount = 1.5, unit = "cup" },
+  { id = "sweetcorn", amount = 1, unit = "cup" },
   { id = "green-chillies", amount = 2, unit = "piece" },
-  { id = "semolina", amount = 0.5, unit = "cup" },
+  { id = "semolina", amount = 1, unit = "cup" },
   { id = "curd", amount = 0.5, unit = "cup" },
   { id = "sugar", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
@@ -1136,7 +1136,8 @@ id = "01a240e7-19fd-745d-aec1-86b60ebffbca"
 name = "Peanut Chaat"
 serves = 3
 prep_minutes = 15
-cook_minutes = 25
+cook_minutes = 40
+plan_ahead = { wait_minutes = 240, note = "soak the peanuts" }
 cuisine = "street-food"
 courses = ["snacks-starters"]
 moods = ["tangy", "spicy", "fresh-herby"]
@@ -1159,7 +1160,8 @@ ingredients = [
   { id = "sev", amount = 0.5, unit = "cup" },
 ]
 steps = [
-  "Rinse the peanuts and boil them in the water with a little of the salt for 20 to 25 minutes, until tender but still with a little bite.",
+  "Rinse the peanuts and soak them in plenty of water for 4 hours.",
+  "Drain the peanuts and boil them in the water with a little of the salt over medium heat for 35 to 40 minutes, until tender but still with a little bite.",
   "Drain the peanuts and leave them to cool for 10 minutes.",
   "Finely dice the tomato and cucumber, and finely chop the green chilli and coriander leaves.",
   "Toss the peanuts with the tomato, cucumber, green chilli, chaat masala, red chilli powder, cumin powder and the rest of the salt.",
@@ -1594,7 +1596,7 @@ also_known_as = ["churma laddu", "rajasthani churma ladoo"]
 ingredients = [
   { id = "whole-wheat-flour", amount = 2, unit = "cup" },
   { id = "semolina", amount = 2, unit = "tbsp" },
-  { id = "ghee", amount = 150, unit = "g" },
+  { id = "ghee", amount = 250, unit = "g" },
   { id = "water", amount = 120, unit = "ml" },
   { id = "almonds", amount = 20, unit = "g" },
   { id = "green-cardamom", amount = 5, unit = "piece" },
@@ -1602,12 +1604,12 @@ ingredients = [
   { id = "poppy-seeds", amount = 1, unit = "tbsp" },
 ]
 steps = [
-  "Mix the whole wheat flour and semolina, rub in a little of the ghee and knead with the water to a stiff dough.",
+  "Mix the whole wheat flour and semolina, rub in a quarter of the ghee until the flour holds together when pressed in your fist, then knead with the water to a stiff dough.",
   "Shape the dough into logs about 8 cm long, squeezing each one in your fist.",
-  "Heat most of the rest of the ghee in a pan over low heat and fry the logs for 12 to 15 minutes, turning, until deep golden and cooked through.",
+  "Heat half the ghee in a pan over low heat and fry the logs in batches for 12 to 15 minutes, turning, until deep golden and cooked through.",
   "Let the logs cool for 10 minutes, then break them up and grind them to a coarse powder.",
   "Chop the almonds and crush the seeds from the cardamom pods.",
-  "Melt the jaggery with the last of the ghee over low heat for 2 minutes, until just liquid.",
+  "Melt the jaggery with the rest of the ghee over low heat for 2 minutes, until just liquid.",
   "Mix the melted jaggery into the powder with the cardamom and almonds.",
   "While still warm, press the mixture into balls about 4 cm across and roll them in the poppy seeds.",
 ]
@@ -2099,8 +2101,8 @@ moods = ["tangy", "hearty", "spicy"]
 also_known_as = ["rajasthani chakki ki sabzi", "gehun chakki sabzi"]
 pairs_with = ["01a18b5a-d343-7c1d-a464-f1e946eea2e3", "01a188ac-05a7-7dde-b069-03b15b2dd2b3"]  # Bajre ki Roti, Phulka
 ingredients = [
-  { id = "whole-wheat-flour", amount = 2, unit = "cup" },
-  { id = "water", amount = 240, unit = "ml" },
+  { id = "whole-wheat-flour", amount = 4, unit = "cup" },
+  { id = "water", amount = 360, unit = "ml" },
   { id = "salt", to_taste = true },
   { id = "ghee", amount = 3, unit = "tbsp" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
@@ -2116,7 +2118,7 @@ ingredients = [
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
 ]
 steps = [
-  "Knead the whole-wheat flour with half the water into a stiff dough, cover it with plenty of water and leave for 1 hour.",
+  "Knead the whole-wheat flour with two-thirds of the water into a stiff dough, cover it with plenty of water and leave for 1 hour.",
   "Knead and squeeze the dough under the water in the bowl, changing the water often, for 10 to 15 minutes, until it runs almost clear and a rubbery ball is left.",
   "Shape the ball into a thick log and simmer it in plenty of water with a little of the salt for 20 to 25 minutes, until firm and spongy.",
   "Cool the log, then cut it into 2 cm pieces.",
@@ -2506,11 +2508,11 @@ ingredients = [
 ]
 steps = [
   "Cut the paneer into 2.5 cm cubes and the bell pepper into 2.5 cm squares, slit the green chillies and finely chop the celery.",
-  "Whisk half the cornflour with the all-purpose flour, a little of the salt, the black pepper and half the water for a thick batter.",
+  "Whisk three-quarters of the cornflour with the all-purpose flour, a little of the salt, the black pepper and a third of the water for a thick, coating batter.",
   "Heat the oil in a deep pan to 180°C, dip the paneer in the batter and fry it in batches for 2 to 3 minutes, until crisp and golden. Drain on paper.",
   "Heat a little of the oil in a wok over high heat, add the asafoetida, green chillies and celery and stir-fry for 30 seconds, until fragrant.",
   "Add the bell pepper and stir-fry for 1 to 2 minutes, until the edges char but it is still crunchy.",
-  "Add the soy sauce, white vinegar, sugar and chilli flakes, stir in the rest of the cornflour mixed with the rest of the water and simmer for 1 minute, until glossy.",
+  "Add the soy sauce, white vinegar, sugar and chilli flakes, stir in the rest of the cornflour mixed with the rest of the water and simmer for 1 minute, until glossy and lightly thickened.",
   "Toss in the paneer for 30 seconds, until coated.",
   "Taste and add more soy sauce, salt or white vinegar if needed, and serve hot.",
 ]
@@ -2904,7 +2906,7 @@ moods = ["crispy", "savoury"]
 also_known_as = ["spinach puri", "palak poori"]
 pairs_with = ["01a24108-f30c-767b-8480-2bc61a973c2f", "01a18b5a-d338-7787-a9b6-5894c2da6db3", "01a15175-3c26-7418-8595-c4174264ab0c"]  # Jain Chana Masala, Aamras, Cucumber Raita
 ingredients = [
-  { id = "spinach", amount = 1, unit = "bunch" },
+  { id = "spinach", amount = 150, unit = "g" },
   { id = "water", amount = 30, unit = "ml" },
   { id = "green-chillies", amount = 1, unit = "piece" },
   { id = "whole-wheat-flour", amount = 2, unit = "cup" },
@@ -3014,7 +3016,7 @@ ingredients = [
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "water", amount = 240, unit = "ml" },
-  { id = "jaggery", amount = 0.5, unit = "cup" },
+  { id = "jaggery", amount = 1, unit = "cup" },
 ]
 steps = [
   "Peel the raw mangoes, cut the flesh into 2 cm pieces and discard the stones.",
@@ -3477,7 +3479,7 @@ id = "01a24127-c9b2-78ad-ae1b-7e3811d3b4a0"
 name = "Khatkhate"
 serves = 6
 prep_minutes = 30
-cook_minutes = 40
+cook_minutes = 60
 cuisine = "west-indian"
 courses = ["mains"]
 moods = ["spicy", "tangy", "hearty"]
@@ -3485,8 +3487,9 @@ weather = ["rainy-day-cosy"]
 also_known_as = ["khatkhatem", "goan khatkhate"]
 pairs_with = ["01a15175-3c10-76ca-bf43-23fffb096acd", "01a24127-c9cc-7cb1-b42c-48932906d18d"]  # Jeera Rice, Tandalachi Bhakri
 ingredients = [
+  { id = "toor-dal", amount = 0.25, unit = "cup" },
   { id = "tamarind", amount = 1, unit = "tbsp" },
-  { id = "water", amount = 700, unit = "ml" },
+  { id = "water", amount = 900, unit = "ml" },
   { id = "corn-on-the-cob", amount = 1, unit = "piece" },
   { id = "drumsticks", amount = 2, unit = "piece" },
   { id = "pumpkin", amount = 200, unit = "g" },
@@ -3506,7 +3509,8 @@ steps = [
   "Cut the corn on the cob into 4 cm rounds, the drumsticks into 6 cm lengths and the pumpkin and peeled raw banana into 3 cm chunks, and halve the flat beans.",
   "Dry-roast the coriander seeds, dried red chillies and black pepper for 2 minutes, until fragrant.",
   "Grind the coconut with the roasted spices, the turmeric and a splash of the water to a fine paste.",
-  "Simmer the corn, drumsticks and flat beans in most of the water with the salt for 10 minutes, until half tender.",
+  "Rinse the toor dal and simmer it in some of the water over medium heat for 20 to 25 minutes, until soft, then whisk it smooth.",
+  "Add the corn, drumsticks and flat beans with most of the rest of the water and the salt to the dal and simmer for 10 minutes, until half tender.",
   "Add the raw banana and pumpkin and simmer for 8 minutes, until everything is tender.",
   "Add the coconut paste, tamarind pulp, jaggery and the rest of the water and simmer for 5 minutes, until thick enough to coat the vegetables.",
   "Drizzle the coconut oil over the top.",
@@ -3526,11 +3530,11 @@ moods = ["spicy", "hearty", "comforting"]
 also_known_as = ["kaju tonak", "goan cashew tondak", "alsande tonak"]
 pairs_with = ["01a188ac-05b3-7852-994e-2b3ec2b5edf4", "01a15175-3c10-76ca-bf43-23fffb096acd"]  # Puri, Jeera Rice
 ingredients = [
-  { id = "black-eyed-peas", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 600, unit = "ml" },
+  { id = "black-eyed-peas", amount = 1, unit = "cup" },
+  { id = "water", amount = 800, unit = "ml" },
   { id = "cashews", amount = 60, unit = "g" },
   { id = "salt", to_taste = true },
-  { id = "coconut", amount = 0.75, unit = "cup" },
+  { id = "coconut", amount = 0.5, unit = "cup" },
   { id = "dried-red-chillies", amount = 6, unit = "piece" },
   { id = "coriander-seeds", amount = 1, unit = "tbsp" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
@@ -3640,9 +3644,9 @@ weather = ["under-the-weather"]
 also_known_as = ["sindhi tidali dal", "sindhi three dal"]
 pairs_with = ["01a15175-3c10-76ca-bf43-23fffb096acd", "01a188ac-05a7-7dde-b069-03b15b2dd2b3"]  # Jeera Rice, Phulka
 ingredients = [
-  { id = "chana-dal", amount = 0.25, unit = "cup" },
+  { id = "chana-dal", amount = 0.5, unit = "cup" },
   { id = "moong-dal", amount = 0.25, unit = "cup" },
-  { id = "masoor-dal", amount = 0.25, unit = "cup" },
+  { id = "urad-dal", amount = 0.25, unit = "cup" },
   { id = "water", amount = 1, unit = "l" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
@@ -3658,7 +3662,7 @@ ingredients = [
   { id = "coriander-leaves", amount = 3, unit = "tbsp" },
 ]
 steps = [
-  "Rinse the chana dal, moong dal and masoor dal, and soak the chana dal in plenty of water for 30 minutes.",
+  "Rinse the chana dal, moong dal and urad dal and soak them together in plenty of water for 30 minutes, then drain.",
   "Simmer all three dals in the water with the turmeric, salt, the tomatoes, chopped, and slit green chillies for 30 to 35 minutes, until soft.",
   "Whisk the dal until semi-smooth, leaving some texture.",
   "Heat the ghee in a small pan, add the cumin seeds and let them sizzle for 20 seconds, then add the dried red chillies and asafoetida. Take it off the heat and stir in the red chilli powder.",
@@ -3873,7 +3877,7 @@ ingredients = [
   { id = "rice-flour", amount = 1, unit = "cup" },
   { id = "salt", to_taste = true },
   { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
-  { id = "water", amount = 300, unit = "ml" },
+  { id = "water", amount = 500, unit = "ml" },
   { id = "coconut-oil", amount = 2, unit = "tbsp" },
   { id = "ghee", amount = 2, unit = "tbsp" },
 ]
@@ -3900,17 +3904,17 @@ weather = ["sticky-sluggish"]
 also_known_as = ["dadpe poha", "dadape pohe"]
 pairs_with = ["01a18b54-81fb-7b02-a01b-8336a10cf2c5", "01a15175-3c2a-7329-8454-367648dbe421"]  # Filter Coffee, Nimbu Pani
 ingredients = [
-  { id = "tomato", amount = 1, unit = "medium" },
-  { id = "cucumber", amount = 1, unit = "small" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "cucumber", amount = 1, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "coriander-leaves", amount = 3, unit = "tbsp" },
-  { id = "flattened-rice", amount = 2, unit = "cup" },
-  { id = "coconut", amount = 0.5, unit = "cup" },
+  { id = "flattened-rice", amount = 4, unit = "cup" },
+  { id = "coconut", amount = 1, unit = "cup" },
   { id = "lemon", amount = 1, unit = "medium" },
-  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "sugar", amount = 2, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "oil", amount = 2, unit = "tbsp" },
-  { id = "peanuts", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 3, unit = "tbsp" },
+  { id = "peanuts", amount = 0.25, unit = "cup" },
   { id = "mustard-seeds", amount = 1, unit = "tsp" },
   { id = "asafoetida", amount = 1, unit = "pinch" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
@@ -3945,7 +3949,7 @@ ingredients = [
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "curry-leaves", amount = 10, unit = "leaf" },
   { id = "asafoetida", amount = 1, unit = "pinch" },
-  { id = "water", amount = 300, unit = "ml" },
+  { id = "water", amount = 500, unit = "ml" },
   { id = "salt", to_taste = true },
   { id = "rice-flour", amount = 1, unit = "cup" },
   { id = "coconut", amount = 0.25, unit = "cup" },

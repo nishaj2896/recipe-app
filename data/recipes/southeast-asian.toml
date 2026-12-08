@@ -784,3 +784,81 @@ steps = [
   "Add the noodles, soy sauce and sugar and toss for 2 minutes, until evenly yellow and hot. Toss in the bean sprouts, spring onions, eggs and toasted sesame oil.",
   "Taste and add a splash more soy sauce if needed. Serve hot.",
 ]
+
+[[recipe]]
+id = "01a2413c-ebb6-78bd-b237-bb7a373777bf"
+name = "Sambal Goreng Tempeh"
+serves = 3
+prep_minutes = 25
+cook_minutes = 25
+cuisine = "southeast-asian"
+courses = ["mains"]
+moods = ["spicy", "sweet-sour", "crispy"]
+also_known_as = ["tempeh in sambal", "indonesian sambal tempeh"]
+pairs_with = ["01a2413c-ebb1-7b57-8798-d4ca756f81c9", "01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a18c12-05cc-7f07-8dd1-2c174ad6bd82"]  # Sayur Bayam, Coconut Rice, Gado-Gado
+ingredients = [
+  { id = "tempeh", amount = 250, unit = "g" },
+  { id = "dried-red-chillies", amount = 6, unit = "piece" },
+  { id = "water", amount = 150, unit = "ml" },
+  { id = "shallot", amount = 6, unit = "piece" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "birds-eye-chillies", amount = 3, unit = "piece" },
+  { id = "galangal", amount = 1, unit = "piece" },
+  { id = "french-beans", amount = 150, unit = "g" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "lemongrass", amount = 1, unit = "piece" },
+  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "makrut-lime-leaves", amount = 3, unit = "piece" },
+  { id = "kecap-manis", amount = 2, unit = "tbsp" },
+  { id = "tamarind", amount = 1, unit = "tsp" },
+  { id = "palm-sugar", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+]
+steps = [
+  "Cut the tempeh into batons about 1 cm thick and 4 cm long.",
+  "Soak the dried red chillies in the hot water for 15 minutes, until soft. Keep the water.",
+  "Blend the shallots, garlic, soaked chillies, thai chillies and galangal to a coarse paste with half the soaking water.",
+  "Cut the french beans into 3 cm lengths, slice the tomato and bruise the lemongrass.",
+  "Heat half the oil in a wok over medium-high heat and fry the tempeh for 6 to 8 minutes, turning, until golden and crisp. Lift it out.",
+  "Add the rest of the oil, the spice paste, lemongrass and makrut lime leaves and cook for 5 minutes, stirring, until the paste darkens and smells sweet.",
+  "Add the french beans and the rest of the soaking water and cook for 3 minutes, until bright green.",
+  "Add the tempeh, tomato, kecap manis, tamarind, palm sugar and salt and toss for 3 minutes, until the sauce turns sticky and coats everything.",
+  "Taste and add more salt or kecap manis if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a240b6-7811-7012-a9c3-f5ce8098168e"
+name = "Tempeh Orek"
+serves = 4
+prep_minutes = 15
+cook_minutes = 20
+cuisine = "southeast-asian"
+courses = ["sides"]
+moods = ["sweet", "spicy", "crispy"]
+also_known_as = ["orek tempe", "sweet soy tempeh"]
+pairs_with = ["01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a23c28-3e9c-7a90-ae15-f1d392ec132e", "01a18c12-05bc-7ee2-a97d-f619d0729c98"]  # Coconut Rice, Smashed Cucumber Salad, Nasi Goreng
+ingredients = [
+  { id = "tempeh", amount = 300, unit = "g" },
+  { id = "shallot", amount = 4, unit = "piece" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "galangal", amount = 1, unit = "piece" },
+  { id = "green-chillies", amount = 3, unit = "piece" },
+  { id = "tamarind", amount = 1, unit = "tsp" },
+  { id = "water", amount = 3, unit = "tbsp" },
+  { id = "kecap-manis", amount = 3, unit = "tbsp" },
+  { id = "palm-sugar", amount = 1, unit = "tsp" },
+  { id = "oil", amount = 150, unit = "ml" },
+  { id = "bay-leaves", amount = 2, unit = "piece" },
+  { id = "salt", amount = 0.25, unit = "tsp" },
+]
+steps = [
+  "Cut the tempeh into thin matchsticks, and thinly slice the shallots, garlic, galangal and green chillies.",
+  "Soak the tamarind in the water for 5 minutes, then squeeze it and strain the juice, discarding the pulp.",
+  "Mix the tamarind juice with the kecap manis and palm sugar.",
+  "Heat the oil in a wok over medium-high heat until a tempeh stick sizzles at once. Fry the tempeh in two batches for 4 to 5 minutes each, stirring, until crisp and golden, then lift out with a slotted spoon.",
+  "Pour off all but a thin film of the oil.",
+  "Fry the shallots, garlic, galangal, green chillies and bay leaves in the oil left in the wok for 3 minutes, until golden and fragrant.",
+  "Pour in the sweet soy mixture and bubble for 1 minute, until syrupy.",
+  "Return the tempeh and toss for 2 minutes, until glossy and the sauce clings and dries.",
+  "Taste and add the salt if needed. Serve warm or at room temperature.",
+]
