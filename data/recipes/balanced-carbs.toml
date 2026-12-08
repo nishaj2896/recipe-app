@@ -292,24 +292,26 @@ ingredients = [
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
-  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "mustard-oil", amount = 1.5, unit = "tbsp" },
   { id = "mustard-seeds", amount = 1, unit = "tsp" },
   { id = "fennel-seeds", amount = 1, unit = "tsp" },
+  { id = "fenugreek-seeds", amount = 0.25, unit = "tsp" },
   { id = "nigella-seeds", amount = 0.5, unit = "tsp" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "dry-mango-powder", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Soak the soya chunks in plenty of hot water for 10 minutes.",
   "Squeeze the soya chunks dry and halve the larger ones.",
   "Finely chop the onion, tomato and coriander leaves.",
-  "Heat the oil in a pan over medium heat, add the mustard seeds, fennel seeds and nigella seeds and let them crackle for 30 seconds.",
+  "Heat the mustard oil in a pan over medium heat until it just smokes, then lower the heat and add the mustard seeds, fennel seeds, fenugreek seeds and nigella seeds and let them crackle for 30 seconds.",
   "Add the onion and cook for 4 minutes, until soft.",
   "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
   "Add the tomato, turmeric, red chilli powder and a little of the salt and cook for 4 minutes, until pulpy.",
-  "Fold in the soya chunks and a splash of water and simmer for 5 minutes, until the chunks soak up the masala.",
+  "Fold in the soya chunks, the dry mango powder and a splash of water and simmer for 5 minutes, until the chunks soak up the tangy masala.",
   "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
 ]
 
@@ -509,8 +511,8 @@ id = "01a245af-e37e-7ff4-9b49-fd9f1538fbca"
 name = "Dahi Baingan Masala"
 serves = 2
 prep_minutes = 15
-cook_minutes = 15
-cuisine = "south-indian"
+cook_minutes = 18
+cuisine = "east-indian"
 courses = ["sides"]
 moods = ["tangy", "savoury"]
 also_known_as = ["dahi baingan sabzi"]
@@ -518,11 +520,10 @@ pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c
 ingredients = [
   { id = "brinjal", amount = 250, unit = "g" },
   { id = "water", to_taste = true },
-  { id = "curd", amount = 100, unit = "g" },
+  { id = "curd", amount = 200, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
-  { id = "peanuts", amount = 2, unit = "tbsp" },
-  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
   { id = "mustard-seeds", amount = 1, unit = "tsp" },
   { id = "curry-leaves", amount = 1, unit = "sprig" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
@@ -531,11 +532,12 @@ ingredients = [
 ]
 steps = [
   "Cut the brinjal into 2 cm cubes and soak them in plenty of salted water for 5 minutes, then drain.",
-  "Whisk the curd until smooth, and finely chop the onion and coriander leaves, and coarsely crush the peanuts.",
-  "Heat the oil in a pan over medium heat, add the mustard seeds and curry leaves and let them crackle for 30 seconds.",
+  "Whisk the curd until smooth, and finely chop the onion and coriander leaves.",
+  "Heat half the oil in a pan over medium heat and fry the brinjal for 6 minutes, turning, until browned on all sides and soft, then lift it out.",
+  "Heat the rest of the oil in the same pan over medium heat, add the mustard seeds and curry leaves and let them crackle for 30 seconds.",
   "Add the onion and cook for 3 minutes, until soft.",
-  "Add the brinjal, turmeric, red chilli powder and crushed peanuts and cook for 8 minutes, until the brinjal is soft.",
-  "Lower the heat, stir in the whisked curd and a little of the salt and warm through for 2 minutes without boiling.",
+  "Stir in the turmeric and red chilli powder and cook for 30 seconds, until fragrant.",
+  "Lower the heat, stir in the whisked curd with a splash of water and a little of the salt and warm for 2 minutes without boiling, then return the brinjal and simmer gently for 3 minutes, until the gravy is smooth and pourable.",
   "Taste and adjust the salt, scatter over the coriander leaves and serve warm.",
 ]
 
@@ -545,7 +547,7 @@ name = "Paneer Bharwa Tinda"
 serves = 2
 prep_minutes = 15
 cook_minutes = 20
-cuisine = "west-indian"
+cuisine = "north-indian"
 courses = ["sides"]
 moods = ["savoury", "spicy"]
 also_known_as = ["stuffed tinda masala"]
@@ -651,7 +653,7 @@ name = "Soya Sukka Masala"
 serves = 2
 prep_minutes = 15
 cook_minutes = 18
-cuisine = "west-indian"
+cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "smoky"]
 also_known_as = ["soya chunk sukka"]
@@ -730,28 +732,28 @@ moods = ["savoury", "spicy"]
 also_known_as = ["kaddu chana sabzi masala"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81e2-7b3b-9004-93f5c851d16f"]  # Kachumber Salad, Cucumber Raita, Coriander Chutney
 ingredients = [
-  { id = "chickpeas", amount = 30, unit = "g" },
+  { id = "chickpeas", amount = 45, unit = "g" },
   { id = "pumpkin", amount = 200, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
-  { id = "peanuts", amount = 2, unit = "tbsp" },
   { id = "oil", amount = 2, unit = "tsp" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
   { id = "water", to_taste = true },
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "dry-mango-powder", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Soak the chickpeas overnight in plenty of water.",
   "Drain the chickpeas, put them in a pressure cooker with plenty of water and cook for 5 to 6 whistles, until a chickpea mashes easily between your fingers.",
   "Let the pressure drop on its own, then drain the chickpeas.",
-  "Cut the pumpkin into 2 cm cubes, finely chop the onion and coriander leaves, and coarsely crush the peanuts.",
+  "Cut the pumpkin into 2 cm cubes and finely chop the onion and coriander leaves.",
   "Heat the oil in a pan over medium heat, add the onion and cook for 3 minutes, until soft.",
   "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
-  "Add the turmeric, red chilli powder, pumpkin and crushed peanuts with a splash of water, cover and cook for 8 minutes, until the pumpkin is tender.",
-  "Add the chickpeas, garam masala and a little of the salt and cook for 3 minutes, until dry.",
+  "Add the turmeric, red chilli powder and pumpkin with a splash of water, cover and cook for 8 minutes, until the pumpkin is tender.",
+  "Add the chickpeas, garam masala, dry mango powder and a little of the salt and cook for 3 minutes, until dry.",
   "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
 ]
 
@@ -869,7 +871,7 @@ id = "01a245af-e37e-7ed0-bbcd-a52c2cc77ffc"
 name = "Dahi Anda Masala"
 serves = 2
 prep_minutes = 12
-cook_minutes = 15
+cook_minutes = 25
 cuisine = "north-indian"
 courses = ["mains"]
 moods = ["tangy", "savoury"]
@@ -945,7 +947,7 @@ id = "01a245af-e37e-76bc-bad2-f0f20ff44b3d"
 name = "Keralan Egg Ularthu"
 serves = 2
 prep_minutes = 12
-cook_minutes = 15
+cook_minutes = 22
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "smoky"]
@@ -1017,7 +1019,7 @@ id = "01a245af-e37e-7708-8e4f-d351ac6672a3"
 name = "Egg Bharta Masala"
 serves = 2
 prep_minutes = 10
-cook_minutes = 15
+cook_minutes = 24
 cuisine = "east-indian"
 courses = ["mains"]
 moods = ["spicy", "smoky"]

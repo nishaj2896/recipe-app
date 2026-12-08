@@ -233,6 +233,7 @@ READY_MADE_WITHOUT_ALLIUMS: frozenset[str] = frozenset(
         "preserved-lemon",  # lemons cured in salt and their juice
         "sake",
         "shaoxing-wine",
+        "shrimp-paste",  # fermented shrimp and salt
         "truffle-oil",  # oil with truffle aroma or pieces: a fungus
         "vegetarian-oyster-sauce",  # mushroom extract, soy and sugar
         "wasabi",  # horseradish, mustard and wasabi root
@@ -320,6 +321,7 @@ HALAL_NON_VEG_KEPT: frozenset[str] = frozenset(
         "oyster-sauce",  # oysters
         "panang-curry-paste",  # shrimp paste
         "pesto",  # parmesan: cheese stays (rule 16)
+        "shrimp-paste",  # fermented shrimp
         "thai-curry-paste",  # shrimp paste
         "worcestershire-sauce",  # anchovies
     }
@@ -380,6 +382,7 @@ HALAL_READY_MADE: frozenset[str] = frozenset(
         "tamari",
         "ya-cai",
         # Plant, fish, egg or dairy, with no pork, gelatin or alcohol.
+        "aji-amarillo-paste",
         "barbecue-sauce",
         "beef-stock",  # the meat question, as for any meat
         "black-bean-sauce",
@@ -419,6 +422,7 @@ HALAL_READY_MADE: frozenset[str] = frozenset(
         "pizza-sauce",
         "salsa",
         "schezwan-sauce",
+        "shrimp-paste",
         "sriracha",
         "sweet-chilli-sauce",
         "tamarind-chutney",
