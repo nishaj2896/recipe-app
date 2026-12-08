@@ -24,7 +24,7 @@ ingredients = [
   { id = "parmesan", amount = 60, unit = "g" },
   { id = "parsley", amount = 2, unit = "tbsp" },
   { id = "garlic", amount = 4, unit = "clove" },
-  { id = "salt", amount = 1.5, unit = "tsp" },
+  { id = "salt", amount = 1.25, unit = "tbsp" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
   { id = "olive-oil", amount = 3, unit = "tbsp" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -36,12 +36,12 @@ ingredients = [
 steps = [
   "Soak the breadcrumbs in the milk for 5 minutes, until soft.",
   "Finely grate the parmesan, chop the parsley and crush the garlic. Finely chop the onion.",
-  "Mix the beef mince, soaked breadcrumbs, egg, half the parmesan, the parsley, half the garlic, half the salt and the black pepper with your hands until just combined.",
+  "Mix the beef mince, soaked breadcrumbs, egg, half the parmesan, the parsley, half the garlic, a little of the salt and the black pepper with your hands until just combined.",
   "Roll the mixture into balls about 4 cm wide.",
   "Heat the olive oil in a wide, deep pan over medium-high heat. Brown the meatballs in batches for 5 to 6 minutes, turning, until browned all over. Set aside on a plate.",
   "Lower the heat to medium, add the onion and cook for 5 minutes, until soft.",
   "Add the rest of the garlic and cook for 1 minute, until fragrant.",
-  "Add the canned tomatoes, crushing them by hand, and half the basil. Simmer for 5 minutes.",
+  "Add the canned tomatoes, crushing them by hand, half the basil and a little of the salt. Simmer for 5 minutes.",
   "Return the meatballs to the sauce, cover and simmer gently for 25 minutes, until the sauce has thickened and the meatballs are cooked through with no pink in the centre.",
   "Meanwhile, bring the water to the boil with the rest of the salt and cook the pasta until al dente, following the packet time. Keep back some of the cooking water, then drain.",
   "Toss the pasta with some of the sauce, loosening it with a splash of the cooking water. Taste the sauce for salt.",
@@ -93,7 +93,7 @@ id = "01a23c1e-3acd-77c9-9e0f-1b97449d3ca4"
 name = "Pasta All'Amatriciana"
 serves = 4
 prep_minutes = 10
-cook_minutes = 25
+cook_minutes = 30
 cuisine = "italian"
 courses = ["mains"]
 moods = ["savoury", "spicy"]
@@ -101,22 +101,22 @@ also_known_as = ["bucatini all'amatriciana"]
 pairs_with = ["01a18bbd-3d0b-7ac3-b229-7b08b4010644", "01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4"]  # Panzanella, Caprese Salad
 image = { version = "5532727294ec", sizes = [400, 800], alt = "Pasta all'Amatriciana with crisp bacon and pecorino" }
 ingredients = [
-  { id = "bacon", amount = 150, unit = "g" },
+  { id = "guanciale", amount = 150, unit = "g" },
   { id = "olive-oil", amount = 1, unit = "tbsp" },
   { id = "chilli-flakes", amount = 0.5, unit = "tsp" },
   { id = "white-wine", amount = 60, unit = "ml" },
-  { id = "canned-tomatoes", amount = 400, unit = "g" },
+  { id = "canned-tomatoes", amount = 800, unit = "g" },
   { id = "pasta", amount = 400, unit = "g" },
   { id = "pecorino", amount = 60, unit = "g" },
   { id = "salt", amount = 1, unit = "tbsp" },
   { id = "water", amount = 4, unit = "l" },
 ]
 steps = [
-  "Cut the bacon into strips about 1 cm wide. Finely grate the pecorino.",
-  "Cook the bacon with the olive oil in a large frying pan over medium-low heat for 8 to 10 minutes, until the fat has melted out and the edges are crisp.",
+  "Cut the guanciale into strips about 1 cm wide. Finely grate the pecorino.",
+  "Cook the guanciale with the olive oil in a large frying pan over medium-low heat for 8 to 10 minutes, until the fat has melted out and the edges are crisp.",
   "Add the chilli flakes and stir for 30 seconds.",
   "Pour in the white wine and let it bubble for 1 minute.",
-  "Add the canned tomatoes, crushing them with a spoon, and simmer for 12 to 15 minutes, until thick.",
+  "Add the canned tomatoes, crushing them with a spoon, and simmer over medium-low heat for 15 to 20 minutes, until thick and deep red.",
   "Meanwhile, bring the water to the boil with the salt and cook the pasta for 1 minute less than the packet time. Keep back some of the cooking water, then drain.",
   "Add the pasta to the sauce and toss over the heat for 1 minute, adding splashes of the cooking water until the sauce clings to each strand.",
   "Take off the heat and toss with most of the pecorino. Taste, and serve with the rest of the pecorino sprinkled over.",
@@ -131,7 +131,7 @@ cook_minutes = 12
 cuisine = "italian"
 courses = ["mains"]
 moods = ["crispy", "savoury"]
-also_known_as = ["cotoletta alla milanese"]
+also_known_as = ["orecchia d'elefante"]
 pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a23c29-6171-7a2a-bd16-3af3f7f2a201"]  # Caprese Salad, Roast Potatoes
 image = { version = "7db5e9c3d713", sizes = [400, 800], alt = "Veal Milanese with lemon wedges and rocket" }
 ingredients = [
@@ -239,7 +239,7 @@ ingredients = [
   { id = "pasta", amount = 300, unit = "g" },
   { id = "salt", amount = 1, unit = "tbsp" },
   { id = "water", amount = 4, unit = "l" },
-  { id = "spinach", amount = 200, unit = "g" },
+  { id = "spinach", amount = 450, unit = "g" },
   { id = "ricotta", amount = 450, unit = "g" },
   { id = "mozzarella", amount = 200, unit = "g" },
   { id = "parmesan", amount = 50, unit = "g" },
@@ -253,7 +253,7 @@ ingredients = [
 steps = [
   "Heat the oven to 190°C.",
   "Bring the water to the boil with the salt and cook the pasta for 2 minutes less than the packet time. Drain and spread on a tray brushed with a little of the olive oil so they don't stick.",
-  "Wilt the spinach in a dry pan for 2 minutes. Cool, squeeze out as much liquid as you can and chop it.",
+  "Wilt the spinach in a dry pan in batches over medium heat for 2 to 3 minutes, until collapsed. Cool, squeeze out as much liquid as you can and chop it.",
   "Grate the mozzarella and parmesan and crush the garlic.",
   "Mix the ricotta, spinach, egg, garlic, nutmeg, half the mozzarella and half the parmesan until smooth.",
   "Stir the dried oregano and the rest of the olive oil into the passata. Spread half over the base of a 23 by 33 cm baking dish.",
@@ -379,7 +379,7 @@ id = "01a23c1e-3ad5-79cc-b0a9-5d0f05f34d6d"
 name = "Poulet a La Moutarde"
 serves = 4
 prep_minutes = 10
-cook_minutes = 40
+cook_minutes = 45
 cuisine = "french"
 courses = ["mains"]
 moods = ["creamy", "tangy", "savoury"]
@@ -395,6 +395,7 @@ ingredients = [
   { id = "butter", amount = 2, unit = "tbsp" },
   { id = "shallot", amount = 2, unit = "medium" },
   { id = "white-wine", amount = 150, unit = "ml" },
+  { id = "chicken-stock", amount = 250, unit = "ml" },
   { id = "thyme", amount = 3, unit = "sprig" },
   { id = "whipping-cream", amount = 200, unit = "ml" },
 ]
@@ -404,8 +405,8 @@ steps = [
   "Melt the butter in a large, deep frying pan over medium-high heat. Brown the chicken skin side down for 6 minutes, until golden, then turn and cook for 2 minutes. Set aside.",
   "Lower the heat, add the shallots and cook for 3 minutes, until soft.",
   "Pour in the white wine and simmer for 2 minutes, scraping up the browned bits.",
-  "Return the chicken skin side up, add the thyme, cover and simmer for 20 to 25 minutes, until the juices run clear at the bone.",
-  "Lift out the chicken. Whisk the whipping cream, the rest of the dijon mustard and the wholegrain mustard into the pan and simmer for 3 minutes, until it coats a spoon.",
+  "Pour in the chicken stock, return the chicken skin side up and add the thyme. Cover and simmer gently for 20 to 25 minutes, until the juices run clear at the bone.",
+  "Lift out the chicken. Boil the liquid for 3 to 4 minutes, until reduced by about half, then lower the heat and whisk in the whipping cream, the rest of the dijon mustard and the wholegrain mustard. Simmer for 3 minutes, until it coats a spoon.",
   "Taste the sauce for salt, return the chicken, spoon the sauce over and serve.",
 ]
 
@@ -430,8 +431,8 @@ ingredients = [
   { id = "thyme", amount = 3, unit = "sprig" },
   { id = "salt", amount = 2, unit = "tsp" },
   { id = "mushroom", amount = 250, unit = "g" },
-  { id = "butter", amount = 4, unit = "tbsp" },
-  { id = "all-purpose-flour", amount = 4, unit = "tbsp" },
+  { id = "butter", amount = 5, unit = "tbsp" },
+  { id = "all-purpose-flour", amount = 60, unit = "g" },
   { id = "whipping-cream", amount = 150, unit = "ml" },
   { id = "egg", amount = 2, unit = "large" },
   { id = "lemon", amount = 0.5, unit = "medium" },
@@ -444,7 +445,7 @@ steps = [
   "Meanwhile, cook the mushrooms in a little of the butter over medium heat for 5 minutes, until tender. Set aside.",
   "Strain the cooking liquid and keep it. Keep the veal and carrots warm and discard the onion and herbs.",
   "Melt the rest of the butter in the pot, stir in the all-purpose flour and cook for 2 minutes without browning.",
-  "Whisk in about a litre of the cooking liquid, a little at a time, and simmer for 10 minutes, until the sauce coats a spoon.",
+  "Whisk in the warm cooking liquid a ladle at a time and simmer gently for 10 to 15 minutes, stirring, until the sauce is smooth and coats the back of a spoon. Keep any leftover liquid to loosen the sauce later.",
   "Separate the eggs, keeping the whites for another use.",
   "Whisk the yolks with the whipping cream, then whisk in a ladle of the warm sauce.",
   "Pour the yolk mixture back into the pot over low heat and stir for 2 minutes, until thickened. Don't let it boil.",
@@ -582,6 +583,7 @@ ingredients = [
   { id = "butter-beans", amount = 500, unit = "g" },
   { id = "water", amount = 2, unit = "l" },
   { id = "chorizo", amount = 200, unit = "g" },
+  { id = "morcilla", amount = 200, unit = "g" },
   { id = "pork-belly", amount = 250, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "garlic", amount = 3, unit = "clove" },
@@ -594,11 +596,11 @@ ingredients = [
 steps = [
   "Soak the butter beans in plenty of cold water for 12 hours, then drain.",
   "Peel and halve the onion and peel the garlic, leaving it whole.",
-  "Put the beans in a large pot with the water, the whole chorizo and pork belly, the onion, garlic, bay leaf and olive oil.",
+  "Put the beans in a large pot with the water, the whole chorizo, morcilla and pork belly, the onion, garlic, bay leaf and olive oil.",
   "Bring slowly to the boil and skim off any foam.",
   "Lower the heat so the liquid barely trembles. Crumble in the saffron and add the paprika.",
   "Simmer uncovered for 2 to 2.5 hours, until the beans are creamy all the way through and the meats are tender. Don't stir; shake the pot gently now and then and add a splash of cold water if the beans peek above the liquid.",
-  "Lift out the meats. Slice the chorizo and cut the pork belly into chunks. Remove the onion and bay leaf.",
+  "Lift out the meats. Slice the chorizo and morcilla and cut the pork belly into chunks. Remove the onion and bay leaf.",
   "Season with the salt, tasting as you go; the meats are salty.",
   "Return the meats to the pot and rest for 15 minutes off the heat so the broth thickens. Serve in deep bowls.",
 ]
@@ -642,7 +644,7 @@ id = "01a23c1f-a635-7f0b-aac6-4dfcc7a65c80"
 name = "Pastitsio"
 serves = 8
 prep_minutes = 40
-cook_minutes = 75
+cook_minutes = 85
 cuisine = "mediterranean"
 courses = ["mains"]
 moods = ["comforting", "hearty", "creamy"]
@@ -655,7 +657,7 @@ ingredients = [
   { id = "beef-mince", amount = 750, unit = "g" },
   { id = "tomato-paste", amount = 2, unit = "tbsp" },
   { id = "red-wine", amount = 120, unit = "ml" },
-  { id = "canned-tomatoes", amount = 400, unit = "g" },
+  { id = "canned-tomatoes", amount = 700, unit = "g" },
   { id = "cinnamon-sticks", amount = 1, unit = "piece" },
   { id = "allspice", amount = 0.25, unit = "tsp" },
   { id = "salt", amount = 2.5, unit = "tsp" },
@@ -674,14 +676,14 @@ steps = [
   "Heat the olive oil in a large pan over medium heat and cook the onion for 6 minutes, until soft. Add the garlic for 1 minute.",
   "Add the beef mince and cook for 8 to 10 minutes, breaking it up, until browned with no pink left.",
   "Stir in the tomato paste for 1 minute, then pour in the red wine and bubble for 2 minutes.",
-  "Add the canned tomatoes, cinnamon stick, allspice, half the salt and the black pepper. Simmer uncovered for 25 minutes, until thick with very little liquid. Remove the cinnamon stick.",
+  "Add the canned tomatoes, cinnamon stick, allspice, half the salt and the black pepper. Simmer uncovered for 30 to 35 minutes, stirring now and then, until thick and saucy with very little loose liquid. Remove the cinnamon stick.",
   "Heat the oven to 180°C.",
   "Boil the pasta in the water with half the rest of the salt for 2 minutes less than the packet time. Drain and toss with a little of the butter.",
   "For the white sauce, melt most of the rest of the butter in a pan, whisk in the all-purpose flour and cook for 2 minutes without browning.",
   "Whisk in the milk a little at a time and simmer, stirring, for 6 to 8 minutes, until thick.",
   "Take off the heat. Add the nutmeg and the last of the salt, then whisk in the beaten eggs and half the parmesan.",
-  "Butter a 23 by 33 cm baking dish with the last of the butter. Lay in half the pasta and sprinkle with a little parmesan.",
-  "Spread over the meat sauce, add the rest of the pasta and pour the white sauce over the top. Scatter with the rest of the parmesan.",
+  "Butter a 23 by 33 cm baking dish with the last of the butter. Lay in all the pasta, lining the tubes up in one direction, press it level and sprinkle with a little of the parmesan.",
+  "Spread the meat sauce evenly over the pasta, pour the white sauce over the top to cover it completely and scatter with the rest of the parmesan.",
   "Bake for 45 to 50 minutes, until deep golden and set. Rest for at least 30 minutes before cutting into squares.",
 ]
 
@@ -994,6 +996,7 @@ ingredients = [
   { id = "cloves", amount = 4, unit = "piece" },
   { id = "bay-leaves", amount = 2, unit = "leaf" },
   { id = "salt", amount = 2.5, unit = "tsp" },
+  { id = "dried-limes", amount = 2, unit = "piece" },
   { id = "water", amount = 900, unit = "ml" },
   { id = "raisins", amount = 50, unit = "g" },
   { id = "almonds", amount = 40, unit = "g" },
@@ -1005,11 +1008,11 @@ steps = [
   "Lower the heat, add the onions and cook for 8 minutes, until golden.",
   "Add the garlic and tomato paste and stir for 1 minute.",
   "Add the tomatoes, baharat, cinnamon stick, green cardamom, cloves and bay leaves and cook for 3 minutes, until the tomatoes soften.",
-  "Return the chicken, add the water and salt, cover and simmer for 25 minutes, until the chicken is cooked through. Lift it out and keep it warm.",
+  "Return the chicken, add the water, salt and the dried limes, pierced with a knife, then cover and simmer for 25 minutes, until the chicken is cooked through. Lift it out and keep it warm.",
   "Taste the broth for salt. Stir in the basmati rice and bring to the boil.",
   "Cover tightly and cook on the lowest heat for 18 to 20 minutes, until the basmati rice is tender and the liquid is absorbed. Rest for 10 minutes.",
   "Toast the almonds and raisins in a dry pan for 3 minutes, until the raisins plump.",
-  "Pile the basmati rice on a platter, top with the chicken and scatter with the almonds and raisins.",
+  "Remove the dried limes and whole spices, pile the basmati rice on a platter, top with the chicken and scatter with the almonds and raisins.",
 ]
 
 [[recipe]]
@@ -1026,7 +1029,7 @@ pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c16-b200-746a-9aa1-a
 image = { version = "f6c504976d34", sizes = [400, 800], alt = "Koshari with rice, lentils, pasta and chickpeas, tomato sauce and crispy onions" }
 ingredients = [
   { id = "green-lentils", amount = 200, unit = "g" },
-  { id = "basmati-rice", amount = 200, unit = "g" },
+  { id = "medium-grain-rice", amount = 200, unit = "g" },
   { id = "pasta", amount = 200, unit = "g" },
   { id = "chickpeas", amount = 400, unit = "g" },
   { id = "onion", amount = 3, unit = "large" },
@@ -1044,14 +1047,14 @@ steps = [
   "Thinly slice the onions.",
   "Fry the onions in the oil over medium heat for 20 to 25 minutes, stirring often, until deep brown and crisp. Drain on paper towels, salt lightly and keep the oil.",
   "Rinse the green lentils and simmer them in part of the water for 20 to 25 minutes, until tender but not mushy. Drain.",
-  "Rinse the basmati rice. Heat a little of the onion oil in a pot, add the basmati rice and stir for 1 minute.",
+  "Rinse the medium-grain rice. Heat a little of the onion oil in a pot, add the medium-grain rice and stir for 1 minute.",
   "Add twice its volume of the water and a third of the salt. Cover and cook on low for 15 minutes, until tender. Fold in the lentils.",
   "Boil the pasta in the rest of the water with a third of the salt until al dente. Drain.",
   "For the sauce, crush the garlic and cook it in a little of the onion oil for 1 minute, until fragrant.",
   "Add the cumin powder, passata, cinnamon stick, chilli flakes and the rest of the salt and simmer for 15 minutes.",
   "Stir in the white vinegar, remove the cinnamon stick and taste the sauce.",
   "Drain and warm the chickpeas.",
-  "Layer the basmati rice and lentils, then the pasta, then the chickpeas in bowls. Spoon over the sauce and pile the crispy onions on top.",
+  "Layer the medium-grain rice and lentils, then the pasta, then the chickpeas in bowls. Spoon over the sauce and pile the crispy onions on top.",
 ]
 
 [[recipe]]
@@ -1067,18 +1070,19 @@ also_known_as = ["khao soi gai"]
 pairs_with = ["01a18c0c-0cc9-72e1-a05c-a224cdf481aa", "01a18c0c-0cd4-7ffe-9d0e-415bcdd7df9d"]  # Som Tam, Thai Fish Cakes
 image = { version = "d3881dc21af7", sizes = [400, 800], alt = "Khao soi with crispy noodles, with shallots, lime, coriander and chilli oil on the side" }
 ingredients = [
-  { id = "coconut-milk", amount = 800, unit = "ml" },
+  { id = "coconut-milk", amount = 500, unit = "ml" },
   { id = "thai-curry-paste", amount = 4, unit = "tbsp" },
   { id = "curry-powder", amount = 2, unit = "tsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "chicken", amount = 800, unit = "g" },
-  { id = "chicken-stock", amount = 500, unit = "ml" },
+  { id = "chicken-stock", amount = 750, unit = "ml" },
   { id = "fish-sauce", amount = 2, unit = "tbsp" },
   { id = "palm-sugar", amount = 1, unit = "tbsp" },
   { id = "egg-noodles", amount = 400, unit = "g" },
   { id = "oil", amount = 250, unit = "ml" },
   { id = "water", amount = 3, unit = "l" },
   { id = "shallot", amount = 4, unit = "medium" },
+  { id = "pickled-mustard-greens", amount = 100, unit = "g" },
   { id = "lime", amount = 2, unit = "medium" },
   { id = "coriander-leaves", amount = 3, unit = "tbsp" },
   { id = "chilli-oil", amount = 2, unit = "tbsp" },
@@ -1089,11 +1093,11 @@ steps = [
   "Add the chicken and turn to coat.",
   "Pour in the rest of the coconut milk and the chicken stock and season with the fish sauce and palm sugar.",
   "Simmer, partly covered, for 25 to 30 minutes, until the chicken is tender and cooked through. Taste the broth and adjust.",
-  "Meanwhile, slice the shallots, cut the limes into wedges and chop the coriander leaves.",
+  "Meanwhile, slice the shallots, chop the pickled mustard greens, cut the limes into wedges and chop the coriander leaves.",
   "Heat the oil to 180°C, when a strand of noodle puffs at once. Deep-fry about a fifth of the egg noodles, untangled, for 30 to 60 seconds, until crisp and golden. Drain on paper towels.",
   "Boil the rest of the egg noodles in the water for 2 to 3 minutes, until just tender. Drain and divide between deep bowls.",
   "Ladle the chicken and broth over the noodles and top with the crispy noodles.",
-  "Serve with the shallots, lime wedges, coriander leaves and chilli oil for each person to add.",
+  "Serve with the shallots, pickled mustard greens, lime wedges, coriander leaves and chilli oil for each person to add.",
 ]
 
 [[recipe]]
@@ -1184,11 +1188,11 @@ pairs_with = ["01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a23c25-f91c-7a58-a2cc-d
 image = { version = "379d68429cb0", sizes = [400, 800], alt = "Pad prik king, pork and green beans in red curry paste" }
 ingredients = [
   { id = "oil", amount = 2, unit = "tbsp" },
-  { id = "thai-curry-paste", amount = 3, unit = "tbsp" },
+  { id = "thai-curry-paste", amount = 2, unit = "tbsp" },
   { id = "pork", amount = 400, unit = "g" },
   { id = "french-beans", amount = 300, unit = "g" },
   { id = "fish-sauce", amount = 1, unit = "tbsp" },
-  { id = "palm-sugar", amount = 1, unit = "tbsp" },
+  { id = "palm-sugar", amount = 1.5, unit = "tbsp" },
   { id = "water", amount = 3, unit = "tbsp" },
   { id = "makrut-lime-leaves", amount = 6, unit = "leaf" },
 ]
@@ -1223,7 +1227,7 @@ ingredients = [
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "fish-sauce", amount = 4, unit = "tbsp" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
-  { id = "tender-coconut", amount = 500, unit = "ml" },
+  { id = "coconut-water", amount = 500, unit = "ml" },
   { id = "water", amount = 2, unit = "l" },
 ]
 steps = [
@@ -1260,12 +1264,12 @@ ingredients = [
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "black-pepper", amount = 1, unit = "tsp" },
   { id = "birds-eye-chillies", amount = 2, unit = "piece" },
-  { id = "tender-coconut", amount = 250, unit = "ml" },
+  { id = "coconut-water", amount = 250, unit = "ml" },
   { id = "spring-onions", amount = 2, unit = "piece" },
 ]
 steps = [
   "Cut the basa into 5 cm chunks. Toss with a third of the fish sauce and leave for 10 minutes.",
-  "Mince the shallots and garlic, slice the thai chillies and slice the spring onions.",
+  "Mince the shallots and garlic, slice the bird's eye chillies and slice the spring onions.",
   "In a clay pot or small heavy pan over medium heat, cook the sugar with the oil, swirling, for 4 to 5 minutes, until dark amber.",
   "Add the shallots and garlic and stir for 30 seconds.",
   "Lay in the fish in a single layer. Add the rest of the fish sauce, half the black pepper, the chillies and the coconut water. Bring to the boil.",
@@ -1319,7 +1323,7 @@ name = "Bun Thit Nuong"
 serves = 4
 prep_minutes = 30
 cook_minutes = 15
-plan_ahead = { wait_minutes = 60, note = "marinate the pork" }
+plan_ahead = { wait_minutes = 240, note = "marinate the pork and pickle the carrot" }
 cuisine = "southeast-asian"
 courses = ["mains", "salads"]
 moods = ["fresh-herby", "sweet-sour", "light"]
@@ -1331,7 +1335,7 @@ ingredients = [
   { id = "shallot", amount = 2, unit = "medium" },
   { id = "garlic", amount = 4, unit = "clove" },
   { id = "fish-sauce", amount = 5, unit = "tbsp" },
-  { id = "sugar", amount = 5, unit = "tbsp" },
+  { id = "sugar", amount = 6, unit = "tbsp" },
   { id = "oil", amount = 2, unit = "tbsp" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
   { id = "rice-vermicelli", amount = 300, unit = "g" },
@@ -1341,16 +1345,19 @@ ingredients = [
   { id = "lettuce", amount = 1, unit = "small-head" },
   { id = "cucumber", amount = 1, unit = "medium" },
   { id = "carrot", amount = 1, unit = "medium" },
+  { id = "rice-vinegar", amount = 4, unit = "tbsp" },
+  { id = "salt", amount = 1, unit = "tsp" },
   { id = "mint", amount = 1, unit = "bunch" },
   { id = "peanuts", amount = 50, unit = "g" },
 ]
 steps = [
   "Slice the pork thinly. Mince the shallots and garlic.",
-  "Mix the pork with the shallots, half the garlic, a third of the fish sauce, a third of the sugar, the oil and the black pepper. Marinate for at least 1 hour.",
-  "For the dipping sauce, stir the rest of the sugar into a little warm water from the measured amount until dissolved.",
-  "Squeeze the limes and slice the thai chillies. Add them to the sauce with the rest of the fish sauce and garlic. Taste; it should be sweet, sour and salty in balance.",
+  "Mix the pork with the shallots, half the garlic, a third of the fish sauce, a third of the sugar, the oil and the black pepper. Cover and marinate in the fridge for at least 4 hours, or overnight.",
+  "For the dipping sauce, stir most of the rest of the sugar into a little warm water from the measured amount until dissolved.",
+  "Squeeze the limes and slice the bird's eye chillies. Add them to the sauce with the rest of the fish sauce and garlic. Taste; it should be sweet, sour and salty in balance.",
   "Bring the rest of the water to the boil and cook the rice vermicelli for 3 to 5 minutes, until tender. Drain, rinse under cold running water and drain well.",
-  "Shred the lettuce, cut the cucumber and carrot into thin matchsticks, pick the mint leaves and roughly chop the peanuts.",
+  "Cut the carrot into thin matchsticks and toss with the rice vinegar, the salt and the last of the sugar. Leave for 30 minutes, until slightly floppy, then drain.",
+  "Shred the lettuce, cut the cucumber into thin matchsticks, pick the mint leaves and roughly chop the peanuts.",
   "Grill the pork over high heat for 3 to 4 minutes a side, until charred at the edges and cooked through.",
   "Divide the noodles between bowls with the lettuce, cucumber, carrot and mint.",
   "Top with the pork and peanuts and pour over the dipping sauce at the table.",
@@ -1371,7 +1378,7 @@ pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b6-76f0-b1d1-f
 image = { version = "2bee519a2e53", sizes = [400, 800], alt = "Galbi jjim, braised short ribs with radish, carrot, chestnuts and dates" }
 ingredients = [
   { id = "beef", amount = 1.5, unit = "kg" },
-  { id = "water", amount = 2.5, unit = "l" },
+  { id = "water", amount = 750, unit = "ml" },
   { id = "soy-sauce", amount = 120, unit = "ml" },
   { id = "pear", amount = 1, unit = "medium" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -1389,11 +1396,11 @@ ingredients = [
   { id = "sesame-seeds", amount = 1, unit = "tsp" },
 ]
 steps = [
-  "Soak the beef short ribs in cold water from the measured amount for 1 hour, changing the water twice. Trim off excess fat.",
-  "Put the ribs in a large pot with more of the water to cover, boil for 5 minutes, then drain and rinse the ribs and the pot.",
+  "Soak the beef short ribs in a large bowl of cold tap water, kept apart from the braising water, for 1 hour, changing it twice. Trim off excess fat.",
+  "Put the ribs in a large pot with fresh tap water to cover, boil for 5 minutes, then drain and rinse the ribs and the pot.",
   "Peel and core the pear. Blend it with the onion, garlic and ginger to a smooth puree.",
   "Mix the puree with the soy sauce, brown sugar, mirin, sesame oil and black pepper.",
-  "Return the ribs to the pot with the sauce and enough of the rest of the water to just cover. Bring to the boil, cover and simmer gently for 90 minutes.",
+  "Return the ribs to the pot with the sauce and the braising water; the liquid should come about two-thirds of the way up the ribs. Bring to the boil, cover and simmer gently for 90 minutes, turning the ribs now and then.",
   "Cut the radish and carrots into 4 cm chunks and round off the sharp edges so they don't break up. Peel the chestnuts.",
   "Add the radish, carrots, chestnuts and dates. Simmer uncovered for 40 to 45 minutes, until the ribs are very tender and the sauce is reduced and glossy.",
   "Spoon off any fat and taste the sauce.",
@@ -1490,7 +1497,7 @@ also_known_as = ["dakbokkeumtang", "spicy braised chicken"]
 pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b6-76f0-b1d1-fa24c33911e9"]  # Kongnamul Muchim, Gyeran Mari
 ingredients = [
   { id = "chicken", amount = 1.2, unit = "kg" },
-  { id = "water", amount = 700, unit = "ml" },
+  { id = "water", amount = 360, unit = "ml" },
   { id = "gochujang", amount = 2, unit = "tbsp" },
   { id = "gochugaru", amount = 3, unit = "tbsp" },
   { id = "soy-sauce", amount = 4, unit = "tbsp" },
@@ -1506,10 +1513,10 @@ ingredients = [
   { id = "sesame-oil", amount = 1, unit = "tsp" },
 ]
 steps = [
-  "Put the chicken pieces in a pot with some of the water to cover, boil for 3 minutes, then drain and rinse.",
+  "Put the chicken pieces in a pot with fresh tap water to cover, kept apart from the braising water, boil for 3 minutes, then drain and rinse.",
   "Mince the garlic and grate the ginger.",
   "Mix the gochujang, gochugaru, soy sauce, sugar, garlic, ginger and black pepper into a sauce.",
-  "Return the chicken to the pot with the sauce and the rest of the water. Bring to the boil, cover and simmer for 15 minutes.",
+  "Return the chicken to the pot with the sauce and the braising water. Bring to the boil, cover and simmer for 15 minutes.",
   "Cut the potatoes and carrot into large chunks. Add them and simmer, partly covered, for 20 minutes, stirring now and then.",
   "Cut the onion into wedges, slice the green chillies and cut the spring onions into 4 cm lengths.",
   "Add the onion and green chillies and simmer uncovered for 8 to 10 minutes, until the potatoes are tender, the sauce has thickened and the chicken is cooked through.",
@@ -1795,7 +1802,7 @@ ingredients = [
   { id = "butter", amount = 2, unit = "tbsp" },
   { id = "mushroom", amount = 250, unit = "g" },
   { id = "all-purpose-flour", amount = 2, unit = "tbsp" },
-  { id = "chicken-stock", amount = 500, unit = "ml" },
+  { id = "beef-stock", amount = 500, unit = "ml" },
   { id = "thyme", amount = 2, unit = "sprig" },
 ]
 steps = [
@@ -1805,7 +1812,7 @@ steps = [
   "Heat the oil in a large frying pan over medium-high heat. Brown the patties for 3 to 4 minutes a side. Set aside; they finish cooking in the gravy.",
   "Melt the butter in the pan and cook the sliced onion and mushrooms over medium heat for 8 minutes, until golden.",
   "Sprinkle in the all-purpose flour and stir for 1 minute.",
-  "Whisk in the chicken stock a little at a time with the rest of the Worcestershire sauce. Add the thyme and simmer, stirring, until thickened.",
+  "Whisk in the beef stock a little at a time with the rest of the Worcestershire sauce. Add the thyme and simmer, stirring, until thickened.",
   "Return the patties, cover and simmer for 12 to 15 minutes, spooning the gravy over now and then, until cooked through with no pink in the centre.",
   "Taste the gravy for salt and serve hot with plenty of it.",
 ]
@@ -1876,7 +1883,7 @@ ingredients = [
 ]
 steps = [
   "Mix the brown sugar, smoked paprika, salt, black pepper, garlic powder, onion powder and mustard powder. Keep back a small spoonful of the rub.",
-  "Massage the rest of the rub all over the pork. Chill uncovered for at least 4 hours.",
+  "Use pork shoulder (butt) with its fat cap. Massage the rest of the rub all over the pork and chill it uncovered for at least 4 hours.",
   "Heat the oven to 150°C.",
   "Set the pork fat side up in a heavy lidded casserole and pour half the apple cider vinegar and the water around it.",
   "Cover and roast for 4.5 to 5 hours, until a fork twists in the pork with no resistance. Uncover for the last 30 minutes to darken the crust.",
@@ -1909,7 +1916,8 @@ ingredients = [
   { id = "bay-leaves", amount = 1, unit = "leaf" },
   { id = "salt", amount = 2, unit = "tsp" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
-  { id = "baking-powder", amount = 2, unit = "tsp" },
+  { id = "baking-powder", amount = 1, unit = "tbsp" },
+  { id = "baking-soda", amount = 0.5, unit = "tsp" },
   { id = "buttermilk", amount = 250, unit = "ml" },
   { id = "parsley", amount = 2, unit = "tbsp" },
   { id = "cream", amount = 120, unit = "ml" },
@@ -1921,7 +1929,7 @@ steps = [
   "Sprinkle in a fifth of the all-purpose flour and stir for 2 minutes. Stir in the chicken stock a little at a time.",
   "Add the chicken, thyme, bay leaf, half the salt and the black pepper. Cover and simmer for 25 minutes, until the chicken is cooked through.",
   "Lift out the chicken, shred it and return it to the pot. Stir in the cream and taste for salt.",
-  "For the dumplings, mix the rest of the flour, the baking powder, the rest of the salt and the parsley.",
+  "For the dumplings, mix the rest of the flour, the baking powder, the baking soda, the rest of the salt and the parsley.",
   "Melt the rest of the butter and stir it in, then stir in the buttermilk until just combined into a soft, sticky dough.",
   "Bring the stew to a gentle simmer and drop in heaped spoonfuls of the dough, spaced apart.",
   "Cover tightly and simmer for 15 minutes without lifting the lid, until the dumplings are puffed and fluffy, not doughy, in the centre.",

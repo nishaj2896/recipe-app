@@ -32,6 +32,7 @@ READY_MADE_WITH_ALLIUMS: frozenset[str] = frozenset(
     {
         "achiote-paste",
         "barbecue-sauce",
+        "beef-stock",
         "black-bean-sauce",
         "cajun-seasoning",
         "cayenne-pepper-sauce",
@@ -45,6 +46,7 @@ READY_MADE_WITH_ALLIUMS: frozenset[str] = frozenset(
         "harissa",
         "hoisin-sauce",
         "instant-noodles",
+        "japanese-worcestershire-sauce",
         "jerk-seasoning",
         "ketchup",
         "kimchi",
@@ -52,6 +54,9 @@ READY_MADE_WITH_ALLIUMS: frozenset[str] = frozenset(
         "lemon-pepper",
         "mango-chutney",
         "meat-masala",
+        "morcilla",
+        "nam-prik-pao",
+        "panang-curry-paste",
         "pasta-sauce",
         "pesto",
         "pizza-sauce",
@@ -65,6 +70,7 @@ READY_MADE_WITH_ALLIUMS: frozenset[str] = frozenset(
         "teriyaki-sauce",
         "thai-curry-paste",
         "vegetable-stock",
+        "vegetarian-thai-red-curry-paste",
         "worcestershire-sauce",
     }
 )
@@ -86,10 +92,13 @@ NOT_HALAL_IDS: frozenset[str] = frozenset(
         "dijon-mustard",  # usually made with white wine
         "fondant",  # set with gelatin
         "gelatin",
+        "guanciale",  # cured pork cheek
         "ham",
+        "kirsch",  # cherry spirit
         "lard",
         "meat-filled-pasta",  # classic tortellini filling: pork, prosciutto, mortadella
         "mirin",
+        "morcilla",  # pork blood sausage
         "pepperoni",
         "pork",
         "ponzu",  # made with mirin

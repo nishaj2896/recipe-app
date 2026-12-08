@@ -83,7 +83,7 @@ also_known_as = ["carbonara"]
 pairs_with = ["01a18bbd-3d0b-7ac3-b229-7b08b4010644", "01a18bbd-3cf6-7749-91f2-7e78cdf3ef7e"]  # Panzanella, Bruschetta
 ingredients = [
   { id = "pasta", amount = 400, unit = "g" },
-  { id = "bacon", amount = 150, unit = "g" },
+  { id = "guanciale", amount = 150, unit = "g" },
   { id = "egg", amount = 4, unit = "large" },
   { id = "pecorino", amount = 50, unit = "g" },
   { id = "parmesan", amount = 30, unit = "g" },
@@ -93,10 +93,10 @@ ingredients = [
 ]
 steps = [
   "Bring the water to a rolling boil and add plenty of salt.",
-  "Cut the bacon into strips about 1 cm wide. Finely grate the pecorino and parmesan. Whisk the eggs with most of the cheese and plenty of the black pepper.",
+  "Cut the guanciale into strips about 1 cm wide. Finely grate the pecorino and parmesan. Whisk the eggs with most of the cheese and plenty of the black pepper.",
   "Cook the spaghetti in the water until al dente, still slightly firm in the centre.",
-  "Meanwhile, fry the bacon in a large dry pan over medium heat for 6 to 8 minutes, until the fat runs and the edges are crisp. Take the pan off the heat.",
-  "Scoop out a mugful of the pasta cooking water, then drain the spaghetti and toss it in the bacon pan.",
+  "Meanwhile, fry the guanciale in a large dry pan over medium heat for 6 to 8 minutes, until the fat runs and the edges are crisp. Take the pan off the heat.",
+  "Scoop out a mugful of the pasta cooking water, then drain the spaghetti and toss it in the guanciale pan.",
   "Let it cool for 1 minute, then pour in the egg mixture with a splash of the cooking water and toss fast and constantly, until the sauce turns creamy and coats the spaghetti. If it's too thick, add more water; it must not scramble.",
   "Taste for salt, top with the rest of the cheese and black pepper and serve straight away.",
 ]
@@ -180,7 +180,7 @@ image = { version = "ab2b8be68647", sizes = [400, 800], alt = "Fettuccine alfred
 cuisine = "italian"
 courses = ["mains"]
 moods = ["creamy", "comforting"]
-also_known_as = ["alfredo pasta", "white sauce pasta"]
+also_known_as = ["alfredo pasta"]
 pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a18bbd-3d08-74ec-bacd-7d6722e788df"]  # Caprese Salad, Focaccia
 ingredients = [
   { id = "pasta", amount = 400, unit = "g" },
@@ -311,6 +311,7 @@ ingredients = [
   { id = "pasta", amount = 400, unit = "g" },
   { id = "vodka", amount = 0.25, unit = "cup" },
   { id = "tomato-paste", amount = 3, unit = "tbsp" },
+  { id = "canned-tomatoes", amount = 1, unit = "can" },
   { id = "cream", amount = 0.75, unit = "cup" },
   { id = "shallot", amount = 2, unit = "piece" },
   { id = "garlic", amount = 2, unit = "clove" },
@@ -326,7 +327,7 @@ steps = [
   "Melt the butter in a wide pan over medium heat. Cook the shallots for 3 minutes, until soft, then the garlic and chilli flakes for 1 minute.",
   "Add the tomato paste and cook for 3 to 4 minutes, stirring, until it darkens to a brick red.",
   "Take the pan off the heat, add the vodka, then return to the heat and simmer for 2 minutes, until it no longer smells sharp.",
-  "Stir in the cream and simmer on low heat for 2 minutes, until smooth and pink.",
+  "Add the canned tomatoes, crush them with a spoon and simmer over medium-low heat for 10 minutes, until thickened. Stir in the cream and simmer on low heat for 2 to 3 minutes, until smooth and a deep rosy pink.",
   "Meanwhile, bring the water to a rolling boil with plenty of salt and cook the penne until al dente. Scoop out a mugful of the cooking water and drain.",
   "Toss the penne in the sauce with most of the parmesan and a splash of the cooking water for 1 minute, until glossy. Taste for salt and serve with the rest of the parmesan and torn basil.",
 ]
@@ -628,8 +629,8 @@ cook_minutes = 25
 plan_ahead = { wait_minutes = 120, note = "let the dough rise for 2 hours" }
 cuisine = "italian"
 courses = ["mains", "snacks-starters"]
-moods = ["savoury", "creamy"]
-also_known_as = ["white pizza"]
+moods = ["savoury", "crispy"]
+also_known_as = ["pizza bianca romana", "roman white pizza"]
 pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a18bbd-3d0b-7ac3-b229-7b08b4010644", "01a18bbd-3cfb-7ae2-8e94-3abb35af35c9"]  # Caprese Salad, Panzanella, Minestrone
 ingredients = [
   { id = "00-flour", amount = 3, unit = "cup" },
@@ -669,13 +670,12 @@ ingredients = [
   { id = "garlic", amount = 2, unit = "clove" },
   { id = "basil", amount = 10, unit = "leaf" },
   { id = "extra-virgin-olive-oil", amount = 4, unit = "tbsp" },
-  { id = "balsamic-vinegar", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "black-pepper", amount = 0.25, unit = "tsp" },
 ]
 steps = [
   "Seed the tomatoes and cut them into small dice. Tear the basil.",
-  "Mix the tomatoes with most of the extra-virgin olive oil, the balsamic vinegar, basil, salt and black pepper. Leave for 10 minutes so the juices run.",
+  "Mix the tomatoes with most of the extra-virgin olive oil, the basil, salt and black pepper. Leave for 10 minutes so the juices run.",
   "Cut the baguette on the slant into slices about 1.5 cm thick. Toast them under a hot grill or on a griddle pan for 1 to 2 minutes per side, until golden and crisp.",
   "Halve the garlic and rub the cut side over the warm toasts.",
   "Drizzle the rest of the extra-virgin olive oil over the toasts. Taste the tomatoes for salt, pile them on and serve straight away.",
@@ -818,8 +818,8 @@ steps = [
   "Grate the parmesan and mix half of it with the breadcrumbs. Put the all-purpose flour, beaten eggs and breadcrumbs in separate shallow dishes.",
   "Coat each piece of chicken in flour, then egg, then the crumb mixture, pressing firmly.",
   "Heat the rest of the olive oil in a wide pan over medium heat. Fry the chicken for 3 to 4 minutes per side, until golden and crisp. Drain.",
-  "Heat the oven to 220°C. Lay the chicken in a baking dish, spoon the sauce over the middle of each piece and top with the mozzarella, torn, and the rest of the parmesan.",
-  "Bake for 12 to 15 minutes, until the cheese is melted and bubbling and the chicken is cooked through. Scatter the rest of the basil over and serve hot.",
+  "Heat the oven to 200°C. Lay the chicken in a baking dish, spoon the sauce over the middle of each piece and top with the mozzarella, torn, and the rest of the parmesan.",
+  "Bake for 10 to 12 minutes, until the cheese is melted and bubbling with a few golden spots. Scatter the rest of the basil over and serve hot.",
 ]
 
 [[recipe]]
@@ -1003,7 +1003,7 @@ ingredients = [
 ]
 steps = [
   "Bring the water to a boil, stir in the instant coffee and leave it to cool completely.",
-  "Separate the eggs. Whisk the yolks with the sugar for 3 to 4 minutes, until pale and thick. Beat in the mascarpone until smooth.",
+  "Separate the eggs, using very fresh pasteurised eggs. Whisk the yolks with the sugar for 3 to 4 minutes, until pale and thick, or, if the eggs are not pasteurised, whisk them in a bowl over barely simmering water for 4 to 5 minutes, until thick and hot to the touch, then cool. Beat in the mascarpone until smooth.",
   "Whisk the whites in a clean bowl until they hold stiff peaks. Fold them gently into the mascarpone mixture in batches.",
   "Dip each ladyfinger very briefly in the coffee, a second on each side, and lay them in a single layer in a dish about 25 by 20 cm.",
   "Spread half the mascarpone mixture over. Repeat with the rest of the ladyfingers and the rest of the mascarpone mixture.",

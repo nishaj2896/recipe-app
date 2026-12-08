@@ -24,17 +24,19 @@ ingredients = [
   { id = "tomato", amount = 6, unit = "medium" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "paprika", amount = 2, unit = "tsp" },
+  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "chilli-flakes", amount = 0.25, unit = "tsp" },
   { id = "oil", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Thinly slice the onion and bell pepper. Finely chop the garlic and the tomatoes.",
   "Heat the oil in a wide pan over medium heat. Add the onion and bell pepper and cook for 8 minutes, until soft and sweet.",
-  "Add the garlic and paprika and stir for 30 seconds, until fragrant.",
+  "Add the garlic, paprika, cumin powder and chilli flakes and stir for 30 seconds to 1 minute, until fragrant.",
   "Add the tomatoes and salt and simmer for 10 minutes, stirring now and then, until thick and saucy.",
   "Make hollows in the sauce with the back of a spoon and crack an egg into each.",
   "Cover and cook on low heat for 5 to 7 minutes, until the whites are set and the yolks are still soft.",
-  "Serve straight from the pan with crusty bread.",
+  "Serve hot, straight from the pan.",
 ]
 
 [[recipe]]
@@ -268,9 +270,9 @@ ingredients = [
 ]
 steps = [
   "Use boneless chicken breasts and cut them into cubes about 3 cm across.",
-  "Grate a quarter of the garlic and mix it with the yogurt, half the lemon juice, the paprika, olive oil and salt. Toss the chicken in it and leave for at least 1 hour.",
+  "Grate a quarter of the garlic and mix it with the curd, half the lemon juice, the paprika, olive oil and salt. Toss the chicken in it and leave for at least 1 hour. Soak wooden skewers at the same time.",
   "For the garlic sauce, blend the rest of the garlic with a little salt to a paste. With the motor running, add the oil in a thin stream, alternating with the rest of the lemon juice, until thick, white and fluffy.",
-  "Thread the chicken onto skewers. Soak wooden skewers for 30 minutes first.",
+  "Thread the chicken onto the skewers.",
   "Grill on a very hot griddle pan or barbecue for 10 to 12 minutes, turning, until charred and cooked through.",
   "Taste the garlic sauce and adjust the salt. Serve the kebabs hot with the sauce.",
 ]
@@ -459,13 +461,14 @@ ingredients = [
   { id = "chicken", amount = 1.2, unit = "kg" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "garlic", amount = 3, unit = "clove" },
-  { id = "ginger", amount = 1, unit = "piece" },
+  { id = "dry-ginger-powder", amount = 1, unit = "tsp" },
   { id = "turmeric", amount = 1, unit = "tsp" },
   { id = "ground-cinnamon", amount = 0.5, unit = "tsp" },
   { id = "cumin-powder", amount = 1, unit = "tsp" },
   { id = "saffron", amount = 1, unit = "pinch" },
   { id = "olives", amount = 0.5, unit = "cup" },
-  { id = "lemon", amount = 1, unit = "large" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
+  { id = "preserved-lemon", amount = 1, unit = "piece" },
   { id = "coriander-leaves", amount = 0.25, unit = "cup" },
   { id = "parsley", amount = 0.25, unit = "cup" },
   { id = "olive-oil", amount = 3, unit = "tbsp" },
@@ -473,12 +476,12 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Use bone-in chicken thighs. Grate the garlic and ginger and mix with the turmeric, ground cinnamon, cumin powder, half the olive oil and salt. Rub it into the chicken.",
-  "Slice the onions thinly. Soak the saffron in a spoonful of the chicken stock, warm.",
+  "Use bone-in chicken thighs. Grate the garlic and mix with the dry ginger powder, turmeric, ground cinnamon, cumin powder, half the olive oil and salt. Rub it into the chicken.",
+  "Slice the onions thinly. Chop the coriander leaves and parsley. Soak the saffron in a spoonful of the chicken stock, warm.",
   "Heat the rest of the olive oil in a tagine or heavy pan over medium heat. Brown the chicken for 3 to 4 minutes a side and lift it out.",
   "Fry the onions for 10 minutes, until soft and golden.",
   "Return the chicken with the saffron, the rest of the chicken stock and half the chopped coriander leaves and parsley. Cover and simmer on low heat for 35 to 40 minutes, until the chicken is tender.",
-  "Grate the lemon zest. Add the olives, lemon zest and a squeeze of lemon juice and simmer uncovered for 10 minutes, until the sauce thickens.",
+  "Rinse the preserved lemon, slice the peel into strips and add it with the olives and a squeeze of lemon juice. Simmer uncovered for 8 to 10 minutes, until the sauce is thick and glossy.",
   "Taste and adjust the salt and lemon. Scatter the rest of the herbs over and serve hot.",
 ]
 
@@ -617,6 +620,7 @@ ingredients = [
   { id = "ground-cinnamon", amount = 0.5, unit = "tsp" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
   { id = "all-purpose-flour", amount = 3, unit = "tbsp" },
+  { id = "indian-vermicelli", amount = 0.25, unit = "cup" },
   { id = "lemon", amount = 1, unit = "large" },
   { id = "olive-oil", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
@@ -627,7 +631,7 @@ steps = [
   "Heat the olive oil in a large pot over medium heat. Brown the lamb for 5 minutes, then add the onion and celery for 5 minutes.",
   "Stir in the ground ginger, turmeric, ground cinnamon, black pepper and half the herbs for 1 minute.",
   "Add the rinsed green lentils, canned tomatoes, tomato paste and most of the water. Bring to a boil, then simmer on low heat for 45 minutes, until the lamb and lentils are tender.",
-  "Add the drained chickpeas and season with salt. Simmer for 10 minutes.",
+  "Add the drained chickpeas and the indian vermicelli, broken into short lengths, and season with salt. Simmer for 8 to 10 minutes, until the vermicelli is soft.",
   "Whisk the all-purpose flour into the rest of the water until smooth. Pour it into the soup in a thin stream, stirring, and simmer for 10 minutes, until silky and slightly thick.",
   "Stir in the rest of the herbs and the lemon juice. Taste and adjust, then serve hot.",
 ]
@@ -677,7 +681,7 @@ moods = ["creamy", "tangy", "fresh-herby"]
 also_known_as = ["labneh"]
 pairs_with = ["01a18c16-b222-7e60-9fe2-ea84a41abf4b", "01a18c16-b1fb-7119-aad6-b093cf759ea7", "01a18c16-b200-746a-9aa1-ae1a0b39d650"]  # Manakish, Falafel, Fattoush
 ingredients = [
-  { id = "hung-curd", amount = 2, unit = "cup" },
+  { id = "curd", amount = 3, unit = "cup" },
   { id = "zaatar", amount = 1, unit = "tbsp" },
   { id = "extra-virgin-olive-oil", amount = 3, unit = "tbsp" },
   { id = "cucumber", amount = 1, unit = "small" },
@@ -686,8 +690,8 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Stir a little salt into the Greek yogurt.",
-  "Line a sieve with a clean muslin cloth and set it over a bowl. Spoon in the Greek yogurt, fold the cloth over and chill for 12 to 24 hours, until very thick.",
+  "Stir a little salt into the curd.",
+  "Line a sieve with a clean muslin cloth and set it over a bowl. Spoon in the curd, fold the cloth over and chill for 12 to 24 hours, until very thick, smooth and spreadable.",
   "Spread the labneh in a shallow bowl, making swirls with the back of a spoon.",
   "Drizzle with the extra-virgin olive oil and sprinkle the za'atar over.",
   "Cut the cucumber into sticks and warm the pita bread.",

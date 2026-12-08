@@ -99,6 +99,7 @@ export const ONION_GARLIC_IDS: ReadonlySet<string> = new Set([
   "spring-onions",
   "achiote-paste",
   "barbecue-sauce",
+  "beef-stock",
   "black-bean-sauce",
   "cajun-seasoning",
   "cayenne-pepper-sauce",
@@ -112,6 +113,7 @@ export const ONION_GARLIC_IDS: ReadonlySet<string> = new Set([
   "harissa",
   "hoisin-sauce",
   "instant-noodles",
+  "japanese-worcestershire-sauce",
   "jerk-seasoning",
   "ketchup",
   "kimchi",
@@ -119,6 +121,9 @@ export const ONION_GARLIC_IDS: ReadonlySet<string> = new Set([
   "lemon-pepper",
   "mango-chutney",
   "meat-masala",
+  "morcilla",
+  "nam-prik-pao",
+  "panang-curry-paste",
   "pasta-sauce",
   "pesto",
   "pizza-sauce",
@@ -132,6 +137,7 @@ export const ONION_GARLIC_IDS: ReadonlySet<string> = new Set([
   "teriyaki-sauce",
   "thai-curry-paste",
   "vegetable-stock",
+  "vegetarian-thai-red-curry-paste",
   "worcestershire-sauce",
 ]);
 
@@ -208,8 +214,11 @@ export const GLUTEN_LABEL_CHECK_IDS: ReadonlySet<string> = new Set([
   "jerk-seasoning",
   "ketchup",
   "kitchen-king-masala",
+  "malvani-masala",
   "mayonnaise",
   "meat-masala",
+  "nam-prik-pao",
+  "panang-curry-paste",
   "pasta-sauce",
   "pav-bhaji-masala",
   "pesto",
@@ -227,6 +236,8 @@ export const GLUTEN_LABEL_CHECK_IDS: ReadonlySet<string> = new Set([
   "tartar-sauce",
   "thai-curry-paste",
   "vegetable-stock",
+  "vegetarian-thai-red-curry-paste",
+  "wasabi",
   "wholegrain-mustard",
   "yellow-mustard",
 ]);
@@ -326,10 +337,13 @@ export const NOT_HALAL_IDS: ReadonlySet<string> = new Set([
   "dijon-mustard",
   "fondant",
   "gelatin",
+  "guanciale",
   "ham",
+  "kirsch",
   "lard",
   "meat-filled-pasta",
   "mirin",
+  "morcilla",
   "pepperoni",
   "ponzu",
   "pork",
@@ -350,7 +364,7 @@ export const NOT_HALAL_IDS: ReadonlySet<string> = new Set([
 
 /**
  * What Halal keeps but must be bought halal: the catalog's non-veg meat and
- * poultry and animal fats, plus chicken stock, less
+ * poultry and animal fats, plus chicken and beef stock, less
  * NOT_HALAL_IDS. Fish-derived items (fish sauce, oyster sauce) need no
  * halal source and rennet cheeses have their own note. The recipe page names
  * them in its Halal note (ADR-0012 rule 16).
@@ -359,6 +373,7 @@ export const HALAL_MEAT_IDS: ReadonlySet<string> = new Set([
   "beef",
   "beef-bones",
   "beef-mince",
+  "beef-stock",
   "beef-tallow",
   "chicken",
   "chicken-liver",
@@ -399,4 +414,5 @@ export const RENNET_CHEESE_IDS: ReadonlySet<string> = new Set([
   "pecorino",
   "processed-cheese",
   "queso-fresco",
+  "twarog",
 ]);
