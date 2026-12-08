@@ -161,7 +161,7 @@ weather = ["under-the-weather", "rainy-day-cosy"]
 also_known_as = ["chicken corn soup"]
 pairs_with = ["01a18c0c-0c92-7cb2-8e19-527eff504a2f", "01a18c0c-0c8b-7ec8-ace2-6083872a7596"]  # Scallion Pancakes, Pan-Fried Potstickers
 ingredients = [
-  { id = "chicken", amount = 250, unit = "g" },
+  { id = "chicken", amount = 150, unit = "g" },
   { id = "sweetcorn", amount = 2, unit = "cup" },
   { id = "chicken-stock", amount = 5, unit = "cup" },
   { id = "egg", amount = 2, unit = "large" },
@@ -194,7 +194,7 @@ moods = ["spicy", "smoky"]
 also_known_as = ["lamb skewers", "chuanr"]
 pairs_with = ["01a18c0c-0c92-7cb2-8e19-527eff504a2f", "01a15175-3c2c-75c4-a0fb-92fed93ef6e7"]  # Scallion Pancakes, Egg Fried Rice
 ingredients = [
-  { id = "lamb", amount = 750, unit = "g" },
+  { id = "lamb", amount = 500, unit = "g" },
   { id = "cumin-seeds", amount = 2, unit = "tbsp" },
   { id = "chilli-flakes", amount = 2, unit = "tsp" },
   { id = "sichuan-peppercorns", amount = 0.5, unit = "tsp" },
@@ -279,7 +279,7 @@ id = "01a18c22-48f1-7d28-9510-10fa5d26b58e"
 name = "Chawanmushi"
 serves = 4
 prep_minutes = 15
-cook_minutes = 20
+cook_minutes = 30
 cuisine = "japanese"
 courses = ["sides"]
 moods = ["savoury", "light"]
@@ -332,8 +332,8 @@ ingredients = [
   { id = "water", amount = 2.5, unit = "l" },
 ]
 steps = [
-  "Warm the kombu in a little of the water over low heat for 8 minutes. Lift it out, add the bonito flakes, simmer for 1 minute and strain.",
-  "Stir in the soy sauce, mirin and sugar and simmer for 1 minute. Chill the dipping sauce until cold.",
+  "Warm the kombu in a tenth of the water over low heat for 8 minutes. Lift it out, add the bonito flakes, simmer for 1 minute and strain.",
+  "Stir in the soy sauce, mirin and sugar and simmer for 1 minute. Cool the dipping sauce, setting the pan in iced water to speed it up, until cold.",
   "Bring the rest of the water to a boil and cook the soba as the packet says, stirring so it doesn't stick.",
   "Drain and rinse well under the cold tap, rubbing the noodles to remove the starch. Drain again.",
   "Slice the spring onions thinly, grate the radish and cut the nori into thin strips.",
@@ -353,7 +353,7 @@ weather = ["rainy-day-cosy", "cosy-night-in"]
 also_known_as = ["kare raisu"]
 pairs_with = ["01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-058a-7d1f-979e-239d8d907c5e"]  # Cucumber Sunomono, Miso Soup
 ingredients = [
-  { id = "rice", amount = 1.5, unit = "cup" },
+  { id = "sushi-rice", amount = 1.5, unit = "cup" },
   { id = "chicken", amount = 500, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "carrot", amount = 1, unit = "large" },
@@ -372,13 +372,13 @@ ingredients = [
   { id = "water", amount = 2, unit = "cup" },
 ]
 steps = [
-  "Rinse the rice and simmer it in the water in a covered pan on low heat for 15 minutes. Rest covered for 10 minutes.",
+  "Rinse the short-grain sushi rice until the water runs almost clear, then simmer it in the water in a covered pan on low heat for 15 minutes, until the water is absorbed. Rest covered for 10 minutes.",
   "Use boneless chicken thighs and cut them into bite-sized pieces. Slice the onions, and peel and cut the carrot and potatoes into chunks. Grate the apple.",
   "Heat the oil in a pot over medium heat. Fry the onions for 10 minutes, until golden. Add the chicken for 4 minutes.",
   "Add the carrot, potatoes, apple and chicken stock. Simmer for 15 to 20 minutes, until the vegetables are tender.",
   "Meanwhile, melt the butter in a small pan over low heat. Stir in the all-purpose flour for 4 to 5 minutes, until light brown, then the curry powder and garam masala for 30 seconds. This is the roux.",
   "Whisk a ladleful of the hot liquid into the roux until smooth, then stir it into the pot. Simmer for 5 minutes, until thick. Stir in the soy sauce, honey and ketchup and season with salt.",
-  "Taste and adjust. Serve the curry beside the rice.",
+  "Taste and adjust. Serve the curry beside the sushi rice.",
 ]
 
 [[recipe]]
