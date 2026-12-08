@@ -184,8 +184,8 @@ also_known_as = ["alfredo pasta", "white sauce pasta"]
 pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a18bbd-3d08-74ec-bacd-7d6722e788df"]  # Caprese Salad, Focaccia
 ingredients = [
   { id = "pasta", amount = 400, unit = "g" },
-  { id = "butter", amount = 6, unit = "tbsp" },
-  { id = "parmesan", amount = 120, unit = "g" },
+  { id = "butter", amount = 11, unit = "tbsp" },
+  { id = "parmesan", amount = 200, unit = "g" },
   { id = "black-pepper", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "water", amount = 4, unit = "l" },
@@ -624,8 +624,8 @@ id = "01a18bbd-3cf4-7b08-aac8-c4525d83a226"
 name = "Pizza Bianca"
 serves = 4
 prep_minutes = 20
-cook_minutes = 20
-plan_ahead = { wait_minutes = 60, note = "let the dough rise for 1 hour" }
+cook_minutes = 25
+plan_ahead = { wait_minutes = 120, note = "let the dough rise for 2 hours" }
 cuisine = "italian"
 courses = ["mains", "snacks-starters"]
 moods = ["savoury", "creamy"]
@@ -639,16 +639,16 @@ ingredients = [
   { id = "rosemary", amount = 3, unit = "sprig" },
   { id = "garlic", amount = 2, unit = "clove" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 1, unit = "cup" },
+  { id = "water", amount = 330, unit = "ml" },
 ]
 steps = [
   "Warm the water until it feels just warm on your wrist. Stir in the sugar and dry yeast and leave for 10 minutes, until foamy.",
-  "Mix the 00 flour with salt, add the yeast water and a spoonful of the olive oil, and knead for 10 minutes into a smooth, soft dough. Cover and leave in a warm place for 1 to 2 hours, until doubled.",
+  "Mix the 00 flour with salt, add the yeast water and a spoonful of the olive oil, and beat for 5 minutes into a very soft, sticky dough. Cover and leave in a warm place for 2 hours, until more than doubled and full of bubbles.",
   "Heat the oven as high as it goes, at least 250°C, with a heavy baking tray inside, for 30 minutes.",
   "Pick the rosemary needles and thinly slice the garlic. Mix them with the rest of the olive oil.",
-  "Divide the dough in half and stretch each piece into a long oval about 5 mm thick on floured baking paper. Press dimples all over with your fingertips.",
-  "Brush with the rosemary and olive oil mixture, scatter flaky salt over and slide onto the hot tray.",
-  "Bake for 8 to 10 minutes, until puffed and golden with charred spots. Serve warm, torn into pieces.",
+  "Brush a large baking tray with a little of the olive oil. Tip the dough onto it and press it out with fingertips dipped in the olive oil to about 1.5 cm thick, keeping the bubbles. Press dimples all over.",
+  "Brush with the rosemary and olive oil mixture, scatter flaky salt over and set the tray on the hot tray in the oven.",
+  "Bake on the hot tray for 15 to 20 minutes, until golden, crisp outside and airy inside. Serve warm, torn into pieces.",
 ]
 
 [[recipe]]
@@ -763,14 +763,14 @@ weather = ["cosy-night-in", "grey-gloomy"]
 also_known_as = ["tuscan bread soup"]
 pairs_with = ["01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a18bbd-3cf6-7749-91f2-7e78cdf3ef7e"]  # Focaccia, Bruschetta
 ingredients = [
-  { id = "cannellini-beans", amount = 2, unit = "can" },
-  { id = "kale", amount = 300, unit = "g" },
+  { id = "cannellini-beans", amount = 4, unit = "can" },
+  { id = "kale", amount = 500, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "carrot", amount = 2, unit = "medium" },
   { id = "celery", amount = 2, unit = "piece" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "canned-tomatoes", amount = 1, unit = "can" },
-  { id = "sourdough", amount = 4, unit = "slice" },
+  { id = "sourdough", amount = 6, unit = "slice" },
   { id = "vegetable-stock", amount = 5, unit = "cup" },
   { id = "thyme", amount = 3, unit = "sprig" },
   { id = "extra-virgin-olive-oil", amount = 0.25, unit = "cup" },
@@ -799,7 +799,7 @@ moods = ["savoury", "creamy", "crispy"]
 also_known_as = ["chicken parmesan", "chicken parm"]
 pairs_with = ["01a18bbd-3cd9-7a10-8b53-edda3e236417", "01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4"]  # Pasta Pomodoro, Caprese Salad
 ingredients = [
-  { id = "chicken", amount = 4, unit = "piece", nutrients = "chicken-breast-boneless" },
+  { id = "chicken", amount = 2, unit = "piece", nutrients = "chicken-breast-boneless" },
   { id = "all-purpose-flour", amount = 0.5, unit = "cup" },
   { id = "egg", amount = 2, unit = "large" },
   { id = "breadcrumbs", amount = 1, unit = "cup" },
@@ -834,7 +834,7 @@ courses = ["mains"]
 moods = ["tangy", "savoury", "light"]
 pairs_with = ["01a15175-3c20-7774-8764-e8cf6dcf654a", "01a18bbd-3d0b-7ac3-b229-7b08b4010644"]  # Pasta Aglio e Olio, Panzanella
 ingredients = [
-  { id = "chicken", amount = 4, unit = "piece", nutrients = "chicken-breast-boneless" },
+  { id = "chicken", amount = 2, unit = "piece", nutrients = "chicken-breast-boneless" },
   { id = "all-purpose-flour", amount = 0.33, unit = "cup" },
   { id = "lemon", amount = 2, unit = "medium" },
   { id = "capers", amount = 2, unit = "tbsp" },
@@ -1052,7 +1052,7 @@ courses = ["desserts"]
 moods = ["sweet"]
 weather = ["cool-down"]
 ingredients = [
-  { id = "vanilla-ice-cream", amount = 4, unit = "cup" },
+  { id = "vanilla-ice-cream", amount = 2, unit = "cup" },
   { id = "espresso-powder", amount = 2, unit = "tbsp" },
   { id = "water", amount = 0.5, unit = "cup" },
 ]

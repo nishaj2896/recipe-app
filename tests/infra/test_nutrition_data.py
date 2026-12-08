@@ -210,6 +210,25 @@ def test_every_recipe_in_the_iron_rich_file_is_iron_rich(
     assert below == {}
 
 
+def test_every_recipe_in_the_high_protein_file_earns_the_high_protein_badge(
+    seed_book: RecipeBook, facts: dict[str, NutritionFacts]
+) -> None:
+    """The file promises dishes that earn the "High protein" badge (rules 6
+    and 7); an edit to an amount or an ingredient can't quietly break that."""
+    raw = tomllib.loads((DATA_DIR / "recipes" / "high-protein.toml").read_text("utf-8"))
+    ids = {row["id"] for row in raw["recipe"]}
+    misses = {}
+    for recipe in seed_book.recipes:
+        if str(recipe.id) not in ids:
+            continue
+        found = facts[recipe.name]
+        if Badge.HIGH_PROTEIN not in found.badges:
+            misses[recipe.name] = (found.protein_g, found.kcal, found.badges)
+
+    assert ids
+    assert misses == {}
+
+
 def test_every_recipe_in_the_balanced_carbs_file_is_lighter_on_carbs(
     seed_book: RecipeBook, facts: dict[str, NutritionFacts]
 ) -> None:
