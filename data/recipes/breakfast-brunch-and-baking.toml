@@ -78,9 +78,9 @@ courses = ["breakfast"]
 moods = ["sweet", "comforting"]
 ingredients = [
   { id = "banana", amount = 2, unit = "medium" },
-  { id = "egg", amount = 2, unit = "large" },
-  { id = "all-purpose-flour", amount = 0.5, unit = "cup" },
-  { id = "baking-powder", amount = 1, unit = "tsp" },
+  { id = "egg", amount = 1, unit = "large" },
+  { id = "all-purpose-flour", amount = 0.75, unit = "cup" },
+  { id = "baking-powder", amount = 1.25, unit = "tsp" },
   { id = "milk", amount = 0.33, unit = "cup" },
   { id = "ground-cinnamon", amount = 0.25, unit = "tsp" },
   { id = "butter", amount = 1, unit = "tbsp" },
@@ -89,8 +89,8 @@ ingredients = [
 ]
 steps = [
   "Mash one of the bananas until smooth. Slice the other for the top.",
-  "Whisk the mashed banana with the eggs and milk.",
-  "Stir in the all-purpose flour, baking powder, ground cinnamon and a little salt until just combined.",
+  "Whisk the mashed banana with the egg and milk.",
+  "Stir in the all-purpose flour, baking powder, ground cinnamon and a little salt until just combined into a thick, lumpy batter.",
   "Heat a frying pan over medium-low heat and brush with a little of the butter.",
   "Cook small ladlefuls of batter for 2 minutes, until bubbles appear and the edges set. Flip and cook for 1 to 2 minutes, until golden. Repeat with the rest, adding butter as needed.",
   "Taste one and serve hot with the sliced banana and honey.",
@@ -510,7 +510,7 @@ cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
 ingredients = [
-  { id = "carrot", amount = 3, unit = "medium" },
+  { id = "carrot", amount = 350, unit = "g" },
   { id = "all-purpose-flour", amount = 2, unit = "cup" },
   { id = "baking-powder", amount = 1.5, unit = "tsp" },
   { id = "baking-soda", amount = 1, unit = "tsp" },
@@ -557,7 +557,7 @@ ingredients = [
   { id = "oil", amount = 0.5, unit = "cup" },
   { id = "vanilla-extract", amount = 2, unit = "tsp" },
   { id = "instant-coffee", amount = 1, unit = "tsp" },
-  { id = "dark-chocolate", amount = 200, unit = "g" },
+  { id = "dark-chocolate", amount = 300, unit = "g" },
   { id = "whipping-cream", amount = 1, unit = "cup" },
   { id = "salt", to_taste = true },
   { id = "water", amount = 1, unit = "cup" },
@@ -734,7 +734,7 @@ id = "01a18c20-05e6-7f6d-aac1-e2781a623997"
 name = "Shortbread"
 serves = 12
 prep_minutes = 15
-cook_minutes = 25
+cook_minutes = 50
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "crispy"]
@@ -751,7 +751,7 @@ steps = [
   "Beat the soft butter with most of the sugar for 2 minutes, until smooth.",
   "Sift in the all-purpose flour, cornflour and a little salt and mix until it just comes together into a soft dough.",
   "Press evenly into the tin and prick all over with a fork. Score into fingers.",
-  "Bake for 22 to 25 minutes, until pale golden. Sprinkle with the rest of the sugar while hot.",
+  "Bake for 45 to 50 minutes, until pale golden all over and firm at the centre when pressed. Sprinkle with the rest of the sugar while hot.",
   "Cool in the tin for 10 minutes, cut along the scores and cool completely. Taste and serve.",
 ]
 

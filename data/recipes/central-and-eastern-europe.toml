@@ -22,8 +22,7 @@ ingredients = [
   { id = "beef", amount = 1, unit = "kg" },
   { id = "onion", amount = 3, unit = "medium" },
   { id = "garlic", amount = 3, unit = "clove" },
-  { id = "paprika", amount = 3, unit = "tbsp" },
-  { id = "smoked-paprika", amount = 1, unit = "tsp" },
+  { id = "paprika", amount = 5, unit = "tbsp" },
   { id = "caraway-seeds", amount = 1, unit = "tsp" },
   { id = "tomato-paste", amount = 2, unit = "tbsp" },
   { id = "bell-pepper", amount = 2, unit = "medium" },
@@ -38,7 +37,7 @@ ingredients = [
 steps = [
   "Cut the beef into cubes about 3 cm across. Chop the onions, slice the garlic, and dice the bell peppers and tomatoes.",
   "Heat the oil in a heavy pot over medium heat. Fry the onions for 12 to 15 minutes, until soft and golden.",
-  "Take the pot off the heat and stir in the paprika, smoked paprika and caraway seeds for 30 seconds. Don't let the paprika burn.",
+  "Take the pot off the heat and stir in the paprika and caraway seeds for 30 seconds. Don't let the paprika burn.",
   "Return the pot to the heat, add the beef and garlic and stir for 5 minutes, until the beef is coated and no longer pink.",
   "Add the tomato paste, bell peppers, tomatoes, bay leaves, salt and the water. Bring to a boil, then cover and simmer on low heat for 1 and a half hours.",
   "Peel and cube the potatoes and carrots and add them. Simmer uncovered for 25 to 30 minutes, until the beef and potatoes are tender and the broth has thickened slightly.",
@@ -351,7 +350,7 @@ also_known_as = ["golabki", "stuffed cabbage"]
 pairs_with = ["01a18c20-05e8-76f5-9e83-2ff6f7cb10ea", "01a18c1e-2c4b-7dfc-a7c9-42e2549bc691"]  # Dinner Rolls, Potato Salad
 ingredients = [
   { id = "cabbage", amount = 1, unit = "small-head" },
-  { id = "beef-mince", amount = 500, unit = "g" },
+  { id = "beef-mince", amount = 750, unit = "g" },
   { id = "rice", amount = 0.5, unit = "cup" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "garlic", amount = 2, unit = "clove" },

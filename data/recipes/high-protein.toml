@@ -845,8 +845,8 @@ ingredients = [
   { id = "water", amount = 120, unit = "ml" },
   { id = "salt", amount = 1, unit = "tsp" },
   { id = "soya-chunks", amount = 150, unit = "g" },
-  { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
-  { id = "cornflour", amount = 3, unit = "tbsp" },
+  { id = "all-purpose-flour", amount = 4, unit = "tbsp" },
+  { id = "cornflour", amount = 5, unit = "tbsp" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
   { id = "garlic", amount = 6, unit = "clove" },
   { id = "ginger", amount = 1, unit = "tbsp" },
@@ -854,7 +854,7 @@ ingredients = [
   { id = "onion", amount = 1, unit = "medium" },
   { id = "bell-pepper", amount = 1, unit = "medium" },
   { id = "spring-onions", amount = 4, unit = "piece" },
-  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 6, unit = "tbsp" },
   { id = "soy-sauce", amount = 2, unit = "tbsp" },
   { id = "hot-sauce", amount = 1, unit = "tbsp" },
   { id = "ketchup", amount = 1, unit = "tbsp" },
@@ -863,10 +863,10 @@ ingredients = [
 steps = [
   "Bring plenty of water to the boil with a little of the salt, add the soya chunks and simmer for 5 minutes, until soft.",
   "Drain the soya chunks, cool them under the cold tap and squeeze them dry.",
-  "Toss the soya chunks with the all-purpose flour, two thirds of the cornflour, the black pepper and a little more of the salt until coated.",
+  "Toss the soya chunks with the all-purpose flour, most of the cornflour, the black pepper and a little more of the salt until coated.",
   "Finely chop the garlic, ginger and green chillies, cut the onion and bell pepper into squares and slice the spring onions.",
-  "Heat most of the oil in a wok over medium-high heat. Fry the soya chunks for 5 minutes, turning, until crisp and golden, then lift out.",
-  "Add the rest of the oil with the garlic, ginger and green chillies and stir-fry for 30 seconds, until fragrant.",
+  "Heat most of the oil in a wok over medium-high heat. Shallow-fry the soya chunks in two batches for 4 to 5 minutes each, turning, until crisp and golden, then lift out onto kitchen paper.",
+  "Pour off all but a little of the oil, add the garlic, ginger and green chillies and stir-fry for 30 seconds, until fragrant.",
   "Add the onion, bell pepper and the white part of the spring onions and stir-fry for 2 minutes, until just tender-crisp.",
   "Stir in the soy sauce, hot sauce, ketchup, white vinegar and the rest of the salt.",
   "Mix the rest of the cornflour with the water, pour it in and simmer for 1 minute, until glossy and thick.",
@@ -1633,7 +1633,7 @@ ingredients = [
   { id = "water", amount = 1, unit = "l" },
   { id = "salt", amount = 1, unit = "tsp" },
   { id = "soya-chunks", amount = 150, unit = "g" },
-  { id = "cornflour", amount = 2, unit = "tbsp" },
+  { id = "cornflour", amount = 6, unit = "tbsp" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
   { id = "garlic", amount = 6, unit = "clove" },
   { id = "ginger", amount = 1, unit = "tbsp" },
@@ -1641,7 +1641,7 @@ ingredients = [
   { id = "onion", amount = 1, unit = "medium" },
   { id = "bell-pepper", amount = 1, unit = "large" },
   { id = "spring-onions", amount = 3, unit = "piece" },
-  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 6, unit = "tbsp" },
   { id = "soy-sauce", amount = 2, unit = "tbsp" },
   { id = "dark-soy-sauce", amount = 1, unit = "tsp" },
   { id = "white-vinegar", amount = 1, unit = "tbsp" },
@@ -1651,8 +1651,8 @@ steps = [
   "Bring the water to the boil with half the salt, add the soya chunks and simmer for 5 minutes, until soft.",
   "Drain, cool and squeeze the soya chunks dry, then toss them with the cornflour, black pepper and a little more of the salt.",
   "Finely chop the garlic and ginger, slit the green chillies, cut the onion and bell pepper into squares and slice the spring onions.",
-  "Heat most of the oil in a wok over medium-high heat. Fry the soya chunks for 5 minutes, turning, until crisp, then lift out.",
-  "Add the rest of the oil with the garlic, ginger and green chillies and stir-fry for 30 seconds, until fragrant.",
+  "Heat most of the oil in a wok over medium-high heat. Shallow-fry the soya chunks in batches for 5 to 6 minutes, turning, until golden and crisp at the edges, then lift out and pour off all but a little of the oil.",
+  "Add the garlic, ginger and green chillies to the oil left in the wok and stir-fry for 30 seconds, until fragrant.",
   "Add the onion and bell pepper and stir-fry over high heat for 2 minutes, until charred at the edges but still crisp.",
   "Add the soy sauce, dark soy sauce, white vinegar, sugar and the soya chunks and toss for 2 minutes, until coated and dry.",
   "Toss in the spring onions.",
@@ -1782,15 +1782,14 @@ id = "01a24098-bc56-7e3e-8eb8-d0ab3e664a7b"
 name = "Kakka Irachi Roast"
 serves = 4
 prep_minutes = 25
-cook_minutes = 30
+cook_minutes = 35
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury", "hearty"]
 also_known_as = ["kerala clam roast", "kakka roast", "elumbi roast"]
 pairs_with = ["01a18bb1-05c1-7a32-9511-2d06fe5eb8aa", "01a188e6-a859-75ba-bfec-282fbe3f42b8"]  # Kappa Puzhukku, Appam
 ingredients = [
-  { id = "clams", amount = 600, unit = "g" },
-  { id = "water", amount = 120, unit = "ml" },
+  { id = "clam-meat", amount = 500, unit = "g" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "salt", amount = 1, unit = "tsp" },
   { id = "shallot", amount = 100, unit = "g" },
@@ -1805,15 +1804,13 @@ ingredients = [
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
 ]
 steps = [
-  "Scrub the clams well under running water, discarding any that stay open when tapped.",
-  "Put the clams in a pan with the water, turmeric and half the salt, cover and cook over medium heat for 6 minutes, until they open.",
-  "Discard any clams that stay shut and pick the meat from the rest.",
+  "Rinse the clam meat several times, until no grit remains, then drain well and toss with the turmeric and half the salt.",
   "Thinly slice the shallots and slit the green chillies.",
   "Heat the coconut oil in a wide pan over medium heat. Add the coconut and curry leaves and fry for 3 minutes, until the coconut is golden brown.",
   "Add the shallots and green chillies and cook for 6 minutes, until golden.",
   "Stir in the ginger-garlic paste and fry for 1 minute, until fragrant.",
   "Add the kashmiri chilli powder and coriander powder and fry for 30 seconds, until the coconut oil turns red.",
-  "Add the clam meat and the rest of the salt and roast over medium-high heat for 6 minutes, stirring often, until dry and coated.",
+  "Add the clam meat and the rest of the salt and roast over medium-high heat for 10 to 12 minutes, stirring often, until the clam meat is cooked through, dry and dark brown.",
   "Stir in the black pepper and garam masala and cook for 1 minute, until fragrant.",
   "Taste and add more salt if needed. Serve hot.",
 ]
@@ -2052,10 +2049,10 @@ ingredients = [
   { id = "paneer", amount = 200, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
-  { id = "cashews", amount = 10, unit = "g" },
-  { id = "water", amount = 120, unit = "ml" },
+  { id = "cashews", amount = 15, unit = "g" },
+  { id = "water", amount = 250, unit = "ml" },
   { id = "black-pepper", amount = 2, unit = "tsp" },
-  { id = "hung-curd", amount = 400, unit = "g" },
+  { id = "hung-curd", amount = 100, unit = "g" },
   { id = "ghee", amount = 0.75, unit = "tbsp" },
   { id = "green-cardamom", amount = 3, unit = "piece" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
@@ -2067,14 +2064,14 @@ ingredients = [
 ]
 steps = [
   "Cut the paneer into cubes, roughly chop the onion and slit the green chillies.",
-  "Simmer the onion and cashews in the water for 8 minutes, until very soft.",
+  "Simmer the onion and cashews in half the water for 8 minutes, until very soft.",
   "Blend the onion and cashews to a smooth white paste.",
   "Coarsely crush the black pepper in a mortar, and whisk the hung curd until smooth.",
   "Heat the ghee in a heavy pan over medium-low heat. Add the green cardamom and fry for 30 seconds, until fragrant.",
   "Add the ginger-garlic paste and green chillies and fry for 1 minute, until the raw smell goes, without letting them brown.",
   "Add the onion paste and cook for 5 minutes, stirring, until it thickens and smells sweet.",
   "Take the pan off the heat and stir in the hung curd, then return it to low heat and cook for 5 minutes, stirring all the time, until creamy and just bubbling.",
-  "Add the paneer, black pepper, white pepper, most of the salt and the dried fenugreek leaves and simmer for 4 minutes, until the paneer is soft and hot through.",
+  "Add the rest of the water, then the paneer, black pepper, white pepper, most of the salt and the dried fenugreek leaves, and simmer for 4 minutes, until the gravy is creamy and pourable and the paneer is soft and hot through.",
   "Stir in the garam masala and coriander leaves.",
   "Taste and add the rest of the salt or a little more black pepper if needed. Serve hot.",
 ]
@@ -2398,7 +2395,7 @@ also_known_as = ["soya chunks ghugni", "ghugni with soya"]
 pairs_with = ["01a15175-3c27-73b4-819d-e09422b77b02", "01a18b6e-647d-7e64-8d07-9f5e19ad4398"]  # Masala Chai, Luchi
 ingredients = [
   { id = "dried-white-peas", amount = 150, unit = "g" },
-  { id = "water", amount = 1.5, unit = "l" },
+  { id = "water", amount = 900, unit = "ml" },
   { id = "salt", amount = 1.5, unit = "tsp" },
   { id = "soya-chunks", amount = 75, unit = "g" },
   { id = "potato", amount = 1, unit = "small" },
@@ -2419,7 +2416,7 @@ ingredients = [
 ]
 steps = [
   "Rinse the dried white peas and soak them overnight in plenty of water.",
-  "Drain the dried white peas and simmer them in most of the water with a little of the salt for 35 to 40 minutes, until soft but holding their shape.",
+  "Drain the dried white peas and simmer them, covered, in most of the water with a little of the salt over low heat for 35 to 40 minutes, until soft but holding their shape.",
   "Pour plenty of boiling water over the soya chunks and leave for 10 minutes, until soft.",
   "Squeeze the soya chunks dry and chop them roughly.",
   "Peel and dice the potato, finely chop the onion, tomato and green chillies, and grate the ginger.",
@@ -2687,7 +2684,7 @@ ingredients = [
   { id = "water", amount = 3, unit = "tbsp" },
   { id = "kecap-manis", amount = 3, unit = "tbsp" },
   { id = "palm-sugar", amount = 1, unit = "tsp" },
-  { id = "oil", amount = 1.5, unit = "tbsp" },
+  { id = "oil", amount = 150, unit = "ml" },
   { id = "bay-leaves", amount = 2, unit = "piece" },
   { id = "salt", amount = 0.25, unit = "tsp" },
 ]
@@ -2695,7 +2692,8 @@ steps = [
   "Cut the tempeh into thin matchsticks, and thinly slice the shallots, garlic, galangal and green chillies.",
   "Soak the tamarind in the water for 5 minutes, then squeeze it and strain the juice, discarding the pulp.",
   "Mix the tamarind juice with the kecap manis and palm sugar.",
-  "Heat the oil in a wok over medium-high heat. Fry the tempeh for 6 to 8 minutes, stirring, until crisp and golden, then lift out.",
+  "Heat the oil in a wok over medium-high heat until a tempeh stick sizzles at once. Fry the tempeh in two batches for 4 to 5 minutes each, stirring, until crisp and golden, then lift out with a slotted spoon.",
+  "Pour off all but a thin film of the oil.",
   "Fry the shallots, garlic, galangal, green chillies and bay leaves in the oil left in the wok for 3 minutes, until golden and fragrant.",
   "Pour in the sweet soy mixture and bubble for 1 minute, until syrupy.",
   "Return the tempeh and toss for 2 minutes, until glossy and the sauce clings and dries.",
@@ -2972,9 +2970,9 @@ ingredients = [
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "onion", amount = 0.5, unit = "small" },
   { id = "coriander-leaves", amount = 1, unit = "tbsp" },
-  { id = "cheddar", amount = 40, unit = "g" },
+  { id = "cheddar", amount = 120, unit = "g" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
-  { id = "white-bread", amount = 2, unit = "slice" },
+  { id = "white-bread", amount = 4, unit = "slice" },
   { id = "oil", amount = 0.5, unit = "tsp" },
   { id = "egg", amount = 4, unit = "large" },
   { id = "salt", amount = 0.25, unit = "tsp" },
@@ -3269,7 +3267,7 @@ ingredients = [
   { id = "curry-leaves", amount = 2, unit = "sprig" },
   { id = "salt", amount = 1.5, unit = "tsp" },
   { id = "water", amount = 120, unit = "ml" },
-  { id = "coconut", amount = 6, unit = "tbsp" },
+  { id = "coconut", amount = 1.5, unit = "cup" },
 ]
 steps = [
   "Cut the chicken into small curry pieces, rinse and drain well.",
@@ -3343,12 +3341,12 @@ ingredients = [
   { id = "hilsa", amount = 800, unit = "g" },
   { id = "turmeric", amount = 1, unit = "tsp" },
   { id = "salt", amount = 1.5, unit = "tsp" },
-  { id = "mustard-seeds", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 3, unit = "tbsp" },
   { id = "yellow-mustard-seeds", amount = 1, unit = "tbsp" },
   { id = "poppy-seeds", amount = 1, unit = "tbsp" },
   { id = "water", amount = 60, unit = "ml" },
   { id = "green-chillies", amount = 6, unit = "piece" },
-  { id = "hung-curd", amount = 100, unit = "g" },
+  { id = "hung-curd", amount = 30, unit = "g" },
   { id = "mustard-oil", amount = 3, unit = "tbsp" },
   { id = "sugar", amount = 0.5, unit = "tsp" },
 ]
@@ -3416,7 +3414,7 @@ ingredients = [
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "salt", amount = 1, unit = "tsp" },
   { id = "rice-flour", amount = 2, unit = "tbsp" },
-  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 0.5, unit = "cup" },
   { id = "curry-leaves", amount = 2, unit = "sprig" },
 ]
 steps = [
@@ -3424,7 +3422,7 @@ steps = [
   "Mix the lemon juice, ginger-garlic paste, red chilli powder, turmeric and most of the salt into a paste.",
   "Toss the anchovies in the paste and leave for 15 minutes.",
   "Sprinkle over the rice flour and toss until lightly coated.",
-  "Heat the oil in a large frying pan over medium-high heat. Fry the anchovies in batches for 3 to 4 minutes, turning, until crisp and golden. Drain on kitchen paper.",
+  "Heat the oil in a large frying pan over medium-high heat until a little of the rice flour dropped in sizzles at once. Fry the anchovies in a single layer, in batches, for 3 to 4 minutes, turning, until crisp and golden. Drain on kitchen paper.",
   "Fry the curry leaves in the oil left in the pan for 30 seconds, until crisp, and scatter them over.",
   "Taste one and sprinkle the rest of the salt over the others if needed. Serve hot.",
 ]
@@ -3831,7 +3829,7 @@ moods = ["savoury", "smoky", "hearty"]
 also_known_as = ["bacalao a la vizcaina", "bacalao vizcaina"]
 pairs_with = ["01a18c1a-e23e-7160-97b9-408aa2d7c024", "01a18c1a-e240-7717-ba70-99578e6fe513", "01a18c1a-e23c-70c8-a6e4-4dcbb7ff6477"]  # Gazpacho, Patatas Bravas, Vegetable Paella
 ingredients = [
-  { id = "salt-cod", amount = 300, unit = "g" },
+  { id = "salt-cod", amount = 700, unit = "g" },
   { id = "roasted-red-peppers", amount = 200, unit = "g" },
   { id = "water", amount = 120, unit = "ml" },
   { id = "onion", amount = 2, unit = "medium" },
