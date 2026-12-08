@@ -83,7 +83,7 @@ def snapshot(data_dir: Path) -> dict[str, Any]:
             "name": recipe.name,
             "diet": str(recipe.diet),
             "allergens": sorted(str(a) for a in recipe.allergens),
-            "gluten_free": not recipe.allergens_for(gluten),
+            "gluten_free": Allergen.GLUTEN not in recipe.allergens_for(gluten),
             "jain": recipe.jain,
             "halal": not any(i.id in not_halal for i in recipe.ingredients),
             "onion_garlic": any(i.id in onion_garlic for i in recipe.ingredients),

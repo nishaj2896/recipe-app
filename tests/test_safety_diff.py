@@ -260,3 +260,11 @@ def test_the_digest_changes_only_with_the_looser_lines(script: ModuleType) -> No
     assert one.digest == same.digest
     assert one.digest != more.digest
     assert f"<!-- looser-digest: {one.digest} -->" in script.render(one)
+
+
+def test_gluten_free_follows_gluten_alone(script: ModuleType) -> None:
+    by_name = {r["name"]: r for r in script.snapshot(DATA_DIR)["recipes"].values()}
+    # Other allergens don't take a recipe off the gluten-free list.
+    assert by_name["Palak Paneer"]["gluten_free"]
+    assert by_name["Palak Paneer"]["allergens"] == ["dairy"]
+    assert not by_name["Butter Naan"]["gluten_free"]
