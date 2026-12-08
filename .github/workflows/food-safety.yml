@@ -87,14 +87,19 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
+      # The head commit's check suites tell when it was pushed.
+      checks: read
     env:
       GH_TOKEN: ${{ github.token }}
       PR: ${{ github.event.pull_request.number }}
       LOOSER: ${{ needs.diff.outputs.looser }}
       DIGEST: ${{ needs.diff.outputs.digest }}
       EMPTY: ${{ needs.diff.outputs.empty }}
+      # A re-run replays the original event, so nothing below trusts the
+      # event's labels: the step reads the pull request live.
       ACTION: ${{ github.event.action }}
-      LABELLED: ${{ contains(github.event.pull_request.labels.*.name, 'safety-reviewed') }}
+      EVENT_LABEL: ${{ github.event.label.name }}
+      EVENT_HEAD: ${{ github.event.pull_request.head.sha }}
       SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -109,6 +114,47 @@ jobs:
           set -euo pipefail
           [[ "$DIGEST" =~ ^[0-9a-f]{16}$ ]] || { echo "bad digest" >&2; exit 1; }
           api="repos/${GITHUB_REPOSITORY}"
+
+          # decide:begin
+          # The verdict, from facts already gathered. Pure, so the tests run
+          # it against a table of cases (tests/test_food_safety_workflow.py).
+          # remove: the label no longer covers the changes; take it off, fail.
+          # fail: a person's check is needed and missing. pass: confirmed or
+          # nothing to confirm.
+          decide() {
+            local needs_person="$1" labelled="$2" label_is_newer="$3" guarded="$4" previous="$5" digest="$6"
+            if [ "$needs_person" != "true" ]; then echo pass; return; fi
+            if [ "$labelled" != "true" ]; then echo fail; return; fi
+            if [ "$label_is_newer" != "true" ] \
+                && { [ -n "$guarded" ] || [ -z "$previous" ] || [ "$previous" != "$digest" ]; }; then
+              echo remove
+              return
+            fi
+            echo pass
+          }
+          # Whether the label was given after the head was pushed. The label
+          # event that started this run counts as newer: its time can equal
+          # the pull request's. Timestamps are GitHub's UTC "...Z" form, so
+          # they compare as text.
+          label_is_newer() {
+            local action="$1" event_label="$2" labelled_at="$3" pushed_at="$4"
+            if [ "$action" = "labeled" ] && [ "$event_label" = "safety-reviewed" ]; then
+              echo true
+            elif [ -n "$labelled_at" ] && [ -n "$pushed_at" ] && [[ "$labelled_at" > "$pushed_at" ]]; then
+              echo true
+            else
+              echo false
+            fi
+          }
+          # decide:end
+
+          # A run for an older head (a re-run after a newer push) must not
+          # judge, label or rewrite the report for the newer head.
+          head="$(gh api "${api}/pulls/${PR}" --jq .head.sha)"
+          if [ "$head" != "$EVENT_HEAD" ]; then
+            echo "::error::This run checks ${EVENT_HEAD:0:7}, but the pull request is now at ${head:0:7}. Nothing was changed; the newest run decides."
+            exit 1
+          fi
 
           # The files that decide this check. A change to them can switch it
           # off, so it needs the same confirmation as a looser answer.
@@ -140,6 +186,29 @@ jobs:
             done
           fi
 
+          # The label as it is now, and when it was last added.
+          labelled=false
+          if gh api "${api}/issues/${PR}/labels?per_page=100" --jq '.[].name' | grep -Fxq safety-reviewed; then
+            labelled=true
+          fi
+          labelled_at=""
+          if [ "$labelled" = "true" ]; then
+            page=1
+            while :; do
+              events="$(gh api "${api}/issues/${PR}/events?per_page=100&page=${page}")"
+              at="$(jq -r '[.[] | select(.event == "labeled" and .label.name == "safety-reviewed") | .created_at] | last // empty' <<<"$events")"
+              [ -z "$at" ] || labelled_at="$at"
+              [ "$(jq length <<<"$events")" -eq 100 ] || break
+              page=$((page + 1))
+            done
+          fi
+          # When the head was pushed: its first check suite. (The committer
+          # date is set by whoever pushes, so it isn't used.)
+          pushed_at="$(gh api "${api}/commits/${head}/check-suites?per_page=100" \
+            --jq '[.check_suites[].created_at] | min // empty')"
+          # Given after this push: the person saw what this run checks.
+          newer="$(label_is_newer "$ACTION" "$EVENT_LABEL" "$labelled_at" "$pushed_at")"
+
           needs_person=false
           reason=""
           if [ "$LOOSER" = "true" ]; then
@@ -153,22 +222,28 @@ jobs:
           fi
 
           verdict=0
-          if [ "$needs_person" = "true" ] && [ "$LABELLED" = "true" ] && [ "$ACTION" = "synchronize" ] \
-              && { [ -n "$guarded" ] || { [ -n "$previous" ] && [ "$previous" != "$DIGEST" ]; }; }; then
-            # A label given for one set of changes doesn't cover the next.
-            if [ "$SAME_REPO" = "true" ]; then
-              gh api -X DELETE "${api}/issues/${PR}/labels/safety-reviewed" > /dev/null || true
-            fi
-            echo "::error::A new push changed what needs a person's check, so the safety-reviewed label was removed. ${reason}, then add it back."
-            verdict=1
-          elif [ "$needs_person" = "true" ] && [ "$LABELLED" != "true" ]; then
-            echo "::error::${reason}, then add the safety-reviewed label."
-            verdict=1
-          elif [ "$needs_person" = "true" ]; then
-            echo "Confirmed with the safety-reviewed label."
-          else
-            echo "Nothing is newly shown to people with a food rule."
-          fi
+          case "$(decide "$needs_person" "$labelled" "$newer" "$guarded" "$previous" "$DIGEST")" in
+            remove)
+              # A label given for one set of changes doesn't cover the next,
+              # whichever event this run is for.
+              if [ "$SAME_REPO" = "true" ]; then
+                gh api -X DELETE "${api}/issues/${PR}/labels/safety-reviewed" > /dev/null || true
+              fi
+              echo "::error::A newer push changed what needs a person's check, so the safety-reviewed label was removed. ${reason}, then add it back."
+              verdict=1
+              ;;
+            fail)
+              echo "::error::${reason}, then add the safety-reviewed label."
+              verdict=1
+              ;;
+            pass)
+              if [ "$needs_person" = "true" ]; then
+                echo "Confirmed with the safety-reviewed label."
+              else
+                echo "Nothing is newly shown to people with a food rule."
+              fi
+              ;;
+          esac
 
           # Nothing to say and nothing said before: stay quiet on code-only changes.
           if [ "$SAME_REPO" = "true" ] && { [ -n "$comment_id" ] || [ "$EMPTY" != "true" ] || [ -n "$guarded" ]; }; then
