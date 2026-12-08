@@ -11,7 +11,7 @@ name = "Tandoori Chicken"
 serves = 4
 prep_minutes = 20
 cook_minutes = 35
-plan_ahead = { wait_minutes = 240, note = "marinate for 4 hours" }
+plan_ahead = { wait_minutes = 300, note = "rub, marinate for 4 hours, then rest" }
 image = { version = "1ce654a4d988", sizes = [400, 800], alt = "Charred tandoori chicken with sliced onion rings" }
 cuisine = "north-indian"
 courses = ["mains", "snacks-starters"]
@@ -196,7 +196,7 @@ name = "Galouti Kebab"
 serves = 4
 prep_minutes = 25
 cook_minutes = 30
-plan_ahead = { wait_minutes = 240, note = "marinate for 4 hours" }
+plan_ahead = { wait_minutes = 270, note = "marinate for 4 hours, then chill" }
 image = { version = "c1713281cc2d", sizes = [400, 800], alt = "Five galouti kebabs" }
 cuisine = "north-indian"
 courses = ["snacks-starters"]
@@ -206,7 +206,7 @@ pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c
 ingredients = [
   { id = "lamb-mince", amount = 500, unit = "g" },
   { id = "raw-papaya", amount = 2, unit = "tbsp" },
-  { id = "onion", amount = 2, unit = "medium" },
+  { id = "onion", amount = 1, unit = "small" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "gram-flour", amount = 2, unit = "tbsp" },
   { id = "saffron", amount = 1, unit = "pinch" },
@@ -222,12 +222,12 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Peel and grate the raw papaya to a paste. Mix it with the lamb mince, ginger garlic paste and salt and refrigerate for 4 hours. The raw papaya makes the meat very soft.",
-  "Thinly slice the onions. Fry them in half the ghee over medium heat for 12 minutes, until deep brown and crisp. Drain and crush them.",
+  "Use fatty lamb mince, ground twice until very fine. Peel and grate the raw papaya to a paste, then mix it with the lamb mince, ginger garlic paste and salt and refrigerate for 4 hours. The raw papaya makes the meat very soft.",
+  "Thinly slice the onion. Fry it in a little of the ghee over medium heat for 10 to 12 minutes, until deep brown and crisp. Drain and crush it.",
   "Toast the gram flour in a dry pan for 2 minutes, until nutty. Soak the saffron in the warm milk.",
   "Grind the green cardamom, cloves, mace, nutmeg and black pepper to a fine powder.",
   "Pass the mince through a grinder or pound it until it becomes a smooth, almost silky paste.",
-  "Mix in the onions, gram flour, spice powder, red chilli powder, saffron milk and kewra water. Chill for 30 minutes.",
+  "Mix in the onion, gram flour, spice powder, red chilli powder, saffron milk and kewra water. Chill for 30 minutes.",
   "With wet hands, shape small flat patties. They are very soft, so handle them gently.",
   "Heat the rest of the ghee in a heavy pan over medium-low heat. Fry the patties for 2 to 3 minutes on each side, until a deep brown crust forms. Turn them only once.",
   "Serve hot.",
@@ -288,7 +288,7 @@ moods = ["smoky", "spicy"]
 pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint Chutney, Laccha Onion
 ingredients = [
   { id = "paneer", amount = 400, unit = "g" },
-  { id = "hung-curd", amount = 0.5, unit = "cup" },
+  { id = "hung-curd", amount = 1, unit = "cup" },
   { id = "bell-pepper", amount = 1, unit = "large" },
   { id = "onion", amount = 1, unit = "large" },
   { id = "gram-flour", amount = 1, unit = "tbsp" },
@@ -363,7 +363,7 @@ moods = ["smoky", "spicy"]
 pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b"]  # Mint Chutney, Laccha Onion
 ingredients = [
   { id = "potato", amount = 500, unit = "g" },
-  { id = "hung-curd", amount = 0.5, unit = "cup" },
+  { id = "hung-curd", amount = 0.75, unit = "cup" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tsp" },
   { id = "kashmiri-chilli-powder", amount = 1.5, unit = "tsp" },
   { id = "tandoori-masala", amount = 2, unit = "tsp" },
@@ -661,13 +661,13 @@ ingredients = [
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
   { id = "dry-mango-powder", amount = 0.5, unit = "tsp" },
-  { id = "gram-flour", amount = 1, unit = "cup" },
+  { id = "gram-flour", amount = 1.75, unit = "cup" },
   { id = "carom-seeds", amount = 0.5, unit = "tsp" },
   { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
   { id = "green-chutney", amount = 3, unit = "tbsp" },
   { id = "oil", amount = 2, unit = "cup" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 0.5, unit = "cup" },
+  { id = "water", amount = 200, unit = "ml" },
 ]
 steps = [
   "Boil the potatoes until tender, peel and mash them. Finely chop the green chillies and grate the ginger.",
@@ -769,7 +769,7 @@ moods = ["creamy", "sweet-sour"]
 weather = ["cool-down"]
 also_known_as = ["dahi bhalle"]
 ingredients = [
-  { id = "urad-dal", amount = 1, unit = "cup" },
+  { id = "urad-dal", amount = 0.5, unit = "cup" },
   { id = "ginger", amount = 10, unit = "g" },
   { id = "green-chillies", amount = 1, unit = "piece" },
   { id = "curd", amount = 3, unit = "cup" },
@@ -800,14 +800,15 @@ id = "01a188aa-f1ed-790d-ba6f-b70ded489d70"
 name = "Chole Tikki Chaat"
 serves = 4
 prep_minutes = 30
-cook_minutes = 40
+cook_minutes = 60
+plan_ahead = { wait_minutes = 480, note = "soak the chickpeas overnight" }
 cuisine = "street-food"
 courses = ["snacks-starters"]
 moods = ["tangy", "spicy", "hearty"]
 ingredients = [
   { id = "potato", amount = 4, unit = "medium" },
   { id = "cornflour", amount = 2, unit = "tbsp" },
-  { id = "chickpeas", amount = 1.5, unit = "cup" },
+  { id = "chickpeas", amount = 0.75, unit = "cup" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tsp" },
@@ -820,16 +821,17 @@ ingredients = [
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "oil", amount = 5, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 1, unit = "cup" },
+  { id = "water", amount = 3, unit = "cup" },
 ]
 steps = [
+  "Rinse the chickpeas and soak them overnight in plenty of water.",
   "Boil the potatoes until tender, peel and mash them while warm. Mix in the cornflour and salt and shape into flat patties.",
-  "Soak and boil the chickpeas until soft, or use them ready-cooked.",
+  "Drain the soaked chickpeas and pressure cook them with salt and most of the water for 3 to 4 whistles, until soft enough to crush between your fingers.",
   "Heat most of the oil on a heavy griddle over medium heat. Fry the patties for 5 minutes on each side, until crisp and golden.",
   "Finely chop the onion and tomato.",
   "Heat the rest of the oil in a pan over medium heat. Cook half the onion for 5 minutes, until soft, then add the ginger garlic paste and stir for 1 minute.",
   "Add the tomato and chole masala and cook for 4 minutes, until soft.",
-  "Add the chickpeas and the water and simmer for 10 minutes, mashing a few chickpeas, until thick.",
+  "Add the chickpeas and the rest of the water and simmer for 10 minutes, mashing a few chickpeas, until thick.",
   "Put a couple of patties on each plate, crush them lightly and ladle the chickpeas over.",
   "Top with the whisked curd, the green chutney and tamarind chutney, the rest of the onion, the sev, the chaat masala and the coriander leaves. Serve at once.",
 ]
@@ -840,7 +842,7 @@ name = "Matar Kulcha"
 serves = 4
 prep_minutes = 25
 cook_minutes = 60
-plan_ahead = { wait_minutes = 600, note = "soak overnight" }
+plan_ahead = { wait_minutes = 720, note = "soak overnight; rest the dough 2 hours" }
 image = { version = "239fd1470f30", sizes = [400, 800], alt = "Matar kulcha, white pea curry with chopped toppings and two kulchas" }
 cuisine = "street-food"
 courses = ["mains", "snacks-starters"]
@@ -848,7 +850,7 @@ moods = ["tangy", "spicy"]
 also_known_as = ["matar kulche"]
 pairs_with = ["01a188e4-2cd9-7089-b3e0-c0fefca8075b", "01a188e4-2cf4-7621-bf6d-c0b7d6bd2ae4"]  # Laccha Onion, Lassi
 ingredients = [
-  { id = "dried-white-peas", amount = 1, unit = "cup" },
+  { id = "dried-white-peas", amount = 1.5, unit = "cup" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
@@ -870,9 +872,9 @@ ingredients = [
 ]
 steps = [
   "Rinse the dried white peas and soak them overnight in plenty of water. Drain.",
-  "Pressure cook them with salt and most of the water for 4 whistles, until soft but still whole.",
+  "For the kulcha, mix the all-purpose flour with the baking powder, baking soda, sugar and salt. Add the curd and enough of the water to knead a soft, smooth dough. Cover and rest for 2 hours.",
+  "Pressure cook the soaked dried white peas with salt and most of the remaining water for 4 whistles, until soft but still whole.",
   "Mash a few of the dried white peas to thicken the liquid. Stir in the cumin powder, red chilli powder and chaat masala and simmer for 5 minutes.",
-  "For the kulcha, mix the all-purpose flour with the baking powder, baking soda, sugar and salt. Add the curd and enough of the remaining water to knead a soft, smooth dough. Cover and rest for 2 hours.",
   "Divide the dough into golf-ball-sized balls and roll each into an oval about 5 mm thick.",
   "Cook each kulcha on a hot griddle over medium heat for 1 to 2 minutes per side, until puffed and spotted brown. Brush with the butter.",
   "Finely chop the onion, tomato, green chillies and ginger.",

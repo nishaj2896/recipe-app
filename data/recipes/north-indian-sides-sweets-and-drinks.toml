@@ -36,7 +36,7 @@ id = "01a15175-3c26-7418-8595-c4174264ab0c"
 name = "Cucumber Raita"
 serves = 4
 prep_minutes = 10
-cook_minutes = 0
+cook_minutes = 2
 image = { version = "b9eb7c179535", sizes = [400, 800], alt = "Cucumber raita with coriander" }
 cuisine = "north-indian"
 courses = ["sides"]
@@ -46,15 +46,16 @@ also_known_as = ["kheera raita"]
 pairs_with = ["01a15175-3c1c-71e8-a493-8702aa35c9e3", "01a188e4-2cc5-7d1d-8441-6a87ddb91dee", "01a188ac-0599-7b01-a8c0-c7e57b87d415", "01a188e4-2cc1-7d6c-91e0-de20898e32ce"]  # Chicken Biryani, Vegetable Biryani, Aloo Paratha, Mutton Biryani
 ingredients = [
   { id = "curd", amount = 2, unit = "cup" },
-  { id = "cucumber", amount = 1, unit = "medium" },
-  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "cucumber", amount = 2, unit = "medium" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "coriander-leaves", amount = 1, unit = "tbsp" },
 ]
 steps = [
+  "Dry-roast the cumin seeds in a small pan over medium-low heat for 1 to 2 minutes, until a shade darker and fragrant, then cool and crush them to a powder.",
   "Grate the cucumber and squeeze it well in your hands to drain off the liquid.",
   "Whisk the curd until smooth.",
-  "Stir in the cucumber, cumin powder and salt.",
+  "Stir in the cucumber, crushed roasted cumin and salt.",
   "Chop the coriander leaves and scatter them over.",
   "Chill until you serve it.",
 ]
@@ -76,12 +77,14 @@ ingredients = [
   { id = "milk", amount = 1, unit = "cup" },
   { id = "ginger", amount = 5, unit = "g" },
   { id = "green-cardamom", amount = 2, unit = "piece" },
+  { id = "cloves", amount = 2, unit = "piece" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
   { id = "sugar", amount = 2, unit = "tsp" },
   { id = "water", amount = 1, unit = "cup" },
 ]
 steps = [
-  "Crush the ginger and green cardamom lightly.",
-  "Bring the water to a boil in a small pan with the ginger and cardamom, and simmer for 2 minutes.",
+  "Lightly crush the ginger, green cardamom, cloves and cinnamon.",
+  "Bring the water to a boil in a small pan with the crushed spices and simmer for 2 minutes, until fragrant.",
   "Add the black tea and simmer for 1 minute, until the colour deepens to a dark amber.",
   "Pour in the milk and add the sugar.",
   "Bring it back to a rolling boil and let it rise up the pan, then lower the heat. Let it rise once more.",
@@ -164,7 +167,7 @@ ingredients = [
   { id = "water", amount = 1, unit = "cup" },
 ]
 steps = [
-  "Warm the water and soak the boondi in it for 5 minutes, until soft. Squeeze them gently. Skip this step if you like them crunchy.",
+  "Warm the water and soak the boondi in it for 8 to 10 minutes, until soft right through but not mushy. Squeeze them gently. Skip this step if you like them crunchy.",
   "Whisk the curd until smooth with the black salt and salt.",
   "Fold in the boondi.",
   "Dry roast the cumin powder in a pan for 30 seconds, until it darkens slightly.",
@@ -187,7 +190,7 @@ ingredients = [
   { id = "coriander-leaves", amount = 1, unit = "cup" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "ginger", amount = 10, unit = "g" },
-  { id = "lemon", amount = 1, unit = "medium" },
+  { id = "lemon", amount = 0.5, unit = "medium" },
   { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
   { id = "sugar", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
@@ -358,7 +361,7 @@ id = "01a188e4-2ce2-77ff-91f5-6fed7d3942ac"
 name = "Moong Dal Halwa"
 serves = 6
 prep_minutes = 10
-cook_minutes = 50
+cook_minutes = 55
 plan_ahead = { wait_minutes = 240, note = "soak for 4 hours" }
 image = { version = "279f0fa34f9f", sizes = [400, 800], alt = "Moong dal halwa with chopped almonds and pistachios" }
 cuisine = "north-indian"
@@ -374,7 +377,7 @@ ingredients = [
   { id = "green-cardamom", amount = 5, unit = "piece" },
   { id = "almonds", amount = 20, unit = "g" },
   { id = "pistachios", amount = 15, unit = "g" },
-  { id = "water", amount = 0.5, unit = "cup" },
+  { id = "water", amount = 1.25, unit = "cup" },
 ]
 steps = [
   "Rinse the moong dal and soak it for 4 hours. Drain well.",
@@ -382,7 +385,7 @@ steps = [
   "Melt the ghee in a heavy pan over low heat and add the dal paste.",
   "Cook for 30 to 35 minutes, stirring constantly. It turns lumpy at first, then loosens, turns golden brown and smells nutty.",
   "Warm the milk with the rest of the water, the sugar and saffron.",
-  "Pour it in carefully and keep stirring for 5 minutes, until it is absorbed and the ghee separates.",
+  "Pour it in carefully and keep stirring for 6 to 8 minutes, until it is absorbed, the halwa comes together and the ghee separates.",
   "Crush the green cardamom and grind the seeds. Stir them in, top with the chopped almonds and pistachios and serve warm.",
 ]
 
@@ -398,9 +401,9 @@ courses = ["desserts"]
 moods = ["sweet", "creamy"]
 also_known_as = ["vermicelli kheer"]
 ingredients = [
-  { id = "indian-vermicelli", amount = 0.5, unit = "cup" },
+  { id = "indian-vermicelli", amount = 1, unit = "cup" },
   { id = "milk", amount = 1, unit = "l" },
-  { id = "sugar", amount = 0.33, unit = "cup" },
+  { id = "sugar", amount = 0.5, unit = "cup" },
   { id = "ghee", amount = 1, unit = "tbsp" },
   { id = "green-cardamom", amount = 4, unit = "piece" },
   { id = "almonds", amount = 15, unit = "g" },
@@ -412,7 +415,7 @@ steps = [
   "Break the Indian vermicelli into short pieces.",
   "Heat the ghee in a heavy pan over medium-low heat. Roast the vermicelli for 3 to 4 minutes, stirring, until golden.",
   "Pour in the milk and bring to a boil.",
-  "Simmer for 10 to 12 minutes, stirring often, until the vermicelli is soft and the milk thickens slightly.",
+  "Simmer for 10 to 12 minutes, stirring often, until the vermicelli is soft and the kheer is creamy and lightly thickened.",
   "Crush the green cardamom and grind the seeds. Add them with the sugar, saffron and raisins and simmer for 3 minutes.",
   "Top with the chopped almonds and pistachios. Serve warm or chilled; it thickens as it cools.",
 ]
@@ -423,7 +426,7 @@ name = "Phirni"
 serves = 4
 prep_minutes = 10
 cook_minutes = 30
-plan_ahead = { wait_minutes = 120, note = "chill for 2 hours" }
+plan_ahead = { wait_minutes = 150, note = "soak the rice, then chill for 2 hours" }
 image = { version = "7e22f460c84f", sizes = [400, 800], alt = "Phirni in a clay bowl with sliced pistachios and almonds" }
 cuisine = "north-indian"
 courses = ["desserts"]
@@ -488,7 +491,7 @@ name = "Rasmalai"
 serves = 6
 prep_minutes = 30
 cook_minutes = 60
-plan_ahead = { wait_minutes = 240, note = "chill for 4 hours" }
+plan_ahead = { wait_minutes = 270, note = "hang the chenna, then chill for 4 hours" }
 image = { version = "18a29c09b39c", sizes = [400, 800], alt = "Rasmalai in saffron milk with sliced pistachios and almonds" }
 cuisine = "east-indian"
 courses = ["desserts"]
@@ -542,7 +545,7 @@ ingredients = [
 steps = [
   "Trim the crusts from the white bread and cut each slice into triangles.",
   "Heat the ghee in a pan over medium heat. Fry the triangles for 1 to 2 minutes per side, until crisp and golden. Drain.",
-  "Simmer the milk in a heavy pan for 25 to 30 minutes, stirring and scraping the sides, until reduced to about a third.",
+  "Simmer the milk in a heavy, wide pan over medium-low heat for 25 to 30 minutes, stirring and scraping the thickened milk off the sides back in, until reduced by half, thick and creamy.",
   "Crush the green cardamom and grind the seeds. Add them to the milk with a third of the sugar and the saffron. This is the rabri.",
   "Boil the rest of the sugar with the water for 3 minutes into a light syrup.",
   "Dip each fried triangle in the syrup for a few seconds and arrange them on a plate.",
@@ -562,7 +565,7 @@ moods = ["sweet"]
 also_known_as = ["besan laddu"]
 ingredients = [
   { id = "gram-flour", amount = 2, unit = "cup" },
-  { id = "ghee", amount = 0.75, unit = "cup" },
+  { id = "ghee", amount = 0.5, unit = "cup" },
   { id = "icing-sugar", amount = 1, unit = "cup" },
   { id = "green-cardamom", amount = 5, unit = "piece" },
   { id = "almonds", amount = 20, unit = "g" },
@@ -573,7 +576,7 @@ steps = [
   "Take the pan off the heat and let the mixture cool until just warm to the touch.",
   "Crush the green cardamom and grind the seeds. Chop the almonds.",
   "Mix in the icing sugar, cardamom and almonds.",
-  "While the mixture is still warm, press portions firmly in your palm and roll them into round ladoos. If it crumbles, warm it slightly.",
+  "While the mixture is still warm, press portions firmly in your palm and roll them into round ladoos. If it crumbles, warm it slightly; if it is too soft to hold its shape, chill it for a few minutes.",
 ]
 
 [[recipe]]
@@ -582,7 +585,7 @@ name = "Kulfi"
 serves = 6
 prep_minutes = 15
 cook_minutes = 45
-plan_ahead = { wait_minutes = 360, note = "freeze for 6 hours" }
+plan_ahead = { wait_minutes = 480, note = "freeze for 8 hours or overnight" }
 image = { version = "13d05fc661ad", sizes = [400, 800], alt = "Two cone shaped kulfis" }
 cuisine = "north-indian"
 courses = ["desserts"]
@@ -602,7 +605,7 @@ steps = [
   "Simmer for 35 to 40 minutes, stirring and scraping the thickened milk off the sides back in, until it reduces to about a third.",
   "Crush the green cardamom and grind the seeds. Stir them in with the condensed milk and saffron and simmer for 5 minutes.",
   "Let it cool completely, then stir in the finely chopped pistachios and almonds.",
-  "Pour into kulfi moulds or small cups, cover and freeze for at least 6 hours.",
+  "Pour into kulfi moulds or small cups, cover and freeze for at least 8 hours, or overnight, until firm right through.",
   "To serve, roll the moulds between your palms for a few seconds to loosen the kulfi.",
 ]
 
@@ -695,7 +698,7 @@ name = "Thandai"
 serves = 4
 prep_minutes = 15
 cook_minutes = 10
-plan_ahead = { wait_minutes = 240, note = "soak for 4 hours" }
+plan_ahead = { wait_minutes = 120, note = "soak the nuts and seeds for 2 hours" }
 cuisine = "north-indian"
 courses = ["drinks"]
 moods = ["sweet", "creamy"]
@@ -711,12 +714,13 @@ ingredients = [
   { id = "green-cardamom", amount = 6, unit = "piece" },
   { id = "saffron", amount = 1, unit = "pinch" },
   { id = "rose-water", amount = 1, unit = "tsp" },
-  { id = "sugar", amount = 0.5, unit = "cup" },
+  { id = "sugar", amount = 0.25, unit = "cup" },
+  { id = "water", amount = 0.5, unit = "cup" },
 ]
 steps = [
-  "Put the almonds, cashews, melon seeds, poppy seeds, fennel seeds, black pepper and green cardamom in a bowl. Cover with a little of the milk and soak for 4 hours.",
-  "Grind them to a very fine paste.",
-  "Warm the rest of the milk with the sugar and saffron, stirring, until the sugar dissolves. Let it cool.",
+  "Put the almonds, cashews, melon seeds, poppy seeds, fennel seeds, black pepper and green cardamom in a bowl. Cover with the warm water and soak for 2 hours, until the almonds are soft.",
+  "Grind them with the soaking water to a very fine paste.",
+  "Warm the milk with the sugar and saffron, stirring, until the sugar dissolves. Let it cool.",
   "Stir in the paste, then strain through a fine sieve, pressing to get all the liquid out.",
-  "Stir in the rose water and chill well before serving.",
+  "Stir in the rose water, taste for sweetness and chill well before serving.",
 ]

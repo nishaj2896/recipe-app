@@ -21,21 +21,22 @@ ingredients = [
   { id = "tofu", amount = 300, unit = "g" },
   { id = "broccoli", amount = 1, unit = "medium" },
   { id = "bell-pepper", amount = 1, unit = "medium" },
-  { id = "soy-sauce", amount = 2, unit = "tbsp" },
+  { id = "soy-sauce", amount = 3, unit = "tbsp" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "ginger", amount = 10, unit = "g" },
   { id = "sesame-oil", amount = 2, unit = "tbsp" },
-  { id = "cornflour", amount = 1, unit = "tbsp" },
-  { id = "water", amount = 0.25, unit = "cup" },
+  { id = "cornflour", amount = 1.5, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tbsp" },
+  { id = "water", amount = 0.5, unit = "cup" },
 ]
 steps = [
   "Wrap the tofu in a clean cloth and press it under a heavy pan for 10 minutes to squeeze out the liquid.",
-  "Cut the tofu into 2 cm cubes and toss with the cornflour.",
+  "Cut the tofu into 2 cm cubes and toss with most of the cornflour.",
   "Cut the broccoli into small florets and the bell pepper into strips. Finely chop the garlic and ginger.",
   "Heat the sesame oil in a wok over medium-high heat. Fry the tofu for 6 to 8 minutes, turning, until golden on all sides. Lift it out.",
   "Add the garlic and ginger and stir-fry for 30 seconds.",
-  "Add the broccoli and the water, cover and cook for 3 minutes, until bright green and just tender.",
-  "Add the bell pepper, tofu and soy sauce and toss for 2 minutes, until glossy. Serve hot.",
+  "Add the broccoli and a splash of the water, cover and cook for 3 minutes, until bright green and just tender.",
+  "Stir the soy sauce, sugar, the rest of the cornflour and the rest of the water together. Add the bell pepper and tofu, pour in the sauce and toss over high heat for 1 to 2 minutes, until the sauce thickens and coats everything in a glossy glaze. Serve hot.",
 ]
 
 [[recipe]]
@@ -46,9 +47,8 @@ prep_minutes = 10
 cook_minutes = 25
 cuisine = "european"
 courses = ["soups"]
-moods = ["tangy", "comforting", "creamy"]
+moods = ["tangy", "comforting"]
 weather = ["rainy-day-cosy", "under-the-weather"]
-also_known_as = ["cream of tomato soup"]
 pairs_with = ["01a18c1e-2c1d-79cb-bab9-f3536cfb8fde", "01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a18ba9-fddc-79b7-af5d-a34b3e70e16e"]  # Grilled Cheese Sandwich, Focaccia, Cheese Chilli Toast
 ingredients = [
   { id = "tomato", amount = 8, unit = "medium" },
@@ -317,7 +317,7 @@ ingredients = [
   { id = "olives", amount = 0.33, unit = "cup" },
   { id = "mozzarella", amount = 150, unit = "g" },
   { id = "basil", amount = 0.33, unit = "cup" },
-  { id = "red-wine-vinegar", amount = 2, unit = "tbsp" },
+  { id = "red-wine-vinegar", amount = 3, unit = "tbsp" },
   { id = "extra-virgin-olive-oil", amount = 0.33, unit = "cup" },
   { id = "dried-oregano", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
@@ -398,7 +398,7 @@ id = "01a18c22-48bd-78ec-a5d7-d5967007911f"
 name = "Buddha Bowl"
 serves = 2
 prep_minutes = 20
-cook_minutes = 30
+cook_minutes = 45
 cuisine = "american-british"
 courses = ["mains"]
 moods = ["fresh-herby", "light", "savoury"]
@@ -420,7 +420,7 @@ ingredients = [
   { id = "water", amount = 2, unit = "cup" },
 ]
 steps = [
-  "Rinse the brown rice and simmer it in most of the water in a covered pan on low heat for 25 to 30 minutes, until tender.",
+  "Rinse the brown rice and simmer it in most of the water in a covered pan on low heat for 40 to 45 minutes, until tender and the water is absorbed. Rest covered for 5 minutes.",
   "Heat the oven to 200°C. Cube the sweet potato and cut the broccoli into florets. Drain the chickpeas and pat dry.",
   "Toss them with the olive oil, smoked paprika and salt on a tray. Roast for 25 minutes, until the sweet potato is tender and the chickpeas are crisp.",
   "Whisk the tahini with the lemon juice, the rest of the water and a little salt until smooth and pourable.",
