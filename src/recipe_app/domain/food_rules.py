@@ -50,6 +50,7 @@ READY_MADE_WITH_ALLIUMS: frozenset[str] = frozenset(
         "kimchi",
         "kitchen-king-masala",
         "lemon-pepper",
+        "mango-chutney",
         "meat-masala",
         "pasta-sauce",
         "pesto",

@@ -40,7 +40,7 @@ steps = [
 [[recipe]]
 id = "01a18c16-b1f7-7efc-a15b-2215d35ab4bd"
 name = "Hummus"
-serves = 6
+serves = 10
 prep_minutes = 10
 cook_minutes = 0
 image = { version = "3e87723a29b7", sizes = [400, 800], alt = "Hummus with a swirl of olive oil and paprika" }
@@ -52,7 +52,7 @@ pairs_with = ["01a18c16-b1fb-7119-aad6-b093cf759ea7", "01a18c16-b1fe-74e7-bca1-b
 ingredients = [
   { id = "chickpeas", amount = 2, unit = "can" },
   { id = "tahini", amount = 0.33, unit = "cup" },
-  { id = "lemon", amount = 1, unit = "large" },
+  { id = "lemon", amount = 2, unit = "large" },
   { id = "garlic", amount = 1, unit = "clove" },
   { id = "cumin-powder", amount = 0.5, unit = "tsp" },
   { id = "extra-virgin-olive-oil", amount = 2, unit = "tbsp" },
@@ -223,9 +223,9 @@ ingredients = [
   { id = "curd", amount = 1, unit = "cup" },
   { id = "lemon", amount = 1, unit = "large" },
   { id = "garlic", amount = 4, unit = "clove" },
-  { id = "cumin-powder", amount = 1, unit = "tsp" },
-  { id = "paprika", amount = 1, unit = "tsp" },
-  { id = "coriander-powder", amount = 1, unit = "tsp" },
+  { id = "cumin-powder", amount = 2, unit = "tsp" },
+  { id = "paprika", amount = 2, unit = "tsp" },
+  { id = "coriander-powder", amount = 1.5, unit = "tsp" },
   { id = "ground-cinnamon", amount = 0.25, unit = "tsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "olive-oil", amount = 2, unit = "tbsp" },
@@ -803,14 +803,14 @@ courses = ["mains"]
 moods = ["savoury", "comforting", "hearty"]
 pairs_with = ["01a18c16-b200-746a-9aa1-ae1a0b39d650", "01a18c16-b1f7-7efc-a15b-2215d35ab4bd"]  # Fattoush, Hummus
 ingredients = [
-  { id = "chicken", amount = 1.2, unit = "kg" },
+  { id = "chicken", amount = 900, unit = "g" },
   { id = "freekeh", amount = 1.5, unit = "cup" },
   { id = "onion", amount = 1, unit = "large" },
   { id = "olive-oil", amount = 2, unit = "tbsp" },
   { id = "butter", amount = 2, unit = "tbsp" },
   { id = "allspice", amount = 1, unit = "tsp" },
   { id = "ground-cinnamon", amount = 0.5, unit = "tsp" },
-  { id = "chicken-stock", amount = 4, unit = "cup" },
+  { id = "chicken-stock", amount = 3, unit = "cup" },
   { id = "almond-flakes", amount = 0.33, unit = "cup" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
   { id = "parsley", amount = 2, unit = "tbsp" },
@@ -821,7 +821,7 @@ steps = [
   "Rinse the freekeh well and drain. Chop the onion.",
   "Heat the olive oil in a heavy pot over medium-high heat. Brown the chicken for 4 minutes a side and lift it out.",
   "Lower the heat, add half the butter and fry the onion for 8 minutes, until soft and golden. Stir in the freekeh and the rest of the allspice for 2 minutes.",
-  "Add the chicken stock and season with salt. Nestle the chicken back in, bring to a boil, then cover and simmer on low heat for 35 to 40 minutes, until the freekeh is tender and the chicken is cooked through.",
+  "Add the chicken stock and season with salt. Nestle the chicken back in, bring to a boil, then cover and simmer on low heat for 35 to 40 minutes, until the freekeh is tender, the stock is absorbed and the chicken is cooked through.",
   "Fry the almond flakes in the rest of the butter for 2 minutes, until golden.",
   "Taste the freekeh and adjust the salt. Serve with the almond flakes and chopped parsley scattered over.",
 ]
