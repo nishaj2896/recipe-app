@@ -1,4 +1,4 @@
-"""The recipe files are in canonical form (ADR-0028, phase 0)."""
+"""The data files are in canonical form (ADR-0028, phase 0)."""
 
 import json
 import tomllib
@@ -7,24 +7,66 @@ from pathlib import Path
 import pytest
 
 from recipe_app.infra.canonical_toml import (
+    CATALOG_TABLES,
     CanonicalError,
+    format_catalog_file,
+    format_data_dir,
     format_recipe_file,
     format_recipes_dir,
 )
 
-RECIPES = Path(__file__).resolve().parents[2] / "data" / "recipes"
+DATA = Path(__file__).resolve().parents[2] / "data"
+RECIPES = DATA / "recipes"
 
 
-def test_every_recipe_file_is_in_canonical_form() -> None:
+def test_every_data_file_is_in_canonical_form() -> None:
     differ = [
         name
-        for name, text in format_recipes_dir(RECIPES).items()
-        if (RECIPES / name).read_text(encoding="utf-8") != text
+        for name, text in format_data_dir(DATA).items()
+        if (DATA / name).read_text(encoding="utf-8") != text
     ]
     assert differ == [], (
-        "run `uv run python scripts/format_recipes.py` to write these in "
+        "run `uv run python scripts/format_data.py` to write these in "
         f"canonical form: {differ}"
     )
+
+
+@pytest.mark.parametrize("name", sorted(CATALOG_TABLES))
+def test_the_catalog_files_keep_every_value_and_its_type(name: str) -> None:
+    original = tomllib.loads((DATA / name).read_text(encoding="utf-8"))
+    text = format_catalog_file(name, original)
+    assert json.dumps(tomllib.loads(text), sort_keys=True) == json.dumps(
+        original, sort_keys=True
+    )
+
+
+def test_catalog_layout() -> None:
+    tables = {
+        "ingredient": [
+            {"jain": False, "diet": "vegan", "name": "X", "id": "x", "class": "A"},
+        ],
+        "category": [{"position": 10, "name": "C", "id": "c"}],
+    }
+    assert format_catalog_file("ingredients.v1.toml", tables) == (
+        '[[category]]\nid = "c"\nname = "C"\nposition = 10\n\n'
+        '[[ingredient]]\nid = "x"\nname = "X"\nclass = "A"\ndiet = "vegan"\n'
+        "jain = false\n"
+    )
+
+
+@pytest.mark.parametrize(
+    ("name", "tables"),
+    [
+        ("other.toml", {}),
+        ("ingredients.v1.toml", {"spice": []}),
+        ("unit-weights.v1.toml", {"weight": [{"id": "a", "colour": "red"}]}),
+    ],
+)
+def test_catalog_refuses_what_it_has_no_place_for(
+    name: str, tables: dict[str, object]
+) -> None:
+    with pytest.raises(CanonicalError):
+        format_catalog_file(name, tables)
 
 
 def test_the_canonical_form_keeps_every_value_and_its_type() -> None:

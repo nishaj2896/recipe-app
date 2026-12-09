@@ -1,12 +1,12 @@
-"""The one way a recipe file is written (ADR-0028, phase 0).
+"""The one way a data file is written (ADR-0028, phase 0).
 
-Every file in `data/recipes/` is exactly what `format_recipe_file` writes for
-the recipes it holds: fixed key order, one layout, no hand-written comments.
-Each `pairs_with` line ends in a comment naming the recipes it points at;
-the writer generates it from the recipes themselves, so it is always right.
-The same function will write the private mirror once the database is the
-source (ADR-0028 rule 7), so a database export can be compared with the files
-byte for byte.
+Every file in `data/` (the recipe files and the three catalog files) is
+exactly what this module writes for the rows it holds: a fixed key order, one
+layout, no hand-written comments. Each recipe's `pairs_with` line ends in a
+comment naming the recipes it points at; the writer generates it from the
+recipes themselves, so it is always right. The same functions will write the
+private mirror once the database is the source (ADR-0028 rule 7), so a
+database export can be compared with the files byte for byte.
 
 It works on the parsed TOML (the plain dicts `tomllib` returns), not on the
 domain types, so it writes back exactly the values the file holds and nothing
@@ -44,6 +44,49 @@ INLINE_KEYS: Mapping[str, tuple[str, ...]] = {
     "image": ("version", "sizes", "alt"),
     "ingredients": ("id", "amount", "unit", "nutrients", "to_taste"),
 }
+# The catalog files: each table name, and the order its keys are written in.
+CATALOG_TABLES: Mapping[str, Mapping[str, tuple[str, ...]]] = {
+    "ingredients.v1.toml": {
+        "category": ("id", "name", "position", "retired"),
+        "ingredient": (
+            "id",
+            "name",
+            "class",
+            "kind",
+            "diet",
+            "category",
+            "image",
+            "search_terms",
+            "allergens",
+            "jain",
+            "note",
+            "retired",
+        ),
+    },
+    "nutrients.v1.toml": {
+        "nutrients": (
+            "id",
+            "variant_of",
+            "fdc_id",
+            "fdc_name",
+            "state",
+            "kcal",
+            "protein_g",
+            "carbs_g",
+            "fat_g",
+            "fibre_g",
+            "sugar_g",
+            "proxy",
+            "proxy_reason",
+            "iron_mg",
+            "iron_note",
+            "edible",
+            "edible_note",
+            "note",
+        ),
+    },
+    "unit-weights.v1.toml": {"weight": ("id", "unit", "grams")},
+}
 # Arrays written one item per line; every other array stays on one line.
 MULTILINE = frozenset({"ingredients", "steps"})
 
@@ -78,6 +121,43 @@ def format_recipes_dir(directory: Path) -> dict[str, str]:
         recipe["id"]: recipe["name"] for recipes in files.values() for recipe in recipes
     }
     return {name: format_recipe_file(recipes, names) for name, recipes in files.items()}
+
+
+def format_catalog_file(name: str, tables: Mapping[str, Any]) -> str:
+    """The canonical text of the catalog file `name` holding `tables` (the
+    dict `tomllib` returns): each table's rows in order, tables in the fixed
+    order above."""
+    layout = CATALOG_TABLES.get(name)
+    if layout is None:
+        raise CanonicalError(f"{name}: not a catalog file")
+    unknown = set(tables) - set(layout)
+    if unknown:
+        raise CanonicalError(f"{name}: no canonical place for {sorted(unknown)}")
+    blocks = []
+    for table, keys in layout.items():
+        for row in tables.get(table, []):
+            extra = set(row) - set(keys)
+            if extra:
+                raise CanonicalError(
+                    f"{name} [[{table}]] {row.get('id')!r}: "
+                    f"no canonical place for {sorted(extra)}"
+                )
+            lines = [f"[[{table}]]"]
+            lines.extend(f"{k} = {_value(row[k], k)}" for k in keys if k in row)
+            blocks.append("\n".join(lines) + "\n")
+    return "\n".join(blocks)
+
+
+def format_data_dir(data_dir: Path) -> dict[str, str]:
+    """The canonical text of every data file, by path relative to `data_dir`."""
+    texts = {
+        f"recipes/{name}": text
+        for name, text in format_recipes_dir(data_dir / "recipes").items()
+    }
+    for name in CATALOG_TABLES:
+        raw = (data_dir / name).read_text(encoding="utf-8")
+        texts[name] = format_catalog_file(name, tomllib.loads(raw))
+    return texts
 
 
 def _recipe(recipe: Mapping[str, Any], names: Mapping[str, str]) -> str:

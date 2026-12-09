@@ -1,8 +1,3 @@
-# Grams for each unit a counted ingredient is written in (ADR-0020 rule 3).
-# g and kg need no entry. Spoons and ml follow the ingredient's cup weight (1 cup = 240 ml, 16 tbsp, 48 tsp).
-# A can of a bean mapped to dried beans weighs the dried beans it holds (about 95 g for a 400 g can).
-# Cup and size weights come from USDA FoodData Central portion data where it has one, else a standard kitchen weight.
-
 [[weight]]
 id = "00-flour"
 unit = "cup"

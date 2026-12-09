@@ -31,6 +31,8 @@ INGREDIENT_FIELDS = frozenset(
         "allergens",
         "jain",
         "image",
+        # A note for people editing the catalog; nothing reads it at runtime.
+        "note",
     }
 )
 
@@ -225,6 +227,10 @@ def _parse_ingredients(
         retired = _retired(row, where, problems)
         allergens = _allergens(row, where, problems)
         jain = _jain(row, diet, where, problems)
+        if "note" in row and (
+            not isinstance(row["note"], str) or not row["note"].strip()
+        ):
+            problems.append(f"{where}: note must be text")
         image_problems: list[str] = []
         image = parse_image(row.get("image"), image_problems)
         problems.extend(f"{where}: {problem}" for problem in image_problems)

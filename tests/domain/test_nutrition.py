@@ -284,6 +284,24 @@ def test_badges_follow_the_thresholds(
             b"",
             "variant_of must be text",
         ),
+        (
+            b'[[nutrients]]\nid = "x"\nfdc_id = 1\nstate = "raw"\n'
+            b"kcal = 1\nproxy = true\n",
+            b"",
+            "proxy = true and proxy_reason go together",
+        ),
+        (
+            b'[[nutrients]]\nid = "x"\nfdc_id = 1\nstate = "raw"\n'
+            b'kcal = 1\nproxy_reason = "closest record: y"\n',
+            b"",
+            "proxy = true and proxy_reason go together",
+        ),
+        (
+            b'[[nutrients]]\nid = "x"\nfdc_id = 1\nstate = "raw"\n'
+            b'kcal = 1\nfdc_name = " "\n',
+            b"",
+            "fdc_name must be text",
+        ),
         (b"", b'[[weight]]\nid = "x"\nunit = "g"\ngrams = 1\n', "needs no weight"),
         (b"", b'[[weight]]\nid = "x"\nunit = "inch"\ngrams = 1\n', "unknown unit"),
         (b"", b'[[weight]]\nid = "x"\nunit = "cup"\ngrams = 0\n', "grams must be"),

@@ -55,6 +55,11 @@ FRYING_FATS = frozenset({"ghee"})
 MASS_GRAMS = {Unit.G: 1.0, Unit.KG: 1000.0}
 STATES = frozenset({"dry", "raw", "cooked", "as-sold"})
 NUTRIENT_FIELDS = ("kcal", "protein_g", "carbs_g", "fat_g", "fibre_g", "sugar_g")
+# Where a value comes from, kept with it (ADR-0028 phase 0): the USDA
+# record's name, why a proxy record stands in, where an iron value comes from,
+# what the edible share leaves out, and any other note. Text only; nothing
+# reads them at runtime.
+NOTE_FIELDS = ("fdc_name", "proxy_reason", "iron_note", "edible_note", "note")
 NUTRIENTS_ENTRY_FIELDS = frozenset(
     {
         "id",
@@ -65,6 +70,7 @@ NUTRIENTS_ENTRY_FIELDS = frozenset(
         "variant_of",
         "iron_mg",
         *NUTRIENT_FIELDS,
+        *NOTE_FIELDS,
     }
 )
 WEIGHT_ENTRY_FIELDS = frozenset({"id", "unit", "grams"})
@@ -339,6 +345,12 @@ def _parse_nutrients(raw: bytes, problems: list[str]) -> dict[str, Nutrients]:
             problems.append(f"{where}: state must be one of {sorted(STATES)}")
         if "proxy" in row and type(row["proxy"]) is not bool:
             problems.append(f"{where}: proxy must be true or false")
+        for field in NOTE_FIELDS:
+            note = row.get(field, "-")
+            if not isinstance(note, str) or not note.strip():
+                problems.append(f"{where}: {field} must be text")
+        if (row.get("proxy") is True) != ("proxy_reason" in row):
+            problems.append(f"{where}: proxy = true and proxy_reason go together")
         values: list[float] = []
         for field in NUTRIENT_FIELDS:
             value = row.get(field, 0 if field != "kcal" else None)

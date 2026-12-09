@@ -1,7 +1,3 @@
-# Every ingredient and category the app knows about (ADR-0002 rules 7 and 10).
-# Ids are append-only: retire an entry, never rename or delete it (ADR-0001 rule 2).
-# A new category and its first ingredient must land in the same PR, or the app won't start.
-
 [[category]]
 id = "vegetables"
 name = "Vegetables"
@@ -96,8 +92,6 @@ position = 180
 id = "drinks-and-water"
 name = "Drinks & water"
 position = 190
-
-# Vegetables
 
 [[ingredient]]
 id = "amaranth-leaves"
@@ -772,8 +766,8 @@ name = "Potato"
 class = "A"
 diet = "vegan"
 category = "vegetables"
-search_terms = ["aloo", "alu"]
 image = { version = "4b72ce3e8dee", sizes = [400, 800], alt = "Potato" }
+search_terms = ["aloo", "alu"]
 jain = false
 
 [[ingredient]]
@@ -923,8 +917,8 @@ name = "Spinach"
 class = "A"
 diet = "vegan"
 category = "vegetables"
-search_terms = ["palak"]
 image = { version = "66ca52addd43", sizes = [400, 800], alt = "Spinach" }
+search_terms = ["palak"]
 
 [[ingredient]]
 id = "spring-garlic"
@@ -969,8 +963,8 @@ name = "Sundakkai vathal"
 class = "A"
 diet = "vegetarian"
 category = "vegetables"
-allergens = ["dairy"]
 search_terms = ["dried turkey berries", "sundaikkai vathal", "sundakkai vatral", "turkey berry vathal"]
+allergens = ["dairy"]
 jain = false
 
 [[ingredient]]
@@ -1076,8 +1070,6 @@ diet = "vegan"
 category = "vegetables"
 image = { version = "3620c3c81d87", sizes = [400, 800], alt = "Zucchini" }
 search_terms = ["courgette"]
-
-# Meat & poultry
 
 [[ingredient]]
 id = "bacon"
@@ -1278,8 +1270,6 @@ name = "Turkey"
 class = "A"
 diet = "non_veg"
 category = "meat-and-poultry"
-
-# Fish & seafood
 
 [[ingredient]]
 id = "veal"
@@ -1582,8 +1572,6 @@ class = "A"
 diet = "non_veg"
 category = "fish-and-seafood"
 search_terms = ["fresh tuna"]
-
-# Tofu & plant proteins
 allergens = ["fish"]
 
 [[ingredient]]
@@ -1668,8 +1656,6 @@ diet = "vegan"
 category = "tofu-and-plant-proteins"
 image = { version = "3c53cdf566e5", sizes = [400, 800], alt = "Tofu" }
 search_terms = ["firm tofu"]
-
-# Dals & pulses
 allergens = ["soy"]
 
 [[ingredient]]
@@ -1970,8 +1956,6 @@ name = "Yellow split peas"
 class = "A"
 diet = "vegan"
 category = "dals-and-pulses"
-
-# Dairy & eggs
 
 [[ingredient]]
 id = "blue-cheese"
@@ -2393,8 +2377,6 @@ diet = "vegetarian"
 category = "dairy-and-eggs"
 image = { version = "c297368648a1", sizes = [400, 800], alt = "Whipping cream" }
 search_terms = ["double cream", "heavy cream"]
-
-# Plant-based milks
 allergens = ["dairy"]
 
 [[ingredient]]
@@ -2453,8 +2435,6 @@ class = "B"
 diet = "vegan"
 category = "plant-based-milks"
 search_terms = ["soya milk"]
-
-# Rice & grains
 allergens = ["soy"]
 
 [[ingredient]]
@@ -2759,8 +2739,6 @@ image = { version = "f7bd45d43047", sizes = [400, 800], alt = "Rolled oats" }
 search_terms = ["oats", "porridge oats"]
 allergens = ["gluten"]
 
-# Oats milled away from wheat and labelled gluten-free (ADR-0012 rule 18).
-# No recipe names it: in a pantry it counts as rolled and steel-cut oats.
 [[ingredient]]
 id = "gluten-free-oats"
 name = "Gluten-free oats"
@@ -2768,6 +2746,7 @@ class = "A"
 diet = "vegan"
 category = "rice-and-grains"
 search_terms = ["gf oats", "certified oats"]
+note = "Oats milled away from wheat and labelled gluten-free (ADR-0012 rule 18). No recipe names it: in a pantry it counts as rolled and steel-cut oats."
 
 [[ingredient]]
 id = "rye-berries"
@@ -2848,8 +2827,6 @@ name = "Wild rice"
 class = "A"
 diet = "vegan"
 category = "rice-and-grains"
-
-# Pasta & noodles
 
 [[ingredient]]
 id = "cannelloni-tubes"
@@ -2935,9 +2912,9 @@ id = "gnocchi"
 name = "Gnocchi"
 class = "A"
 diet = "vegetarian"
-jain = false
 category = "pasta-and-noodles"
 allergens = ["gluten"]
+jain = false
 
 [[ingredient]]
 id = "hakka-noodles"
@@ -3104,8 +3081,6 @@ class = "A"
 diet = "egg"
 category = "pasta-and-noodles"
 search_terms = ["dumpling wrappers", "gyoza wrappers"]
-
-# Bread, bakery & snacks
 allergens = ["gluten", "egg"]
 
 [[ingredient]]
@@ -3465,10 +3440,8 @@ diet = "vegan"
 category = "bread-bakery-and-snacks"
 image = { version = "d4af06f7e4c8", sizes = [400, 800], alt = "White bread" }
 search_terms = ["sandwich bread"]
-jain = false
-
-# Fruits
 allergens = ["gluten"]
+jain = false
 
 [[ingredient]]
 id = "apple"
@@ -3768,8 +3741,6 @@ class = "A"
 diet = "vegan"
 category = "fruits"
 
-# Fresh herbs
-
 [[ingredient]]
 id = "banana-leaves"
 name = "Banana leaves"
@@ -3820,8 +3791,8 @@ class = "S"
 kind = "fresh"
 diet = "vegan"
 category = "fresh-herbs"
-search_terms = ["kadi patta", "kari patta", "kadhi patta"]
 image = { version = "9b04bd68b9e0", sizes = [400, 800], alt = "Curry leaves" }
+search_terms = ["kadi patta", "kari patta", "kadhi patta"]
 
 [[ingredient]]
 id = "dill"
@@ -3940,8 +3911,6 @@ class = "B"
 diet = "vegan"
 category = "fresh-herbs"
 search_terms = ["haldi leaves", "haladi patra", "manjal ilai"]
-
-# Nuts, seeds & dried fruit
 
 [[ingredient]]
 id = "almond-butter"
@@ -4369,8 +4338,6 @@ class = "B"
 diet = "vegan"
 category = "nuts-seeds-and-dried-fruit"
 
-# Spices & seasonings
-
 [[ingredient]]
 id = "achiote-paste"
 name = "Achiote paste"
@@ -4403,8 +4370,8 @@ class = "S"
 kind = "pantry"
 diet = "vegan"
 category = "spices-and-seasonings"
-search_terms = ["hing", "heeng"]
 image = { version = "b5234ab9592c", sizes = [400, 800], alt = "Asafoetida" }
+search_terms = ["hing", "heeng"]
 
 [[ingredient]]
 id = "baharat"
@@ -4577,8 +4544,8 @@ class = "S"
 kind = "pantry"
 diet = "vegan"
 category = "spices-and-seasonings"
-search_terms = ["laung", "lavang"]
 image = { version = "bafb5d26e5fa", sizes = [400, 800], alt = "Cloves" }
+search_terms = ["laung", "lavang"]
 
 [[ingredient]]
 id = "coarse-sea-salt"
@@ -4604,8 +4571,8 @@ name = "Coriander seeds"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
-search_terms = ["sabut dhania", "dhania seeds", "sabut dhaniya", "dhaniya seeds"]
 image = { version = "7a95b3b7f698", sizes = [400, 800], alt = "Coriander seeds" }
+search_terms = ["sabut dhania", "dhania seeds", "sabut dhaniya", "dhaniya seeds"]
 
 [[ingredient]]
 id = "cumin-powder"
@@ -4835,8 +4802,8 @@ name = "Fennel seeds"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
-search_terms = ["saunf", "sounf"]
 image = { version = "22c0215fac05", sizes = [400, 800], alt = "Fennel seeds" }
+search_terms = ["saunf", "sounf"]
 
 [[ingredient]]
 id = "fenugreek-powder"
@@ -4852,8 +4819,8 @@ name = "Fenugreek seeds"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
-search_terms = ["methi seeds", "methi dana"]
 image = { version = "bc8f2efdc36d", sizes = [400, 800], alt = "Fenugreek seeds" }
+search_terms = ["methi seeds", "methi dana"]
 
 [[ingredient]]
 id = "fish-masala"
@@ -5217,8 +5184,8 @@ name = "Saffron"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
-search_terms = ["kesar"]
 image = { version = "3c2886b318ff", sizes = [400, 800], alt = "Saffron" }
+search_terms = ["kesar"]
 
 [[ingredient]]
 id = "salt"
@@ -5244,8 +5211,8 @@ name = "Sesame seeds"
 class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
-search_terms = ["til"]
 image = { version = "cbd4ac0ec251", sizes = [400, 800], alt = "Sesame seeds" }
+search_terms = ["til"]
 allergens = ["sesame"]
 
 [[ingredient]]
@@ -5390,8 +5357,6 @@ class = "B"
 diet = "vegan"
 category = "spices-and-seasonings"
 image = { version = "c483e9f00275", sizes = [400, 800], alt = "Za'atar" }
-
-# Oils & fats
 allergens = ["sesame"]
 
 [[ingredient]]
@@ -5552,8 +5517,6 @@ name = "Walnut oil"
 class = "B"
 diet = "vegan"
 category = "oils-and-fats"
-
-# Sauces & condiments
 allergens = ["tree-nuts"]
 
 [[ingredient]]
@@ -6328,8 +6291,6 @@ class = "B"
 diet = "vegan"
 category = "sauces-and-condiments"
 search_terms = ["american mustard"]
-
-# Sweeteners
 allergens = ["mustard"]
 
 [[ingredient]]
@@ -6605,8 +6566,6 @@ diet = "vegan"
 category = "sweeteners"
 image = { version = "e2366e3de54f", sizes = [400, 800], alt = "Sugar" }
 search_terms = ["white sugar", "granulated sugar", "caster sugar", "sugar cubes"]
-
-# Flours & baking
 
 [[ingredient]]
 id = "00-flour"
@@ -7101,8 +7060,8 @@ name = "Semolina"
 class = "A"
 diet = "vegan"
 category = "flours-and-baking"
-search_terms = ["sooji", "suji", "rava", "rawa"]
 image = { version = "6c9d6d145f98", sizes = [400, 800], alt = "Semolina" }
+search_terms = ["sooji", "suji", "rava", "rawa"]
 allergens = ["gluten"]
 
 [[ingredient]]
@@ -7202,8 +7161,6 @@ name = "Xanthan gum"
 class = "B"
 diet = "vegan"
 category = "flours-and-baking"
-
-# Drinks & water
 
 [[ingredient]]
 id = "beer"
