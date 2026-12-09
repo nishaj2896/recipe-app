@@ -2,7 +2,7 @@
 
 Migrations own the real schema; these definitions must match them, and
 tests/infra/test_migrations.py fails when they don't. Only the sync command
-writes these tables.
+writes these tables (until ADR-0028 phase 3a).
 """
 
 from collections.abc import Iterable
@@ -11,12 +11,14 @@ from enum import StrEnum
 from sqlalchemy import (
     ARRAY,
     DDL,
+    BigInteger,
     Boolean,
     CheckConstraint,
     Column,
     Computed,
     DateTime,
     ForeignKey,
+    Identity,
     Index,
     Integer,
     MetaData,
@@ -30,6 +32,8 @@ from sqlalchemy import (
     event,
     text,
 )
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.schema import SchemaItem
 
 from recipe_app.domain.catalog import (
     MAX_ID_LENGTH,
@@ -398,4 +402,143 @@ catalog_state = Table(
     Column("content_hash", String(64), nullable=False),
     Column("synced_at", DateTime(timezone=True), nullable=False),
     CheckConstraint("singleton", name="one_row"),
+)
+
+# ---------------------------------------------------------------------------
+# The authoring side (ADR-0028 rule 2). Every change to a recipe or an
+# ingredient is a new, immutable version holding the whole document; the
+# tables above are the read model the API serves, written from the published
+# versions. Until the flip (phase 3a), `db sync` is the only writer here too:
+# it records each changed document from the files as a published version.
+
+VERSION_STATUSES = ("draft", "in_review", "published", "superseded", "rejected")
+HEAD_STATUSES = ("live", "retired")
+
+
+def _status(values: Iterable[str]) -> CheckConstraint:
+    listed = ", ".join(f"'{value}'" for value in values)
+    return CheckConstraint(f"status IN ({listed})", name="status_known")
+
+
+def _version_columns() -> list[SchemaItem]:
+    return [
+        Column("version", Integer, primary_key=True),
+        # The whole document; never changed once the version leaves draft.
+        Column("document", JSONB, nullable=False),
+        Column("schema_version", SmallInteger, nullable=False),
+        # documents.digest() of the document, hex.
+        Column("sha256", String(64), nullable=False),
+        Column("status", Text, nullable=False),
+        # The published version this one was edited from; NULL for a first.
+        Column("based_on", Integer),
+        Column("author", Text, nullable=False),
+        Column("created_at", DateTime(timezone=True), nullable=False),
+        Column("publisher", Text),
+        Column("published_at", DateTime(timezone=True)),
+        _status(VERSION_STATUSES),
+        CheckConstraint("version > 0", name="version_positive"),
+        CheckConstraint("sha256 ~ '^[0-9a-f]{64}$'", name="sha256_hex"),
+        CheckConstraint(
+            "(status IN ('published', 'superseded')) = (published_at IS NOT NULL)",
+            name="published_at_when_published",
+        ),
+    ]
+
+
+recipe_heads = Table(
+    "recipe_heads",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    # Where the mirror writes it (ADR-0028 rule 7): data/recipes/<file>, at
+    # this place in the file, from 0.
+    Column("file", Text, nullable=False),
+    Column("position", Integer, nullable=False),
+    Column("published_version", Integer, nullable=False),
+    Column("status", Text, nullable=False),
+    Column("updated_at", DateTime(timezone=True), nullable=False),
+    _status(HEAD_STATUSES),
+    CheckConstraint("file ~ '^[a-z0-9-]+\\.toml$'", name="file_name"),
+    CheckConstraint("position >= 0", name="position_not_negative"),
+    UniqueConstraint("file", "position", deferrable=True, initially="DEFERRED"),
+)
+
+recipe_versions = Table(
+    "recipe_versions",
+    metadata,
+    Column(
+        "recipe_id", ForeignKey("recipe_heads.id"), primary_key=True, nullable=False
+    ),
+    *_version_columns(),
+    # At most one published version per recipe.
+    Index(
+        "ix_recipe_versions_recipe_id_published",
+        "recipe_id",
+        unique=True,
+        postgresql_where=text("status = 'published'"),
+    ),
+)
+
+ingredient_heads = Table(
+    "ingredient_heads",
+    metadata,
+    Column("id", String(MAX_ID_LENGTH), primary_key=True),
+    # Its place among the [[ingredient]] tables of the catalog file, from 0.
+    Column("position", Integer, nullable=False),
+    Column("published_version", Integer, nullable=False),
+    Column("status", Text, nullable=False),
+    Column("updated_at", DateTime(timezone=True), nullable=False),
+    _status(HEAD_STATUSES),
+    CheckConstraint("position >= 0", name="position_not_negative"),
+    UniqueConstraint("position", deferrable=True, initially="DEFERRED"),
+)
+
+ingredient_versions = Table(
+    "ingredient_versions",
+    metadata,
+    Column(
+        "ingredient_id",
+        ForeignKey("ingredient_heads.id"),
+        primary_key=True,
+        nullable=False,
+    ),
+    *_version_columns(),
+    Index(
+        "ix_ingredient_versions_ingredient_id_published",
+        "ingredient_id",
+        unique=True,
+        postgresql_where=text("status = 'published'"),
+    ),
+)
+
+# Append-only: a trigger refuses UPDATE and DELETE (the migration creates it).
+# The table owner could still drop the trigger, so the tamper-evident copy is
+# the nightly dump under Object Lock (ADR-0028 rule 2).
+audit_log = Table(
+    "audit_log",
+    metadata,
+    Column("id", BigInteger, Identity(always=True), primary_key=True),
+    Column("at", DateTime(timezone=True), nullable=False),
+    Column("actor", Text, nullable=False),
+    Column("action", Text, nullable=False),
+    Column("entity", Text, nullable=False),
+    Column("entity_id", Text, nullable=False),
+    Column("version", Integer),
+    Column("before_sha256", String(64)),
+    Column("after_sha256", String(64)),
+    Column("detail", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
+    CheckConstraint("entity IN ('recipe', 'ingredient')", name="entity_known"),
+    Index("ix_audit_log_entity_entity_id", "entity", "entity_id"),
+)
+
+# One row per publish (ADR-0028 rule 6): API instances read the rows past the
+# last one they saw and reload only what changed.
+publish_log = Table(
+    "publish_log",
+    metadata,
+    Column("counter", BigInteger, Identity(always=True), primary_key=True),
+    Column("at", DateTime(timezone=True), nullable=False),
+    Column("actor", Text, nullable=False),
+    Column("recipe_ids", ARRAY(Uuid), nullable=False),
+    Column("ingredient_ids", ARRAY(Text), nullable=False),
+    Column("content_hash", String(64), nullable=False),
 )

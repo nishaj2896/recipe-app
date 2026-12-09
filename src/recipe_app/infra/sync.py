@@ -22,6 +22,8 @@ from recipe_app.domain.matching import match_weight
 from recipe_app.domain.recipe import Recipe
 from recipe_app.domain.recipe_search import search_names
 from recipe_app.infra import tables
+from recipe_app.infra.authoring import record_versions
+from recipe_app.infra.documents import Documents
 from recipe_app.infra.tables import NUTRIENT_GRAMS
 
 # Any fixed number works; every sync takes the same one, so two never interleave.
@@ -43,6 +45,9 @@ class SyncReport:
     ingredients: int
     recipes: int
     content_hash: str
+    # Documents with a new published version (ADR-0028); empty without documents.
+    new_recipe_versions: int = 0
+    new_ingredient_versions: int = 0
 
 
 async def sync(
@@ -52,11 +57,14 @@ async def sync(
     *,
     now: datetime,
     content: Mapping[UUID, RecipeContent] = MappingProxyType({}),
+    documents: Documents | None = None,
 ) -> SyncReport:
     """Make the database hold exactly these files, or raise and change nothing.
 
     `content` is what a cook needs for each recipe (ADR-0008); the data files
     have it for every recipe, and a recipe without it gets NULLs.
+    `documents` are the same files as whole documents; when given, each
+    changed one is also recorded as a published version (ADR-0028 phase 1).
     """
     async with engine.begin() as connection:
         # Held until commit or rollback; a second sync waits here.
@@ -186,12 +194,21 @@ async def sync(
             ],
             key="singleton",
         )
+        recorded = (
+            await record_versions(
+                connection, documents, content_hash=catalog.content_hash, now=now
+            )
+            if documents is not None
+            else None
+        )
 
     return SyncReport(
         categories=len(catalog.categories),
         ingredients=len(catalog.by_id),
         recipes=len(recipes),
         content_hash=catalog.content_hash,
+        new_recipe_versions=len(recorded.recipes) if recorded else 0,
+        new_ingredient_versions=len(recorded.ingredients) if recorded else 0,
     )
 
 

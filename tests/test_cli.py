@@ -1,4 +1,5 @@
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -22,7 +23,33 @@ def test_db_sync_loads_the_data_files(
     monkeypatch.setenv("RECIPE_APP_DATA_DIR", str(DATA_DIR))
 
     assert main(["db", "sync"]) == 0
-    assert f"{len(seed)} recipes" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert f"{len(seed)} recipes" in out
+    assert "check passed" in out
+
+
+def test_db_check_fails_when_data_differs_from_the_database(
+    migrated_database_url: str,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """ADR-0028 phase 1: the database must give back data/ byte for byte."""
+    monkeypatch.setenv("DATABASE_URL", migrated_database_url)
+    monkeypatch.setenv("RECIPE_APP_DATA_DIR", str(DATA_DIR))
+    assert main(["db", "sync"]) == 0
+
+    copy = tmp_path / "data"
+    shutil.copytree(DATA_DIR, copy)
+    first = sorted((copy / "recipes").glob("*.toml"))[0]
+    first.write_text(first.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    monkeypatch.setenv("RECIPE_APP_DATA_DIR", str(copy))
+    capsys.readouterr()
+
+    assert main(["db", "check"]) == 1
+    err = capsys.readouterr().err
+    assert f"recipes/{first.name}: differs from the database export" in err
+    assert "check failed: 1 differences" in err
 
 
 @pytest.mark.usefixtures("bare_app_logger")

@@ -14,6 +14,8 @@ from pathlib import Path
 
 from recipe_app.domain.catalog import CatalogError
 from recipe_app.domain.recipe import RecipeError
+from recipe_app.infra.authoring import compare_with_files
+from recipe_app.infra.canonical_toml import CanonicalError
 from recipe_app.infra.config import (
     ApiSettings,
     ConfigError,
@@ -22,6 +24,7 @@ from recipe_app.infra.config import (
 )
 from recipe_app.infra.data import load_catalog, load_recipe_book
 from recipe_app.infra.database import create_engine
+from recipe_app.infra.documents import load_documents
 from recipe_app.infra.logs import configure_logging
 from recipe_app.infra.sync import SyncError, sync
 
@@ -42,7 +45,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="apply every migration not yet applied (needs DATABASE_URL)",
     )
     db_commands.add_parser(
-        "sync", help="load data/*.toml into the database (needs DATABASE_URL)"
+        "sync",
+        help="load data/*.toml into the database, then check it (needs DATABASE_URL)",
+    )
+    db_commands.add_parser(
+        "check",
+        help="compare what the database publishes with data/ (needs DATABASE_URL)",
     )
     commands.add_parser(
         "serve", help="serve the API with the limits from the settings (the default)"
@@ -67,8 +75,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(error, file=sys.stderr)
             return 1
     try:
-        return asyncio.run(_sync())
-    except (ConfigError, CatalogError, RecipeError, SyncError) as error:
+        return asyncio.run(_check() if args.db_command == "check" else _sync())
+    except (ConfigError, CatalogError, RecipeError, SyncError, CanonicalError) as error:
         print(error, file=sys.stderr)
         return 1
 
@@ -147,12 +155,38 @@ async def _sync() -> int:
     engine = create_engine(settings.url)
     try:
         report = await sync(
-            engine, catalog, book.recipes, now=datetime.now(UTC), content=book.content
+            engine,
+            catalog,
+            book.recipes,
+            now=datetime.now(UTC),
+            content=book.content,
+            documents=load_documents(settings.data_dir),
         )
     finally:
         await engine.dispose()
     print(
         f"synced {report.categories} categories, {report.ingredients} ingredients "
-        f"and {report.recipes} recipes (catalog {report.content_hash[:12]})"
+        f"and {report.recipes} recipes (catalog {report.content_hash[:12]}); "
+        f"new versions: {report.new_recipe_versions} recipes, "
+        f"{report.new_ingredient_versions} ingredients"
     )
+    # A separate read of the committed state: the deploy's sync job fails if
+    # the database can't give the files back (ADR-0028 phase 1).
+    return await _check()
+
+
+async def _check() -> int:
+    settings = SyncSettings.from_env()
+    engine = create_engine(settings.url)
+    try:
+        async with engine.connect() as connection:
+            problems = await compare_with_files(connection, settings.data_dir)
+    finally:
+        await engine.dispose()
+    for problem in problems[:50]:
+        print(problem, file=sys.stderr)
+    if problems:
+        print(f"check failed: {len(problems)} differences", file=sys.stderr)
+        return 1
+    print("check passed: the database gives back data/ byte for byte")
     return 0

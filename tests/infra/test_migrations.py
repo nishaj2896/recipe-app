@@ -27,6 +27,13 @@ TABLES = {
     "recipe_pairings",
     "recipe_search_names",
     "catalog_state",
+    # The authoring side (ADR-0028).
+    "recipe_heads",
+    "recipe_versions",
+    "ingredient_heads",
+    "ingredient_versions",
+    "audit_log",
+    "publish_log",
 }
 
 
