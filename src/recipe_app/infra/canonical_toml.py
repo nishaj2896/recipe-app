@@ -58,6 +58,8 @@ def format_recipe_file(
     """The canonical text of a recipe file holding `recipes`, in this order.
 
     `names` maps every recipe id to its name, for the `pairs_with` comments.
+    It must cover the whole published state: a recipe's text depends on the
+    names of the recipes it pairs with (ADR-0028 rule 10, phase 0).
     """
     return "\n".join(_recipe(recipe, names) for recipe in recipes)
 
@@ -94,7 +96,12 @@ def _recipe(recipe: Mapping[str, Any], names: Mapping[str, str]) -> str:
             lines.extend(f"  {_value(item, key)}," for item in value)
             lines.append("]")
         elif key == "pairs_with":
-            comment = ", ".join(names.get(target, "?") for target in value)
+            missing = [target for target in value if target not in names]
+            if missing:
+                raise CanonicalError(
+                    f"recipe {recipe.get('id')!r}: pairs with unknown {missing}"
+                )
+            comment = ", ".join(names[target] for target in value)
             lines.append(f"{key} = {_value(value, key)}  # {comment}")
         else:
             lines.append(f"{key} = {_value(value, key)}")
@@ -113,8 +120,9 @@ def _value(value: Any, key: str) -> str:
         return repr(value)
     if isinstance(value, str):
         # A JSON string is a valid TOML basic string: the same escapes, and
-        # json never writes the one JSON-only escape (\/).
-        return json.dumps(value, ensure_ascii=False)
+        # json never writes the one JSON-only escape (\/). The one character
+        # JSON leaves raw and TOML forbids raw is DEL (U+007F).
+        return json.dumps(value, ensure_ascii=False).replace("\x7f", "\\u007f")
     if isinstance(value, list):
         return "[" + ", ".join(_value(item, key) for item in value) + "]"
     if isinstance(value, dict):

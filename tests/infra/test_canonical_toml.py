@@ -37,13 +37,18 @@ def test_the_canonical_form_keeps_every_value_and_its_type() -> None:
 
 
 def test_writing_is_stable() -> None:
-    for name, text in format_recipes_dir(RECIPES).items():
-        recipes = tomllib.loads(text)["recipe"]
-        names = {r["id"]: r["name"] for r in recipes}
-        again = format_recipe_file(recipes, names)
-        # Pairings in other files get "?" here, so compare everything else.
-        strip = [line.split("  # ")[0] for line in again.split("\n")]
-        assert strip == [line.split("  # ")[0] for line in text.split("\n")], name
+    texts = format_recipes_dir(RECIPES)
+    parsed = {name: tomllib.loads(text)["recipe"] for name, text in texts.items()}
+    names = {r["id"]: r["name"] for recipes in parsed.values() for r in recipes}
+    for name, recipes in parsed.items():
+        assert format_recipe_file(recipes, names) == texts[name], name
+
+
+def test_strings_escape_what_toml_forbids_raw() -> None:
+    recipe = {"id": "a", "name": 'x\x7fy "q" \\ \t\n\u0001 \u0085 é'}
+    text = format_recipe_file([recipe], {})
+    assert "\x7f" not in text
+    assert tomllib.loads(text)["recipe"] == [recipe]
 
 
 RECIPE = {
@@ -81,7 +86,7 @@ def test_layout() -> None:
         '  "Serve.",\n'
         "]\n"
     )
-    assert tomllib.loads(format_recipe_file([RECIPE], {}))["recipe"] == [RECIPE]
+    assert tomllib.loads(format_recipe_file([RECIPE], {"b": "B"}))["recipe"] == [RECIPE]
 
 
 def test_recipes_are_separated_by_one_blank_line() -> None:
@@ -95,6 +100,7 @@ def test_recipes_are_separated_by_one_blank_line() -> None:
         {"id": "a", "colour": "red"},
         {"id": "a", "image": {"version": "x", "caption": "y"}},
         {"id": "a", "serves": float("nan")},
+        {"id": "a", "pairs_with": ["nowhere"]},
     ],
 )
 def test_refuses_what_it_has_no_place_for(recipe: dict[str, object]) -> None:
