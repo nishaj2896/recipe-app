@@ -225,7 +225,7 @@ ingredients = [
   { id = "chana-dal", amount = 0.333, unit = "cup" },
   { id = "peanuts", amount = 0.25, unit = "cup" },
   { id = "water", amount = 750, unit = "ml" },
-  { id = "colocasia-leaves", amount = 24, unit = "piece" },
+  { id = "colocasia-leaves", amount = 12, unit = "piece" },
   { id = "garlic", amount = 4, unit = "clove" },
   { id = "green-chillies", amount = 3, unit = "piece" },
   { id = "tamarind", amount = 1, unit = "tbsp" },
@@ -272,7 +272,7 @@ ingredients = [
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "ginger", amount = 10, unit = "g" },
-  { id = "ghee", amount = 1, unit = "tbsp" },
+  { id = "ghee", amount = 3, unit = "tbsp" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
   { id = "asafoetida", amount = 1, unit = "pinch" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
@@ -306,7 +306,7 @@ weather = ["rainy-day-cosy"]
 also_known_as = ["chawli usal", "black-eyed pea usal"]
 pairs_with = ["01a18b58-52fa-742f-b1e2-58aca6a96e01", "01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a18bae-8f44-7c2a-a430-1b91b02ba245"]  # Masale Bhaat, Phulka, Kokum Sharbat
 ingredients = [
-  { id = "black-eyed-peas", amount = 1.5, unit = "cup" },
+  { id = "black-eyed-peas", amount = 1, unit = "cup" },
   { id = "water", amount = 600, unit = "ml" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
@@ -830,7 +830,7 @@ ingredients = [
   { id = "garlic", amount = 1, unit = "clove" },
   { id = "lemon", amount = 2, unit = "medium" },
   { id = "mustard-powder", amount = 1, unit = "tsp" },
-  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "olive-oil", amount = 3, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
 ]
@@ -1143,7 +1143,7 @@ ingredients = [
   { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
   { id = "coriander-powder", amount = 2, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 4, unit = "tbsp" },
   { id = "garam-masala", amount = 1, unit = "tsp" },
 ]
 steps = [
@@ -1292,7 +1292,7 @@ ingredients = [
   { id = "green-chillies", amount = 3, unit = "piece" },
   { id = "mustard-oil", amount = 2, unit = "tbsp" },
   { id = "cumin-powder", amount = 1, unit = "tsp" },
-  { id = "water", amount = 500, unit = "ml" },
+  { id = "water", amount = 250, unit = "ml" },
 ]
 steps = [
   "Rub the mutton with the turmeric and a little of the salt.",
@@ -1303,7 +1303,7 @@ steps = [
   "Add the mutton and ground cumin and cook for 8 to 10 minutes, stirring, until the meat is browned.",
   "Add the mustard greens and the rest of the salt and cook for 3 minutes, until they wilt.",
   "Add the water and pressure-cook for 6 whistles, about 25 minutes, until the mutton is tender.",
-  "Simmer uncovered for 5 minutes, until the gravy is light but full-flavoured.",
+  "Simmer uncovered for 5 to 8 minutes, stirring, until the gravy is light and just coats the meat and greens.",
   "Taste and add more salt if needed. Serve hot.",
 ]
 

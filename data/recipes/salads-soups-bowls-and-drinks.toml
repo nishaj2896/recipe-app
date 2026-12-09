@@ -442,7 +442,7 @@ also_known_as = ["tofu bowl"]
 ingredients = [
   { id = "sushi-rice", amount = 0.75, unit = "cup" },
   { id = "tofu", amount = 300, unit = "g" },
-  { id = "cornflour", amount = 1, unit = "tbsp" },
+  { id = "cornflour", amount = 3, unit = "tbsp" },
   { id = "teriyaki-sauce", amount = 0.25, unit = "cup" },
   { id = "broccoli", amount = 1, unit = "small" },
   { id = "carrot", amount = 1, unit = "medium" },
@@ -893,7 +893,7 @@ id = "01a24108-f33d-7a94-9398-4bbc32c2f89e"
 name = "Jigarthanda"
 serves = 4
 prep_minutes = 10
-cook_minutes = 45
+cook_minutes = 60
 plan_ahead = { wait_minutes = 480, note = "soak the almond gum overnight" }
 cuisine = "south-indian"
 courses = ["drinks", "desserts"]
@@ -901,8 +901,8 @@ moods = ["sweet", "creamy"]
 weather = ["cool-down", "sticky-sluggish"]
 also_known_as = ["madurai jigarthanda", "jigar thanda"]
 ingredients = [
-  { id = "milk", amount = 750, unit = "ml" },
-  { id = "sugar", amount = 4, unit = "tbsp" },
+  { id = "milk", amount = 1.5, unit = "l" },
+  { id = "sugar", amount = 6, unit = "tbsp" },
   { id = "almond-gum", amount = 1, unit = "tbsp" },
   { id = "water", to_taste = true },
   { id = "nannari-syrup", amount = 4, unit = "tbsp" },
@@ -910,7 +910,7 @@ ingredients = [
 ]
 steps = [
   "The night before, cover the almond gum with plenty of the water and leave it to soak overnight, until it swells into a soft, clear jelly.",
-  "Simmer the milk in a heavy pan for 30 to 35 minutes, stirring and scraping often, until it reduces to about half and turns pale beige.",
+  "Simmer the milk in a heavy pan over medium-low heat for 45 to 50 minutes, stirring and scraping often, until it reduces to about half and turns pale beige.",
   "Stir in the sugar and simmer for 5 minutes, until dissolved and lightly caramel in colour.",
   "Cool the milk, then chill it for 2 hours.",
   "Chill the glasses in the freezer for 15 minutes.",

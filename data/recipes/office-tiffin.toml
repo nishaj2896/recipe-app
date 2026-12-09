@@ -317,7 +317,7 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in most of the water for 12 minutes, until tender, then spread it out to cool.",
+  "Rinse the rice and cook it in two-thirds of the water for 12 minutes, until tender and the water is absorbed, then spread it out to cool; keep the rest of the water for the curry.",
   "Drain and rinse the chickpeas. Dice the potato and slice the onion.",
   "Dry-roast the dried red chillies, coriander seeds, black pepper, star anise, cloves and cinnamon stick in a heavy pan over medium-low heat for 1 to 2 minutes, stirring, until fragrant and a shade darker.",
   "Add the coconut and poppy seeds and keep roasting for 5 to 6 minutes, stirring all the time, until the coconut is deep golden brown and smells nutty.",
@@ -609,20 +609,18 @@ ingredients = [
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
   { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "cheddar", amount = 60, unit = "g" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "chaat-masala", amount = 1, unit = "tsp" },
   { id = "flour-tortillas", amount = 2, unit = "piece" },
 ]
 steps = [
-  "Finely chop the onion and bell pepper. Beat the eggs with the garam masala, red chilli powder and a little of the salt. Grate the cheddar.",
-  "Heat the oil in a pan, add the onion and bell pepper and cook for 3 minutes, until soft.",
-  "Pour in the eggs and scramble for 3 minutes, until fully set with no liquid egg left, then stir in the cheddar and coriander leaves.",
-  "Sprinkle with the chaat masala.",
-  "Warm the flour tortillas in a dry pan for 20 seconds each side.",
-  "Taste the egg and add more salt if needed, then spoon it along each flour tortilla.",
-  "Cool the filling, fill and roll the wrap, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
+  "Thinly slice the onion and finely chop the bell pepper, then toss them with the chaat masala, coriander leaves and a little of the salt. Beat the eggs with the garam masala, red chilli powder and a little of the salt.",
+  "Heat half the oil in a wide frying pan over medium heat, pour in half the beaten egg and swirl it into a thin round.",
+  "Before the egg sets, press a flour tortilla onto it and cook for 1 to 2 minutes, until the egg is set and stuck to the tortilla, then flip and cook for 30 seconds, until the tortilla is warm.",
+  "Lift it out egg side up and cook the other flour tortilla the same way with the rest of the oil and egg.",
+  "Spoon the onion and bell pepper mix along the egg side of the flour tortillas.",
+  "Roll up each wrap and let it cool, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
 ]
 
 [[recipe]]
@@ -763,7 +761,7 @@ id = "01a2450d-23d7-7b5f-b9ac-d84828d09f77"
 name = "Lebanese Chicken Rice Bowl"
 serves = 2
 prep_minutes = 15
-cook_minutes = 20
+cook_minutes = 25
 cuisine = "middle-eastern"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "fresh-herby", "hearty"]
@@ -771,21 +769,23 @@ also_known_as = ["lebanese garlic chicken rice", "shish tawook bowl"]
 pairs_with = ["01a18c16-b1f7-7efc-a15b-2215d35ab4bd", "01a18c16-b1fe-74e7-bca1-bb959369b478", "01a18c1a-e21f-7a45-9042-2fc871e11814"]  # Hummus, Tabbouleh, Greek Salad
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 300, unit = "ml" },
+  { id = "water", amount = 200, unit = "ml" },
   { id = "chicken", amount = 220, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "parsley", amount = 3, unit = "tbsp" },
   { id = "lemon", amount = 1, unit = "medium" },
   { id = "chickpeas", amount = 100, unit = "g" },
-  { id = "cumin-powder", amount = 1, unit = "tsp" },
+  { id = "allspice", amount = 0.25, unit = "tsp" },
+  { id = "curd", amount = 2, unit = "tbsp" },
+  { id = "tomato-paste", amount = 1, unit = "tbsp" },
   { id = "paprika", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "olive-oil", amount = 2, unit = "tsp" },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 12 minutes, until tender, then spread it out to cool.",
+  "Rinse the rice, bring it to the boil in the water in a covered pan, then cook on the lowest heat for 15 minutes, until the water is absorbed. Rest it covered for 5 minutes, fluff with a fork and spread it out to cool.",
   "Cut the boneless chicken thigh into 2 cm pieces, crush the garlic and chop the parsley. Squeeze the lemon for its juice. Drain and rinse the chickpeas.",
-  "Mix the chicken with the garlic, cumin powder, paprika, half the lemon juice and a little of the salt.",
+  "Mix the chicken with the curd, tomato paste, garlic, paprika, allspice, half the lemon juice and a little of the salt.",
   "Heat the olive oil in a pan and cook the chicken for 7 minutes, until cooked through with no pink inside, then add the chickpeas and warm for 2 minutes.",
   "Fold the chicken and chickpeas through the rice with the rest of the lemon juice and the parsley.",
   "Taste and add more salt if needed.",
@@ -797,7 +797,7 @@ id = "01a2450d-23d7-724c-8db5-318da023f7e7"
 name = "Black Bean Burrito Bowl"
 serves = 2
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 20
 cuisine = "mexican-latin"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "tangy", "hearty"]
@@ -805,7 +805,7 @@ also_known_as = ["bean burrito bowl", "mexican black bean bowl"]
 pairs_with = ["01a15175-3c25-7f40-bf4a-9042230e50c8", "01a18c16-b1da-75e9-9ce3-dc405ae494ae", "01a18c16-b1ba-71d5-a397-f131b301bc3c"]  # Guacamole, Mexican Rice, Pico de Gallo
 ingredients = [
   { id = "rice", amount = 0.75, unit = "cup" },
-  { id = "water", amount = 450, unit = "ml" },
+  { id = "water", amount = 300, unit = "ml" },
   { id = "lime", amount = 1, unit = "piece" },
   { id = "coriander-leaves", amount = 3, unit = "tbsp" },
   { id = "black-beans", amount = 220, unit = "g" },
@@ -818,7 +818,7 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 12 minutes, until tender, then spread it out to cool. Squeeze the lime for its juice and fold it through the rice with the coriander leaves.",
+  "Rinse the rice, bring it to the boil in the water in a covered pan, then cook on the lowest heat for 15 minutes, until the water is absorbed. Rest it covered for 5 minutes, fluff with a fork and spread it out to cool. Squeeze the lime for its juice and fold it through the rice with the coriander leaves.",
   "Drain and rinse the black beans. Grate the cheddar.",
   "Heat the oil in a pan, add the black beans, sweetcorn, cumin powder and smoked paprika and cook for 4 minutes, lightly mashing some of the beans.",
   "Spoon the beans over the rice, add the salsa and scatter with the cheddar.",
@@ -935,7 +935,7 @@ id = "01a2450d-23d7-7b64-9011-e01b83f4e7d8"
 name = "Gochujang Chicken Rice Bowl"
 serves = 2
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 20
 cuisine = "korean"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "savoury", "hearty"]
@@ -943,20 +943,20 @@ also_known_as = ["spicy gochujang chicken", "korean chicken rice bowl"]
 pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05a3-729e-b778-26e6d8ef394a", "01a18c12-05a7-7b68-9f25-51ce04f8a789"]  # Kongnamul Muchim, Cucumber Sunomono, Kimchi Fried Rice
 ingredients = [
   { id = "rice", amount = 0.75, unit = "cup" },
-  { id = "water", amount = 450, unit = "ml" },
-  { id = "chicken", amount = 260, unit = "g", nutrients = "chicken-thigh-boneless" },
+  { id = "water", amount = 300, unit = "ml" },
+  { id = "chicken", amount = 380, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "carrot", amount = 1, unit = "medium" },
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "spring-onions", amount = 3, unit = "piece" },
-  { id = "gochujang", amount = 2, unit = "tbsp" },
-  { id = "honey", amount = 1, unit = "tbsp" },
-  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "gochujang", amount = 3, unit = "tbsp" },
+  { id = "honey", amount = 1.5, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1.5, unit = "tbsp" },
   { id = "sesame-oil", amount = 1, unit = "tbsp" },
   { id = "sesame-seeds", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 12 minutes, until tender, then spread it out to cool.",
+  "Rinse the rice, bring it to the boil in the water in a covered pan, then cook on the lowest heat for 15 minutes, until the water is absorbed. Rest it covered for 5 minutes, fluff with a fork and spread it out to cool.",
   "Cut the boneless chicken thigh into 2 cm pieces. Shred the carrot, crush the garlic and slice the spring onions.",
   "Stir the gochujang, honey and soy sauce into a glaze.",
   "Heat the sesame oil in a pan, add the garlic and chicken and cook for 7 minutes, until cooked through with no pink inside, then add the carrot and cook for 2 minutes.",
@@ -1076,7 +1076,7 @@ id = "01a2450d-23d7-7134-9dcd-1a6cb46006cd"
 name = "BBQ Chicken Rice Bowl"
 serves = 2
 prep_minutes = 15
-cook_minutes = 20
+cook_minutes = 25
 cuisine = "american-british"
 courses = ["rice-breads", "mains"]
 moods = ["smoky", "savoury", "hearty"]
@@ -1084,7 +1084,7 @@ also_known_as = ["barbecue chicken bowl", "smoky bbq chicken rice"]
 pairs_with = ["01a18c1e-2c49-7734-b225-6ad66cd5966a", "01a23b82-984b-72a6-80ef-9381954bc6d3", "01a23b82-9840-7f73-b29d-60d253b4b40a"]  # Coleslaw, Mashed Potatoes, Garlic Bread
 ingredients = [
   { id = "rice", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 300, unit = "ml" },
+  { id = "water", amount = 200, unit = "ml" },
   { id = "chicken", amount = 260, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "kidney-beans", amount = 120, unit = "g" },
   { id = "ketchup", amount = 2, unit = "tbsp" },
@@ -1097,7 +1097,7 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 12 minutes, until tender, then spread it out to cool.",
+  "Rinse the rice, bring it to the boil in the water in a covered pan, then cook on the lowest heat for 15 minutes, until the water is absorbed. Rest it covered for 5 minutes, fluff with a fork and spread it out to cool.",
   "Cut the boneless chicken thigh into 2 cm pieces. Drain and rinse the kidney beans.",
   "Stir the ketchup, smoked paprika, honey and apple cider vinegar into a smoky glaze.",
   "Heat the oil in a pan and cook the chicken for 7 minutes, until cooked through with no pink inside, then add the kidney beans and sweetcorn and warm for 2 minutes.",
@@ -1111,7 +1111,7 @@ id = "01a2450d-23d7-7a4a-a2fe-e17f0205a1b1"
 name = "Chicken Provencal Rice Bowl"
 serves = 2
 prep_minutes = 15
-cook_minutes = 20
+cook_minutes = 25
 cuisine = "french"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "fresh-herby", "hearty"]
@@ -1119,7 +1119,7 @@ also_known_as = ["provencal chicken bowl", "french tomato olive chicken"]
 pairs_with = ["01a23b82-9840-7f73-b29d-60d253b4b40a", "01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18c16-b1f7-7efc-a15b-2215d35ab4bd"]  # Garlic Bread, Greek Salad, Hummus
 ingredients = [
   { id = "rice", amount = 0.75, unit = "cup" },
-  { id = "water", amount = 450, unit = "ml" },
+  { id = "water", amount = 300, unit = "ml" },
   { id = "chicken", amount = 260, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "bell-pepper", amount = 1, unit = "small" },
@@ -1131,7 +1131,7 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 12 minutes, until tender, then spread it out to cool.",
+  "Rinse the rice, bring it to the boil in the water in a covered pan, then cook on the lowest heat for 15 minutes, until the water is absorbed. Rest it covered for 5 minutes, fluff with a fork and spread it out to cool.",
   "Cut the boneless chicken thigh into 2 cm pieces. Chop the tomato and bell pepper, and crush the garlic.",
   "Heat the olive oil in a pan, add the garlic and chicken and cook for 7 minutes, until cooked through with no pink inside.",
   "Add the bell pepper, tomato, olives and thyme and simmer for 6 minutes, until thick, then stir in the parsley.",
@@ -2744,7 +2744,7 @@ also_known_as = ["spanish chorizo lentil salad", "lentejas con chorizo salad"]
 pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18bbd-3cf6-7749-91f2-7e78cdf3ef7e"]  # Greek Salad, Bruschetta
 ingredients = [
   { id = "green-lentils", amount = 1, unit = "cup" },
-  { id = "chorizo", amount = 70, unit = "g" },
+  { id = "chorizo", amount = 110, unit = "g" },
   { id = "bell-pepper", amount = 1, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "spring-onions", amount = 3, unit = "piece" },
@@ -3485,7 +3485,7 @@ id = "01a24564-2dae-79ab-b401-dc65ecab0dfb"
 name = "Konkani Chicken Ambat Rice"
 serves = 2
 prep_minutes = 15
-cook_minutes = 25
+cook_minutes = 30
 cuisine = "west-indian"
 courses = ["rice-breads", "mains"]
 moods = ["spicy", "tangy", "hearty"]
@@ -3493,24 +3493,22 @@ also_known_as = ["chicken ambat rice", "coconut tamarind chicken rice"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Kachumber Salad, Cucumber Raita, Coconut Chutney
 ingredients = [
   { id = "rice", amount = 0.75, unit = "cup" },
-  { id = "water", amount = 450, unit = "ml" },
+  { id = "water", amount = 300, unit = "ml" },
   { id = "chicken", amount = 300, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "onion", amount = 2, unit = "medium" },
-  { id = "coconut", amount = 0.25, unit = "cup" },
+  { id = "coconut", amount = 0.5, unit = "cup" },
   { id = "coriander-seeds", amount = 1, unit = "tsp" },
-  { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
+  { id = "dried-red-chillies", amount = 4, unit = "piece" },
   { id = "tamarind", amount = 1, unit = "tbsp" },
   { id = "oil", amount = 1, unit = "tbsp" },
-  { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
-  { id = "garam-masala", amount = 1, unit = "tsp" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Rinse the rice and cook it in the water for 14 minutes, until tender, then spread it out to cool.",
-  "Cut the boneless chicken thigh into 2 cm pieces and slice the onion. Dry-roast the coconut and coriander seeds for 2 minutes, then grind them with the red chilli powder and tamarind into a paste.",
-  "Heat the oil in a pan, add the onion and cook for 5 minutes, then add the ginger-garlic paste and chicken and cook for 8 minutes, until cooked through with no pink inside.",
-  "Stir in the ground paste, garam masala and a splash of water and simmer for 3 minutes, until thickly coated.",
+  "Rinse the rice, bring it to the boil in the water in a covered pan, then cook on the lowest heat for 15 minutes, until the water is absorbed. Rest it covered for 5 minutes, fluff with a fork and spread it out to cool.",
+  "Cut the boneless chicken thigh into 2 cm pieces and slice the onion. Fry the coriander seeds and dried red chillies in a little of the oil for 1 minute, until fragrant, then grind them with the raw coconut and tamarind and a splash of water into a smooth paste.",
+  "Heat the rest of the oil in a pan, add the onion and cook for 5 minutes, until soft and golden, then add the chicken and cook for 8 minutes, until cooked through with no pink inside.",
+  "Stir in the ground paste and a splash of water and simmer for 3 to 4 minutes, until the raw coconut smell goes and the chicken is thickly coated.",
   "Fold the chicken ambat through the rice with the coriander leaves.",
   "Taste and add more salt if needed.",
   "Let it cool completely, then pack it in the tiffin box. Eat it at room temperature, or warm it in the microwave for 1 to 2 minutes.",
