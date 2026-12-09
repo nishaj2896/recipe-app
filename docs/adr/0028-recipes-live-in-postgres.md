@@ -1,14 +1,14 @@
-# ADR-0028: Recipes move from Git to Postgres as the source of truth, with drafts, review and publish
+# ADR-0028: Recipes and the ingredient catalog move from Git to Postgres as the source of truth, with drafts, review and publish
 
 - Status: Proposed
 - Date: 2026-12-09
 - Deciders: product owner
-- Supersedes, once phase 3 ships: ADR-0005 rule 2 for recipes (the TOML files are the source of truth), ADR-0024 rule 12 (the database is not backed up), ADR-0022 rule 6 (targets: "Recipes: nothing lost; back within an hour from any clone or bundle" and "Database: rebuilt by `db sync` within 30 minutes"; replaced by rule 7 below)
+- Supersedes, once phase 3 ships: ADR-0005 rule 2 (the TOML files are the source of truth; `db sync` is the only writer), ADR-0002 rule 7 (the catalog as data files) for where the catalog lives, ADR-0024 rule 12 (the database is not backed up), ADR-0022 rule 6 (targets: "Recipes: nothing lost; back within an hour from any clone or bundle" and "Database: rebuilt by `db sync` within 30 minutes"; replaced by rule 7 below)
 - Related: ADR-0001 (ids are never reused), ADR-0005 (Postgres schema and `db sync`), ADR-0007 (ranking in Postgres), ADR-0008 (recipe content), ADR-0021 (photos on R2, `scripts/photos.py`), ADR-0022 (backups and restore drill), ADR-0024 (Cloud Run, Neon, the api Worker), ADR-0026 (food-safety diff and content rules)
 
 ## Context
 
-Every recipe is a block of TOML in `data/recipes/*.toml` in this public repository: 1,952 recipes in 49 files, about 4 MB. A change is a pull request; CI, the food-safety diff (ADR-0026 rule 1) and the content rules (ADR-0026 rule 5) check it; a person merges it; the deploy workflow runs `db sync`, which rebuilds the Postgres tables the API reads (ADR-0005). The database is derived data, so it isn't backed up (ADR-0024 rule 12).
+Every recipe is a block of TOML in `data/recipes/*.toml` in this public repository: 1,952 recipes in 49 files, about 4 MB. The ingredient catalog (about 800 ingredients with their diet, allergen, Jain and other flags, nutrient values and unit weights) is in `data/ingredients.v1.toml`, `data/nutrients.v1.toml` and `data/unit-weights.v1.toml`. A change is a pull request; CI, the food-safety diff (ADR-0026 rule 1) and the content rules (ADR-0026 rule 5) check it; a person merges it; the deploy workflow runs `db sync`, which rebuilds the Postgres tables the API reads (ADR-0005). The database is derived data, so it isn't backed up (ADR-0024 rule 12).
 
 That has worked for one editor and a few thousand recipes. It stops working as the product grows, for reasons that already show:
 
@@ -34,8 +34,8 @@ Four things must not get worse:
 | Food-safety gate | PR checks (works) | The same Python code, run at publish | Rewritten as CMS hooks in TypeScript or JavaScript: a second implementation of the food rules | Webhook after the fact, or the vendor's custom-workflow tier |
 | Roles, review, audit | Merge rights only | Built to our rules | Review workflows and audit logs are paid tiers in Strapi and Payload; Directus is free below $5M revenue and 50 staff, then $499 a month | Included, per seat |
 | Content stays private | No | Yes | Yes | Lives with a vendor |
-| Build effort | None | About 3 to 4 weeks of PRs (phases below) | About 2 to 3 weeks, plus keeping two schemas in step for ever | About 2 weeks, plus a sync that can drift |
-| Running cost now | $0 | About $5 to $25 a month (Neon paid plan, below) | Same, plus a Node service | $0 to $99 a month, then per seat |
+| Build effort | None | About 4 to 5 weeks of PRs (phases below) | About 2 to 3 weeks, plus keeping two schemas in step for ever | About 2 weeks, plus a sync that can drift |
+| Running cost now | $0 | $0 while testing; about $20 to $25 a month from launch (Neon paid plan, below) | Same, plus a Node service | $0 to $99 a month, then per seat |
 | At millions of users | Read path is fine; authoring doesn't scale past one Git-fluent editor | Read path unchanged; authoring scales with roles | Read path unchanged; authoring scales, gate is duplicated | Read path unchanged; content and its history sit outside our backups |
 
 Why B: the reason this app has a review step at all is food safety, and the safety rules live in the Python domain (diet order, allergens, Jain, halal, the safety snapshot). Options C and D would either duplicate those rules in another language, which is the drift ADR-0005 rule 5 already refused for ranking, or check after publishing, which is too late. A CMS saves building forms and a list page; it does not save the part that matters. Option A stays acceptable only while one engineer edits and the content can be public; both stop being true at launch.
@@ -47,11 +47,12 @@ Pricing checked on 9 Dec 2026: [Neon](https://neon.com/pricing), [Cloudflare Zer
 ### 1. What moves, and what stays
 
 - **Recipes move**: everything in `data/recipes/*.toml` (name, serves, times, waits, ingredients with amounts, steps, image reference, cuisine, courses, moods, tags, pairings, aliases).
-- **The ingredient catalog stays in Git for now** (`ingredients.v1.toml`, `nutrients.v1.toml`, `unit-weights.v1.toml`). It is small (about 800 ingredients), changes a few times a week, and its flags drive every food-rule answer together with code-side lists (the halal and Jain rules, keyword exceptions). A flag change there is closer to a code change than to content, and pull request review with the food-safety diff suits it. A draft that needs a new ingredient waits for that ingredient to reach production first; the admin says so. Moving the catalog is a later ADR, triggered when non-engineers need to add ingredients or it passes about 5,000 entries.
+- **The ingredient catalog moves too**, after the recipes (phase 3b): every ingredient with its category, diet, allergens, Jain, onion and garlic flags, search terms, photo, nutrient values and unit weights. It goes through the same draft, review and publish flow, with a stricter check (rule 3), because one flag on one ingredient changes the answer for every recipe that uses it. Ingredient ids are published and never reused (ADR-0001).
+- **What stays in Git, as code:** the food-rule logic and its code-side lists (the halal rule ids, the Jain and keyword exceptions in `tests/infra/test_catalog_keywords.py`, `scripts/safety_diff.py`, the diet order). They decide how flags become answers, so they change only through pull requests, keep the food-safety diff on those pull requests, and reach production through a deploy (rule 4 pins the publisher to that deploy).
 
 ### 2. Schema: an authoring side and a read side
 
-Postgres keeps the tables the API reads today (`recipes`, `recipe_ingredients`, search names, tags, nutrition, photo sizes) exactly as they are. They become the **read model**: written only by the publish step, read only by the API. Ranking, cursors and every endpoint stay unchanged (ADR-0005, ADR-0007).
+Postgres keeps the tables the API reads today (`categories`, `ingredients`, `ingredient_search_terms`, `catalog_state`, `recipes`, `recipe_ingredients`, search names, tags, nutrition, photo sizes) exactly as they are. They become the **read model**: written only by the publish step, read only by the API. Ranking, cursors and every endpoint stay unchanged (ADR-0005, ADR-0007).
 
 New authoring tables, added by Alembic migrations:
 
@@ -59,9 +60,10 @@ New authoring tables, added by Alembic migrations:
 |---|---|---|
 | `recipe_heads` | one row per recipe id: the published version number, status (live or retired), `updated_at` | The recipe id is the same UUID as today and is never reused (ADR-0001). Retiring hides a recipe; nothing is deleted. |
 | `recipe_versions` | (recipe id, version number), the whole recipe as a JSONB document, `schema_version`, a SHA-256 of the canonical document, `status` (draft, in review, published, superseded, rejected), `based_on` (the published version it was edited from), author, created, reviewer, reviewed, publisher, published | A version is immutable once it leaves draft. The document is validated by the same domain loader that reads TOML today, so one schema decides what a valid recipe is. |
+| `ingredient_heads`, `ingredient_versions` | the same pair for the catalog: one document per ingredient, holding its flags, search terms, photo, nutrient values and unit weights | Same rules as the recipe pair. A changeset may hold recipe and ingredient versions together, so a new ingredient and the recipes that need it publish at once. |
 | `changesets` | a named group of versions reviewed and published together, its status, its food-safety report, its digest of looser lines | The database form of a pull request: "Fix batch 15 of the audit" publishes 40 recipes at once, or none. |
 | `audit_log` | every action: who, when, what, from where, before and after hashes | Append-only. The admin and publisher roles have `INSERT` only, and a trigger refuses `UPDATE` and `DELETE`. The table owner (used only by the migrate job) or a Neon superuser could still disable the trigger, so the tamper-evident copy is the nightly dump in B2 under Object Lock (rule 7): a changed or missing row shows up against it. |
-| `publish_log` | one row per publish: a counter that rises by one, the changeset, the recipe ids it changed, the time | Lets API instances notice a publish with one indexed read and reload only the recipes that changed (rule 6). |
+| `publish_log` | one row per publish: a counter that rises by one, the changeset, the recipe and ingredient ids it changed, the new catalog `content_hash`, the time | Lets API instances notice a publish with one indexed read and reload only the recipes that changed (rule 6). |
 | `publish_requests` | changeset id, who asked, when, outcome | The only thing the admin can hand to the publisher (rule 4). |
 
 Why a full JSONB copy per version, rather than versioned rows per ingredient and step: a recipe is always read, reviewed, diffed and published whole. Whole-document versions make history, diffs and rollback a single-row read, and they are tiny (about 2 KB each; 10 versions of 50,000 recipes is about 1 GB). The relational read model keeps everything the search needs to filter and rank.
@@ -75,6 +77,8 @@ Why a full JSONB copy per version, rather than versioned rows per ingredient and
 5. **Rollback** is a new version whose document is an older published one, through the same steps. History is never rewritten.
 
 A looser change (ADR-0026 rule 2) needs a reviewer to tick each looser line, and the publish step checks the digest of those lines, so a later edit to the changeset clears the ticks. This is the `safety-reviewed` label, moved into the database.
+
+**Ingredient changes get a stricter check.** For a changeset with any ingredient version, the publisher computes the food-safety snapshot of every live recipe twice, with the live catalog and with the changeset applied, and lists every recipe whose answer moves, grouped by the ingredient that moved it. Any looser line needs a tick, as above. Retiring an ingredient is refused while a live recipe uses it. On publish the catalog `content_hash` in `catalog_state` is recomputed.
 
 Scheduled publish ("go live at 6 AM on Diwali") is a later addition: a scheduler calls the same publish step at the stored time.
 
@@ -95,7 +99,7 @@ Scheduled publish ("go live at 6 AM on Diwali") is a later addition: a scheduler
   - `recipe-admin` (Cloud Run service, scale to zero, refuses any request without a valid Access JWT; role `recipe_admin`): writes drafts, changesets, reviews and publish requests. It has no `EXECUTE` on `publish_changeset()` and no write access to the read model. Its own checks while editing are previews for the writer, not the gate.
   - `recipe-publisher` (Cloud Run job, role `recipe_publisher`): the trust boundary for food safety. It alone has `EXECUTE` on the `SECURITY DEFINER` function `publish_changeset()`, which is the only way to write the read model. It accepts nothing from the admin except a changeset id in `publish_requests`, reads the versions itself, and runs the Python checks itself. The admin's service account may only start the job (`run.jobs.run`, no argument overrides); the job then works through every pending request.
 - **What the database function guarantees, and what it doesn't.** A SQL function can't run the Python food-safety diff. So `publish_changeset()` does not claim to run it. It guarantees that the read model changes in one place, atomically, with audit rows, and it refuses unless the publisher passes a safety report whose hash matches the changeset's current version hashes and the live `based_on` hashes. A stale or mismatched report can't be published. The guarantee that the checks ran rests on `recipe-publisher` being the only caller, which the grants enforce.
-- **The publisher checks against what production runs.** `recipe-publisher` is built from the same image as `recipe-api` and deployed by the same deploy run, after the migrate and sync jobs. It loads the catalog from the database (`catalog_state` and the ingredient tables), not from files in its image. Before publishing it refuses if its catalog `content_hash` differs from `catalog_state`, or if its image's commit differs from the commit of the API revision serving 100 % of traffic. The code-side food-rule lists (halal, Jain, keyword exceptions) live in that image, so this pins rules and data together. The admin has its own image, and nothing it computes is trusted at publish.
+- **The publisher checks against what production runs.** `recipe-publisher` is built from the same image as `recipe-api` and deployed by the same deploy run, after the migrate job. It loads the catalog from the database (`catalog_state` and the ingredient tables), not from files in its image, and re-reads `catalog_state` under the publish lock. Before publishing it refuses if its image's commit differs from the commit of the API revision serving 100 % of traffic, and while a deploy is rolling out (a `candidate` revision exists, or traffic is split), so a publish is never checked against one code version and served by another. The code-side food-rule lists (halal, Jain, keyword exceptions) live in that image, so this pins rules and data together. The admin has its own image, and nothing it computes is trusted at publish.
 - **Service tokens expire.** Cloudflare Access service tokens for Claude writers and `photos.py` are created with a one-year lifetime, rotated on that schedule and at once on any suspicion, and listed in the hosting page's "Renewals and upkeep" table. Scope is enforced by the admin on content, not only by the token's role: a changeset from the photo token is refused unless every change is to the `image` field.
 
 ### 5. The admin
@@ -106,16 +110,17 @@ Its own small web app, built in the same stack as `web/` (React, TypeScript) aga
 
 - API instances keep their in-memory data (the catalog, cached bodies) as today, and poll `publish_log` every 15 seconds for rows past the last counter they saw, one indexed read. Each row names the recipe ids it changed, so an instance drops and reloads only those, not all 50,000. An instance that finds a gap in the counter, or is more than 1,000 rows behind, reloads everything. Polling is chosen over Postgres `LISTEN/NOTIFY` because Cloud Run instances scale to zero and reconnect often, and a missed notification would leave an instance stale with nothing to correct it; a poll always catches up.
 - Recipe responses carry an `ETag` from the published version hash. Today the api Worker does not cache at the edge. When traffic needs it (trigger below), the Worker caches recipe-detail responses keyed by URL, and the publish step purges those URLs through the Cloudflare API. No user ever sees a draft, because drafts never reach the read model.
-- **Search cursors across a publish.** Cursors bind the catalog `content_hash` and `SCORING_VERSION` (`services/search.py`), not recipe content, and that stays. A deck is keyset-paginated on (score, id), so a publish in the middle of someone's deck can only affect the recipes in that changeset: one may appear twice or be missed in that open deck. Every other recipe keeps its place. Resetting every open deck on every publish, by adding the `publish_log` counter to the cursor, would send users back to the first card several times a day for changes that almost never touch their deck, so the bounded drift is accepted. If it shows up in practice (repeat views per deck, measured in the app's analytics), the fix is to add the counter to the cursor and resume from the last seen id.
+- **Search cursors across a publish.** Cursors bind the catalog `content_hash` and `SCORING_VERSION` (`services/search.py`), not recipe content, and that stays. A recipe-only publish leaves `content_hash` alone. The swipe deck is keyset-paginated on (score, id), so a publish in the middle of someone's deck can only affect the recipes in that changeset: one may appear twice or be missed in that open deck. Every other recipe keeps its place. Resetting every open deck on every publish, by adding the `publish_log` counter to the cursor, would send users back to the first card several times a day for changes that almost never touch their deck, so the bounded drift is accepted. If it shows up in practice (repeat views per deck, measured in the app's analytics), the fix is to add the counter to the cursor and resume from the last seen id. Name search pages by offset, not by cursor, so there a publish can shift the next page by as many recipes as the changeset added or removed; also accepted.
+- **Ingredient publishes change `content_hash`**, which ends every open deck's cursor: the next page answers as an expired cursor does today and the deck starts again. Catalog changes are expected a few times a week, not hourly, so this is accepted. API instances reload the whole catalog (about 800 rows) when a `publish_log` row carries a new hash.
 - The phone app needs no change: it reads the same endpoints.
 
 ### 7. Backups, now that the database is the only copy
 
-1. **Neon's paid Launch plan**, with point-in-time restore over the last 7 days: any second in the last week can be restored to a new branch in minutes. The free plan's 6-hour window is not enough for a source of truth. The plan also stops scale-to-zero, which ADR-0024 rule 9 already planned for launch.
-2. **Nightly logical export to B2.** The backup workflow (ADR-0022) runs `pg_dump` of the authoring and read tables plus a JSON export of every published recipe, into `b2:stovekin-backup/db/`, under the same Object Lock (compliance, 365 days). About 5 MB a night compressed, well inside the free 10 GB.
-3. **A private Git mirror, `stovekin-recipes`**, written on every publish: the published recipes in today's TOML format, one commit per changeset with the changeset's title and its publisher's role. It keeps a readable history outside the database, keeps every downstream tool working (rule 9), and is included in the monthly Git bundles.
+1. **Neon plan.** While testing, the free plan: $0, 6 hours of point-in-time history, 100 compute-hours a month (past that the database pauses until the next month, as it would today). Changes are expected a few times a day at most, so the dumps below carry the recovery. **Trigger to move to the Launch plan** (7 days of point-in-time restore, no scale-to-zero, about $20 to $25 a month): the store launch, or the first writer other than the owner, whichever comes first.
+2. **Logical export to B2, nightly and after every publish.** The publisher job, once a publish commits, writes a `pg_dump` of the authoring and read tables plus a JSON export of every published recipe and ingredient to `b2:stovekin-backup/db/`, under the same Object Lock (compliance, 365 days). The backup workflow (ADR-0022) writes the same nightly, which also covers drafts saved since the last publish. About 5 MB compressed each; at a few publishes a day that is about 5 to 10 GB a year, so dumps older than 30 days are thinned to one a week by a lifecycle rule once their lock ends, keeping the bucket inside B2's free 10 GB. The publisher uses its own B2 key that can write `db/` and nothing else.
+3. **A private Git mirror, `stovekin-recipes`**, written on every publish: the published recipes and catalog in today's TOML file layout, one commit per changeset with the changeset's title and its publisher's role. It keeps a readable history outside the database, keeps every downstream tool working (rule 9), and is included in the monthly Git bundles.
 4. **The quarterly restore drill** (ADR-0022 rule 9) also restores the newest dump into a scratch Neon branch, checks the recipe count and the published-version hashes against production, and deletes the branch.
-5. **Targets.** Recipes: nothing lost older than a few seconds (PITR); back within one hour. If Neon itself is lost: back within four hours from the nightly dump, with at most one day of edits to redo from the audit log in the mirror.
+5. **Targets.** Published recipes and ingredients: nothing lost (a dump follows every publish); back within one hour from the newest dump. Unpublished drafts: at most one day lost if Neon itself is lost. Mistaken edits within the last 6 hours (free plan) or 7 days (Launch plan) can also be undone with Neon's point-in-time restore, and any older mistake by publishing an earlier version.
 
 ### 8. The photo pipeline during and after the move
 
@@ -127,8 +132,8 @@ Its own small web app, built in the same stack as `web/` (React, TypeScript) aga
 
 | Reader | Today | After phase 4 |
 |---|---|---|
-| `db sync` (deploy) | rebuilds recipes from TOML | syncs the catalog only; recipes come from publish |
-| Food-safety diff, content rules (ADR-0026) | on data PRs | on every changeset at submit and publish; on catalog PRs, against the published recipes from the mirror |
+| `db sync` (deploy) | rebuilds the catalog and recipes from TOML | removed; the deploy runs migrations only, and data comes from publish |
+| Food-safety diff, content rules (ADR-0026) | on data PRs | on every changeset at submit and publish; on PRs that change the food-rule code, against the published data from the mirror |
 | `scripts/safety_queries.py` (deploy canary) | snapshot from the PR | snapshot from the published recipes |
 | Tests | full `data/` | a small checked-in fixture set for unit tests; one CI job reads the private mirror with a read-only token for whole-catalog tests |
 | stovekin-mobile `record-voice` and CI | check out public recipe-app | check out `stovekin-recipes` with a fine-grained read-only token |
@@ -139,53 +144,54 @@ Because the mirror keeps the same TOML layout, most of these change one path or 
 
 ### 10. Migration in phases, each reversible until the flip
 
-Each phase is its own set of small PRs, after a one-PR phase 0,, reviewed and merged one at a time.
+After a one-PR phase 0, each phase is its own set of small PRs, reviewed and merged one at a time.
 
 | Phase | What ships | How it is proven | Roll back |
 |---|---|---|---|
-| **0. Canonical files** | One PR rewrites `data/recipes/*.toml` in the canonical serializer's output: fixed key order, one layout, no comments. The 320 whole-line comments (file headers citing ADR-0008, "ids are never reused" notes) move to `data/recipes/README.md` and the ADRs. The 1,651 trailing comments that name pairings (`# Som Tam, Tom Yum Soup`) are dropped, since the admin shows pairing names itself. A CI check then requires every data PR to be in canonical form. | The parsed recipe book and the food-safety snapshot before and after the rewrite are identical. | Revert the PR. |
-| **1. Expand** | Migrations for the new tables and roles. `db sync` also writes each recipe as a published version (author "git import"). Neon on the Launch plan. Nightly dump to B2. | Two checks in CI and nightly: every published version, exported with the canonical serializer, is byte-identical to its block in `data/` (possible only after phase 0); and, as a second, independent proof, the parsed documents, counts and food-safety snapshot from the database equal those from the files. | Drop the new tables; nothing reads them. |
+| **0. Canonical files** | One PR rewrites `data/recipes/*.toml` and the three catalog files in the canonical serializer's output: fixed key order, one layout, no comments. The 320 whole-line comments (file headers citing ADR-0008, "ids are never reused" notes) move to `data/recipes/README.md` and the ADRs. The 1,651 trailing comments that name pairings (`# Som Tam, Tom Yum Soup`) are dropped, since the admin shows pairing names itself. A CI check then requires every data PR to be in canonical form. | The parsed recipe book and the food-safety snapshot before and after the rewrite are identical. | Revert the PR. |
+| **1. Expand** | Migrations for the new tables and roles. `db sync` also writes each recipe and ingredient as a published version (author "git import"). Nightly dump to B2. | Two checks in CI and nightly: every published version, exported with the canonical serializer, is byte-identical to its block in `data/` (possible only after phase 0); and, as a second, independent proof, the parsed documents, counts and food-safety snapshot from the database equal those from the files. | Drop the new tables; nothing reads them. |
 | **2. Parallel run** (at least 2 weeks) | Admin read-only (browse, history, diff), then drafts and changesets that can be submitted and validated but not published. Git is still the only writer. | A nightly job compares the database's published recipes with `main`'s `data/` and opens an issue on any difference. Safety reports from changesets are compared with the PR table for the same edits. | Turn the admin off. |
-| **3. Flip** | Publish turned on. A CI rule refuses PRs that change `data/recipes/`. `db sync` stops writing recipes. The mirror starts. `photos.py apply` switches to the API. | The first real changesets go through end to end; the mirror's TOML matches the read model; the restore drill passes on the dump. | Import the mirror back to `data/`, turn publish off, re-enable sync. Possible because the mirror is written by the same canonical serializer that phase 0 put `data/` in. |
-| **4. Contract** | `data/recipes/` deleted from the public repository's `main`. Downstream readers point at the mirror. Old sync code for recipes removed. Superseded ADR rules marked. | Two weeks of clean nightly comparisons after the flip; one quarterly drill green. | Only forward from here. |
+| **3a. Flip recipes** | Publish turned on for recipes. A CI rule refuses PRs that change `data/recipes/`. `db sync` stops writing recipes. The mirror starts. `photos.py apply` switches to the API. | The first real changesets go through end to end; the mirror's TOML matches the read model; the restore drill passes on the dump. | Import the mirror back to `data/`, turn publish off, re-enable sync. Possible because the mirror is written by the same canonical serializer that phase 0 put `data/` in. |
+| **3b. Flip the catalog** (after at least 2 weeks of 3a) | Ingredient editing and publish turned on, with the stricter check (rule 3). A CI rule refuses PRs that change the catalog files. `db sync` stops. | The first ingredient changesets show every affected recipe; their snapshot matches what the same change shows as a pull request. | As for 3a, for the catalog files. |
+| **4. Contract** | `data/` deleted from the public repository's `main`. Downstream readers point at the mirror. `db sync` removed. Superseded ADR rules marked. | Two weeks of clean nightly comparisons after the flip; one quarterly drill green. | Only forward from here. |
 
-Deleting `data/recipes/` from `main` does not remove it from the repository's public history, and that history is not rewritten (the decision of 29 Oct stands). New recipes and every edit after the flip are private. The content licence covers the published history.
+Deleting `data/` from `main` does not remove it from the repository's public history, and that history is not rewritten (the decision of 29 Oct stands). New recipes and every edit after the flip are private. The content licence covers the published history.
 
 ### 11. How this behaves at millions of users, and what to change first
 
 - **Reads** do not touch the authoring tables at all. They hit the same read model and indexes as today, behind the Worker. The first limits are Neon compute and the cold start of API instances, which ADR-0024 already owns. **Trigger:** p95 latency above 200 ms or Neon CPU above 70 % for a week. **Path:** a Neon read replica for the API role, then edge caching of recipe detail with purge on publish (rule 6), then more API instances.
 - **Writes** are human-paced: dozens to hundreds of versions a day. One Postgres handles that with room to spare. Publishing takes one advisory lock, so two publishers queue rather than conflict.
 - **Search** stays on Postgres `pg_trgm` (ADR-0012). **Trigger:** more than about 100,000 recipes or search p95 above 150 ms. **Path:** a dedicated search index (OpenSearch or Typesense) fed by the publish step's events, with Postgres kept as the source.
-- **The publish-time safety diff** compares a changeset with what is live. Its cost grows with the changeset, not the catalog, except when the catalog changes, which stays a pull request.
+- **The publish-time safety diff** compares a changeset with what is live. For recipe changesets its cost grows with the changeset, not the catalog. An ingredient changeset re-checks every live recipe: about a second for 2,000 recipes and under a minute for 50,000 in the job, which is fine at a few catalog changes a week. **Trigger:** publish jobs over 5 minutes. **Path:** compute only the recipes that use the changed ingredients, through the `(ingredient, recipe)` index.
 
 ## Costs
 
 | Item | Now (testers) | At launch | Notes |
 |---|---|---|---|
-| Neon Launch plan | about $5 to $10 a month | about $20 to $25 a month | $0.106 per compute-hour, $0.35 per GB-month storage, restore history $0.20 per GB-month. The database is under 1 GB. Always-on at 0.25 compute is about $19 a month. |
+| Neon | $0 (free plan) | about $20 to $25 a month | $0.106 per compute-hour, $0.35 per GB-month storage, restore history $0.20 per GB-month. The database is under 1 GB. Always-on at 0.25 compute is about $19 a month. |
 | Cloud Run `recipe-admin` service and `recipe-publisher` job | about $0 | about $0 | Both scale to zero; a few people use the admin, and the job runs for seconds per publish. |
 | Cloudflare Access | $0 | $0 | Free up to 50 users; $7 a user a month after. |
-| B2 nightly dump | $0 | $0 | About 2 GB a year under the 365-day lock; inside the free 10 GB. |
+| B2 dumps (nightly and after each publish) | $0 | $0 | Kept inside the free 10 GB by thinning old dumps (rule 7). |
 | Private mirror repository | $0 | $0 | GitHub free private repository. |
-| **Total new spend** | **about $5 to $10 a month** | **about $20 to $25 a month** | Replaces the Neon spend already planned for launch in ADR-0024. |
-| Build | about 3 to 4 weeks of PRs | | Phase 0 about 1 day, phase 1 about 1 week, phase 2 about 1 to 2 weeks (admin screens), phases 3 and 4 about 1 week. |
+| **Total new spend** | **$0** | **about $20 to $25 a month** | Replaces the Neon spend already planned for launch in ADR-0024. |
+| Build | about 4 to 5 weeks of PRs | | Phase 0 about 1 day, phase 1 about 1 week, phase 2 about 1 to 2 weeks (admin screens), phase 3a about 1 week, phase 3b and 4 about 1 week. |
 
 ## Decisions for the product owner
 
 | | Question | Recommended |
 |---|---|---|
 | D1 | Which approach? | B: Postgres with our own admin |
-| D2 | Move the ingredient catalog too? | Not now; recipes only (rule 1) |
+| D2 | Move the ingredient catalog too? | Yes, after the recipes (phase 3b), with the stricter whole-catalog safety check; food-rule code stays in Git (rule 1). Decided by the product owner, 9 Dec 2026 |
 | D3 | Admin sign-in | Cloudflare Access with Google sign-in and two-step verification, plus a JWT check in the admin (rule 4) |
 | D4 | Self-publish while the team is one person | Owner may publish own edits with a typed reason, logged and flagged; strict "author can't publish" turns on as soon as a second reviewer exists |
 | D5 | Claude threads as writers | Yes, writer-only service token; they can never review or publish |
-| D6 | Neon Launch plan and nightly dump to B2 | Yes, from phase 1 |
+| D6 | Backups and Neon plan | B2 dumps nightly and after every publish; Neon free plan while testing; Launch plan at the store launch or the first outside writer (rule 7). B2 and free plan decided by the product owner, 9 Dec 2026 |
 | D7 | Private mirror repository `stovekin-recipes` in today's TOML format | Yes |
-| D8 | Remove `data/recipes/` from the public repository's `main` in phase 4, without rewriting history | Yes |
+| D8 | Remove `data/` from the public repository's `main` in phase 4, without rewriting history | Yes |
 
 ## Consequences
 
-- **Easier:** recipe fixes go live in a minute, without a deploy; writers and reviewers who don't use Git can work; every recipe has a complete, attributable history; the content is no longer public; a bad recipe change is undone by publishing the previous version.
-- **Harder:** the database is now precious. It needs the paid plan, the nightly dump and a rehearsed restore, and those become standing upkeep items on the hosting page. The team owns an admin app, its sign-in and its role rules. Tests need a fixture set and a token to read the private mirror.
+- **Easier:** recipe and ingredient fixes go live in a minute, without a deploy; writers and reviewers who don't use Git can work; every recipe has a complete, attributable history; the content is no longer public; a bad recipe change is undone by publishing the previous version.
+- **Harder:** the database is now precious. It needs the B2 dumps and a rehearsed restore now and the paid plan at launch, and those become standing upkeep items on the hosting page. The team owns an admin app, its sign-in and its role rules. Tests need a fixture set and a token to read the private mirror.
 - **Risks, and their guards:** the read model drifting from the versions (guard: the nightly comparison in phase 2, then a nightly check that every head's published hash matches its read-model rows); a publish skipping the safety check (guard: only `recipe-publisher` can call `publish_changeset()`, it runs the Python checks itself on versions it reads from the database, with the catalog and code production runs, and the function refuses a report that doesn't match the current version hashes; the admin service can only ask); a lost admin token (guard: Cloudflare Access with two-step verification, writer tokens can't publish, every action in an append-only audit log); a failed migration in phase 3 (guard: phases 0 to 2 prove the round trip byte for byte and by parsed content before anything depends on it).
-- **Deferred:** scheduled publish, the catalog move, edge caching, a dedicated search index, and AI-assisted review of drafts. Each has a named trigger above.
+- **Deferred:** scheduled publish, edge caching, a dedicated search index, and AI-assisted review of drafts. Each has a named trigger above.
