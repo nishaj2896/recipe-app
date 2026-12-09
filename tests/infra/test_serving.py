@@ -85,3 +85,25 @@ def test_another_build_serving_is_refused() -> None:
 def test_only_the_cloud_run_api_is_fetched() -> None:
     with pytest.raises(ValueError, match="only the Cloud Run Admin API"):
         metadata_fetch("file:///etc/passwd")
+
+
+def test_only_a_job_name_is_accepted_as_the_publisher_job(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from pydantic import ValidationError
+
+    from recipe_app.admin.settings import AdminSettings
+
+    monkeypatch.setenv("DATABASE_URL", "postgresql+asyncpg://u:p@h/d")
+    monkeypatch.setenv("ACCESS_TEAM_DOMAIN", "team.cloudflareaccess.com")
+    monkeypatch.setenv("ACCESS_AUDIENCE", "a" * 64)
+    monkeypatch.setenv("ADMIN_ROLES", '{"owner@example.com": "owner"}')
+    monkeypatch.setenv("ADMIN_ORIGIN_AUTH_KEYS", "k" * 43)
+    monkeypatch.setenv(
+        "ADMIN_PUBLISHER_JOB",
+        "projects/p-1/locations/asia-southeast1/jobs/recipe-publisher",
+    )
+    assert AdminSettings.from_env().publisher_job is not None
+    monkeypatch.setenv("ADMIN_PUBLISHER_JOB", "https://evil.example/jobs/x")
+    with pytest.raises((ValidationError, ValueError)):
+        AdminSettings.from_env()

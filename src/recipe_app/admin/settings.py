@@ -33,6 +33,13 @@ class AdminSettings(DatabaseSettings):
     port: int = Field(8080, ge=1, le=65535, validation_alias="PORT")
     log_level: LogLevel = Field("INFO", validation_alias="LOG_LEVEL")
     log_format: LogFormat = Field("json", validation_alias="LOG_FORMAT")
+    # The recipe-publisher Cloud Run job the admin starts after a publish
+    # request (projects/<p>/locations/<r>/jobs/<j>); unset in development.
+    publisher_job: str | None = Field(
+        None,
+        pattern=r"^projects/[a-z0-9-]+/locations/[a-z0-9-]+/jobs/[a-z0-9-]+$",
+        validation_alias="ADMIN_PUBLISHER_JOB",
+    )
 
     @field_validator("access_team_domain")
     @classmethod

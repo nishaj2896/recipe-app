@@ -67,7 +67,20 @@ def check_serving(fetch: Fetch, service: str, own_image: str) -> str:
 
 
 def metadata_fetch(url: str) -> Mapping[str, Any]:
-    """GET a Cloud Run Admin API URL as the job's own service account."""
+    """GET a Cloud Run Admin API URL as this service account."""
+    return _call("GET", url)
+
+
+def start_job(job: str) -> None:
+    """Start a Cloud Run job execution (the admin starts the publisher).
+
+    `job` is the full name, projects/<p>/locations/<r>/jobs/<j>. The admin's
+    service account may run the job but not override its arguments.
+    """
+    _call("POST", f"{RUN_API}{job}:run", b"{}")
+
+
+def _call(method: str, url: str, body: bytes | None = None) -> Mapping[str, Any]:
     if not url.startswith(RUN_API):
         raise ValueError("only the Cloud Run Admin API is read")
     token_request = urllib.request.Request(
@@ -77,7 +90,13 @@ def metadata_fetch(url: str) -> Mapping[str, Any]:
     with urllib.request.urlopen(token_request, timeout=TIMEOUT_SECONDS) as answer:  # noqa: S310
         token = json.load(answer)["access_token"]
     request = urllib.request.Request(  # noqa: S310
-        url, headers={"Authorization": f"Bearer {token}"}
+        url,
+        data=body,
+        method=method,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+        },
     )
     with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as answer:  # noqa: S310
         found: Mapping[str, Any] = json.load(answer)

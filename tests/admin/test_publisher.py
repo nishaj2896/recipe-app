@@ -14,11 +14,13 @@ from typing import Any
 from uuid import UUID
 
 import pytest
+from httpx import ASGITransport, AsyncClient
 from sqlalchemy import insert, select, text, update
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
-from recipe_app.admin.access import Person, Role
+from recipe_app.admin.access import AccessVerifier, Person, Role
+from recipe_app.admin.app import create_admin_app
 from recipe_app.admin.editing import EditError, Editing
 from recipe_app.admin.store import AdminStore
 from recipe_app.domain.book import RecipeBook
@@ -615,3 +617,46 @@ async def test_a_failing_serving_check_leaves_requests_pending(
     assert row.status == "pending"
     [outcome] = await publish_pending(publisher, lambda: None)
     assert outcome.published, outcome.message
+
+
+class AsOwner(AccessVerifier):
+    def verify(self, token: str) -> Person:
+        return OWNER
+
+
+@pytest.mark.parametrize("fails", [False, True])
+async def test_asking_to_publish_starts_the_publisher_and_survives_if_it_cannot(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    documents: Documents,
+    fails: bool,
+) -> None:
+    recipe, document = _recipe(documents, "Lilva Pulao" if fails else "Pudina Pulao")
+    changeset, _ = await _submitted(editing, WRITER, [(recipe, _reworded(document))])
+    started: list[bool] = []
+
+    def start() -> None:
+        started.append(True)
+        if fails:
+            raise OSError("Cloud Run said no")
+
+    app = create_admin_app(
+        AdminStore(admin_engine),
+        AsOwner("t.cloudflareaccess.com", "a" * 64, {}, print),
+        start_publisher=start,
+    )
+    async with AsyncClient(
+        transport=ASGITransport(app=app),
+        base_url="http://admin",
+        headers={
+            "Cf-Access-Jwt-Assertion": "checked-elsewhere",
+            "Origin": "https://admin.stovekin.app",
+        },
+    ) as client:
+        response = await client.post(
+            f"/api/changesets/{changeset}/publish", json={"reason": ""}
+        )
+
+    assert response.status_code == 200, response.text
+    assert [r["status"] for r in response.json()["requests"]] == ["pending"]
+    assert started == [True]
