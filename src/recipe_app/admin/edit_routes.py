@@ -129,11 +129,29 @@ class TickOut(BaseModel):
     reason: str
 
 
+class PublishRequestOut(BaseModel):
+    id: UUID
+    requested_by: str
+    requested_at: datetime
+    reason: str
+    status: str
+    started_at: datetime | None
+    finished_at: datetime | None
+    outcome: str | None
+    publish_counter: int | None
+
+
+class PublishIn(BaseModel):
+    reason: str = Field("", max_length=600)
+
+
 class ChangesetDetailOut(ChangesetOut):
     report: dict[str, Any] | None
     report_current: bool
     drafts: list[DraftOut]
     ticks: list[TickOut]
+    requests: list[PublishRequestOut]
+    publishing_on: bool
 
 
 class CreatedOut(BaseModel):
@@ -166,6 +184,8 @@ def _detail(found: ChangesetDetail) -> ChangesetDetailOut:
         report_current=found.report_current,
         drafts=[DraftOut(**vars_of(d)) for d in found.drafts],
         ticks=[TickOut(**vars_of(t)) for t in found.ticks],
+        requests=[PublishRequestOut(**vars_of(r)) for r in found.requests],
+        publishing_on=found.publishing_on,
     )
 
 
@@ -299,5 +319,17 @@ async def tick(request: Request, changeset: UUID, body: TickIn) -> ChangesetDeta
     return _detail(
         await _do(
             _editing(request).tick(_person(request), changeset, body.line, body.reason)
+        )
+    )
+
+
+@router.post("/changesets/{changeset}/publish", response_model=ChangesetDetailOut)
+async def request_publish(
+    request: Request, changeset: UUID, body: PublishIn
+) -> ChangesetDetailOut:
+    """Ask the publisher job to publish; it checks everything again itself."""
+    return _detail(
+        await _do(
+            _editing(request).request_publish(_person(request), changeset, body.reason)
         )
     )

@@ -1,7 +1,8 @@
 """What the admin writes: drafts, changesets and reviewer ticks (ADR-0028 rule 3).
 
-Phase 2, part 2: everything up to review. Nothing here publishes, and the
-database refuses it if anything tried (migration ed79387e0954). The login is
+Everything up to review, and a request to publish. Nothing here publishes:
+only the publisher job can (migration eacd26aef1fc), and the database refuses
+anything else. The login is
 read-only by default, so each write opens its own read-write transaction and
 a bug in a read path still can't write.
 
@@ -33,6 +34,7 @@ MAX_REASON = 500
 
 WRITERS = frozenset({Role.OWNER, Role.PUBLISHER, Role.REVIEWER, Role.WRITER})
 REVIEWERS = frozenset({Role.OWNER, Role.PUBLISHER, Role.REVIEWER})
+PUBLISHERS = frozenset({Role.OWNER, Role.PUBLISHER})
 
 
 class EditError(Exception):
@@ -81,6 +83,19 @@ class Tick:
 
 
 @dataclass(frozen=True, slots=True)
+class PublishRequestRow:
+    id: UUID
+    requested_by: str
+    requested_at: datetime
+    reason: str
+    status: str
+    started_at: datetime | None
+    finished_at: datetime | None
+    outcome: str | None
+    publish_counter: int | None
+
+
+@dataclass(frozen=True, slots=True)
 class ChangesetDetail:
     changeset: ChangesetRow
     drafts: Sequence[DraftRow]
@@ -88,6 +103,10 @@ class ChangesetDetail:
     ticks: Sequence[Tick]
     # The stored report checked exactly what the changeset holds now.
     report_current: bool
+    # Every publish request, oldest first: the "What happened" timeline.
+    requests: Sequence[PublishRequestRow] = ()
+    # False until the flip: recipes still come from Git (ADR-0028 phase 3a).
+    publishing_on: bool = False
 
 
 def _now() -> datetime:
@@ -513,45 +532,7 @@ class Editing:
                 raise EditError(409, "Run the checks again before confirming.")
             if line not in row.report.get("looser_lines", []):
                 raise EditError(404, "That line isn't in the current report.")
-            authors = set(
-                (
-                    await connection.scalars(
-                        select(tables.recipe_versions.c.author)
-                        .join(
-                            tables.changeset_versions,
-                            and_(
-                                tables.changeset_versions.c.recipe_id
-                                == tables.recipe_versions.c.recipe_id,
-                                tables.changeset_versions.c.version
-                                == tables.recipe_versions.c.version,
-                            ),
-                        )
-                        .where(tables.changeset_versions.c.changeset_id == changeset)
-                    )
-                ).all()
-            ) | {row.author}
-            # Anyone may save into a draft, so the person who started it is
-            # not the only author: everyone who started or saved one of the
-            # member versions wrote part of the change (ADR-0028 D4).
-            members = tables.changeset_versions
-            audit = tables.audit_log
-            authors |= set(
-                (
-                    await connection.scalars(
-                        select(audit.c.actor)
-                        .distinct()
-                        .where(
-                            audit.c.entity == "recipe",
-                            audit.c.action.in_(("start draft", "save draft")),
-                            func.row(audit.c.entity_id, audit.c.version).in_(
-                                select(
-                                    cast(members.c.recipe_id, Text), members.c.version
-                                ).where(members.c.changeset_id == changeset)
-                            ),
-                        )
-                    )
-                ).all()
-            )
+            authors = await _authors(connection, changeset, row.author)
             own = person.email in authors
             if own and person.role != Role.OWNER:
                 raise EditError(403, "Someone else must confirm changes you wrote.")
@@ -588,6 +569,88 @@ class Editing:
                     None,
                     {"line": line, "own_work": own, "reason": reason},
                 )
+        return await self.detail(changeset)
+
+    async def request_publish(
+        self, person: Person, changeset: UUID, reason: str
+    ) -> ChangesetDetail:
+        """Ask the publisher to publish a reviewed changeset (ADR-0028 rule 4).
+
+        The admin can only ask: the publisher job checks everything again
+        itself and records what happened on the request. These checks only
+        spare a person a request that would certainly be refused.
+        """
+        need(person, PUBLISHERS, "publish")
+        reason = reason.strip()
+        if len(reason) > MAX_REASON:
+            raise EditError(422, f"Keep the reason under {MAX_REASON} characters.")
+        async with self._write() as connection:
+            if not await _publishing_on(connection):
+                raise EditError(
+                    409,
+                    "Publishing is off: recipes still come from Git until the switch.",
+                )
+            row = await self._lock_changeset(connection, changeset, "submitted")
+            current = await self._current_hash(connection, changeset)
+            if row.report is None or row.checked_hash != current:
+                raise EditError(409, "Run the checks again before publishing.")
+            if not row.report.get("passed"):
+                raise EditError(422, "The checks found problems.")
+            ticks = tables.changeset_ticks
+            ticked = set(
+                (
+                    await connection.scalars(
+                        select(ticks.c.line).where(
+                            ticks.c.changeset_id == changeset,
+                            ticks.c.looser_digest == row.looser_digest,
+                        )
+                    )
+                ).all()
+            )
+            unticked = [
+                line
+                for line in row.report.get("looser_lines", [])
+                if line not in ticked
+            ]
+            if unticked:
+                raise EditError(
+                    409, f"{len(unticked)} looser line(s) still need a reviewer."
+                )
+            own = person.email in await _authors(connection, changeset, row.author)
+            if own and person.role != Role.OWNER:
+                raise EditError(403, "Someone else must publish changes you wrote.")
+            if own and not reason:
+                raise EditError(
+                    422,
+                    "You wrote this change: say why you are publishing it yourself.",
+                )
+            try:
+                async with connection.begin_nested():
+                    request = (
+                        await connection.execute(
+                            insert(tables.publish_requests)
+                            .values(
+                                changeset_id=changeset,
+                                requested_by=person.email,
+                                requested_at=_now(),
+                                reason=reason,
+                            )
+                            .returning(tables.publish_requests.c.id)
+                        )
+                    ).scalar_one()
+            except IntegrityError as error:
+                raise EditError(
+                    409, "This changeset is already waiting to publish."
+                ) from error
+            await _audit(
+                connection,
+                person,
+                "request publish",
+                "changeset",
+                changeset,
+                None,
+                {"request": str(request), "own_work": own, "reason": reason},
+            )
         return await self.detail(changeset)
 
     # ------------------------------------------------------------------- reads
@@ -660,11 +723,29 @@ class Editing:
                 .order_by(ticks.c.id)
             )
             current = await self._current_hash(connection, changeset)
+            requests = tables.publish_requests
+            asked = await connection.execute(
+                select(
+                    requests.c.id,
+                    requests.c.requested_by,
+                    requests.c.requested_at,
+                    requests.c.reason,
+                    requests.c.status,
+                    requests.c.started_at,
+                    requests.c.finished_at,
+                    requests.c.outcome,
+                    requests.c.publish_counter,
+                )
+                .where(requests.c.changeset_id == changeset)
+                .order_by(requests.c.requested_at)
+            )
             return ChangesetDetail(
                 changeset=ChangesetRow(**row._mapping),
                 drafts=[DraftRow(**d._mapping) for d in drafts],
                 ticks=[Tick(**t._mapping) for t in given],
                 report_current=row.report is not None and row.checked_hash == current,
+                requests=[PublishRequestRow(**r._mapping) for r in asked],
+                publishing_on=await _publishing_on(connection),
             )
 
     # ----------------------------------------------------------------- helpers
@@ -847,6 +928,58 @@ async def _insert_draft(connection: AsyncConnection, statement: Any) -> None:
                 409, "Someone else just started a draft of this recipe."
             ) from error
         raise
+
+
+async def _publishing_on(connection: AsyncConnection) -> bool:
+    source = await connection.scalar(select(tables.catalog_state.c.recipes_source))
+    return source == "database"
+
+
+async def _authors(
+    connection: AsyncConnection, changeset: UUID, opener: str
+) -> set[str]:
+    """Everyone who wrote part of the change (ADR-0028 D4): who opened the
+    changeset, each version's author, and everyone who started or saved one
+    of the member versions (anyone may save into a draft). publish_changeset()
+    counts the same people."""
+    members, versions, audit = (
+        tables.changeset_versions,
+        tables.recipe_versions,
+        tables.audit_log,
+    )
+    authors = set(
+        (
+            await connection.scalars(
+                select(versions.c.author)
+                .join(
+                    members,
+                    and_(
+                        members.c.recipe_id == versions.c.recipe_id,
+                        members.c.version == versions.c.version,
+                    ),
+                )
+                .where(members.c.changeset_id == changeset)
+            )
+        ).all()
+    ) | {opener}
+    authors |= set(
+        (
+            await connection.scalars(
+                select(audit.c.actor)
+                .distinct()
+                .where(
+                    audit.c.entity == "recipe",
+                    audit.c.action.in_(("start draft", "save draft")),
+                    func.row(audit.c.entity_id, audit.c.version).in_(
+                        select(
+                            cast(members.c.recipe_id, Text), members.c.version
+                        ).where(members.c.changeset_id == changeset)
+                    ),
+                )
+            )
+        ).all()
+    )
+    return authors
 
 
 async def _audit(

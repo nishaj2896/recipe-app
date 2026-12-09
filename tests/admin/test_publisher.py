@@ -19,7 +19,7 @@ from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
 from recipe_app.admin.access import Person, Role
-from recipe_app.admin.editing import Editing
+from recipe_app.admin.editing import EditError, Editing
 from recipe_app.admin.store import AdminStore
 from recipe_app.domain.book import RecipeBook
 from recipe_app.domain.catalog import IngredientCatalog
@@ -333,7 +333,10 @@ async def test_no_one_publishes_their_own_work_but_with_a_reason(
     recipe, document = _recipe(documents, "Rava Upma")
     changeset, lines = await _submitted(editing, OWNER, [(recipe, _reworded(document))])
     assert lines == []
+    with pytest.raises(EditError, match="say why"):
+        await editing.request_publish(OWNER, changeset, " ")
 
+    # The database refuses it too, if the admin's own check were skipped.
     await _request(admin_engine, changeset, OWNER)
     [own] = await publish_pending(publisher)
     assert not own.published
@@ -541,3 +544,49 @@ async def test_a_request_still_being_published_is_not_swept(
     )
     assert row.status == "running"
     assert (await publish_request(publisher, request)).published
+
+
+async def test_the_admin_asks_only_for_a_publish_that_can_go_through(
+    editing: Editing,
+    publisher: AsyncEngine,
+    database_url: str,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Vegetable Pulao")
+    changeset, lines = await _submitted(
+        editing, PUBLISHER, [(recipe, _coconut_oil(document))]
+    )
+    assert lines
+
+    with pytest.raises(EditError, match="can't publish"):
+        await editing.request_publish(WRITER, changeset, "")
+    with pytest.raises(EditError, match="still need a reviewer"):
+        await editing.request_publish(OWNER, changeset, "")
+    for line in lines:
+        await editing.tick(REVIEWER, changeset, line, "")
+    with pytest.raises(EditError, match="Someone else must publish"):
+        await editing.request_publish(PUBLISHER, changeset, "I checked it")
+    await admin(database_url, "UPDATE catalog_state SET recipes_source = 'git'")
+    try:
+        with pytest.raises(EditError, match="Publishing is off"):
+            await editing.request_publish(OWNER, changeset, "")
+    finally:
+        await admin(
+            database_url, "UPDATE catalog_state SET recipes_source = 'database'"
+        )
+
+    detail = await editing.request_publish(OWNER, changeset, "")
+    assert detail.publishing_on
+    assert [(r.requested_by, r.status) for r in detail.requests] == [
+        (OWNER.email, "pending")
+    ]
+    with pytest.raises(EditError, match="already waiting"):
+        await editing.request_publish(OWNER, changeset, "")
+
+    [outcome] = await publish_pending(publisher)
+    assert outcome.published, outcome.message
+    detail = await editing.detail(changeset)
+    assert detail.changeset.status == "published"
+    assert [(r.status, r.publish_counter) for r in detail.requests] == [
+        ("published", outcome.counter)
+    ]
