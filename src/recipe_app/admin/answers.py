@@ -14,7 +14,9 @@ from typing import Any
 from recipe_app.domain import food_rules
 from recipe_app.domain.book import parse_recipe_book
 from recipe_app.domain.catalog import IngredientCatalog
+from recipe_app.domain.content import RecipeContent
 from recipe_app.domain.nutrition import NutritionTables, with_nutrition
+from recipe_app.domain.recipe import Recipe
 from recipe_app.domain.tags import Allergen
 from recipe_app.infra.canonical_toml import format_recipe_file
 
@@ -28,6 +30,24 @@ DIET_WORD = {
 _GLUTEN = frozenset({Allergen.GLUTEN})
 
 
+def parse_alone(
+    document: Mapping[str, Any], catalog: IngredientCatalog, nutrition: NutritionTables
+) -> tuple[Recipe, RecipeContent]:
+    """One recipe document read by the app's own loader, as if it were the only
+    recipe. Raises RecipeError or NutritionError when it isn't valid against
+    this catalog.
+    """
+    # Pairings name other recipes; they don't change an answer, and checking
+    # them needs the whole book (checks.py does that part).
+    alone = {key: value for key, value in document.items() if key != "pairs_with"}
+    text = format_recipe_file([alone], {})
+    book = with_nutrition(
+        parse_recipe_book([("version.toml", text.encode("utf-8"))], catalog), nutrition
+    )
+    recipe = book.recipes[0]
+    return recipe, book.content[recipe.id]
+
+
 def recipe_answers(
     document: Mapping[str, Any], catalog: IngredientCatalog, nutrition: NutritionTables
 ) -> dict[str, Any]:
@@ -36,14 +56,11 @@ def recipe_answers(
     Raises RecipeError or NutritionError when the document isn't a valid
     recipe against this catalog.
     """
-    # Pairings name other recipes; they don't change an answer, and checking
-    # them would need the whole book.
-    alone = {key: value for key, value in document.items() if key != "pairs_with"}
-    text = format_recipe_file([alone], {})
-    book = with_nutrition(
-        parse_recipe_book([("version.toml", text.encode("utf-8"))], catalog), nutrition
-    )
-    recipe = book.recipes[0]
+    return answers_of(parse_alone(document, catalog, nutrition)[0])
+
+
+def answers_of(recipe: Recipe) -> dict[str, Any]:
+    """The food-rule answers of a recipe the loader already read."""
     facts = recipe.nutrition
     return {
         "name": recipe.name,

@@ -46,7 +46,7 @@ To ask past the origin lock, the deploy account reads the newest Worker key from
 
 Migrations and the recipe sync still run before the rollout, against the database the serving revision reads (ADR-0024 rule 7). A data change is therefore live once the sync runs. The safety questions catch a bad revision, not bad data: rules 1 to 3 and the approval diff are the data's guard.
 
-**5. Recipes that load but are still wrong fail the test suite.** `tests/infra/test_recipe_content_rules.py` adds the mistakes the December 2026 accuracy audit found by hand. It runs with the existing tests, so it blocks a merge today:
+**5. Recipes that load but are still wrong fail the test suite.** The rules live in `src/recipe_app/domain/content_rules.py`, so the recipe admin runs the same ones on a draft (ADR-0028 rule 3), and `tests/infra/test_recipe_content_rules.py` runs each over the whole book. They add the mistakes the December 2026 accuracy audit found by hand. It runs with the existing tests, so it blocks a merge today:
 
 - A dish named for an ingredient uses it ("Paneer ...", "Chicken ...", "Mushroom ..." and similar name words, each mapped to the catalog ids or category that satisfy it). Ids that contain the word but are a different food (chicken stock, egg noodles, coconut oil, dry mango powder and similar) don't count.
 - No serving takes a spoonful of something strong (salt, chilli powder, turmeric, asafoetida, baking soda and similar), with a cap in teaspoons per serving for each.
@@ -55,6 +55,7 @@ Migrations and the recipe sync still run before the rollout, against the databas
 - The minutes written in the steps fit within 1.5 times the total time plus 10 minutes. Each clause counts on its own, and a clause that waits (soak, rest, chill, set, marinate, dry completely) is left out. Wait words match as whole words only, so "chillies", "curry leaves" and "dry roast" still count as cooking.
 - Every recipe that cooks raw poultry (each poultry id in the catalog) says in a step how to tell it is cooked through: no pink inside, juices that run clear or 75°C in the thickest part. "Tender" alone doesn't count.
 - Every recipe serves 1 to 12.
+- Every ingredient is used in a step, named by its catalog name, a search term or its id read as words, singular or plural. Part of a name doesn't count, so "turmeric powder" in a step doesn't use the red chilli powder. Water listed to taste is implied by a step that boils.
 
 Each rule has an exception list keyed by recipe name, each with its reason, and a test fails if an exception names a recipe that no longer exists. An exception is a reviewed decision, like the keyword exceptions in rule 3. The rules are floors, not a proof that a recipe is right: comparing against published recipes stays a human audit, and an AI review of new recipes is a later decision.
 
