@@ -118,6 +118,19 @@ BEGIN
     IF TG_OP = 'INSERT' AND NEW.status <> 'draft' THEN
         RAISE EXCEPTION 'recipe_admin may only create drafts';
     END IF;
+    -- A new draft is the next version, edited from the published one.
+    IF TG_OP = 'INSERT' AND TG_TABLE_NAME = 'recipe_versions' THEN
+        IF NEW.version IS DISTINCT FROM (
+            SELECT max(version) + 1 FROM recipe_versions WHERE recipe_id = NEW.recipe_id
+        ) THEN
+            RAISE EXCEPTION 'a draft must be the next version of its recipe';
+        END IF;
+        IF NEW.based_on IS DISTINCT FROM (
+            SELECT published_version FROM recipe_heads WHERE id = NEW.recipe_id
+        ) THEN
+            RAISE EXCEPTION 'a draft must be based on the published version';
+        END IF;
+    END IF;
     IF TG_OP = 'UPDATE' AND (
         OLD.status NOT IN ('draft', 'in_review')
         OR NEW.status NOT IN ('draft', 'in_review', 'rejected')
@@ -127,6 +140,63 @@ BEGIN
     IF TG_OP <> 'DELETE' AND (NEW.publisher IS NOT NULL OR NEW.published_at IS NOT NULL)
     THEN
         RAISE EXCEPTION 'recipe_admin may not publish';
+    END IF;
+    RETURN COALESCE(NEW, OLD);
+END
+$$
+"""
+
+# What the admin may do to a changeset: open it, submit it, withdraw it.
+# Publishing is the publisher's step (phase 3a), and a withdrawn or published
+# changeset is closed for good. A submitted changeset can't be reopened,
+# because its versions are frozen in review; the writer withdraws it and starts
+# a new one, as with a closed pull request.
+ADMIN_CHANGESET_RULES = """
+CREATE FUNCTION admin_changeset_rules() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF current_user <> 'recipe_admin' THEN
+        RETURN NEW;
+    END IF;
+    IF TG_OP = 'INSERT' THEN
+        IF NEW.status <> 'open' THEN
+            RAISE EXCEPTION 'recipe_admin may only open a changeset';
+        END IF;
+        RETURN NEW;
+    END IF;
+    IF OLD.status IN ('published', 'withdrawn') THEN
+        RAISE EXCEPTION 'changeset % is % and can''t be changed', OLD.id, OLD.status;
+    END IF;
+    IF NEW.status IS DISTINCT FROM OLD.status AND NOT (
+        (OLD.status = 'open' AND NEW.status IN ('submitted', 'withdrawn'))
+        OR (OLD.status = 'submitted' AND NEW.status = 'withdrawn')
+    ) THEN
+        RAISE EXCEPTION 'recipe_admin can''t move changeset % from % to %',
+            OLD.id, OLD.status, NEW.status;
+    END IF;
+    RETURN NEW;
+END
+$$
+"""
+
+# Which versions a changeset holds can change only while it is open, and only
+# drafts can join. Discarding a draft still takes it out (the cascade), since a
+# draft is only ever in an open changeset.
+ADMIN_MEMBERSHIP_RULES = """
+CREATE FUNCTION admin_membership_rules() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE
+    row_changeset uuid := COALESCE(NEW.changeset_id, OLD.changeset_id);
+BEGIN
+    IF current_user <> 'recipe_admin' THEN
+        RETURN COALESCE(NEW, OLD);
+    END IF;
+    IF (SELECT status FROM changesets WHERE id = row_changeset) <> 'open' THEN
+        RAISE EXCEPTION 'changeset % is not open', row_changeset;
+    END IF;
+    IF TG_OP = 'INSERT' AND (
+        SELECT status FROM recipe_versions
+        WHERE recipe_id = NEW.recipe_id AND version = NEW.version
+    ) IS DISTINCT FROM 'draft' THEN
+        RAISE EXCEPTION 'only a draft can join a changeset';
     END IF;
     RETURN COALESCE(NEW, OLD);
 END
@@ -294,6 +364,17 @@ def upgrade() -> None:
             f"BEFORE INSERT OR UPDATE OR DELETE ON {table} "
             "FOR EACH ROW EXECUTE FUNCTION admin_writes_drafts()"
         )
+    op.execute(ADMIN_CHANGESET_RULES)
+    op.execute(
+        "CREATE TRIGGER changesets_admin_rules BEFORE INSERT OR UPDATE ON changesets "
+        "FOR EACH ROW EXECUTE FUNCTION admin_changeset_rules()"
+    )
+    op.execute(ADMIN_MEMBERSHIP_RULES)
+    op.execute(
+        "CREATE TRIGGER changeset_versions_admin_rules "
+        "BEFORE INSERT OR UPDATE OR DELETE ON changeset_versions "
+        "FOR EACH ROW EXECUTE FUNCTION admin_membership_rules()"
+    )
     op.execute(
         "CREATE TRIGGER changeset_ticks_append_only "
         "BEFORE UPDATE OR DELETE OR TRUNCATE ON changeset_ticks "
@@ -326,3 +407,5 @@ def downgrade() -> None:
     op.drop_table("changeset_versions")
     op.drop_index("ix_changesets_status_updated_at", table_name="changesets")
     op.drop_table("changesets")
+    op.execute("DROP FUNCTION admin_membership_rules()")
+    op.execute("DROP FUNCTION admin_changeset_rules()")

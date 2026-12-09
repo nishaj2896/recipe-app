@@ -75,16 +75,16 @@ async def run(
         return await connection.execute(text(sql), values)
 
 
-async def published_recipe(engine: AsyncEngine) -> UUID:
+async def published_recipe(engine: AsyncEngine, position: int = 0) -> UUID:
     """A recipe with a published v1, as `db sync` writes it."""
     recipe = uuid4()
     async with engine.begin() as connection:
         await connection.execute(
             text(
                 "INSERT INTO recipe_heads VALUES "
-                "(:id, 'some-file.toml', 0, 1, 'live', :now)"
+                "(:id, 'some-file.toml', :position, 1, 'live', :now)"
             ),
-            {"id": recipe, "now": NOW},
+            {"id": recipe, "position": position, "now": NOW},
         )
         await insert_version(connection, recipe, 1, "published")
     return recipe
@@ -304,3 +304,134 @@ async def test_the_public_api_cannot_read_changesets(engine: AsyncEngine) -> Non
     await new_changeset(engine, role=None)
     with pytest.raises(DBAPIError, match="permission denied"):
         await run(engine, "SELECT * FROM changesets", "recipe_api")
+
+
+async def link(
+    engine: AsyncEngine, changeset: UUID, recipe: UUID, version: int
+) -> None:
+    await run(
+        engine,
+        "INSERT INTO changeset_versions VALUES (:c, :r, :v)",
+        "recipe_admin",
+        c=changeset,
+        r=recipe,
+        v=version,
+    )
+
+
+async def set_status(
+    engine: AsyncEngine, changeset: UUID, status: str, role: str | None = "recipe_admin"
+) -> None:
+    await run(
+        engine,
+        "UPDATE changesets SET status = :s, submitted_at = :now WHERE id = :c",
+        role,
+        s=status,
+        now=NOW,
+        c=changeset,
+    )
+
+
+@pytest.mark.parametrize(
+    ("moves", "message"),
+    [
+        (["published"], "can't move changeset"),
+        (["submitted", "published"], "can't move changeset"),
+        (["submitted", "open"], "can't move changeset"),
+        (["withdrawn", "open"], "is withdrawn and can't be changed"),
+        (["submitted", "withdrawn", "submitted"], "is withdrawn and can't be changed"),
+    ],
+)
+async def test_the_admin_moves_a_changeset_only_forward_and_never_publishes(
+    engine: AsyncEngine, moves: list[str], message: str
+) -> None:
+    changeset = await new_changeset(engine)
+    *allowed, refused = moves
+    for status in allowed:
+        await set_status(engine, changeset, status)
+    with pytest.raises(DBAPIError, match=message):
+        await set_status(engine, changeset, refused)
+
+
+async def test_the_admin_cannot_open_a_changeset_as_published(
+    engine: AsyncEngine,
+) -> None:
+    with pytest.raises(DBAPIError, match="may only open a changeset"):
+        await run(
+            engine,
+            "INSERT INTO changesets (title, status, author, created_at, updated_at, "
+            "submitted_at) VALUES ('x', 'published', 'owner', :now, :now, :now)",
+            "recipe_admin",
+            now=NOW,
+        )
+
+
+async def test_a_published_changeset_is_closed_to_the_admin(
+    engine: AsyncEngine,
+) -> None:
+    changeset = await new_changeset(engine)
+    await set_status(engine, changeset, "published", role=None)
+    with pytest.raises(DBAPIError, match="is published and can't be changed"):
+        await run(
+            engine,
+            "UPDATE changesets SET title = 'renamed' WHERE id = :c",
+            "recipe_admin",
+            c=changeset,
+        )
+
+
+async def test_only_a_draft_can_join_a_changeset(engine: AsyncEngine) -> None:
+    recipe = await published_recipe(engine)
+    changeset = await new_changeset(engine)
+    with pytest.raises(DBAPIError, match="only a draft can join"):
+        await link(engine, changeset, recipe, 1)
+
+
+async def test_membership_changes_only_while_the_changeset_is_open(
+    engine: AsyncEngine,
+) -> None:
+    recipe = await published_recipe(engine)
+    await as_admin_add_draft(engine, recipe)
+    other = await published_recipe(engine, position=1)
+    async with engine.begin() as connection:
+        await connection.execute(text("SET LOCAL ROLE recipe_admin"))
+        await insert_version(connection, other, 2, "draft")
+    changeset = await new_changeset(engine)
+    await link(engine, changeset, recipe, 2)
+    await set_status(engine, changeset, "submitted")
+
+    with pytest.raises(DBAPIError, match="is not open"):
+        await link(engine, changeset, other, 2)
+    with pytest.raises(DBAPIError, match="is not open"):
+        await run(
+            engine,
+            "DELETE FROM changeset_versions WHERE changeset_id = :c",
+            "recipe_admin",
+            c=changeset,
+        )
+
+
+@pytest.mark.parametrize(
+    ("version", "based_on", "message"),
+    [
+        (3, 1, "must be the next version"),
+        (2, None, "must be based on the published version"),
+    ],
+)
+async def test_a_new_draft_is_the_next_version_of_the_published_one(
+    engine: AsyncEngine, version: int, based_on: int | None, message: str
+) -> None:
+    recipe = await published_recipe(engine)
+    with pytest.raises(DBAPIError, match=message):
+        await run(
+            engine,
+            "INSERT INTO recipe_versions (recipe_id, version, document, "
+            "schema_version, sha256, status, based_on, author, created_at) "
+            "VALUES (:r, :v, '{}', 1, :h, 'draft', :b, 'owner', :now)",
+            "recipe_admin",
+            r=recipe,
+            v=version,
+            b=based_on,
+            h=HASH,
+            now=NOW,
+        )
