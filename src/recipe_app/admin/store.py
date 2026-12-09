@@ -1,0 +1,256 @@
+"""What the admin reads from the authoring side (ADR-0028 rule 2).
+
+Read only in phase 2. The published state (catalog, nutrition, recipe names)
+is rebuilt from the published versions and kept until `publish_log` moves
+on, so a page view costs one small query when nothing was published.
+"""
+
+import asyncio
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from datetime import datetime
+from typing import Any
+from uuid import UUID
+
+from sqlalchemy import and_, func, or_, select
+from sqlalchemy.ext.asyncio import AsyncEngine
+
+from recipe_app.domain.catalog import IngredientCatalog, parse_catalog
+from recipe_app.domain.nutrition import NutritionTables, parse_nutrition
+from recipe_app.infra import tables
+from recipe_app.infra.authoring import read_published
+from recipe_app.infra.documents import (
+    CATALOG_FILE,
+    NUTRIENTS_FILE,
+    WEIGHTS_FILE,
+    export_files,
+)
+
+# Admin pages list at most this many recipes at once.
+MAX_PAGE = 100
+
+
+@dataclass(frozen=True, slots=True)
+class PublishedState:
+    counter: int  # the publish_log row this state was built at; 0 = none yet
+    at: datetime | None
+    catalog: IngredientCatalog
+    nutrition: NutritionTables
+    names: Mapping[str, str]  # recipe id -> name
+    ingredient_names: Mapping[str, str]
+
+
+@dataclass(frozen=True, slots=True)
+class RecipeRow:
+    id: UUID
+    name: str
+    cuisine: str | None
+    courses: Sequence[str]
+    pairs_with: Sequence[str]
+    version: int
+    status: str
+    published_at: datetime | None
+    publisher: str | None
+    photo: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class VersionRow:
+    version: int
+    status: str
+    sha256: str
+    based_on: int | None
+    author: str
+    created_at: datetime
+    publisher: str | None
+    published_at: datetime | None
+
+
+@dataclass(frozen=True, slots=True)
+class Totals:
+    recipes: int
+    drafts: int
+    ingredients: int
+    last_publish: datetime | None
+    last_actor: str | None
+
+
+class AdminStore:
+    def __init__(self, engine: AsyncEngine) -> None:
+        self.engine = engine
+        self._state: PublishedState | None = None
+        self._lock = asyncio.Lock()
+
+    async def state(self) -> PublishedState:
+        async with self.engine.connect() as connection:
+            row = (
+                await connection.execute(
+                    select(tables.publish_log.c.counter, tables.publish_log.c.at)
+                    .order_by(tables.publish_log.c.counter.desc())
+                    .limit(1)
+                )
+            ).first()
+        counter, at = (row.counter, row.at) if row else (0, None)
+        if self._state is not None and self._state.counter == counter:
+            return self._state
+        async with self._lock:
+            if self._state is None or self._state.counter != counter:
+                self._state = await self._build(counter, at)
+        return self._state
+
+    async def _build(self, counter: int, at: datetime | None) -> PublishedState:
+        async with self.engine.connect() as connection:
+            await connection.execution_options(isolation_level="REPEATABLE READ")
+            documents = await read_published(connection)
+        files = export_files(documents)
+        return PublishedState(
+            counter=counter,
+            at=at,
+            catalog=parse_catalog(files[CATALOG_FILE].encode()),
+            nutrition=parse_nutrition(
+                files[NUTRIENTS_FILE].encode(), files[WEIGHTS_FILE].encode()
+            ),
+            names={r.id: str(r.document["name"]) for r in documents.recipes},
+            ingredient_names={
+                i.id: str(i.document["ingredient"]["name"])
+                for i in documents.ingredients
+            },
+        )
+
+    async def totals(self) -> Totals:
+        heads, versions, log = (
+            tables.recipe_heads,
+            tables.recipe_versions,
+            tables.publish_log,
+        )
+        async with self.engine.connect() as connection:
+            recipes = await connection.scalar(select(func.count()).select_from(heads))
+            drafts = await connection.scalar(
+                select(func.count())
+                .select_from(versions)
+                .where(versions.c.status.in_(("draft", "in_review")))
+            )
+            ingredients = await connection.scalar(
+                select(func.count()).select_from(tables.ingredient_heads)
+            )
+            last = (
+                await connection.execute(
+                    select(log.c.at, log.c.actor)
+                    .order_by(log.c.counter.desc())
+                    .limit(1)
+                )
+            ).first()
+        return Totals(
+            recipes or 0,
+            drafts or 0,
+            ingredients or 0,
+            last.at if last else None,
+            last.actor if last else None,
+        )
+
+    async def recipes(
+        self,
+        *,
+        query: str = "",
+        cuisine: str | None = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> tuple[list[RecipeRow], int]:
+        """Published recipes by name, with the total that match."""
+        heads, versions = tables.recipe_heads, tables.recipe_versions
+        document = versions.c.document
+        name = document["name"].astext
+        conditions = []
+        for word in query.split():
+            # Matches any word of the name or an also-known-as name.
+            pattern = f"%{_escape_like(word)}%"
+            conditions.append(
+                or_(
+                    name.ilike(pattern, escape="\\"),
+                    document["also_known_as"].astext.ilike(pattern, escape="\\"),
+                )
+            )
+        if cuisine:
+            conditions.append(document["cuisine"].astext == cuisine)
+        joined = heads.join(
+            versions,
+            and_(
+                versions.c.recipe_id == heads.c.id,
+                versions.c.version == heads.c.published_version,
+            ),
+        )
+        async with self.engine.connect() as connection:
+            total = await connection.scalar(
+                select(func.count()).select_from(joined).where(*conditions)
+            )
+            rows = await connection.execute(
+                select(
+                    heads.c.id,
+                    heads.c.status.label("head_status"),
+                    versions.c.version,
+                    versions.c.document,
+                    versions.c.published_at,
+                    versions.c.publisher,
+                )
+                .select_from(joined)
+                .where(*conditions)
+                .order_by(name, heads.c.id)
+                .limit(min(max(limit, 1), MAX_PAGE))
+                .offset(max(offset, 0))
+            )
+            result = [
+                RecipeRow(
+                    id=row.id,
+                    name=str(row.document["name"]),
+                    cuisine=row.document.get("cuisine"),
+                    courses=list(row.document.get("courses", [])),
+                    pairs_with=list(row.document.get("pairs_with", [])),
+                    version=row.version,
+                    status=row.head_status,
+                    published_at=row.published_at,
+                    publisher=row.publisher,
+                    photo=(row.document.get("image") or {}).get("version"),
+                )
+                for row in rows
+            ]
+        return result, total or 0
+
+    async def versions(self, recipe_id: UUID) -> list[VersionRow]:
+        versions = tables.recipe_versions
+        async with self.engine.connect() as connection:
+            rows = await connection.execute(
+                select(
+                    versions.c.version,
+                    versions.c.status,
+                    versions.c.sha256,
+                    versions.c.based_on,
+                    versions.c.author,
+                    versions.c.created_at,
+                    versions.c.publisher,
+                    versions.c.published_at,
+                )
+                .where(versions.c.recipe_id == recipe_id)
+                .order_by(versions.c.version.desc())
+            )
+            return [VersionRow(**row._mapping) for row in rows]
+
+    async def head(self, recipe_id: UUID) -> Mapping[str, Any] | None:
+        heads = tables.recipe_heads
+        async with self.engine.connect() as connection:
+            row = (
+                await connection.execute(select(heads).where(heads.c.id == recipe_id))
+            ).first()
+        return dict(row._mapping) if row else None
+
+    async def document(self, recipe_id: UUID, version: int) -> Mapping[str, Any] | None:
+        versions = tables.recipe_versions
+        async with self.engine.connect() as connection:
+            return await connection.scalar(
+                select(versions.c.document).where(
+                    versions.c.recipe_id == recipe_id, versions.c.version == version
+                )
+            )
+
+
+def _escape_like(text: str) -> str:
+    return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")

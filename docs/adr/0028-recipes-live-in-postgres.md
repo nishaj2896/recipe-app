@@ -116,6 +116,14 @@ Scheduled publish ("go live at 6 AM on Diwali") is a later addition: a scheduler
 
 Its own small web app, built in the same stack as `web/` (React, TypeScript) against an admin API in this repository's Python code, so validation and the food-safety diff are the same functions CI runs today. Screens: recipe list and search; editor (structured form, ingredient picker from the catalog, live validation); changeset with diff and food-safety table; history per recipe with "restore this version"; audit log. Built in phase 2 and 3 PRs, one screen at a time, each with mockups for approval first.
 
+In phase 2 the admin is read only, served at `admin.stovekin.app` by `recipe-app admin` (the same image as the API, as its own Cloud Run service):
+
+- **Settings.** `ACCESS_TEAM_DOMAIN` and `ACCESS_AUDIENCE` say which Access tokens it accepts. `ADMIN_ROLES` is a JSON object of email to role (`owner`, `publisher`, `reviewer`, `writer`, `reader`). An email not listed gets 403 even with a valid token, so the Access policy and this list must both admit a person. The service refuses to start if any setting is missing or malformed, and its errors never echo an email.
+- **Token check.** Only RS256 tokens signed with Cloudflare's published keys for the team are accepted (an HS256 token is refused). Issuer, audience, expiry and `email` are required, with 30 seconds of leeway. Keys are cached for an hour. `/healthz` is the only path without a token. Every response is `no-store` and carries the API's security headers.
+- **Database login.** It connects as `recipe_admin`. In phase 2 that login has `SELECT` on the authoring tables, `publish_log` and `categories`, and nothing else. Write access to drafts and changesets is granted in the phase that adds them.
+- **Food-rule answers.** For any version, the answers are computed with the app's own parser against the published catalog and nutrition. They are the same answers and the same looser or stricter sorting as the CI food-safety diff, and a test fails if the two disagree.
+- **Search.** Name search is an `ILIKE` over the published documents, fine at thousands of recipes. **Trigger:** a list page above 200 ms. **Path:** a trigram index on the published name, as the API's search already has (ADR-0012).
+
 ### 6. Publishing reaches users within a minute
 
 - API instances keep their in-memory data (the catalog, cached bodies) as today, and poll `publish_log` every 15 seconds for rows past the last counter they saw, one indexed read. Each row names the recipe ids it changed, so an instance drops and reloads only those, not all 50,000. An instance that finds a gap in the counter, or is more than 1,000 rows behind, reloads everything. Polling is chosen over Postgres `LISTEN/NOTIFY` because Cloud Run instances scale to zero and reconnect often, and a missed notification would leave an instance stale with nothing to correct it; a poll always catches up.
