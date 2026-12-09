@@ -97,6 +97,7 @@ async def test_pages_need_the_access_token(screens: Path) -> None:
         assert (await anonymous.get("/")).status_code == 401
         assert (await anonymous.get("/assets/index-abc123.js")).status_code == 401
         assert (await anonymous.get("/healthz")).status_code == 200
+        assert (await anonymous.get("/readyz")).status_code == 200
 
 
 def test_a_missing_build_stops_the_service(tmp_path: Path) -> None:
@@ -125,6 +126,9 @@ async def test_only_the_admin_worker_gets_through(screens: Path) -> None:
         wrong = await client.get("/", headers={"X-Origin-Auth": "x" * 43})
         assert wrong.status_code == 403
         assert (await client.get("/healthz")).status_code == 200
+        # Cloud Run keeps /healthz for itself on public URLs, so the deploy
+        # checks the candidate on /readyz: it must pass without the key too.
+        assert (await client.get("/readyz")).status_code == 200
         passed = await client.get("/", headers={"X-Origin-Auth": KEY.decode()})
         assert passed.status_code == 200
         assert passed.text == INDEX

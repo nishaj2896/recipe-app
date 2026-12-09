@@ -43,6 +43,7 @@ def app() -> Any:
         person = request.scope["state"]["person"]
         return {"email": person.email, "role": person.role.value}
 
+    @inner.get("/readyz")
     @inner.get("/healthz")
     async def healthz() -> dict[str, str]:
         return {"status": "ok"}
@@ -102,6 +103,7 @@ async def test_a_valid_token_without_a_role_is_refused_with_403() -> None:
 
 async def test_the_health_check_needs_no_token() -> None:
     assert (await get("/healthz", None)).status_code == 200
+    assert (await get("/readyz", None)).status_code == 200
 
 
 def test_roles_are_parsed_strictly() -> None:

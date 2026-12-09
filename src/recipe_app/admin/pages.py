@@ -1,6 +1,6 @@
 """The admin's screens: the built web/admin app, served beside its API.
 
-Every path that isn't /api, /healthz or a built asset gets index.html, so a
+Every path that isn't /api, /healthz, /readyz or a built asset gets index.html, so a
 deep link like /recipes/<id>/compare opens the right screen. The pages sit
 behind the same Access check as the API.
 

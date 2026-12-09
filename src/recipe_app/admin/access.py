@@ -126,14 +126,17 @@ def parse_roles(raw: str) -> dict[str, Role]:
 
 
 class AccessCheck:
-    """ASGI middleware: every HTTP request needs a valid token, except /healthz.
+    """ASGI middleware: every HTTP request needs a valid token, except the probes
+    (/healthz and /readyz).
 
     The person is put in `scope["state"]["person"]` for the routes. The key
     lookup may fetch Cloudflare's keys over the network, so it runs in a
     worker thread.
     """
 
-    OPEN_PATHS = frozenset({"/healthz"})
+    # /readyz too: Cloud Run's front end reserves /healthz on public URLs, so
+    # a check from outside the container uses /readyz (as the API's does).
+    OPEN_PATHS = frozenset({"/healthz", "/readyz"})
 
     def __init__(self, app: ASGIApp, verifier: AccessVerifier) -> None:
         self.app = app
