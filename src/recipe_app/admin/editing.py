@@ -118,6 +118,15 @@ class Editing:
         need(person, WRITERS, "edit recipes")
         versions, heads = tables.recipe_versions, tables.recipe_heads
         async with self._write() as connection:
+            # One start at a time per recipe: two concurrent starts would both
+            # pass the pending check and pick the same next version. A
+            # transaction-level advisory lock needs no grant and ends with
+            # the transaction.
+            await connection.execute(
+                select(
+                    func.pg_advisory_xact_lock(func.hashtextextended(str(recipe_id), 0))
+                )
+            )
             head = (
                 await connection.execute(
                     select(heads.c.published_version, heads.c.status).where(
