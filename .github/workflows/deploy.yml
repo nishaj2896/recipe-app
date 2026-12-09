@@ -57,14 +57,14 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: This is the newest commit on main
-        run: |
-          set -euo pipefail
-          tip="$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)"
-          if [ "$tip" != "$GITHUB_SHA" ]; then
-            echo "::error::main has moved on to ${tip:0:7}. This run (${GITHUB_SHA:0:7}) stops here; the run for the newest commit deploys it."
-            exit 1
-          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Stops when a newer commit on main will deploy itself; goes on when
+      # every later commit leaves the deployed paths alone (a docs-only merge
+      # starts no deploy of its own).
+      - name: This is the newest deployable commit on main
+        run: scripts/deploy-tip.sh
       - name: Wait for CI on this commit to pass
         run: |
           set -euo pipefail
@@ -88,9 +88,6 @@ jobs:
           done
           echo "::error::CI on this commit did not finish within 30 minutes."
           exit 1
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
       - name: Find the commit that is live now
         id: live
         run: |
@@ -152,21 +149,15 @@ jobs:
       contents: read
       id-token: write
     steps:
-      # The approval can come long after the prompt. If main moved on
-      # meanwhile, approving this run must not put an older commit live.
-      - name: Still the newest commit on main
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          tip="$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)"
-          if [ "$tip" != "$GITHUB_SHA" ]; then
-            echo "::error::main moved on to ${tip:0:7} after this run was queued. Nothing was deployed; approve the newest Deploy API run instead."
-            exit 1
-          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # The approval can come long after the prompt. If main moved on
+      # meanwhile, approving this run must not put an older commit live.
+      - name: Still the newest deployable commit on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/deploy-tip.sh
       # The snapshot preflight took of this commit. No project dependency is
       # installed or imported in this job, which holds the deploy token: the
       # safety questions run on the standard library alone.
