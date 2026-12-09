@@ -866,18 +866,18 @@ moods = ["savoury", "comforting", "light"]
 also_known_as = ["chirer pulav", "bengali poha pulao"]
 pairs_with = ["01a18b6c-2314-7050-bfd8-e8715f0078ad", "01a18b6c-230f-778c-af4b-21c7e55dd3ec"]  # Begun Bhaja, Aloo Posto
 ingredients = [
-  { id = "flattened-rice", amount = 1, unit = "cup" },
+  { id = "flattened-rice", amount = 1.5, unit = "cup" },
   { id = "water", to_taste = true },
   { id = "onion", amount = 1, unit = "small" },
   { id = "ginger", amount = 1, unit = "tsp" },
   { id = "paneer", amount = 80, unit = "g" },
-  { id = "ghee", amount = 2, unit = "tsp" },
+  { id = "ghee", amount = 1, unit = "tbsp" },
   { id = "bay-leaves", amount = 1, unit = "leaf" },
   { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
   { id = "peas", amount = 0.5, unit = "cup" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
-  { id = "raisins", amount = 1, unit = "tbsp" },
-  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "raisins", amount = 2, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
@@ -1017,9 +1017,9 @@ ingredients = [
   { id = "oil", amount = 1, unit = "tbsp" },
 ]
 steps = [
-  "Peel and quarter the potato and boil it in the water for 12 minutes, until a knife slides in easily. Drain and mash.",
+  "Peel and quarter the potato and boil it in the water for 12 minutes, until a knife slides in easily. Drain, keeping a little of the cooking water, and mash.",
   "Finely chop the onion and coriander leaves, grate the ginger and squeeze the juice from the lemon.",
-  "Mix the potato, sattu, onion, ginger, coriander leaves, lemon juice, carom seeds and salt to a firm dough.",
+  "Mix the potato, sattu, onion, ginger, coriander leaves, lemon juice, carom seeds and salt, sprinkling in a little of the cooking water from the potato if needed, to a soft dough that holds together without cracking.",
   "Shape into flat tikkis about 6 cm across and press both sides into the breadcrumbs.",
   "Heat the oil in a wide pan over medium heat and cook the tikkis for 3 to 4 minutes per side, until golden and firm.",
   "Taste one and add a little more salt to the rest if needed.",
@@ -1118,8 +1118,8 @@ ingredients = [
   { id = "lemon", amount = 0.5, unit = "small" },
   { id = "chaat-masala", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "butter", amount = 2, unit = "tsp" },
-  { id = "white-bread", amount = 4, unit = "slice" },
+  { id = "butter", amount = 4, unit = "tsp" },
+  { id = "white-bread", amount = 8, unit = "slice" },
 ]
 steps = [
   "Boil the sprouted mung beans in the water for 4 minutes, until just tender. Drain and cool them.",
@@ -1213,9 +1213,9 @@ moods = ["savoury", "hearty", "comforting"]
 also_known_as = ["moglai paratha", "kolkata egg stuffed paratha"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a18b6c-230f-778c-af4b-21c7e55dd3ec"]  # Kachumber Salad, Aloo Posto
 ingredients = [
-  { id = "all-purpose-flour", amount = 0.75, unit = "cup" },
+  { id = "all-purpose-flour", amount = 1.25, unit = "cup" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 60, unit = "ml" },
+  { id = "water", amount = 90, unit = "ml" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "onion", amount = 1, unit = "small" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
@@ -1223,7 +1223,7 @@ ingredients = [
   { id = "black-pepper", amount = 0.25, unit = "tsp" },
 ]
 steps = [
-  "Knead the all-purpose flour with a little of the salt, the water and a little of the oil to a soft, smooth dough. Cover and rest for 10 minutes.",
+  "Knead the all-purpose flour with a little of the salt, the water and a little of the oil for 5 minutes, to a soft, smooth dough. Rub it with a little of the oil, cover and rest it for at least 30 minutes.",
   "Finely chop the onion and coriander leaves. Beat the eggs with the onion, coriander leaves, black pepper and the rest of the salt.",
   "Divide the dough in two and roll one half into a thin 25 cm square.",
   "Heat a flat pan over medium heat with a little of the oil. Lay the dough on it and pour half the egg into the middle.",
@@ -1246,7 +1246,7 @@ also_known_as = ["dimer cutlet", "kolkata egg cutlet"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a188e4-2cd5-7b59-9694-5bb15b2ee30c"]  # Kachumber Salad, Mint Chutney
 ingredients = [
   { id = "egg", amount = 4, unit = "piece" },
-  { id = "potato", amount = 1, unit = "medium" },
+  { id = "potato", amount = 2, unit = "medium" },
   { id = "water", amount = 800, unit = "ml" },
   { id = "onion", amount = 1, unit = "small" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
@@ -1257,10 +1257,10 @@ ingredients = [
   { id = "oil", amount = 1, unit = "tbsp" },
 ]
 steps = [
-  "Put all but one of the eggs and the peeled, quartered potato in a pan of the water. Boil for 12 minutes, until the eggs are hard-boiled and a knife slides into the potato.",
-  "Cool the eggs under the cold tap, peel and finely chop them. Drain and mash the potato.",
+  "Put all but one of the eggs and the peeled, quartered potatoes in a pan of the water. Boil for 12 minutes, until the eggs are hard-boiled and a knife slides into the potatoes.",
+  "Cool the eggs under the cold tap, peel and finely chop them. Drain and mash the potatoes.",
   "Finely chop the onion and coriander leaves.",
-  "Mix the chopped eggs, potato, onion, coriander leaves, garam masala, black pepper and salt, and shape into oval cutlets about 7 cm long.",
+  "Mix the chopped eggs, potato, onion, coriander leaves, garam masala, black pepper and salt, pressing well, until the mixture holds together when squeezed. Shape into oval cutlets about 7 cm long.",
   "Beat the last egg in a shallow bowl. Dip each cutlet in the egg, then coat it in the breadcrumbs.",
   "Heat the oil in a wide pan over medium heat and cook the cutlets for 3 minutes per side, until golden and the coating is cooked through.",
   "Taste one and add a little salt to the mix next time if needed.",
@@ -1453,7 +1453,7 @@ id = "01a241cb-ccd3-74ca-8ae3-c8c2cef01009"
 name = "Egg Upma"
 serves = 2
 prep_minutes = 10
-cook_minutes = 15
+cook_minutes = 17
 cuisine = "south-indian"
 courses = ["breakfast", "mains"]
 moods = ["savoury", "comforting"]
@@ -1464,12 +1464,12 @@ ingredients = [
   { id = "curry-leaves", amount = 1, unit = "sprig" },
   { id = "carrot", amount = 1, unit = "small" },
   { id = "ginger", amount = 1, unit = "tsp" },
-  { id = "semolina", amount = 0.5, unit = "cup" },
+  { id = "semolina", amount = 0.75, unit = "cup" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
   { id = "urad-dal", amount = 1, unit = "tsp" },
   { id = "peas", amount = 0.25, unit = "cup" },
-  { id = "water", amount = 300, unit = "ml" },
+  { id = "water", amount = 450, unit = "ml" },
   { id = "salt", to_taste = true },
   { id = "egg", amount = 2, unit = "piece" },
   { id = "black-pepper", amount = 0.25, unit = "tsp" },
@@ -2193,7 +2193,7 @@ also_known_as = ["tofu rice balls", "korean rice balls with tofu"]
 pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a2413c-ebb2-7b9b-a38b-d20882c88d3e", "01a24098-bc2b-7358-8013-57d0896d2b8d"]  # Kongnamul Muchim, Sigeumchi Namul, Dubu Jorim
 ingredients = [
   { id = "sushi-rice", amount = 0.5, unit = "cup" },
-  { id = "water", amount = 200, unit = "ml" },
+  { id = "water", amount = 150, unit = "ml" },
   { id = "tofu", amount = 150, unit = "g" },
   { id = "carrot", amount = 1, unit = "small" },
   { id = "spring-onions", amount = 1, unit = "piece" },
@@ -3681,7 +3681,7 @@ id = "01a241f2-3b58-7005-91e6-4f58b930ea25"
 name = "Chana Dal Tikki"
 serves = 3
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 30
 plan_ahead = { wait_minutes = 480, note = "soak the chana dal overnight" }
 cuisine = "north-indian"
 courses = ["snacks-starters", "mains"]
@@ -3691,6 +3691,7 @@ pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a188e4-2cd7-70b5-a340-4
 ingredients = [
   { id = "chana-dal", amount = 1, unit = "cup" },
   { id = "water", to_taste = true },
+  { id = "potato", amount = 1, unit = "medium" },
   { id = "ginger", amount = 1, unit = "tsp" },
   { id = "cumin-powder", amount = 0.5, unit = "tsp" },
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
@@ -3701,9 +3702,9 @@ ingredients = [
 ]
 steps = [
   "The night before, soak the chana dal in plenty of water overnight.",
-  "In the morning, drain the chana dal and pressure-cook it in plenty of water for 10 minutes, until soft but not mushy. Drain very well.",
-  "Grate the ginger. Coarsely grind the chana dal to a thick, firm paste without adding water.",
-  "Mix the chana dal paste with the ginger, cumin powder, garam masala, chaat masala, salt and chopped coriander leaves.",
+  "In the morning, drain the chana dal and pressure-cook it with the whole potato in plenty of the water for 10 minutes, until the dal is soft but not mushy and a knife slides into the potato. Drain very well.",
+  "Grate the ginger and peel the potato. Coarsely grind the chana dal to a thick, firm paste without adding water.",
+  "Mash the potato and mix it with the chana dal paste, ginger, cumin powder, garam masala, chaat masala, salt and chopped coriander leaves to a firm mixture that holds when pressed.",
   "Shape into flat tikkis about 6 cm across.",
   "Heat the oil in a non-stick pan and cook the tikkis for 4 minutes per side, until golden and firm.",
   "Taste one and add more salt to the mixture next time if needed.",
@@ -6891,7 +6892,7 @@ id = "01a2447e-ee21-7ce5-b012-3d00fcd42ea8"
 name = "Doodhi Muthia"
 serves = 3
 prep_minutes = 15
-cook_minutes = 15
+cook_minutes = 30
 cuisine = "west-indian"
 courses = ["snacks-starters", "breakfast"]
 moods = ["savoury", "comforting"]
@@ -6904,17 +6905,20 @@ ingredients = [
   { id = "whole-wheat-flour", amount = 0.75, unit = "cup" },
   { id = "semolina", amount = 0.333, unit = "cup" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
+  { id = "lemon", amount = 1, unit = "small" },
+  { id = "sugar", amount = 2, unit = "tsp" },
+  { id = "baking-soda", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 3, unit = "tbsp" },
   { id = "mustard-seeds", amount = 0.5, unit = "tsp" },
   { id = "sesame-seeds", amount = 1, unit = "tsp" },
   { id = "curry-leaves", to_taste = true },
 ]
 steps = [
-  "Grate the bottle gourd and squeeze out most of its liquid, then grate the ginger.",
-  "Mix the grated bottle gourd with the gram flour, whole-wheat flour, semolina, turmeric, ginger and salt into a soft dough.",
-  "Shape into logs about 4 cm thick and steam them for 15 minutes, until firm and a skewer comes out clean, then cool and cut into thick slices.",
-  "Heat the oil in a pan and fry the mustard seeds and sesame seeds for 1 minute, until they crackle, then add the curry leaves.",
+  "Grate the bottle gourd without squeezing it, then grate the ginger.",
+  "Mix the grated bottle gourd with the ginger, turmeric, salt, sugar, the juice from the lemon and a little of the oil, then add the gram flour, whole-wheat flour, semolina and baking soda and mix to a soft, slightly sticky dough.",
+  "Shape into logs about 4 cm thick with oiled hands and steam them in a steamer on medium-high heat for 22 to 25 minutes, until firm and a skewer comes out clean, then cool and cut into thick slices.",
+  "Heat the rest of the oil in a pan on medium heat and fry the mustard seeds and sesame seeds for 1 minute, until they crackle, then add the curry leaves.",
   "Toss the muthia slices in the tempering for 2 minutes, until lightly golden.",
   "Taste a little and add a little salt to the next batch if needed.",
   "Cool the muthia completely, then pack them in the tiffin box.",
@@ -7217,14 +7221,14 @@ ingredients = [
   { id = "tomato", amount = 1, unit = "small" },
   { id = "ginger", amount = 1, unit = "tsp" },
   { id = "oil", amount = 1, unit = "tbsp" },
-  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
+  { id = "panch-phoron", amount = 1, unit = "tsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Rinse the rice and moong dal together and cook them in three times their volume of the water for 15 minutes, until soft, then spread out to cool a little.",
   "Dice the potato, pumpkin, french beans and tomato small, and grate the ginger.",
-  "Heat the oil in a pan and fry the cumin seeds for 30 seconds, then add the ginger and all the vegetables with the turmeric and salt.",
+  "Heat the oil in a pan on medium heat and fry the panch phoron for 20 to 30 seconds, until the seeds crackle and smell fragrant, then add the ginger and all the vegetables with the turmeric and salt.",
   "Cover and cook for 10 minutes, until the vegetables are soft and dry.",
   "Fold the vegetables through the rice and dal.",
   "Taste and add a little salt if needed.",
@@ -7314,13 +7318,13 @@ ingredients = [
   { id = "paneer", amount = 300, unit = "g" },
   { id = "green-cardamom", amount = 0.5, unit = "tsp" },
   { id = "milk-powder", amount = 40, unit = "g" },
-  { id = "sugar", amount = 3, unit = "tbsp" },
+  { id = "sugar", amount = 4, unit = "tbsp" },
   { id = "milk", amount = 3, unit = "tbsp" },
 ]
 steps = [
   "Heat the oven to 170°C and grease a small baking dish with a little of the ghee.",
-  "Grate the paneer finely and grind the green cardamom.",
-  "Knead the grated paneer with the milk powder, sugar, ground cardamom, milk and the rest of the ghee to a smooth, soft dough.",
+  "Grate the paneer finely and grind the green cardamom with the sugar to a fine powder.",
+  "Knead the grated paneer with the milk powder, cardamom sugar, milk and the rest of the ghee for 3 to 4 minutes, until the sugar dissolves and the dough is smooth and soft.",
   "Press the mixture evenly into the dish and smooth the top.",
   "Bake for 13 minutes, until just set and pale golden at the edges.",
   "Taste a little once cool and note if the next batch needs a touch more cardamom.",
@@ -7702,14 +7706,14 @@ ingredients = [
   { id = "ginger", amount = 1, unit = "tsp" },
   { id = "garlic", amount = 2, unit = "clove" },
   { id = "paprika", amount = 0.5, unit = "tsp" },
-  { id = "cumin-powder", amount = 0.5, unit = "tsp" },
+  { id = "nutmeg", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "oil", amount = 2, unit = "tsp" },
 ]
 steps = [
   "Cook the rice in twice its volume of the water for 14 minutes, until tender, then spread it out to cool.",
   "Drain and rinse the black-eyed peas. Peel the ripe plantains, choosing yellow ones with black patches, and cut them into thick cubes.",
-  "Grate the ginger and crush the garlic, then mix them with the paprika, cumin powder and salt.",
+  "Grate the ginger and crush the garlic, then mix them with the paprika, ground nutmeg and salt.",
   "Heat the oven to 210°C, toss the ripe plantain cubes in the spice mix and the oil, spread on a lined tray and bake for 15 to 20 minutes, turning once, until soft, golden brown and caramelised at the edges.",
   "Warm the black-eyed peas in a pan for 2 minutes, then fold them through the rice.",
   "Taste the ripe plantain and add a little salt if needed.",
@@ -8165,7 +8169,7 @@ id = "01a2447e-ee55-770d-823f-b9294c5b26a3"
 name = "Doenjang Tofu Rice"
 serves = 3
 prep_minutes = 10
-cook_minutes = 15
+cook_minutes = 20
 cuisine = "korean"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting", "hearty"]
@@ -8179,6 +8183,7 @@ ingredients = [
   { id = "doenjang", amount = 1, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tsp" },
   { id = "sesame-oil", amount = 2, unit = "tsp" },
+  { id = "oil", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "spring-onions", amount = 2, unit = "piece" },
   { id = "sesame-seeds", to_taste = true },
@@ -8187,8 +8192,8 @@ steps = [
   "Rinse the sushi rice and cook it in just over its volume of the water for 15 minutes, until tender, then spread it out to cool.",
   "Press the tofu dry and cut it into cubes. Crush the garlic.",
   "Mix the doenjang with the soy sauce and a splash of the water to a loose paste.",
-  "Heat the sesame oil in a pan and cook the tofu for 5 minutes, turning, until golden on all sides.",
-  "Add the garlic and the doenjang paste and toss for 2 minutes, until the tofu is glazed.",
+  "Heat the oil in a non-stick pan over medium-high heat and fry the tofu for 8 to 10 minutes, turning, until golden and crisp on all sides.",
+  "Add the garlic and the doenjang paste and toss for 2 minutes, until the tofu is glazed, then drizzle over the sesame oil.",
   "Taste and add a little salt if needed, then slice the spring onions and scatter over with the sesame seeds.",
   "Cool the tofu and sushi rice completely, then pack them side by side in the tiffin box.",
 ]
@@ -8295,7 +8300,7 @@ id = "01a2447e-ee5c-795e-950a-8f54ee374c78"
 name = "Cheesy Veg Muffins"
 serves = 4
 prep_minutes = 10
-cook_minutes = 20
+cook_minutes = 32
 cuisine = "american-british"
 courses = ["breakfast", "snacks-starters"]
 moods = ["savoury", "comforting"]
@@ -8309,7 +8314,7 @@ ingredients = [
   { id = "cheddar", amount = 100, unit = "g" },
   { id = "gram-flour", amount = 1.5, unit = "cup" },
   { id = "curd", amount = 0.75, unit = "cup" },
-  { id = "milk", amount = 0.25, unit = "cup" },
+  { id = "milk", amount = 0.75, unit = "cup" },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "baking-powder", amount = 1.5, unit = "tsp" },
@@ -8317,9 +8322,9 @@ ingredients = [
 steps = [
   "Heat the oven to 180°C and grease a muffin tin with a little of the oil.",
   "Finely chop the bell pepper, spinach and onion, and grate the cheddar.",
-  "Whisk the gram flour with the curd, milk, crushed black pepper and salt to a smooth batter and rest it for 5 minutes.",
+  "Whisk the gram flour with the curd, milk, crushed black pepper and salt to a smooth, thick but pourable batter, like pancake batter, and rest it for 5 minutes.",
   "Stir in the bell pepper, spinach, onion, most of the cheddar and the rest of the oil, then fold in the baking powder.",
-  "Spoon into the muffin holes, scatter over the rest of the cheddar and bake for 18 minutes, until risen and set with a skewer coming out clean.",
+  "Spoon into the muffin holes, scatter over the rest of the cheddar and bake for 25 to 30 minutes, until risen, golden on top and a skewer comes out clean from the centre.",
   "Taste one once cool and add a little salt to the mix next time if needed.",
   "Cool the muffins completely, then pack them in the tiffin box.",
 ]
@@ -8987,8 +8992,8 @@ ingredients = [
   { id = "olive-oil", amount = 1, unit = "tbsp" },
   { id = "potato", amount = 2, unit = "medium" },
   { id = "onion", amount = 1, unit = "small" },
-  { id = "parsley", to_taste = true },
-  { id = "coriander-leaves", to_taste = true },
+  { id = "parsley", amount = 0.5, unit = "cup" },
+  { id = "coriander-leaves", amount = 0.25, unit = "cup" },
   { id = "egg", amount = 7, unit = "piece" },
   { id = "all-purpose-flour", amount = 2, unit = "tbsp" },
   { id = "cumin-powder", amount = 0.5, unit = "tsp" },

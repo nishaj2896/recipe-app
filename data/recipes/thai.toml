@@ -18,7 +18,7 @@ moods = ["sweet-sour", "savoury"]
 also_known_as = ["phad thai"]
 pairs_with = ["01a18c0c-0cc9-72e1-a05c-a224cdf481aa", "01a18c0c-0cb9-7a88-bdde-57551b5d091e", "01a18c0c-0cd4-7ffe-9d0e-415bcdd7df9d"]  # Som Tam, Tom Yum Soup, Thai Fish Cakes
 ingredients = [
-  { id = "flat-rice-noodles", amount = 200, unit = "g" },
+  { id = "flat-rice-noodles", amount = 120, unit = "g" },
   { id = "prawns", amount = 200, unit = "g" },
   { id = "tofu", amount = 100, unit = "g" },
   { id = "egg", amount = 2, unit = "large" },
@@ -317,12 +317,12 @@ ingredients = [
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
   { id = "dark-soy-sauce", amount = 1, unit = "tbsp" },
   { id = "oyster-sauce", amount = 1.5, unit = "tbsp" },
-  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "sugar", amount = 2.5, unit = "tsp" },
   { id = "white-pepper", amount = 0.25, unit = "tsp" },
   { id = "oil", amount = 3, unit = "tbsp" },
 ]
 steps = [
-  "Use fresh wide rice noodles if you can. Separate the strands gently. If using dried ones, soak them for 30 minutes, until soft, and drain.",
+  "Soak the dried wide rice noodles for 30 minutes, until soft and pliable, and drain. If you use fresh wide rice noodles instead, use about twice the weight and separate the strands gently.",
   "Slice the chicken thinly, cut the broccoli into small florets and slice the stems, and chop the garlic. Mix the soy sauce, dark soy sauce, oyster sauce and sugar.",
   "Heat the oil in a wok over high heat. Stir-fry the garlic and chicken for 3 minutes, until cooked through. Add the broccoli and toss for 2 minutes.",
   "Push everything aside, crack in the eggs and scramble for 30 seconds.",
@@ -385,15 +385,15 @@ ingredients = [
   { id = "garlic", amount = 4, unit = "clove" },
   { id = "bell-pepper", amount = 1, unit = "small" },
   { id = "onion", amount = 1, unit = "small" },
-  { id = "oyster-sauce", amount = 1.5, unit = "tbsp" },
-  { id = "soy-sauce", amount = 1, unit = "tbsp" },
-  { id = "dark-soy-sauce", amount = 1, unit = "tsp" },
-  { id = "fish-sauce", amount = 1, unit = "tsp" },
-  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "oyster-sauce", amount = 2.5, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1.5, unit = "tbsp" },
+  { id = "dark-soy-sauce", amount = 2, unit = "tsp" },
+  { id = "fish-sauce", amount = 2, unit = "tsp" },
+  { id = "sugar", amount = 2.5, unit = "tsp" },
   { id = "oil", amount = 3, unit = "tbsp" },
 ]
 steps = [
-  "If using dried wide rice noodles, soak them for 30 minutes, until soft, and drain. Separate fresh ones gently.",
+  "Soak the dried wide rice noodles for 30 minutes, until soft and pliable, and drain. If you use fresh wide rice noodles instead, use about twice the weight and separate the strands gently.",
   "Slice the chicken thinly. Pound the garlic and bird's eye chillies to a rough paste. Slice the bell pepper and onion. Mix the oyster sauce, soy sauce, dark soy sauce, fish sauce and sugar.",
   "Heat the oil in a wok over high heat. Fry the garlic and chilli paste for 20 seconds, then the chicken for 3 minutes, until cooked through with no pink inside.",
   "Add the onion and bell pepper and toss for 1 minute.",
@@ -416,16 +416,17 @@ pairs_with = ["01a18c0c-0cb9-7a88-bdde-57551b5d091e", "01a18c0c-0cd4-7ffe-9d0e-4
 ingredients = [
   { id = "jasmine-rice", amount = 1, unit = "cup" },
   { id = "chicken", amount = 200, unit = "g" },
-  { id = "thai-basil", amount = 1, unit = "cup" },
+  { id = "holy-basil", amount = 1, unit = "cup" },
   { id = "garlic", amount = 4, unit = "clove" },
   { id = "birds-eye-chillies", amount = 3, unit = "piece" },
   { id = "onion", amount = 1, unit = "small" },
   { id = "egg", amount = 2, unit = "large" },
-  { id = "fish-sauce", amount = 1, unit = "tbsp" },
+  { id = "fish-sauce", amount = 1.5, unit = "tbsp" },
+  { id = "oyster-sauce", amount = 1.5, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
   { id = "sugar", amount = 1, unit = "tsp" },
   { id = "oil", amount = 2, unit = "tbsp" },
-  { id = "water", amount = 2, unit = "cup" },
+  { id = "water", amount = 1.5, unit = "cup" },
 ]
 steps = [
   "Simmer the jasmine rice in the water in a covered pan over low heat for 12 to 15 minutes, until tender. Spread it on a tray and chill it uncovered in the fridge for at least 30 minutes, covering it once cold if you keep it longer. Leftover cooked jasmine rice works too.",
@@ -433,7 +434,7 @@ steps = [
   "Heat the oil in a wok over high heat. Fry the garlic and chilli paste for 20 seconds, then the chicken for 3 minutes, until cooked through with no pink inside.",
   "Push it aside, crack in the eggs and scramble for 30 seconds, until just set.",
   "Add the jasmine rice and onion and toss for 3 minutes, breaking up clumps, until hot.",
-  "Add the fish sauce, soy sauce and sugar and toss for 1 minute. Toss in the Thai basil until wilted. Taste and serve hot.",
+  "Add the fish sauce, oyster sauce, soy sauce and sugar and toss for 1 to 2 minutes, until every grain is coated and lightly browned. Toss in the holy basil until just wilted. Taste and serve hot.",
 ]
 
 [[recipe]]
@@ -460,7 +461,7 @@ ingredients = [
   { id = "fish-sauce", amount = 1, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
   { id = "oil", amount = 3, unit = "tbsp" },
-  { id = "water", amount = 3, unit = "cup" },
+  { id = "water", amount = 2, unit = "cup" },
 ]
 steps = [
   "Simmer the jasmine rice in the water in a covered pan over low heat for 12 to 15 minutes, until tender. Spread it on a tray and chill it uncovered in the fridge for at least 30 minutes, covering it once cold if you keep it longer. Leftover cooked jasmine rice works too.",
@@ -477,7 +478,7 @@ id = "01a18c0c-0cc9-72e1-a05c-a224cdf481aa"
 name = "Som Tam"
 serves = 4
 prep_minutes = 20
-cook_minutes = 0
+cook_minutes = 5
 image = { version = "bd4159600460", sizes = [400, 800], alt = "Som tam with green papaya, tomatoes, green beans, peanuts and dried shrimp" }
 cuisine = "thai"
 courses = ["salads"]
@@ -493,8 +494,8 @@ ingredients = [
   { id = "garlic", amount = 2, unit = "clove" },
   { id = "birds-eye-chillies", amount = 3, unit = "piece" },
   { id = "lime", amount = 2, unit = "medium" },
-  { id = "fish-sauce", amount = 2, unit = "tbsp" },
-  { id = "palm-sugar", amount = 1.5, unit = "tbsp" },
+  { id = "fish-sauce", amount = 3, unit = "tbsp" },
+  { id = "palm-sugar", amount = 2.5, unit = "tbsp" },
 ]
 steps = [
   "Peel the green papaya, halve it and scrape out the seeds. Shred the flesh into long, thin strands with a julienne peeler or the coarse side of a grater.",
@@ -557,6 +558,7 @@ ingredients = [
   { id = "dried-red-chillies", amount = 6, unit = "piece" },
   { id = "spring-onions", amount = 3, unit = "piece" },
   { id = "garlic", amount = 3, unit = "clove" },
+  { id = "nam-prik-pao", amount = 4.5, unit = "tsp" },
   { id = "oyster-sauce", amount = 2, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tbsp" },
   { id = "fish-sauce", amount = 1, unit = "tsp" },
@@ -566,7 +568,7 @@ ingredients = [
   { id = "water", amount = 3, unit = "tbsp" },
 ]
 steps = [
-  "Slice the chicken thinly and toss with the cornflour. Cut the onion and bell pepper into chunks, cut the spring onions into lengths and chop the garlic. Mix the oyster sauce, soy sauce, fish sauce, sugar and the water.",
+  "Slice the chicken thinly and toss with the cornflour. Cut the onion and bell pepper into chunks, cut the spring onions into lengths and chop the garlic. Mix the nam prik pao, oyster sauce, soy sauce, fish sauce, sugar and the water.",
   "Heat the oil in a wok over medium heat. Fry the cashews for 2 minutes, until golden, then the dried red chillies for 20 seconds, until they darken. Lift them out.",
   "Raise the heat to high. Fry the chicken for 4 minutes, until golden and cooked through.",
   "Add the garlic, onion and bell pepper and toss for 2 minutes.",
@@ -576,14 +578,14 @@ steps = [
 
 [[recipe]]
 id = "01a18c0c-0cd0-78c3-8d58-ee561ad4307d"
-name = "Thai Peanut Noodles"
+name = "Thai-Style Peanut Noodles"
 serves = 4
 prep_minutes = 15
 cook_minutes = 10
 cuisine = "thai"
 courses = ["mains"]
 moods = ["creamy", "savoury", "spicy"]
-also_known_as = ["peanut noodles"]
+also_known_as = ["thai peanut noodles", "peanut noodles"]
 pairs_with = ["01a15175-3c24-7cf4-9ec4-2e239c353e9f", "01a18c0c-0cd2-773b-9416-1958680405f1"]  # Tofu and Broccoli Stir-Fry, Mango Sticky Rice
 ingredients = [
   { id = "flat-rice-noodles", amount = 250, unit = "g" },
@@ -685,7 +687,7 @@ moods = ["tangy", "spicy", "fresh-herby"]
 weather = ["cool-down"]
 also_known_as = ["yum woon sen"]
 ingredients = [
-  { id = "glass-noodles", amount = 150, unit = "g" },
+  { id = "glass-noodles", amount = 80, unit = "g" },
   { id = "prawns", amount = 200, unit = "g" },
   { id = "pork", amount = 150, unit = "g" },
   { id = "shallot", amount = 2, unit = "piece" },
@@ -701,7 +703,7 @@ ingredients = [
 ]
 steps = [
   "Soak the glass noodles in warm tap water for 10 minutes, until soft. Drain and cut them into shorter lengths with scissors.",
-  "Peel and devein the prawns. Thinly slice the shallots and celery, halve the cherry tomatoes and finely chop the bird's eye chillies.",
+  "Peel and devein the prawns and mince the pork finely with a heavy knife. Thinly slice the shallots and celery, halve the cherry tomatoes and finely chop the bird's eye chillies.",
   "Whisk the lime juice, fish sauce, sugar and bird's eye chillies until the sugar dissolves.",
   "Bring the water to a boil. Cook the prawns for 2 minutes, until pink, and lift them out. Cook the minced pork in the same water for 2 minutes, stirring, until just cooked, and lift it out. Blanch the noodles for 30 seconds and drain.",
   "Toss the warm noodles, prawns and pork with the dressing, then add the shallots, celery, cherry tomatoes and coriander leaves.",

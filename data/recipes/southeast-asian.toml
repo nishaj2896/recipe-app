@@ -622,7 +622,7 @@ ingredients = [
   { id = "garlic", amount = 3, unit = "clove" },
   { id = "soy-sauce", amount = 3, unit = "tbsp" },
   { id = "oyster-sauce", amount = 2, unit = "tbsp" },
-  { id = "chicken-stock", amount = 1.5, unit = "cup" },
+  { id = "chicken-stock", amount = 2.25, unit = "cup" },
   { id = "lime", amount = 1, unit = "medium" },
   { id = "spring-onions", amount = 2, unit = "piece" },
   { id = "oil", amount = 2, unit = "tbsp" },
@@ -633,7 +633,7 @@ steps = [
   "Add the chicken and stir-fry for 3 minutes, then the prawns for 2 minutes, until the prawns are pink and the chicken is cooked through with no pink inside.",
   "Add the carrot and french beans and toss for 2 minutes, then the cabbage for 1 minute.",
   "Pour in the chicken stock, soy sauce and oyster sauce and bring to a boil.",
-  "Add the dry egg noodles and toss for 3 to 4 minutes, until they absorb the liquid and turn tender.",
+  "Add the dry egg noodles and toss gently for 4 to 5 minutes, until they have absorbed most of the liquid and are tender and chewy but still moist and glossy.",
   "Taste and adjust. Scatter the sliced spring onions over and serve with the lime cut into wedges.",
 ]
 
@@ -651,7 +651,7 @@ weather = ["rainy-day-cosy", "under-the-weather"]
 pairs_with = ["01a18c12-05dc-7d43-8bbb-a8f70519d3c3", "01a18c12-05e3-70a4-aabc-de4de389c7ef"]  # Chicken Adobo, Lumpia
 ingredients = [
   { id = "pork", amount = 750, unit = "g" },
-  { id = "tamarind", amount = 3, unit = "tbsp" },
+  { id = "tamarind", amount = 0.33, unit = "cup" },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "radish", amount = 200, unit = "g" },
@@ -664,7 +664,7 @@ ingredients = [
   { id = "water", amount = 8, unit = "cup" },
 ]
 steps = [
-  "Use pork ribs or shoulder and cut into chunks about 4 cm across. Soak the tamarind in a little of the water, hot, for 10 minutes, then squeeze and strain.",
+  "Use pork ribs or shoulder and cut into chunks about 4 cm across. Soak the tamarind in a little of the water, hot, for 10 minutes, then squeeze well and strain, keeping all the pulp liquid.",
   "Quarter the tomatoes and onion. Peel the radish and cut it into rounds about 1 cm thick. Trim the okra and cut the french beans into lengths.",
   "Put the pork, tomatoes, onion and the rest of the water in a pot. Bring to a boil, skim, then simmer on low heat for 50 to 60 minutes, until the pork is tender.",
   "Add the radish and simmer for 8 minutes, until nearly tender.",
@@ -761,7 +761,7 @@ moods = ["spicy", "savoury"]
 also_known_as = ["singapore mei fun"]
 pairs_with = ["01a18c0c-0c86-76cd-838f-e85d444f482c", "01a18c12-05c1-7817-a7a0-c3bcf90f7c81"]  # Wonton Soup, Chicken Satay (Malaysian)
 ingredients = [
-  { id = "rice-vermicelli", amount = 150, unit = "g" },
+  { id = "rice-vermicelli", amount = 100, unit = "g" },
   { id = "prawns", amount = 150, unit = "g" },
   { id = "chicken", amount = 150, unit = "g" },
   { id = "egg", amount = 2, unit = "large" },
