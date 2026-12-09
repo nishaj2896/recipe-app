@@ -1,6 +1,6 @@
 """The admin API (ADR-0028 rule 5), read only in phase 2.
 
-Every route but /healthz sits behind the Cloudflare Access check, and every
+Every route but /healthz and /readyz sits behind the Cloudflare Access check, and every
 response carries the API's strict security headers and `no-store`, since
 pages show unpublished work once drafts exist.
 """
@@ -287,7 +287,7 @@ def create_admin_app(
     origin_keys: tuple[bytes, ...] = (),
 ) -> Any:
     """The ASGI app: security headers, then the origin lock (only the admin
-    Worker gets through; /healthz is open for Cloud Run's probes), then the
+    Worker gets through; /healthz and /readyz are open for Cloud Run's probes), then the
     Access check, then the routes. The service always passes `origin_keys`;
     tests that exercise only the inner layers leave it empty.
 
@@ -304,6 +304,8 @@ def create_admin_app(
     app.state.store = store
     app.include_router(router)
     app.add_api_route("/healthz", healthz, methods=["GET"])
+    # Cloud Run reserves /healthz on its public URL; checks from outside use this.
+    app.add_api_route("/readyz", healthz, methods=["GET"])
     if screens is not None:
         add_pages(app, screens)  # last: its catch-all must not hide a route
 

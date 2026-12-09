@@ -179,6 +179,8 @@ jobs:
             --startup-probe=httpGet.path=/healthz,httpGet.port=8080,periodSeconds=2,timeoutSeconds=2,failureThreshold=30 \
             --liveness-probe=httpGet.path=/healthz,httpGet.port=8080,periodSeconds=10,timeoutSeconds=2,failureThreshold=3
 
+      # From outside the container: Cloud Run's front end reserves /healthz
+      # on public URLs (it answers 404 itself), so this checks /readyz.
       - name: Check the candidate before it takes traffic
         id: candidate
         run: |
@@ -189,9 +191,9 @@ jobs:
           [[ "$url" == https://* ]] || { echo "no candidate URL" >&2; exit 1; }
           echo "revision=${rev}" >> "$GITHUB_OUTPUT"
           health="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
-            --retry 5 --retry-delay 3 --retry-max-time 120 "${url}/healthz")"
-          [ "$health" = "200" ] || { echo "::error::candidate /healthz answered $health" >&2; exit 1; }
-          # Without the Worker's key, nothing but /healthz is served.
+            --retry 5 --retry-delay 3 --retry-max-time 120 "${url}/readyz")"
+          [ "$health" = "200" ] || { echo "::error::candidate /readyz answered $health" >&2; exit 1; }
+          # Without the Worker's key, nothing but the probe paths is served.
           for path in /api/me /api/recipes / /assets/x.js; do
             code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${url}${path}")"
             [ "$code" = "403" ] || { echo "::error::candidate ${path} answered $code without the origin key, not 403" >&2; exit 1; }
