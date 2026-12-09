@@ -27,6 +27,7 @@ from recipe_app.api.headers import SecurityHeaders
 from recipe_app.api.origin import OriginLock
 from recipe_app.domain.nutrition import NutritionError
 from recipe_app.domain.recipe import RecipeError
+from recipe_app.domain.units import Unit
 from recipe_app.infra.database import EngineLimits, create_engine
 
 # --------------------------------------------------------------------------
@@ -155,6 +156,47 @@ async def totals(request: Request) -> TotalsOut:
         last_publish=found.last_publish,
         last_actor=found.last_actor,
         read_only=True,
+    )
+
+
+class CatalogItemOut(BaseModel):
+    id: str
+    name: str
+    diet: str
+    allergens: list[str]
+    jain: bool
+    search_terms: list[str]
+    units: list[str]  # units with a known weight, best first for the picker
+
+
+class CatalogOut(BaseModel):
+    units: list[str]  # every unit the loader accepts
+    ingredients: list[CatalogItemOut]
+
+
+@router.get("/ingredients", response_model=CatalogOut)
+async def ingredients(request: Request) -> CatalogOut:
+    """The published catalog, for the editor's ingredient picker. Retired
+    ingredients are left out: a draft can't add one."""
+    state = await _store(request).state()
+    units: dict[str, list[str]] = {}
+    for ingredient_id, unit in state.nutrition.weights:
+        units.setdefault(ingredient_id, []).append(unit.value)
+    return CatalogOut(
+        units=[unit.value for unit in Unit],
+        ingredients=[
+            CatalogItemOut(
+                id=item.id,
+                name=item.name,
+                diet=item.diet.value,
+                allergens=[a.value for a in item.allergens],
+                jain=item.jain,
+                search_terms=list(item.search_terms),
+                units=sorted(units.get(item.id, [])),
+            )
+            for item in sorted(state.catalog.by_id.values(), key=lambda i: i.name)
+            if not item.retired
+        ],
     )
 
 

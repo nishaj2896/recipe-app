@@ -55,8 +55,7 @@ $$
 # As the database owner grants it (ADR-0028 rule 5).
 READS = (
     "GRANT SELECT ON recipe_heads, recipe_versions, ingredient_heads, "
-    "ingredient_versions, audit_log, publish_log, categories, catalog_state "
-    "TO recipe_admin"
+    "ingredient_versions, audit_log, publish_log, categories TO recipe_admin"
 )
 
 
@@ -420,3 +419,18 @@ async def test_a_write_from_anywhere_but_the_admin_is_refused(
     )
     assert response.status_code == status
     assert (await client.get(f"/api/recipes/{recipe}/draft")).json() is None
+
+
+async def test_the_picker_lists_the_live_catalog_with_its_units(
+    client: AsyncClient, real_catalog: IngredientCatalog
+) -> None:
+    response = await client.get("/api/ingredients")
+    assert response.status_code == 200, response.text
+    body = response.json()
+    live = {i.id for i in real_catalog.by_id.values() if not i.retired}
+    assert {item["id"] for item in body["ingredients"]} == live
+    by_id = {item["id"]: item for item in body["ingredients"]}
+    assert "tsp" in body["units"]
+    assert by_id["mustard-seeds"]["jain"] is True
+    assert "mustard" in by_id["mustard-seeds"]["allergens"]
+    assert "medium" in by_id["carrot"]["units"]

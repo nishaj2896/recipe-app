@@ -682,8 +682,11 @@ class Editing:
         ]
 
     async def _catalog_hash(self, connection: AsyncConnection) -> str:
-        found = await connection.scalar(select(tables.catalog_state.c.content_hash))
-        return str(found or "")
+        """The hash of the catalog the checks read: the published state's,
+        so the report names exactly what it was checked against (and the
+        admin login needs no grant on catalog_state)."""
+        del connection
+        return (await self.store.state()).catalog.content_hash
 
     async def _current_hash(self, connection: AsyncConnection, changeset: UUID) -> str:
         drafts = await self._drafts_to_check(connection, changeset)
