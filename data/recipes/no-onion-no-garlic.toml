@@ -395,6 +395,7 @@ name = "Caponata"
 serves = 6
 prep_minutes = 25
 cook_minutes = 40
+plan_ahead = { wait_minutes = 60, note = "salt the brinjal and cool the caponata" }
 cuisine = "italian"
 courses = ["snacks-starters", "sides"]
 moods = ["sweet-sour", "tangy"]
@@ -402,9 +403,9 @@ weather = ["just-pleasant"]
 also_known_as = ["caponata siciliana", "sicilian aubergine caponata"]
 pairs_with = ["01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a23c2f-3b25-761e-a1fe-10054e6f6a4c"]  # Focaccia, Ciabatta
 ingredients = [
-  { id = "brinjal", amount = 1, unit = "large" },
+  { id = "brinjal", amount = 2, unit = "large" },
   { id = "salt", to_taste = true },
-  { id = "olive-oil", amount = 6, unit = "tbsp" },
+  { id = "olive-oil", amount = 8, unit = "tbsp" },
   { id = "celery", amount = 2, unit = "piece" },
   { id = "asafoetida", amount = 1, unit = "pinch" },
   { id = "tomato", amount = 3, unit = "medium" },
@@ -418,7 +419,7 @@ ingredients = [
   { id = "black-pepper", amount = 0.25, unit = "tsp" },
 ]
 steps = [
-  "Cut the brinjal into 2 cm cubes, toss with a little of the salt and leave in a colander for 20 minutes, then pat dry.",
+  "Cut the brinjal into 2 cm cubes, toss with a little of the salt and leave in a colander for 30 minutes to 1 hour, then squeeze gently and pat dry.",
   "Heat most of the olive oil in a frying pan over medium-high heat and fry the brinjal in batches for 6 to 8 minutes, until golden and soft. Lift it out.",
   "Slice the celery and cook it in the rest of the olive oil with the asafoetida for 4 to 5 minutes, until softened.",
   "Add the tomatoes, chopped, and cook for 6 to 8 minutes, until saucy.",

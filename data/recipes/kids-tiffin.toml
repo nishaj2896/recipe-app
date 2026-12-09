@@ -59,7 +59,7 @@ plan_ahead = { wait_minutes = 480, note = "soak the chickpeas overnight" }
 cuisine = "north-indian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "hearty", "comforting"]
-also_known_as = ["chana pulao", "chickpea pulao"]
+also_known_as = ["chickpea pulao"]
 pairs_with = ["01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd9-7089-b3e0-c0fefca8075b", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Cucumber Raita, Laccha Onion, Kachumber Salad
 ingredients = [
   { id = "chickpeas", amount = 0.667, unit = "cup" },
@@ -2159,7 +2159,7 @@ also_known_as = ["nokdu jeon", "mung bean pancakes"]
 pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a2413c-ebb2-7b9b-a38b-d20882c88d3e"]  # Kongnamul Muchim, Sigeumchi Namul
 ingredients = [
   { id = "moong-dal", amount = 0.75, unit = "cup" },
-  { id = "water", amount = 45, unit = "ml" },
+  { id = "water", amount = 120, unit = "ml" },
   { id = "garlic", amount = 1, unit = "clove" },
   { id = "salt", to_taste = true },
   { id = "bean-sprouts", amount = 1, unit = "cup" },
@@ -2167,14 +2167,14 @@ ingredients = [
   { id = "spring-onions", amount = 2, unit = "piece" },
   { id = "soy-sauce", amount = 1, unit = "tsp" },
   { id = "sesame-oil", amount = 1, unit = "tsp" },
-  { id = "oil", amount = 2, unit = "tsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
 ]
 steps = [
   "The night before, rinse the moong dal and soak it in plenty of water for at least 6 hours.",
-  "In the morning, drain the moong dal and blend it with the garlic, salt and the water to a thick, slightly grainy batter.",
+  "In the morning, drain the moong dal and blend it with the garlic, salt and the water to a thick, slightly grainy batter that drops slowly off a spoon.",
   "Roughly chop the bean sprouts, grate the carrot and thinly slice the spring onions.",
   "Stir the bean sprouts, carrot, spring onions, soy sauce and sesame oil into the batter.",
-  "Heat a little of the oil in a non-stick pan over medium heat. Spoon in the batter to make 10 cm pancakes, flattening them gently.",
+  "Heat a generous film of the oil in a non-stick pan over medium heat. Spoon in the batter to make 10 cm pancakes, flattening them gently.",
   "Cook for 3 minutes per side, adding a little more of the oil, until deep golden, crisp at the edges and cooked through. Make the rest the same way.",
   "Taste one and add a little salt to the batter if needed.",
   "Cool the pancakes on a rack so they stay crisp, then pack them in the tiffin box.",
@@ -2590,7 +2590,7 @@ steps = [
 id = "01a241cb-ccf4-7b23-8462-b0b90675ab2f"
 name = "Ugandan Rolex"
 serves = 2
-prep_minutes = 10
+prep_minutes = 20
 cook_minutes = 15
 cuisine = "african-caribbean"
 courses = ["breakfast", "mains"]
@@ -2598,22 +2598,23 @@ moods = ["savoury", "hearty", "comforting"]
 also_known_as = ["rolex", "rolled eggs chapati"]
 pairs_with = ["01a18c4a-5fa3-749b-91ba-ee309bcc42dc", "01a18c4a-5fb3-7bd1-9db2-f8d7f9200fcb"]  # Chakalaka, Fried Plantains
 ingredients = [
-  { id = "whole-wheat-flour", amount = 0.75, unit = "cup" },
+  { id = "all-purpose-flour", amount = 1, unit = "cup" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 80, unit = "ml" },
+  { id = "water", amount = 90, unit = "ml" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "cabbage", amount = 0.5, unit = "cup" },
   { id = "tomato", amount = 1, unit = "small" },
   { id = "onion", amount = 1, unit = "small" },
-  { id = "egg", amount = 3, unit = "piece" },
+  { id = "egg", amount = 4, unit = "piece" },
 ]
 steps = [
-  "Knead the whole-wheat flour with a little of the salt, the water and a little of the oil to a soft dough. Rest for 5 minutes.",
+  "Knead the all-purpose flour with a little of the salt, the water and a little of the oil for 8 minutes, to a soft, smooth dough. Cover and rest for 20 minutes.",
   "Finely shred the cabbage and finely chop the tomato and onion.",
-  "Divide the dough in two, roll each into a 20 cm round and cook on a hot flat pan with a little of the oil for 1 minute per side, until golden spots appear.",
+  "Divide the dough into one ball per rolex. Roll each ball thin, brush it with a little of the oil, roll it up into a rope and coil it into a spiral.",
+  "Roll each spiral into a 20 cm round and cook it on a hot flat pan over medium heat with a little of the oil for 1 to 2 minutes per side, until puffed and golden in spots.",
   "Beat the eggs with the cabbage, tomato, onion and the rest of the salt.",
-  "Pour half the egg into the pan with a little of the oil, spread it to the size of the chapati and cook for 1 minute. Lay a chapati on top and cook for 2 minutes more, until the egg is fully set.",
-  "Flip, cook for 30 seconds, then roll it up tightly with the egg inside. Make the second one the same way.",
+  "Pour enough of the egg for one rolex into the pan with a little of the oil over medium heat, spread it to the size of the chapati and cook for 1 minute. Lay a chapati on top and cook for 2 minutes more, until the egg is fully set.",
+  "Flip, cook for 30 seconds, then roll it up tightly with the egg inside. Make the rest the same way.",
   "Taste a bite and add a little salt next time if needed.",
   "Let the rolls cool, cut each in half and wrap them in baking paper before packing them in the tiffin box.",
 ]
@@ -6534,14 +6535,14 @@ steps = [
 
 [[recipe]]
 id = "01a2447e-ee0f-7441-8700-3a0caa0d0810"
-name = "Pindi Chana Pulao"
+name = "Chana Pulao"
 serves = 3
 prep_minutes = 10
-cook_minutes = 20
+cook_minutes = 24
 cuisine = "north-indian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "hearty", "comforting"]
-also_known_as = ["pindi chole pulao", "chickpea pilaf"]
+also_known_as = ["pindi chana pulao", "chickpea pilaf"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a188e4-2cd3-7853-8804-0034c2b6a9f7"]  # Kachumber Salad, Cucumber Raita, Boondi Raita
 ingredients = [
   { id = "basmati-rice", amount = 0.75, unit = "cup" },
@@ -6555,7 +6556,7 @@ ingredients = [
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "water", to_taste = true },
+  { id = "water", amount = 300, unit = "ml" },
   { id = "coriander-leaves", to_taste = true },
 ]
 steps = [
@@ -6563,7 +6564,8 @@ steps = [
   "Drain and rinse the chickpeas. Finely chop the onion and tomato.",
   "Heat the oil in a pan and fry the cumin seeds for 30 seconds, until fragrant, then add the onion and ginger-garlic paste and cook for 3 minutes.",
   "Add the tomato, coriander powder, garam masala, turmeric and salt and cook for 3 minutes, until the tomato softens.",
-  "Stir in the chickpeas and the drained basmati rice with twice the basmati rice's volume of the water and cook for 14 minutes, until the basmati rice is tender and dry.",
+  "Stir in the chickpeas, the drained basmati rice and the water and bring to a boil over high heat.",
+  "Cover and cook on the lowest heat for 12 to 14 minutes, until the basmati rice is tender and the water is absorbed. Rest it covered off the heat for 5 minutes.",
   "Taste and add a little salt if needed, then fork through the chopped coriander leaves.",
   "Spread it out to cool completely before closing the tiffin box, so it stays fluffy.",
 ]
@@ -8571,8 +8573,8 @@ ingredients = [
   { id = "sushi-rice", amount = 1, unit = "cup" },
   { id = "water", to_taste = true },
   { id = "salt", to_taste = true },
-  { id = "tofu", amount = 200, unit = "g" },
-  { id = "soy-sauce", amount = 1, unit = "tbsp" },
+  { id = "soy-sauce", amount = 1.5, unit = "tbsp" },
+  { id = "sugar", amount = 1, unit = "tsp" },
   { id = "sesame-oil", amount = 1, unit = "tsp" },
   { id = "sesame-seeds", to_taste = true },
   { id = "oil", amount = 2, unit = "tsp" },
@@ -8580,10 +8582,11 @@ ingredients = [
 ]
 steps = [
   "Rinse the sushi rice and cook it in just over its volume of the water for 15 minutes, until tender, then season with a little of the salt and cool a little.",
-  "Press the tofu dry, crumble it and cook it in a dry pan with half the soy sauce and the sesame oil for 3 minutes, until dry, then mix in the sesame seeds.",
-  "Shape the warm sushi rice into triangles about 7 cm across, pressing a little of the tofu into the centre of each.",
-  "Brush the triangles with the rest of the soy sauce and cook them in the oil in a non-stick pan for 3 minutes per side, until crisp and golden.",
-  "Taste a little of the tofu filling and add a little salt if needed.",
+  "Warm half the soy sauce with the sugar in a small pan over low heat for 30 seconds, until the sugar dissolves, then stir in half the sesame oil and the sesame seeds.",
+  "Fold the soy mixture gently into the warm sushi rice. Taste and add a little salt if needed.",
+  "Wet your hands, salt them lightly and press the sushi rice firmly into triangles about 7 cm across.",
+  "Cook the triangles in the oil in a non-stick pan over medium-low heat for 3 to 4 minutes per side, until crisp and lightly browned.",
+  "Turn the heat to low, brush the triangles with the rest of the soy sauce mixed with the rest of the sesame oil and cook for 30 seconds to 1 minute per side, until glossy and caramelised, without letting it burn.",
   "Cut the nori into strips and wrap a strip around each onigiri.",
   "Cool the onigiri completely, then pack them in the tiffin box.",
 ]
@@ -8828,7 +8831,8 @@ id = "01a2447e-ee70-715a-afac-e41a8ae82aba"
 name = "Vegetable Nasi Goreng"
 serves = 3
 prep_minutes = 10
-cook_minutes = 15
+cook_minutes = 25
+plan_ahead = { wait_minutes = 180, note = "cook and chill the rice" }
 cuisine = "southeast-asian"
 courses = ["rice-breads", "mains"]
 moods = ["savoury", "comforting", "hearty"]
@@ -8840,17 +8844,20 @@ ingredients = [
   { id = "tofu", amount = 250, unit = "g" },
   { id = "carrot", amount = 1, unit = "medium" },
   { id = "cabbage", amount = 1, unit = "cup" },
+  { id = "onion", amount = 1, unit = "small" },
   { id = "garlic", amount = 3, unit = "clove" },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "oil", amount = 2, unit = "tbsp" },
   { id = "kecap-manis", amount = 2, unit = "tbsp" },
   { id = "soy-sauce", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "spring-onions", amount = 2, unit = "piece" },
 ]
 steps = [
-  "Cook the rice in twice its volume of the water for 14 minutes, until tender, then spread it on a tray and chill it uncovered in the fridge for at least 30 minutes, covering it once cold if you keep it longer. Leftover cooked rice works too.",
-  "Press the tofu dry and cut it into cubes. Cut the carrot into thin sticks, shred the cabbage and crush the garlic.",
-  "Heat the oil in a wok and fry the tofu for 4 minutes, until golden, then add the garlic, carrot and cabbage and stir-fry for 3 minutes.",
+  "Cook the rice in twice its volume of the water for 14 minutes, until tender, then spread it on a tray and chill it uncovered in the fridge for at least 3 hours, or overnight covered once cold. Leftover cooked rice works too.",
+  "Press the tofu dry and cut it into cubes. Cut the carrot into thin sticks, shred the cabbage, thinly slice the onion and crush the garlic.",
+  "Heat half the oil in a wok over high heat and fry the tofu for 4 minutes, until golden.",
+  "Add the rest of the oil, the onion and garlic and stir-fry for 1 to 2 minutes, until soft.",
+  "Add the carrot and cabbage and stir-fry for 3 minutes, until the cabbage wilts.",
   "Add the cold rice, kecap manis, soy sauce and salt and toss for 3 minutes, until hot and coated.",
   "Slice the spring onions and fork them through.",
   "Taste and add a little salt if needed.",
