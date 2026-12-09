@@ -245,6 +245,8 @@ DO $$
 BEGIN
     IF EXISTS (SELECT FROM pg_roles WHERE rolname = 'recipe_admin') THEN
         GRANT SELECT, INSERT ON publish_requests TO recipe_admin;
+        -- So the admin can say publishing is off before the flip.
+        GRANT SELECT (recipes_source) ON catalog_state TO recipe_admin;
     END IF;
     IF EXISTS (SELECT FROM pg_roles WHERE rolname = 'recipe_publisher') THEN
         GRANT SELECT ON recipe_heads, recipe_versions, ingredient_heads,
