@@ -1631,12 +1631,14 @@ dependencies = [
     { name = "prometheus-client" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
-    { name = "pyjwt", extra = ["crypto"] },
     { name = "sqlalchemy", extra = ["asyncio"] },
     { name = "uvicorn" },
 ]
 
 [package.dev-dependencies]
+admin = [
+    { name = "pyjwt", extra = ["crypto"] },
+]
 dev = [
     { name = "boto3" },
     { name = "httpx" },
@@ -1644,6 +1646,7 @@ dev = [
     { name = "mypy" },
     { name = "pillow" },
     { name = "pre-commit" },
+    { name = "pyjwt", extra = ["crypto"] },
     { name = "pytest" },
     { name = "ruff" },
 ]
@@ -1658,12 +1661,12 @@ requires-dist = [
     { name = "prometheus-client", specifier = ">=0.26.0" },
     { name = "pydantic", specifier = ">=2.14.1" },
     { name = "pydantic-settings", specifier = ">=2.16.3" },
-    { name = "pyjwt", extras = ["crypto"], specifier = ">=2.10" },
     { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.1.5" },
     { name = "uvicorn", specifier = ">=0.54.0" },
 ]
 
 [package.metadata.requires-dev]
+admin = [{ name = "pyjwt", extras = ["crypto"], specifier = ">=2.10" }]
 dev = [
     { name = "boto3", specifier = ">=1.44.18" },
     { name = "httpx", specifier = ">=0.28.1" },
@@ -1671,6 +1674,7 @@ dev = [
     { name = "mypy", specifier = ">=2.4.0" },
     { name = "pillow", specifier = ">=13.0.0" },
     { name = "pre-commit", specifier = ">=4.7.0" },
+    { name = "pyjwt", extras = ["crypto"], specifier = ">=2.10" },
     { name = "pytest", specifier = ">=9.1.1" },
     { name = "ruff", specifier = ">=0.17.0" },
 ]
