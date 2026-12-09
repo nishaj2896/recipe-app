@@ -1,21 +1,14 @@
-# Classic world and weeknight mains (data/recipes, ADR-0008 rules 2 and 3).
-#
-# Recipe ids are published: never change or reuse one. Prep and cook time count
-# hands-on work only; waiting such as soaking, fermenting, marinating, resting,
-# chilling or freezing is left out (ADR-0003 rule 10). Steps never state an
-# amount; the screen scales the ingredient amounts and the steps don't.
-
 [[recipe]]
 id = "01a23c1e-3acb-75ce-b2ef-019fbb699cdf"
 name = "Spaghetti and Meatballs"
 serves = 4
 prep_minutes = 30
 cook_minutes = 45
+image = { version = "dfa52b8360b5", sizes = [400, 800], alt = "Spaghetti in tomato sauce with beef meatballs, grated parmesan and torn basil" }
 cuisine = "italian"
 courses = ["mains"]
 moods = ["savoury", "comforting", "hearty"]
 pairs_with = ["01a23b82-9840-7f73-b29d-60d253b4b40a", "01a18c1e-2c45-70d5-872a-680de59f4bec"]  # Garlic Bread, Caesar Salad
-image = { version = "dfa52b8360b5", sizes = [400, 800], alt = "Spaghetti in tomato sauce with beef meatballs, grated parmesan and torn basil" }
 ingredients = [
   { id = "beef-mince", amount = 500, unit = "g" },
   { id = "breadcrumbs", amount = 50, unit = "g" },
@@ -54,12 +47,12 @@ name = "Chicken Cacciatore"
 serves = 4
 prep_minutes = 20
 cook_minutes = 50
+image = { version = "ec62e63a8dce", sizes = [400, 800], alt = "Chicken cacciatore with peppers, mushrooms, olives and capers" }
 cuisine = "italian"
 courses = ["mains"]
 moods = ["savoury", "hearty", "comforting"]
 also_known_as = ["pollo alla cacciatora"]
 pairs_with = ["01a18bbd-3d08-74ec-bacd-7d6722e788df", "01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a23c2f-3b25-761e-a1fe-10054e6f6a4c"]  # Focaccia, Caprese Salad, Ciabatta
-image = { version = "ec62e63a8dce", sizes = [400, 800], alt = "Chicken cacciatore with peppers, mushrooms, olives and capers" }
 ingredients = [
   { id = "chicken", amount = 1, unit = "kg" },
   { id = "salt", amount = 1.5, unit = "tsp" },
@@ -94,12 +87,12 @@ name = "Pasta All'Amatriciana"
 serves = 4
 prep_minutes = 10
 cook_minutes = 30
+image = { version = "1d476eda6b0e", sizes = [400, 800], alt = "Pasta all'Amatriciana in a deep red tomato sauce with crisp guanciale and pecorino" }
 cuisine = "italian"
 courses = ["mains"]
 moods = ["savoury", "spicy"]
 also_known_as = ["bucatini all'amatriciana"]
 pairs_with = ["01a18bbd-3d0b-7ac3-b229-7b08b4010644", "01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4"]  # Panzanella, Caprese Salad
-image = { version = "1d476eda6b0e", sizes = [400, 800], alt = "Pasta all'Amatriciana in a deep red tomato sauce with crisp guanciale and pecorino" }
 ingredients = [
   { id = "guanciale", amount = 150, unit = "g" },
   { id = "olive-oil", amount = 1, unit = "tbsp" },
@@ -128,12 +121,12 @@ name = "Veal Milanese"
 serves = 4
 prep_minutes = 20
 cook_minutes = 12
+image = { version = "7db5e9c3d713", sizes = [400, 800], alt = "Veal Milanese with lemon wedges and rocket" }
 cuisine = "italian"
 courses = ["mains"]
 moods = ["crispy", "savoury"]
 also_known_as = ["orecchia d'elefante"]
 pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a23c29-6171-7a2a-bd16-3af3f7f2a201"]  # Caprese Salad, Roast Potatoes
-image = { version = "7db5e9c3d713", sizes = [400, 800], alt = "Veal Milanese with lemon wedges and rocket" }
 ingredients = [
   { id = "veal", amount = 600, unit = "g" },
   { id = "salt", amount = 1, unit = "tsp" },
@@ -162,11 +155,11 @@ name = "Gnocchi alla Sorrentina"
 serves = 4
 prep_minutes = 15
 cook_minutes = 30
+image = { version = "d2734fcd9073", sizes = [400, 800], alt = "Gnocchi alla Sorrentina baked with tomato and melted mozzarella" }
 cuisine = "italian"
 courses = ["mains"]
 moods = ["comforting", "creamy"]
 pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a18bbd-3d0b-7ac3-b229-7b08b4010644", "01a18bbd-3cfb-7ae2-8e94-3abb35af35c9"]  # Caprese Salad, Panzanella, Minestrone
-image = { version = "d2734fcd9073", sizes = [400, 800], alt = "Gnocchi alla Sorrentina baked with tomato and melted mozzarella" }
 ingredients = [
   { id = "olive-oil", amount = 2, unit = "tbsp" },
   { id = "garlic", amount = 2, unit = "clove" },
@@ -197,12 +190,12 @@ name = "Pasta al Limone"
 serves = 4
 prep_minutes = 10
 cook_minutes = 15
+image = { version = "939179682c07", sizes = [400, 800], alt = "Pasta al limone with black pepper and basil" }
 cuisine = "italian"
 courses = ["mains"]
 moods = ["tangy", "creamy", "light"]
 also_known_as = ["lemon pasta"]
 pairs_with = ["01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a18bbd-3cf6-7749-91f2-7e78cdf3ef7e"]  # Caprese Salad, Bruschetta
-image = { version = "939179682c07", sizes = [400, 800], alt = "Pasta al limone with black pepper and basil" }
 ingredients = [
   { id = "pasta", amount = 400, unit = "g" },
   { id = "salt", amount = 1, unit = "tbsp" },
@@ -229,12 +222,12 @@ name = "Stuffed Shells"
 serves = 6
 prep_minutes = 30
 cook_minutes = 45
+image = { version = "2a709ddc9e2f", sizes = [400, 800], alt = "Pasta shells stuffed with spinach and ricotta, baked under melted cheese" }
 cuisine = "italian"
 courses = ["mains"]
 moods = ["comforting", "creamy"]
 also_known_as = ["baked stuffed shells"]
 pairs_with = ["01a23b82-9840-7f73-b29d-60d253b4b40a", "01a18c1e-2c45-70d5-872a-680de59f4bec", "01a18bbd-3d0b-7ac3-b229-7b08b4010644"]  # Garlic Bread, Caesar Salad, Panzanella
-image = { version = "2a709ddc9e2f", sizes = [400, 800], alt = "Pasta shells stuffed with spinach and ricotta, baked under melted cheese" }
 ingredients = [
   { id = "pasta", amount = 300, unit = "g" },
   { id = "salt", amount = 1, unit = "tbsp" },
@@ -269,12 +262,12 @@ name = "Steak au Poivre"
 serves = 2
 prep_minutes = 10
 cook_minutes = 15
+image = { version = "e15d5722f321", sizes = [400, 800], alt = "Steak au poivre cut to show a pink middle, with peppercorn sauce" }
 cuisine = "french"
 courses = ["mains"]
 moods = ["savoury", "creamy", "spicy"]
 also_known_as = ["pepper steak"]
 pairs_with = ["01a18c1a-e260-7bc3-98fd-78f93a8e5b91", "01a23c28-3e9a-794e-addb-1b357f6cc4a1", "01a23c29-6171-7a2a-bd16-3af3f7f2a201"]  # Gratin Dauphinois, Celeriac Remoulade, Roast Potatoes
-image = { version = "e15d5722f321", sizes = [400, 800], alt = "Steak au poivre cut to show a pink middle, with peppercorn sauce" }
 ingredients = [
   { id = "beef", amount = 500, unit = "g" },
   { id = "black-pepper", amount = 1, unit = "tbsp" },
@@ -303,12 +296,12 @@ name = "Duck a L'Orange"
 serves = 4
 prep_minutes = 20
 cook_minutes = 100
+image = { version = "e6d25a21e051", sizes = [400, 800], alt = "Duck à l'orange: roast duck legs with orange sauce and zest" }
 cuisine = "french"
 courses = ["mains"]
 moods = ["sweet-sour", "savoury"]
 also_known_as = ["canard a l'orange"]
 pairs_with = ["01a18c1a-e260-7bc3-98fd-78f93a8e5b91", "01a18c1a-e245-7f15-8b1f-0aedd856d372"]  # Gratin Dauphinois, Ratatouille
-image = { version = "e6d25a21e051", sizes = [400, 800], alt = "Duck à l'orange: roast duck legs with orange sauce and zest" }
 ingredients = [
   { id = "duck", amount = 4, unit = "piece" },
   { id = "salt", amount = 1.5, unit = "tsp" },
@@ -341,12 +334,12 @@ name = "Chicken Chasseur"
 serves = 4
 prep_minutes = 15
 cook_minutes = 45
+image = { version = "18a37ee97620", sizes = [400, 800], alt = "Chicken chasseur with mushrooms, tomato and shallots" }
 cuisine = "french"
 courses = ["mains"]
 moods = ["savoury", "comforting"]
 also_known_as = ["hunter's chicken"]
 pairs_with = ["01a18c1a-e260-7bc3-98fd-78f93a8e5b91", "01a23b82-984b-72a6-80ef-9381954bc6d3", "01a23c28-3e99-7e7e-8f2a-02b4310a5ada"]  # Gratin Dauphinois, Mashed Potatoes, Carottes Rapees
-image = { version = "18a37ee97620", sizes = [400, 800], alt = "Chicken chasseur with mushrooms, tomato and shallots" }
 ingredients = [
   { id = "chicken", amount = 1, unit = "kg" },
   { id = "salt", amount = 1.5, unit = "tsp" },
@@ -380,12 +373,12 @@ name = "Poulet a La Moutarde"
 serves = 4
 prep_minutes = 10
 cook_minutes = 45
+image = { version = "fb321b811faa", sizes = [400, 800], alt = "Poulet à la moutarde, chicken in a creamy wholegrain mustard sauce" }
 cuisine = "french"
 courses = ["mains"]
 moods = ["creamy", "tangy", "savoury"]
 also_known_as = ["french mustard chicken"]
 pairs_with = ["01a18c1a-e260-7bc3-98fd-78f93a8e5b91", "01a23b82-984b-72a6-80ef-9381954bc6d3", "01a23c28-3e99-7e7e-8f2a-02b4310a5ada"]  # Gratin Dauphinois, Mashed Potatoes, Carottes Rapees
-image = { version = "fb321b811faa", sizes = [400, 800], alt = "Poulet à la moutarde, chicken in a creamy wholegrain mustard sauce" }
 ingredients = [
   { id = "chicken", amount = 1, unit = "kg" },
   { id = "salt", amount = 1, unit = "tsp" },
@@ -416,11 +409,11 @@ name = "Blanquette de Veau"
 serves = 6
 prep_minutes = 25
 cook_minutes = 110
+image = { version = "8d0f409fc5f1", sizes = [400, 800], alt = "Blanquette de veau with carrots and mushrooms in a creamy white sauce" }
 cuisine = "french"
 courses = ["mains"]
 moods = ["creamy", "comforting"]
 pairs_with = ["01a23b82-984b-72a6-80ef-9381954bc6d3", "01a23c28-3e99-7e7e-8f2a-02b4310a5ada"]  # Mashed Potatoes, Carottes Rapees
-image = { version = "8d0f409fc5f1", sizes = [400, 800], alt = "Blanquette de veau with carrots and mushrooms in a creamy white sauce" }
 ingredients = [
   { id = "veal", amount = 1.2, unit = "kg" },
   { id = "water", amount = 1.5, unit = "l" },
@@ -459,11 +452,11 @@ name = "Hachis Parmentier"
 serves = 6
 prep_minutes = 30
 cook_minutes = 60
+image = { version = "ef3448e7ad25", sizes = [400, 800], alt = "Hachis Parmentier, cheese-topped mash over minced beef, one portion lifted out" }
 cuisine = "french"
 courses = ["mains"]
 moods = ["comforting", "hearty"]
 pairs_with = ["01a23c28-3e99-7e7e-8f2a-02b4310a5ada", "01a23c28-3e9a-794e-addb-1b357f6cc4a1"]  # Carottes Rapees, Celeriac Remoulade
-image = { version = "ef3448e7ad25", sizes = [400, 800], alt = "Hachis Parmentier, cheese-topped mash over minced beef, one portion lifted out" }
 ingredients = [
   { id = "potato", amount = 1.2, unit = "kg" },
   { id = "water", amount = 2, unit = "l" },
@@ -502,11 +495,11 @@ name = "Salmon En Papillote"
 serves = 4
 prep_minutes = 15
 cook_minutes = 15
+image = { version = "eaa35802fd7b", sizes = [400, 800], alt = "Salmon en papillote with zucchini, cherry tomatoes, lemon and dill" }
 cuisine = "french"
 courses = ["mains"]
 moods = ["light", "fresh-herby"]
 pairs_with = ["01a18c1a-e260-7bc3-98fd-78f93a8e5b91", "01a18c1a-e262-7e5c-b443-f2989481b98a", "01a18c1a-e264-78a6-a891-1b252c51c87a"]  # Gratin Dauphinois, Potato Leek Soup, Nicoise Salad
-image = { version = "eaa35802fd7b", sizes = [400, 800], alt = "Salmon en papillote with zucchini, cherry tomatoes, lemon and dill" }
 ingredients = [
   { id = "salmon", amount = 600, unit = "g" },
   { id = "zucchini", amount = 1, unit = "medium" },
@@ -535,11 +528,11 @@ name = "Pollo al Chilindron"
 serves = 4
 prep_minutes = 20
 cook_minutes = 50
+image = { version = "4fb71b5931ba", sizes = [400, 800], alt = "Pollo al chilindron: chicken in a brick-red sauce full of soft pepper strips, with ham and parsley" }
 cuisine = "spanish-portuguese"
 courses = ["mains"]
 moods = ["savoury", "smoky", "hearty"]
 pairs_with = ["01a18c1a-e240-7717-ba70-99578e6fe513", "01a18c1a-e23e-7160-97b9-408aa2d7c024"]  # Patatas Bravas, Gazpacho
-image = { version = "4fb71b5931ba", sizes = [400, 800], alt = "Pollo al chilindron: chicken in a brick-red sauce full of soft pepper strips, with ham and parsley" }
 ingredients = [
   { id = "chicken", amount = 1, unit = "kg" },
   { id = "salt", amount = 1.5, unit = "tsp" },
@@ -574,11 +567,11 @@ serves = 6
 prep_minutes = 15
 cook_minutes = 150
 plan_ahead = { wait_minutes = 720, note = "soak the beans overnight" }
+image = { version = "5bb361630f01", sizes = [400, 800], alt = "Fabada asturiana, white beans with chorizo and pork belly" }
 cuisine = "spanish-portuguese"
 courses = ["mains", "soups"]
 moods = ["hearty", "smoky", "comforting"]
 pairs_with = ["01a18c1a-e237-7e9e-8a9e-8419d18ce300", "01a18c1a-e23e-7160-97b9-408aa2d7c024"]  # Spanish Tortilla, Gazpacho
-image = { version = "5bb361630f01", sizes = [400, 800], alt = "Fabada asturiana, white beans with chorizo and pork belly" }
 ingredients = [
   { id = "butter-beans", amount = 500, unit = "g" },
   { id = "water", amount = 2, unit = "l" },
@@ -611,12 +604,12 @@ name = "Pisto Manchego"
 serves = 4
 prep_minutes = 20
 cook_minutes = 50
+image = { version = "61f31a9a2edc", sizes = [400, 800], alt = "Pisto manchego, stewed peppers, zucchini and tomato topped with fried eggs" }
 cuisine = "spanish-portuguese"
 courses = ["mains", "sides"]
 moods = ["savoury", "comforting"]
 also_known_as = ["pisto"]
 pairs_with = ["01a18c1a-e237-7e9e-8a9e-8419d18ce300", "01a18c1a-e240-7717-ba70-99578e6fe513", "01a18c1a-e23e-7160-97b9-408aa2d7c024"]  # Spanish Tortilla, Patatas Bravas, Gazpacho
-image = { version = "61f31a9a2edc", sizes = [400, 800], alt = "Pisto manchego, stewed peppers, zucchini and tomato topped with fried eggs" }
 ingredients = [
   { id = "olive-oil", amount = 5, unit = "tbsp" },
   { id = "onion", amount = 2, unit = "medium" },
@@ -645,11 +638,11 @@ name = "Pastitsio"
 serves = 8
 prep_minutes = 40
 cook_minutes = 85
+image = { version = "d955a87dbd3a", sizes = [400, 800], alt = "A square of pastitsio showing pasta, meat sauce and béchamel layers" }
 cuisine = "mediterranean"
 courses = ["mains"]
 moods = ["comforting", "hearty", "creamy"]
 pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18c1a-e227-7ec3-9d05-d16f1fce345b"]  # Greek Salad, Tzatziki
-image = { version = "d955a87dbd3a", sizes = [400, 800], alt = "A square of pastitsio showing pasta, meat sauce and béchamel layers" }
 ingredients = [
   { id = "olive-oil", amount = 2, unit = "tbsp" },
   { id = "onion", amount = 1, unit = "large" },
@@ -693,12 +686,12 @@ name = "Beef Stifado"
 serves = 6
 prep_minutes = 25
 cook_minutes = 150
+image = { version = "bcb60db74c4e", sizes = [400, 800], alt = "Beef stifado with whole shallots in a rich red sauce" }
 cuisine = "mediterranean"
 courses = ["mains"]
 moods = ["savoury", "sweet", "hearty"]
 also_known_as = ["stifado"]
 pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18c16-b226-7f9a-b520-d9efd665bed4"]  # Greek Salad, Lebanese Garlic Potatoes
-image = { version = "bcb60db74c4e", sizes = [400, 800], alt = "Beef stifado with whole shallots in a rich red sauce" }
 ingredients = [
   { id = "beef", amount = 1.2, unit = "kg" },
   { id = "salt", amount = 2, unit = "tsp" },
@@ -735,12 +728,12 @@ serves = 6
 prep_minutes = 25
 cook_minutes = 240
 plan_ahead = { wait_minutes = 240, note = "marinate the lamb" }
+image = { version = "7f53e3a240dc", sizes = [400, 800], alt = "Lamb kleftiko in an opened parcel with potatoes, tomato and feta" }
 cuisine = "mediterranean"
 courses = ["mains"]
 moods = ["savoury", "hearty", "tangy"]
 also_known_as = ["kleftiko"]
 pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18c1a-e227-7ec3-9d05-d16f1fce345b"]  # Greek Salad, Tzatziki
-image = { version = "7f53e3a240dc", sizes = [400, 800], alt = "Lamb kleftiko in an opened parcel with potatoes, tomato and feta" }
 ingredients = [
   { id = "lamb", amount = 1.8, unit = "kg" },
   { id = "garlic", amount = 6, unit = "clove" },
@@ -775,12 +768,12 @@ name = "Youvetsi"
 serves = 6
 prep_minutes = 20
 cook_minutes = 120
+image = { version = "28935b95606c", sizes = [400, 800], alt = "Youvetsi, lamb and orzo in tomato sauce topped with feta" }
 cuisine = "mediterranean"
 courses = ["mains"]
 moods = ["comforting", "hearty"]
 also_known_as = ["giouvetsi"]
 pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18c1a-e227-7ec3-9d05-d16f1fce345b"]  # Greek Salad, Tzatziki
-image = { version = "28935b95606c", sizes = [400, 800], alt = "Youvetsi, lamb and orzo in tomato sauce topped with feta" }
 ingredients = [
   { id = "lamb", amount = 1, unit = "kg" },
   { id = "salt", amount = 2, unit = "tsp" },
@@ -816,12 +809,12 @@ name = "Soutzoukakia"
 serves = 4
 prep_minutes = 25
 cook_minutes = 45
+image = { version = "c6d88bee6d5e", sizes = [400, 800], alt = "Soutzoukakia: oval spiced beef meatballs in a red tomato sauce" }
 cuisine = "mediterranean"
 courses = ["mains"]
 moods = ["savoury", "comforting"]
 also_known_as = ["smyrna meatballs"]
 pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18c1a-e227-7ec3-9d05-d16f1fce345b", "01a18c16-b226-7f9a-b520-d9efd665bed4"]  # Greek Salad, Tzatziki, Lebanese Garlic Potatoes
-image = { version = "c6d88bee6d5e", sizes = [400, 800], alt = "Soutzoukakia: oval spiced beef meatballs in a red tomato sauce" }
 ingredients = [
   { id = "white-bread", amount = 2, unit = "slice" },
   { id = "red-wine", amount = 60, unit = "ml" },
@@ -855,12 +848,12 @@ name = "Maqluba"
 serves = 6
 prep_minutes = 40
 cook_minutes = 75
+image = { version = "c7ec9b116568", sizes = [400, 800], alt = "Maqluba, an upturned dome of rice with aubergine, cauliflower and chicken, topped with nuts" }
 cuisine = "middle-eastern"
 courses = ["mains"]
 moods = ["savoury", "hearty", "comforting"]
 also_known_as = ["maqlouba", "upside-down rice"]
 pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c16-b200-746a-9aa1-ae1a0b39d650", "01a18c1a-e227-7ec3-9d05-d16f1fce345b"]  # Shirazi Salad, Fattoush, Tzatziki
-image = { version = "c7ec9b116568", sizes = [400, 800], alt = "Maqluba, an upturned dome of rice with aubergine, cauliflower and chicken, topped with nuts" }
 ingredients = [
   { id = "basmati-rice", amount = 400, unit = "g" },
   { id = "chicken", amount = 1.2, unit = "kg" },
@@ -899,12 +892,12 @@ name = "Musakhan"
 serves = 4
 prep_minutes = 25
 cook_minutes = 70
+image = { version = "d06bc1758856", sizes = [400, 800], alt = "Musakhan: flatbread with sumac onions, roast chicken and pine nuts" }
 cuisine = "middle-eastern"
 courses = ["mains"]
 moods = ["tangy", "savoury"]
 also_known_as = ["musakhan chicken"]
 pairs_with = ["01a18c16-b200-746a-9aa1-ae1a0b39d650", "01a18c16-b1f7-7efc-a15b-2215d35ab4bd", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e"]  # Fattoush, Hummus, Shirazi Salad
-image = { version = "d06bc1758856", sizes = [400, 800], alt = "Musakhan: flatbread with sumac onions, roast chicken and pine nuts" }
 ingredients = [
   { id = "chicken", amount = 1.2, unit = "kg" },
   { id = "sumac", amount = 3, unit = "tbsp" },
@@ -935,12 +928,12 @@ name = "Lamb Tagine with Apricots"
 serves = 6
 prep_minutes = 25
 cook_minutes = 135
+image = { version = "8fd12aa9b079", sizes = [400, 800], alt = "Lamb tagine with apricots, almonds and coriander" }
 cuisine = "middle-eastern"
 courses = ["mains"]
 moods = ["sweet", "savoury", "hearty"]
 also_known_as = ["lamb and apricot tagine"]
 pairs_with = ["01a18c16-b219-77ad-9f5a-e63ffafc19de", "01a23c28-3e95-75ce-8fdd-f5d3d2f2077e"]  # Couscous with Vegetables, Shirazi Salad
-image = { version = "8fd12aa9b079", sizes = [400, 800], alt = "Lamb tagine with apricots, almonds and coriander" }
 ingredients = [
   { id = "lamb", amount = 1.2, unit = "kg" },
   { id = "ras-el-hanout", amount = 2, unit = "tbsp" },
@@ -976,12 +969,12 @@ name = "Chicken Kabsa"
 serves = 6
 prep_minutes = 20
 cook_minutes = 60
+image = { version = "ea71cbfdd770", sizes = [400, 800], alt = "Chicken kabsa on spiced rice with almonds and raisins" }
 cuisine = "middle-eastern"
 courses = ["mains"]
 moods = ["savoury", "hearty", "comforting"]
 also_known_as = ["kabsa"]
 pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c16-b200-746a-9aa1-ae1a0b39d650"]  # Shirazi Salad, Fattoush
-image = { version = "ea71cbfdd770", sizes = [400, 800], alt = "Chicken kabsa on spiced rice with almonds and raisins" }
 ingredients = [
   { id = "basmati-rice", amount = 450, unit = "g" },
   { id = "oil", amount = 3, unit = "tbsp" },
@@ -1021,12 +1014,12 @@ name = "Koshari"
 serves = 6
 prep_minutes = 25
 cook_minutes = 70
+image = { version = "f6c504976d34", sizes = [400, 800], alt = "Koshari with rice, lentils, pasta and chickpeas, tomato sauce and crispy onions" }
 cuisine = "middle-eastern"
 courses = ["mains"]
 moods = ["hearty", "tangy", "crispy"]
 also_known_as = ["kushari"]
 pairs_with = ["01a23c28-3e95-75ce-8fdd-f5d3d2f2077e", "01a18c16-b200-746a-9aa1-ae1a0b39d650"]  # Shirazi Salad, Fattoush
-image = { version = "f6c504976d34", sizes = [400, 800], alt = "Koshari with rice, lentils, pasta and chickpeas, tomato sauce and crispy onions" }
 ingredients = [
   { id = "green-lentils", amount = 200, unit = "g" },
   { id = "medium-grain-rice", amount = 200, unit = "g" },
@@ -1063,12 +1056,12 @@ name = "Khao Soi"
 serves = 4
 prep_minutes = 20
 cook_minutes = 45
+image = { version = "d3881dc21af7", sizes = [400, 800], alt = "Khao soi with crispy noodles, with shallots, lime, coriander and chilli oil on the side" }
 cuisine = "thai"
 courses = ["mains", "soups"]
 moods = ["spicy", "creamy", "comforting"]
 also_known_as = ["khao soi gai"]
 pairs_with = ["01a18c0c-0cc9-72e1-a05c-a224cdf481aa", "01a18c0c-0cd4-7ffe-9d0e-415bcdd7df9d"]  # Som Tam, Thai Fish Cakes
-image = { version = "d3881dc21af7", sizes = [400, 800], alt = "Khao soi with crispy noodles, with shallots, lime, coriander and chilli oil on the side" }
 ingredients = [
   { id = "coconut-milk", amount = 500, unit = "ml" },
   { id = "thai-curry-paste", amount = 4, unit = "tbsp" },
@@ -1107,12 +1100,12 @@ serves = 4
 prep_minutes = 20
 cook_minutes = 40
 plan_ahead = { wait_minutes = 240, note = "marinate the chicken" }
+image = { version = "a3c3b47b13ab", sizes = [400, 800], alt = "Gai yang, grilled chicken pieces with sweet chilli sauce" }
 cuisine = "thai"
 courses = ["mains"]
 moods = ["smoky", "savoury", "spicy"]
 also_known_as = ["thai grilled chicken"]
 pairs_with = ["01a18c0c-0cc9-72e1-a05c-a224cdf481aa", "01a18c0c-0ccb-799c-9cbf-2de39f21d098", "01a18b54-81c7-70ee-be9d-ec402bc962fd"]  # Som Tam, Larb, Coconut Rice
-image = { version = "a3c3b47b13ab", sizes = [400, 800], alt = "Gai yang, grilled chicken pieces with sweet chilli sauce" }
 ingredients = [
   { id = "chicken", amount = 1.2, unit = "kg" },
   { id = "garlic", amount = 6, unit = "clove" },
@@ -1144,12 +1137,12 @@ serves = 4
 prep_minutes = 25
 cook_minutes = 15
 plan_ahead = { wait_minutes = 120, note = "marinate the pork" }
+image = { version = "720a9af87900", sizes = [400, 800], alt = "Moo ping, grilled pork skewers" }
 cuisine = "thai"
 courses = ["mains", "snacks-starters"]
 moods = ["sweet", "smoky", "savoury"]
 also_known_as = ["thai grilled pork skewers"]
 pairs_with = ["01a18c0c-0cc9-72e1-a05c-a224cdf481aa", "01a18b54-81c7-70ee-be9d-ec402bc962fd"]  # Som Tam, Coconut Rice
-image = { version = "720a9af87900", sizes = [400, 800], alt = "Moo ping, grilled pork skewers" }
 ingredients = [
   { id = "pork", amount = 700, unit = "g" },
   { id = "garlic", amount = 5, unit = "clove" },
@@ -1180,12 +1173,12 @@ name = "Pad Prik King"
 serves = 4
 prep_minutes = 15
 cook_minutes = 12
+image = { version = "379d68429cb0", sizes = [400, 800], alt = "Pad prik king, pork and green beans in red curry paste" }
 cuisine = "thai"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
 also_known_as = ["prik king"]
 pairs_with = ["01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a23c25-f91c-7a58-a2cc-dc4d70b46d04"]  # Coconut Rice, Kai Jeow
-image = { version = "379d68429cb0", sizes = [400, 800], alt = "Pad prik king, pork and green beans in red curry paste" }
 ingredients = [
   { id = "oil", amount = 2, unit = "tbsp" },
   { id = "thai-curry-paste", amount = 2, unit = "tbsp" },
@@ -1213,12 +1206,12 @@ name = "Thit Kho"
 serves = 4
 prep_minutes = 15
 cook_minutes = 90
+image = { version = "de99e4d08975", sizes = [400, 800], alt = "Thit kho, caramelised pork belly with boiled eggs in a clay pot" }
 cuisine = "southeast-asian"
 courses = ["mains"]
 moods = ["sweet", "savoury", "comforting"]
 also_known_as = ["thit kho trung", "caramelised pork and eggs"]
 pairs_with = ["01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a23c27-3743-71a5-9d76-8c0253d70246"]  # Coconut Rice, Canh Chua
-image = { version = "de99e4d08975", sizes = [400, 800], alt = "Thit kho, caramelised pork belly with boiled eggs in a clay pot" }
 ingredients = [
   { id = "pork-belly", amount = 800, unit = "g" },
   { id = "egg", amount = 6, unit = "large" },
@@ -1249,12 +1242,12 @@ name = "Vietnamese Caramel Fish"
 serves = 4
 prep_minutes = 15
 cook_minutes = 40
+image = { version = "61c68d04f437", sizes = [400, 800], alt = "Vietnamese caramel fish in a clay pot with chillies and spring onions" }
 cuisine = "southeast-asian"
 courses = ["mains"]
 moods = ["sweet", "savoury", "spicy"]
 also_known_as = ["vietnamese caramelised fish", "ca kho to"]
 pairs_with = ["01a23c27-3743-71a5-9d76-8c0253d70246", "01a18b54-81c7-70ee-be9d-ec402bc962fd"]  # Canh Chua, Coconut Rice
-image = { version = "61c68d04f437", sizes = [400, 800], alt = "Vietnamese caramel fish in a clay pot with chillies and spring onions" }
 ingredients = [
   { id = "basa", amount = 600, unit = "g" },
   { id = "fish-sauce", amount = 3, unit = "tbsp" },
@@ -1283,12 +1276,12 @@ name = "Bo Luc Lac"
 serves = 4
 prep_minutes = 20
 cook_minutes = 10
+image = { version = "41d1985ab735", sizes = [400, 800], alt = "Bo luc lac, seared beef cubes on watercress with tomatoes and lime pepper dip" }
 cuisine = "southeast-asian"
 courses = ["mains"]
 moods = ["savoury", "tangy"]
 also_known_as = ["shaking beef"]
 pairs_with = ["01a18b54-81c7-70ee-be9d-ec402bc962fd", "01a18c12-05d7-74e6-b16d-95b0ded08ba3"]  # Coconut Rice, Vietnamese Spring Rolls
-image = { version = "41d1985ab735", sizes = [400, 800], alt = "Bo luc lac, seared beef cubes on watercress with tomatoes and lime pepper dip" }
 ingredients = [
   { id = "beef", amount = 600, unit = "g" },
   { id = "garlic", amount = 5, unit = "clove" },
@@ -1324,12 +1317,12 @@ serves = 4
 prep_minutes = 30
 cook_minutes = 15
 plan_ahead = { wait_minutes = 240, note = "marinate the pork and pickle the carrot" }
+image = { version = "e6eba67f0a2a", sizes = [400, 800], alt = "Bun thit nuong, vermicelli bowl with grilled pork and peanuts, with dipping sauce" }
 cuisine = "southeast-asian"
 courses = ["mains", "salads"]
 moods = ["fresh-herby", "sweet-sour", "light"]
 also_known_as = ["grilled pork vermicelli bowl"]
 pairs_with = ["01a18c12-05d7-74e6-b16d-95b0ded08ba3", "01a23c27-3743-71a5-9d76-8c0253d70246"]  # Vietnamese Spring Rolls, Canh Chua
-image = { version = "e6eba67f0a2a", sizes = [400, 800], alt = "Bun thit nuong, vermicelli bowl with grilled pork and peanuts, with dipping sauce" }
 ingredients = [
   { id = "pork", amount = 600, unit = "g" },
   { id = "shallot", amount = 2, unit = "medium" },
@@ -1370,12 +1363,12 @@ serves = 6
 prep_minutes = 30
 cook_minutes = 150
 plan_ahead = { wait_minutes = 60, note = "soak the ribs in cold water" }
+image = { version = "2bee519a2e53", sizes = [400, 800], alt = "Galbi jjim, braised short ribs with radish, carrot, chestnuts and dates" }
 cuisine = "korean"
 courses = ["mains"]
 moods = ["sweet", "savoury", "comforting"]
 also_known_as = ["braised short ribs"]
 pairs_with = ["01a18c12-05ba-797e-a429-511c8aa7595c", "01a18c12-05b6-76f0-b1d1-fa24c33911e9", "01a23c27-3741-7c75-8c1c-38be79cab59c"]  # Kongnamul Muchim, Gyeran Mari, Miyeok Guk
-image = { version = "2bee519a2e53", sizes = [400, 800], alt = "Galbi jjim, braised short ribs with radish, carrot, chestnuts and dates" }
 ingredients = [
   { id = "beef", amount = 1.5, unit = "kg" },
   { id = "water", amount = 750, unit = "ml" },

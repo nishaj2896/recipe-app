@@ -1,10 +1,3 @@
-# Classic global bakes, breads and desserts (data/recipes, ADR-0008 rules 2 and 3).
-#
-# Recipe ids are published: never change or reuse one. Prep and cook time count
-# hands-on work only; waiting such as soaking, fermenting, marinating, resting,
-# chilling or freezing is left out (ADR-0003 rule 10). Steps never state an
-# amount; the screen scales the ingredient amounts and the steps don't.
-
 [[recipe]]
 id = "01a23c2c-45e2-7ac6-ab1c-58cab6d3d657"
 name = "Black Forest Cake"
@@ -12,11 +5,11 @@ serves = 12
 prep_minutes = 60
 cook_minutes = 35
 plan_ahead = { wait_minutes = 60, note = "chill before slicing" }
+image = { version = "20529565358e", sizes = [400, 800], alt = "Black forest cake with cream rosettes, cherries and chocolate shavings" }
 cuisine = "european"
 courses = ["desserts"]
 moods = ["sweet", "creamy", "comforting"]
 also_known_as = ["schwarzwalder kirschtorte", "black forest gateau"]
-image = { version = "20529565358e", sizes = [400, 800], alt = "Black forest cake with cream rosettes, cherries and chocolate shavings" }
 ingredients = [
   { id = "all-purpose-flour", amount = 200, unit = "g" },
   { id = "cocoa-powder", amount = 60, unit = "g" },
@@ -61,11 +54,11 @@ serves = 12
 prep_minutes = 40
 cook_minutes = 50
 plan_ahead = { wait_minutes = 120, note = "let the glaze set" }
+image = { version = "81bbccb20c17", sizes = [400, 800], alt = "Sachertorte with a glossy chocolate glaze and whipped cream" }
 cuisine = "european"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
 also_known_as = ["sacher torte"]
-image = { version = "81bbccb20c17", sizes = [400, 800], alt = "Sachertorte with a glossy chocolate glaze and whipped cream" }
 ingredients = [
   { id = "dark-chocolate", amount = 230, unit = "g" },
   { id = "butter", amount = 130, unit = "g" },
@@ -105,10 +98,10 @@ serves = 12
 prep_minutes = 25
 cook_minutes = 40
 plan_ahead = { wait_minutes = 120, note = "cool the cake upside down" }
+image = { version = "8c3996c007a1", sizes = [400, 800], alt = "Angel food cake with a slice cut, served with sliced strawberries" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "light"]
-image = { version = "8c3996c007a1", sizes = [400, 800], alt = "Angel food cake with a slice cut, served with sliced strawberries" }
 ingredients = [
   { id = "cake-flour", amount = 120, unit = "g" },
   { id = "sugar", amount = 300, unit = "g" },
@@ -140,10 +133,10 @@ name = "Pineapple Upside-Down Cake"
 serves = 10
 prep_minutes = 20
 cook_minutes = 45
+image = { version = "f8e7d81bc024", sizes = [400, 800], alt = "Pineapple upside-down cake with pineapple rings and cherries" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
-image = { version = "f8e7d81bc024", sizes = [400, 800], alt = "Pineapple upside-down cake with pineapple rings and cherries" }
 ingredients = [
   { id = "butter", amount = 170, unit = "g" },
   { id = "brown-sugar", amount = 100, unit = "g" },
@@ -178,11 +171,11 @@ name = "Swiss Roll"
 serves = 10
 prep_minutes = 30
 cook_minutes = 12
+image = { version = "900b47513026", sizes = [400, 800], alt = "Swiss roll with jam and cream, sliced" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "light"]
 also_known_as = ["jam roll", "jelly roll"]
-image = { version = "900b47513026", sizes = [400, 800], alt = "Swiss roll with jam and cream, sliced" }
 ingredients = [
   { id = "egg", amount = 4, unit = "large" },
   { id = "sugar", amount = 120, unit = "g" },
@@ -215,11 +208,11 @@ name = "Marble Cake"
 serves = 12
 prep_minutes = 20
 cook_minutes = 55
+image = { version = "b844f5e5b18d", sizes = [400, 800], alt = "Marble cake loaf sliced to show chocolate and vanilla swirls" }
 cuisine = "european"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
 also_known_as = ["marmorkuchen"]
-image = { version = "b844f5e5b18d", sizes = [400, 800], alt = "Marble cake loaf sliced to show chocolate and vanilla swirls" }
 ingredients = [
   { id = "butter", amount = 230, unit = "g" },
   { id = "sugar", amount = 230, unit = "g" },
@@ -251,10 +244,10 @@ name = "Coffee and Walnut Cake"
 serves = 12
 prep_minutes = 30
 cook_minutes = 30
+image = { version = "54a5b12fcd2a", sizes = [400, 800], alt = "Coffee and walnut cake with coffee icing and walnut halves" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
-image = { version = "54a5b12fcd2a", sizes = [400, 800], alt = "Coffee and walnut cake with coffee icing and walnut halves" }
 ingredients = [
   { id = "instant-coffee", amount = 3, unit = "tbsp" },
   { id = "water", amount = 3, unit = "tbsp" },
@@ -289,10 +282,10 @@ serves = 12
 prep_minutes = 45
 cook_minutes = 30
 plan_ahead = { wait_minutes = 120, note = "chill the cake, then set the coating" }
+image = { version = "3116ac28c20b", sizes = [400, 800], alt = "Lamingtons, sponge squares in chocolate and coconut" }
 cuisine = "american-british"
 courses = ["desserts", "snacks-starters"]
 moods = ["sweet", "comforting"]
-image = { version = "3116ac28c20b", sizes = [400, 800], alt = "Lamingtons, sponge squares in chocolate and coconut" }
 ingredients = [
   { id = "butter", amount = 130, unit = "g" },
   { id = "sugar", amount = 200, unit = "g" },
@@ -329,10 +322,10 @@ name = "Madeira Cake"
 serves = 10
 prep_minutes = 15
 cook_minutes = 60
+image = { version = "e20298e63c71", sizes = [400, 800], alt = "Madeira cake loaf with slices cut" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
-image = { version = "e20298e63c71", sizes = [400, 800], alt = "Madeira cake loaf with slices cut" }
 ingredients = [
   { id = "butter", amount = 180, unit = "g" },
   { id = "sugar", amount = 180, unit = "g" },
@@ -360,11 +353,11 @@ name = "Tarta de Santiago"
 serves = 10
 prep_minutes = 15
 cook_minutes = 40
+image = { version = "8fec093bff9e", sizes = [400, 800], alt = "Tarta de Santiago almond cake with an icing sugar cross" }
 cuisine = "spanish-portuguese"
 courses = ["desserts"]
 moods = ["sweet", "light"]
 also_known_as = ["santiago almond cake"]
-image = { version = "8fec093bff9e", sizes = [400, 800], alt = "Tarta de Santiago almond cake with an icing sugar cross" }
 ingredients = [
   { id = "almond-flour", amount = 250, unit = "g" },
   { id = "sugar", amount = 250, unit = "g" },
@@ -390,11 +383,11 @@ name = "Kladdkaka"
 serves = 8
 prep_minutes = 10
 cook_minutes = 20
+image = { version = "61f861affc35", sizes = [400, 800], alt = "Kladdkaka, sticky Swedish chocolate cake with whipped cream" }
 cuisine = "european"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
 also_known_as = ["swedish sticky chocolate cake"]
-image = { version = "61f861affc35", sizes = [400, 800], alt = "Kladdkaka, sticky Swedish chocolate cake with whipped cream" }
 ingredients = [
   { id = "butter", amount = 120, unit = "g" },
   { id = "sugar", amount = 200, unit = "g" },
@@ -422,11 +415,11 @@ name = "Torta Caprese"
 serves = 10
 prep_minutes = 20
 cook_minutes = 45
+image = { version = "f68a23020f14", sizes = [400, 800], alt = "Torta caprese, a dark chocolate almond cake dusted with icing sugar" }
 cuisine = "italian"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
 also_known_as = ["caprese chocolate almond cake"]
-image = { version = "f68a23020f14", sizes = [400, 800], alt = "Torta caprese, a dark chocolate almond cake dusted with icing sugar" }
 ingredients = [
   { id = "dark-chocolate", amount = 200, unit = "g" },
   { id = "butter", amount = 200, unit = "g" },
@@ -455,11 +448,11 @@ name = "Olive Oil Cake"
 serves = 10
 prep_minutes = 15
 cook_minutes = 45
+image = { version = "5bf12a4440b4", sizes = [400, 800], alt = "Olive oil cake dusted with icing sugar, a slice cut" }
 cuisine = "italian"
 courses = ["desserts"]
 moods = ["sweet", "fresh-herby", "light"]
 also_known_as = ["torta all'olio d'oliva"]
-image = { version = "5bf12a4440b4", sizes = [400, 800], alt = "Olive oil cake dusted with icing sugar, a slice cut" }
 ingredients = [
   { id = "all-purpose-flour", amount = 250, unit = "g" },
   { id = "baking-powder", amount = 2, unit = "tsp" },
@@ -492,10 +485,10 @@ serves = 12
 prep_minutes = 25
 cook_minutes = 55
 plan_ahead = { wait_minutes = 90, note = "cool the cake upside down" }
+image = { version = "22febb5c95be", sizes = [400, 800], alt = "Tall chiffon cake with a slice cut" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "light"]
-image = { version = "22febb5c95be", sizes = [400, 800], alt = "Tall chiffon cake with a slice cut" }
 ingredients = [
   { id = "cake-flour", amount = 220, unit = "g" },
   { id = "sugar", amount = 300, unit = "g" },
@@ -528,11 +521,11 @@ serves = 12
 prep_minutes = 20
 cook_minutes = 40
 plan_ahead = { wait_minutes = 120, note = "let the syrup soak in" }
+image = { version = "b6a1a3819061", sizes = [400, 800], alt = "Basbousa, semolina cake squares each topped with an almond" }
 cuisine = "middle-eastern"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
 also_known_as = ["revani", "hareeseh"]
-image = { version = "b6a1a3819061", sizes = [400, 800], alt = "Basbousa, semolina cake squares each topped with an almond" }
 ingredients = [
   { id = "sugar", amount = 400, unit = "g" },
   { id = "water", amount = 250, unit = "ml" },
@@ -565,10 +558,10 @@ name = "Hummingbird Cake"
 serves = 12
 prep_minutes = 30
 cook_minutes = 30
+image = { version = "2f4056f74eda", sizes = [400, 800], alt = "Hummingbird cake with cream cheese frosting and pecans, a slice cut" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
-image = { version = "2f4056f74eda", sizes = [400, 800], alt = "Hummingbird cake with cream cheese frosting and pecans, a slice cut" }
 ingredients = [
   { id = "all-purpose-flour", amount = 360, unit = "g" },
   { id = "baking-soda", amount = 1, unit = "tsp" },
@@ -608,10 +601,10 @@ serves = 10
 prep_minutes = 45
 cook_minutes = 45
 plan_ahead = { wait_minutes = 120, note = "cool before slicing" }
+image = { version = "cf309046ff30", sizes = [400, 800], alt = "Lemon meringue pie with toasted meringue peaks, a slice cut" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["tangy", "sweet"]
-image = { version = "cf309046ff30", sizes = [400, 800], alt = "Lemon meringue pie with toasted meringue peaks, a slice cut" }
 ingredients = [
   { id = "shortcrust-pastry", amount = 320, unit = "g" },
   { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
@@ -648,11 +641,11 @@ serves = 10
 prep_minutes = 30
 cook_minutes = 10
 plan_ahead = { wait_minutes = 120, note = "chill the toffee base" }
+image = { version = "9ece7898bcb6", sizes = [400, 800], alt = "Banoffee pie with bananas, toffee and whipped cream, topped with grated chocolate" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "creamy"]
 also_known_as = ["banoffi pie"]
-image = { version = "9ece7898bcb6", sizes = [400, 800], alt = "Banoffee pie with bananas, toffee and whipped cream, topped with grated chocolate" }
 ingredients = [
   { id = "digestive-biscuits", amount = 250, unit = "g" },
   { id = "butter", amount = 180, unit = "g" },
@@ -683,10 +676,10 @@ name = "Bakewell Tart"
 serves = 10
 prep_minutes = 30
 cook_minutes = 50
+image = { version = "3aa35e1c22e5", sizes = [400, 800], alt = "Bakewell tart topped with flaked almonds, a slice showing the jam layer" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
-image = { version = "3aa35e1c22e5", sizes = [400, 800], alt = "Bakewell tart topped with flaked almonds, a slice showing the jam layer" }
 ingredients = [
   { id = "shortcrust-pastry", amount = 320, unit = "g" },
   { id = "all-purpose-flour", amount = 40, unit = "g" },
@@ -718,10 +711,10 @@ name = "Treacle Tart"
 serves = 10
 prep_minutes = 25
 cook_minutes = 50
+image = { version = "3405f1fc3df8", sizes = [400, 800], alt = "Treacle tart with a slice cut" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
-image = { version = "3405f1fc3df8", sizes = [400, 800], alt = "Treacle tart with a slice cut" }
 ingredients = [
   { id = "shortcrust-pastry", amount = 320, unit = "g" },
   { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
@@ -752,11 +745,11 @@ serves = 10
 prep_minutes = 40
 cook_minutes = 45
 plan_ahead = { wait_minutes = 120, note = "chill until set" }
+image = { version = "85d3f39a4bf4", sizes = [400, 800], alt = "Tarte au citron, a glossy lemon tart with a slice cut" }
 cuisine = "french"
 courses = ["desserts"]
 moods = ["tangy", "sweet", "creamy"]
 also_known_as = ["french lemon tart"]
-image = { version = "85d3f39a4bf4", sizes = [400, 800], alt = "Tarte au citron, a glossy lemon tart with a slice cut" }
 ingredients = [
   { id = "all-purpose-flour", amount = 200, unit = "g" },
   { id = "icing-sugar", amount = 60, unit = "g" },
@@ -791,10 +784,10 @@ serves = 10
 prep_minutes = 25
 cook_minutes = 110
 plan_ahead = { wait_minutes = 120, note = "cool before slicing" }
+image = { version = "a8a66814b4bb", sizes = [400, 800], alt = "Sweet potato pie with a slice cut" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "comforting", "creamy"]
-image = { version = "a8a66814b4bb", sizes = [400, 800], alt = "Sweet potato pie with a slice cut" }
 ingredients = [
   { id = "sweet-potato", amount = 700, unit = "g" },
   { id = "shortcrust-pastry", amount = 320, unit = "g" },
@@ -827,10 +820,10 @@ serves = 10
 prep_minutes = 35
 cook_minutes = 35
 plan_ahead = { wait_minutes = 240, note = "chill the filling" }
+image = { version = "5bf6c7d126dc", sizes = [400, 800], alt = "Coconut cream pie topped with whipped cream and toasted coconut" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "creamy"]
-image = { version = "5bf6c7d126dc", sizes = [400, 800], alt = "Coconut cream pie topped with whipped cream and toasted coconut" }
 ingredients = [
   { id = "shortcrust-pastry", amount = 320, unit = "g" },
   { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
@@ -867,10 +860,10 @@ serves = 10
 prep_minutes = 40
 cook_minutes = 60
 plan_ahead = { wait_minutes = 180, note = "cool so the filling sets" }
+image = { version = "3e8dc45639b8", sizes = [400, 800], alt = "Cherry pie with a lattice crust, a slice cut" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "tangy", "comforting"]
-image = { version = "3e8dc45639b8", sizes = [400, 800], alt = "Cherry pie with a lattice crust, a slice cut" }
 ingredients = [
   { id = "shortcrust-pastry", amount = 640, unit = "g" },
   { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
@@ -903,11 +896,11 @@ serves = 8
 prep_minutes = 15
 cook_minutes = 50
 plan_ahead = { wait_minutes = 120, note = "soak the prunes and rest the batter" }
+image = { version = "b0d5d252e270", sizes = [400, 800], alt = "Far breton with prunes, dusted with icing sugar and cut into squares" }
 cuisine = "french"
 courses = ["desserts"]
 moods = ["sweet", "comforting", "creamy"]
 also_known_as = ["far breton aux pruneaux"]
-image = { version = "b0d5d252e270", sizes = [400, 800], alt = "Far breton with prunes, dusted with icing sugar and cut into squares" }
 ingredients = [
   { id = "prunes", amount = 200, unit = "g" },
   { id = "rum", amount = 3, unit = "tbsp" },
@@ -938,11 +931,11 @@ name = "Financiers"
 serves = 12
 prep_minutes = 20
 cook_minutes = 15
+image = { version = "e3d8e66c7b14", sizes = [400, 800], alt = "Rows of golden almond financiers" }
 cuisine = "french"
 courses = ["desserts", "snacks-starters"]
 moods = ["sweet", "comforting"]
 also_known_as = ["friands"]
-image = { version = "e3d8e66c7b14", sizes = [400, 800], alt = "Rows of golden almond financiers" }
 ingredients = [
   { id = "butter", amount = 130, unit = "g" },
   { id = "almond-flour", amount = 80, unit = "g" },
@@ -972,11 +965,11 @@ name = "Profiteroles"
 serves = 8
 prep_minutes = 40
 cook_minutes = 35
+image = { version = "23378633512c", sizes = [400, 800], alt = "A pile of cream-filled profiteroles under chocolate sauce" }
 cuisine = "french"
 courses = ["desserts"]
 moods = ["sweet", "creamy"]
 also_known_as = ["choux buns with chocolate sauce"]
-image = { version = "23378633512c", sizes = [400, 800], alt = "A pile of cream-filled profiteroles under chocolate sauce" }
 ingredients = [
   { id = "water", amount = 180, unit = "ml" },
   { id = "milk", amount = 120, unit = "ml" },
@@ -1013,11 +1006,11 @@ serves = 12
 prep_minutes = 20
 cook_minutes = 20
 plan_ahead = { wait_minutes = 60, note = "chill the rolled pastry" }
+image = { version = "3bf14ddd7d06", sizes = [400, 800], alt = "Caramelised cinnamon sugar palmiers" }
 cuisine = "french"
 courses = ["desserts", "snacks-starters"]
 moods = ["sweet", "crispy"]
 also_known_as = ["elephant ears"]
-image = { version = "3bf14ddd7d06", sizes = [400, 800], alt = "Caramelised cinnamon sugar palmiers" }
 ingredients = [
   { id = "puff-pastry", amount = 320, unit = "g" },
   { id = "sugar", amount = 120, unit = "g" },
@@ -1043,12 +1036,12 @@ serves = 8
 prep_minutes = 40
 cook_minutes = 25
 plan_ahead = { wait_minutes = 780, note = "cold-prove the shaped dough overnight" }
+image = { version = "986436ab08d8", sizes = [400, 800], alt = "Sesame seed bagels, one sliced open" }
 cuisine = "american-british"
 courses = ["breakfast", "rice-breads"]
 moods = ["savoury", "comforting"]
 also_known_as = ["new york bagels"]
 pairs_with = ["01a23c28-3e93-7a49-a0ad-3b9b044c6a0b", "01a15175-3c28-7e20-acbd-34fc9479bf29"]  # Egg Salad, Tomato Soup
-image = { version = "986436ab08d8", sizes = [400, 800], alt = "Sesame seed bagels, one sliced open" }
 ingredients = [
   { id = "bread-flour", amount = 500, unit = "g" },
   { id = "active-dry-yeast", amount = 1.5, unit = "tsp" },
@@ -1082,11 +1075,11 @@ serves = 8
 prep_minutes = 30
 cook_minutes = 25
 plan_ahead = { wait_minutes = 840, note = "make the starter the night before" }
+image = { version = "3c157c7d1ec9", sizes = [400, 800], alt = "A floured ciabatta loaf with an open, airy slice" }
 cuisine = "italian"
 courses = ["rice-breads"]
 moods = ["savoury", "crispy"]
 pairs_with = ["01a18bbd-3cfb-7ae2-8e94-3abb35af35c9", "01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4", "01a15175-3c28-7e20-acbd-34fc9479bf29"]  # Minestrone, Caprese Salad, Tomato Soup
-image = { version = "3c157c7d1ec9", sizes = [400, 800], alt = "A floured ciabatta loaf with an open, airy slice" }
 ingredients = [
   { id = "bread-flour", amount = 500, unit = "g" },
   { id = "water", amount = 400, unit = "ml" },
@@ -1115,12 +1108,12 @@ serves = 10
 prep_minutes = 40
 cook_minutes = 35
 plan_ahead = { wait_minutes = 660, note = "rise, chill overnight and rise again" }
+image = { version = "eccd68cace44", sizes = [400, 800], alt = "A golden brioche loaf with two rows of rounded humps, two slices cut" }
 cuisine = "french"
 courses = ["rice-breads", "breakfast"]
 moods = ["sweet", "comforting"]
 also_known_as = ["brioche loaf"]
 pairs_with = ["01a23c28-3e93-7a49-a0ad-3b9b044c6a0b", "01a15175-3c2d-7620-b329-81eec06563fc"]  # Egg Salad, Shakshuka
-image = { version = "eccd68cace44", sizes = [400, 800], alt = "A golden brioche loaf with two rows of rounded humps, two slices cut" }
 ingredients = [
   { id = "bread-flour", amount = 400, unit = "g" },
   { id = "active-dry-yeast", amount = 2, unit = "tsp" },
@@ -1155,11 +1148,11 @@ serves = 8
 prep_minutes = 15
 cook_minutes = 40
 plan_ahead = { wait_minutes = 60, note = "let the batter rise" }
+image = { version = "a35958d0b382", sizes = [400, 800], alt = "A stack of toasted crumpets with melting butter" }
 cuisine = "american-british"
 courses = ["breakfast", "rice-breads"]
 moods = ["comforting", "savoury"]
 pairs_with = ["01a23b82-9841-7497-a7e6-af3bc46f4d4f", "01a15175-3c2d-7620-b329-81eec06563fc", "01a18c22-48c6-7ff9-93cf-4d1fe32b816f"]  # Welsh Rarebit, Shakshuka, Garlic Butter Mushrooms
-image = { version = "a35958d0b382", sizes = [400, 800], alt = "A stack of toasted crumpets with melting butter" }
 ingredients = [
   { id = "all-purpose-flour", amount = 250, unit = "g" },
   { id = "bread-flour", amount = 100, unit = "g" },
@@ -1191,11 +1184,11 @@ name = "Popovers"
 serves = 6
 prep_minutes = 10
 cook_minutes = 35
+image = { version = "12362877c5f4", sizes = [400, 800], alt = "Tall golden popovers, one pulled open" }
 cuisine = "american-british"
 courses = ["breakfast", "rice-breads"]
 moods = ["comforting", "crispy"]
 pairs_with = ["01a23b82-9847-71c9-9ef4-d0529c4f5b00", "01a18c22-48a7-7e7c-8eb5-069a3ed8724b", "01a18c22-48a9-7d28-bc67-5de769d392c2"]  # Pot Roast, Roasted Pumpkin Soup, Mushroom Soup
-image = { version = "12362877c5f4", sizes = [400, 800], alt = "Tall golden popovers, one pulled open" }
 ingredients = [
   { id = "egg", amount = 3, unit = "large" },
   { id = "milk", amount = 300, unit = "ml" },
@@ -1221,12 +1214,12 @@ serves = 6
 prep_minutes = 40
 cook_minutes = 15
 plan_ahead = { wait_minutes = 60, note = "let the dough rise" }
+image = { version = "0ead97e142d0", sizes = [400, 800], alt = "Soft white folded gua bao buns in a bamboo steamer" }
 cuisine = "chinese"
 courses = ["rice-breads", "snacks-starters"]
 moods = ["comforting", "light"]
 also_known_as = ["gua bao buns", "lotus leaf buns"]
 pairs_with = ["01a18c0c-0c8d-7a83-a7e3-2c0d7c110e37", "01a18c0c-0c9b-7fd2-a681-080da440ba0a", "01a18c22-48c0-7d0a-8ea9-de8935531e63", "01a15175-3c24-7cf4-9ec4-2e239c353e9f"]  # Char Siu Pork, Hong Shao Rou, Teriyaki Tofu Bowl, Tofu and Broccoli Stir-Fry
-image = { version = "0ead97e142d0", sizes = [400, 800], alt = "Soft white folded gua bao buns in a bamboo steamer" }
 ingredients = [
   { id = "all-purpose-flour", amount = 300, unit = "g" },
   { id = "active-dry-yeast", amount = 1.5, unit = "tsp" },
@@ -1257,12 +1250,12 @@ serves = 10
 prep_minutes = 40
 cook_minutes = 35
 plan_ahead = { wait_minutes = 60, note = "let the dough rise" }
+image = { version = "18b61af3c1ec", sizes = [400, 800], alt = "Hokkaido milk bread: a golden loaf with three rounded humps, slices cut to show the soft white crumb" }
 cuisine = "japanese"
 courses = ["rice-breads", "breakfast"]
 moods = ["sweet", "comforting", "light"]
 also_known_as = ["shokupan", "japanese milk bread"]
 pairs_with = ["01a23c28-3e93-7a49-a0ad-3b9b044c6a0b", "01a18c22-48a7-7e7c-8eb5-069a3ed8724b"]  # Egg Salad, Roasted Pumpkin Soup
-image = { version = "18b61af3c1ec", sizes = [400, 800], alt = "Hokkaido milk bread: a golden loaf with three rounded humps, slices cut to show the soft white crumb" }
 ingredients = [
   { id = "bread-flour", amount = 350, unit = "g" },
   { id = "milk", amount = 220, unit = "ml" },
@@ -1297,10 +1290,10 @@ serves = 12
 prep_minutes = 45
 cook_minutes = 25
 plan_ahead = { wait_minutes = 90, note = "let the dough rise" }
+image = { version = "997894248b4d", sizes = [400, 800], alt = "Glazed hot cross buns, one split to show raisins and peel" }
 cuisine = "american-british"
 courses = ["rice-breads", "breakfast"]
 moods = ["sweet", "comforting"]
-image = { version = "997894248b4d", sizes = [400, 800], alt = "Glazed hot cross buns, one split to show raisins and peel" }
 pairs_with = ["01a18c22-48d4-71fa-ac01-1fc4ecfd3d00", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Hot Chocolate, Masala Chai
 ingredients = [
   { id = "bread-flour", amount = 500, unit = "g" },
@@ -1342,11 +1335,11 @@ serves = 10
 prep_minutes = 45
 cook_minutes = 45
 plan_ahead = { wait_minutes = 570, note = "chill the dough overnight, then rise" }
+image = { version = "e46ebc20e128", sizes = [400, 800], alt = "Chocolate babka, sliced to show the swirls" }
 cuisine = "european"
 courses = ["desserts", "breakfast"]
 moods = ["sweet", "comforting"]
 also_known_as = ["babka"]
-image = { version = "e46ebc20e128", sizes = [400, 800], alt = "Chocolate babka, sliced to show the swirls" }
 ingredients = [
   { id = "all-purpose-flour", amount = 400, unit = "g" },
   { id = "active-dry-yeast", amount = 2, unit = "tsp" },
@@ -1384,11 +1377,11 @@ name = "Biscotti"
 serves = 12
 prep_minutes = 20
 cook_minutes = 50
+image = { version = "793cc7d214dc", sizes = [400, 800], alt = "Almond biscotti slices" }
 cuisine = "italian"
 courses = ["desserts", "snacks-starters"]
 moods = ["sweet", "crispy"]
 also_known_as = ["cantucci", "almond biscotti"]
-image = { version = "793cc7d214dc", sizes = [400, 800], alt = "Almond biscotti slices" }
 ingredients = [
   { id = "almonds", amount = 150, unit = "g" },
   { id = "all-purpose-flour", amount = 280, unit = "g" },
@@ -1420,11 +1413,11 @@ serves = 12
 prep_minutes = 60
 cook_minutes = 20
 plan_ahead = { wait_minutes = 480, note = "rest the semolina dough" }
+image = { version = "5ea4b86bb915", sizes = [400, 800], alt = "Ma'amoul cookies dusted with icing sugar, one broken to show the date filling" }
 cuisine = "middle-eastern"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
 also_known_as = ["maamoul", "date-filled semolina cookies"]
-image = { version = "5ea4b86bb915", sizes = [400, 800], alt = "Ma'amoul cookies dusted with icing sugar, one broken to show the date filling" }
 ingredients = [
   { id = "semolina", amount = 300, unit = "g" },
   { id = "all-purpose-flour", amount = 60, unit = "g" },
@@ -1462,11 +1455,11 @@ serves = 8
 prep_minutes = 40
 cook_minutes = 120
 plan_ahead = { wait_minutes = 480, note = "soak the adzuki beans" }
+image = { version = "0bcfa3d93d14", sizes = [400, 800], alt = "Daifuku mochi, one cut to show the red bean filling" }
 cuisine = "japanese"
 courses = ["desserts"]
 moods = ["sweet", "comforting"]
 also_known_as = ["daifuku"]
-image = { version = "0bcfa3d93d14", sizes = [400, 800], alt = "Daifuku mochi, one cut to show the red bean filling" }
 ingredients = [
   { id = "adzuki-beans", amount = 150, unit = "g" },
   { id = "water", amount = 1.5, unit = "l" },
@@ -1497,10 +1490,10 @@ serves = 6
 prep_minutes = 20
 cook_minutes = 120
 plan_ahead = { wait_minutes = 480, note = "soak the adzuki beans" }
+image = { version = "af004647cfbc", sizes = [400, 800], alt = "Dorayaki pancakes, one cut to show the red bean filling" }
 cuisine = "japanese"
 courses = ["desserts", "snacks-starters"]
 moods = ["sweet", "comforting"]
-image = { version = "af004647cfbc", sizes = [400, 800], alt = "Dorayaki pancakes, one cut to show the red bean filling" }
 ingredients = [
   { id = "egg", amount = 3, unit = "large" },
   { id = "sugar", amount = 260, unit = "g" },
@@ -1532,11 +1525,11 @@ name = "Hong Kong Egg Tarts"
 serves = 12
 prep_minutes = 30
 cook_minutes = 25
+image = { version = "ac9fb3b3ae77", sizes = [400, 800], alt = "Hong Kong egg tarts with glossy yellow custard in golden shortcrust pastry" }
 cuisine = "chinese"
 courses = ["desserts", "snacks-starters"]
 moods = ["sweet", "creamy"]
 also_known_as = ["dan tat", "egg tarts"]
-image = { version = "ac9fb3b3ae77", sizes = [400, 800], alt = "Hong Kong egg tarts with glossy yellow custard in golden shortcrust pastry" }
 ingredients = [
   { id = "shortcrust-pastry", amount = 400, unit = "g" },
   { id = "all-purpose-flour", amount = 1, unit = "tbsp" },
@@ -1566,11 +1559,11 @@ serves = 8
 prep_minutes = 30
 cook_minutes = 20
 plan_ahead = { wait_minutes = 60, note = "let the dough rise" }
+image = { version = "a4b9470ce0e3", sizes = [400, 800], alt = "Hotteok pancakes, one cut to show the brown sugar and peanut filling" }
 cuisine = "korean"
 courses = ["desserts", "snacks-starters"]
 moods = ["sweet", "crispy", "comforting"]
 also_known_as = ["korean sweet pancakes"]
-image = { version = "a4b9470ce0e3", sizes = [400, 800], alt = "Hotteok pancakes, one cut to show the brown sugar and peanut filling" }
 ingredients = [
   { id = "all-purpose-flour", amount = 250, unit = "g" },
   { id = "glutinous-rice-flour", amount = 50, unit = "g" },
@@ -1604,11 +1597,11 @@ serves = 6
 prep_minutes = 20
 cook_minutes = 45
 plan_ahead = { wait_minutes = 240, note = "chill until set" }
+image = { version = "01444d4641fb", sizes = [400, 800], alt = "Crème caramel turned out on a plate in a pool of amber caramel sauce" }
 cuisine = "french"
 courses = ["desserts"]
 moods = ["sweet", "creamy"]
 also_known_as = ["flan", "caramel custard"]
-image = { version = "01444d4641fb", sizes = [400, 800], alt = "Crème caramel turned out on a plate in a pool of amber caramel sauce" }
 ingredients = [
   { id = "sugar", amount = 200, unit = "g" },
   { id = "water", amount = 1, unit = "l" },
@@ -1637,11 +1630,11 @@ name = "Alfajores"
 serves = 12
 prep_minutes = 40
 cook_minutes = 180
+image = { version = "be5c3ab27e29", sizes = [400, 800], alt = "Alfajores sandwiched with dulce de leche and rolled in coconut, one cut in half" }
 cuisine = "mexican-latin"
 courses = ["desserts", "snacks-starters"]
 moods = ["sweet", "comforting"]
 also_known_as = ["alfajores de maicena"]
-image = { version = "be5c3ab27e29", sizes = [400, 800], alt = "Alfajores sandwiched with dulce de leche and rolled in coconut, one cut in half" }
 ingredients = [
   { id = "condensed-milk", amount = 400, unit = "g" },
   { id = "water", amount = 2, unit = "l" },
@@ -1679,11 +1672,11 @@ serves = 6
 prep_minutes = 20
 cook_minutes = 25
 plan_ahead = { wait_minutes = 60, note = "let the batter rise" }
+image = { version = "d9d6c35e9fdb", sizes = [400, 800], alt = "Loukoumades glossy with honey syrup, sprinkled with cinnamon and chopped walnuts" }
 cuisine = "mediterranean"
 courses = ["desserts"]
 moods = ["sweet", "crispy"]
 also_known_as = ["greek honey puffs"]
-image = { version = "d9d6c35e9fdb", sizes = [400, 800], alt = "Loukoumades glossy with honey syrup, sprinkled with cinnamon and chopped walnuts" }
 ingredients = [
   { id = "all-purpose-flour", amount = 250, unit = "g" },
   { id = "active-dry-yeast", amount = 2, unit = "tsp" },
@@ -1715,10 +1708,10 @@ name = "Flapjacks"
 serves = 12
 prep_minutes = 10
 cook_minutes = 30
+image = { version = "14a2f64adf8b", sizes = [400, 800], alt = "Golden oat flapjack bars stacked on a plate" }
 cuisine = "american-british"
 courses = ["desserts", "snacks-starters"]
 moods = ["sweet", "comforting"]
-image = { version = "14a2f64adf8b", sizes = [400, 800], alt = "Golden oat flapjack bars stacked on a plate" }
 ingredients = [
   { id = "butter", amount = 200, unit = "g" },
   { id = "brown-sugar", amount = 150, unit = "g" },
@@ -1743,11 +1736,11 @@ name = "Welsh Cakes"
 serves = 10
 prep_minutes = 20
 cook_minutes = 20
+image = { version = "34d475f30214", sizes = [400, 800], alt = "Welsh cakes dotted with currants and dusted with sugar" }
 cuisine = "american-british"
 courses = ["desserts", "snacks-starters"]
 moods = ["sweet", "comforting"]
 also_known_as = ["picau ar y maen", "bakestones"]
-image = { version = "34d475f30214", sizes = [400, 800], alt = "Welsh cakes dotted with currants and dusted with sugar" }
 ingredients = [
   { id = "self-raising-flour", amount = 250, unit = "g" },
   { id = "sugar", amount = 90, unit = "g" },
@@ -1776,10 +1769,10 @@ name = "Whoopie Pies"
 serves = 12
 prep_minutes = 30
 cook_minutes = 12
+image = { version = "f78b78af2079", sizes = [400, 800], alt = "A stack of chocolate whoopie pies with fluffy white filling" }
 cuisine = "american-british"
 courses = ["desserts"]
 moods = ["sweet", "creamy"]
-image = { version = "f78b78af2079", sizes = [400, 800], alt = "A stack of chocolate whoopie pies with fluffy white filling" }
 ingredients = [
   { id = "all-purpose-flour", amount = 250, unit = "g" },
   { id = "cocoa-powder", amount = 50, unit = "g" },
@@ -1812,10 +1805,10 @@ name = "Blondies"
 serves = 12
 prep_minutes = 15
 cook_minutes = 30
+image = { version = "e21639e176a8", sizes = [400, 800], alt = "Golden blondie squares with chopped pecans and white chocolate chunks" }
 cuisine = "american-british"
 courses = ["desserts", "snacks-starters"]
 moods = ["sweet", "comforting"]
-image = { version = "e21639e176a8", sizes = [400, 800], alt = "Golden blondie squares with chopped pecans and white chocolate chunks" }
 ingredients = [
   { id = "butter", amount = 170, unit = "g" },
   { id = "brown-sugar", amount = 250, unit = "g" },
