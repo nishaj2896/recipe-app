@@ -1301,6 +1301,7 @@ cuisine = "american-british"
 courses = ["rice-breads", "breakfast"]
 moods = ["sweet", "comforting"]
 image = { version = "997894248b4d", sizes = [400, 800], alt = "Glazed hot cross buns, one split to show raisins and peel" }
+pairs_with = ["01a18c22-48d4-71fa-ac01-1fc4ecfd3d00", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Hot Chocolate, Masala Chai
 ingredients = [
   { id = "bread-flour", amount = 500, unit = "g" },
   { id = "active-dry-yeast", amount = 2, unit = "tsp" },

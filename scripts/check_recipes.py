@@ -48,7 +48,9 @@ _TEMPERATURE = re.compile(r"\d\s+°C|°F")
 _SENTENCE_END = re.compile(r"[.!?](?:\s|$)")
 _LONG_WAIT = re.compile(
     r"\b(?:overnight|\d+(?:\.\d+)?\s*(?:to\s*\d+(?:\.\d+)?\s*)?hours?)\b"
-    r"|\b(?:leave|rest|chill|soak|marinate|rise|cool|set|freeze|prove)\w*\b"
+    # Wait verbs only: not "the rest of", "bay leaves" or "chilli".
+    r"|\b(?:leave|leaving|rest(?!\s+of\b)(?:s|ed|ing)?|chill(?!i)\w*|soak\w*"
+    r"|marinat\w*|ris(?:e|es|ing)|cool\w*|set|setting|freez\w*|prov\w*)\b"
     r"[^.]*?\b(?:[6-9]\d|1\d\d)\s*minutes",
     re.IGNORECASE,
 )

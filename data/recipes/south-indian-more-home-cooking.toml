@@ -448,10 +448,12 @@ ingredients = [
 ]
 steps = [
   "Very finely shred the cabbage and slit the green chillies.",
-  "Heat the oil in a wide pan over medium heat. Fry the mustard seeds until they pop, then the urad dal for 1 minute, until golden.",
-  "Add the dried red chilli, curry leaves, green chillies and asafoetida and fry for 20 seconds.",
-  "Add the cabbage, turmeric and salt. Stir-fry for 6 to 8 minutes, until the cabbage is tender but still has a little bite.",
-  "Stir in the coconut and cook for 1 minute. Taste for salt and serve hot.",
+  "Heat the oil in a wide pan over medium heat and fry the mustard seeds for a few seconds, until they pop.",
+  "Add the urad dal and fry for 1 minute, until golden.",
+  "Add the dried red chilli, curry leaves, green chillies and asafoetida and fry for 20 seconds, until fragrant.",
+  "Add the cabbage, turmeric and salt and stir-fry for 6 to 8 minutes, until the cabbage is tender but still has a little bite.",
+  "Stir in the coconut and cook for 1 minute, until warmed through.",
+  "Taste for salt and serve hot.",
 ]
 
 [[recipe]]
@@ -482,8 +484,10 @@ ingredients = [
 steps = [
   "Pick the amaranth leaves and tender stems, wash them in several changes of water and chop them roughly.",
   "Simmer the leaves with the water, garlic, green chillies and cumin seeds in a covered pan over medium heat for 6 to 8 minutes, until soft and dark green.",
-  "Mash everything with a wooden masher or pulse briefly in a blender, until coarse and creamy. Add salt.",
-  "Heat the oil in a small pan over medium heat. Fry the mustard seeds until they pop, then the urad dal for 1 minute, then the dried red chilli and asafoetida for 20 seconds.",
+  "Mash everything with a wooden masher or pulse briefly in a blender, until coarse and creamy, then add salt.",
+  "Heat the oil in a small pan over medium heat and fry the mustard seeds for a few seconds, until they pop.",
+  "Add the urad dal and fry for 1 minute, until golden.",
+  "Add the dried red chilli and asafoetida and fry for 20 seconds, until fragrant.",
   "Pour the tempering over the greens, taste for salt and serve hot.",
 ]
 
@@ -534,6 +538,7 @@ cuisine = "south-indian"
 courses = ["snacks-starters"]
 moods = ["savoury", "light"]
 also_known_as = ["sundal", "chana sundal"]
+pairs_with = ["01a18b54-81fb-7b02-a01b-8336a10cf2c5", "01a18b54-81fd-744c-8908-c227ebd8f78d"]  # Filter Coffee, Panakam
 ingredients = [
   { id = "chickpeas", amount = 1, unit = "cup" },
   { id = "coconut", amount = 0.25, unit = "cup" },
@@ -687,11 +692,14 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Wash the okra and dry it completely with a cloth. Trim it and cut it into rounds about 1 cm thick. Thinly slice the onion.",
-  "Heat the oil in a wide pan over medium heat. Fry the mustard seeds until they pop, then the cumin seeds and curry leaves for 20 seconds.",
+  "Wash the okra and dry it completely with a cloth.",
+  "Trim the okra and cut it into rounds about 1 cm thick. Thinly slice the onion.",
+  "Heat the oil in a wide pan over medium heat and fry the mustard seeds for a few seconds, until they pop.",
+  "Add the cumin seeds and curry leaves and fry for 20 seconds, until fragrant.",
   "Add the okra and turmeric and stir-fry uncovered for 10 to 12 minutes, stirring gently, until no longer sticky and browned in places.",
   "Add the onion and fry for 3 minutes, until soft.",
-  "Sprinkle the red chilli powder, coriander powder and salt over and toss for 2 minutes. Taste for salt and serve hot.",
+  "Sprinkle the red chilli powder, coriander powder and salt over and toss for 2 minutes, until the okra is evenly coated.",
+  "Taste for salt and serve hot.",
 ]
 
 [[recipe]]
@@ -796,11 +804,14 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Peel and devein the prawns and toss them with half the turmeric and salt. Finely chop the onions and tomato and slit the green chillies.",
-  "Heat the oil in a pan over medium heat. Fry the curry leaves and green chillies for 20 seconds, then the onions for 8 minutes, until golden brown.",
-  "Add the ginger garlic paste and fry for 1 minute. Add the tomato, red chilli powder, coriander powder, the rest of the turmeric and salt and cook for 5 minutes, until thick and the oil separates.",
+  "Peel and devein the prawns and toss them with half the turmeric and salt.",
+  "Finely chop the onions and tomato and slit the green chillies.",
+  "Heat the oil in a pan over medium heat and fry the curry leaves and green chillies for 20 seconds, until they crackle.",
+  "Add the onions and fry for 8 minutes, until golden brown.",
+  "Add the ginger garlic paste and fry for 1 minute, until the raw smell goes.",
+  "Add the tomato, red chilli powder, coriander powder, the rest of the turmeric and salt and cook for 5 minutes, until thick and the oil separates.",
   "Add the prawns and cook on medium heat for 5 to 6 minutes, stirring, until they curl, turn pink and the masala clings to them thickly.",
-  "Sprinkle the garam masala over. Taste for salt, scatter the coriander leaves over and serve hot.",
+  "Sprinkle the garam masala over, taste for salt, scatter the coriander leaves over and serve hot.",
 ]
 
 [[recipe]]
@@ -1050,10 +1061,12 @@ ingredients = [
 ]
 steps = [
   "Rinse the rice, urad dal and fenugreek seeds in several changes of water and soak them in plenty of water for 5 hours.",
-  "Grind with as much of the water as needed to a smooth batter. Stir in salt and leave in a warm place overnight, until risen and bubbly.",
-  "Heat a griddle over medium-high heat and wipe it with a little ghee. Pour a ladle of batter in the middle and spread it in quick circles into a very thin round about 25 cm across.",
-  "Drizzle a spoonful of ghee all over the top and round the edge. Cook for 3 to 4 minutes on medium heat, until the dosa is deep golden all over and crisp as glass.",
-  "Roll it into a cone or a long roll and serve straight away with chutney. Repeat with the rest of the batter.",
+  "Drain and grind with as much of the water as needed to a smooth batter, then stir in salt.",
+  "Leave the batter in a warm place overnight, until risen and bubbly.",
+  "Heat a griddle over medium-high heat and wipe it with a little ghee.",
+  "Pour a ladle of batter in the middle and spread it in quick circles into a very thin round about 25 cm across.",
+  "Drizzle a spoonful of ghee all over the top and round the edge and cook on medium heat for 3 to 4 minutes, until the dosa is deep golden all over and crisp as glass.",
+  "Roll it into a cone or a long roll and serve straight away. Repeat with the rest of the batter.",
 ]
 
 [[recipe]]
@@ -1163,6 +1176,7 @@ courses = ["snacks-starters"]
 moods = ["creamy", "tangy"]
 weather = ["cool-down"]
 also_known_as = ["curd vada"]
+pairs_with = ["01a18b54-81fb-7b02-a01b-8336a10cf2c5", "01a15175-3c11-7d06-89b9-1b9f415eeffd"]  # Filter Coffee, Lemon Rice
 ingredients = [
   { id = "urad-dal", amount = 1, unit = "cup" },
   { id = "curd", amount = 2, unit = "cup" },
@@ -1200,6 +1214,7 @@ cuisine = "south-indian"
 courses = ["snacks-starters"]
 moods = ["tangy", "spicy"]
 weather = ["rainy-day-cosy"]
+pairs_with = ["01a18b54-81fb-7b02-a01b-8336a10cf2c5", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Filter Coffee, Coconut Chutney
 ingredients = [
   { id = "urad-dal", amount = 1, unit = "cup" },
   { id = "tomato", amount = 2, unit = "medium" },
@@ -1369,7 +1384,9 @@ ingredients = [
   { id = "water", amount = 1.75, unit = "cup" },
 ]
 steps = [
-  "For the filling, melt the jaggery with a splash of the water over low heat. Strain, return to the pan and add the coconut. Cook for 6 to 8 minutes, stirring, until thick and sticky. Stir in the crushed cardamom seeds and cool.",
+  "For the filling, melt the jaggery with a splash of the water in a pan over low heat for 2 to 3 minutes, until dissolved, then strain it.",
+  "Return the jaggery to the pan, add the coconut and cook over low heat for 6 to 8 minutes, stirring, until thick and sticky.",
+  "Stir in the crushed cardamom seeds and leave the filling to cool.",
   "Bring the rest of the water to a boil with salt and the ghee. Lower the heat and stir in the rice flour until it forms a lump. Cover and leave for 5 minutes.",
   "Knead the warm dough for 2 to 3 minutes with greased hands, until smooth and soft.",
   "Pinch off balls about 4 cm across. Press each one into a thin cup with your thumbs, fill with a spoonful of the coconut filling and pleat the edges together to seal into a pouch.",
@@ -1388,6 +1405,7 @@ image = { version = "4e220bebc984", sizes = [400, 800], alt = "Masala puri, crus
 cuisine = "street-food"
 courses = ["snacks-starters"]
 moods = ["spicy", "tangy"]
+pairs_with = ["01a15175-3c27-73b4-819d-e09422b77b02", "01a15175-3c2a-7329-8454-367648dbe421"]  # Masala Chai, Nimbu Pani
 ingredients = [
   { id = "dried-white-peas", amount = 0.75, unit = "cup" },
   { id = "all-purpose-flour", amount = 1, unit = "cup" },

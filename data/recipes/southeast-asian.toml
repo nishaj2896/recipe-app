@@ -204,7 +204,9 @@ ingredients = [
 steps = [
   "Soak the dried red chillies and dried shrimp in the water, hot, for 15 minutes. Drain, keeping the water.",
   "Blend the chillies, dried shrimp, shallots, garlic, ginger, the tender part of the lemongrass, cashews, coriander powder and turmeric with a splash of the soaking water to a smooth paste.",
-  "Hard-boil the eggs in a pan of boiling tap water for 9 minutes, cool and halve. Soak the rice vermicelli for 10 minutes, until soft, and drain. Slice the chicken thinly and cut the tofu into cubes. Peel and devein the prawns.",
+  "Hard-boil the eggs in a pan of boiling tap water for 9 minutes, until the yolks are firm, then cool and halve them.",
+  "Soak the rice vermicelli for 10 minutes, until soft, and drain.",
+  "Slice the chicken thinly and cut the tofu into cubes. Peel and devein the prawns.",
   "Heat the oil in a pot over medium heat. Fry the paste for 6 to 8 minutes, stirring, until dark and fragrant and the oil separates.",
   "Pour in the chicken stock and the rest of the soaking water and simmer for 5 minutes. Stir in the coconut milk and bring back to a gentle simmer.",
   "Add the chicken and tofu and simmer for 5 minutes, until the chicken is cooked through with no pink inside, then the prawns for 2 to 3 minutes, until pink. Season with the fish sauce and sugar.",
@@ -718,6 +720,7 @@ courses = ["mains", "soups"]
 moods = ["creamy", "comforting", "spicy"]
 weather = ["rainy-day-cosy", "cosy-night-in"]
 also_known_as = ["khao suey", "khow suey"]
+pairs_with = ["01a24108-f336-7238-96f9-449dac1ab067", "01a18c12-05d7-74e6-b16d-95b0ded08ba3"]  # Thai Cucumber Salad, Vietnamese Spring Rolls
 ingredients = [
   { id = "egg-noodles", amount = 400, unit = "g" },
   { id = "chicken", amount = 500, unit = "g", nutrients = "chicken-thigh-boneless" },

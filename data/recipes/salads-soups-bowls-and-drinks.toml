@@ -439,6 +439,7 @@ cuisine = "japanese"
 courses = ["mains"]
 moods = ["sweet", "savoury"]
 also_known_as = ["tofu bowl"]
+pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a18c12-05a3-729e-b778-26e6d8ef394a"]  # Miso Soup, Cucumber Sunomono
 ingredients = [
   { id = "sushi-rice", amount = 0.75, unit = "cup" },
   { id = "tofu", amount = 300, unit = "g" },
@@ -472,6 +473,7 @@ courses = ["mains"]
 moods = ["fresh-herby", "light"]
 weather = ["cool-down", "sticky-sluggish"]
 also_known_as = ["poke"]
+pairs_with = ["01a18c12-058a-7d1f-979e-239d8d907c5e", "01a240b6-7812-7903-8bf7-09f436aa6c7e"]  # Miso Soup, Shiraae
 ingredients = [
   { id = "sushi-rice", amount = 0.75, unit = "cup" },
   { id = "salmon", amount = 250, unit = "g" },
@@ -555,11 +557,14 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Wipe the mushrooms clean and halve or quarter any large ones. Chop the garlic and parsley.",
-  "Heat the olive oil in a large frying pan over high heat. Add the mushrooms in a single layer and cook for 4 to 5 minutes, without stirring too much, until golden.",
+  "Wipe the mushrooms clean.",
+  "Halve or quarter any large ones.",
+  "Chop the garlic and parsley.",
+  "Heat the olive oil in a large frying pan over high heat.",
+  "Add the mushrooms in a single layer and cook for 4 to 5 minutes, without stirring too much, until golden.",
   "Lower the heat to medium. Add the butter, garlic and thyme leaves and cook for 2 minutes, stirring, until the garlic is fragrant.",
-  "Season with salt and a squeeze of lemon juice.",
-  "Taste and adjust. Scatter the parsley over and serve hot.",
+  "Season with salt and a squeeze of lemon juice, then taste and adjust.",
+  "Scatter the parsley over and serve hot.",
 ]
 
 [[recipe]]
@@ -827,7 +832,8 @@ ingredients = [
   { id = "ground-cinnamon", amount = 0.25, unit = "tsp" },
 ]
 steps = [
-  "Use ripe bananas. For a thicker, colder smoothie, slice and freeze them first.",
+  "Peel the ripe bananas.",
+  "Break them into chunks, or for a thicker, colder smoothie, slice and freeze them first.",
   "Put the bananas, milk, curd, honey, rolled oats and ground cinnamon in a blender.",
   "Blend for 1 minute, until completely smooth.",
   "Taste and add more honey if needed.",
@@ -853,6 +859,7 @@ ingredients = [
   { id = "vanilla-extract", amount = 0.25, unit = "tsp" },
 ]
 steps = [
+  "Rinse the strawberries and pat them dry.",
   "Hull the strawberries, keeping a couple aside for the top.",
   "Put the rest of the strawberries, the milk, vanilla ice cream, sugar and vanilla extract in a blender.",
   "Blend for 30 to 45 seconds, until smooth and thick enough to sip slowly through a straw. Add a splash more milk only if the blender stalls.",

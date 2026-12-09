@@ -110,6 +110,8 @@ FAMILY_OF: Mapping[Cuisine, int] = {
 }
 
 EGG_IDS = frozenset({"egg", "duck-egg", "quail-egg"})
+# Rule 10: chicken ids that don't start with "chicken".
+OTHER_CHICKEN_IDS = frozenset({"country-chicken"})
 # Rule 3: a main with one of these is a whole dinner on its own.
 COMPLETE_CATEGORIES = frozenset(
     {"rice-and-grains", "pasta-and-noodles", "bread-bakery-and-snacks"}
@@ -408,9 +410,8 @@ def _protein_of(item: Ingredient) -> MainProtein:
     if item.category == "fish-and-seafood":
         return MainProtein.FISH
     if item.category == "meat-and-poultry":
-        return (
-            MainProtein.CHICKEN if item.id.startswith("chicken") else MainProtein.MEAT
-        )
+        is_chicken = item.id.startswith("chicken") or item.id in OTHER_CHICKEN_IDS
+        return MainProtein.CHICKEN if is_chicken else MainProtein.MEAT
     if item.id in EGG_IDS:
         return MainProtein.EGG
     if item.id in {"paneer", "chhena"}:
