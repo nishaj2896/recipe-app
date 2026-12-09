@@ -271,3 +271,16 @@ def test_publish_with_nothing_pending_handles_nothing(
 
     assert main(["publish"]) == 0
     assert "0 publish request(s) handled" in capsys.readouterr().out
+
+
+def test_publish_in_production_needs_its_serving_check(
+    migrated_database_url: str,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", migrated_database_url)
+    monkeypatch.setenv("RECIPE_APP_ENVIRONMENT", "production")
+    monkeypatch.delenv("PUBLISHER_IMAGE", raising=False)
+
+    assert main(["publish"]) == 1
+    assert "PUBLISHER_IMAGE" in capsys.readouterr().err

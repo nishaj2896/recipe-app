@@ -107,14 +107,35 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 async def _publish() -> int:
     """The recipe-publisher job (ADR-0028 rule 4): every pending request, in
-    order. A refused request is an outcome, recorded on it, not a failure."""
+    order. A refused request is an outcome, recorded on it, not a failure.
+
+    In production it publishes only while its build is the one serving the
+    API (PUBLISHER_IMAGE, PUBLISHER_API_SERVICE; infra.serving).
+    """
+    from functools import partial
+
+    from recipe_app.infra.serving import NotServingError, check_serving, metadata_fetch
     from recipe_app.publisher import publish_pending
 
     settings = DatabaseSettings.from_env()
     configure_logging("INFO", "json")
+    image = os.environ.get("PUBLISHER_IMAGE", "")
+    service = os.environ.get("PUBLISHER_API_SERVICE", "")
+    guard = None
+    if image and service:
+        guard = partial(check_serving, metadata_fetch, service, image)
+    elif os.environ.get("RECIPE_APP_ENVIRONMENT") == "production":
+        print(
+            "PUBLISHER_IMAGE and PUBLISHER_API_SERVICE must be set in production",
+            file=sys.stderr,
+        )
+        return 1
     engine = create_engine(settings.url)
     try:
-        outcomes = await publish_pending(engine)
+        outcomes = await publish_pending(engine, guard)
+    except NotServingError as error:
+        print(f"not publishing now: {error}", file=sys.stderr)
+        return 1
     finally:
         await engine.dispose()
     for outcome in outcomes:

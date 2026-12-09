@@ -26,6 +26,7 @@ from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.infra import tables
 from recipe_app.infra.authoring import read_published
 from recipe_app.infra.documents import Documents, load_documents
+from recipe_app.infra.serving import NotServingError
 from recipe_app.infra.sync import sync
 from recipe_app.publisher import (
     changeset_drafts,
@@ -590,3 +591,27 @@ async def test_the_admin_asks_only_for_a_publish_that_can_go_through(
     assert [(r.status, r.publish_counter) for r in detail.requests] == [
         ("published", outcome.counter)
     ]
+
+
+async def test_a_failing_serving_check_leaves_requests_pending(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    owner: AsyncEngine,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Matar Pulao")
+    changeset, _ = await _submitted(editing, WRITER, [(recipe, _reworded(document))])
+    request = await _request(admin_engine, changeset, PUBLISHER)
+
+    def rolling_out() -> None:
+        raise NotServingError("a deploy of the API is rolling out")
+
+    with pytest.raises(NotServingError):
+        await publish_pending(publisher, rolling_out)
+    row = await _row(
+        owner, tables.publish_requests, tables.publish_requests.c.id == request
+    )
+    assert row.status == "pending"
+    [outcome] = await publish_pending(publisher, lambda: None)
+    assert outcome.published, outcome.message
