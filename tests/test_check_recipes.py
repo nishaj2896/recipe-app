@@ -112,3 +112,19 @@ def test_a_real_rest_is_still_flagged(script: ModuleType, tmp_path: Path) -> Non
         "batch.toml 'Test Garlic Toast': mentions 'Rest the dough for 90 minutes' "
         "but has no plan_ahead"
     ]
+
+
+def test_risen_is_a_wait_and_provide_is_not(script: ModuleType, tmp_path: Path) -> None:
+    risen = tmp_path / "risen.toml"
+    risen.write_text(
+        GOOD.replace("Crush the garlic.", "Knock it back once risen, after 90 minutes.")
+    )
+    provide = tmp_path / "provide.toml"
+    provide.write_text(
+        GOOD.replace(
+            "Crush the garlic.", "The garlic will provide flavour over 90 minutes."
+        )
+    )
+
+    assert any("plan_ahead" in w for w in script.check([risen])[1])
+    assert not any("plan_ahead" in w for w in script.check([provide])[1])
