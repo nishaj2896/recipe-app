@@ -173,7 +173,7 @@ function serve(routes: Record<string, Handler>) {
         typeof init?.body === "string" ? JSON.parse(init.body) : undefined;
       const answer =
         handler && typeof handler === "object" && "answer" in handler
-          ? (handler).answer(body)
+          ? handler.answer(body)
           : handler;
       if (answer === 204) return Promise.resolve(new Response(null, { status: 204 }));
       return Promise.resolve(Response.json(answer));
@@ -293,9 +293,7 @@ describe("editing screens", () => {
       { id: "green-chillies", amount: 1, unit: "piece" },
       { id: "lemon-juice", amount: 1, unit: "tsp" },
     ]);
-    const put = vi
-      .mocked(fetch)
-      .mock.calls.find(([, init]) => (init)?.method === "PUT");
+    const put = vi.mocked(fetch).mock.calls.find(([, init]) => init?.method === "PUT");
     expect((put?.[1] as RequestInit).headers).toMatchObject({
       "Content-Type": "application/json",
     });
