@@ -59,7 +59,7 @@ also_known_as = ["thai green curry", "green curry"]
 pairs_with = ["01a18c0c-0cd4-7ffe-9d0e-415bcdd7df9d", "01a18c0c-0cc9-72e1-a05c-a224cdf481aa"]  # Thai Fish Cakes, Som Tam
 ingredients = [
   { id = "chicken", amount = 500, unit = "g", nutrients = "chicken-thigh-boneless" },
-  { id = "thai-curry-paste", amount = 3, unit = "tbsp" },
+  { id = "green-curry-paste", amount = 3, unit = "tbsp" },
   { id = "coconut-milk", amount = 2, unit = "cup" },
   { id = "small-brinjal", amount = 6, unit = "piece" },
   { id = "bamboo-shoots", amount = 0.5, unit = "cup" },
@@ -137,10 +137,8 @@ ingredients = [
   { id = "potato", amount = 3, unit = "medium" },
   { id = "onion", amount = 1, unit = "large" },
   { id = "peanuts", amount = 0.33, unit = "cup" },
-  { id = "thai-curry-paste", amount = 3, unit = "tbsp" },
-  { id = "ground-cinnamon", amount = 0.5, unit = "tsp" },
+  { id = "massaman-curry-paste", amount = 5, unit = "tbsp" },
   { id = "green-cardamom", amount = 4, unit = "piece" },
-  { id = "cumin-powder", amount = 1, unit = "tsp" },
   { id = "coconut-milk", amount = 3, unit = "cup" },
   { id = "tamarind", amount = 1, unit = "tbsp" },
   { id = "fish-sauce", amount = 2, unit = "tbsp" },
@@ -151,7 +149,7 @@ ingredients = [
 steps = [
   "Cut the beef into cubes about 4 cm across. Peel the potatoes and cut them into chunks. Cut the onion into wedges. Soak the tamarind in a little of the water, hot, then squeeze and strain.",
   "Dry-roast the peanuts in a pan for 4 minutes, until golden. Lightly crush the cardamom.",
-  "Heat the oil in a heavy pan over medium heat. Fry the red curry paste with the ground cinnamon, cardamom and cumin powder for 2 minutes, until fragrant.",
+  "Heat the oil in a heavy pan over medium heat. Fry the massaman curry paste and the cardamom for 2 to 3 minutes, stirring, until fragrant and the oil turns red.",
   "Add the beef and stir for 3 minutes to coat. Pour in the coconut milk and the rest of the water, cover and simmer on low heat for 75 to 90 minutes, until the beef is nearly tender.",
   "Add the potatoes, onion and peanuts and simmer for 20 to 25 minutes, until the potatoes are tender and the beef falls apart.",
   "Season with the tamarind liquid, fish sauce and palm sugar. The curry should be rich, sweet, salty and slightly sour.",
@@ -207,8 +205,7 @@ ingredients = [
   { id = "chicken", amount = 500, unit = "g", nutrients = "chicken-thigh-boneless" },
   { id = "potato", amount = 2, unit = "medium" },
   { id = "onion", amount = 1, unit = "medium" },
-  { id = "thai-curry-paste", amount = 2, unit = "tbsp" },
-  { id = "curry-powder", amount = 1, unit = "tbsp" },
+  { id = "yellow-curry-paste", amount = 4, unit = "tbsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "coconut-milk", amount = 2, unit = "cup" },
   { id = "fish-sauce", amount = 2, unit = "tbsp" },
@@ -218,7 +215,7 @@ ingredients = [
 ]
 steps = [
   "Use boneless chicken thighs and cut them into bite-sized pieces. Peel and cube the potatoes and cut the onion into wedges.",
-  "Heat the oil in a pan over medium heat. Fry the red curry paste, curry powder and turmeric for 1 to 2 minutes, until fragrant.",
+  "Heat the oil in a pan over medium heat. Fry the yellow curry paste and turmeric for 1 to 2 minutes, until fragrant.",
   "Add a few spoonfuls of the coconut milk and simmer for 2 minutes, until the oil shows.",
   "Add the chicken and stir for 3 minutes. Add the potatoes, the rest of the coconut milk and the chicken stock.",
   "Simmer for 15 to 18 minutes, until the potatoes are tender and the chicken is cooked through with no pink inside. Add the onion for the last 5 minutes so it keeps a little bite.",

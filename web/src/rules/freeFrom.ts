@@ -112,6 +112,7 @@ export const ONION_GARLIC_IDS: ReadonlySet<string> = new Set([
   "fish-masala",
   "fish-stock",
   "green-chutney",
+  "green-curry-paste",
   "harissa",
   "hoisin-sauce",
   "hot-sauce",
@@ -123,6 +124,7 @@ export const ONION_GARLIC_IDS: ReadonlySet<string> = new Set([
   "kitchen-king-masala",
   "lemon-pepper",
   "mango-chutney",
+  "massaman-curry-paste",
   "meat-filled-pasta",
   "meat-masala",
   "mixed-vegetable-pickle",
@@ -148,6 +150,7 @@ export const ONION_GARLIC_IDS: ReadonlySet<string> = new Set([
   "vegetable-stock",
   "vegetarian-thai-red-curry-paste",
   "worcestershire-sauce",
+  "yellow-curry-paste",
 ]);
 
 /** Hing (asafoetida): not gluten here, but often cut with wheat flour. */
@@ -216,6 +219,7 @@ export const GLUTEN_LABEL_CHECK_IDS: ReadonlySet<string> = new Set([
   "fish-stock",
   "furikake",
   "goda-masala",
+  "green-curry-paste",
   "harissa",
   "horseradish-sauce",
   "hot-sauce",
@@ -224,6 +228,7 @@ export const GLUTEN_LABEL_CHECK_IDS: ReadonlySet<string> = new Set([
   "ketchup",
   "kitchen-king-masala",
   "malvani-masala",
+  "massaman-curry-paste",
   "mayonnaise",
   "meat-masala",
   "nam-prik-pao",
@@ -249,6 +254,7 @@ export const GLUTEN_LABEL_CHECK_IDS: ReadonlySet<string> = new Set([
   "vegetarian-thai-red-curry-paste",
   "wasabi",
   "wholegrain-mustard",
+  "yellow-curry-paste",
   "yellow-mustard",
 ]);
 
@@ -358,6 +364,7 @@ export const NOT_HALAL_IDS: ReadonlySet<string> = new Set([
   "ponzu",
   "pork",
   "pork-belly",
+  "pork-liver",
   "prosciutto",
   "red-wine",
   "rennet",

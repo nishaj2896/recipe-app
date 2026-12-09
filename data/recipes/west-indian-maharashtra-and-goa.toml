@@ -1320,7 +1320,7 @@ id = "01a18b58-5322-7611-af58-ebf730607c10"
 name = "Sorpotel"
 serves = 6
 prep_minutes = 30
-cook_minutes = 90
+cook_minutes = 105
 plan_ahead = { wait_minutes = 1440, note = "rest for 1 day" }
 image = { version = "8004b2ad3dc3", sizes = [400, 800], alt = "Bowl of dark Goan pork sorpotel" }
 cuisine = "west-indian"
@@ -1330,6 +1330,7 @@ pairs_with = ["01a18b54-81cc-797d-9841-68d1b732760a", "01a15175-3c2e-777b-bda3-6
 ingredients = [
   { id = "pork", amount = 1, unit = "kg" },
   { id = "pork-belly", amount = 250, unit = "g" },
+  { id = "pork-liver", amount = 250, unit = "g" },
   { id = "dried-red-chillies", amount = 25, unit = "piece" },
   { id = "garlic", amount = 12, unit = "clove" },
   { id = "ginger", amount = 1, unit = "piece" },
@@ -1349,13 +1350,14 @@ ingredients = [
 ]
 steps = [
   "Put the pork and pork belly in a pot with the water and salt. Simmer for 25 minutes, until just cooked. Lift out the meat and keep the broth.",
-  "Cool the meat, then cut it into very small cubes, about 1 cm across.",
+  "Add the pork liver to the same broth and simmer for 10 to 15 minutes, until firm enough to cut, then lift it out.",
+  "Cool the meat and pork liver, then cut them into very small cubes, about 1 cm across.",
   "Soak the dried red chillies and tamarind in the white vinegar for 20 minutes. Grind with the garlic, ginger, cumin seeds, black pepper, cloves, cinnamon and turmeric into a smooth paste.",
   "Chop the onions finely and slit the green chillies.",
   "Heat the oil in a heavy pot over medium heat. Fry the pork belly cubes for 8 minutes, until they release their fat and brown.",
   "Add the onions and green chillies and cook for 8 minutes, until golden.",
   "Add the paste and fry for 5 minutes, until the oil separates.",
-  "Add the rest of the meat and enough of the broth to make a thick gravy. Simmer on low heat for 30 to 40 minutes, stirring often, until it is thick and dark.",
+  "Add the rest of the meat and the pork liver and enough of the broth to make a thick gravy. Simmer on low heat for 30 to 40 minutes, stirring often, until it is thick and dark.",
   "Stir in the sugar, taste and balance the salt and sourness. Cool, cover and refrigerate for a day so the flavours develop, then reheat gently and serve with sannas or chapati.",
 ]
 
