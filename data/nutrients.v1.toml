@@ -1329,34 +1329,6 @@ sugar_g = 0
 iron_mg = 0.37
 
 [[nutrients]]
-id = "chicken-thigh-skin-on-boneless"
-variant_of = "chicken"
-fdc_id = 172385
-fdc_name = "Chicken, broilers or fryers, thigh, meat and skin, raw"
-state = "raw"
-kcal = 221
-protein_g = 16.5
-carbs_g = 0
-fat_g = 16.6
-fibre_g = 0
-sugar_g = 0
-iron_mg = 0.68
-
-[[nutrients]]
-id = "chicken-thigh-boneless"
-variant_of = "chicken"
-fdc_id = 173627
-fdc_name = "Chicken, broilers or fryers, dark meat, thigh, meat only, raw"
-state = "raw"
-kcal = 121
-protein_g = 19.7
-carbs_g = 0
-fat_g = 4.1
-fibre_g = 0
-sugar_g = 0
-iron_mg = 0.81
-
-[[nutrients]]
 id = "chicken-mince"
 fdc_id = 171116
 fdc_name = "Chicken, ground, raw"
@@ -1381,6 +1353,34 @@ fat_g = 1.2
 fibre_g = 0
 sugar_g = 1.6
 iron_mg = 0.21
+
+[[nutrients]]
+id = "chicken-thigh-boneless"
+variant_of = "chicken"
+fdc_id = 173627
+fdc_name = "Chicken, broilers or fryers, dark meat, thigh, meat only, raw"
+state = "raw"
+kcal = 121
+protein_g = 19.7
+carbs_g = 0
+fat_g = 4.1
+fibre_g = 0
+sugar_g = 0
+iron_mg = 0.81
+
+[[nutrients]]
+id = "chicken-thigh-skin-on-boneless"
+variant_of = "chicken"
+fdc_id = 172385
+fdc_name = "Chicken, broilers or fryers, thigh, meat and skin, raw"
+state = "raw"
+kcal = 221
+protein_g = 16.5
+carbs_g = 0
+fat_g = 16.6
+fibre_g = 0
+sugar_g = 0
+iron_mg = 0.68
 
 [[nutrients]]
 id = "chickpeas"

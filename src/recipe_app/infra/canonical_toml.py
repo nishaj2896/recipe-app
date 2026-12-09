@@ -16,7 +16,7 @@ the domain derives.
 import json
 import math
 import tomllib
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -87,6 +87,13 @@ CATALOG_TABLES: Mapping[str, Mapping[str, tuple[str, ...]]] = {
     },
     "unit-weights.v1.toml": {"weight": ("id", "unit", "grams")},
 }
+# Tables whose order carries no meaning are written sorted, so a database
+# export needs no stored position for them. Categories, ingredients and
+# recipes keep the order of the file.
+SORTED_TABLES: Mapping[str, Callable[[Mapping[str, Any]], Any]] = {
+    "nutrients": lambda row: str(row.get("id")),
+    "weight": lambda row: (str(row.get("id")), str(row.get("unit"))),
+}
 # Arrays written one item per line; every other array stays on one line.
 MULTILINE = frozenset({"ingredients", "steps"})
 
@@ -135,7 +142,10 @@ def format_catalog_file(name: str, tables: Mapping[str, Any]) -> str:
         raise CanonicalError(f"{name}: no canonical place for {sorted(unknown)}")
     blocks = []
     for table, keys in layout.items():
-        for row in tables.get(table, []):
+        rows = tables.get(table, [])
+        if table in SORTED_TABLES:
+            rows = sorted(rows, key=SORTED_TABLES[table])
+        for row in rows:
             extra = set(row) - set(keys)
             if extra:
                 raise CanonicalError(
@@ -146,6 +156,18 @@ def format_catalog_file(name: str, tables: Mapping[str, Any]) -> str:
             lines.extend(f"{k} = {_value(row[k], k)}" for k in keys if k in row)
             blocks.append("\n".join(lines) + "\n")
     return "\n".join(blocks)
+
+
+def comparable(parsed: Mapping[str, Any]) -> str:
+    """A parsed data file as JSON for comparing values: tells 1 from 1.0, and
+    ignores the order of the tables that are written sorted."""
+    tables = {
+        table: sorted(rows, key=SORTED_TABLES[table])
+        if table in SORTED_TABLES
+        else rows
+        for table, rows in parsed.items()
+    }
+    return json.dumps(tables, sort_keys=True)
 
 
 def format_data_dir(data_dir: Path) -> dict[str, str]:

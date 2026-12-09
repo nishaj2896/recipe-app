@@ -9,6 +9,7 @@ import pytest
 from recipe_app.infra.canonical_toml import (
     CATALOG_TABLES,
     CanonicalError,
+    comparable,
     format_catalog_file,
     format_data_dir,
     format_recipe_file,
@@ -35,9 +36,24 @@ def test_every_data_file_is_in_canonical_form() -> None:
 def test_the_catalog_files_keep_every_value_and_its_type(name: str) -> None:
     original = tomllib.loads((DATA / name).read_text(encoding="utf-8"))
     text = format_catalog_file(name, original)
-    assert json.dumps(tomllib.loads(text), sort_keys=True) == json.dumps(
-        original, sort_keys=True
-    )
+    assert comparable(tomllib.loads(text)) == comparable(original)
+
+
+def test_nutrients_and_weights_are_written_sorted() -> None:
+    weights = {
+        "weight": [
+            {"id": "b", "unit": "cup", "grams": 1},
+            {"id": "a", "unit": "tbsp", "grams": 2},
+            {"id": "a", "unit": "cup", "grams": 3},
+        ]
+    }
+    text = format_catalog_file("unit-weights.v1.toml", weights)
+    rows = tomllib.loads(text)["weight"]
+    assert [(r["id"], r["unit"]) for r in rows] == [
+        ("a", "cup"),
+        ("a", "tbsp"),
+        ("b", "cup"),
+    ]
 
 
 def test_catalog_layout() -> None:

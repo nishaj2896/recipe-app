@@ -12,19 +12,17 @@ whose values or their types would parse differently afterwards.
 """
 
 import argparse
-import json
 import sys
 import tomllib
 from pathlib import Path
 
-from recipe_app.infra.canonical_toml import format_data_dir
+from recipe_app.infra.canonical_toml import comparable, format_data_dir
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 
 def _typed(text: str) -> str:
-    # json.dumps tells 1 from 1.0, which == does not.
-    return json.dumps(tomllib.loads(text), sort_keys=True)
+    return comparable(tomllib.loads(text))
 
 
 def main(argv: list[str] | None = None) -> int:
