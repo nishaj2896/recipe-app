@@ -58,6 +58,7 @@ async def sync(
     now: datetime,
     content: Mapping[UUID, RecipeContent] = MappingProxyType({}),
     documents: Documents | None = None,
+    revision: str | None = None,
 ) -> SyncReport:
     """Make the database hold exactly these files, or raise and change nothing.
 
@@ -65,6 +66,7 @@ async def sync(
     have it for every recipe, and a recipe without it gets NULLs.
     `documents` are the same files as whole documents; when given, each
     changed one is also recorded as a published version (ADR-0028 phase 1).
+    `revision` is the commit the files come from, when known.
     """
     async with engine.begin() as connection:
         # Held until commit or rollback; a second sync waits here.
@@ -190,6 +192,7 @@ async def sync(
                     "singleton": True,
                     "content_hash": catalog.content_hash,
                     "synced_at": now,
+                    "data_revision": revision,
                 }
             ],
             key="singleton",

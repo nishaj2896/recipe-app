@@ -7,6 +7,8 @@ import argparse
 import asyncio
 import contextlib
 import json
+import os
+import re
 import sys
 from collections.abc import Sequence
 from datetime import UTC, datetime
@@ -161,6 +163,7 @@ async def _sync() -> int:
             now=datetime.now(UTC),
             content=book.content,
             documents=load_documents(settings.data_dir),
+            revision=_revision(),
         )
     finally:
         await engine.dispose()
@@ -173,6 +176,14 @@ async def _sync() -> int:
     # A separate read of the committed state: the deploy's sync job fails if
     # the database can't give the files back (ADR-0028 phase 1).
     return await _check()
+
+
+def _revision() -> str | None:
+    """The commit the image was built from (Dockerfile); None outside an image."""
+    from recipe_app.api.metrics import REVISION_VARIABLE
+
+    value = os.environ.get(REVISION_VARIABLE, "")
+    return value if re.fullmatch(r"[0-9a-f]{40}", value) else None
 
 
 async def _check() -> int:

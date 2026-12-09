@@ -401,7 +401,12 @@ catalog_state = Table(
     Column("singleton", Boolean, primary_key=True),
     Column("content_hash", String(64), nullable=False),
     Column("synced_at", DateTime(timezone=True), nullable=False),
+    # The commit the files were synced from (ADR-0028 rule 7), so the nightly
+    # check compares a restored dump with the data that was deployed, not with
+    # a newer main. NULL when the sync ran outside a built image.
+    Column("data_revision", String(40)),
     CheckConstraint("singleton", name="one_row"),
+    CheckConstraint("data_revision ~ '^[0-9a-f]{40}$'", name="data_revision_sha"),
 )
 
 # ---------------------------------------------------------------------------

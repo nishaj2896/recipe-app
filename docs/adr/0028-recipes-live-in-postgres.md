@@ -128,7 +128,20 @@ Its own small web app, built in the same stack as `web/` (React, TypeScript) aga
 
 1. **Neon plan.** While testing, the free plan: $0, 6 hours of point-in-time history, 100 compute-hours a month (past that the database pauses until the next month, as it would today). Changes are expected a few times a day at most, so the dumps below carry the recovery. **Trigger to move to the Launch plan** (7 days of point-in-time restore, no scale-to-zero, about $20 to $25 a month): the store launch, or the first writer other than the owner, whichever comes first.
 2. **Logical export to B2, nightly and after every publish.** Each dump is a `pg_dump` of the authoring and read tables plus a JSON export of every published recipe and ingredient, about 5 MB compressed.
-   - **Nightly**, by the backup workflow (ADR-0022), to `b2:stovekin-backup/db/nightly/`, under the bucket's default lock (compliance, 365 days). It also covers drafts saved since the last publish. About 2 GB a year.
+   - **Nightly**, by the backup workflow (ADR-0022), to `b2:stovekin-backup/db/nightly/`, under the bucket's default lock (compliance, 365 days). It also covers drafts saved since the last publish. About 2 GB a year. The dump is taken with the `recipe_backup` login, which can only read: `SELECT` on every table and sequence, its sessions forced read-only, at most 2 connections. It is created once, by the database owner:
+
+   ```sql
+   CREATE ROLE recipe_backup LOGIN PASSWORD '…' CONNECTION LIMIT 2;
+   ALTER ROLE recipe_backup SET default_transaction_read_only = on;
+   GRANT CONNECT ON DATABASE neondb TO recipe_backup;
+   GRANT USAGE ON SCHEMA public TO recipe_backup;
+   GRANT SELECT ON ALL TABLES IN SCHEMA public TO recipe_backup;
+   GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO recipe_backup;
+   ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner IN SCHEMA public GRANT SELECT ON TABLES TO recipe_backup;
+   ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner IN SCHEMA public GRANT SELECT ON SEQUENCES TO recipe_backup;
+   ```
+
+   The default privileges matter: without them a table added by a later migration would be unreadable to `pg_dump`, and the nightly dump would fail. Its connection URL is the `BACKUP_DATABASE_URL` secret of the `backup` environment, and nowhere else. The same job then restores the dump into a scratch Postgres 17, checks out the commit the database was last synced from (`db sync` records it as `catalog_state.data_revision`, from the image's `RECIPE_APP_REVISION`), and runs that commit's `recipe-app db check` against its `data/`. So a dump that does not restore, or a database that has drifted from the files it was synced from, turns the run red, and a red scheduled run opens an issue (ADR-0027); a deploy that is behind `main` does not. The copy to B2 runs before those checks, so a failed check never costs a night's dump.
    - **After every publish**, by the publisher job once the publish commits, to `b2:stovekin-backup/db/publish/`. Each file is uploaded with its own 30-day compliance retention (B2 documents that an upload can override the bucket default; that a shorter value is accepted is confirmed with a test upload in phase 1, and if B2 refuses it, publish dumps go to a separate bucket, `stovekin-backup-recent`, with the same 30-day lock as its default), and a lifecycle rule on that prefix hides files after 31 days and deletes them a day later, once their lock has ended. At a few publishes a day that holds well under 1 GB. The publisher's B2 key can write only `db/publish/`.
    - A file under the 365-day lock can't be deleted by anyone, so nothing is thinned out of `db/nightly/`; the bucket stays inside B2's free 10 GB for about four years, and the Renewals and upkeep table gets a yearly check of its size.
 3. **A private Git mirror, `stovekin-recipes`**, written on every publish: the published recipes and catalog in today's TOML file layout, one commit per changeset with the changeset's title and its publisher's role. It keeps a readable history outside the database, keeps every downstream tool working (rule 9), and is included in the monthly Git bundles.
