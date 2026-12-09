@@ -1,5 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
-import { Link, useParams, useSearchParams } from "react-router";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 
 import { api, ApiError } from "./api";
 import {
@@ -76,9 +76,7 @@ export function RecipeDetail() {
               Compare versions
             </Link>
           ) : null}
-          <button type="button" className="btn" disabled title="Comes with phase 3">
-            Edit as draft
-          </button>
+          <EditButton id={data.id} />
         </div>
       </header>
 
@@ -224,5 +222,52 @@ function FoodRules({ answers }: { answers: Answers }) {
         </div>
       ))}
     </dl>
+  );
+}
+
+// "Edit as draft" starts a draft (a copy of the published version) and opens
+// the editor; with a draft already there it continues that one.
+function EditButton({ id }: { id: string }) {
+  const me = useQuery({ queryKey: ["me"], queryFn: api.me });
+  const draft = useQuery({
+    queryKey: ["draft", id],
+    queryFn: () => api.draft(id),
+    enabled: me.data?.can_edit === true,
+  });
+  const client = useQueryClient();
+  const navigate = useNavigate();
+  const start = useMutation({
+    mutationFn: () => api.startDraft(id),
+    onSuccess: async () => {
+      await client.invalidateQueries({ queryKey: ["draft", id] });
+      void navigate(`/recipes/${id}/edit`);
+    },
+  });
+  if (!me.data?.can_edit) {
+    return (
+      <button type="button" className="btn" disabled title="Your role is read only">
+        Edit as draft
+      </button>
+    );
+  }
+  if (draft.data) {
+    return (
+      <Link className="btn primary" to={`/recipes/${id}/edit`}>
+        Continue draft v{draft.data.version}
+      </Link>
+    );
+  }
+  return (
+    <button
+      type="button"
+      className="btn primary"
+      disabled={draft.isPending || start.isPending}
+      onClick={() => {
+        start.mutate();
+      }}
+      title={start.error ? start.error.message : undefined}
+    >
+      Edit as draft
+    </button>
   );
 }

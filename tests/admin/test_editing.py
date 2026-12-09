@@ -382,6 +382,7 @@ async def test_the_routes_take_a_draft_to_a_checked_changeset(
         "/api/preview", json={"recipe_id": str(recipe), "document": document}
     )
     assert preview.json()["load_error"] is None
+    assert preview.json()["answers"]["diet"] in {"vegan", "vegetarian"}
 
     created = await client.post("/api/changesets", json={"title": "Dal for three"})
     changeset = created.json()["id"]

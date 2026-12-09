@@ -16,6 +16,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 
 from recipe_app.admin.access import Person
+from recipe_app.admin.answers import recipe_answers
 from recipe_app.admin.checks import Draft, check_draft
 from recipe_app.admin.editing import ChangesetDetail, ChangesetRow, EditError, Editing
 from recipe_app.admin.store import AdminStore
@@ -226,7 +227,15 @@ async def preview(request: Request, body: PreviewIn) -> dict[str, Any]:
         based_on_sha256=digest(published),
         based_on_document=published,
     )
-    return check_draft(draft, state.catalog, state.nutrition)
+    entry = check_draft(draft, state.catalog, state.nutrition)
+    # The answers the app would give, for the editor's "Food rules if
+    # published" panel.
+    entry["answers"] = (
+        recipe_answers(body.document, state.catalog, state.nutrition)
+        if entry["load_error"] is None
+        else None
+    )
+    return entry
 
 
 # --------------------------------------------------------------------------

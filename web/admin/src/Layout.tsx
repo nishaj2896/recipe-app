@@ -7,6 +7,11 @@ import { when } from "./format";
 export function Layout() {
   const me = useQuery({ queryKey: ["me"], queryFn: api.me });
   const totals = useQuery({ queryKey: ["totals"], queryFn: api.totals });
+  const open = useQuery({
+    queryKey: ["changesets", "open"],
+    queryFn: () => api.changesets("open"),
+    enabled: me.isSuccess,
+  });
 
   if (me.error instanceof ApiError && me.error.status === 403) {
     return (
@@ -33,17 +38,15 @@ export function Layout() {
             Recipes{" "}
             <span className="count">{totals.data?.recipes.toLocaleString() ?? ""}</span>
           </NavLink>
+          <NavLink to="/changesets" className="nav">
+            Changesets{" "}
+            <span className="count">{open.data ? `${open.data.length} open` : ""}</span>
+          </NavLink>
           <span className="nav off" aria-disabled="true">
-            Ingredients <span className="soon">Soon</span>
+            Ingredients <span className="soon">Phase 3b</span>
           </span>
           <span className="nav off" aria-disabled="true">
             Audit log <span className="soon">Soon</span>
-          </span>
-          <span className="nav off" aria-disabled="true">
-            Changesets <span className="soon">Phase 3</span>
-          </span>
-          <span className="nav off" aria-disabled="true">
-            Publish <span className="soon">Phase 3</span>
           </span>
         </nav>
         <div className="sidefoot">
@@ -51,7 +54,7 @@ export function Layout() {
             <>
               Signed in as <b>{me.data.email}</b>
               <br />
-              Role: {me.data.role} · read only
+              Role: {me.data.role} · {me.data.can_edit ? "can edit" : "read only"}
             </>
           ) : null}
           <br />
@@ -62,8 +65,8 @@ export function Layout() {
         <div className="banner" role="note">
           <span className="dot" aria-hidden="true" />
           <span>
-            <b>Parallel run.</b> This admin is read only. The recipe files in Git are
-            still the source; every merged pull request appears here as a new version.
+            <b>Parallel run.</b> You can write drafts and check changesets here, but
+            nothing publishes yet. The recipe files in Git are still the source.
           </span>
         </div>
         <Outlet />

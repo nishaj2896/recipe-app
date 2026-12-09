@@ -1,4 +1,4 @@
-// The admin API's responses (src/recipe_app/admin/app.py). Read only in phase 2.
+// The admin API's responses (src/recipe_app/admin/app.py and edit_routes.py).
 
 export interface Me {
   email: string;
@@ -109,4 +109,88 @@ export interface Comparison {
   old_answers: Answers | null;
   new_answers: Answers | null;
   safety: { looser: string[]; stricter: string[]; notes: string[] } | null;
+}
+
+export interface CatalogItem {
+  id: string;
+  name: string;
+  diet: string;
+  allergens: string[];
+  jain: boolean;
+  search_terms: string[];
+  units: string[];
+}
+
+export interface Catalog {
+  units: string[];
+  ingredients: CatalogItem[];
+}
+
+export interface Draft {
+  recipe_id: string;
+  version: number;
+  based_on: number;
+  status: string;
+  author: string;
+  created_at: string;
+  document: RecipeDocument;
+  changeset_id: string | null;
+}
+
+export interface Problem {
+  rule: string;
+  message: string;
+}
+
+// One recipe's part of a check (admin/checks.py check_draft).
+export interface RecipeCheck {
+  id: string;
+  version: number;
+  name: string;
+  load_error: string | null;
+  problems: Problem[];
+  looser: string[];
+  stricter: string[];
+  notes: string[];
+}
+
+export interface Preview extends RecipeCheck {
+  answers: Answers | null;
+}
+
+export interface Report {
+  report_version: number;
+  passed: boolean;
+  book_problems: string[];
+  recipes: RecipeCheck[];
+  looser_lines: string[];
+}
+
+export interface ChangesetSummary {
+  id: string;
+  title: string;
+  status: "open" | "submitted" | "withdrawn" | "published";
+  author: string;
+  created_at: string;
+  updated_at: string;
+  submitted_at: string | null;
+  checked_at: string | null;
+  recipe_count: number;
+  passed: boolean | null;
+  looser: number;
+  stricter: number;
+}
+
+export interface Tick {
+  line: string;
+  actor: string;
+  at: string;
+  reason: string;
+}
+
+export interface ChangesetDetail extends ChangesetSummary {
+  report: Report | null;
+  report_current: boolean;
+  drafts: Draft[];
+  ticks: Tick[];
 }
