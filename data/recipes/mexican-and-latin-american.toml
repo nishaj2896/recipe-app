@@ -16,6 +16,7 @@ cuisine = "mexican-latin"
 courses = ["snacks-starters", "sides"]
 moods = ["creamy", "fresh-herby", "tangy"]
 also_known_as = ["guac"]
+pairs_with = ["01a18c16-b1bc-7bbc-91a7-36928f0fe539", "01a18c16-b1d3-7e3e-863a-992cc0c6d5c8", "01a18c16-b1c8-7dc9-abcd-f837e31826be"]  # Chicken Tacos, Chicken Fajitas, Cheese Quesadilla
 ingredients = [
   { id = "avocado", amount = 2, unit = "large" },
   { id = "lime", amount = 1, unit = "piece" },
@@ -26,9 +27,10 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Halve the avocados, remove the stones and scoop the flesh into a bowl.",
-  "Mash with a fork, leaving some chunks for texture.",
-  "Finely chop the onion, tomato, green chilli and coriander leaves and stir them in.",
+  "Halve the avocados and remove the stones.",
+  "Scoop the flesh into a bowl and mash with a fork, leaving some chunks for texture.",
+  "Finely chop the onion, tomato, green chilli and coriander leaves.",
+  "Stir the onion, tomato, green chilli and coriander leaves into the avocado.",
   "Squeeze in the lime juice and season with salt.",
   "Taste, adjust the lime and salt, and serve straight away, before the surface darkens.",
 ]
@@ -299,7 +301,8 @@ ingredients = [
 steps = [
   "Poach the chicken in the chicken stock in a covered pan over low heat for 15 to 18 minutes, until cooked through. Lift it out, shred it with forks and keep the stock.",
   "Chop the onion and garlic. Heat half the oil in a pan over medium heat and fry the onion for 6 minutes, until soft, then the garlic for 1 minute.",
-  "Take out half the onion for the filling. Stir the kashmiri chilli powder, red chilli powder, cumin powder and dried oregano into the pan for 30 seconds, until fragrant, then add the passata and the poaching stock. Simmer for 10 minutes, until brick red and slightly thick. Season with salt.",
+  "Take out half the onion for the filling. Stir the kashmiri chilli powder, red chilli powder, cumin powder and dried oregano into the pan for 30 seconds, until fragrant.",
+  "Add the passata and the poaching stock and simmer for 10 minutes, until brick red and slightly thick. Season with salt.",
   "Heat the oven to 200°C. Mix the chicken with the set-aside onion, a third of the sauce and half the grated cheddar.",
   "Warm the corn tortillas in the rest of the oil in a frying pan for 10 seconds a side, so they are soft and won't crack.",
   "Spread a little sauce in a baking dish. Fill each tortilla with chicken, roll up and lay seam side down. Pour the rest of the sauce over and scatter the rest of the cheddar on top.",
@@ -338,7 +341,9 @@ ingredients = [
 ]
 steps = [
   "Dice the zucchini and bell pepper, chop the onion and garlic and drain the black beans.",
-  "Heat a third of the oil in a pan over medium heat. Fry half the onion and half the garlic for 5 minutes, until soft, then stir in the kashmiri chilli powder, red chilli powder and half the cumin powder for 30 seconds, until fragrant. Add the passata and vegetable stock and simmer for 10 minutes, until brick red and slightly thick. Season with salt.",
+  "Heat a third of the oil in a pan over medium heat and fry half the onion and half the garlic for 5 minutes, until soft.",
+  "Stir in the kashmiri chilli powder, red chilli powder and half the cumin powder for 30 seconds, until fragrant.",
+  "Add the passata and vegetable stock and simmer for 10 minutes, until brick red and slightly thick. Season with salt.",
   "Heat another third of the oil in a frying pan over medium-high heat. Fry the rest of the onion, the zucchini and bell pepper for 6 to 8 minutes, until tender, then the rest of the garlic and cumin powder for 1 minute.",
   "Stir in the sweetcorn and black beans and season with salt. Take off the heat and mix in half the grated cheddar.",
   "Heat the oven to 200°C. Warm the corn tortillas in the rest of the oil for 10 seconds a side.",
@@ -589,10 +594,11 @@ ingredients = [
 ]
 steps = [
   "Finely chop the onion and garlic. Drain the pinto beans, keeping their liquid.",
-  "Heat the oil in a frying pan over medium heat. Fry the onion for 5 minutes, until soft and golden, then the garlic and cumin powder for 1 minute.",
-  "Add the beans and a splash of their liquid and mash with a masher.",
+  "Heat the oil in a frying pan over medium heat and fry the onion for 5 minutes, until soft and golden.",
+  "Add the garlic and cumin powder and fry for 1 minute, until fragrant.",
+  "Add the beans and a splash of their liquid and mash with a masher, until mostly smooth.",
   "Cook for 5 to 6 minutes, stirring and adding more liquid as needed, until thick and creamy and pulling away from the pan.",
-  "Taste and season with salt. Crumble the feta over and serve hot.",
+  "Taste and season with salt, then crumble the feta over and serve hot.",
 ]
 
 [[recipe]]
@@ -933,7 +939,9 @@ steps = [
   "Bring the water, butter, a spoonful of the sugar and a little salt to a boil in a pan.",
   "Take it off the heat, add the all-purpose flour all at once and beat with a wooden spoon for 1 minute, until a smooth ball forms. Cool for 5 minutes, then beat in the egg until glossy.",
   "Spoon the dough into a piping bag fitted with a large star nozzle.",
-  "Heat the oil in a deep pan to 180°C. Pipe lengths of dough about 12 cm long straight into the oil, snipping with scissors. Fry for 3 to 4 minutes, turning, until deep golden and crisp. Drain.",
+  "Heat the oil in a deep pan over medium heat to 180°C.",
+  "Pipe lengths of dough about 12 cm long straight into the oil, snipping with scissors.",
+  "Fry for 3 to 4 minutes, turning, until deep golden and crisp. Drain.",
   "Mix the rest of the sugar with the ground cinnamon and roll the hot churros in it.",
   "Heat the cream until steaming, pour it over the chopped dark chocolate and stir until smooth.",
   "Taste the chocolate sauce and serve the churros hot for dipping.",

@@ -625,6 +625,7 @@ cuisine = "west-indian"
 courses = ["snacks-starters"]
 moods = ["savoury", "light"]
 also_known_as = ["papdi no lot"]
+pairs_with = ["01a15175-3c27-73b4-819d-e09422b77b02", "01a18b6c-22f9-7a57-91ea-b67fd75e931c"]  # Masala Chai, Masala Chaas
 ingredients = [
   { id = "rice-flour", amount = 1, unit = "cup" },
   { id = "green-chillies", amount = 2, unit = "piece" },
@@ -638,10 +639,11 @@ ingredients = [
 ]
 steps = [
   "Crush the green chillies to a paste.",
-  "Bring the water to a boil in a heavy pan with the green chilli paste, cumin seeds, carom seeds, baking soda and salt.",
-  "Turn the heat to low. Add the rice flour little by little, stirring hard with a rolling pin handle or wooden spoon so no lumps form.",
+  "Bring the water to a boil in a heavy pan over high heat with the green chilli paste, cumin seeds, carom seeds, baking soda and salt.",
+  "Turn the heat to low and add the rice flour little by little, stirring hard with a rolling pin handle or wooden spoon, until no lumps remain.",
   "Cover and steam on low heat for 8 to 10 minutes, stirring once, until the dough is smooth, glossy and cooked through.",
-  "Spoon it into bowls, drizzle over the sesame oil and sprinkle the red chilli powder over. Taste for salt and serve hot.",
+  "Spoon it into bowls and drizzle the sesame oil over.",
+  "Sprinkle the red chilli powder over, taste for salt and serve hot.",
 ]
 
 [[recipe]]
@@ -836,11 +838,13 @@ ingredients = [
   { id = "saffron", amount = 1, unit = "pinch" },
 ]
 steps = [
-  "Use ripe, sweet mangoes. Warm the milk and soak the saffron in it for 10 minutes.",
-  "Peel the mangoes and cut the flesh off the stones.",
+  "Warm the milk in a small pan over low heat for 1 to 2 minutes, until steaming.",
+  "Soak the saffron in the warm milk for 10 minutes, until the milk turns golden.",
+  "Peel the mangoes, which should be ripe and sweet, and cut the flesh off the stones.",
   "Blend the mango with the saffron milk until smooth and thick, like a thick custard.",
   "Crush the cardamom and grind the seeds. Stir them in with the dry ginger powder.",
-  "Taste and add the sugar only if the mangoes aren't sweet enough. Chill and serve with puri.",
+  "Taste and add the sugar only if the mangoes aren't sweet enough.",
+  "Chill until cold and serve.",
 ]
 
 [[recipe]]
@@ -1030,11 +1034,13 @@ ingredients = [
   { id = "water", amount = 0.75, unit = "cup" },
 ]
 steps = [
-  "Warm the water. Mix the pearl millet flour with the salt and add the warm water a little at a time, kneading with the heel of your palm until smooth and soft. Knead just enough for one or two rotis at a time.",
-  "Take a ball of dough about 6 cm across. Pat it between wet palms, turning, into a round about 5 mm thick.",
-  "Cook on a hot griddle over medium heat for 2 minutes, until set underneath. Flip and cook for 2 minutes more.",
+  "Warm the water in a small pan over low heat until just warm to the touch.",
+  "Mix the pearl millet flour with the salt and add the warm water a little at a time, kneading with the heel of your palm until smooth and soft. Knead only a small batch at a time.",
+  "Take a ball of dough about 6 cm across and pat it between wet palms, turning, into a round about 5 mm thick.",
+  "Cook on a hot griddle over medium heat for 2 minutes, until set underneath.",
+  "Flip and cook for 2 minutes more, until brown spots appear.",
   "Hold it over a flame for a few seconds with tongs, until it puffs in patches.",
-  "Spread with the ghee and serve hot, with the jaggery crumbled alongside and a kadhi.",
+  "Spread with the ghee and serve hot, with the jaggery crumbled alongside.",
 ]
 
 [[recipe]]
@@ -1253,7 +1259,9 @@ ingredients = [
 ]
 steps = [
   "Whisk the all-purpose flour with the crumbled khoa and the milk into a smooth batter that falls in a thick ribbon. Stir in the fennel seeds and rest for 30 minutes.",
-  "Heat the sugar with the water and saffron over medium heat, stirring until dissolved. Boil for 4 minutes, until slightly sticky. Crush the cardamom, grind the seeds and stir them in. Keep the syrup warm.",
+  "Heat the sugar with the water and saffron in a pan over medium heat for 2 to 3 minutes, stirring, until the sugar dissolves.",
+  "Boil the syrup for 4 minutes, until slightly sticky.",
+  "Crush the cardamom, grind the seeds and stir them into the syrup. Keep the syrup warm over the lowest heat.",
   "Heat the ghee in a wide, shallow pan over medium heat, about 2 cm deep.",
   "Pour a ladle of batter into the ghee. It will spread into a round about 10 cm across.",
   "Fry for 2 to 3 minutes per side, spooning hot ghee over the top, until the edges are crisp and lacy and the centre is golden.",
@@ -1288,7 +1296,8 @@ steps = [
   "Chill a small amount of the ghee in a bowl until solid but soft. Rub it with your hand for 3 to 4 minutes, until it turns white and creamy.",
   "Add a few ice cubes made from part of the water and rub until the ghee is fluffy. Add the milk, then the all-purpose flour, then most of the rest of the water little by little, whisking into a very thin, smooth batter, like thin milk. Keep it cold.",
   "Heat the rest of the ghee in a deep, narrow pan about 15 cm across, at least 10 cm deep, until hot.",
-  "Pour the batter from a height in a thin stream into the centre. It will froth. Wait until the froth settles, then pour another stream into the centre. Repeat, keeping a hole open in the middle with a skewer, until a honeycombed disc forms.",
+  "Pour the batter from a height in a thin stream into the centre of the hot ghee, over medium heat, until it froths up.",
+  "Wait until the froth settles, then pour another stream into the centre. Repeat, keeping a hole open in the middle with a skewer, until a honeycombed disc forms.",
   "Fry on medium heat for 6 to 8 minutes, pouring hot ghee into the centre, until crisp and light golden. Lift it out carefully with a skewer through the hole and drain it on a tilted plate. Repeat with the rest of the batter, stirring it each time.",
   "Heat the sugar with the last of the water over medium heat, stirring until dissolved. Boil for 6 minutes, until it reaches one-thread consistency. Add the saffron and the ground cardamom seeds.",
   "Pour the syrup over the ghevar while it is warm and let it soak in.",
@@ -1319,8 +1328,10 @@ ingredients = [
   { id = "water", amount = 3, unit = "cup" },
 ]
 steps = [
-  "Dry roast the cumin seeds in a small pan over medium heat for 1 minute, until they darken a shade. Crush them to a powder.",
+  "Dry roast the cumin seeds in a small pan over medium heat for 1 minute, until they darken a shade.",
+  "Crush the roasted cumin to a powder.",
   "Blend the curd with the ginger, green chilli, mint, coriander leaves and a little of the water until smooth.",
   "Add the rest of the water, most of the roasted cumin, black salt and salt and blend for a few seconds, until frothy.",
-  "Taste and adjust the salt. Serve chilled, with the rest of the roasted cumin on top.",
+  "Taste and adjust the salt.",
+  "Pour into glasses, sprinkle the rest of the roasted cumin on top and serve chilled.",
 ]
