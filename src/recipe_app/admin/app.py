@@ -10,8 +10,10 @@ from pathlib import Path
 from typing import Annotated, Any
 from uuid import UUID
 
-from fastapi import APIRouter, FastAPI, HTTPException, Query, Request, Response
+from fastapi import APIRouter, FastAPI, HTTPException, Query, Request
 from pydantic import BaseModel
+from starlette.datastructures import MutableHeaders
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from recipe_app.admin.access import AccessCheck, AccessVerifier, Person, team_keys
 from recipe_app.admin.answers import compare_answers, recipe_answers
@@ -20,6 +22,7 @@ from recipe_app.admin.pages import add_pages
 from recipe_app.admin.settings import AdminSettings
 from recipe_app.admin.store import MAX_PAGE, AdminStore
 from recipe_app.api.headers import SecurityHeaders
+from recipe_app.api.origin import OriginLock
 from recipe_app.domain.nutrition import NutritionError
 from recipe_app.domain.recipe import RecipeError
 from recipe_app.infra.database import EngineLimits, create_engine
@@ -278,9 +281,15 @@ async def healthz() -> dict[str, str]:
 
 
 def create_admin_app(
-    store: AdminStore, verifier: AccessVerifier, screens: Path | None = None
+    store: AdminStore,
+    verifier: AccessVerifier,
+    screens: Path | None = None,
+    origin_keys: tuple[bytes, ...] = (),
 ) -> Any:
-    """The ASGI app: routes, then the Access check, then security headers.
+    """The ASGI app: security headers, then the origin lock (only the admin
+    Worker gets through; /healthz is open for Cloud Run's probes), then the
+    Access check, then the routes. The service always passes `origin_keys`;
+    tests that exercise only the inner layers leave it empty.
 
     `screens` is the built web/admin app; without it only the API is served
     (local development runs the screens from Vite instead).
@@ -298,14 +307,31 @@ def create_admin_app(
     if screens is not None:
         add_pages(app, screens)  # last: its catch-all must not hide a route
 
-    @app.middleware("http")
-    async def no_store(request: Request, call_next: Any) -> Response:
-        response: Response = await call_next(request)
-        # Hashed assets set their own (private) caching; all else is no-store.
-        response.headers.setdefault("Cache-Control", "no-store")
-        return response
+    inner: Any = AccessCheck(app, verifier)
+    if origin_keys:
+        inner = OriginLock(inner, origin_keys)
+    return NoStore(SecurityHeaders(inner))
 
-    return SecurityHeaders(AccessCheck(app, verifier))
+
+class NoStore:
+    """`Cache-Control: no-store` on every response, refusals included, unless
+    the response set its own (hashed assets are cached privately)."""
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        async def send_no_store(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                headers = MutableHeaders(scope=message)
+                headers.setdefault("Cache-Control", "no-store")
+            await send(message)
+
+        await self.app(scope, receive, send_no_store)
 
 
 def build_admin_app() -> Any:
@@ -327,4 +353,6 @@ def build_admin_app() -> Any:
         roles=settings.roles,
         key_for=team_keys(settings.access_team_domain),
     )
-    return create_admin_app(AdminStore(engine), verifier, settings.screens)
+    return create_admin_app(
+        AdminStore(engine), verifier, settings.screens, settings.origin_keys
+    )

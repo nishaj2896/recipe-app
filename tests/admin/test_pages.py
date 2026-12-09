@@ -102,3 +102,35 @@ async def test_pages_need_the_access_token(screens: Path) -> None:
 def test_a_missing_build_stops_the_service(tmp_path: Path) -> None:
     with pytest.raises(RuntimeError, match="no built admin screens"):
         add_pages(FastAPI(), tmp_path)
+
+
+KEY = b"k" * 43
+
+
+async def test_only_the_admin_worker_gets_through(screens: Path) -> None:
+    """ADR-0028 rule 5: the run.app address serves nothing without the
+    Worker's key, before the Access check runs."""
+    store = cast(AdminStore, object())
+    verifier = Everyone("t.cloudflareaccess.com", "a" * 64, {}, print)
+    app = create_admin_app(store, verifier, screens, origin_keys=(KEY,))
+    async with AsyncClient(
+        transport=ASGITransport(app=app),
+        base_url="http://admin",
+        headers={"Cf-Access-Jwt-Assertion": "checked-elsewhere"},
+    ) as client:
+        for path in ("/", "/recipes/abc", "/api/me", "/assets/index-abc123.js"):
+            refused = await client.get(path)
+            assert refused.status_code == 403, path
+            assert refused.headers["cache-control"] == "no-store"
+        wrong = await client.get("/", headers={"X-Origin-Auth": "x" * 43})
+        assert wrong.status_code == 403
+        assert (await client.get("/healthz")).status_code == 200
+        passed = await client.get("/", headers={"X-Origin-Auth": KEY.decode()})
+        assert passed.status_code == 200
+        assert passed.text == INDEX
+
+    async with AsyncClient(
+        transport=ASGITransport(app=app), base_url="http://admin"
+    ) as unsigned:
+        keyed = await unsigned.get("/api/me", headers={"X-Origin-Auth": KEY.decode()})
+        assert keyed.status_code == 401

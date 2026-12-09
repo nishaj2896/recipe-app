@@ -11,5 +11,6 @@
   "vars": {
     "ORIGIN_URL": "https://recipe-admin-907144752968.asia-southeast1.run.app"
   },
+  // ORIGIN_AUTH_KEY is a secret: `wrangler secret put ORIGIN_AUTH_KEY` (README).
   "observability": { "enabled": true }
 }

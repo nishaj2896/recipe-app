@@ -44,6 +44,7 @@ env:
   # Secret versions are pinned: a rotation is a reviewed change here.
   ADMIN_DATABASE_URL_VERSION: "1"
   ADMIN_ROLES_VERSION: "1"
+  ADMIN_ORIGIN_AUTH_KEYS_VERSION: "1"
 jobs:
   preflight:
     name: newest commit, green CI
@@ -159,8 +160,9 @@ jobs:
       # One instance at most: a few people use the admin, and its pool (two
       # connections, one more under a burst) stays inside recipe_admin's
       # CONNECTION LIMIT 5. Invoker access (allUsers) is set once by the
-      # project owner: the token check, not IAM, is the gate, because the
-      # admin Worker reaches the service over its public URL.
+      # project owner, as for the API: the origin key, which only the admin
+      # Worker holds, is the lock on the run.app address, and the Access
+      # token check is behind it.
       - name: Roll out with no traffic
         env:
           REF: ${{ steps.image.outputs.ref }}
@@ -172,7 +174,7 @@ jobs:
             --no-traffic --tag=candidate \
             --port=8080 --cpu=1 --memory=512Mi --concurrency=40 --timeout=15 \
             --min-instances=0 --max-instances=1 --cpu-boost \
-            --set-secrets="DATABASE_URL=admin-database-url:${ADMIN_DATABASE_URL_VERSION},ADMIN_ROLES=admin-roles:${ADMIN_ROLES_VERSION}" \
+            --set-secrets="DATABASE_URL=admin-database-url:${ADMIN_DATABASE_URL_VERSION},ADMIN_ROLES=admin-roles:${ADMIN_ROLES_VERSION},ADMIN_ORIGIN_AUTH_KEYS=admin-origin-auth-keys:${ADMIN_ORIGIN_AUTH_KEYS_VERSION}" \
             --set-env-vars="ACCESS_TEAM_DOMAIN=${TEAM},ACCESS_AUDIENCE=${AUD},LOG_FORMAT=json" \
             --startup-probe=httpGet.path=/healthz,httpGet.port=8080,periodSeconds=2,timeoutSeconds=2,failureThreshold=30 \
             --liveness-probe=httpGet.path=/healthz,httpGet.port=8080,periodSeconds=10,timeoutSeconds=2,failureThreshold=3
@@ -189,12 +191,25 @@ jobs:
           health="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
             --retry 5 --retry-delay 3 --retry-max-time 120 "${url}/healthz")"
           [ "$health" = "200" ] || { echo "::error::candidate /healthz answered $health" >&2; exit 1; }
-          # Without an Access token, neither the API nor a page is served.
-          for path in /api/me /api/recipes /; do
+          # Without the Worker's key, nothing but /healthz is served.
+          for path in /api/me /api/recipes / /assets/x.js; do
             code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${url}${path}")"
-            [ "$code" = "401" ] || { echo "::error::candidate ${path} answered $code without a token, not 401" >&2; exit 1; }
+            [ "$code" = "403" ] || { echo "::error::candidate ${path} answered $code without the origin key, not 403" >&2; exit 1; }
           done
-          echo "Candidate healthy; unsigned requests refused."
+          # With the key but no Access token, neither the API nor a page is
+          # served. The newest key sits only in a 0600 file for this step.
+          key_file="${RUNNER_TEMP}/admin-origin-key"
+          trap 'rm -f "$key_file"' EXIT
+          umask 077
+          gcloud secrets versions access "$ADMIN_ORIGIN_AUTH_KEYS_VERSION" --secret=admin-origin-auth-keys \
+            | tr ',' '\n' | tail -n1 | tr -d '\n' > "$key_file"
+          echo "::add-mask::$(cat "$key_file")"
+          for path in /api/me /api/recipes /; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
+              -H @<(printf 'X-Origin-Auth: %s\n' "$(cat "$key_file")") "${url}${path}")"
+            [ "$code" = "401" ] || { echo "::error::candidate ${path} answered $code with the key but no token, not 401" >&2; exit 1; }
+          done
+          echo "Candidate healthy; no key got 403; key without a token got 401."
 
       - name: Send all traffic to the candidate
         id: traffic
@@ -208,15 +223,21 @@ jobs:
       - name: Check the public address is behind Access
         run: |
           set -euo pipefail
-          code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
-            --retry 5 --retry-delay 3 --retry-max-time 90 https://admin.stovekin.app/api/me)"
-          location="$(curl -s -o /dev/null -w '%{redirect_url}' --max-time 30 https://admin.stovekin.app/)"
-          if [ "$code" = "302" ] && [[ "$location" == https://*.cloudflareaccess.com/* ]]; then
-            echo "admin.stovekin.app sends a signed-out visitor to Cloudflare Access."
-            exit 0
-          fi
-          echo "::error::admin.stovekin.app answered ${code} (redirect: ${location:-none}) to a signed-out request, not a redirect to Access."
-          exit 1
+          ok=true
+          for path in / /api/me; do
+            # One request gives both the status and where it redirects.
+            out="$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 30 \
+              --retry 5 --retry-delay 3 --retry-max-time 90 "https://admin.stovekin.app${path}")" || out="none"
+            code="${out%% *}"
+            location="${out#* }"
+            if [ "$code" = "302" ] && [[ "$location" == https://*.cloudflareaccess.com/* ]]; then
+              echo "${path}: a signed-out visitor is sent to Cloudflare Access."
+            else
+              echo "::error::admin.stovekin.app${path} answered ${code} (redirect: ${location:-none}) to a signed-out request, not a redirect to Access."
+              ok=false
+            fi
+          done
+          [ "$ok" = "true" ]
 
       - name: Roll back to the revision that served before
         if: (failure() || cancelled()) && steps.traffic.outcome == 'success'

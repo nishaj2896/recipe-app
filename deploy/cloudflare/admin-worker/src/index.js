@@ -6,18 +6,21 @@
 // 1. refuses a request with no Access token (403), so a missing or broken
 //    Access application fails closed here as well as in the admin;
 // 2. allows only GET and HEAD while the admin is read only (phase 2);
-// 3. drops forwarding headers a client sent and writes them itself;
+// 3. drops X-Origin-Auth and forwarding headers a client sent, and writes
+//    them itself: the origin key (a Worker secret) is what lets a request
+//    into the Cloud Run service at all;
 // 4. forwards to the Cloud Run service and returns its answer unchanged.
 //
-// The admin checks the token itself on every request; this Worker holds no
-// secret. Without the origin URL it fails closed (503).
+// The admin also checks the Access token itself on every request. Without
+// the origin key or URL the Worker fails closed (503). The key never
+// appears here, in wrangler.jsonc, in logs or in any response.
 
 const PROBLEM = "application/problem+json";
 const ACCESS_HEADER = "cf-access-jwt-assertion";
 const ALLOWED_METHODS = ["GET", "HEAD"];
 
 // Request headers the client may not set: the Worker writes them itself.
-const DROPPED = ["x-forwarded-for", "x-forwarded-host", "x-forwarded-proto", "x-real-ip", "forwarded"];
+const DROPPED = ["x-origin-auth", "x-forwarded-for", "x-forwarded-host", "x-forwarded-proto", "x-real-ip", "forwarded"];
 
 function problem(status, type, title, detail, extra = {}) {
   return new Response(JSON.stringify({ type, title, status, detail }), {
@@ -29,8 +32,9 @@ function problem(status, type, title, detail, extra = {}) {
 export default {
   async fetch(request, env) {
     const origin = env.ORIGIN_URL;
-    if (!origin) {
-      console.error("admin-worker: ORIGIN_URL is missing");
+    const key = env.ORIGIN_AUTH_KEY;
+    if (!origin || !key) {
+      console.error("admin-worker: ORIGIN_URL or ORIGIN_AUTH_KEY is missing");
       return problem(503, "/problems/service-unavailable", "Service Unavailable", "Try again later.");
     }
     if (!request.headers.get(ACCESS_HEADER)) {
@@ -56,6 +60,7 @@ export default {
     headers.delete("host"); // set from the target URL, not the client
     headers.set("x-forwarded-for", request.headers.get("cf-connecting-ip") ?? "unknown");
     headers.set("x-forwarded-proto", "https");
+    headers.set("x-origin-auth", key);
 
     try {
       return await fetch(target, { method: request.method, headers, redirect: "manual" });

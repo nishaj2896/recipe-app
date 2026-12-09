@@ -90,13 +90,16 @@ locked_down=(--read-only --cap-drop ALL --security-opt no-new-privileges:true)
 
 if [[ "$kind" == admin ]]; then
   step "Smoke: admin, read-only"
-  # Nothing here is secret: a made-up team, audience and role list. The
+  # Nothing here is secret: a made-up team, audience, role list and origin
+  # key. The
   # admin opens no database connection until a signed request arrives.
+  smoke_key="$(printf 'k%.0s' $(seq 43))"
   docker run -d --name "$api" "${locked_down[@]}" -p 127.0.0.1::8080 \
     -e DATABASE_URL="postgresql+asyncpg://nobody:nothing@127.0.0.1:1/none" \
     -e ACCESS_TEAM_DOMAIN=check.cloudflareaccess.com \
     -e ACCESS_AUDIENCE="$(printf 'a%.0s' $(seq 64))" \
     -e ADMIN_ROLES='{"check@example.com": "reader"}' \
+    -e ADMIN_ORIGIN_AUTH_KEYS="$smoke_key" \
     "$image" >/dev/null
   admin_port="$(docker port "$api" 8080/tcp | head -1 | cut -d: -f2)"
   for _ in $(seq 60); do
@@ -105,13 +108,17 @@ if [[ "$kind" == admin ]]; then
   done
   curl -fsS "http://127.0.0.1:$admin_port/healthz" || { docker logs "$api"; fail "/healthz did not answer 200"; }
   echo
-  status="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$admin_port/api/me")"
-  [[ "$status" == 401 ]] || { docker logs "$api"; fail "an unsigned request got $status, not 401"; }
-  # The screens sit behind the same check: the built app loads (it started),
-  # but an unsigned page request is refused too.
-  status="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$admin_port/")"
-  [[ "$status" == 401 ]] || { docker logs "$api"; fail "an unsigned page request got $status, not 401"; }
-  echo "healthz answered; unsigned API and page requests got 401"
+  # Without the origin key nothing but /healthz is served (ADR-0028 rule 5).
+  for path in /api/me /; do
+    status="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$admin_port$path")"
+    [[ "$status" == 403 ]] || { docker logs "$api"; fail "$path without the origin key got $status, not 403"; }
+  done
+  # With the key but no Access token, the API and the screens both get 401.
+  for path in /api/me /; do
+    status="$(curl -s -o /dev/null -w '%{http_code}' -H "X-Origin-Auth: $smoke_key" "http://127.0.0.1:$admin_port$path")"
+    [[ "$status" == 401 ]] || { docker logs "$api"; fail "$path with the key but unsigned got $status, not 401"; }
+  done
+  echo "healthz answered; no key got 403; key but unsigned got 401"
   step "Smoke: SIGTERM exits 0"
   docker stop -t 30 "$api" >/dev/null
   code="$(docker inspect -f '{{.State.ExitCode}}' "$api")"

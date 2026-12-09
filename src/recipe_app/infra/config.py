@@ -51,6 +51,26 @@ ORIGIN_KEYS_VARIABLE = "ORIGIN_AUTH_KEYS"
 MIN_ORIGIN_KEY_LENGTH = 32
 MAX_ORIGIN_KEYS = 2
 _ORIGIN_KEY = re.compile(r"[A-Za-z0-9_-]+")
+
+
+def parse_origin_keys(raw: str, variable: str) -> tuple[bytes, ...]:
+    """One or two comma-separated origin keys (two only while one is rotated
+    out), each at least 32 URL-safe characters, all different. Errors name
+    the variable, never a key."""
+    keys = [part.strip() for part in raw.split(",")]
+    if len(keys) > MAX_ORIGIN_KEYS:
+        raise ValueError(f"{variable}: at most {MAX_ORIGIN_KEYS} keys")
+    for key in keys:
+        if len(key) < MIN_ORIGIN_KEY_LENGTH or not _ORIGIN_KEY.fullmatch(key):
+            raise ValueError(
+                f"{variable}: each key must be at least "
+                f"{MIN_ORIGIN_KEY_LENGTH} characters of A-Z, a-z, 0-9, _ or -"
+            )
+    if len(set(keys)) != len(keys):
+        raise ValueError(f"{variable}: keys must differ")
+    return tuple(key.encode() for key in keys)
+
+
 # The one sampler the app builds (ADR-0014 rule 8); any other is refused,
 # not silently ignored.
 SAMPLER = "parentbased_traceidratio"
@@ -294,18 +314,7 @@ class ApiSettings(DatabaseSettings):
                     f"{ENVIRONMENT_VARIABLE} is {PRODUCTION}"
                 )
             return self
-        keys = [part.strip() for part in raw.split(",")]
-        if len(keys) > MAX_ORIGIN_KEYS:
-            raise ValueError(f"{ORIGIN_KEYS_VARIABLE}: at most {MAX_ORIGIN_KEYS} keys")
-        for key in keys:
-            if len(key) < MIN_ORIGIN_KEY_LENGTH or not _ORIGIN_KEY.fullmatch(key):
-                raise ValueError(
-                    f"{ORIGIN_KEYS_VARIABLE}: each key must be at least "
-                    f"{MIN_ORIGIN_KEY_LENGTH} characters of A-Z, a-z, 0-9, _ or -"
-                )
-        if len(set(keys)) != len(keys):
-            raise ValueError(f"{ORIGIN_KEYS_VARIABLE}: keys must differ")
-        self._origin_keys = tuple(key.encode() for key in keys)
+        self._origin_keys = parse_origin_keys(raw, ORIGIN_KEYS_VARIABLE)
         return self
 
     @model_check(mode="after")
