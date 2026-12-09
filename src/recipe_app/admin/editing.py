@@ -16,7 +16,8 @@ from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import and_, func, insert, select, text, update
+from sqlalchemy import Text, and_, cast, func, insert, select, text, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
 from recipe_app.admin.access import Person, Role
@@ -153,7 +154,8 @@ class Editing:
                 raise EditError(409, "The published version is missing.")
             version = int(latest) + 1
             now = _now()
-            await connection.execute(
+            await _insert_draft(
+                connection,
                 insert(versions).values(
                     recipe_id=recipe_id,
                     version=version,
@@ -164,7 +166,7 @@ class Editing:
                     based_on=head.published_version,
                     author=person.email,
                     created_at=now,
-                )
+                ),
             )
             await _audit(
                 connection, person, "start draft", "recipe", recipe_id, version
@@ -420,6 +422,12 @@ class Editing:
                 raise EditError(
                     409, "The changeset changed while it was checked. Submit again."
                 )
+            # Someone may have run the checks again in between: go by the
+            # report that is stored now.
+            if not (row.report or {}).get("passed"):
+                raise EditError(
+                    422, "The checks found problems. Fix them and submit again."
+                )
             held = select(members.c.recipe_id, members.c.version).where(
                 members.c.changeset_id == changeset
             )
@@ -447,6 +455,13 @@ class Editing:
         versions, members = tables.recipe_versions, tables.changeset_versions
         async with self._write() as connection:
             row = await self._lock_changeset(connection, changeset, "open", "submitted")
+            # Withdrawing a submitted changeset rejects its versions, so it is
+            # for whoever opened it or a reviewer, not any writer.
+            if row.author != person.email and person.role not in REVIEWERS:
+                raise EditError(
+                    403,
+                    "Only whoever opened this changeset or a reviewer can withdraw it.",
+                )
             held = select(members.c.recipe_id, members.c.version).where(
                 members.c.changeset_id == changeset
             )
@@ -506,6 +521,28 @@ class Editing:
                     )
                 ).all()
             ) | {row.author}
+            # Anyone may save into a draft, so the person who started it is
+            # not the only author: everyone who started or saved one of the
+            # member versions wrote part of the change (ADR-0028 D4).
+            members = tables.changeset_versions
+            audit = tables.audit_log
+            authors |= set(
+                (
+                    await connection.scalars(
+                        select(audit.c.actor)
+                        .distinct()
+                        .where(
+                            audit.c.entity == "recipe",
+                            audit.c.action.in_(("start draft", "save draft")),
+                            func.row(audit.c.entity_id, audit.c.version).in_(
+                                select(
+                                    cast(members.c.recipe_id, Text), members.c.version
+                                ).where(members.c.changeset_id == changeset)
+                            ),
+                        )
+                    )
+                ).all()
+            )
             own = person.email in authors
             if own and person.role != Role.OWNER:
                 raise EditError(403, "Someone else must confirm changes you wrote.")
@@ -784,6 +821,23 @@ async def _touch_changeset_of(
     )
     if changeset is not None:
         await _changed(connection, changeset)
+
+
+async def _insert_draft(connection: AsyncConnection, statement: Any) -> None:
+    """Insert a new draft. A draft started at the same moment by someone else
+    takes the same version number (primary key) or trips the one-pending-
+    version index: either way it is the refusal the check before it gives."""
+    try:
+        await connection.execute(statement)
+    except IntegrityError as error:
+        constraint = str(error.orig)
+        if "pk_recipe_versions" in constraint or (
+            "ix_recipe_versions_recipe_id_pending" in constraint
+        ):
+            raise EditError(
+                409, "Someone else just started a draft of this recipe."
+            ) from error
+        raise
 
 
 async def _audit(

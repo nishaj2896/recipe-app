@@ -25,6 +25,33 @@ const ALLOWED_METHODS = [...READS, ...WRITES];
 // A recipe document is a few KB; the admin caps one at 64 KB.
 const MAX_BODY_BYTES = 128 * 1024;
 
+// Reads a body up to `limit` bytes, stopping (and cancelling the stream) as
+// soon as it is over, so a chunked body with no content-length can't make
+// the Worker hold more than the limit. Null when over.
+export async function readCapped(stream, limit) {
+  if (!stream) return new ArrayBuffer(0);
+  const reader = stream.getReader();
+  const chunks = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > limit) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(size);
+  let at = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, at);
+    at += chunk.byteLength;
+  }
+  return out.buffer;
+}
+
 // Request headers the client may not set: the Worker writes them itself.
 const DROPPED = ["x-origin-auth", "x-forwarded-for", "x-forwarded-host", "x-forwarded-proto", "x-real-ip", "forwarded"];
 
@@ -67,8 +94,8 @@ export default {
       if (declared > MAX_BODY_BYTES) {
         return problem(413, "/problems/too-large", "Content Too Large", "The request body is too large.");
       }
-      body = await request.arrayBuffer();
-      if (body.byteLength > MAX_BODY_BYTES) {
+      body = await readCapped(request.body, MAX_BODY_BYTES);
+      if (body === null) {
         return problem(413, "/problems/too-large", "Content Too Large", "The request body is too large.");
       }
     }

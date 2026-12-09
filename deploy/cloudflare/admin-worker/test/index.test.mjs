@@ -1,7 +1,7 @@
 // node --test deploy/cloudflare/admin-worker/test
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import worker from "../src/index.js";
+import worker, { readCapped } from "../src/index.js";
 
 const ORIGIN = "https://recipe-admin-1.asia-southeast1.run.app";
 let seen;
@@ -76,6 +76,20 @@ test("a body over 128 KB is refused", async () => {
   );
   assert.equal(res.status, 413);
   assert.equal(seen, undefined);
+});
+
+test("a chunked body is read only up to the cap", async () => {
+  let pulled = 0;
+  const endless = new ReadableStream({
+    pull(controller) {
+      pulled += 1;
+      controller.enqueue(new Uint8Array(16 * 1024));
+    },
+  });
+  assert.equal(await readCapped(endless, 128 * 1024), null);
+  assert.ok(pulled <= 10, `read ${pulled} chunks`);
+  const small = new Blob(["{\"a\":1}"]).stream();
+  assert.equal(new TextDecoder().decode(await readCapped(small, 128 * 1024)), '{"a":1}');
 });
 
 test("other methods are refused", async () => {

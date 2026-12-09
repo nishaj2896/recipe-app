@@ -114,7 +114,9 @@ export function ChangesetDetail() {
               </button>
             </>
           ) : null}
-          {canEdit && (c.status === "open" || c.status === "submitted") ? (
+          {canEdit &&
+          (c.author === me.data?.email || REVIEWERS.has(me.data?.role ?? "")) &&
+          (c.status === "open" || c.status === "submitted") ? (
             <button
               type="button"
               className="btn quiet"

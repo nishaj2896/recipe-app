@@ -43,6 +43,8 @@ WRITER = Person("writer@example.com", Role.WRITER)
 REVIEWER = Person("reviewer@example.com", Role.REVIEWER)
 OWNER = Person("owner@example.com", Role.OWNER)
 READER = Person("reader@example.com", Role.READER)
+SECOND_REVIEWER = Person("second@example.com", Role.REVIEWER)
+SECOND_WRITER = Person("writer2@example.com", Role.WRITER)
 
 ROLE = """
 DO $$
@@ -219,6 +221,56 @@ async def test_a_reviewer_who_wrote_the_change_cannot_confirm_it(
     detail = await editing.submit(REVIEWER, changeset)
     # Ghee adds dairy: stricter, nothing to confirm.
     assert detail.changeset.report["looser_lines"] == []  # type: ignore[index]
+
+
+async def test_saving_into_someone_elses_draft_makes_it_your_work_too(
+    editing: Editing, documents: Documents
+) -> None:
+    """Four eyes (ADR-0028 D4): a reviewer who saved the looser edit into a
+    draft someone else started can't be the one to confirm it."""
+    name = "Soya Upma"
+    recipe = recipe_id(documents, name)
+    version = await editing.start_draft(WRITER, recipe)
+    await editing.save_draft(
+        REVIEWER, recipe, version, coconut_oil(published(documents, name))
+    )
+    changeset = await editing.open_changeset(WRITER, "Vegan soya upma")
+    await editing.add_recipe(WRITER, changeset, recipe)
+    detail = await editing.submit(WRITER, changeset)
+    line = f"{recipe}:no longer lists dairy"
+    assert line in detail.changeset.report["looser_lines"]  # type: ignore[index]
+
+    with pytest.raises(EditError, match="Someone else must confirm"):
+        await editing.tick(REVIEWER, changeset, line, "")
+    detail = await editing.tick(SECOND_REVIEWER, changeset, line, "")
+    assert [t.actor for t in detail.ticks] == [SECOND_REVIEWER.email]
+
+
+async def test_only_the_opener_or_a_reviewer_withdraws_a_changeset(
+    editing: Editing, documents: Documents
+) -> None:
+    recipe = recipe_id(documents, "Ven Pongal")
+    await editing.start_draft(WRITER, recipe)
+    changeset = await editing.open_changeset(WRITER, "Pongal")
+    await editing.add_recipe(WRITER, changeset, recipe)
+    with pytest.raises(EditError, match="Only whoever opened"):
+        await editing.withdraw(SECOND_WRITER, changeset)
+    await editing.withdraw(REVIEWER, changeset)
+
+
+async def test_two_drafts_started_at_once_leave_one_and_a_clear_refusal(
+    editing: Editing, documents: Documents
+) -> None:
+    recipe = recipe_id(documents, "Tamarind Rice")
+    results = await asyncio.gather(
+        editing.start_draft(WRITER, recipe),
+        editing.start_draft(SECOND_WRITER, recipe),
+        return_exceptions=True,
+    )
+    refused = [r for r in results if isinstance(r, BaseException)]
+    assert len(refused) == 1
+    assert isinstance(refused[0], EditError)
+    assert refused[0].status == 409
 
 
 async def test_a_failed_check_keeps_the_report_and_the_changeset_open(
