@@ -107,7 +107,11 @@ if [[ "$kind" == admin ]]; then
   echo
   status="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$admin_port/api/me")"
   [[ "$status" == 401 ]] || { docker logs "$api"; fail "an unsigned request got $status, not 401"; }
-  echo "healthz answered; an unsigned request got 401"
+  # The screens sit behind the same check: the built app loads (it started),
+  # but an unsigned page request is refused too.
+  status="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$admin_port/")"
+  [[ "$status" == 401 ]] || { docker logs "$api"; fail "an unsigned page request got $status, not 401"; }
+  echo "healthz answered; unsigned API and page requests got 401"
   step "Smoke: SIGTERM exits 0"
   docker stop -t 30 "$api" >/dev/null
   code="$(docker inspect -f '{{.State.ExitCode}}' "$api")"

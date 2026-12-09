@@ -43,6 +43,17 @@ FROM build AS build-admin
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-dev --group admin --no-editable
 
+# The admin's screens (web/admin), built with the Node version CI pins
+# (web/.nvmrc). Only the built files reach the admin image; Node does not.
+# --ignore-scripts: no package's install script runs in the build.
+FROM node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS screens
+WORKDIR /web
+COPY web/package.json web/package-lock.json ./
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci --ignore-scripts --no-audit --no-fund
+COPY web ./
+RUN npx vite build --config vite.admin.config.ts
+
 # Collects, under /out, the interpreter, the standard library a server needs,
 # and the shared libraries its C modules load that the runtime base lacks,
 # with their dpkg records so Trivy still scans them (rule 2).
@@ -95,8 +106,10 @@ ENTRYPOINT ["/app/.venv/bin/recipe-app"]
 # (8080); ADMIN_HOST is 0.0.0.0 for the same reason API_HOST is.
 FROM runtime AS admin
 COPY --from=build-admin /app/.venv ./.venv
-ENV ADMIN_HOST=0.0.0.0
-RUN ["python", "-B", "-c", "import recipe_app.admin.app, recipe_app.cli, jwt.algorithms; jwt.algorithms.RSAAlgorithm"]
+COPY --from=screens /web/dist-admin ./admin-screens
+ENV ADMIN_HOST=0.0.0.0 \
+    ADMIN_SCREENS_DIR=/app/admin-screens
+RUN ["python", "-B", "-c", "import pathlib, recipe_app.admin.app, recipe_app.cli, jwt.algorithms; jwt.algorithms.RSAAlgorithm; assert pathlib.Path('/app/admin-screens/index.html').is_file()"]
 EXPOSE 8080
 CMD ["admin"]
 ARG GIT_SHA=unknown

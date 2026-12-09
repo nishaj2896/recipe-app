@@ -1,6 +1,7 @@
 """What `recipe-app admin` reads from the environment (ADR-0028 rule 4)."""
 
 import re
+from pathlib import Path
 
 from pydantic import Field, SecretStr, field_validator
 
@@ -16,7 +17,10 @@ class AdminSettings(DatabaseSettings):
     access_audience: str = Field(validation_alias="ACCESS_AUDIENCE")
     # JSON object of email -> role. Not secret, but kept out of logs.
     admin_roles: SecretStr = Field(validation_alias="ADMIN_ROLES")
+    # 127.0.0.1 locally; the admin image sets 0.0.0.0 for Cloud Run.
     host: str = Field("127.0.0.1", min_length=1, validation_alias="ADMIN_HOST")
+    # The built web/admin screens; the admin image sets it. Unset = API only.
+    screens: Path | None = Field(None, validation_alias="ADMIN_SCREENS_DIR")
     port: int = Field(8080, ge=1, le=65535, validation_alias="PORT")
     log_level: LogLevel = Field("INFO", validation_alias="LOG_LEVEL")
     log_format: LogFormat = Field("json", validation_alias="LOG_FORMAT")

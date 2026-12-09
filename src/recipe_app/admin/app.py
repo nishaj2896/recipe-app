@@ -6,6 +6,7 @@ pages show unpublished work once drafts exist.
 """
 
 from datetime import datetime
+from pathlib import Path
 from typing import Annotated, Any
 from uuid import UUID
 
@@ -15,6 +16,7 @@ from pydantic import BaseModel
 from recipe_app.admin.access import AccessCheck, AccessVerifier, Person, team_keys
 from recipe_app.admin.answers import compare_answers, recipe_answers
 from recipe_app.admin.diff import diff_documents
+from recipe_app.admin.pages import add_pages
 from recipe_app.admin.settings import AdminSettings
 from recipe_app.admin.store import MAX_PAGE, AdminStore
 from recipe_app.api.headers import SecurityHeaders
@@ -275,8 +277,14 @@ async def healthz() -> dict[str, str]:
 # the app
 
 
-def create_admin_app(store: AdminStore, verifier: AccessVerifier) -> Any:
-    """The ASGI app: routes, then the Access check, then security headers."""
+def create_admin_app(
+    store: AdminStore, verifier: AccessVerifier, screens: Path | None = None
+) -> Any:
+    """The ASGI app: routes, then the Access check, then security headers.
+
+    `screens` is the built web/admin app; without it only the API is served
+    (local development runs the screens from Vite instead).
+    """
 
     app = FastAPI(
         title="Stovekin recipe admin",
@@ -287,11 +295,14 @@ def create_admin_app(store: AdminStore, verifier: AccessVerifier) -> Any:
     app.state.store = store
     app.include_router(router)
     app.add_api_route("/healthz", healthz, methods=["GET"])
+    if screens is not None:
+        add_pages(app, screens)  # last: its catch-all must not hide a route
 
     @app.middleware("http")
     async def no_store(request: Request, call_next: Any) -> Response:
         response: Response = await call_next(request)
-        response.headers["Cache-Control"] = "no-store"
+        # Hashed assets set their own (private) caching; all else is no-store.
+        response.headers.setdefault("Cache-Control", "no-store")
         return response
 
     return SecurityHeaders(AccessCheck(app, verifier))
@@ -307,4 +318,4 @@ def build_admin_app() -> Any:
         roles=settings.roles,
         key_for=team_keys(settings.access_team_domain),
     )
-    return create_admin_app(AdminStore(engine), verifier)
+    return create_admin_app(AdminStore(engine), verifier, settings.screens)
