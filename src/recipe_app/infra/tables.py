@@ -406,7 +406,14 @@ catalog_state = Table(
     # check compares a restored dump with the data that was deployed, not with
     # a newer main. NULL when the sync ran outside a built image.
     Column("data_revision", String(40)),
+    # Where the read model's recipes come from (ADR-0028 phase 3a): 'git'
+    # while `db sync` writes them from the files, 'database' once the flip
+    # hands them to the publisher. publish_changeset() refuses under 'git'.
+    Column("recipes_source", Text, nullable=False, server_default=text("'git'")),
     CheckConstraint("singleton", name="one_row"),
+    CheckConstraint(
+        "recipes_source IN ('git', 'database')", name="recipes_source_known"
+    ),
     CheckConstraint("data_revision ~ '^[0-9a-f]{40}$'", name="data_revision_sha"),
 )
 
@@ -629,4 +636,46 @@ changeset_ticks = Table(
     Column("reason", Text, nullable=False),
     CheckConstraint("looser_digest ~ '^[0-9a-f]{64}$'", name="looser_digest_hex"),
     UniqueConstraint("changeset_id", "line", "looser_digest"),
+)
+
+
+PUBLISH_REQUEST_STATUSES = ("pending", "running", "published", "refused")
+
+# What the admin hands the publisher (ADR-0028 rule 4): a changeset id and who
+# asked. The admin may only insert pending requests; the publisher job alone
+# moves them on and records the outcome.
+publish_requests = Table(
+    "publish_requests",
+    metadata,
+    Column("id", Uuid, primary_key=True, server_default=text("gen_random_uuid()")),
+    Column("changeset_id", ForeignKey("changesets.id"), nullable=False),
+    Column("requested_by", Text, nullable=False),
+    Column("requested_at", DateTime(timezone=True), nullable=False),
+    # Required when the person asking wrote part of the change (the owner's
+    # one-person-team exception, decision D4); empty otherwise.
+    Column("reason", Text, nullable=False, server_default=text("''")),
+    Column("status", Text, nullable=False, server_default=text("'pending'")),
+    Column("started_at", DateTime(timezone=True)),
+    Column("finished_at", DateTime(timezone=True)),
+    # Why it was refused, or what was published, in words for the admin.
+    Column("outcome", Text),
+    Column("publish_counter", ForeignKey("publish_log.counter")),
+    _status(PUBLISH_REQUEST_STATUSES),
+    CheckConstraint("char_length(reason) <= 600", name="reason_length"),
+    CheckConstraint(
+        "(status = 'published') = (publish_counter IS NOT NULL)",
+        name="counter_when_published",
+    ),
+    CheckConstraint(
+        "(status IN ('published', 'refused')) = (finished_at IS NOT NULL)",
+        name="finished_when_done",
+    ),
+    # One request in flight per changeset.
+    Index(
+        "ix_publish_requests_changeset_id_in_flight",
+        "changeset_id",
+        unique=True,
+        postgresql_where=text("status IN ('pending', 'running')"),
+    ),
+    Index("ix_publish_requests_status_requested_at", "status", "requested_at"),
 )

@@ -24,7 +24,7 @@ from dataclasses import dataclass, replace
 from typing import Any
 
 from recipe_app.admin.answers import answers_of, compare_answers, parse_alone
-from recipe_app.domain.book import parse_recipe_book
+from recipe_app.domain.book import RecipeBook, parse_recipe_book
 from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.domain.content_rules import recipe_problems
 from recipe_app.domain.nutrition import NutritionError, NutritionTables
@@ -156,31 +156,45 @@ def _check_book(
     drafts: Sequence[Draft], published: Documents, catalog: IngredientCatalog
 ) -> list[str]:
     """What the loader says about the whole book with the drafts in place."""
-    by_id = {draft.recipe_id: draft.document for draft in drafts}
-    missing = sorted(set(by_id) - {item.id for item in published.recipes})
+    missing = sorted(
+        {draft.recipe_id for draft in drafts} - {item.id for item in published.recipes}
+    )
     if missing:
         # Phase 2 edits published recipes only; a new recipe comes later.
         return [
             f"recipe {recipe_id} is not a published recipe" for recipe_id in missing
         ]
+    try:
+        book_with(drafts, published, catalog)
+    except CanonicalError as error:
+        return [str(error)]
+    except RecipeError as error:
+        return error.problems
+    return []
+
+
+def book_with(
+    drafts: Sequence[Draft], published: Documents, catalog: IngredientCatalog
+) -> RecipeBook:
+    """The whole book, read by the app's own loader, with each draft in place
+    of its published version: what `db sync` would load from the files.
+
+    Raises CanonicalError or RecipeError when it doesn't load.
+    """
+    by_id = {draft.recipe_id: draft.document for draft in drafts}
     recipes = [
         replace(item, document=by_id[item.id]) if item.id in by_id else item
         for item in published.recipes
     ]
-    try:
-        files = export_files(replace(published, recipes=recipes))
-    except CanonicalError as error:
-        return [str(error)]
-    recipe_files = [
-        (path, text.encode("utf-8"))
-        for path, text in sorted(files.items())
-        if path.startswith("recipes/")
-    ]
-    try:
-        parse_recipe_book(recipe_files, catalog)
-    except RecipeError as error:
-        return error.problems
-    return []
+    files = export_files(replace(published, recipes=recipes))
+    return parse_recipe_book(
+        [
+            (path, text.encode("utf-8"))
+            for path, text in sorted(files.items())
+            if path.startswith("recipes/")
+        ],
+        catalog,
+    )
 
 
 def _sha256(value: Any) -> str:

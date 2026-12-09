@@ -251,3 +251,23 @@ def test_admin_refuses_a_weak_origin_key_without_echoing_it(
     err = capsys.readouterr().err
     assert "ADMIN_ORIGIN_AUTH_KEYS" in err
     assert "short-secret" not in err
+
+
+def test_publish_without_a_database_url_exits_1(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+
+    assert main(["publish"]) == 1
+    assert "DATABASE_URL" in capsys.readouterr().err
+
+
+def test_publish_with_nothing_pending_handles_nothing(
+    migrated_database_url: str,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", migrated_database_url)
+
+    assert main(["publish"]) == 0
+    assert "0 publish request(s) handled" in capsys.readouterr().out
