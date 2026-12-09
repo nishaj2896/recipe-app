@@ -59,7 +59,13 @@ class Checked:
 
 def checked_hash(drafts: Sequence[Draft], catalog_hash: str) -> str:
     """What a report is about: each draft and the version it replaces, and the
-    catalog the answers came from."""
+    catalog the answers came from.
+
+    It leaves out the nutrition tables (they change only with the catalog,
+    whose hash is in) and the rest of the book: a recipe published elsewhere
+    can still make the whole-book check stale. The publisher runs every check
+    again before publishing (phase 3a), so neither can let a change through.
+    """
     return _sha256(
         {
             "report_version": REPORT_VERSION,
@@ -151,6 +157,12 @@ def _check_book(
 ) -> list[str]:
     """What the loader says about the whole book with the drafts in place."""
     by_id = {draft.recipe_id: draft.document for draft in drafts}
+    missing = sorted(set(by_id) - {item.id for item in published.recipes})
+    if missing:
+        # Phase 2 edits published recipes only; a new recipe comes later.
+        return [
+            f"recipe {recipe_id} is not a published recipe" for recipe_id in missing
+        ]
     recipes = [
         replace(item, document=by_id[item.id]) if item.id in by_id else item
         for item in published.recipes

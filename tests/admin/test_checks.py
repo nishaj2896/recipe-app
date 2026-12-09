@@ -190,3 +190,22 @@ def test_the_whole_book_is_checked_with_the_draft_in_place(
     assert any(
         says.lower() in problem.lower() for problem in checked.report["book_problems"]
     )
+
+
+def test_a_draft_of_a_recipe_that_is_not_published_fails(
+    documents: Documents, real_catalog: IngredientCatalog, nutrition: NutritionTables
+) -> None:
+    known = draft(documents, "Carrot Poriyal")
+    stranger = Draft(
+        recipe_id="01a188e6-0000-7000-8000-000000000001",
+        version=1,
+        sha256=known.sha256,
+        document=known.document,
+        based_on_sha256=known.based_on_sha256,
+        based_on_document=known.based_on_document,
+    )
+    checked = check(documents, real_catalog, nutrition, stranger)
+    assert not checked.passed
+    assert checked.report["book_problems"] == [
+        "recipe 01a188e6-0000-7000-8000-000000000001 is not a published recipe"
+    ]

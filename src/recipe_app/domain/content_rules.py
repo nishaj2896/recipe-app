@@ -374,9 +374,9 @@ def poultry_cue(recipe: Recipe, content: RecipeContent) -> list[Problem]:
 
 
 # --------------------------------------------------------------------------
-# 8. Every ingredient is used in a step. A step may name it by its catalog
-# name, a search term or the name's last word ("chillies" for "green
-# chillies"), singular or plural.
+# 8. Every ingredient is used in a step. A step names it by its catalog name,
+# a search term or its id read as words, singular or plural. Not by a part of
+# its name: "powder" in "turmeric powder" must not count as red chilli powder.
 # Water listed "to taste" for boiling is implied by a step that boils.
 IMPLIED_WHEN = {"water": re.compile(r"\bboil", re.IGNORECASE)}
 UNUSED_EXCEPTIONS: dict[str, str] = {}
@@ -385,13 +385,11 @@ UNUSED_EXCEPTIONS: dict[str, str] = {}
 def _forms(item: Ingredient) -> set[str]:
     found: set[str] = set()
     for name in {item.name, *item.search_terms, item.id.replace("-", " ")}:
-        name = re.sub(r"\(.*?\)", "", name).strip().lower()
-        words = name.split()
-        for form in (name, words[-1] if words else ""):
-            found.add(form)
-            for ending, instead in (("ies", "y"), ("es", ""), ("s", "")):
-                if form.endswith(ending) and len(form) > len(ending) + 2:
-                    found.add(form[: -len(ending)] + instead)
+        form = re.sub(r"\(.*?\)", "", name).strip().lower()
+        found.add(form)
+        for ending, instead in (("ies", "y"), ("es", ""), ("s", "")):
+            if form.endswith(ending) and len(form) > len(ending) + 2:
+                found.add(form[: -len(ending)] + instead)
     return {form for form in found if len(form) >= 3}
 
 

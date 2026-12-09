@@ -5,6 +5,7 @@ ones on a draft (ADR-0028 rule 3). Here each rule runs over the whole book,
 and the rules themselves are checked against examples.
 """
 
+import re
 from collections.abc import Callable
 from dataclasses import replace
 
@@ -197,3 +198,20 @@ def test_an_unused_ingredient_is_named(
         Problem("unused", "Lemon isn't used in any step.")
     ]
     assert rules.unused_ingredients(recipe, content) == []
+
+
+def test_a_sibling_ingredient_does_not_count_as_used(
+    seed_book: RecipeBook,
+) -> None:
+    """A shared word is not a mention: turmeric powder in a step doesn't use
+    the red chilli powder."""
+    recipe = next(r for r in seed_book.recipes if r.name == "Methi Paneer Scramble")
+    content = seed_book.content[recipe.id]
+    assert any(i.id == "red-chilli-powder" for i in recipe.ingredients)
+    steps = [
+        re.sub(r"(?i)\b(?:red )?chilli(?:es)?(?: powder)?\b", "spice", step)
+        for step in content.steps
+    ]
+    steps.append("Stir in the turmeric powder.")
+    found = rules.unused_ingredients(recipe, replace(content, steps=tuple(steps)))
+    assert Problem("unused", "Red chilli powder isn't used in any step.") in found

@@ -55,7 +55,7 @@ Migrations and the recipe sync still run before the rollout, against the databas
 - The minutes written in the steps fit within 1.5 times the total time plus 10 minutes. Each clause counts on its own, and a clause that waits (soak, rest, chill, set, marinate, dry completely) is left out. Wait words match as whole words only, so "chillies", "curry leaves" and "dry roast" still count as cooking.
 - Every recipe that cooks raw poultry (each poultry id in the catalog) says in a step how to tell it is cooked through: no pink inside, juices that run clear or 75°C in the thickest part. "Tender" alone doesn't count.
 - Every recipe serves 1 to 12.
-- Every ingredient is used in a step, named by its catalog name, a search term or the name's last word, singular or plural. Water listed to taste is implied by a step that boils.
+- Every ingredient is used in a step, named by its catalog name, a search term or its id read as words, singular or plural. Part of a name doesn't count, so "turmeric powder" in a step doesn't use the red chilli powder. Water listed to taste is implied by a step that boils.
 
 Each rule has an exception list keyed by recipe name, each with its reason, and a test fails if an exception names a recipe that no longer exists. An exception is a reviewed decision, like the keyword exceptions in rule 3. The rules are floors, not a proof that a recipe is right: comparing against published recipes stays a human audit, and an AI review of new recipes is a later decision.
 
