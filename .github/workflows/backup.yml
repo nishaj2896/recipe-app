@@ -3,6 +3,8 @@ name: Backup
 # locked B2 bucket at a second provider, then check nothing in R2 is missing
 # there. Copy, never sync: nothing is ever deleted at B2. Keys come only from
 # the `backup` environment, which allows `main` only.
+# ADR-0028 rule 7: also dump the production database to db/nightly/, prove the
+# dump restores, and check the restored recipes and catalog match main's data/.
 on:
   schedule:
     - cron: "43 3 * * *"
@@ -140,3 +142,93 @@ jobs:
           for file in bundles/*.bundle; do git bundle verify --quiet "$file"; done
           rclone copy bundles "b2:$B2_BUCKET/git" --immutable --size-only
           du -h bundles/*.bundle | tee -a "$GITHUB_STEP_SUMMARY"
+
+  database:
+    name: dump the database to B2
+    runs-on: ubuntu-latest
+    environment: backup
+    timeout-minutes: 30
+    env:
+      B2_BUCKET: ${{ vars.B2_BUCKET || 'stovekin-backup' }}
+      RCLONE_CONFIG_B2_TYPE: b2
+      # The scratch database the dump is restored into; it lives only as long
+      # as this job.
+      SCRATCH_URL: postgresql://scratch:scratch@localhost:5432/scratch
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: scratch
+          POSTGRES_PASSWORD: scratch
+          POSTGRES_DB: scratch
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U scratch -d scratch"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
+    # Keys are given only to the steps that need them (ADR-0022 rule 5).
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the settings are there
+        env:
+          BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+          RCLONE_CONFIG_B2_ACCOUNT: ${{ secrets.B2_KEY_ID }}
+          RCLONE_CONFIG_B2_KEY: ${{ secrets.B2_APPLICATION_KEY }}
+        run: |
+          missing=""
+          [ -n "$BACKUP_DATABASE_URL" ] || missing="$missing BACKUP_DATABASE_URL"
+          [ -n "$RCLONE_CONFIG_B2_ACCOUNT" ] || missing="$missing B2_KEY_ID"
+          [ -n "$RCLONE_CONFIG_B2_KEY" ] || missing="$missing B2_APPLICATION_KEY"
+          if [ -n "$missing" ]; then
+            echo "::error::Set these on the backup environment:$missing"
+            exit 1
+          fi
+      - name: Install pg_dump 17 and rclone
+        # pg_dump must be at least the server's major version (Neon runs 17);
+        # Ubuntu's archive has only 16, so the client comes from the
+        # PostgreSQL project's signed apt repository.
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends postgresql-common rclone
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -q --no-install-recommends postgresql-client-17
+          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+      - name: Dump the database
+        env:
+          # The read-only recipe_backup login (ADR-0028 rule 7).
+          BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+        run: |
+          pg_dump --version
+          stamp="$(date -u +%Y-%m-%dT%H%M%SZ)"
+          mkdir -p dump
+          pg_dump "$BACKUP_DATABASE_URL" --format=custom --compress=9 \
+            --file "dump/neondb-$stamp.dump"
+          pg_restore --list "dump/neondb-$stamp.dump" > /dev/null
+          du -h dump/*.dump | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Copy the dump to B2
+        # Before the checks below, so a failed check never costs a night's copy.
+        env:
+          RCLONE_CONFIG_B2_ACCOUNT: ${{ secrets.B2_KEY_ID }}
+          RCLONE_CONFIG_B2_KEY: ${{ secrets.B2_APPLICATION_KEY }}
+        run: rclone copy dump "b2:$B2_BUCKET/db/nightly" --immutable --size-only
+      - name: Restore the dump into a scratch database
+        run: |
+          pg_restore --dbname "$SCRATCH_URL" --no-owner --no-privileges \
+            --exit-on-error dump/*.dump
+          psql "$SCRATCH_URL" --no-psqlrc --tuples-only --no-align --command \
+            "SELECT count(*) || ' recipes, ' FROM recipe_heads
+             UNION ALL SELECT count(*) || ' ingredients' FROM ingredient_heads" \
+            | tr -d '\n' | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+      - name: Check the restored database gives back main's data files
+        # The nightly comparison of ADR-0028 phase 2: a red run opens an issue
+        # (ADR-0027), naming every file or document that differs.
+        env:
+          DATABASE_URL: postgresql+asyncpg://scratch:scratch@localhost:5432/scratch
+        run: |
+          uv sync --locked
+          uv run --frozen recipe-app db check
