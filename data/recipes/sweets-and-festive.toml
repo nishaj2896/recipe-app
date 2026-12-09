@@ -85,11 +85,15 @@ ingredients = [
   { id = "almonds", amount = 8, unit = "piece" },
 ]
 steps = [
-  "Bring the milk to a boil in a wide, heavy pan over medium heat, then lower the heat so it barely simmers.",
-  "As a skin forms on top, push it to the side of the pan with a spatula. Keep doing this every few minutes for 50 to 60 minutes, until the milk has reduced to about a third and the sides are lined with thick layers of skin.",
-  "Stir in the sugar, saffron and crushed cardamom seeds and simmer for 5 minutes.",
+  "Bring the milk to a boil in a wide, heavy pan over medium heat.",
+  "Lower the heat so it barely simmers.",
+  "As a skin forms on top, push it to the side of the pan with a spatula, and keep doing this every few minutes for 50 to 60 minutes, until the milk has reduced to about a third and the sides are lined with thick layers of skin.",
+  "Crush the cardamom seeds.",
+  "Stir in the sugar, saffron and cardamom and simmer for 5 minutes, until the sugar dissolves.",
   "Scrape the layers from the sides back into the milk and stir gently so it stays in layers and shreds.",
-  "Finely slice the pistachios and almonds. Taste the rabri for sweetness, chill and serve topped with the nuts.",
+  "Finely slice the pistachios and almonds.",
+  "Taste the rabri for sweetness and chill it.",
+  "Serve topped with the nuts.",
 ]
 
 [[recipe]]
@@ -143,11 +147,14 @@ ingredients = [
   { id = "ghee", amount = 1, unit = "tsp" },
 ]
 steps = [
-  "Rinse the sago and soak it for 1 hour, until the pearls swell. Drain.",
+  "Rinse the sago and soak it for 1 hour, until the pearls swell.",
+  "Drain the sago.",
   "Bring the milk to a boil in a heavy pan over medium heat.",
   "Add the sago and simmer on low heat for 15 to 20 minutes, stirring often, until the pearls turn completely translucent.",
-  "Add the sugar and crushed cardamom seeds and simmer for 3 minutes.",
-  "Fry the cashews in the ghee for 1 minute, until golden, and stir them in. Taste for sweetness and serve warm or chilled. It thickens as it cools.",
+  "Add the sugar and crushed cardamom seeds and simmer for 3 minutes, until the sugar dissolves.",
+  "Fry the cashews in the ghee in a small pan over medium heat for 1 minute, until golden.",
+  "Stir the cashews into the kheer.",
+  "Taste for sweetness and serve warm or chilled; it thickens as it cools.",
 ]
 
 [[recipe]]
@@ -172,10 +179,14 @@ ingredients = [
 ]
 steps = [
   "Grease a tray about 15 cm square with a little of the ghee.",
+  "Chop the pistachios and crush the cardamom seeds.",
   "Cook the coconut and milk in a heavy pan over medium-low heat for 12 to 15 minutes, stirring every few minutes, until the milk is absorbed and the coconut is soft.",
   "Add the sugar and stir constantly for 10 to 12 minutes, until the mixture thickens, turns glossy and starts to leave the sides of the pan in one mass.",
-  "Stir in the rest of the ghee and the crushed cardamom seeds.",
-  "Spread it in the tray, press flat and scatter the chopped pistachios over, pressing them in lightly. Leave for about 3 hours, until cool and firm, then cut into squares and serve.",
+  "Stir in the rest of the ghee and the cardamom.",
+  "Spread the mixture in the tray and press it flat.",
+  "Scatter the pistachios over, pressing them in lightly.",
+  "Leave for about 3 hours, until cool and firm.",
+  "Cut into squares and serve.",
 ]
 
 [[recipe]]
@@ -245,6 +256,7 @@ cuisine = "west-indian"
 courses = ["snacks-starters", "desserts"]
 moods = ["sweet", "crispy"]
 also_known_as = ["shankarpali"]
+pairs_with = ["01a15175-3c27-73b4-819d-e09422b77b02", "01a18bae-8f40-7662-8237-31e6885aeeff"]  # Masala Chai, Ginger Lemon Tea
 ingredients = [
   { id = "all-purpose-flour", amount = 2, unit = "cup" },
   { id = "sugar", amount = 0.5, unit = "cup" },
@@ -254,11 +266,16 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Warm the milk with the sugar and ghee over low heat for 2 minutes, until the sugar dissolves. Cool until lukewarm.",
-  "Knead the all-purpose flour and a little salt with the milk mixture for 5 minutes into a firm, smooth dough. Rest for 15 minutes.",
-  "Roll out to about 5 mm thick and cut into diamonds about 2 cm across.",
-  "Heat the oil for deep frying over low-medium heat. Fry the diamonds in batches for 6 to 8 minutes, stirring, until golden and crisp right through.",
-  "Drain and cool completely. They crisp up more as they cool. Store in an airtight jar.",
+  "Warm the milk with the sugar and ghee over low heat for 2 minutes, until the sugar dissolves.",
+  "Cool the milk mixture until lukewarm.",
+  "Knead the all-purpose flour and a little salt with the milk mixture for 5 minutes into a firm, smooth dough.",
+  "Cover the dough and rest it for 15 minutes, until it relaxes.",
+  "Roll it out to about 5 mm thick.",
+  "Cut into diamonds about 2 cm across.",
+  "Heat the oil for deep frying over low-medium heat.",
+  "Fry the diamonds in batches for 6 to 8 minutes, stirring, until golden and crisp right through.",
+  "Drain and cool completely; they crisp up more as they cool.",
+  "Store in an airtight jar.",
 ]
 
 [[recipe]]
@@ -340,9 +357,11 @@ ingredients = [
   { id = "ghee", amount = 1, unit = "tsp" },
 ]
 steps = [
-  "Crush the jaggery and the cardamom seeds.",
+  "Crush the jaggery.",
+  "Crush the cardamom seeds.",
   "Cook the coconut and jaggery in a heavy pan over low heat for 12 to 15 minutes, stirring constantly, until the jaggery melts and the mixture turns sticky and comes together in one mass.",
-  "Stir in the cardamom and take it off the heat. Cool for 5 minutes, until you can handle it.",
+  "Stir in the cardamom and take it off the heat.",
+  "Cool for 5 minutes, until you can handle it.",
   "Grease your palms with the ghee and roll the warm mixture into balls about 3 cm across.",
   "Cool completely before serving.",
 ]
@@ -418,9 +437,11 @@ ingredients = [
   { id = "peanuts", amount = 2, unit = "tbsp" },
 ]
 steps = [
-  "Dry-roast the sesame seeds in a pan over low heat for 4 to 5 minutes, stirring, until they pop and turn golden. Tip them out. Roast the peanuts for 4 minutes, rub off the skins and crush them coarsely.",
+  "Dry-roast the sesame seeds in a pan over low heat for 4 to 5 minutes, stirring, until they pop and turn golden, then tip them out.",
+  "Roast the peanuts in the same pan over low heat for 4 minutes, until the skins blister.",
+  "Rub off the skins and crush the peanuts coarsely.",
   "Melt the jaggery with the ghee in a heavy pan over low heat for 5 to 6 minutes, stirring, until it froths and a drop on a cold plate sets into a soft ball.",
-  "Stir in the sesame seeds, peanuts and crushed cardamom seeds and mix well. Take it off the heat.",
+  "Stir in the sesame seeds, peanuts and crushed cardamom seeds, mix well and take it off the heat.",
   "When cool enough to handle but still warm, grease your palms and roll into balls about 3 cm across.",
   "Cool completely before serving.",
 ]
@@ -475,11 +496,13 @@ ingredients = [
   { id = "water", amount = 1, unit = "cup" },
 ]
 steps = [
-  "Bring the water to a boil, pour it over the almonds and leave for 20 minutes. Slip off the skins.",
+  "Bring the water to a boil.",
+  "Pour it over the almonds and leave for 20 minutes, until the skins wrinkle.",
+  "Slip off the skins.",
   "Grind the almonds with the milk to a slightly coarse paste.",
-  "Cook the paste with the sugar and saffron in a heavy non-stick pan over medium-low heat for 10 minutes, stirring constantly.",
+  "Cook the paste with the sugar and saffron in a heavy non-stick pan over medium-low heat for 10 minutes, stirring constantly, until it thickens.",
   "Add the ghee a spoonful at a time, stirring, for 12 to 15 minutes, until the halwa turns golden, glossy and leaves the sides of the pan.",
-  "Stir in the crushed cardamom seeds. Serve warm.",
+  "Stir in the crushed cardamom seeds and serve warm.",
 ]
 
 [[recipe]]
@@ -531,9 +554,13 @@ ingredients = [
   { id = "raisins", amount = 1, unit = "tbsp" },
 ]
 steps = [
-  "Heat the ghee in a heavy pan over medium heat. Fry the cashews and raisins for 1 minute, until golden. Lift them out.",
+  "Grate the jaggery.",
+  "Heat the ghee in a heavy pan over medium heat.",
+  "Fry the cashews and raisins for 1 minute, until golden, then lift them out.",
   "Fry the flattened rice in the same ghee for 2 to 3 minutes, until crisp and fragrant.",
   "Add the milk and simmer on low heat for 12 to 15 minutes, stirring often, until the flattened rice is soft and the milk has thickened.",
-  "Take it off the heat and leave for 8 to 10 minutes, until warm rather than hot. Stir in the grated jaggery until it melts. Adding it to warm milk stops the milk splitting.",
-  "Stir in the crushed cardamom seeds, cashews and raisins. Taste for sweetness and serve warm.",
+  "Take it off the heat and leave for 8 to 10 minutes, until warm rather than hot.",
+  "Stir in the jaggery until it melts; adding it to warm milk stops the milk splitting.",
+  "Stir in the crushed cardamom seeds, cashews and raisins.",
+  "Taste for sweetness and serve warm.",
 ]

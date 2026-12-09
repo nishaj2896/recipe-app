@@ -482,9 +482,11 @@ ingredients = [
 ]
 steps = [
   "Cut the brinjal into rounds about 1 cm thick.",
-  "Rub the slices on both sides with the turmeric, red chilli powder, sugar and salt. Leave for 10 minutes.",
+  "Rub the slices on both sides with the turmeric, red chilli powder, sugar and salt.",
+  "Leave the slices for 10 minutes, until beads of moisture appear on the surface.",
   "Heat the mustard oil in a frying pan over medium-high heat until it just smokes, then lower to medium.",
-  "Fry the slices in one layer for 3 to 4 minutes per side, until deep golden outside and creamy inside. Press one with a spatula; it should give easily.",
+  "Fry the slices in one layer for 3 to 4 minutes, until the underside is deep golden.",
+  "Turn and fry for 3 to 4 minutes more, until deep golden outside, creamy inside and soft when pressed with a spatula.",
   "Drain on paper and serve hot with dal.",
 ]
 
@@ -705,6 +707,7 @@ courses = ["snacks-starters"]
 moods = ["spicy", "tangy", "crispy"]
 weather = ["rainy-day-cosy", "breezy-evening"]
 also_known_as = ["jhal muri"]
+pairs_with = ["01a15175-3c27-73b4-819d-e09422b77b02", "01a18bae-8f40-7662-8237-31e6885aeeff"]  # Masala Chai, Ginger Lemon Tea
 ingredients = [
   { id = "puffed-rice", amount = 3, unit = "cup" },
   { id = "potato", amount = 1, unit = "small" },
@@ -985,11 +988,13 @@ ingredients = [
   { id = "ghee", amount = 1, unit = "tsp" },
 ]
 steps = [
-  "Rinse the gobindobhog rice, drain it and toss it with the ghee.",
-  "Bring the milk to a boil in a heavy pan with the bay leaf and crushed cardamom.",
+  "Rinse the gobindobhog rice and drain it.",
+  "Toss the gobindobhog rice with the ghee until every grain is coated.",
+  "Crush the cardamom lightly.",
+  "Bring the milk to a boil in a heavy pan over medium heat with the bay leaf and crushed cardamom.",
   "Add the gobindobhog rice and simmer on low heat for 45 to 50 minutes, stirring often and scraping the bottom, until the gobindobhog rice is very soft and the milk is thick and creamy.",
-  "Add the sugar, cashews and raisins and simmer for 5 minutes.",
-  "Taste for sweetness. Serve warm or chilled.",
+  "Add the sugar, cashews and raisins and simmer for 5 minutes, until the raisins plump.",
+  "Taste for sweetness and serve warm or chilled.",
 ]
 
 [[recipe]]
@@ -1088,10 +1093,13 @@ ingredients = [
   { id = "ghee", amount = 2, unit = "tbsp" },
 ]
 steps = [
+  "Heat the oven to 180°C.",
   "Knead the chhena with the sugar for 5 minutes, until smooth.",
-  "Crush the cardamom and grind the seeds. Mix them in with the semolina, cashews and raisins.",
-  "Grease a round cake tin about 18 cm across with the ghee and press the mixture in evenly.",
-  "Bake at 180°C for 50 to 60 minutes, until the top and edges are deep caramel brown and a skewer comes out clean.",
+  "Crush the cardamom and grind the seeds.",
+  "Mix the cardamom into the chhena with the semolina, cashews and raisins.",
+  "Grease a round cake tin about 18 cm across with the ghee.",
+  "Press the mixture into the tin evenly.",
+  "Bake for 50 to 60 minutes, until the top and edges are deep caramel brown and a skewer comes out clean.",
   "Cool in the tin, then turn out and cut into wedges.",
 ]
 
@@ -1160,11 +1168,13 @@ ingredients = [
   { id = "water", amount = 1, unit = "cup" },
 ]
 steps = [
-  "Peel and cube the potato, raw banana, pumpkin and raw papaya. Cube the small brinjals.",
-  "Boil the vegetables in the water with the turmeric and salt for 10 to 12 minutes, until just tender.",
-  "Heat the ghee in a pan over medium heat. Add the panch phoron, crushed garlic and slit green chillies and stir for 30 seconds.",
-  "Add the vegetables with their cooking liquid and the milk. Simmer for 4 minutes, until lightly creamy.",
-  "Taste for salt and serve. It is meant to be mild and light.",
+  "Peel and cube the potato, raw banana, pumpkin and raw papaya.",
+  "Cube the small brinjals.",
+  "Boil the vegetables in the water with the turmeric and salt over medium heat for 10 to 12 minutes, until just tender.",
+  "Heat the ghee in a pan over medium heat.",
+  "Add the panch phoron, crushed garlic and slit green chillies and stir for 30 seconds, until the seeds crackle.",
+  "Add the vegetables with their cooking liquid and the milk and simmer for 4 minutes, until lightly creamy.",
+  "Taste for salt and serve; it is meant to be mild and light.",
 ]
 
 [[recipe]]
@@ -1440,9 +1450,11 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Boil the potatoes until completely tender. Peel them while warm.",
+  "Boil the potatoes until completely tender.",
+  "Peel them while warm.",
   "Finely chop the onion, green chillies and coriander leaves.",
-  "Mash the potatoes with the onion, green chillies, coriander leaves, raw mustard oil and salt.",
+  "Mash the potatoes.",
+  "Mix in the onion, green chillies, coriander leaves, raw mustard oil and salt.",
   "Taste; it should be sharp from the mustard oil. Serve warm with dal.",
 ]
 
@@ -1456,6 +1468,7 @@ image = { version = "b6e9e47efe8a", sizes = [400, 800], alt = "Khar, mashed raw 
 cuisine = "east-indian"
 courses = ["sides", "mains"]
 moods = ["savoury", "light"]
+pairs_with = ["01a245a1-6dd8-70cf-a294-50bb5a83afc7", "01a18b6e-64ac-7fa1-a48f-95312700f1b0", "01a18b6e-64aa-79f6-9493-be17189d679d"]  # Steamed Rice, Aloo Pitika, Masor Tenga
 ingredients = [
   { id = "raw-papaya", amount = 1, unit = "small" },
   { id = "moong-dal", amount = 0.25, unit = "cup" },
@@ -1579,7 +1592,11 @@ ingredients = [
 steps = [
   "Mix the all-purpose flour with some of the salt, add the water little by little and knead into a smooth, firm dough. Cover and rest for 30 minutes.",
   "Very finely chop the cabbage, carrot, onion, spring onions, garlic and ginger.",
-  "Heat the oil in a wide pan over high heat. Stir-fry the garlic and ginger for 30 seconds, then the vegetables for 3 minutes, until just wilted. Add the soy sauce, black pepper and salt. Cool completely.",
+  "Heat the oil in a wide pan over high heat.",
+  "Stir-fry the garlic and ginger for 30 seconds, until fragrant.",
+  "Add the rest of the vegetables and stir-fry for 3 minutes, until just wilted.",
+  "Stir in the soy sauce, black pepper and salt.",
+  "Cool the filling completely.",
   "Roll the dough into a log and cut it into pieces about 2.5 cm across. Roll each into a thin round about 8 cm across, thinner at the edges.",
   "Put a spoonful of filling in the centre. Pleat the edge all the way round and twist to seal at the top.",
   "Steam on a greased steamer plate for 10 to 12 minutes, until the wrappers look translucent and are no longer sticky.",
@@ -1786,11 +1803,13 @@ ingredients = [
   { id = "water", amount = 1, unit = "cup" },
 ]
 steps = [
-  "Rinse the black rice and soak it in the water for 4 hours.",
-  "Simmer the black rice with its soaking water for 20 minutes, until soft.",
+  "Rinse the black rice.",
+  "Soak it in the water for 4 hours.",
+  "Simmer the black rice with its soaking water over medium heat for 20 minutes, until soft.",
   "Add the milk and simmer on low heat for 30 minutes, stirring often, until the black rice is very soft and the kheer turns a deep purple and thickens.",
-  "Add the sugar and crushed cardamom seeds and simmer for 5 minutes.",
-  "Stir in the cashews. Serve warm or chilled.",
+  "Crush the cardamom seeds.",
+  "Add the sugar and cardamom and simmer for 5 minutes, until the sugar dissolves.",
+  "Stir in the cashews and serve warm or chilled.",
 ]
 
 [[recipe]]
@@ -1804,6 +1823,7 @@ image = { version = "85f4fe4c7023", sizes = [400, 800], alt = "Bamboo shoot pick
 cuisine = "east-indian"
 courses = ["sides"]
 moods = ["tangy", "spicy"]
+pairs_with = ["01a18b6e-64aa-79f6-9493-be17189d679d", "01a18b6e-64af-7f81-b561-631c3610580d", "01a245a1-6dd8-70cf-a294-50bb5a83afc7"]  # Masor Tenga, Khar, Steamed Rice
 ingredients = [
   { id = "bamboo-shoots", amount = 2, unit = "cup" },
   { id = "mustard-oil", amount = 0.5, unit = "cup" },
