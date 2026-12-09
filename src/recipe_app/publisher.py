@@ -15,6 +15,7 @@ import json
 import logging
 from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import timedelta
 from typing import Any
 from uuid import UUID
 
@@ -41,6 +42,13 @@ logger = logging.getLogger(__name__)
 
 # An outcome is shown on the admin's timeline; keep it to a readable length.
 MAX_OUTCOME = 600
+# A request still running this long after it was claimed belongs to a run
+# that died between claiming it and finishing (a publish takes seconds).
+STALE_AFTER = timedelta(minutes=10)
+STALE_OUTCOME = (
+    "The publisher stopped before it finished. Nothing was published; "
+    "ask to publish again."
+)
 
 
 class RefusedError(Exception):
@@ -66,7 +74,9 @@ def fingerprint(drafts: Sequence[Draft]) -> str:
 
 
 async def publish_pending(engine: AsyncEngine) -> list[Outcome]:
-    """Work through every pending request, oldest first, one at a time."""
+    """Work through every pending request, oldest first, one at a time,
+    after closing any request a dead run left running."""
+    await refuse_stale(engine)
     outcomes = []
     while (request := await _claim(engine)) is not None:
         outcomes.append(await publish_request(engine, request))
@@ -90,6 +100,29 @@ async def publish_request(engine: AsyncEngine, request: UUID) -> Outcome:
     message = f"Published, publish #{counter}"
     logger.info("publish request %s published as #%s", request, counter)
     return Outcome(request, True, message, counter)
+
+
+async def refuse_stale(engine: AsyncEngine, older_than: timedelta = STALE_AFTER) -> int:
+    """Refuse requests a run claimed and never finished, so they don't block a
+    new request for their changeset (one in flight at a time).
+
+    It waits for the publish lock first: a publish still in progress holds it,
+    and its own request is then finished by the time this looks.
+    """
+    requests = tables.publish_requests
+    async with engine.begin() as connection:
+        await connection.execute(select(func.pg_advisory_xact_lock(SYNC_LOCK_KEY)))
+        result = await connection.execute(
+            update(requests)
+            .where(
+                requests.c.status == "running",
+                requests.c.started_at < func.now() - older_than,
+            )
+            .values(status="refused", finished_at=func.now(), outcome=STALE_OUTCOME)
+        )
+    if result.rowcount:
+        logger.warning("refused %s stale publish request(s)", result.rowcount)
+    return int(result.rowcount)
 
 
 async def _claim(engine: AsyncEngine) -> UUID | None:

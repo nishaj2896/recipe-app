@@ -83,24 +83,9 @@ BEGIN
             cs.id;
     END IF;
 
-    -- Every looser line confirmed against the digest the publisher computed,
-    -- which must be the one the reviewers saw.
-    IF p_looser_digest IS DISTINCT FROM cs.looser_digest THEN
-        RAISE EXCEPTION 'the looser lines changed since review';
-    END IF;
-    SELECT count(*) INTO missing_ticks
-      FROM jsonb_array_elements_text(cs.report -> 'looser_lines') AS l(line_text)
-     WHERE NOT EXISTS (
-        SELECT FROM changeset_ticks t
-         WHERE t.changeset_id = cs.id AND t.line = l.line_text
-           AND t.looser_digest = p_looser_digest
-     );
-    IF missing_ticks > 0 THEN
-        RAISE EXCEPTION '% looser line(s) are not confirmed', missing_ticks;
-    END IF;
-
-    -- No one publishes their own work, except with a reason (decision D4;
-    -- the admin lets only the owner give one).
+    -- Everyone who wrote part of the change (decision D4): the opener, each
+    -- version's author, and whoever started or saved a member version. The
+    -- admin counts the same people (editing._authors).
     SELECT array_agg(DISTINCT who) INTO authors FROM (
         SELECT cs.author AS who
         UNION SELECT v.author FROM changeset_versions m
@@ -112,8 +97,36 @@ BEGIN
          WHERE m.changeset_id = cs.id AND a.entity = 'recipe'
            AND a.action IN ('start draft', 'save draft')
     ) AS everyone;
+
+    -- Every looser line confirmed against the digest the publisher computed,
+    -- which must be the one the reviewers saw, by someone who didn't write
+    -- the change, or by an author with a typed reason (the admin lets only
+    -- the owner give one). A tick that breaks this rule doesn't count, even
+    -- if it reached the table.
+    IF p_looser_digest IS DISTINCT FROM cs.looser_digest THEN
+        RAISE EXCEPTION 'the looser lines changed since review';
+    END IF;
+    SELECT count(*) INTO missing_ticks
+      FROM jsonb_array_elements_text(cs.report -> 'looser_lines') AS l(line_text)
+     WHERE NOT EXISTS (
+        SELECT FROM changeset_ticks t
+         WHERE t.changeset_id = cs.id AND t.line = l.line_text
+           AND t.looser_digest = p_looser_digest
+           AND (t.actor <> ALL (authors) OR btrim(t.reason) <> '')
+     );
+    IF missing_ticks > 0 THEN
+        RAISE EXCEPTION '% looser line(s) are not confirmed by a reviewer',
+            missing_ticks;
+    END IF;
+
+    -- No one publishes their own work, except with a reason.
     IF request.requested_by = ANY (authors) AND btrim(request.reason) = '' THEN
         RAISE EXCEPTION 'you wrote part of this change: publishing it needs a reason';
+    END IF;
+
+    -- Only live recipes: a retired one stays retired.
+    IF EXISTS (SELECT FROM recipe_heads WHERE id = ANY (ids) AND status <> 'live') THEN
+        RAISE EXCEPTION 'changeset % holds a retired recipe', cs.id;
     END IF;
 
     -- The rows must be exactly the changeset's recipes.
@@ -121,6 +134,19 @@ BEGIN
           FROM jsonb_array_elements(p_rows -> 'recipes') AS r) IS DISTINCT FROM ids THEN
         RAISE EXCEPTION 'the rows are not the recipes of changeset %', cs.id;
     END IF;
+
+    FOREACH child IN ARRAY ARRAY[
+        'recipe_ingredients', 'recipe_pairings', 'recipe_search_names', 'recipe_steps'
+    ] LOOP
+        IF EXISTS (
+            SELECT FROM jsonb_array_elements(COALESCE(p_rows -> child, '[]'))
+                AS r
+             WHERE NOT COALESCE((r ->> 'recipe_id')::uuid = ANY (ids), false)
+        ) THEN
+            RAISE EXCEPTION 'the % rows are not for the recipes of changeset %',
+                child, cs.id;
+        END IF;
+    END LOOP;
 
     -- The read model: update each recipe row, then replace its children.
     -- Only the columns the rows carry are written, as `db sync` does, so a
@@ -168,6 +194,8 @@ BEGIN
      WHERE m.changeset_id = cs.id AND h.id = m.recipe_id;
     UPDATE changesets SET status = 'published', updated_at = now() WHERE id = cs.id;
 
+    -- A recipe publish leaves the catalog as it is, so the log carries the
+    -- current catalog hash; ingredient publishes (phase 3b) change it.
     INSERT INTO publish_log (at, actor, recipe_ids, ingredient_ids, content_hash)
     VALUES (now(), request.requested_by, ids, '{}',
             (SELECT content_hash FROM catalog_state))

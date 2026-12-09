@@ -32,6 +32,7 @@ from recipe_app.publisher import (
     fingerprint,
     publish_pending,
     publish_request,
+    refuse_stale,
 )
 from tests.databases import (
     admin,
@@ -448,3 +449,95 @@ async def test_only_the_publisher_moves_a_request_and_only_the_function_publishe
     assert outcome.published, outcome.message
     with pytest.raises(DBAPIError, match="finished publish request"):
         await _execute(publisher, move(outcome="rewritten"))
+
+
+async def test_a_tick_by_an_author_without_a_reason_does_not_count(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Jeera Rice")
+    changeset, lines = await _submitted(
+        editing, WRITER, [(recipe, _coconut_oil(document))]
+    )
+    assert lines
+    digest = (await editing.detail(changeset)).changeset.looser_digest
+    # Straight into the table as the admin's login, past the admin's own
+    # check: the writer confirms their own change, with no reason.
+    for line in lines:
+        await _execute(
+            admin_engine,
+            insert(tables.changeset_ticks).values(
+                changeset_id=changeset,
+                line=line,
+                looser_digest=digest,
+                actor=WRITER.email,
+                at=datetime.now(UTC),
+                reason="",
+            ),
+        )
+    await _request(admin_engine, changeset, PUBLISHER)
+
+    [refused] = await publish_pending(publisher)
+    assert not refused.published
+    assert "not confirmed by a reviewer" in refused.message
+
+
+async def test_a_request_a_dead_run_left_running_is_refused_and_can_be_asked_again(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    owner: AsyncEngine,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Ghee Rice")
+    changeset, _ = await _submitted(editing, WRITER, [(recipe, _reworded(document))])
+    stuck = await _request(admin_engine, changeset, PUBLISHER)
+    # A run claimed it an hour ago, then died.
+    await _execute(
+        publisher,
+        update(tables.publish_requests)
+        .where(tables.publish_requests.c.id == stuck)
+        .values(status="running", started_at=text("now() - interval '1 hour'")),
+    )
+    # One in flight per changeset: no new request while it looks running.
+    with pytest.raises(DBAPIError, match="in_flight"):
+        await _request(admin_engine, changeset, PUBLISHER)
+
+    assert await publish_pending(publisher) == []
+
+    done = await _row(
+        owner, tables.publish_requests, tables.publish_requests.c.id == stuck
+    )
+    assert done.status == "refused"
+    assert "stopped before it finished" in done.outcome
+    await _request(admin_engine, changeset, PUBLISHER)
+    [outcome] = await publish_pending(publisher)
+    assert outcome.published, outcome.message
+
+
+async def test_a_request_still_being_published_is_not_swept(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    owner: AsyncEngine,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Phulka")
+    changeset, _ = await _submitted(editing, WRITER, [(recipe, _reworded(document))])
+    request = await _request(admin_engine, changeset, PUBLISHER)
+    await _execute(
+        publisher,
+        update(tables.publish_requests)
+        .where(tables.publish_requests.c.id == request)
+        .values(status="running", started_at=datetime.now(UTC)),
+    )
+
+    assert await refuse_stale(publisher) == 0
+
+    row = await _row(
+        owner, tables.publish_requests, tables.publish_requests.c.id == request
+    )
+    assert row.status == "running"
+    assert (await publish_request(publisher, request)).published
