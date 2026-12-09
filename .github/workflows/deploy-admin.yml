@@ -43,7 +43,7 @@ env:
   RUN_SA: recipe-admin-run@stovekin-prod-516811.iam.gserviceaccount.com
   # Secret versions are pinned: a rotation is a reviewed change here.
   ADMIN_DATABASE_URL_VERSION: "1"
-  ADMIN_ROLES_VERSION: "1"
+  ADMIN_ROLES_VERSION: "2"
   ADMIN_ORIGIN_AUTH_KEYS_VERSION: "1"
 jobs:
   preflight:
