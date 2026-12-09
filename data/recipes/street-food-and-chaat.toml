@@ -10,7 +10,7 @@ id = "01a18bb5-de60-7c32-a24f-28041b37426d"
 name = "Pani Puri"
 serves = 4
 prep_minutes = 45
-cook_minutes = 25
+cook_minutes = 50
 plan_ahead = { wait_minutes = 480, note = "soak overnight" }
 image = { version = "2a268f29d86e", sizes = [400, 800], alt = "Pani puri with potato and chickpea filling, beside a glass of spiced water" }
 cuisine = "street-food"
@@ -43,7 +43,7 @@ steps = [
   "Knead the semolina and all-purpose flour with a little salt and just enough of the water into a stiff dough. Cover with a damp cloth and rest for 20 minutes.",
   "Roll the dough very thinly, about 1 mm thick, and cut into rounds about 5 cm across. Keep them covered.",
   "Heat the oil for deep frying over medium-high heat. Fry the rounds a few at a time, pressing each one gently with a slotted spoon until it puffs, then fry for 1 to 2 minutes, until crisp and golden. Drain and cool.",
-  "Boil the potatoes in their skins and the black chickpeas in a separate pan for about 25 minutes, until both are tender. Peel and dice the potatoes and mix with the black chickpeas, red chilli powder, half the chaat masala and salt.",
+  "Simmer the black chickpeas in plenty of fresh water, covered, over medium-low heat for 45 to 60 minutes, until they squash easily between your fingers. Meanwhile boil the potatoes in their skins for 20 to 25 minutes, until tender. Peel and dice the potatoes and mix with the drained black chickpeas, red chilli powder, half the chaat masala and salt.",
   "Soak the tamarind in a little of the water for 10 minutes, squeeze and strain. Blend the mint, coriander leaves, green chillies and ginger with a little more of the water to a smooth paste.",
   "Stir the paste, tamarind liquid, cumin powder, black salt and the rest of the chaat masala into the rest of the water. Chill and taste; it should be sharp, spicy and tangy. Add the boondi.",
   "To serve, crack a hole in the top of each puri, fill with a little potato mixture and a dab of tamarind chutney, then dip in the spiced water and eat at once.",
@@ -54,7 +54,7 @@ id = "01a18bb5-de62-7321-8c50-e37b9ff38d38"
 name = "Bhel Puri"
 serves = 4
 prep_minutes = 20
-cook_minutes = 0
+cook_minutes = 20
 image = { version = "3c02ccf471cd", sizes = [400, 800], alt = "Bhel puri with sev, peanuts, onion and coriander" }
 cuisine = "street-food"
 courses = ["snacks-starters"]
@@ -77,7 +77,8 @@ ingredients = [
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Use a boiled potato that's cooled. Peel and dice it, and finely chop the onion, tomato, green chilli and coriander leaves.",
+  "Boil the potato in its skin over medium heat for 15 to 20 minutes, until a knife slides in easily, then cool.",
+  "Peel and dice the potato, and finely chop the onion, tomato, green chilli and coriander leaves.",
   "Toast the puffed rice in a dry pan over low heat for 2 minutes if it isn't crisp. Tip it into a large bowl.",
   "Add the potato, onion, tomato, green chilli, peanuts, chaat masala and salt and toss.",
   "Add the tamarind chutney and green chutney and toss quickly until everything is lightly coated.",
@@ -105,6 +106,8 @@ ingredients = [
   { id = "sev", amount = 1, unit = "cup" },
   { id = "tamarind-chutney", amount = 0.33, unit = "cup" },
   { id = "green-chutney", amount = 3, unit = "tbsp" },
+  { id = "garlic", amount = 6, unit = "clove" },
+  { id = "kashmiri-chilli-powder", amount = 1, unit = "tsp" },
   { id = "chaat-masala", amount = 1, unit = "tsp" },
   { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
@@ -113,12 +116,13 @@ ingredients = [
   { id = "water", amount = 0.33, unit = "cup" },
 ]
 steps = [
-  "Knead the all-purpose flour, semolina, salt and a spoonful of the oil with the water into a stiff dough. Rest for 15 minutes.",
+  "Knead the all-purpose flour, semolina, salt and a spoonful of the oil with most of the water into a stiff dough. Rest for 15 minutes.",
   "Roll the dough thinly and cut into rounds about 6 cm across. Prick each one all over with a fork so they stay flat.",
   "Heat the oil for deep frying over medium heat. Fry the rounds in batches for 2 to 3 minutes, until crisp and light golden. Drain and cool.",
   "Boil the potatoes in their skins for 15 to 20 minutes, until tender. Peel and mash them with the red chilli powder and salt.",
   "Finely chop the onion, raw mango and coriander leaves.",
-  "Lay the puris on a plate. Top each with a little potato, onion and raw mango, then drizzle the tamarind chutney and green chutney over.",
+  "Pound the garlic with the Kashmiri chilli powder, a little salt and the rest of the water to a thick red paste. This is the garlic chutney.",
+  "Lay the puris on a plate. Top each with a little potato, onion and raw mango, then dab on the garlic chutney and drizzle the tamarind chutney and green chutney over.",
   "Pile the sev on top, sprinkle the chaat masala and coriander leaves over and serve at once.",
 ]
 
@@ -165,7 +169,7 @@ id = "01a18bb5-de69-776f-86a4-4b86c00f9f3b"
 name = "Ragda Pattice"
 serves = 4
 prep_minutes = 20
-cook_minutes = 55
+cook_minutes = 85
 plan_ahead = { wait_minutes = 480, note = "soak overnight" }
 image = { version = "81ab9988d472", sizes = [400, 800], alt = "Ragda pattice, potato patties under white pea ragda with chutneys, onion and sev" }
 cuisine = "street-food"
@@ -194,7 +198,7 @@ ingredients = [
 ]
 steps = [
   "Rinse the dried white peas and soak them overnight in plenty of water. Drain.",
-  "Simmer the dried white peas with the water, turmeric and salt in a covered pan over medium-low heat for 40 minutes, until soft. Mash a few to thicken.",
+  "Simmer the dried white peas with the water, turmeric and salt in a covered pan over medium-low heat for 60 to 75 minutes, until they crush easily between your fingers. Mash a few against the side of the pan so the ragda turns thick but still pourable.",
   "Heat a spoonful of the oil in a pan over medium heat. Fry half the onion, chopped, the ginger garlic paste and green chillies for 3 minutes, then the tomato, chopped, the red chilli powder and garam masala for 3 minutes. Stir into the dried white peas and simmer for 5 minutes. This is the ragda.",
   "Boil the potatoes in their skins for 15 to 20 minutes, until tender. Peel, mash with the cornflour and salt and shape into patties about 7 cm across.",
   "Heat the rest of the oil on a griddle over medium heat. Fry the patties for 3 to 4 minutes per side, until golden and crisp.",
@@ -232,7 +236,7 @@ steps = [
   "Mix the onions with the salt and leave for 10 minutes, until they soften and release their juices.",
   "Add the gram flour, rice flour, green chillies, carom seeds, turmeric, red chilli powder and coriander leaves. Mix with your hands, squeezing the onions, until the flours cling to them without any added liquid.",
   "Heat the oil for deep frying over medium heat. Drop in small, loose clusters of the mixture and fry for 4 to 5 minutes, turning, until deep golden and very crisp.",
-  "Drain on paper towels. Taste one for salt and serve hot with fried green chillies or chutney.",
+  "Drain on paper towels. Taste one for salt and serve hot.",
 ]
 
 [[recipe]]
@@ -256,7 +260,8 @@ ingredients = [
   { id = "sev", amount = 0.5, unit = "cup" },
   { id = "garam-masala", amount = 1, unit = "tsp" },
   { id = "coriander-powder", amount = 1, unit = "tsp" },
-  { id = "kashmiri-chilli-powder", amount = 1.5, unit = "tsp" },
+  { id = "kashmiri-chilli-powder", amount = 2.5, unit = "tsp" },
+  { id = "garlic", amount = 6, unit = "clove" },
   { id = "fennel-seeds", amount = 0.5, unit = "tsp" },
   { id = "dried-coconut", amount = 2, unit = "tbsp" },
   { id = "butter", amount = 3, unit = "tbsp" },
@@ -267,10 +272,11 @@ ingredients = [
 ]
 steps = [
   "Boil the potatoes in their skins for 15 to 20 minutes, until tender. Peel and mash them.",
-  "Dry-roast the fennel seeds and dried coconut for 2 minutes, until fragrant, then grind with the garam masala, coriander powder and Kashmiri chilli powder. This is the dabeli masala.",
-  "Heat the oil in a pan over medium heat. Add the dabeli masala, half the tamarind chutney and the water and cook for 1 minute. Add the potatoes and salt and mix for 3 minutes, until thick.",
+  "Dry-roast the fennel seeds and dried coconut for 2 minutes, until fragrant, then grind with the garam masala, coriander powder and some of the Kashmiri chilli powder. This is the dabeli masala.",
+  "Pound the garlic with the rest of the Kashmiri chilli powder, a little salt and a few drops of the water to a thick red paste. This is the garlic chutney.",
+  "Heat the oil in a pan over medium heat. Add the dabeli masala, half the tamarind chutney and the rest of the water and cook for 1 minute. Add the potatoes and salt and mix for 3 minutes, until thick.",
   "Spread the potato mixture on a plate and top with the peanuts, pomegranate seeds, chopped coriander leaves and half the chopped onion.",
-  "Slit the pav, spread the rest of the tamarind chutney inside and fill each with a spoonful of the potato mixture and some of the rest of the onion.",
+  "Slit the pav, spread the rest of the tamarind chutney on one inside half and the garlic chutney on the other, then fill each with a spoonful of the potato mixture and some of the rest of the onion.",
   "Toast the pav in the butter on a griddle over medium heat for 1 minute per side, until crisp.",
   "Roll the edges in the sev and serve hot.",
 ]
@@ -330,7 +336,7 @@ pairs_with = ["01a188e4-2cf4-7621-bf6d-c0b7d6bd2ae4", "01a188e4-2cd3-7853-8804-0
 ingredients = [
   { id = "chickpeas", amount = 1, unit = "cup" },
   { id = "black-tea", amount = 1, unit = "tbsp" },
-  { id = "onion", amount = 2, unit = "medium" },
+  { id = "onion", amount = 3, unit = "medium" },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "green-chillies", amount = 2, unit = "piece" },
@@ -351,11 +357,11 @@ steps = [
   "Rinse the chickpeas and soak them overnight in plenty of water. Drain.",
   "Tie the black tea in a square of muslin. Simmer the chickpeas with most of the water, the tea bundle, bay leaf and salt in a covered pan over medium-low heat for 50 to 60 minutes, until very soft and dark. Discard the tea bundle.",
   "For the bhature, mix the all-purpose flour, semolina, sugar, baking soda and salt. Add the curd and a spoonful of the oil and knead with as much of the rest of the water as needed into a soft, smooth dough. Cover and rest for 2 hours.",
-  "Finely chop the onions and tomatoes. Heat a few spoonfuls of the oil in a heavy pan over medium heat and fry the onions for 8 minutes, until golden brown.",
+  "Finely chop two-thirds of the onions and all the tomatoes. Heat a few spoonfuls of the oil in a heavy pan over medium heat and fry the chopped onions for 8 minutes, until golden brown.",
   "Add the ginger garlic paste and green chillies for 1 minute, then the tomatoes, chole masala and red chilli powder and cook for 6 to 8 minutes, until the oil separates.",
   "Add the chickpeas with their liquid and simmer for 15 minutes, mashing a few, until thick and dark. Stir in the dry mango powder and taste for salt.",
   "Heat the rest of the oil for deep frying over medium-high heat. Roll balls of dough into ovals about 18 cm long and fry one at a time, pressing gently so it balloons, for 1 minute per side, until puffed and light golden.",
-  "Serve the bhature straight away with the hot chole and sliced onion.",
+  "Slice the rest of the onion into rings and serve the bhature straight away with the hot chole and the onion.",
 ]
 
 [[recipe]]
@@ -363,7 +369,7 @@ id = "01a18bb7-fec7-76e4-a122-5bb576888279"
 name = "Chole Kulche"
 serves = 4
 prep_minutes = 30
-cook_minutes = 60
+cook_minutes = 90
 plan_ahead = { wait_minutes = 600, note = "soak overnight" }
 image = { version = "a5f0cf364e19", sizes = [400, 800], alt = "Chole kulche, spiced white peas topped with onion and tomato beside soft kulchas" }
 cuisine = "street-food"
@@ -383,6 +389,8 @@ ingredients = [
   { id = "tamarind-chutney", amount = 2, unit = "tbsp" },
   { id = "lemon", amount = 1, unit = "small" },
   { id = "coriander-leaves", amount = 3, unit = "tbsp" },
+  { id = "mint", amount = 0.5, unit = "cup" },
+  { id = "tamarind", amount = 1, unit = "tbsp" },
   { id = "all-purpose-flour", amount = 2, unit = "cup" },
   { id = "curd", amount = 0.33, unit = "cup" },
   { id = "baking-powder", amount = 0.5, unit = "tsp" },
@@ -396,12 +404,14 @@ ingredients = [
 ]
 steps = [
   "Rinse the dried white peas and soak them overnight in plenty of water. Drain.",
-  "Simmer the dried white peas in most of the water with salt in a covered pan over medium-low heat for 35 to 40 minutes, until soft but whole. Drain and cool slightly.",
-  "For the kulche, mix the all-purpose flour, baking powder, baking soda, sugar and salt. Add the curd and oil and knead with enough of the rest of the water into a soft dough. Cover and rest for 2 hours.",
-  "Finely chop the onion, tomato, green chillies, ginger and coriander leaves. Toss with the dried white peas, cumin powder, red chilli powder, chaat masala, tamarind chutney, lemon juice and salt.",
+  "Simmer the dried white peas in most of the water with salt in a covered pan over medium-low heat for 60 to 70 minutes, until very soft. Do not drain. Mash a few against the side of the pan.",
+  "Grind the mint, tamarind, half the cumin powder and a little salt with a splash of the rest of the water to a smooth green paste.",
+  "For the kulche, mix the all-purpose flour, baking powder, baking soda, sugar and salt. Add the curd and half the oil and knead with enough of the rest of the water into a soft dough. Cover and rest for 2 hours.",
+  "Heat the rest of the oil in a pan over low heat, stir in the rest of the cumin powder and the red chilli powder for a few seconds, then add the dried white peas with their liquid and the mint paste and simmer for 5 minutes, until semi-thick and spoonable. Stir in the tamarind chutney.",
   "Roll balls of dough into rounds about 15 cm across. Press the nigella seeds and some coriander leaves on top.",
   "Cook on a hot griddle over medium heat for 1 to 2 minutes per side, until puffed with golden spots. Brush with the butter.",
-  "Taste the chole for salt and tang and serve with the hot kulche.",
+  "Finely chop the onion, tomato, green chillies, ginger and coriander leaves.",
+  "Ladle the hot chole into bowls, top with the onion, tomato, green chillies, ginger, chaat masala, the rest of the coriander leaves and a squeeze of the lemon, and serve with the hot kulche.",
 ]
 
 [[recipe]]
@@ -524,7 +534,7 @@ id = "01a18bb7-fed3-7ae4-892e-961a475bda0d"
 name = "Shakarkandi Chaat"
 serves = 4
 prep_minutes = 10
-cook_minutes = 30
+cook_minutes = 50
 image = { version = "122ce0f2c845", sizes = [400, 800], alt = "Shakarkandi chaat, roasted sweet potato cubes with green chilli and coriander" }
 cuisine = "street-food"
 courses = ["snacks-starters"]
@@ -542,7 +552,7 @@ ingredients = [
   { id = "oil", amount = 1, unit = "tbsp" },
 ]
 steps = [
-  "Heat the oven to 200°C. Scrub the sweet potatoes, rub them with the oil and roast on a tray for 25 to 30 minutes, until a knife slides in easily and the skins are blistered.",
+  "Heat the oven to 200°C. Scrub the sweet potatoes, rub them with the oil and roast on a tray for 40 to 50 minutes, turning once, until a knife slides in easily to the centre and the skins are blistered.",
   "Cool slightly, peel and cut into cubes about 2 cm across.",
   "Finely chop the green chilli and coriander leaves.",
   "Toss the sweet potato with the chaat masala, black salt, cumin powder, green chilli and lemon juice.",
@@ -622,9 +632,9 @@ courses = ["snacks-starters"]
 moods = ["tangy", "fresh-herby", "light"]
 also_known_as = ["sprout salad"]
 ingredients = [
-  { id = "sprouted-mung-beans", amount = 2, unit = "cup" },
-  { id = "onion", amount = 1, unit = "small" },
-  { id = "tomato", amount = 1, unit = "small" },
+  { id = "sprouted-mung-beans", amount = 3, unit = "cup" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
   { id = "cucumber", amount = 1, unit = "small" },
   { id = "green-chillies", amount = 1, unit = "piece" },
   { id = "lemon", amount = 1, unit = "small" },
@@ -690,20 +700,20 @@ courses = ["snacks-starters"]
 moods = ["spicy", "savoury"]
 ingredients = [
   { id = "pav", amount = 8, unit = "piece" },
-  { id = "onion", amount = 1, unit = "medium" },
-  { id = "tomato", amount = 2, unit = "medium" },
-  { id = "bell-pepper", amount = 1, unit = "small" },
-  { id = "ginger-garlic-paste", amount = 1, unit = "tsp" },
-  { id = "pav-bhaji-masala", amount = 2, unit = "tsp" },
-  { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
+  { id = "onion", amount = 2, unit = "medium" },
+  { id = "tomato", amount = 4, unit = "medium" },
+  { id = "bell-pepper", amount = 1, unit = "large" },
+  { id = "ginger-garlic-paste", amount = 2, unit = "tsp" },
+  { id = "pav-bhaji-masala", amount = 4, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
   { id = "butter", amount = 4, unit = "tbsp" },
   { id = "lemon", amount = 1, unit = "small" },
   { id = "coriander-leaves", amount = 3, unit = "tbsp" },
   { id = "salt", to_taste = true },
 ]
 steps = [
-  "Finely chop the onion, tomatoes, bell pepper and coriander leaves.",
-  "Melt half the butter on a griddle or wide pan over medium heat. Fry the onion for 3 minutes, then the ginger garlic paste for 1 minute.",
+  "Finely chop the onions, tomatoes, bell pepper and coriander leaves.",
+  "Melt half the butter on a griddle or wide pan over medium heat. Fry the onions for 3 minutes, until soft, then the ginger garlic paste for 1 minute.",
   "Add the bell pepper for 2 minutes, then the tomatoes, pav bhaji masala, red chilli powder and salt. Cook for 5 minutes, mashing, until thick and jammy. Stir in most of the coriander leaves and the lemon juice.",
   "Slit the pav, leaving one side joined. Melt the rest of the butter on the griddle and press the pav in it, cut side down, for 1 minute.",
   "Open each pav, spoon the masala inside and press the outside into the masala left on the griddle. Toast for 1 minute per side, until crisp.",
@@ -729,8 +739,8 @@ ingredients = [
 ]
 steps = [
   "Leave the butter out until soft enough to spread.",
-  "Split the pav and spread the butter thickly over the cut sides.",
-  "Sprinkle a little sugar over the butter on each half.",
-  "Toast the halves cut side down on a griddle over medium heat for 1 to 2 minutes, until the butter melts in and the edges are golden.",
-  "Close the pav and serve warm.",
+  "Beat the softened butter with the sugar for 2 to 3 minutes, until pale, creamy and fluffy.",
+  "Warm the pav on a griddle over low heat for about 1 minute, turning, until warm and soft but not crisp.",
+  "Slit each pav, leaving one side joined, and spread the whipped butter thickly over both cut sides.",
+  "Close the pav and serve at once, before the butter melts.",
 ]

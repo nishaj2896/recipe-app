@@ -49,7 +49,7 @@ ingredients = [
   { id = "cornflour", amount = 1, unit = "tbsp" },
   { id = "curd", amount = 0.25, unit = "cup" },
   { id = "baking-soda", amount = 0.25, unit = "tsp" },
-  { id = "sugar", amount = 1.5, unit = "cup" },
+  { id = "sugar", amount = 1, unit = "cup" },
   { id = "saffron", amount = 1, unit = "pinch" },
   { id = "green-cardamom", amount = 3, unit = "piece" },
   { id = "lemon", amount = 1, unit = "small" },
@@ -155,7 +155,8 @@ id = "01a18bb7-ff09-7067-926b-c53771dab39b"
 name = "Coconut Barfi"
 serves = 8
 prep_minutes = 10
-cook_minutes = 25
+cook_minutes = 30
+plan_ahead = { wait_minutes = 180, note = "let it set for 3 hours before cutting" }
 image = { version = "7a0ba11464bd", sizes = [400, 800], alt = "Four squares of coconut barfi with chopped pistachios" }
 cuisine = "west-indian"
 courses = ["desserts"]
@@ -164,17 +165,17 @@ also_known_as = ["nariyal barfi"]
 ingredients = [
   { id = "coconut", amount = 2, unit = "cup" },
   { id = "sugar", amount = 0.75, unit = "cup" },
-  { id = "milk", amount = 0.5, unit = "cup" },
+  { id = "milk", amount = 1, unit = "cup" },
   { id = "ghee", amount = 1, unit = "tbsp" },
   { id = "green-cardamom", amount = 3, unit = "piece" },
   { id = "pistachios", amount = 10, unit = "piece" },
 ]
 steps = [
   "Grease a tray about 15 cm square with a little of the ghee.",
-  "Cook the coconut and milk in a heavy pan over medium-low heat for 8 minutes, stirring, until the milk is absorbed.",
+  "Cook the coconut and milk in a heavy pan over medium-low heat for 12 to 15 minutes, stirring every few minutes, until the milk is absorbed and the coconut is soft.",
   "Add the sugar and stir constantly for 10 to 12 minutes, until the mixture thickens, turns glossy and starts to leave the sides of the pan in one mass.",
   "Stir in the rest of the ghee and the crushed cardamom seeds.",
-  "Spread it in the tray, press flat and scatter the chopped pistachios over. Cool for 30 minutes, then cut into squares and serve.",
+  "Spread it in the tray, press flat and scatter the chopped pistachios over, pressing them in lightly. Leave for about 3 hours, until cool and firm, then cut into squares and serve.",
 ]
 
 [[recipe]]
@@ -277,7 +278,7 @@ ingredients = [
   { id = "khoa", amount = 200, unit = "g" },
   { id = "sugar", amount = 0.33, unit = "cup" },
   { id = "desiccated-coconut", amount = 2, unit = "tbsp" },
-  { id = "almonds", amount = 10, unit = "piece" },
+  { id = "almonds", amount = 25, unit = "piece" },
   { id = "raisins", amount = 1, unit = "tbsp" },
   { id = "green-cardamom", amount = 3, unit = "piece" },
   { id = "oil", amount = 2, unit = "cup" },
@@ -523,7 +524,7 @@ also_known_as = ["poha kheer"]
 ingredients = [
   { id = "flattened-rice", amount = 0.5, unit = "cup" },
   { id = "milk", amount = 4, unit = "cup" },
-  { id = "jaggery", amount = 0.5, unit = "cup" },
+  { id = "jaggery", amount = 0.75, unit = "cup" },
   { id = "ghee", amount = 2, unit = "tbsp" },
   { id = "green-cardamom", amount = 3, unit = "piece" },
   { id = "cashews", amount = 10, unit = "piece" },
@@ -533,6 +534,6 @@ steps = [
   "Heat the ghee in a heavy pan over medium heat. Fry the cashews and raisins for 1 minute, until golden. Lift them out.",
   "Fry the flattened rice in the same ghee for 2 to 3 minutes, until crisp and fragrant.",
   "Add the milk and simmer on low heat for 12 to 15 minutes, stirring often, until the flattened rice is soft and the milk has thickened.",
-  "Take it off the heat for 2 minutes, then stir in the grated jaggery until it melts. Adding it off the heat stops the milk splitting.",
+  "Take it off the heat and leave for 8 to 10 minutes, until warm rather than hot. Stir in the grated jaggery until it melts. Adding it to warm milk stops the milk splitting.",
   "Stir in the crushed cardamom seeds, cashews and raisins. Taste for sweetness and serve warm.",
 ]

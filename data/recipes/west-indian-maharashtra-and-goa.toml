@@ -86,7 +86,7 @@ id = "01a18b58-52db-7585-b481-44042529cb38"
 name = "Sabudana Khichdi"
 serves = 3
 prep_minutes = 10
-cook_minutes = 15
+cook_minutes = 30
 plan_ahead = { wait_minutes = 360, note = "soak for 6 hours" }
 image = { version = "24a02f20e4ef", sizes = [400, 800], alt = "Sabudana khichdi with potato, peanuts, curry leaves and coriander" }
 cuisine = "west-indian"
@@ -123,7 +123,7 @@ id = "01a18b58-52dd-78d4-ba6d-1ff6c2167cf8"
 name = "Sabudana Vada"
 serves = 4
 prep_minutes = 20
-cook_minutes = 25
+cook_minutes = 40
 plan_ahead = { wait_minutes = 360, note = "soak for 6 hours" }
 image = { version = "1f0951e3730d", sizes = [400, 800], alt = "Sabudana vadas with peanuts, one broken open" }
 cuisine = "west-indian"
@@ -209,12 +209,12 @@ weather = ["rainy-day-cosy"]
 also_known_as = ["misal"]
 pairs_with = ["01a18b6c-22f9-7a57-91ea-b67fd75e931c", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Masala Chaas, Masala Chai
 ingredients = [
-  { id = "moth-beans", amount = 1, unit = "cup" },
+  { id = "moth-beans", amount = 0.67, unit = "cup" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "dried-coconut", amount = 2, unit = "tbsp" },
-  { id = "goda-masala", amount = 2, unit = "tsp" },
+  { id = "goda-masala", amount = 1.5, unit = "tbsp" },
   { id = "red-chilli-powder", amount = 2, unit = "tsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "mustard-seeds", amount = 1, unit = "tsp" },
@@ -321,7 +321,7 @@ ingredients = [
 ]
 steps = [
   "Boil the potatoes for 15 to 20 minutes, until just fork-tender but not waterlogged, then peel and mash them roughly.",
-  "Crush a quarter of the green chillies, the ginger and half the garlic into a coarse paste.",
+  "Crush a few of the green chillies, the ginger and half the garlic into a coarse paste.",
   "Heat a spoonful of the oil in a pan over medium heat. Add the mustard seeds and let them pop, then the curry leaves and the paste, and stir for 1 minute.",
   "Add half the turmeric, the potatoes, coriander leaves and salt and mix well. Let it cool, then shape into balls about the size of a golf ball, flattening them slightly.",
   "For the dry chutney, toast the dried coconut and the rest of the garlic in a dry pan for 2 minutes, until golden. Pound with the red chilli powder and salt to a coarse powder.",
@@ -338,7 +338,7 @@ id = "01a18b58-52e9-7d25-bb8c-9e37f438b093"
 name = "Batata Vada"
 serves = 4
 prep_minutes = 25
-cook_minutes = 25
+cook_minutes = 40
 image = { version = "345ac1497207", sizes = [400, 800], alt = "Batata vada, one broken open to show the spiced potato filling" }
 cuisine = "west-indian"
 courses = ["snacks-starters"]
@@ -364,7 +364,7 @@ ingredients = [
   { id = "water", amount = 0.5, unit = "cup" },
 ]
 steps = [
-  "Boil the potatoes until tender, then peel and mash them roughly.",
+  "Boil the potatoes over medium heat for 15 to 20 minutes, until a knife slides in easily but they are not mushy. Peel and mash them roughly.",
   "Crush the green chillies, ginger and garlic into a coarse paste.",
   "Heat a spoonful of the oil in a pan over medium heat. Add the mustard seeds and let them pop, then the curry leaves and the paste, and stir for 1 minute.",
   "Add half the turmeric, the potatoes, coriander leaves, lemon juice and salt and mix well. Cool, then shape into balls about the size of a golf ball.",
@@ -415,7 +415,7 @@ id = "01a18b58-52ed-7728-a8e5-5b7e96897b9b"
 name = "Zunka"
 serves = 4
 prep_minutes = 10
-cook_minutes = 20
+cook_minutes = 25
 cuisine = "west-indian"
 courses = ["sides"]
 moods = ["spicy", "savoury"]
@@ -435,7 +435,7 @@ ingredients = [
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "oil", amount = 3, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 0.5, unit = "cup" },
+  { id = "water", amount = 1, unit = "cup" },
 ]
 steps = [
   "Chop the onions, green chillies, garlic and coriander leaves finely.",
@@ -444,7 +444,7 @@ steps = [
   "Add the garlic, green chillies, curry leaves and asafoetida and stir for 1 minute.",
   "Add the onions and cook for 5 to 6 minutes, until soft and light golden. Stir in the turmeric and red chilli powder.",
   "Add the roasted gram flour and salt and stir for 2 minutes. Sprinkle over the water a little at a time, stirring, until it forms a moist, crumbly mixture.",
-  "Cover and cook on low heat for 5 minutes, stirring once or twice, until it is cooked through and no longer tastes raw.",
+  "Cover and cook on low heat for 8 to 10 minutes, stirring and breaking up lumps two or three times, until it is moist, crumbly and no longer tastes raw.",
   "Scatter the coriander leaves over, taste for salt and serve hot with bhakri or roti.",
 ]
 
@@ -453,14 +453,14 @@ id = "01a18b58-52ef-72a8-9775-0ca9b1b2a302"
 name = "Pithla Bhakri"
 serves = 4
 prep_minutes = 15
-cook_minutes = 30
+cook_minutes = 50
 cuisine = "west-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury", "comforting"]
 also_known_as = ["pithla"]
 pairs_with = ["01a188e4-2cd9-7089-b3e0-c0fefca8075b", "01a18b6c-22f9-7a57-91ea-b67fd75e931c"]  # Laccha Onion, Masala Chaas
 ingredients = [
-  { id = "gram-flour", amount = 0.5, unit = "cup" },
+  { id = "gram-flour", amount = 1, unit = "cup" },
   { id = "sorghum-flour", amount = 2, unit = "cup" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "green-chillies", amount = 3, unit = "piece" },
@@ -472,10 +472,10 @@ ingredients = [
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "oil", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 3, unit = "cup" },
+  { id = "water", amount = 4.5, unit = "cup" },
 ]
 steps = [
-  "For the bhakri, put the sorghum flour in a bowl with some of the salt. Bring half the water to a boil, add it slowly and mix with a spoon, then knead into a smooth, soft dough.",
+  "For the bhakri, put the sorghum flour in a bowl with some of the salt. Bring a third of the water to a boil, add it slowly and mix with a spoon, then knead into a smooth, soft dough.",
   "Take a ball of dough about 6 cm across. On a floured board, pat it out with your palm, turning, into a round about 5 mm thick.",
   "Cook it on a hot griddle over medium heat for 2 minutes. Wipe the top with a wet hand, flip and cook for 2 minutes more, then hold it over a flame for a few seconds, until it puffs in spots. Repeat with the rest.",
   "For the pithla, whisk the gram flour with the rest of the water and salt into a smooth, thin batter.",
@@ -499,7 +499,7 @@ pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a18b58-52f6-7b8b-b0da-a
 ingredients = [
   { id = "small-brinjal", amount = 500, unit = "g" },
   { id = "peanuts", amount = 0.25, unit = "cup" },
-  { id = "dried-coconut", amount = 0.25, unit = "cup" },
+  { id = "dried-coconut", amount = 0.5, unit = "cup" },
   { id = "sesame-seeds", amount = 1, unit = "tbsp" },
   { id = "onion", amount = 2, unit = "medium" },
   { id = "goda-masala", amount = 2, unit = "tsp" },
@@ -538,7 +538,7 @@ moods = ["spicy", "savoury"]
 also_known_as = ["matki chi usal"]
 pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a18b6c-22f9-7a57-91ea-b67fd75e931c"]  # Phulka, Masala Chaas
 ingredients = [
-  { id = "moth-beans", amount = 1, unit = "cup" },
+  { id = "moth-beans", amount = 0.67, unit = "cup" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tsp" },
@@ -580,7 +580,7 @@ ingredients = [
   { id = "toor-dal", amount = 1, unit = "cup" },
   { id = "tamarind", amount = 1, unit = "tsp" },
   { id = "jaggery", amount = 1, unit = "tbsp" },
-  { id = "goda-masala", amount = 1.5, unit = "tsp" },
+  { id = "goda-masala", amount = 1, unit = "tbsp" },
   { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "mustard-seeds", amount = 1, unit = "tsp" },
@@ -649,7 +649,7 @@ ingredients = [
   { id = "french-beans", amount = 10, unit = "piece" },
   { id = "peas", amount = 0.25, unit = "cup" },
   { id = "onion", amount = 1, unit = "medium" },
-  { id = "goda-masala", amount = 2, unit = "tsp" },
+  { id = "goda-masala", amount = 1.5, unit = "tbsp" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "mustard-seeds", amount = 1, unit = "tsp" },
@@ -893,7 +893,7 @@ ingredients = [
   { id = "bombay-duck", amount = 500, unit = "g" },
   { id = "rice-flour", amount = 0.25, unit = "cup" },
   { id = "semolina", amount = 0.25, unit = "cup" },
-  { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tbsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "lemon", amount = 1, unit = "medium" },
@@ -925,7 +925,7 @@ ingredients = [
   { id = "kingfish", amount = 500, unit = "g" },
   { id = "rice-flour", amount = 0.25, unit = "cup" },
   { id = "semolina", amount = 0.25, unit = "cup" },
-  { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 3, unit = "tsp" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "tamarind", amount = 1, unit = "tsp" },
@@ -1087,7 +1087,7 @@ also_known_as = ["ukadiche modak"]
 ingredients = [
   { id = "rice-flour", amount = 1, unit = "cup" },
   { id = "coconut", amount = 1.5, unit = "cup" },
-  { id = "jaggery", amount = 0.75, unit = "cup" },
+  { id = "jaggery", amount = 1, unit = "cup" },
   { id = "green-cardamom", amount = 4, unit = "piece" },
   { id = "nutmeg", amount = 1, unit = "pinch" },
   { id = "poppy-seeds", amount = 1, unit = "tsp" },
@@ -1320,7 +1320,7 @@ id = "01a18b58-5322-7611-af58-ebf730607c10"
 name = "Sorpotel"
 serves = 6
 prep_minutes = 30
-cook_minutes = 90
+cook_minutes = 105
 plan_ahead = { wait_minutes = 1440, note = "rest for 1 day" }
 image = { version = "8004b2ad3dc3", sizes = [400, 800], alt = "Bowl of dark Goan pork sorpotel" }
 cuisine = "west-indian"
@@ -1330,7 +1330,8 @@ pairs_with = ["01a18b54-81cc-797d-9841-68d1b732760a", "01a15175-3c2e-777b-bda3-6
 ingredients = [
   { id = "pork", amount = 1, unit = "kg" },
   { id = "pork-belly", amount = 250, unit = "g" },
-  { id = "dried-red-chillies", amount = 12, unit = "piece" },
+  { id = "pork-liver", amount = 250, unit = "g" },
+  { id = "dried-red-chillies", amount = 25, unit = "piece" },
   { id = "garlic", amount = 12, unit = "clove" },
   { id = "ginger", amount = 1, unit = "piece" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
@@ -1349,13 +1350,14 @@ ingredients = [
 ]
 steps = [
   "Put the pork and pork belly in a pot with the water and salt. Simmer for 25 minutes, until just cooked. Lift out the meat and keep the broth.",
-  "Cool the meat, then cut it into very small cubes, about 1 cm across.",
+  "Add the pork liver to the same broth and simmer for 10 to 15 minutes, until firm enough to cut, then lift it out.",
+  "Cool the meat and pork liver, then cut them into very small cubes, about 1 cm across.",
   "Soak the dried red chillies and tamarind in the white vinegar for 20 minutes. Grind with the garlic, ginger, cumin seeds, black pepper, cloves, cinnamon and turmeric into a smooth paste.",
   "Chop the onions finely and slit the green chillies.",
   "Heat the oil in a heavy pot over medium heat. Fry the pork belly cubes for 8 minutes, until they release their fat and brown.",
   "Add the onions and green chillies and cook for 8 minutes, until golden.",
   "Add the paste and fry for 5 minutes, until the oil separates.",
-  "Add the rest of the meat and enough of the broth to make a thick gravy. Simmer on low heat for 30 to 40 minutes, stirring often, until it is thick and dark.",
+  "Add the rest of the meat and the pork liver and enough of the broth to make a thick gravy. Simmer on low heat for 30 to 40 minutes, stirring often, until it is thick and dark.",
   "Stir in the sugar, taste and balance the salt and sourness. Cool, cover and refrigerate for a day so the flavours develop, then reheat gently and serve with sannas or chapati.",
 ]
 
@@ -1414,17 +1416,17 @@ ingredients = [
   { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
-  { id = "lime", amount = 1, unit = "medium" },
+  { id = "lime", amount = 2, unit = "medium" },
   { id = "oil", amount = 0.33, unit = "cup" },
   { id = "salt", to_taste = true },
 ]
 steps = [
   "Peel and devein the prawns, leaving the tails on. Pat them dry.",
-  "Mix the ginger garlic paste, red chilli powder, turmeric, the lime juice and salt. Toss the prawns in it and leave for 15 minutes.",
+  "Mix the ginger garlic paste, red chilli powder, turmeric, the juice of half the limes and salt. Toss the prawns in it and leave for 15 minutes.",
   "Spread the semolina on a plate and press each prawn into it to coat it well.",
   "Heat the oil in a frying pan over medium-high heat.",
   "Fry the prawns in batches for 1 to 2 minutes per side, until the crust is golden and crisp and the prawns are pink.",
-  "Drain on paper and serve hot with lime wedges.",
+  "Drain on paper and serve hot with the rest of the limes cut into wedges.",
 ]
 
 [[recipe]]
@@ -1528,4 +1530,92 @@ steps = [
   "Add the amaranth leaves, the water and the salt, cover and cook on low heat for 8 to 10 minutes, stirring now and then, until the leaves are soft and the dal is tender.",
   "Uncover and cook for 2 minutes, until any liquid has dried up.",
   "Stir in the coconut. Taste and add more salt if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-eba5-7354-b5f9-c4d6b18790e1"
+name = "Aluchi Patal Bhaji"
+serves = 3
+prep_minutes = 30
+cook_minutes = 35
+plan_ahead = { wait_minutes = 120, note = "soak the chana dal and peanuts" }
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["tangy", "sweet-sour", "comforting"]
+weather = ["rainy-day-cosy"]
+also_known_as = ["alu chi patal bhaji", "colocasia leaf bhaji", "aluchi bhaji"]
+pairs_with = ["01a18b58-52f8-7dc1-aa5b-d45b61ab1754", "01a18b58-52fa-742f-b1e2-58aca6a96e01", "01a18b5a-d32d-7abf-acf8-0c6a378df2fa"]  # Varan Bhaat, Masale Bhaat, Bajra Rotla
+ingredients = [
+  { id = "chana-dal", amount = 0.333, unit = "cup" },
+  { id = "peanuts", amount = 0.25, unit = "cup" },
+  { id = "water", amount = 750, unit = "ml" },
+  { id = "colocasia-leaves", amount = 12, unit = "piece" },
+  { id = "garlic", amount = 4, unit = "clove" },
+  { id = "green-chillies", amount = 3, unit = "piece" },
+  { id = "tamarind", amount = 1, unit = "tbsp" },
+  { id = "gram-flour", amount = 2, unit = "tbsp" },
+  { id = "jaggery", amount = 1, unit = "tbsp" },
+  { id = "goda-masala", amount = 1, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 1, unit = "tsp" },
+  { id = "asafoetida", amount = 1, unit = "pinch" },
+]
+steps = [
+  "Rinse the chana dal and peanuts and soak them in plenty of water for 2 hours.",
+  "Wash the colocasia leaves, cut out the thick central ribs and chop the leaves and tender stalks finely.",
+  "Slice the garlic and slit the green chillies.",
+  "Drain the chana dal and peanuts and pressure-cook them with the colocasia leaves, the tamarind and most of the water for 3 whistles, about 12 minutes, until the leaves melt and the dal is soft.",
+  "Whisk the gram flour with the rest of the water to a smooth slurry.",
+  "Stir the slurry, jaggery, goda masala, red chilli powder, turmeric and salt into the pot and simmer for 8 to 10 minutes, stirring often, until it thickens to a pourable stew.",
+  "Heat the oil in a small pan over medium heat, add the mustard seeds and let them pop for 30 seconds, until they stop crackling.",
+  "Add the garlic, green chillies and asafoetida and fry for 1 minute, until the garlic turns golden.",
+  "Pour the tempering over the bhaji and stir it in.",
+  "Taste and add more salt or jaggery if needed. Serve hot.",
+]
+
+[[recipe]]
+id = "01a2413c-eba7-7310-abdb-a1ae82c80249"
+name = "Chavli Usal"
+serves = 4
+prep_minutes = 20
+cook_minutes = 35
+plan_ahead = { wait_minutes = 480, note = "soak the black-eyed peas overnight" }
+cuisine = "west-indian"
+courses = ["mains"]
+moods = ["spicy", "hearty", "savoury"]
+weather = ["rainy-day-cosy"]
+also_known_as = ["chawli usal", "black-eyed pea usal"]
+pairs_with = ["01a18b58-52fa-742f-b1e2-58aca6a96e01", "01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a18bae-8f44-7c2a-a430-1b91b02ba245"]  # Masale Bhaat, Phulka, Kokum Sharbat
+ingredients = [
+  { id = "black-eyed-peas", amount = 1, unit = "cup" },
+  { id = "water", amount = 600, unit = "ml" },
+  { id = "onion", amount = 1, unit = "medium" },
+  { id = "tomato", amount = 1, unit = "medium" },
+  { id = "coconut", amount = 0.25, unit = "cup" },
+  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "ginger", amount = 5, unit = "g" },
+  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "mustard-seeds", amount = 1, unit = "tsp" },
+  { id = "curry-leaves", amount = 1, unit = "sprig" },
+  { id = "goda-masala", amount = 2, unit = "tsp" },
+  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "turmeric", amount = 0.5, unit = "tsp" },
+  { id = "jaggery", amount = 1, unit = "tsp" },
+  { id = "salt", to_taste = true },
+  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
+]
+steps = [
+  "Rinse the black-eyed peas and soak them overnight in plenty of water.",
+  "Drain the black-eyed peas and pressure-cook them with most of the water for 2 whistles, about 8 minutes, until tender but still whole.",
+  "Finely chop the onion and the tomato.",
+  "Dry-roast the coconut in a pan over medium-low heat for 3 to 4 minutes, until golden, then grind it with the garlic, ginger and the rest of the water to a paste.",
+  "Heat the oil in a heavy pan over medium heat, add the mustard seeds and curry leaves and fry for 30 seconds, until the seeds pop.",
+  "Add the onion and cook for 5 minutes, until golden.",
+  "Add the coconut paste, goda masala, red chilli powder and turmeric and cook for 3 minutes, until the oil shows at the edges.",
+  "Add the tomato and cook for 3 minutes, until soft.",
+  "Add the black-eyed peas with their cooking water, the jaggery and the salt, and simmer for 10 minutes, until the gravy is thick.",
+  "Stir in the chopped coriander leaves. Taste and add more salt if needed. Serve hot.",
 ]

@@ -46,6 +46,7 @@ READY_MADE_WITH_ALLIUMS: frozenset[str] = frozenset(
         "fish-masala",
         "fish-stock",
         "green-chutney",
+        "green-curry-paste",
         "harissa",
         "hoisin-sauce",
         "hot-sauce",
@@ -57,6 +58,7 @@ READY_MADE_WITH_ALLIUMS: frozenset[str] = frozenset(
         "kitchen-king-masala",
         "lemon-pepper",
         "mango-chutney",
+        "massaman-curry-paste",
         "meat-filled-pasta",
         "meat-masala",
         "mixed-vegetable-pickle",
@@ -82,6 +84,7 @@ READY_MADE_WITH_ALLIUMS: frozenset[str] = frozenset(
         "vegetable-stock",
         "vegetarian-thai-red-curry-paste",
         "worcestershire-sauce",
+        "yellow-curry-paste",
     }
 )
 
@@ -113,6 +116,7 @@ NOT_HALAL_IDS: frozenset[str] = frozenset(
         "pork",
         "ponzu",  # made with mirin
         "pork-belly",
+        "pork-liver",
         "prosciutto",
         "red-wine",
         "rennet",  # animal rennet; cheeses stay (most use microbial rennet)

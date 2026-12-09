@@ -93,7 +93,7 @@ id = "01a18b5a-d30e-73db-bf94-a416b22a5d03"
 name = "Khandvi"
 serves = 4
 prep_minutes = 10
-cook_minutes = 20
+cook_minutes = 25
 image = { version = "fe573fdd357d", sizes = [400, 800], alt = "Khandvi rolls with a mustard seed tempering, grated coconut and curry leaves" }
 cuisine = "west-indian"
 courses = ["snacks-starters"]
@@ -101,8 +101,8 @@ moods = ["light", "savoury"]
 also_known_as = ["patuli"]
 pairs_with = ["01a188e4-2cd5-7b59-9694-5bb15b2ee30c", "01a15175-3c27-73b4-819d-e09422b77b02"]  # Mint Chutney, Masala Chai
 ingredients = [
-  { id = "gram-flour", amount = 0.5, unit = "cup" },
-  { id = "curd", amount = 0.5, unit = "cup" },
+  { id = "gram-flour", amount = 1, unit = "cup" },
+  { id = "curd", amount = 1, unit = "cup" },
   { id = "ginger", amount = 1, unit = "piece" },
   { id = "green-chillies", amount = 1, unit = "piece" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
@@ -113,13 +113,13 @@ ingredients = [
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "oil", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
-  { id = "water", amount = 1, unit = "cup" },
+  { id = "water", amount = 2, unit = "cup" },
 ]
 steps = [
   "Grease the backs of a few large steel plates or a clean counter with a little of the oil.",
   "Grind the ginger and green chilli to a paste.",
   "Whisk the gram flour, curd, the water, turmeric, the ginger paste and salt until completely smooth with no lumps.",
-  "Cook the batter in a heavy pan over medium-low heat for 8 to 10 minutes, stirring constantly, until it turns thick and glossy. To test, spread a little thinly on a plate; after a minute it should peel off cleanly in a roll.",
+  "Cook the batter in a heavy pan over medium-low heat for 12 to 15 minutes, stirring constantly, until it turns thick and glossy. To test, spread a little thinly on a plate; after a minute it should peel off cleanly in a roll.",
   "Working quickly, spread the hot batter very thinly over the greased plates with a spatula.",
   "Let it set for 5 minutes. Cut into strips about 5 cm wide and roll each strip up tightly.",
   "Heat the rest of the oil in a small pan. Fry the mustard seeds until they pop, then the sesame seeds and curry leaves for 10 seconds.",
@@ -129,7 +129,7 @@ steps = [
 [[recipe]]
 id = "01a18b5a-d310-7929-af02-f0bb00d619e7"
 name = "Handvo"
-serves = 6
+serves = 4
 prep_minutes = 20
 cook_minutes = 50
 plan_ahead = { wait_minutes = 780, note = "soak and ferment overnight" }
@@ -265,7 +265,7 @@ ingredients = [
 ]
 steps = [
   "Crush the black pepper and carom seeds coarsely.",
-  "Mix the gram flour with the pepper and carom seeds, baking soda, turmeric, a spoonful of the oil and salt. Add the water a little at a time and knead into a stiff but smooth dough.",
+  "Mix the gram flour with the pepper and carom seeds, baking soda, turmeric and salt. Rub in some of the oil until the flour holds together like damp sand when pressed in your fist. Add the water a little at a time and knead into a stiff but smooth dough.",
   "Knead well for 5 minutes with oiled hands, until pliable. Rest for 10 minutes.",
   "Take a lump of dough about 3 cm across. Put it on an oiled wooden board and push it away from you with the heel of your palm into a long, thin strip. Lift it off the board with a knife.",
   "Heat the rest of the oil for deep frying over medium heat.",
@@ -290,13 +290,13 @@ ingredients = [
   { id = "whole-wheat-flour", amount = 1, unit = "cup" },
   { id = "gram-flour", amount = 0.25, unit = "cup" },
   { id = "semolina", amount = 2, unit = "tbsp" },
-  { id = "fenugreek-leaves", amount = 1, unit = "cup" },
+  { id = "fenugreek-leaves", amount = 2, unit = "cup" },
   { id = "curd", amount = 2, unit = "tbsp" },
   { id = "ginger", amount = 1, unit = "piece" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
   { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
-  { id = "sugar", amount = 1, unit = "tsp" },
+  { id = "sugar", amount = 2, unit = "tsp" },
   { id = "lemon", amount = 1, unit = "small" },
   { id = "baking-soda", amount = 1, unit = "pinch" },
   { id = "mustard-seeds", amount = 1, unit = "tsp" },
@@ -385,8 +385,7 @@ pairs_with = ["01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a18b6c-22f9-7a57-91ea-b
 ingredients = [
   { id = "tomato", amount = 4, unit = "medium" },
   { id = "sev", amount = 1, unit = "cup" },
-  { id = "onion", amount = 1, unit = "small" },
-  { id = "garlic", amount = 3, unit = "clove" },
+  { id = "ginger", amount = 1, unit = "piece" },
   { id = "mustard-seeds", amount = 1, unit = "tsp" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
   { id = "asafoetida", amount = 1, unit = "pinch" },
@@ -400,9 +399,9 @@ ingredients = [
   { id = "water", amount = 0.5, unit = "cup" },
 ]
 steps = [
-  "Chop the tomatoes, onion and garlic.",
+  "Chop the tomatoes and finely chop the ginger.",
   "Heat the oil in a pan over medium heat. Fry the mustard seeds and cumin seeds until they pop, then the asafoetida.",
-  "Add the onion and garlic and cook for 4 minutes, until soft.",
+  "Add the ginger and fry for 30 seconds, until the raw smell goes.",
   "Add the tomatoes, turmeric, red chilli powder, coriander powder and salt. Cook for 6 to 8 minutes, until the tomatoes break down into a thick sauce.",
   "Add the water and jaggery and simmer for 3 minutes.",
   "Turn off the heat. Stir in the sev just before serving so it stays slightly crunchy.",
@@ -496,7 +495,7 @@ moods = ["sweet", "tangy", "creamy"]
 pairs_with = ["01a188e4-2cce-7282-8ab9-28675b97891a", "01a18b5a-d31f-7cbf-aa46-53574c3a3ee7"]  # Khichdi, Bhindi Sambhariya
 ingredients = [
   { id = "curd", amount = 1, unit = "cup" },
-  { id = "gram-flour", amount = 2, unit = "tbsp" },
+  { id = "gram-flour", amount = 3.5, unit = "tbsp" },
   { id = "sugar", amount = 1, unit = "tbsp" },
   { id = "ginger", amount = 1, unit = "piece" },
   { id = "green-chillies", amount = 2, unit = "piece" },
@@ -557,7 +556,7 @@ ingredients = [
   { id = "water", amount = 4, unit = "cup" },
 ]
 steps = [
-  "Rinse the toor dal in several changes of water. Soak the peanuts for 30 minutes.",
+  "Rinse the toor dal in several changes of water until the water runs clear.",
   "Pressure cook the dal and peanuts with half the water and the turmeric for 3 to 4 whistles, until soft. Whisk the dal smooth.",
   "Chop the tomato and grind the ginger and green chillies to a paste.",
   "Add the rest of the water, the tomato, ginger paste, jaggery, kokum, red chilli powder and salt to the dal. Simmer for 10 minutes, until it is thin and the flavours have blended.",
@@ -580,8 +579,8 @@ also_known_as = ["dal dhokali"]
 pairs_with = ["01a18b6c-22f9-7a57-91ea-b67fd75e931c", "01a15175-3c2e-777b-bda3-6dd751f0fa1c"]  # Masala Chaas, Kachumber Salad
 ingredients = [
   { id = "toor-dal", amount = 0.75, unit = "cup" },
-  { id = "whole-wheat-flour", amount = 1, unit = "cup" },
-  { id = "gram-flour", amount = 2, unit = "tbsp" },
+  { id = "whole-wheat-flour", amount = 0.75, unit = "cup" },
+  { id = "gram-flour", amount = 1.5, unit = "tbsp" },
   { id = "peanuts", amount = 2, unit = "tbsp" },
   { id = "jaggery", amount = 1.5, unit = "tbsp" },
   { id = "kokum", amount = 3, unit = "piece" },
@@ -742,13 +741,14 @@ ingredients = [
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "oil", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
+  { id = "water", amount = 0.25, unit = "cup" },
 ]
 steps = [
   "Rinse the chana dal and soak it for 4 hours. Drain well.",
   "Grind it with the ginger, green chillies and garlic into a coarse paste, without adding liquid.",
   "Spread the paste on a greased plate and steam for 15 to 18 minutes, until set and a knife comes out clean. Cool, then crumble it finely with your fingers.",
-  "Heat the oil in a wide pan over medium heat. Fry the mustard seeds until they pop, then the sesame seeds, asafoetida and turmeric for 10 seconds.",
-  "Add the crumbled dal, sugar, lemon juice and salt and toss on low heat for 3 minutes, until mixed and warm.",
+  "Heat the oil in a wide pan over medium heat. Fry the mustard seeds until they pop, then the sesame seeds, asafoetida and turmeric for 10 seconds. Pour in the water and bring it to a boil.",
+  "Add the crumbled dal, sugar, lemon juice and salt and toss on low heat for 3 minutes, until the crumbs soak up the liquid and are soft, moist and warm.",
   "Taste for salt and sweetness. Pile it on a plate and top with the sev, pomegranate, grated coconut and coriander leaves. Serve at once.",
 ]
 
@@ -928,7 +928,7 @@ steps = [
   "Whisk the rest of the curd with the rest of the red chilli powder and turmeric, the coriander powder and salt until smooth.",
   "Heat the rest of the oil in a pan over medium heat. Let the cumin seeds sizzle, then add the asafoetida and ginger garlic paste and stir for 1 minute.",
   "Turn the heat to low and pour in the curd mixture, stirring constantly so it doesn't split. Cook for 4 to 5 minutes, until the oil separates.",
-  "Add most of the cooking liquid and bring to a simmer. Add the gatte and simmer for 8 to 10 minutes, until the gravy thickens and the gatte are soft.",
+  "Add a little of the cooking liquid, just enough to loosen the gravy, and bring to a simmer. Add the gatte and simmer for 8 to 10 minutes, until the gravy is creamy, coats the gatte and the gatte are soft.",
   "Stir in the garam masala and coriander leaves. Taste for salt and serve with roti.",
 ]
 
@@ -976,7 +976,7 @@ id = "01a18b5a-d341-7472-a13b-3f105ba46983"
 name = "Papad ki Sabzi"
 serves = 4
 prep_minutes = 5
-cook_minutes = 15
+cook_minutes = 20
 image = { version = "b6c0933b70fa", sizes = [400, 800], alt = "Papad ki sabzi, broken papad in an orange curd gravy with coriander" }
 cuisine = "west-indian"
 courses = ["sides"]
@@ -985,6 +985,8 @@ pairs_with = ["01a18b5a-d343-7c1d-a464-f1e946eea2e3", "01a188a8-fea6-7a2f-b1f7-7
 ingredients = [
   { id = "papad", amount = 6, unit = "piece" },
   { id = "curd", amount = 1, unit = "cup" },
+  { id = "tomato", amount = 2, unit = "medium" },
+  { id = "dried-fenugreek-leaves", amount = 1, unit = "tbsp" },
   { id = "gram-flour", amount = 1, unit = "tbsp" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
   { id = "turmeric", amount = 0.25, unit = "tsp" },
@@ -1001,7 +1003,8 @@ steps = [
   "Roast the papad over a flame or in a dry pan for a few seconds per side, until crisp. Break each into large pieces.",
   "Whisk the curd, gram flour, red chilli powder, turmeric, coriander powder, salt and the water until smooth.",
   "Heat the ghee in a pan over medium heat. Let the cumin seeds sizzle, then add the asafoetida and slit green chillies.",
-  "Turn the heat to low and pour in the curd mixture, stirring constantly. Simmer for 5 to 6 minutes, until it thickens slightly and no longer tastes raw.",
+  "Add the tomatoes, pureed, and the dried fenugreek leaves and cook on medium heat for 4 to 5 minutes, until the puree thickens and the ghee starts to separate.",
+  "Take the pan off the heat, pour in the curd mixture, then return it to low heat, stirring constantly. Simmer for 5 to 6 minutes, until it thickens slightly and no longer tastes raw.",
   "Add the papad pieces just before serving and simmer for 1 minute, so they soften but don't fall apart.",
   "Scatter the coriander leaves over, taste for salt and serve at once with roti.",
 ]
@@ -1049,8 +1052,8 @@ pairs_with = ["01a188e4-2cd7-70b5-a340-42122d9c8976", "01a15175-3c27-73b4-819d-e
 ingredients = [
   { id = "all-purpose-flour", amount = 2, unit = "cup" },
   { id = "ghee", amount = 0.25, unit = "cup" },
-  { id = "onion", amount = 3, unit = "medium" },
-  { id = "gram-flour", amount = 2, unit = "tbsp" },
+  { id = "onion", amount = 5, unit = "medium" },
+  { id = "gram-flour", amount = 3, unit = "tbsp" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "ginger", amount = 1, unit = "piece" },
   { id = "fennel-seeds", amount = 1, unit = "tsp" },
@@ -1071,7 +1074,7 @@ steps = [
   "Heat a spoonful of the oil in a pan over medium heat. Add the cumin seeds, nigella seeds, crushed fennel and coriander and the asafoetida, and stir for 20 seconds.",
   "Add the onions and the paste and cook for 6 minutes, until soft but not brown.",
   "Add the gram flour, red chilli powder, garam masala, dry mango powder and salt and stir for 3 minutes, until the mixture is dry. Cool completely.",
-  "Divide the dough into balls about 5 cm across. Flatten each into a small bowl shape, fill with a spoonful of the onion mixture, gather the edges and seal. Press gently into a round about 8 cm across.",
+  "Divide the dough into balls about 5 cm across. Flatten each into a small bowl shape, thick in the centre and thin at the edges, fill generously with the onion mixture, gather the edges and seal. Press gently into a round about 8 cm across.",
   "Heat the rest of the oil for deep frying over low heat.",
   "Fry the kachoris a few at a time on low heat for 12 to 15 minutes, turning, until they puff, turn golden and sound crisp when tapped.",
   "Drain on paper and serve warm with a tangy chutney.",
@@ -1082,7 +1085,7 @@ id = "01a18b6c-22eb-7724-bab0-860096ffe397"
 name = "Mirchi Vada"
 serves = 4
 prep_minutes = 25
-cook_minutes = 25
+cook_minutes = 35
 image = { version = "b8f625e21b79", sizes = [400, 800], alt = "Mirchi vada, battered green chillies, one cut open to show the potato filling" }
 cuisine = "west-indian"
 courses = ["snacks-starters"]
@@ -1241,12 +1244,12 @@ ingredients = [
   { id = "khoa", amount = 0.25, unit = "cup" },
   { id = "milk", amount = 1, unit = "cup" },
   { id = "fennel-seeds", amount = 1, unit = "tsp" },
-  { id = "sugar", amount = 1, unit = "cup" },
+  { id = "sugar", amount = 0.5, unit = "cup" },
   { id = "green-cardamom", amount = 4, unit = "piece" },
   { id = "saffron", amount = 1, unit = "pinch" },
   { id = "pistachios", amount = 10, unit = "piece" },
   { id = "ghee", amount = 1, unit = "cup" },
-  { id = "water", amount = 0.5, unit = "cup" },
+  { id = "water", amount = 0.25, unit = "cup" },
 ]
 steps = [
   "Whisk the all-purpose flour with the crumbled khoa and the milk into a smooth batter that falls in a thick ribbon. Stir in the fennel seeds and rest for 30 minutes.",
@@ -1286,7 +1289,7 @@ steps = [
   "Add a few ice cubes made from part of the water and rub until the ghee is fluffy. Add the milk, then the all-purpose flour, then most of the rest of the water little by little, whisking into a very thin, smooth batter, like thin milk. Keep it cold.",
   "Heat the rest of the ghee in a deep, narrow pan about 15 cm across, at least 10 cm deep, until hot.",
   "Pour the batter from a height in a thin stream into the centre. It will froth. Wait until the froth settles, then pour another stream into the centre. Repeat, keeping a hole open in the middle with a skewer, until a honeycombed disc forms.",
-  "Fry on medium heat for 6 to 8 minutes, pouring hot ghee into the centre, until crisp and light golden. Lift it out carefully with a skewer through the hole. Drain.",
+  "Fry on medium heat for 6 to 8 minutes, pouring hot ghee into the centre, until crisp and light golden. Lift it out carefully with a skewer through the hole and drain it on a tilted plate. Repeat with the rest of the batter, stirring it each time.",
   "Heat the sugar with the last of the water over medium heat, stirring until dissolved. Boil for 6 minutes, until it reaches one-thread consistency. Add the saffron and the ground cardamom seeds.",
   "Pour the syrup over the ghevar while it is warm and let it soak in.",
   "Top with the crumbled khoa, and the almonds and pistachios, sliced. Serve at room temperature.",
