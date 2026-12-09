@@ -18,6 +18,7 @@ courses = ["snacks-starters"]
 moods = ["tangy", "spicy", "crispy"]
 weather = ["breezy-evening", "sticky-sluggish"]
 also_known_as = ["golgappa", "puchka", "gol gappe"]
+pairs_with = ["01a15175-3c27-73b4-819d-e09422b77b02", "01a18bb7-ff00-77fb-9d41-8f9f889044fe"]  # Masala Chai, Jalebi
 ingredients = [
   { id = "semolina", amount = 0.5, unit = "cup" },
   { id = "all-purpose-flour", amount = 2, unit = "tbsp" },
@@ -61,6 +62,7 @@ courses = ["snacks-starters"]
 moods = ["tangy", "sweet-sour", "crispy"]
 weather = ["breezy-evening"]
 also_known_as = ["bhel"]
+pairs_with = ["01a15175-3c27-73b4-819d-e09422b77b02", "01a15175-3c2a-7329-8454-367648dbe421"]  # Masala Chai, Nimbu Pani
 ingredients = [
   { id = "puffed-rice", amount = 4, unit = "cup" },
   { id = "sev", amount = 0.5, unit = "cup" },
@@ -97,6 +99,7 @@ cuisine = "street-food"
 courses = ["snacks-starters"]
 moods = ["tangy", "sweet-sour", "crispy"]
 weather = ["breezy-evening"]
+pairs_with = ["01a15175-3c27-73b4-819d-e09422b77b02", "01a15175-3c2a-7329-8454-367648dbe421"]  # Masala Chai, Nimbu Pani
 ingredients = [
   { id = "all-purpose-flour", amount = 1, unit = "cup" },
   { id = "semolina", amount = 1, unit = "tbsp" },
@@ -137,6 +140,7 @@ cuisine = "street-food"
 courses = ["snacks-starters"]
 moods = ["creamy", "sweet-sour"]
 weather = ["cool-down"]
+pairs_with = ["01a15175-3c27-73b4-819d-e09422b77b02", "01a188e4-2cf8-7c0a-8505-3c257a0d73d6"]  # Masala Chai, Jaljeera
 ingredients = [
   { id = "semolina", amount = 0.5, unit = "cup" },
   { id = "all-purpose-flour", amount = 2, unit = "tbsp" },
@@ -176,6 +180,7 @@ cuisine = "street-food"
 courses = ["snacks-starters"]
 moods = ["tangy", "spicy", "hearty"]
 also_known_as = ["ragda patties"]
+pairs_with = ["01a15175-3c27-73b4-819d-e09422b77b02", "01a15175-3c2a-7329-8454-367648dbe421"]  # Masala Chai, Nimbu Pani
 ingredients = [
   { id = "dried-white-peas", amount = 1, unit = "cup" },
   { id = "potato", amount = 4, unit = "medium" },
@@ -199,7 +204,9 @@ ingredients = [
 steps = [
   "Rinse the dried white peas and soak them overnight in plenty of water. Drain.",
   "Simmer the dried white peas with the water, turmeric and salt in a covered pan over medium-low heat for 60 to 75 minutes, until they crush easily between your fingers. Mash a few against the side of the pan so the ragda turns thick but still pourable.",
-  "Heat a spoonful of the oil in a pan over medium heat. Fry half the onion, chopped, the ginger garlic paste and green chillies for 3 minutes, then the tomato, chopped, the red chilli powder and garam masala for 3 minutes. Stir into the dried white peas and simmer for 5 minutes. This is the ragda.",
+  "Heat a spoonful of the oil in a pan over medium heat. Fry half the onion, chopped, the ginger garlic paste and green chillies for 3 minutes, until the onion softens.",
+  "Add the tomato, chopped, the red chilli powder and garam masala and fry for 3 minutes, until the tomato breaks down.",
+  "Stir the masala into the dried white peas and simmer for 5 minutes, until well blended. This is the ragda.",
   "Boil the potatoes in their skins for 15 to 20 minutes, until tender. Peel, mash with the cornflour and salt and shape into patties about 7 cm across.",
   "Heat the rest of the oil on a griddle over medium heat. Fry the patties for 3 to 4 minutes per side, until golden and crisp.",
   "Put the patties on plates and ladle the hot ragda over.",
@@ -236,7 +243,8 @@ steps = [
   "Mix the onions with the salt and leave for 10 minutes, until they soften and release their juices.",
   "Add the gram flour, rice flour, green chillies, carom seeds, turmeric, red chilli powder and coriander leaves. Mix with your hands, squeezing the onions, until the flours cling to them without any added liquid.",
   "Heat the oil for deep frying over medium heat. Drop in small, loose clusters of the mixture and fry for 4 to 5 minutes, turning, until deep golden and very crisp.",
-  "Drain on paper towels. Taste one for salt and serve hot.",
+  "Lift the bhajis out with a slotted spoon and drain on paper towels.",
+  "Taste one for salt and serve hot.",
 ]
 
 [[recipe]]
@@ -250,6 +258,7 @@ cuisine = "street-food"
 courses = ["snacks-starters"]
 moods = ["sweet-sour", "spicy"]
 also_known_as = ["kutchi dabeli"]
+pairs_with = ["01a15175-3c27-73b4-819d-e09422b77b02", "01a18b6c-22f9-7a57-91ea-b67fd75e931c"]  # Masala Chai, Masala Chaas
 ingredients = [
   { id = "pav", amount = 8, unit = "piece" },
   { id = "potato", amount = 3, unit = "medium" },
@@ -450,7 +459,9 @@ ingredients = [
 steps = [
   "Rinse the moong dal and soak it in plenty of water for 2 hours. Drain and grind coarsely without water.",
   "Rub the ghee into the all-purpose flour with salt until it holds together when pressed. Knead with as little of the water as needed into a firm dough. Rest for 20 minutes.",
-  "Coarsely crush the fennel seeds and coriander seeds. Heat a spoonful of the oil in a pan over low heat and fry them with the asafoetida for 30 seconds, then add the dal paste, red chilli powder, dry mango powder, garam masala and salt. Stir for 5 minutes, until dry and crumbly. Cool.",
+  "Coarsely crush the fennel seeds and coriander seeds.",
+  "Heat a spoonful of the oil in a pan over low heat and fry the crushed seeds with the asafoetida for 30 seconds, until fragrant.",
+  "Add the dal paste, red chilli powder, dry mango powder, garam masala and salt. Stir for 5 minutes, until dry and crumbly. Cool.",
   "Divide the dough into balls about 4 cm across. Flatten each, fill with a spoonful of dal filling, seal and press gently into a round about 7 cm across.",
   "Heat the frying oil over low heat. Fry the kachoris slowly for 12 to 15 minutes, turning, until they puff, turn deep golden and sound hollow when tapped. Drain.",
   "For the sabzi, boil the potatoes in their skins for 15 to 20 minutes, until tender, then peel and break them by hand. Blend the tomatoes, ginger and green chillies.",
@@ -541,6 +552,7 @@ courses = ["snacks-starters"]
 moods = ["tangy", "sweet", "spicy"]
 weather = ["breezy-evening"]
 also_known_as = ["sweet potato chaat"]
+pairs_with = ["01a15175-3c27-73b4-819d-e09422b77b02", "01a18bae-8f40-7662-8237-31e6885aeeff"]  # Masala Chai, Ginger Lemon Tea
 ingredients = [
   { id = "sweet-potato", amount = 3, unit = "medium" },
   { id = "lemon", amount = 1, unit = "small" },
@@ -552,7 +564,8 @@ ingredients = [
   { id = "oil", amount = 1, unit = "tbsp" },
 ]
 steps = [
-  "Heat the oven to 200°C. Scrub the sweet potatoes, rub them with the oil and roast on a tray for 40 to 50 minutes, turning once, until a knife slides in easily to the centre and the skins are blistered.",
+  "Heat the oven to 200°C. Scrub the sweet potatoes and rub them with the oil.",
+  "Roast them on a tray for 40 to 50 minutes, turning once, until a knife slides in easily to the centre and the skins are blistered.",
   "Cool slightly, peel and cut into cubes about 2 cm across.",
   "Finely chop the green chilli and coriander leaves.",
   "Toss the sweet potato with the chaat masala, black salt, cumin powder, green chilli and lemon juice.",
@@ -570,6 +583,7 @@ cuisine = "street-food"
 courses = ["snacks-starters"]
 moods = ["tangy", "sweet", "fresh-herby"]
 weather = ["cool-down"]
+pairs_with = ["01a188e4-2cf8-7c0a-8505-3c257a0d73d6", "01a18b6c-22f9-7a57-91ea-b67fd75e931c"]  # Jaljeera, Masala Chaas
 ingredients = [
   { id = "apple", amount = 1, unit = "medium" },
   { id = "banana", amount = 2, unit = "medium" },
@@ -582,7 +596,8 @@ ingredients = [
   { id = "mint", amount = 1, unit = "tbsp" },
 ]
 steps = [
-  "Peel and seed the papaya. Core the apple and guava. Cut the apple, papaya and guava into cubes about 2 cm across.",
+  "Peel and seed the papaya and cut it into cubes about 2 cm across.",
+  "Core the apple and guava and cut them into cubes about 2 cm across.",
   "Peel the bananas and slice them into rounds. Take the seeds out of the pomegranate.",
   "Put all the fruit in a bowl and squeeze the lemon over straight away, so the apple and banana don't brown.",
   "Sprinkle the chaat masala and black salt over and toss gently.",
@@ -600,6 +615,7 @@ cuisine = "street-food"
 courses = ["snacks-starters"]
 moods = ["tangy", "spicy"]
 weather = ["rainy-day-cosy"]
+pairs_with = ["01a15175-3c27-73b4-819d-e09422b77b02", "01a15175-3c2a-7329-8454-367648dbe421"]  # Masala Chai, Nimbu Pani
 ingredients = [
   { id = "sweetcorn", amount = 2, unit = "cup" },
   { id = "butter", amount = 1, unit = "tbsp" },
@@ -614,7 +630,8 @@ ingredients = [
 ]
 steps = [
   "Finely chop the onion, tomato, green chilli and coriander leaves.",
-  "Melt the butter in a pan over medium heat. Add the sweetcorn and toss for 5 to 6 minutes, until hot and lightly golden in spots.",
+  "Melt the butter in a pan over medium heat, until it foams.",
+  "Add the sweetcorn and toss for 5 to 6 minutes, until hot and lightly golden in spots.",
   "Tip it into a bowl and cool for 2 minutes.",
   "Add the onion, tomato, green chilli, chaat masala, red chilli powder, salt and lemon juice and toss.",
   "Taste and adjust the lemon and salt. Scatter the coriander leaves over and serve warm.",
@@ -631,6 +648,7 @@ cuisine = "street-food"
 courses = ["snacks-starters"]
 moods = ["tangy", "fresh-herby", "light"]
 also_known_as = ["sprout salad"]
+pairs_with = ["01a18b6c-22f9-7a57-91ea-b67fd75e931c", "01a15175-3c2a-7329-8454-367648dbe421"]  # Masala Chaas, Nimbu Pani
 ingredients = [
   { id = "sprouted-mung-beans", amount = 3, unit = "cup" },
   { id = "onion", amount = 1, unit = "medium" },
@@ -645,7 +663,8 @@ ingredients = [
   { id = "water", amount = 1, unit = "l" },
 ]
 steps = [
-  "Bring the water to a boil with salt. Blanch the sprouted mung beans for 2 to 3 minutes, until just tender but still crunchy. Drain and cool under the cold tap.",
+  "Bring the water to a rolling boil with salt over high heat.",
+  "Blanch the sprouted mung beans for 2 to 3 minutes, until just tender but still crunchy. Drain and cool under the cold tap.",
   "Finely chop the onion, tomato, cucumber, green chilli and coriander leaves.",
   "Toss the sprouted mung beans with the vegetables, chaat masala, cumin powder and salt.",
   "Squeeze the lemon over and toss again.",
@@ -698,6 +717,7 @@ image = { version = "1cf13e6075eb", sizes = [400, 800], alt = "Masala pav, butte
 cuisine = "street-food"
 courses = ["snacks-starters"]
 moods = ["spicy", "savoury"]
+pairs_with = ["01a15175-3c27-73b4-819d-e09422b77b02", "01a18bae-8f4d-7d22-8881-78f6ecd7afee"]  # Masala Chai, Cold Coffee
 ingredients = [
   { id = "pav", amount = 8, unit = "piece" },
   { id = "onion", amount = 2, unit = "medium" },
@@ -741,6 +761,7 @@ steps = [
   "Leave the butter out until soft enough to spread.",
   "Beat the softened butter with the sugar for 2 to 3 minutes, until pale, creamy and fluffy.",
   "Warm the pav on a griddle over low heat for about 1 minute, turning, until warm and soft but not crisp.",
-  "Slit each pav, leaving one side joined, and spread the whipped butter thickly over both cut sides.",
+  "Slit each pav, leaving one side joined.",
+  "Spread the whipped butter thickly over both cut sides.",
   "Close the pav and serve at once, before the butter melts.",
 ]

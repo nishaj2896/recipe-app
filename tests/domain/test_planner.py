@@ -63,6 +63,12 @@ CATALOG = parse_catalog(
             category="meat-and-poultry",
         ),
         ingredient(
+            id="country-chicken",
+            name="Country chicken",
+            diet="non_veg",
+            category="meat-and-poultry",
+        ),
+        ingredient(
             id="mutton", name="Mutton", diet="non_veg", category="meat-and-poultry"
         ),
         ingredient(
@@ -306,6 +312,8 @@ def test_plate_nutrition_adds_the_parts_and_time_is_the_longest_part() -> None:
     [
         (("chicken-thigh", "prawns"), MainProtein.FISH),
         (("chicken-thigh", "egg"), MainProtein.CHICKEN),
+        (("country-chicken", "egg"), MainProtein.CHICKEN),
+        (("country-chicken", "mutton"), MainProtein.CHICKEN),
         (("mutton", "paneer"), MainProtein.MEAT),
         (("egg", "paneer"), MainProtein.EGG),
         (("egg-noodles", "tofu"), MainProtein.TOFU_SOYA),

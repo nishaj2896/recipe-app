@@ -295,7 +295,7 @@ steps = [
   "Use sirloin or flank steak and slice it very thinly across the grain into strips about 3 cm wide.",
   "Toast the peanuts in a dry pan for 5 minutes, until golden. Grind them to a fine powder, stopping before they turn oily.",
   "Mix the peanut powder with the ground ginger, garlic powder, onion powder, paprika, red chilli powder and salt. Set aside a little for serving.",
-  "Toss the beef with the oil, then with the spice mix, pressing it on. Leave for at least 30 minutes, or overnight in the fridge.",
+  "Toss the beef with the oil, then with the spice mix, pressing it on. Leave for at least 30 minutes, or longer in the fridge.",
   "Thread onto skewers and grill over high heat for 3 to 4 minutes a side, until charred at the edges.",
   "Slice the onion and tomatoes.",
   "Taste and sprinkle with the set-aside spice. Serve hot with the onion and tomatoes.",
@@ -329,7 +329,8 @@ steps = [
   "Chop the onion, tomatoes and garlic and dice the carrot. Drain the kidney beans.",
   "Heat the oil in a pot over medium heat. Fry the onion for 6 minutes, until soft, then the garlic and curry powder for 1 minute.",
   "Add the tomatoes and carrot and cook for 6 minutes, until the tomatoes break down.",
-  "Drain and rinse the hominy, then add it with the kidney beans, the water and salt. Cover and simmer on low heat for 10 minutes, until most of the water has cooked off and it is a thick stew with whole, separate kernels and beans.",
+  "Drain and rinse the hominy.",
+  "Add the hominy with the kidney beans, the water and salt. Cover and simmer on low heat for 10 minutes, until most of the water has cooked off and it is a thick stew with whole, separate kernels and beans.",
   "Taste and adjust the salt. Scatter the coriander leaves over and serve hot.",
 ]
 
@@ -596,6 +597,7 @@ cuisine = "african-caribbean"
 courses = ["sides", "snacks-starters"]
 moods = ["sweet", "crispy"]
 also_known_as = ["plantain"]
+pairs_with = ["01a18c4a-5fa8-7cf2-b166-0d8dcc87af9a", "01a18c4a-5faa-7c6d-9b1e-0d3fb026c018", "01a241cb-ccf3-767a-88d9-1af145d74e92"]  # Jerk Chicken, Rice and Peas, Waakye
 ingredients = [
   { id = "ripe-plantain", amount = 3, unit = "large" },
   { id = "oil", amount = 0.5, unit = "cup" },
