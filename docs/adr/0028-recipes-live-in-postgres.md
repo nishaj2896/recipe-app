@@ -1,6 +1,6 @@
 # ADR-0028: Recipes and the ingredient catalog move from Git to Postgres as the source of truth, with drafts, review and publish
 
-- Status: Proposed
+- Status: Accepted (9 Dec 2026)
 - Date: 2026-12-09
 - Deciders: product owner
 - Supersedes, once phase 3 ships: ADR-0005 rule 2 (the TOML files are the source of truth; `db sync` is the only writer), ADR-0002 rule 7 (the catalog as data files) for where the catalog lives, ADR-0024 rule 12 (the database is not backed up), ADR-0022 rule 6 (targets: "Recipes: nothing lost; back within an hour from any clone or bundle" and "Database: rebuilt by `db sync` within 30 minutes"; replaced by rule 7 below)
