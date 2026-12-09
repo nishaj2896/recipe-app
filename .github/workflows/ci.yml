@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 10
     services:
       postgres:
-        image: postgres:17
+        image: postgres:18
         env:
           POSTGRES_USER: recipe_app
           POSTGRES_PASSWORD: recipe_app
@@ -54,7 +54,7 @@ jobs:
     timeout-minutes: 15
     services:
       postgres:
-        image: postgres:17
+        image: postgres:18
         env:
           POSTGRES_USER: recipe_app
           POSTGRES_PASSWORD: recipe_app
@@ -184,7 +184,7 @@ jobs:
       options: --ipc=host
     services:
       postgres:
-        image: postgres:17
+        image: postgres:18
         env:
           POSTGRES_USER: recipe_app
           POSTGRES_PASSWORD: recipe_app
