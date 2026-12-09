@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-10-21
+- Amended: 2026-12-09 (rule 1: Node 26 LTS replaces Node 22 LTS)
 - Amended by: ADR-0012 (rule 5: the device store gains food rules and mood picks)
 - Deciders: Nisha
 - Related: ADR-0003 (cursor, deck), ADR-0005 (the API it calls)
@@ -20,7 +21,7 @@ Three things constrain the choice:
 
 ## Decision
 
-**1. A mobile-first web app, installable to the home screen.** It uses React 19, TypeScript in strict mode and Vite, with Node 22 LTS and npm (`package-lock.json`, `npm ci`). v1 ships a web app manifest, which is enough for Add to Home Screen on iOS and for Chrome's install prompt. Offline support is deferred (see Consequences). A native app stays possible later, by wrapping the same code.
+**1. A mobile-first web app, installable to the home screen.** It uses React 19, TypeScript in strict mode and Vite, with Node 26 LTS (the version in `web/.nvmrc`) and npm (`package-lock.json`, `npm ci`). v1 ships a web app manifest, which is enough for Add to Home Screen on iOS and for Chrome's install prompt. Offline support is deferred (see Consequences). A native app stays possible later, by wrapping the same code.
 
 **2. It lives in `web/` in this repository.** API changes and the UI that uses them land in one PR, and CI checks them together.
 
