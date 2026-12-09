@@ -1,8 +1,8 @@
-# Pantry-to-Plate
+# Stovekin
 
 Tell it what's in your kitchen, and it shows you what you can cook.
 
-Pantry-to-Plate is a recipe recommendation API. You pick the ingredients you have from a catalog. The API returns a deck of recipe cards, ranked by how much of each recipe you can already make. Household staples like salt, oil and spices are assumed, so you never have to tick them.
+Stovekin is a recipe recommendation API. You pick the ingredients you have from a catalog. The API returns a deck of recipe cards, ranked by how much of each recipe you can already make. Household staples like salt, oil and spices are assumed, so you never have to tick them.
 
 > **Status: early development.** The `v1` API runs on an in-memory seed of hand-picked recipes. A database comes next. See [Roadmap](#roadmap).
 

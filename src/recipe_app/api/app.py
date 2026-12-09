@@ -102,7 +102,7 @@ def _new_app(
     origin_keys: tuple[bytes, ...] = (),
 ) -> FastAPI:
     app = FastAPI(
-        title="Pantry to Plate",
+        title="Stovekin",
         version=API_VERSION,
         description=(
             "Recipes you can cook from what's in your kitchen. Clients must "
