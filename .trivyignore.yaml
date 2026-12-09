@@ -1,0 +1,13 @@
+# Accepted findings (ADR-0015 rule 3). Each entry says why it is safe for
+# now and expires, so the scan raises it again instead of hiding it forever.
+vulnerabilities:
+  # glibc gettext does not sanitise the OUTPUT_CHARSET environment variable;
+  # fixed in libc6 2.41-12+deb13u6, which the distroless base had not shipped
+  # on 9 Dec 2026. The trigger is a crafted OUTPUT_CHARSET in the process
+  # environment: the API never sets it, request data never reaches the process
+  # environment, and Python's gettext is pure Python (it does not call glibc's).
+  # The runtime is distroless (no shell, no setuid binaries), runs as uid 65532
+  # with a read-only filesystem. Remove at the next digest bump past the fix.
+  - id: CVE-2026-136270
+    statement: OUTPUT_CHARSET is never set or user-controlled; distroless, non-root, read-only. Waiting on a distroless rebuild with libc6 2.41-12+deb13u6.
+    expired_at: 2026-12-16
