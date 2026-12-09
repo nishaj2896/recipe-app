@@ -21,7 +21,7 @@ Stovekin is a recipe recommendation API. You pick the ingredients you have from 
 | Web framework | FastAPI, Pydantic v2, Uvicorn |
 | Packaging | [uv](https://docs.astral.sh/uv/), with a committed `uv.lock` |
 | Quality | Ruff (lint and format), mypy (strict), pytest, pre-commit |
-| Web app | React 19, TypeScript (strict), Vite, Vitest, ESLint, Prettier, Node 22 ([ADR-0006](docs/adr/0006-frontend-web-app.md)) |
+| Web app | React 19, TypeScript (strict), Vite, Vitest, ESLint, Prettier, Node 26 ([ADR-0006](docs/adr/0006-frontend-web-app.md)) |
 
 ## Getting started
 
@@ -49,7 +49,7 @@ It starts the database, applies the migrations and loads the data files (the one
 
 The API image is distroless and under the 150 MB limit of ADR-0015. It runs as uid 65532 with a read-only filesystem, and it has no shell, so `docker compose exec api sh` doesn't work. Its program is `recipe-app`, so `docker compose run --rm api db sync` runs a command in it. To look inside the running API, attach a throwaway container as the same user: `docker run --rm -it --user 65532:65532 --pid container:recipe-app-api-1 --network container:recipe-app-api-1 busybox`, then `ls /proc/1/root/app` (`docker compose ps` shows the container's name, if it isn't `recipe-app-api-1`).
 
-**On your machine** (needs Docker Desktop for the database, plus uv and Node 22):
+**On your machine** (needs Docker Desktop for the database, plus uv and Node 26):
 
 ```bash
 scripts/dev.sh               # add --host to open it from a phone on the same Wi-Fi

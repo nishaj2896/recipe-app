@@ -24,7 +24,7 @@ command -v uv >/dev/null || fail "uv not found. Install it: curl -LsSf https://a
 command -v npm >/dev/null || fail "npm not found. Install Node $(cat web/.nvmrc)."
 node_major="$(node -p 'process.versions.node.split(".")[0]')"
 [[ "$node_major" == "$(cut -d. -f1 web/.nvmrc)" ]] \
-  || fail "Node $(node --version) found, but the web app needs Node $(cat web/.nvmrc) (try: nvm use)."
+  || fail "Node $(node --version) found, but the web app needs Node $(cat web/.nvmrc) (Homebrew: brew upgrade node; nvm: nvm use)."
 
 if [[ ! -f .env ]]; then
   step "Creating .env with a new signing key"
