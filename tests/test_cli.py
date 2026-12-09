@@ -208,12 +208,18 @@ def test_admin_without_its_settings_exits_1(
 ) -> None:
     """ADR-0028 rule 4: the admin never starts without its Access settings."""
     monkeypatch.setenv("DATABASE_URL", "postgresql+asyncpg://u:p@db/app")
-    for name in ("ACCESS_TEAM_DOMAIN", "ACCESS_AUDIENCE", "ADMIN_ROLES"):
+    names = (
+        "ACCESS_TEAM_DOMAIN",
+        "ACCESS_AUDIENCE",
+        "ADMIN_ROLES",
+        "ADMIN_ORIGIN_AUTH_KEYS",
+    )
+    for name in names:
         monkeypatch.delenv(name, raising=False)
 
     assert main(["admin"]) == 1
     err = capsys.readouterr().err
-    for name in ("ACCESS_TEAM_DOMAIN", "ACCESS_AUDIENCE", "ADMIN_ROLES"):
+    for name in names:
         assert name in err
 
 
@@ -224,8 +230,24 @@ def test_admin_refuses_a_bad_role_list_without_echoing_it(
     monkeypatch.setenv("ACCESS_TEAM_DOMAIN", "stovekin.cloudflareaccess.com")
     monkeypatch.setenv("ACCESS_AUDIENCE", "a" * 64)
     monkeypatch.setenv("ADMIN_ROLES", '{"private@example.com": "admin"}')
+    monkeypatch.setenv("ADMIN_ORIGIN_AUTH_KEYS", "k" * 43)
 
     assert main(["admin"]) == 1
     err = capsys.readouterr().err
     assert "ADMIN_ROLES" in err
     assert "private@example.com" not in err
+
+
+def test_admin_refuses_a_weak_origin_key_without_echoing_it(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", "postgresql+asyncpg://u:p@db/app")
+    monkeypatch.setenv("ACCESS_TEAM_DOMAIN", "stovekin.cloudflareaccess.com")
+    monkeypatch.setenv("ACCESS_AUDIENCE", "a" * 64)
+    monkeypatch.setenv("ADMIN_ROLES", '{"owner@example.com": "owner"}')
+    monkeypatch.setenv("ADMIN_ORIGIN_AUTH_KEYS", "short-secret")
+
+    assert main(["admin"]) == 1
+    err = capsys.readouterr().err
+    assert "ADMIN_ORIGIN_AUTH_KEYS" in err
+    assert "short-secret" not in err

@@ -1,11 +1,12 @@
 """What `recipe-app admin` reads from the environment (ADR-0028 rule 4)."""
 
 import re
+from pathlib import Path
 
 from pydantic import Field, SecretStr, field_validator
 
 from recipe_app.admin.access import Role, parse_roles
-from recipe_app.infra.config import DatabaseSettings
+from recipe_app.infra.config import DatabaseSettings, parse_origin_keys
 from recipe_app.infra.logs import LogFormat, LogLevel
 
 
@@ -16,7 +17,13 @@ class AdminSettings(DatabaseSettings):
     access_audience: str = Field(validation_alias="ACCESS_AUDIENCE")
     # JSON object of email -> role. Not secret, but kept out of logs.
     admin_roles: SecretStr = Field(validation_alias="ADMIN_ROLES")
+    # The admin Worker's key(s) (ADR-0028 rule 5, as ADR-0024 rule 2a): only
+    # requests through admin.stovekin.app reach the app. Always required.
+    origin_auth_keys: SecretStr = Field(validation_alias="ADMIN_ORIGIN_AUTH_KEYS")
+    # 127.0.0.1 locally; the admin image sets 0.0.0.0 for Cloud Run.
     host: str = Field("127.0.0.1", min_length=1, validation_alias="ADMIN_HOST")
+    # The built web/admin screens; the admin image sets it. Unset = API only.
+    screens: Path | None = Field(None, validation_alias="ADMIN_SCREENS_DIR")
     port: int = Field(8080, ge=1, le=65535, validation_alias="PORT")
     log_level: LogLevel = Field("INFO", validation_alias="LOG_LEVEL")
     log_format: LogFormat = Field("json", validation_alias="LOG_FORMAT")
@@ -42,6 +49,18 @@ class AdminSettings(DatabaseSettings):
     def _check_roles(cls, value: SecretStr) -> SecretStr:
         parse_roles(value.get_secret_value())  # its errors never echo an email
         return value
+
+    @field_validator("origin_auth_keys")
+    @classmethod
+    def _check_origin_keys(cls, value: SecretStr) -> SecretStr:
+        parse_origin_keys(value.get_secret_value().strip(), "ADMIN_ORIGIN_AUTH_KEYS")
+        return value
+
+    @property
+    def origin_keys(self) -> tuple[bytes, ...]:
+        return parse_origin_keys(
+            self.origin_auth_keys.get_secret_value().strip(), "ADMIN_ORIGIN_AUTH_KEYS"
+        )
 
     @property
     def roles(self) -> dict[str, Role]:

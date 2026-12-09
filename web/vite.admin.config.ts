@@ -10,7 +10,9 @@ const ADMIN_API_URL = process.env["ADMIN_API_URL"] ?? "http://localhost:8080";
 export default defineConfig({
   root: "admin",
   plugins: [react()],
-  build: { outDir: "../dist-admin", emptyOutDir: true },
+  // Nothing inlined as data: URLs: the page's CSP allows fonts and images
+  // from its own origin only (src/recipe_app/admin/pages.py).
+  build: { outDir: "../dist-admin", emptyOutDir: true, assetsInlineLimit: 0 },
   server: { port: 5174, proxy: { "/api": ADMIN_API_URL } },
   test: {
     environment: "jsdom",

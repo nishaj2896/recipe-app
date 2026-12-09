@@ -1,0 +1,260 @@
+name: Deploy admin
+# ADR-0028 rule 5: the recipe admin at admin.stovekin.app, read only in
+# phase 2. The same shape as Deploy API (ADR-0024, ADR-0026 rule 4): only the
+# newest deployable commit on main after its CI passed, a person approves the
+# `production` environment, the image passes its gate before any sign-in,
+# keyless Google Cloud access, a candidate revision checked before it takes
+# traffic, and a rollback if the public address fails afterwards.
+#
+# The admin has no migration or sync of its own: Deploy API owns the schema
+# and the data. The service reads with the `recipe_admin` login only.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "web/admin/**"
+      - "web/src/rules/**"
+      - "web/package.json"
+      - "web/package-lock.json"
+      - "web/vite.admin.config.ts"
+      - "Dockerfile"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".dockerignore"
+      - "scripts/image-build.sh"
+      - "scripts/image-check.sh"
+      - "scripts/deploy-tip.sh"
+      - ".github/workflows/deploy-admin.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-admin
+  cancel-in-progress: false
+env:
+  DEPLOY_WORKFLOW: deploy-admin.yml
+  PROJECT_ID: stovekin-prod-516811
+  PROJECT_NUMBER: "907144752968"
+  REGION: asia-southeast1
+  IMAGE: asia-southeast1-docker.pkg.dev/stovekin-prod-516811/recipe-app/admin
+  SERVICE: recipe-admin
+  DEPLOY_SA: recipe-api-deploy@stovekin-prod-516811.iam.gserviceaccount.com
+  RUN_SA: recipe-admin-run@stovekin-prod-516811.iam.gserviceaccount.com
+  # Secret versions are pinned: a rotation is a reviewed change here.
+  ADMIN_DATABASE_URL_VERSION: "1"
+  ADMIN_ROLES_VERSION: "1"
+  ADMIN_ORIGIN_AUTH_KEYS_VERSION: "1"
+jobs:
+  preflight:
+    name: newest commit, green CI
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: This is the newest deployable commit on main
+        run: scripts/deploy-tip.sh
+      - name: Wait for CI on this commit to pass
+        run: |
+          set -euo pipefail
+          for _ in $(seq 1 90); do
+            run="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs?head_sha=${GITHUB_SHA}&event=push&per_page=1" \
+              --jq '.workflow_runs[0] // empty | {status, conclusion, html_url}')"
+            status=missing
+            [ -z "$run" ] || status="$(jq -r .status <<<"$run")"
+            if [ "$status" = "completed" ]; then
+              conclusion="$(jq -r .conclusion <<<"$run")"
+              if [ "$conclusion" = "success" ]; then
+                echo "CI passed: $(jq -r .html_url <<<"$run")"
+                exit 0
+              fi
+              echo "::error::CI on this commit ended ${conclusion}: $(jq -r .html_url <<<"$run"). Nothing is deployed."
+              exit 1
+            fi
+            sleep 20
+          done
+          echo "::error::CI on this commit did not finish within 30 minutes."
+          exit 1
+
+  deploy:
+    name: build, check, deploy
+    needs: preflight
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Still the newest deployable commit on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/deploy-tip.sh
+      # Not secrets, but set per environment, so they live as `production`
+      # environment variables, not in this file.
+      - name: The Access settings are present
+        env:
+          TEAM: ${{ vars.ADMIN_ACCESS_TEAM_DOMAIN }}
+          AUD: ${{ vars.ADMIN_ACCESS_AUDIENCE }}
+        run: |
+          set -euo pipefail
+          [[ "$TEAM" =~ ^[a-z0-9-]+\.cloudflareaccess\.com$ ]] || { echo "::error::ADMIN_ACCESS_TEAM_DOMAIN is missing or malformed" >&2; exit 1; }
+          [[ "$AUD" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::ADMIN_ACCESS_AUDIENCE is missing or malformed" >&2; exit 1; }
+      - name: Build the admin image
+        run: scripts/image-build.sh recipe-app-admin:local admin
+      - name: Size, Trivy and the admin smoke test
+        run: scripts/image-check.sh recipe-app-admin:local admin
+
+      - name: Sign in to Google Cloud without a key
+        run: |
+          set -euo pipefail
+          provider="projects/${PROJECT_NUMBER}/locations/global/workloadIdentityPools/github/providers/recipe-app"
+          token_file="${RUNNER_TEMP}/github-oidc.jwt"
+          umask 077
+          audience="$(jq -rn --arg a "//iam.googleapis.com/${provider}" '$a|@uri')"
+          curl -fsS --max-time 30 -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${audience}" \
+            | jq -er .value > "$token_file"
+          gcloud iam workload-identity-pools create-cred-config "$provider" \
+            --service-account="$DEPLOY_SA" \
+            --credential-source-file="$token_file" \
+            --output-file="${RUNNER_TEMP}/gcloud-credentials.json"
+          gcloud auth login --cred-file="${RUNNER_TEMP}/gcloud-credentials.json" --quiet
+          gcloud config set project "$PROJECT_ID" --quiet
+          gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+
+      - name: Push, and resolve the digest
+        id: image
+        run: |
+          set -euo pipefail
+          docker tag recipe-app-admin:local "${IMAGE}:${GITHUB_SHA}"
+          docker push "${IMAGE}:${GITHUB_SHA}"
+          digest="$(gcloud artifacts docker images describe "${IMAGE}:${GITHUB_SHA}" \
+            --format='value(image_summary.digest)')"
+          [[ "$digest" == sha256:* ]] || { echo "no digest for the pushed image" >&2; exit 1; }
+          echo "ref=${IMAGE}@${digest}" >> "$GITHUB_OUTPUT"
+
+      # The service exists before the first run (the owner creates it once,
+      # with a placeholder image): a new service can't start with no traffic.
+      - name: Note the revision serving now
+        id: serving
+        run: |
+          set -euo pipefail
+          rev="$(gcloud run services describe "$SERVICE" --region="$REGION" --format=json \
+            | jq -r '[.status.traffic[] | select(.percent == 100) | .revisionName][0] // empty')"
+          echo "revision=${rev}" >> "$GITHUB_OUTPUT"
+          echo "Serving now: ${rev:-none}"
+
+      # One instance at most: a few people use the admin, and its pool (two
+      # connections, one more under a burst) stays inside recipe_admin's
+      # CONNECTION LIMIT 5. Invoker access (allUsers) is set once by the
+      # project owner, as for the API: the origin key, which only the admin
+      # Worker holds, is the lock on the run.app address, and the Access
+      # token check is behind it.
+      - name: Roll out with no traffic
+        env:
+          REF: ${{ steps.image.outputs.ref }}
+          TEAM: ${{ vars.ADMIN_ACCESS_TEAM_DOMAIN }}
+          AUD: ${{ vars.ADMIN_ACCESS_AUDIENCE }}
+        run: |
+          gcloud run deploy "$SERVICE" --quiet \
+            --image="$REF" --region="$REGION" --service-account="$RUN_SA" \
+            --no-traffic --tag=candidate \
+            --port=8080 --cpu=1 --memory=512Mi --concurrency=40 --timeout=15 \
+            --min-instances=0 --max-instances=1 --cpu-boost \
+            --set-secrets="DATABASE_URL=admin-database-url:${ADMIN_DATABASE_URL_VERSION},ADMIN_ROLES=admin-roles:${ADMIN_ROLES_VERSION},ADMIN_ORIGIN_AUTH_KEYS=admin-origin-auth-keys:${ADMIN_ORIGIN_AUTH_KEYS_VERSION}" \
+            --set-env-vars="ACCESS_TEAM_DOMAIN=${TEAM},ACCESS_AUDIENCE=${AUD},LOG_FORMAT=json" \
+            --startup-probe=httpGet.path=/healthz,httpGet.port=8080,periodSeconds=2,timeoutSeconds=2,failureThreshold=30 \
+            --liveness-probe=httpGet.path=/healthz,httpGet.port=8080,periodSeconds=10,timeoutSeconds=2,failureThreshold=3
+
+      - name: Check the candidate before it takes traffic
+        id: candidate
+        run: |
+          set -euo pipefail
+          described="$(gcloud run services describe "$SERVICE" --region="$REGION" --format=json)"
+          url="$(jq -r '.status.traffic[] | select(.tag == "candidate") | .url' <<<"$described")"
+          rev="$(jq -r '.status.traffic[] | select(.tag == "candidate") | .revisionName' <<<"$described")"
+          [[ "$url" == https://* ]] || { echo "no candidate URL" >&2; exit 1; }
+          echo "revision=${rev}" >> "$GITHUB_OUTPUT"
+          health="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
+            --retry 5 --retry-delay 3 --retry-max-time 120 "${url}/healthz")"
+          [ "$health" = "200" ] || { echo "::error::candidate /healthz answered $health" >&2; exit 1; }
+          # Without the Worker's key, nothing but /healthz is served.
+          for path in /api/me /api/recipes / /assets/x.js; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${url}${path}")"
+            [ "$code" = "403" ] || { echo "::error::candidate ${path} answered $code without the origin key, not 403" >&2; exit 1; }
+          done
+          # With the key but no Access token, neither the API nor a page is
+          # served. The newest key sits only in a 0600 file for this step.
+          key_file="${RUNNER_TEMP}/admin-origin-key"
+          trap 'rm -f "$key_file"' EXIT
+          umask 077
+          gcloud secrets versions access "$ADMIN_ORIGIN_AUTH_KEYS_VERSION" --secret=admin-origin-auth-keys \
+            | tr ',' '\n' | tail -n1 | tr -d '\n' > "$key_file"
+          echo "::add-mask::$(cat "$key_file")"
+          for path in /api/me /api/recipes /; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
+              -H @<(printf 'X-Origin-Auth: %s\n' "$(cat "$key_file")") "${url}${path}")"
+            [ "$code" = "401" ] || { echo "::error::candidate ${path} answered $code with the key but no token, not 401" >&2; exit 1; }
+          done
+          echo "Candidate healthy; no key got 403; key without a token got 401."
+
+      - name: Send all traffic to the candidate
+        id: traffic
+        env:
+          REV: ${{ steps.candidate.outputs.revision }}
+        run: gcloud run services update-traffic "$SERVICE" --region="$REGION" --quiet --to-revisions="${REV}=100"
+
+      # Through Cloudflare, as people reach it. Without a sign-in, Access must
+      # stop the request before the Worker (a redirect to the login page);
+      # anything else means the admin is not behind Access.
+      - name: Check the public address is behind Access
+        run: |
+          set -euo pipefail
+          ok=true
+          for path in / /api/me; do
+            # One request gives both the status and where it redirects.
+            out="$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 30 \
+              --retry 5 --retry-delay 3 --retry-max-time 90 "https://admin.stovekin.app${path}")" || out="none"
+            code="${out%% *}"
+            location="${out#* }"
+            if [ "$code" = "302" ] && [[ "$location" == https://*.cloudflareaccess.com/* ]]; then
+              echo "${path}: a signed-out visitor is sent to Cloudflare Access."
+            else
+              echo "::error::admin.stovekin.app${path} answered ${code} (redirect: ${location:-none}) to a signed-out request, not a redirect to Access."
+              ok=false
+            fi
+          done
+          [ "$ok" = "true" ]
+
+      - name: Roll back to the revision that served before
+        if: (failure() || cancelled()) && steps.traffic.outcome == 'success'
+        env:
+          PREVIOUS: ${{ steps.serving.outputs.revision }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PREVIOUS" ]; then
+            echo "::error::No earlier revision was serving, so there is nothing to roll back to. The new revision has all traffic and failed its check: act now."
+            exit 1
+          fi
+          gcloud run services update-traffic "$SERVICE" --region="$REGION" --quiet --to-revisions="${PREVIOUS}=100"
+          echo "::error::Rolled back: all traffic is on ${PREVIOUS} again."
+          exit 1
+
+      - name: Sign out
+        if: always()
+        run: |
+          gcloud auth revoke --all --quiet 2>/dev/null || true
+          rm -f "${RUNNER_TEMP}/github-oidc.jwt" "${RUNNER_TEMP}/gcloud-credentials.json"

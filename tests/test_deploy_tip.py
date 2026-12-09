@@ -9,33 +9,62 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "scripts" / "deploy-tip.sh"
-WORKFLOW = ROOT / ".github" / "workflows" / "deploy.yml"
+WORKFLOWS = ROOT / ".github" / "workflows"
 
 
-def deployable(*files: str) -> bool:
+def deployable(*files: str, workflow: str = "deploy.yml") -> bool:
     done = subprocess.run(  # noqa: S603
         ["/bin/bash", str(SCRIPT), "--deployable"],
         input="".join(f"{f}\n" for f in files),
         capture_output=True,
         text=True,
         check=False,
+        env={"PATH": "/usr/bin:/bin", "DEPLOY_WORKFLOW": workflow},
     )
     assert done.returncode in (0, 1), done.stderr
     return done.returncode == 0
 
 
-def workflow_paths() -> list[str]:
-    text = WORKFLOW.read_text()
+def workflow_paths(workflow: str) -> list[str]:
+    text = (WORKFLOWS / workflow).read_text()
     block = text[text.index("    paths:\n") : text.index("  workflow_dispatch:")]
     return re.findall(r'^\s+- "([^"]+)"$', block, flags=re.MULTILINE)
 
 
-def test_the_script_covers_every_path_that_starts_a_deploy() -> None:
-    paths = workflow_paths()
+@pytest.mark.parametrize("workflow", ["deploy.yml", "deploy-admin.yml"])
+def test_the_script_covers_every_path_that_starts_a_deploy(workflow: str) -> None:
+    paths = workflow_paths(workflow)
     assert len(paths) >= 10
     for path in paths:
         example = path.replace("**", "a/b.py")
-        assert deployable(example), path
+        assert deployable(example, workflow=workflow), path
+
+
+@pytest.mark.parametrize(
+    ("files", "expected"),
+    [
+        (("web/admin/src/Compare.tsx",), True),
+        (("web/src/rules/labels.ts",), True),
+        (("src/recipe_app/admin/app.py",), True),
+        (("data/recipes/thai.toml",), False),  # the admin reads the database
+        (("migrations/versions/x.py",), False),  # the API deploy migrates
+        (("web/src/App.tsx", "docs/a.md"), False),
+    ],
+)
+def test_what_starts_an_admin_deploy(files: tuple[str, ...], expected: bool) -> None:
+    assert deployable(*files, workflow="deploy-admin.yml") is expected
+
+
+def test_an_unknown_workflow_is_refused() -> None:
+    done = subprocess.run(  # noqa: S603
+        ["/bin/bash", str(SCRIPT), "--deployable"],
+        input="src/x.py\n",
+        capture_output=True,
+        text=True,
+        check=False,
+        env={"PATH": "/usr/bin:/bin", "DEPLOY_WORKFLOW": "other.yml"},
+    )
+    assert done.returncode == 2
 
 
 @pytest.mark.parametrize(
