@@ -1,9 +1,11 @@
 """The authoring side recorded by `db sync` (ADR-0028 phase 1)."""
 
 import copy
+import shutil
 from collections.abc import AsyncIterator
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -14,7 +16,8 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 from recipe_app.domain.book import RecipeBook
 from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.infra import tables
-from recipe_app.infra.authoring import GIT_IMPORT, read_published
+from recipe_app.infra.authoring import GIT_IMPORT, compare_with_files, read_published
+from recipe_app.infra.canonical_toml import format_recipe_file
 from recipe_app.infra.database import create_engine
 from recipe_app.infra.documents import Documents, export_files, load_documents
 from recipe_app.infra.sync import sync
@@ -224,6 +227,71 @@ async def test_a_published_version_cannot_be_changed_or_deleted(
         with pytest.raises(DBAPIError, match="can't be"):
             async with engine.begin() as connection:
                 await connection.execute(statement)
+
+
+async def test_a_version_status_only_moves_forward(
+    engine: AsyncEngine,
+    real_catalog: IngredientCatalog,
+    seed_book: RecipeBook,
+    documents: Documents,
+) -> None:
+    """A published version can't be demoted to draft and then edited or deleted."""
+    await run_sync(engine, real_catalog, seed_book, documents)
+    first = documents.recipes[0]
+    edited = copy.deepcopy(dict(first.document))
+    edited["prep_minutes"] = int(edited["prep_minutes"]) + 5
+    changed = replace(
+        documents, recipes=[replace(first, document=edited), *documents.recipes[1:]]
+    )
+    await run_sync(engine, real_catalog, seed_book, changed, LATER)
+    versions = tables.recipe_versions
+    mine = versions.c.recipe_id == first.id
+    v1, v2 = mine & (versions.c.version == 1), mine & (versions.c.version == 2)
+
+    for statement, message in (
+        (update(versions).where(v2).values(status="draft", published_at=None), "moved"),
+        (
+            update(versions).where(v2).values(status="in_review", published_at=None),
+            "moved",
+        ),
+        (update(versions).where(v1).values(status="published"), "moved"),
+        (update(versions).where(v2).values(publisher="someone else"), "publisher"),
+        (update(versions).where(v2).values(published_at=NOW), "publisher"),
+    ):
+        with pytest.raises(DBAPIError, match=message):
+            async with engine.begin() as connection:
+                await connection.execute(statement)
+
+    # A delete after an attempted demotion still finds a published row.
+    with pytest.raises(DBAPIError, match="can't be deleted"):
+        async with engine.begin() as connection:
+            await connection.execute(delete(versions).where(v2))
+    assert await scalar(engine, select(versions.c.status).where(v2)) == "published"
+
+
+async def test_check_names_a_document_deleted_from_the_files(
+    engine: AsyncEngine,
+    real_catalog: IngredientCatalog,
+    seed_book: RecipeBook,
+    documents: Documents,
+    tmp_path: Path,
+) -> None:
+    """Ids are never removed (ADR-0001 rule 2): a recipe gone from the files is
+    reported by name, not silently forgotten."""
+    await run_sync(engine, real_catalog, seed_book, documents)
+    data = tmp_path / "data"
+    shutil.copytree(DATA_DIR, data)
+    first = documents.recipes[0]
+    path = data / "recipes" / first.file
+    kept = [r.document for r in documents.recipes if r.file == first.file][1:]
+    names = {r.id: str(r.document["name"]) for r in documents.recipes}
+    path.write_text(format_recipe_file(kept, names), encoding="utf-8")
+
+    async with engine.connect() as connection:
+        problems = await compare_with_files(connection, data)
+
+    assert f"recipe {first.id}: only in the database" in problems
+    assert f"recipes/{first.file}: differs from the database export" in problems
 
 
 async def test_the_audit_log_is_append_only(

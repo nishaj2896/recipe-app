@@ -303,6 +303,8 @@ async def compare_with_files(connection: AsyncConnection, data_dir: Path) -> lis
     files on disk byte for byte, and the documents read from the database
     equal the documents parsed from the files, so a fault in the serializer
     can't hide a difference by writing both sides the same wrong way.
+    Neither check is redundant: the document check compares Python values,
+    where 1 == 1.0, so only the byte check tells an int from a float.
     """
     published = await read_published(connection)
     problems: list[str] = []

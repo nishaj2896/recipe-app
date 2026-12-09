@@ -17,8 +17,11 @@ branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
 
-# A version is immutable once it leaves draft: only its status (published to
-# superseded) and who published it may change. The audit log is append-only.
+# A version is immutable once it leaves draft. Its status may only move
+# forward (in_review to published or rejected, published to superseded), and
+# who published it and when are fixed once set, so a published version can
+# never be demoted to draft and then edited or deleted. The audit log is
+# append-only.
 # The table owner could drop these triggers, so the tamper-evident copy is the
 # nightly dump under Object Lock (ADR-0028 rule 2).
 VERSIONS_FROZEN = """
@@ -42,6 +45,20 @@ BEGIN
     ) THEN
         RAISE EXCEPTION '% version % is % and can''t be changed',
             TG_TABLE_NAME, OLD.version, OLD.status;
+    END IF;
+    IF OLD.status <> 'draft' AND NEW.status IS DISTINCT FROM OLD.status AND NOT (
+        (OLD.status = 'in_review' AND NEW.status IN ('published', 'rejected'))
+        OR (OLD.status = 'published' AND NEW.status = 'superseded')
+    ) THEN
+        RAISE EXCEPTION '% version % is % and can''t be moved to %',
+            TG_TABLE_NAME, OLD.version, OLD.status, NEW.status;
+    END IF;
+    IF OLD.published_at IS NOT NULL AND (
+        NEW.published_at IS DISTINCT FROM OLD.published_at
+        OR NEW.publisher IS DISTINCT FROM OLD.publisher
+    ) THEN
+        RAISE EXCEPTION '% version % was published and its publisher can''t be changed',
+            TG_TABLE_NAME, OLD.version;
     END IF;
     RETURN NEW;
 END
