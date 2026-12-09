@@ -15,7 +15,7 @@ cuisine = "italian"
 courses = ["mains"]
 moods = ["savoury", "comforting", "hearty"]
 pairs_with = ["01a23b82-9840-7f73-b29d-60d253b4b40a", "01a18c1e-2c45-70d5-872a-680de59f4bec"]  # Garlic Bread, Caesar Salad
-image = { version = "03513506d4ba", sizes = [400, 800], alt = "Spaghetti and meatballs with parmesan and basil" }
+image = { version = "dfa52b8360b5", sizes = [400, 800], alt = "Spaghetti in tomato sauce with beef meatballs, grated parmesan and torn basil" }
 ingredients = [
   { id = "beef-mince", amount = 500, unit = "g" },
   { id = "breadcrumbs", amount = 50, unit = "g" },
@@ -99,7 +99,7 @@ courses = ["mains"]
 moods = ["savoury", "spicy"]
 also_known_as = ["bucatini all'amatriciana"]
 pairs_with = ["01a18bbd-3d0b-7ac3-b229-7b08b4010644", "01a18bbd-3cf9-79db-8fa8-6a5ff29a9ac4"]  # Panzanella, Caprese Salad
-image = { version = "5532727294ec", sizes = [400, 800], alt = "Pasta all'Amatriciana with crisp bacon and pecorino" }
+image = { version = "1d476eda6b0e", sizes = [400, 800], alt = "Pasta all'Amatriciana in a deep red tomato sauce with crisp guanciale and pecorino" }
 ingredients = [
   { id = "guanciale", amount = 150, unit = "g" },
   { id = "olive-oil", amount = 1, unit = "tbsp" },
@@ -539,7 +539,7 @@ cuisine = "spanish-portuguese"
 courses = ["mains"]
 moods = ["savoury", "smoky", "hearty"]
 pairs_with = ["01a18c1a-e240-7717-ba70-99578e6fe513", "01a18c1a-e23e-7160-97b9-408aa2d7c024"]  # Patatas Bravas, Gazpacho
-image = { version = "59a6f1b5bb32", sizes = [400, 800], alt = "Pollo al chilindrón, chicken in pepper and tomato sauce with ham" }
+image = { version = "4fb71b5931ba", sizes = [400, 800], alt = "Pollo al chilindron: chicken in a brick-red sauce full of soft pepper strips, with ham and parsley" }
 ingredients = [
   { id = "chicken", amount = 1, unit = "kg" },
   { id = "salt", amount = 1.5, unit = "tsp" },
@@ -821,7 +821,7 @@ courses = ["mains"]
 moods = ["savoury", "comforting"]
 also_known_as = ["smyrna meatballs"]
 pairs_with = ["01a18c1a-e21f-7a45-9042-2fc871e11814", "01a18c1a-e227-7ec3-9d05-d16f1fce345b", "01a18c16-b226-7f9a-b520-d9efd665bed4"]  # Greek Salad, Tzatziki, Lebanese Garlic Potatoes
-image = { version = "66dfb1bd1024", sizes = [400, 800], alt = "Soutzoukakia, spiced meatballs in tomato sauce" }
+image = { version = "c6d88bee6d5e", sizes = [400, 800], alt = "Soutzoukakia: oval spiced beef meatballs in a red tomato sauce" }
 ingredients = [
   { id = "white-bread", amount = 2, unit = "slice" },
   { id = "red-wine", amount = 60, unit = "ml" },
