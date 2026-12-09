@@ -15,6 +15,7 @@ from uuid import UUID
 import pytest
 from PIL import Image
 
+from recipe_app.infra.canonical_toml import format_recipes_dir
 from recipe_app.infra.data import load_catalog, load_recipe_book
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -326,6 +327,9 @@ def test_apply_writes_the_image_lines(
         "alt": 'A "red" rice',
     }
     assert rows[BOBOTIE]["image"]["sizes"] == [400, 800, 1200]
+    # The files stay in canonical form (ADR-0028 phase 0), new lines included.
+    canonical = format_recipes_dir(recipes_dir)
+    assert canonical[AFRICAN] == raw
     # The loader accepts every file as written.
     book = load_recipe_book(load_catalog(tmp_path / "data"), tmp_path / "data")
     image = book.content[UUID(BOBOTIE)].image

@@ -648,7 +648,9 @@ def _apply_lines(lines: list[str], wanted: dict[str, str], done: set[str]) -> bo
         elif current in wanted and not placed:
             if line.startswith("image = "):
                 lines[index] = wanted[current]
-            elif line.startswith("ingredients = "):
+            elif line.startswith("cuisine = "):
+                # Where the canonical form puts it (ADR-0028 phase 0): after
+                # the times and plan_ahead, before cuisine.
                 lines.insert(index, wanted[current])
             else:
                 continue
