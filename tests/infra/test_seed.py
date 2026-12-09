@@ -316,7 +316,9 @@ HALAL_NON_VEG_KEPT: frozenset[str] = frozenset(
         "fish-sauce",  # fish
         "fish-stock",  # fish
         "furikake",  # bonito flakes
+        "green-curry-paste",  # shrimp paste
         "kimchi",  # fish sauce or salted shrimp
+        "massaman-curry-paste",  # shrimp paste
         "nam-prik-pao",  # dried shrimp and fish sauce
         "oyster-sauce",  # oysters
         "panang-curry-paste",  # shrimp paste
@@ -324,6 +326,7 @@ HALAL_NON_VEG_KEPT: frozenset[str] = frozenset(
         "shrimp-paste",  # fermented shrimp
         "thai-curry-paste",  # shrimp paste
         "worcestershire-sauce",  # anchovies
+        "yellow-curry-paste",  # shrimp paste
     }
 )
 
@@ -397,6 +400,7 @@ HALAL_READY_MADE: frozenset[str] = frozenset(
         "gherkins",
         "ginger-garlic-paste",
         "green-chutney",
+        "green-curry-paste",
         "harissa",
         "hoisin-sauce",
         "horseradish-sauce",
@@ -409,6 +413,7 @@ HALAL_READY_MADE: frozenset[str] = frozenset(
         "liquid-smoke",
         "mango-chutney",
         "mango-pickle",
+        "massaman-curry-paste",
         "mayonnaise",
         "mint-sauce",
         "mixed-vegetable-pickle",
@@ -432,6 +437,7 @@ HALAL_READY_MADE: frozenset[str] = frozenset(
         "vegetarian-thai-red-curry-paste",
         "wasabi",
         "worcestershire-sauce",  # anchovy, malt vinegar
+        "yellow-curry-paste",
         "yellow-mustard",
     }
 )

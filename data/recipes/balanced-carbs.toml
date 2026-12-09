@@ -165,7 +165,7 @@ id = "01a245af-e37e-707a-93ed-4cf2d566db72"
 name = "Tofu Chettinad"
 serves = 2
 prep_minutes = 15
-cook_minutes = 18
+cook_minutes = 21
 cuisine = "south-indian"
 courses = ["mains"]
 moods = ["spicy", "smoky"]
@@ -176,6 +176,10 @@ ingredients = [
   { id = "coriander-seeds", amount = 1, unit = "tbsp" },
   { id = "black-pepper", amount = 1, unit = "tsp" },
   { id = "fennel-seeds", amount = 1, unit = "tsp" },
+  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "cloves", amount = 2, unit = "piece" },
+  { id = "star-anise", amount = 1, unit = "piece" },
   { id = "dried-red-chillies", amount = 2, unit = "piece" },
   { id = "coconut", amount = 3, unit = "tbsp" },
   { id = "water", to_taste = true },
@@ -190,7 +194,8 @@ ingredients = [
 ]
 steps = [
   "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
-  "Dry-roast the coriander seeds, black pepper, fennel seeds, dried red chillies and coconut in a pan for 2 minutes, until fragrant.",
+  "Dry-roast the coriander seeds, black pepper, fennel seeds, cumin seeds, cinnamon stick, cloves, star anise and dried red chillies in a pan over low heat for 2 to 3 minutes, until fragrant and a shade darker.",
+  "Add the coconut and roast for 2 to 3 minutes, stirring, until golden brown, then leave to cool.",
   "Grind the roasted spices to a coarse paste with a little water.",
   "Finely chop the onion, tomato and coriander leaves.",
   "Heat the oil in the pan over medium heat, add the curry leaves and onion and cook for 4 minutes, until soft.",
@@ -213,10 +218,11 @@ moods = ["spicy", "smoky"]
 also_known_as = ["pepper mushroom fry"]
 pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c4174264ab0c", "01a18b54-81db-76fb-8c2c-f4f8a4475b55"]  # Kachumber Salad, Cucumber Raita, Coconut Chutney
 ingredients = [
-  { id = "mushroom", amount = 400, unit = "g" },
+  { id = "mushroom", amount = 250, unit = "g" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "black-pepper", amount = 1.5, unit = "tsp" },
+  { id = "fennel-seeds", amount = 0.5, unit = "tsp" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "curry-leaves", amount = 1, unit = "sprig" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
@@ -227,11 +233,11 @@ ingredients = [
 ]
 steps = [
   "Wipe and quarter the mushrooms, finely slice the onion and chop the coriander leaves.",
-  "Coarsely crush the black pepper.",
+  "Coarsely crush the black pepper and fennel seeds together.",
   "Heat the oil in a wide pan over high heat, add the curry leaves and onion and cook for 3 minutes, until soft.",
   "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
   "Add the mushrooms and cook for 6 minutes, until they release their liquid and it cooks off.",
-  "Add the turmeric, coriander powder, crushed black pepper, grated coconut and a little of the salt and toss for 3 minutes, until dry and glossy.",
+  "Add the turmeric, coriander powder, crushed pepper and fennel, grated coconut and a little of the salt and toss for 3 minutes, until dry and glossy.",
   "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
 ]
 
@@ -240,7 +246,7 @@ id = "01a245af-e37e-7880-a82a-dbb278418a3f"
 name = "Tofu Tikka Masala"
 serves = 2
 prep_minutes = 15
-cook_minutes = 20
+cook_minutes = 22
 cuisine = "north-indian"
 courses = ["mains"]
 moods = ["creamy", "spicy"]
@@ -252,7 +258,7 @@ ingredients = [
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
   { id = "cashews", amount = 20, unit = "g" },
-  { id = "water", to_taste = true },
+  { id = "water", amount = 180, unit = "ml" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "kashmiri-chilli-powder", amount = 1, unit = "tsp" },
@@ -265,13 +271,13 @@ ingredients = [
 steps = [
   "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
   "Finely chop the onion, tomato and coriander leaves, and soak the cashews in plenty of warm water for 10 minutes, then drain.",
-  "Heat the oil in a pan over medium-high heat, add the tofu and fry for 6 minutes, turning, until golden, then lift it out.",
+  "Toss the tofu with half the kashmiri chilli powder, half the garam masala and a little of the salt, then heat the oil in a pan over medium-high heat and fry the tofu for 6 minutes, turning, until golden and lightly charred at the edges, then lift it out.",
   "Add the onion to the pan and cook for 4 minutes, until soft.",
   "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
-  "Add the tomato, kashmiri chilli powder, turmeric and coriander powder and cook for 5 minutes, until pulpy.",
-  "Blend the masala with the cashews to a smooth sauce and return it to the pan.",
-  "Simmer the sauce with a little of the salt for 2 minutes, loosening with a splash of water, until it coats the back of a spoon.",
-  "Fold in the tofu, garam masala and dried fenugreek leaves, rubbed between your palms, and cook for 3 minutes, until the tofu is hot through.",
+  "Add the tomato, the rest of the kashmiri chilli powder, turmeric and coriander powder and cook for 5 minutes, until pulpy.",
+  "Blend the masala with the cashews and half the water to a smooth sauce and return it to the pan.",
+  "Add the rest of the water and a little of the salt and simmer for 4 minutes, until the sauce is smooth, thick but still pourable, and coats the back of a spoon.",
+  "Fold in the tofu, the rest of the garam masala and dried fenugreek leaves, rubbed between your palms, and cook for 3 minutes, until the tofu is hot through.",
   "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
 ]
 
@@ -397,7 +403,7 @@ id = "01a245af-e37e-7bed-98e1-6bcc151a079e"
 name = "Tofu Kolhapuri"
 serves = 2
 prep_minutes = 15
-cook_minutes = 18
+cook_minutes = 21
 cuisine = "west-indian"
 courses = ["mains"]
 moods = ["spicy", "smoky"]
@@ -406,11 +412,14 @@ pairs_with = ["01a15175-3c2e-777b-bda3-6dd751f0fa1c", "01a15175-3c26-7418-8595-c
 ingredients = [
   { id = "tofu", amount = 300, unit = "g" },
   { id = "coriander-seeds", amount = 1, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 0.5, unit = "tsp" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
+  { id = "cloves", amount = 2, unit = "piece" },
   { id = "dried-red-chillies", amount = 3, unit = "piece" },
   { id = "black-pepper", amount = 1, unit = "tsp" },
   { id = "poppy-seeds", amount = 1, unit = "tsp" },
   { id = "coconut", amount = 3, unit = "tbsp" },
-  { id = "water", to_taste = true },
+  { id = "water", amount = 150, unit = "ml" },
   { id = "onion", amount = 1, unit = "medium" },
   { id = "tomato", amount = 1, unit = "medium" },
   { id = "coriander-leaves", amount = 2, unit = "tbsp" },
@@ -421,14 +430,14 @@ ingredients = [
 ]
 steps = [
   "Press the tofu between kitchen paper for 10 minutes and cut it into 2 cm cubes.",
-  "Dry-roast the coriander seeds, dried red chillies, black pepper, poppy seeds and coconut for 2 minutes, until fragrant.",
-  "Grind the roasted spices to a paste with a little water.",
+  "Dry-roast the coriander seeds, cumin seeds, cinnamon stick, cloves, dried red chillies and black pepper over low heat for 2 minutes, then add the poppy seeds and coconut and roast for 2 to 3 minutes more, stirring, until the coconut is golden and fragrant.",
+  "Grind the roasted spices to a paste with a splash of the water.",
   "Finely chop the onion, tomato and coriander leaves.",
   "Heat the oil in a pan over medium heat, add the onion and cook for 4 minutes, until soft.",
   "Stir in the ginger-garlic paste and turmeric and cook for 1 minute, until the raw smell goes.",
   "Add the tomato and cook for 3 minutes, until pulpy.",
   "Add the ground paste and a little of the salt and cook for 2 minutes, until the raw smell goes.",
-  "Fold in the tofu with a splash of water and simmer for 4 minutes, until coated and hot.",
+  "Pour in the rest of the water, bring to a simmer, add the tofu and simmer over low heat for 5 minutes, until the gravy thickens and specks of oil float on top.",
   "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
 ]
 
@@ -437,7 +446,7 @@ id = "01a245af-e37e-70a8-912b-227720a12014"
 name = "Masala Stuffed Capsicum"
 serves = 2
 prep_minutes = 15
-cook_minutes = 18
+cook_minutes = 28
 cuisine = "north-indian"
 courses = ["mains"]
 moods = ["savoury", "spicy"]
@@ -464,7 +473,7 @@ steps = [
   "Add the grated paneer, chaat masala, garam masala and a little of the salt and cook for 2 minutes, until hot and well mixed.",
   "Fold in the coriander leaves and take off the heat.",
   "Pack the filling into the bell pepper cups.",
-  "Heat the rest of the oil in a lidded pan over low heat, set in the stuffed peppers, cover and cook for 10 minutes, turning now and then, until the peppers are soft and lightly charred.",
+  "Heat the rest of the oil in a lidded pan over medium-low heat, set in the stuffed peppers, cover and cook for 18 to 20 minutes, turning every few minutes, until the peppers are soft, slightly shrunk and charred in spots.",
   "Taste the filling and adjust the salt and serve hot.",
 ]
 
@@ -473,7 +482,7 @@ id = "01a245af-e37e-78cb-8ca5-81affc57f30a"
 name = "Rajma Galouti Tikki"
 serves = 2
 prep_minutes = 15
-cook_minutes = 40
+cook_minutes = 50
 plan_ahead = { wait_minutes = 480, note = "soak the kidney beans overnight" }
 cuisine = "north-indian"
 courses = ["snacks-starters"]
@@ -488,7 +497,8 @@ ingredients = [
   { id = "paneer", amount = 100, unit = "g" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
-  { id = "chaat-masala", amount = 0.5, unit = "tsp" },
+  { id = "green-cardamom", amount = 2, unit = "piece" },
+  { id = "rose-water", amount = 1, unit = "tsp" },
   { id = "red-chilli-powder", amount = 0.5, unit = "tsp" },
   { id = "water", to_taste = true },
   { id = "salt", to_taste = true },
@@ -498,11 +508,12 @@ steps = [
   "Soak the kidney beans overnight in plenty of water.",
   "Drain the kidney beans, put them in a pressure cooker with plenty of water and cook for 6 to 8 whistles, until completely soft and creamy inside.",
   "Let the pressure drop on its own, then drain the kidney beans well.",
-  "Grate the paneer, and finely chop the onion, green chillies and coriander leaves.",
-  "Mash the kidney beans with the grated paneer to a smooth, soft mix.",
-  "Mix in the onion, green chillies, ginger-garlic paste, garam masala, chaat masala, red chilli powder, coriander leaves and a little of the salt.",
+  "Grate the paneer, finely chop the green chillies and coriander leaves, and crush the seeds of the green cardamom to a fine powder.",
+  "Thinly slice the onion and fry it in half the oil over medium heat for 8 to 10 minutes, until deep golden brown and crisp, then drain on paper.",
+  "Grind the kidney beans with the fried onion, then mash in the grated paneer to a very smooth, soft paste.",
+  "Mix in the green chillies, ginger-garlic paste, garam masala, ground cardamom, rose water, red chilli powder, coriander leaves and a little of the salt.",
   "Shape the mix into flat tikkis about 6 cm across.",
-  "Heat the oil in a non-stick pan over medium heat and shallow-fry the tikkis for 3 minutes on each side, until golden and crisp.",
+  "Heat the rest of the oil in a non-stick pan over medium heat and shallow-fry the tikkis for 3 minutes on each side, until golden and crisp.",
   "Taste one tikki for salt, adjust the mix if needed, and serve hot.",
 ]
 
@@ -596,6 +607,8 @@ ingredients = [
   { id = "curry-leaves", amount = 1, unit = "sprig" },
   { id = "turmeric", amount = 0.5, unit = "tsp" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
+  { id = "goda-masala", amount = 1, unit = "tsp" },
+  { id = "jaggery", amount = 1, unit = "tsp" },
   { id = "sprouted-mung-beans", amount = 250, unit = "g" },
   { id = "coconut", amount = 2, unit = "tbsp" },
   { id = "salt", to_taste = true },
@@ -605,8 +618,8 @@ steps = [
   "Coarsely crush the peanuts, and finely chop the onion and coriander leaves.",
   "Heat the oil in a pan over medium heat, add the mustard seeds and curry leaves and let them crackle for 30 seconds.",
   "Add the onion and cook for 3 minutes, until soft.",
-  "Stir in the turmeric and red chilli powder and cook for 30 seconds, until fragrant.",
-  "Add the sprouted mung beans, crushed peanuts, grated coconut and a little of the salt with a splash of water, cover and cook for 8 minutes, until the sprouts are just tender.",
+  "Stir in the turmeric, red chilli powder and goda masala and cook over low heat for 30 seconds, until fragrant.",
+  "Add the sprouted mung beans, crushed peanuts, grated coconut, jaggery and a little of the salt with a splash of water, cover and cook for 8 minutes, until the sprouts are just tender.",
   "Uncover and cook for 2 minutes, until dry.",
   "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
 ]
@@ -616,7 +629,7 @@ id = "01a245af-e37e-7ece-9dff-d0fff7180698"
 name = "Paneer Bhuna Masala"
 serves = 2
 prep_minutes = 10
-cook_minutes = 15
+cook_minutes = 22
 cuisine = "north-indian"
 courses = ["mains"]
 moods = ["savoury", "spicy"]
@@ -635,13 +648,14 @@ ingredients = [
   { id = "coriander-powder", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "water", to_taste = true },
 ]
 steps = [
   "Cut the paneer into 2 cm cubes, and finely chop the onion, tomato and coriander leaves.",
   "Heat the oil in a pan over medium heat, add the cumin seeds and let them crackle for 20 seconds.",
-  "Add the onion and cook for 4 minutes, until golden.",
+  "Add the onion and cook for 7 to 8 minutes, stirring often, until deep golden brown.",
   "Stir in the ginger-garlic paste and cook for 1 minute, until the raw smell goes.",
-  "Add the tomato, turmeric, red chilli powder and coriander powder and cook for 4 minutes, until the oil separates.",
+  "Add the tomato, turmeric, red chilli powder and coriander powder and cook for 6 to 7 minutes, adding a splash of water whenever it catches, until the masala is dark, thick and the oil separates.",
   "Add the paneer and a little of the salt and cook for 4 minutes, stirring gently, until coated and hot.",
   "Stir in the garam masala and cook for 1 minute, until fragrant.",
   "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
@@ -690,7 +704,7 @@ id = "01a245af-e37e-777a-96d7-23c058daeaac"
 name = "Masala Guvar Fry"
 serves = 2
 prep_minutes = 10
-cook_minutes = 18
+cook_minutes = 28
 cuisine = "west-indian"
 courses = ["sides"]
 moods = ["savoury", "spicy"]
@@ -708,13 +722,14 @@ ingredients = [
   { id = "coriander-powder", amount = 1, unit = "tsp" },
   { id = "coconut", amount = 1, unit = "tbsp" },
   { id = "salt", to_taste = true },
+  { id = "water", amount = 80, unit = "ml" },
 ]
 steps = [
   "Trim the cluster beans and cut them into 2 cm pieces, and finely slice the onion.",
   "Coarsely crush the peanuts.",
   "Heat the oil in a wide pan over medium heat, add the mustard seeds and curry leaves and let them crackle for 30 seconds.",
   "Add the onion and cook for 2 minutes, until it starts to soften.",
-  "Add the cluster beans and cook for 10 minutes, stirring now and then, until tender.",
+  "Add the cluster beans and the water, cover and cook over low heat for 18 to 20 minutes, stirring now and then and sprinkling in a little more water if the pan dries, until the beans are tender when pressed.",
   "Add the turmeric, red chilli powder, coriander powder, crushed peanuts, grated coconut and a little of the salt and toss for 3 minutes, until dry.",
   "Taste and adjust the salt and serve hot.",
 ]
@@ -983,7 +998,7 @@ id = "01a245af-e37e-7d53-bdfb-70e63ee9ddd6"
 name = "Tawa Egg Masala"
 serves = 2
 prep_minutes = 10
-cook_minutes = 15
+cook_minutes = 25
 cuisine = "north-indian"
 courses = ["mains"]
 moods = ["spicy", "savoury"]
@@ -1002,15 +1017,16 @@ ingredients = [
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
   { id = "coriander-powder", amount = 1, unit = "tsp" },
   { id = "garam-masala", amount = 0.5, unit = "tsp" },
+  { id = "water", to_taste = true },
 ]
 steps = [
-  "Beat the eggs with a little of the salt and make a thick omelette in a little of the oil.",
-  "Cut the omelette into strips about 1 cm wide.",
+  "Lower the eggs into a pan of plenty of boiling water and boil for 9 to 10 minutes, until hard-boiled.",
+  "Cool the eggs in cold water, peel and halve them, then crisp them cut side down in a little of the oil on the tawa over medium heat for 2 minutes, until golden, and lift them out.",
   "Finely chop the onion, tomato and coriander leaves, and cut the bell pepper into thin strips.",
   "Heat the rest of the oil on a tawa or wide pan over medium-high heat, add the onion and cook for 3 minutes, until soft.",
   "Stir in the ginger-garlic paste and bell pepper and cook for 3 minutes, until the pepper softens and the raw smell goes.",
   "Add the tomato, turmeric, red chilli powder and coriander powder and cook for 4 minutes, until pulpy.",
-  "Fold in the omelette strips and garam masala with a little of the salt and toss for 2 minutes, until coated and hot.",
+  "Gently fold in the crisped eggs and garam masala with a little of the salt and cook for 2 minutes, until the eggs are coated and hot.",
   "Taste and adjust the salt, scatter over the coriander leaves and serve hot.",
 ]
 
@@ -1181,16 +1197,18 @@ ingredients = [
   { id = "black-pepper", amount = 1, unit = "tsp" },
   { id = "coriander-powder", amount = 1, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "oil", amount = 1, unit = "tbsp" },
+  { id = "rice-flour", amount = 1, unit = "tbsp" },
+  { id = "water", to_taste = true },
+  { id = "oil", amount = 3, unit = "tbsp" },
   { id = "curry-leaves", amount = 1, unit = "sprig" },
   { id = "lemon", amount = 15, unit = "g" },
 ]
 steps = [
   "Cut the kingfish into thick steaks.",
-  "Mix the ginger-garlic paste, turmeric, red chilli powder, black pepper, coriander powder and a little of the salt into a thick paste and rub it over the fish.",
-  "Set the fish aside for 10 minutes to take on the spices.",
+  "Mix the ginger-garlic paste, turmeric, red chilli powder, black pepper, coriander powder, rice flour and a little of the salt with a sprinkle of water into a thick paste and rub it over the fish.",
+  "Set the fish aside in the fridge for 30 minutes, until the masala clings and darkens slightly.",
   "Heat the oil in a wide pan over medium heat, add the curry leaves and let them crackle for 20 seconds.",
-  "Lay in the fish and fry for 5 minutes each side, until deep golden and cooked through and flaking easily.",
+  "Lay in the fish and shallow-fry for 4 to 5 minutes each side, until the crust is deep golden red and crisp and the fish flakes easily.",
   "Taste a flake for salt, squeeze over the lemon and serve hot.",
 ]
 
@@ -1213,7 +1231,8 @@ ingredients = [
   { id = "coriander-seeds", amount = 1, unit = "tbsp" },
   { id = "dried-red-chillies", amount = 2, unit = "piece" },
   { id = "fennel-seeds", amount = 1, unit = "tsp" },
-  { id = "coconut", amount = 3, unit = "tbsp" },
+  { id = "cumin-seeds", amount = 1, unit = "tsp" },
+  { id = "cinnamon-sticks", amount = 1, unit = "piece" },
   { id = "oil", amount = 1.5, unit = "tbsp" },
   { id = "curry-leaves", amount = 1, unit = "sprig" },
   { id = "ginger-garlic-paste", amount = 1, unit = "tbsp" },
@@ -1222,8 +1241,8 @@ ingredients = [
 ]
 steps = [
   "Peel and devein the prawns, and finely chop the onion and coriander leaves.",
-  "Dry-roast the black pepper, coriander seeds, dried red chillies, fennel seeds and coconut for 2 minutes, until fragrant.",
-  "Grind the roasted spices to a coarse powder.",
+  "Dry-roast the black pepper, coriander seeds, cumin seeds, fennel seeds, cinnamon stick and dried red chillies in a pan over low heat for 2 minutes, until fragrant.",
+  "Cool and grind the roasted spices to a coarse powder.",
   "Heat the oil in a pan over medium-high heat, add the curry leaves and onion and cook for 4 minutes, until golden.",
   "Stir in the ginger-garlic paste and turmeric and cook for 1 minute, until the raw smell goes.",
   "Add the prawns and a little of the salt and cook for 4 minutes, until they turn pink and firm.",

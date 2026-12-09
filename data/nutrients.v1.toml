@@ -2498,6 +2498,19 @@ proxy = true  # closest record: coriander leaves
 iron_mg = 1.77
 
 [[nutrients]]
+id = "green-curry-paste"
+fdc_id = 171186  # Sauce, hot chile, sriracha
+state = "as-sold"
+kcal = 93
+protein_g = 1.93
+carbs_g = 19.16
+fat_g = 0.93
+fibre_g = 2.2
+sugar_g = 15.11
+proxy = true  # closest record: sriracha, as for thai-curry-paste; SR Legacy has no Thai green curry paste
+iron_mg = 1.64
+
+[[nutrients]]
 id = "green-lentils"
 fdc_id = 172420  # Lentils, raw
 state = "dry"
@@ -3269,6 +3282,19 @@ carbs_g = 63.1
 fat_g = 2.2
 fibre_g = 10.8
 iron_mg = 7.39
+
+[[nutrients]]
+id = "massaman-curry-paste"
+fdc_id = 171186  # Sauce, hot chile, sriracha
+state = "as-sold"
+kcal = 93
+protein_g = 1.93
+carbs_g = 19.16
+fat_g = 0.93
+fibre_g = 2.2
+sugar_g = 15.11
+proxy = true  # closest record: sriracha, as for thai-curry-paste; SR Legacy has no Thai massaman curry paste
+iron_mg = 1.64
 
 [[nutrients]]
 id = "mayonnaise"
@@ -4065,6 +4091,17 @@ fat_g = 53
 fibre_g = 0
 sugar_g = 0
 iron_mg = 0.52
+
+[[nutrients]]
+id = "pork-liver"
+fdc_id = 167862  # Pork, fresh, variety meats and by-products, liver, raw
+state = "raw"
+kcal = 134
+protein_g = 21.39
+carbs_g = 2.47
+fat_g = 3.65
+fibre_g = 0
+iron_mg = 23.3
 
 [[nutrients]]
 id = "potato"
@@ -5761,6 +5798,19 @@ fibre_g = 2.9
 sugar_g = 1.78
 proxy = true  # closest record: sauerkraut, salted fermented greens; SR Legacy has no ya cai
 iron_mg = 1.47
+
+[[nutrients]]
+id = "yellow-curry-paste"
+fdc_id = 171186  # Sauce, hot chile, sriracha
+state = "as-sold"
+kcal = 93
+protein_g = 1.93
+carbs_g = 19.16
+fat_g = 0.93
+fibre_g = 2.2
+sugar_g = 15.11
+proxy = true  # closest record: sriracha, as for thai-curry-paste; SR Legacy has no Thai yellow curry paste
+iron_mg = 1.64
 
 [[nutrients]]
 id = "yellow-mustard"

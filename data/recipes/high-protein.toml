@@ -74,7 +74,7 @@ ingredients = [
   { id = "sugar", amount = 1, unit = "tsp" },
   { id = "gochugaru", amount = 2, unit = "tsp" },
   { id = "sesame-oil", amount = 1, unit = "tsp" },
-  { id = "water", amount = 120, unit = "ml" },
+  { id = "water", amount = 80, unit = "ml" },
   { id = "oil", amount = 1, unit = "tbsp" },
   { id = "sesame-seeds", amount = 1, unit = "tsp" },
 ]
@@ -84,7 +84,7 @@ steps = [
   "Stir together the soy sauce, sugar, gochugaru, sesame oil, garlic, half the spring onions and the water to make the sauce.",
   "Heat the oil in a large frying pan over medium-high heat.",
   "Fry the tofu for 4 minutes on each side, until golden and crisp at the edges.",
-  "Pour the sauce over the tofu, cover and braise over low heat for 6 minutes, spooning the sauce over now and then, until most of it is absorbed and glossy.",
+  "Pour the sauce over the tofu and simmer uncovered over medium-low heat for 6 to 8 minutes, turning the slices once and spooning the sauce over now and then, until the sauce has reduced to a sticky glaze that coats the tofu.",
   "Scatter over the sesame seeds and the rest of the spring onions.",
   "Taste and add a little more soy sauce if needed. Serve hot.",
 ]
@@ -2694,7 +2694,7 @@ steps = [
 id = "01a240b6-7819-7417-8b93-f01e6e49213e"
 name = "Muttai Milagu Varuval"
 serves = 3
-prep_minutes = 15
+prep_minutes = 12
 cook_minutes = 30
 cuisine = "south-indian"
 courses = ["mains"]
@@ -2702,7 +2702,7 @@ moods = ["spicy", "savoury", "hearty"]
 also_known_as = ["egg pepper fry", "muttai pepper fry", "chettinad egg pepper fry"]
 pairs_with = ["01a188ea-3c9a-72ea-8684-721851036d44", "01a15175-3c12-7238-998a-d2b358a0c24e"]  # Rasam, Curd Rice
 ingredients = [
-  { id = "egg", amount = 9, unit = "large" },
+  { id = "egg", amount = 5, unit = "large" },
   { id = "water", amount = 2, unit = "tbsp" },
   { id = "shallot", amount = 150, unit = "g" },
   { id = "green-chillies", amount = 2, unit = "piece" },

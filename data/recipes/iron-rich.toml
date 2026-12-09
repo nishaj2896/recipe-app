@@ -209,50 +209,6 @@ steps = [
 ]
 
 [[recipe]]
-id = "01a2413c-eba5-7354-b5f9-c4d6b18790e1"
-name = "Aluchi Patal Bhaji"
-serves = 3
-prep_minutes = 30
-cook_minutes = 35
-plan_ahead = { wait_minutes = 120, note = "soak the chana dal and peanuts" }
-cuisine = "west-indian"
-courses = ["mains"]
-moods = ["tangy", "sweet-sour", "comforting"]
-weather = ["rainy-day-cosy"]
-also_known_as = ["alu chi patal bhaji", "colocasia leaf bhaji", "aluchi bhaji"]
-pairs_with = ["01a18b58-52f8-7dc1-aa5b-d45b61ab1754", "01a18b58-52fa-742f-b1e2-58aca6a96e01", "01a18b5a-d32d-7abf-acf8-0c6a378df2fa"]  # Varan Bhaat, Masale Bhaat, Bajra Rotla
-ingredients = [
-  { id = "chana-dal", amount = 0.333, unit = "cup" },
-  { id = "peanuts", amount = 0.25, unit = "cup" },
-  { id = "water", amount = 750, unit = "ml" },
-  { id = "colocasia-leaves", amount = 24, unit = "piece" },
-  { id = "garlic", amount = 4, unit = "clove" },
-  { id = "green-chillies", amount = 3, unit = "piece" },
-  { id = "tamarind", amount = 1, unit = "tbsp" },
-  { id = "gram-flour", amount = 2, unit = "tbsp" },
-  { id = "jaggery", amount = 1, unit = "tbsp" },
-  { id = "goda-masala", amount = 1, unit = "tsp" },
-  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
-  { id = "turmeric", amount = 0.5, unit = "tsp" },
-  { id = "salt", to_taste = true },
-  { id = "oil", amount = 1, unit = "tbsp" },
-  { id = "mustard-seeds", amount = 1, unit = "tsp" },
-  { id = "asafoetida", amount = 1, unit = "pinch" },
-]
-steps = [
-  "Rinse the chana dal and peanuts and soak them in plenty of water for 2 hours.",
-  "Wash the colocasia leaves, cut out the thick central ribs and chop the leaves and tender stalks finely.",
-  "Slice the garlic and slit the green chillies.",
-  "Drain the chana dal and peanuts and pressure-cook them with the colocasia leaves, the tamarind and most of the water for 3 whistles, about 12 minutes, until the leaves melt and the dal is soft.",
-  "Whisk the gram flour with the rest of the water to a smooth slurry.",
-  "Stir the slurry, jaggery, goda masala, red chilli powder, turmeric and salt into the pot and simmer for 8 to 10 minutes, stirring often, until it thickens to a pourable stew.",
-  "Heat the oil in a small pan over medium heat, add the mustard seeds and let them pop for 30 seconds, until they stop crackling.",
-  "Add the garlic, green chillies and asafoetida and fry for 1 minute, until the garlic turns golden.",
-  "Pour the tempering over the bhaji and stir it in.",
-  "Taste and add more salt or jaggery if needed. Serve hot.",
-]
-
-[[recipe]]
 id = "01a2413c-eba6-7836-9552-d7497fca1273"
 name = "Moth ki Dal"
 serves = 4
@@ -272,7 +228,7 @@ ingredients = [
   { id = "tomato", amount = 2, unit = "medium" },
   { id = "green-chillies", amount = 2, unit = "piece" },
   { id = "ginger", amount = 10, unit = "g" },
-  { id = "ghee", amount = 1, unit = "tbsp" },
+  { id = "ghee", amount = 3, unit = "tbsp" },
   { id = "cumin-seeds", amount = 1, unit = "tsp" },
   { id = "asafoetida", amount = 1, unit = "pinch" },
   { id = "red-chilli-powder", amount = 1, unit = "tsp" },
@@ -290,50 +246,6 @@ steps = [
   "Add the tomatoes, red chilli powder and coriander powder and cook for 5 to 6 minutes, until the tomatoes break down and the ghee shows at the edges.",
   "Add the moth beans with their cooking water and the salt and simmer for 10 minutes, mashing a few beans against the pan, until the dal turns creamy.",
   "Stir in the garam masala and chopped coriander leaves. Taste and add more salt if needed. Serve hot.",
-]
-
-[[recipe]]
-id = "01a2413c-eba7-7310-abdb-a1ae82c80249"
-name = "Chavli Usal"
-serves = 4
-prep_minutes = 20
-cook_minutes = 35
-plan_ahead = { wait_minutes = 480, note = "soak the black-eyed peas overnight" }
-cuisine = "west-indian"
-courses = ["mains"]
-moods = ["spicy", "hearty", "savoury"]
-weather = ["rainy-day-cosy"]
-also_known_as = ["chawli usal", "black-eyed pea usal"]
-pairs_with = ["01a18b58-52fa-742f-b1e2-58aca6a96e01", "01a188ac-05a7-7dde-b069-03b15b2dd2b3", "01a18bae-8f44-7c2a-a430-1b91b02ba245"]  # Masale Bhaat, Phulka, Kokum Sharbat
-ingredients = [
-  { id = "black-eyed-peas", amount = 1.5, unit = "cup" },
-  { id = "water", amount = 600, unit = "ml" },
-  { id = "onion", amount = 1, unit = "medium" },
-  { id = "tomato", amount = 1, unit = "medium" },
-  { id = "coconut", amount = 0.25, unit = "cup" },
-  { id = "garlic", amount = 3, unit = "clove" },
-  { id = "ginger", amount = 5, unit = "g" },
-  { id = "oil", amount = 1, unit = "tbsp" },
-  { id = "mustard-seeds", amount = 1, unit = "tsp" },
-  { id = "curry-leaves", amount = 1, unit = "sprig" },
-  { id = "goda-masala", amount = 2, unit = "tsp" },
-  { id = "red-chilli-powder", amount = 1, unit = "tsp" },
-  { id = "turmeric", amount = 0.5, unit = "tsp" },
-  { id = "jaggery", amount = 1, unit = "tsp" },
-  { id = "salt", to_taste = true },
-  { id = "coriander-leaves", amount = 2, unit = "tbsp" },
-]
-steps = [
-  "Rinse the black-eyed peas and soak them overnight in plenty of water.",
-  "Drain the black-eyed peas and pressure-cook them with most of the water for 2 whistles, about 8 minutes, until tender but still whole.",
-  "Finely chop the onion and the tomato.",
-  "Dry-roast the coconut in a pan over medium-low heat for 3 to 4 minutes, until golden, then grind it with the garlic, ginger and the rest of the water to a paste.",
-  "Heat the oil in a heavy pan over medium heat, add the mustard seeds and curry leaves and fry for 30 seconds, until the seeds pop.",
-  "Add the onion and cook for 5 minutes, until golden.",
-  "Add the coconut paste, goda masala, red chilli powder and turmeric and cook for 3 minutes, until the oil shows at the edges.",
-  "Add the tomato and cook for 3 minutes, until soft.",
-  "Add the black-eyed peas with their cooking water, the jaggery and the salt, and simmer for 10 minutes, until the gravy is thick.",
-  "Stir in the chopped coriander leaves. Taste and add more salt if needed. Serve hot.",
 ]
 
 [[recipe]]
@@ -830,7 +742,7 @@ ingredients = [
   { id = "garlic", amount = 1, unit = "clove" },
   { id = "lemon", amount = 2, unit = "medium" },
   { id = "mustard-powder", amount = 1, unit = "tsp" },
-  { id = "olive-oil", amount = 1, unit = "tbsp" },
+  { id = "olive-oil", amount = 3, unit = "tbsp" },
   { id = "salt", to_taste = true },
   { id = "black-pepper", amount = 0.5, unit = "tsp" },
 ]
@@ -1143,7 +1055,7 @@ ingredients = [
   { id = "red-chilli-powder", amount = 1.5, unit = "tsp" },
   { id = "coriander-powder", amount = 2, unit = "tsp" },
   { id = "salt", to_taste = true },
-  { id = "oil", amount = 2, unit = "tbsp" },
+  { id = "oil", amount = 4, unit = "tbsp" },
   { id = "garam-masala", amount = 1, unit = "tsp" },
 ]
 steps = [
@@ -1292,7 +1204,7 @@ ingredients = [
   { id = "green-chillies", amount = 3, unit = "piece" },
   { id = "mustard-oil", amount = 2, unit = "tbsp" },
   { id = "cumin-powder", amount = 1, unit = "tsp" },
-  { id = "water", amount = 500, unit = "ml" },
+  { id = "water", amount = 250, unit = "ml" },
 ]
 steps = [
   "Rub the mutton with the turmeric and a little of the salt.",
@@ -1303,7 +1215,7 @@ steps = [
   "Add the mutton and ground cumin and cook for 8 to 10 minutes, stirring, until the meat is browned.",
   "Add the mustard greens and the rest of the salt and cook for 3 minutes, until they wilt.",
   "Add the water and pressure-cook for 6 whistles, about 25 minutes, until the mutton is tender.",
-  "Simmer uncovered for 5 minutes, until the gravy is light but full-flavoured.",
+  "Simmer uncovered for 5 to 8 minutes, stirring, until the gravy is light and just coats the meat and greens.",
   "Taste and add more salt if needed. Serve hot.",
 ]
 

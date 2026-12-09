@@ -1242,6 +1242,14 @@ category = "meat-and-poultry"
 image = { version = "30578112e767", sizes = [400, 800], alt = "Pork belly" }
 
 [[ingredient]]
+id = "pork-liver"
+name = "Pork liver"
+class = "A"
+diet = "non_veg"
+category = "meat-and-poultry"
+search_terms = ["pig liver"]
+
+[[ingredient]]
 id = "prosciutto"
 name = "Prosciutto"
 class = "A"
@@ -2926,9 +2934,10 @@ search_terms = ["cellophane noodles", "bean thread noodles"]
 id = "gnocchi"
 name = "Gnocchi"
 class = "A"
-diet = "egg"
+diet = "vegetarian"
+jain = false
 category = "pasta-and-noodles"
-allergens = ["gluten", "egg"]
+allergens = ["gluten"]
 
 [[ingredient]]
 id = "hakka-noodles"
@@ -5775,6 +5784,15 @@ search_terms = ["mint chutney", "coriander chutney"]
 jain = false
 
 [[ingredient]]
+id = "green-curry-paste"
+name = "Green curry paste"
+class = "B"
+diet = "non_veg"
+category = "sauces-and-condiments"
+search_terms = ["thai green curry paste", "kaeng khiao wan paste"]
+allergens = ["crustaceans"]
+
+[[ingredient]]
 id = "harissa"
 name = "Harissa"
 class = "B"
@@ -5907,6 +5925,15 @@ class = "B"
 diet = "vegan"
 category = "sauces-and-condiments"
 allergens = ["mustard"]
+
+[[ingredient]]
+id = "massaman-curry-paste"
+name = "Massaman curry paste"
+class = "B"
+diet = "non_veg"
+category = "sauces-and-condiments"
+search_terms = ["matsaman curry paste", "mussaman curry paste"]
+allergens = ["crustaceans"]
 
 [[ingredient]]
 id = "mayonnaise"
@@ -6284,6 +6311,15 @@ category = "sauces-and-condiments"
 search_terms = ["sui mi ya cai", "preserved mustard greens", "sichuan preserved vegetable"]
 allergens = ["mustard", "sulphites"]
 jain = false
+
+[[ingredient]]
+id = "yellow-curry-paste"
+name = "Yellow curry paste"
+class = "B"
+diet = "non_veg"
+category = "sauces-and-condiments"
+search_terms = ["thai yellow curry paste", "kaeng kari paste"]
+allergens = ["crustaceans", "mustard"]
 
 [[ingredient]]
 id = "yellow-mustard"
