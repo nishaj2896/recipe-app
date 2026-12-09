@@ -31,8 +31,9 @@ esac
 # Pinned by digest, as the Dockerfile's bases are (rule 8). TRIVY_DOCKER_ARGS
 # adds `docker run` options, such as a proxy's CA certificate.
 trivy_image="aquasec/trivy:0.69.1@sha256:1c78ed1ef824ab8bb05b04359d186e4c1229d0b3e67005faacb54a7d71974f73"
-# Only backs the smoke test, so a tag is enough here.
-postgres_image="postgres:17"
+# Only backs the smoke test, so a tag is enough here. The same major version
+# as production (Neon serves 18).
+postgres_image="postgres:18"
 # The vulnerability database, downloaded once and shared by the three passes
 # (and kept between runs on a laptop).
 trivy_cache="recipe-app-trivy-cache"

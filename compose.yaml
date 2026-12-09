@@ -29,7 +29,7 @@ x-locked-down: &locked-down
 
 services:
   postgres:
-    image: postgres:17
+    image: postgres:18
     environment:
       POSTGRES_USER: recipe_app
       POSTGRES_PASSWORD: recipe_app
@@ -38,7 +38,10 @@ services:
       # 5433 on the host, so it doesn't clash with a Postgres already installed on 5432.
       - "127.0.0.1:5433:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      # Postgres 18 images keep data in a versioned folder under
+      # /var/lib/postgresql, so a major upgrade gets a fresh volume and never
+      # reads files written by the old version.
+      - pgdata18:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U recipe_app -d recipe_app"]
       interval: 2s
@@ -171,5 +174,5 @@ services:
       retries: 30
 
 volumes:
-  pgdata:
+  pgdata18:
   web_node_modules:
