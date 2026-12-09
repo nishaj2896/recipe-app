@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Decides whether this Deploy API run may go on when main has moved past its
+# Decides whether a deploy run (the API or the recipe admin) may go on when main has moved past its
 # commit (ADR-0026 rule 4).
 #
 #   scripts/deploy-tip.sh                  # in the workflow: GITHUB_REPOSITORY,
@@ -14,16 +14,37 @@
 # this run goes on: what it deploys is identical to main's tip.
 set -euo pipefail
 
-# The paths in deploy.yml's `on.push.paths`; tests/test_deploy_tip.py checks
-# every one of them is covered here. In a case pattern, * also matches "/".
+# The paths in each deploy workflow's `on.push.paths`; tests/test_deploy_tip.py
+# checks every one of them is covered here. DEPLOY_WORKFLOW names the
+# workflow: deploy.yml (the API, the default) or deploy-admin.yml (the recipe
+# admin, ADR-0028 rule 5). In a case pattern, * also matches "/".
 deployable() {
   local file
   while IFS= read -r file; do
-    case "$file" in
-      src/* | migrations/* | data/* | Dockerfile | pyproject.toml | uv.lock | \
-        alembic.ini | .dockerignore | scripts/image-build.sh | \
-        scripts/image-check.sh | .github/workflows/deploy.yml)
-        return 0
+    case "${DEPLOY_WORKFLOW:-deploy.yml}" in
+      deploy.yml)
+        case "$file" in
+          src/* | migrations/* | data/* | Dockerfile | pyproject.toml | uv.lock | \
+            alembic.ini | .dockerignore | scripts/image-build.sh | \
+            scripts/image-check.sh | .github/workflows/deploy.yml)
+            return 0
+            ;;
+        esac
+        ;;
+      deploy-admin.yml)
+        case "$file" in
+          src/* | web/admin/* | web/src/rules/* | web/package.json | \
+            web/package-lock.json | web/vite.admin.config.ts | Dockerfile | \
+            pyproject.toml | uv.lock | .dockerignore | scripts/image-build.sh | \
+            scripts/image-check.sh | scripts/deploy-tip.sh | \
+            .github/workflows/deploy-admin.yml)
+            return 0
+            ;;
+        esac
+        ;;
+      *)
+        echo "DEPLOY_WORKFLOW must be deploy.yml or deploy-admin.yml" >&2
+        exit 2
         ;;
     esac
   done
@@ -47,7 +68,7 @@ count="$(jq '.files | length' <<<"$compare")"
 # The compare API lists at most 300 files; past that, the list can't prove
 # that nothing deployable changed.
 if [ "$status" != "ahead" ] || [ "$count" -ge 300 ]; then
-  echo "::error::main has moved on to ${tip:0:7} and its changes since ${GITHUB_SHA:0:7} can't be listed (${status}, ${count} files). Nothing is deployed; run Deploy API on main by hand."
+  echo "::error::main has moved on to ${tip:0:7} and its changes since ${GITHUB_SHA:0:7} can't be listed (${status}, ${count} files). Nothing is deployed; run the deploy on main by hand."
   exit 1
 fi
 # Both names of a renamed file: moving a file out of data/ changes what is

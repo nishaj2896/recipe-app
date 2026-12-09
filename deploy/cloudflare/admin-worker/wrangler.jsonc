@@ -1,0 +1,15 @@
+// Deployed with `npx wrangler@4 deploy` from this folder on main (README).
+// The dashboard is never edited by hand, so what runs is always what is
+// here (ADR-0028 rule 5, as ADR-0024 rule 2 for the api Worker).
+{
+  "name": "stovekin-admin",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "admin.stovekin.app", "custom_domain": true }],
+  "vars": {
+    "ORIGIN_URL": "https://recipe-admin-907144752968.asia-southeast1.run.app"
+  },
+  "observability": { "enabled": true }
+}

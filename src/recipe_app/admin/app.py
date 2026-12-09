@@ -22,7 +22,7 @@ from recipe_app.admin.store import MAX_PAGE, AdminStore
 from recipe_app.api.headers import SecurityHeaders
 from recipe_app.domain.nutrition import NutritionError
 from recipe_app.domain.recipe import RecipeError
-from recipe_app.infra.database import create_engine
+from recipe_app.infra.database import EngineLimits, create_engine
 
 # --------------------------------------------------------------------------
 # response shapes
@@ -311,7 +311,16 @@ def create_admin_app(
 def build_admin_app() -> Any:
     """uvicorn's factory: settings from the environment, keys from Cloudflare."""
     settings = AdminSettings.from_env()
-    engine = create_engine(settings.url)
+    # Two connections an instance, one more under a burst: one instance stays
+    # well inside recipe_admin's CONNECTION LIMIT 5, even mid-rollout.
+    limits = EngineLimits(
+        connect_timeout=6,
+        pool_timeout=5,
+        statement_timeout=5,
+        pool_size=2,
+        max_overflow=1,
+    )
+    engine = create_engine(settings.url, limits)
     verifier = AccessVerifier(
         team_domain=settings.access_team_domain,
         audience=settings.access_audience,
