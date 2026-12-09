@@ -128,7 +128,7 @@ jobs:
       - name: Tests
         run: npm test
       # ADR-0028 rule 5: the admin Worker refuses requests without an Access
-      # token and anything but reads, and rewrites forwarding headers.
+      # token and writes from other sites, and rewrites forwarding headers.
       - name: Admin Worker tests
         working-directory: deploy/cloudflare/admin-worker
         run: npm test
