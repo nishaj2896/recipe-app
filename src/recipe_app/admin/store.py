@@ -73,6 +73,8 @@ class Totals:
     ingredients: int
     last_publish: datetime | None
     last_actor: str | None
+    # Recipes publish from the admin (after the switch from Git).
+    publishing_on: bool = False
 
 
 class AdminStore:
@@ -140,12 +142,16 @@ class AdminStore:
                     .limit(1)
                 )
             ).first()
+            source = await connection.scalar(
+                select(tables.catalog_state.c.recipes_source)
+            )
         return Totals(
             recipes or 0,
             drafts or 0,
             ingredients or 0,
             last.at if last else None,
             last.actor if last else None,
+            publishing_on=source == "database",
         )
 
     async def recipes(

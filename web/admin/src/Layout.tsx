@@ -54,7 +54,12 @@ export function Layout() {
             <>
               Signed in as <b>{me.data.email}</b>
               <br />
-              Role: {me.data.role} · {me.data.can_edit ? "can edit" : "read only"}
+              Role: {me.data.role} ·{" "}
+              {me.data.role === "owner" || me.data.role === "publisher"
+                ? "can publish"
+                : me.data.can_edit
+                  ? "can edit"
+                  : "read only"}
             </>
           ) : null}
           <br />
@@ -62,13 +67,23 @@ export function Layout() {
         </div>
       </aside>
       <main className="main">
-        <div className="banner" role="note">
-          <span className="dot" aria-hidden="true" />
-          <span>
-            <b>Parallel run.</b> You can write drafts and check changesets here, but
-            nothing publishes yet. The recipe files in Git are still the source.
-          </span>
-        </div>
+        {totals.data && !totals.data.read_only ? (
+          <div className="banner live" role="note">
+            <span className="dot" aria-hidden="true" />
+            <span>
+              <b>Recipes publish from here.</b> A published changeset reaches the app
+              within a minute. Ingredients still come from Git until phase 3b.
+            </span>
+          </div>
+        ) : (
+          <div className="banner" role="note">
+            <span className="dot" aria-hidden="true" />
+            <span>
+              <b>Parallel run.</b> You can write drafts and check changesets here, but
+              nothing publishes yet. The recipe files in Git are still the source.
+            </span>
+          </div>
+        )}
         <Outlet />
       </main>
     </div>

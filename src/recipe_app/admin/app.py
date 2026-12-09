@@ -46,7 +46,7 @@ class TotalsOut(BaseModel):
     ingredients: int
     last_publish: datetime | None
     last_actor: str | None
-    read_only: bool  # publishing is off until phase 3a
+    read_only: bool  # True until recipes publish from here (the switch from Git)
 
 
 class RecipeSummaryOut(BaseModel):
@@ -155,7 +155,7 @@ async def totals(request: Request) -> TotalsOut:
         ingredients=found.ingredients,
         last_publish=found.last_publish,
         last_actor=found.last_actor,
-        read_only=True,
+        read_only=not found.publishing_on,
     )
 
 

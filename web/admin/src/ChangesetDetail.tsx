@@ -8,6 +8,8 @@ import { Link, useParams } from "react-router";
 import { api, ApiError } from "./api";
 import { changesetChip, changesOf } from "./editModel";
 import { Failure } from "./Failure";
+import { PublishCard, Timeline } from "./Publish";
+import { gates, inFlight } from "./publishModel";
 import { cuisineName, photoUrl, when, words } from "./format";
 import type { ChangesetDetail as Detail, Draft, Me, RecipeCheck, Tick } from "./types";
 
@@ -20,6 +22,9 @@ export function ChangesetDetail() {
   const found = useQuery({
     queryKey: ["changeset", id],
     queryFn: () => api.changeset(id),
+    // While the publisher works on a request, follow it.
+    refetchInterval: (query) =>
+      query.state.data && inFlight(query.state.data) ? 3000 : false,
   });
   const refresh = (next?: Detail) => {
     if (next) client.setQueryData(["changeset", id], next);
@@ -132,7 +137,17 @@ export function ChangesetDetail() {
       </header>
       <Failure error={run.error} />
 
-      <Steps status={c.status} count={c.recipe_count} />
+      <Steps
+        status={c.status}
+        count={c.recipe_count}
+        publishingOn={c.publishing_on}
+        reviewed={gates(c).every((g) => g.state !== "todo")}
+      />
+
+      {c.status === "submitted" ? (
+        <PublishCard detail={c} me={me.data} onAsked={refresh} />
+      ) : null}
+      {c.requests.length ? <Timeline requests={c.requests} /> : null}
 
       <div className="stats">
         <Stat label="Recipes" value={String(c.recipe_count)} />
@@ -237,7 +252,11 @@ export function ChangesetDetail() {
 
       <section className="card section" aria-label="Recipes">
         <h2>Recipes in this changeset</h2>
-        <p className="sub">Open one to see its full before-and-after.</p>
+        <p className="sub">
+          {c.status === "published"
+            ? "Each one is now the version the app shows."
+            : "Open one to see its full before-and-after."}
+        </p>
         {c.drafts.length === 0 ? (
           <p className="empty">
             No recipes yet. Edit a recipe as a draft, then add it here.
@@ -266,8 +285,28 @@ function hasProblems(entry: RecipeCheck): boolean {
   return Boolean(entry.load_error) || entry.problems.length > 0;
 }
 
-function Steps({ status, count }: { status: string; count: number }) {
-  const step = status === "open" ? 2 : status === "submitted" ? 3 : 4;
+function Steps({
+  status,
+  count,
+  publishingOn,
+  reviewed,
+}: {
+  status: string;
+  count: number;
+  publishingOn: boolean;
+  reviewed: boolean;
+}) {
+  // Review is done once every looser line is confirmed on a current report.
+  const step =
+    status === "open"
+      ? 2
+      : status === "submitted"
+        ? reviewed
+          ? 4
+          : 3
+        : status === "published"
+          ? 5
+          : 4;
   const items = ["Write", "Submit & check", "Review", "Publish"];
   return (
     <ol className="card rail" aria-label="Progress">
@@ -289,7 +328,9 @@ function Steps({ status, count }: { status: string; count: number }) {
               {done ? "✓" : n}
             </span>
             {label}
-            {n === 4 ? <span className="chip ghost">Turns on in phase 3a</span> : null}
+            {n === 4 && !publishingOn && status !== "published" ? (
+              <span className="chip ghost">Turns on after the switch from Git</span>
+            ) : null}
           </li>
         );
       })}
@@ -425,9 +466,10 @@ function Member({
   changeset: string;
   onRemoved: () => void;
 }) {
+  // The version it was edited from: still the live one until it publishes.
   const published = useQuery({
-    queryKey: ["recipe", draft.recipe_id, "published"],
-    queryFn: () => api.recipe(draft.recipe_id),
+    queryKey: ["recipe", draft.recipe_id, draft.based_on],
+    queryFn: () => api.recipe(draft.recipe_id, draft.based_on),
   });
   const remove = useMutation({
     mutationFn: () => api.removeRecipe(changeset, draft.recipe_id),
@@ -450,7 +492,8 @@ function Member({
           {doc.name}
           <small>
             {cuisineName(doc.cuisine)} · {(doc.courses ?? []).map(words).join(", ")} · v
-            {draft.based_on} → draft v{draft.version}
+            {draft.based_on} → {draft.status === "published" ? "published" : "draft"} v
+            {draft.version}
           </small>
         </span>
       </Link>

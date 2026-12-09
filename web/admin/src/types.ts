@@ -188,9 +188,25 @@ export interface Tick {
   reason: string;
 }
 
+// One ask to publish, and what the publisher did with it.
+export interface PublishRequest {
+  id: string;
+  requested_by: string;
+  requested_at: string;
+  reason: string;
+  status: "pending" | "running" | "published" | "refused";
+  started_at: string | null;
+  finished_at: string | null;
+  outcome: string | null;
+  publish_counter: number | null;
+}
+
 export interface ChangesetDetail extends ChangesetSummary {
   report: Report | null;
   report_current: boolean;
   drafts: Draft[];
   ticks: Tick[];
+  requests: PublishRequest[];
+  // False until recipes stop coming from Git (ADR-0028 phase 3a).
+  publishing_on: boolean;
 }
