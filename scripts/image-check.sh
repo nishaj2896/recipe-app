@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
 # The Task 6 gate for a built API image (ADR-0015 rules 1, 3, 4, 7 and 8):
 #
-#   scripts/image-check.sh [image]      default: recipe-app-api:local
+#   scripts/image-check.sh [image] [kind]   defaults: recipe-app-api:local, api
 #
-#   1. size: the unpacked filesystem must be under 150 MB (rule 1);
+# kind `admin` checks the recipe admin's image (ADR-0028 rule 4) instead: the
+# same size, user and Trivy gates with its own size limit, and a smoke test of
+# its own (/healthz answers, an unsigned request is refused, SIGTERM exits 0).
+#
+#   1. size: the unpacked filesystem must be under 150 MB (rule 1; 175 MB for
+#      the admin, whose token check needs `cryptography`);
 #   2. non-root: the image's user is 65532:65532;
 #   3. Trivy: no CRITICAL, no HIGH that has a fix, then a full report (rule 3);
 #   4. smoke: against a throwaway Postgres, the image migrates, syncs and
@@ -17,7 +22,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 image="${1:-recipe-app-api:local}"
-limit_bytes=150000000
+kind="${2:-api}"
+case "$kind" in
+  api) limit_bytes=150000000 ;;
+  admin) limit_bytes=175000000 ;;
+  *) echo "kind must be api or admin, not '$kind'" >&2; exit 2 ;;
+esac
 # Pinned by digest, as the Dockerfile's bases are (rule 8). TRIVY_DOCKER_ARGS
 # adds `docker run` options, such as a proxy's CA certificate.
 trivy_image="aquasec/trivy:0.69.1@sha256:1c78ed1ef824ab8bb05b04359d186e4c1229d0b3e67005faacb54a7d71974f73"
@@ -77,6 +87,35 @@ trivy --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --exit-code 0
 
 # ---------------------------------------------------------------- 4. smoke
 locked_down=(--read-only --cap-drop ALL --security-opt no-new-privileges:true)
+
+if [[ "$kind" == admin ]]; then
+  step "Smoke: admin, read-only"
+  # Nothing here is secret: a made-up team, audience and role list. The
+  # admin opens no database connection until a signed request arrives.
+  docker run -d --name "$api" "${locked_down[@]}" -p 127.0.0.1::8080 \
+    -e DATABASE_URL="postgresql+asyncpg://nobody:nothing@127.0.0.1:1/none" \
+    -e ACCESS_TEAM_DOMAIN=check.cloudflareaccess.com \
+    -e ACCESS_AUDIENCE="$(printf 'a%.0s' $(seq 64))" \
+    -e ADMIN_ROLES='{"check@example.com": "reader"}' \
+    "$image" >/dev/null
+  admin_port="$(docker port "$api" 8080/tcp | head -1 | cut -d: -f2)"
+  for _ in $(seq 60); do
+    curl -fs "http://127.0.0.1:$admin_port/healthz" >/dev/null 2>&1 && break
+    sleep 1
+  done
+  curl -fsS "http://127.0.0.1:$admin_port/healthz" || { docker logs "$api"; fail "/healthz did not answer 200"; }
+  echo
+  status="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$admin_port/api/me")"
+  [[ "$status" == 401 ]] || { docker logs "$api"; fail "an unsigned request got $status, not 401"; }
+  echo "healthz answered; an unsigned request got 401"
+  step "Smoke: SIGTERM exits 0"
+  docker stop -t 30 "$api" >/dev/null
+  code="$(docker inspect -f '{{.State.ExitCode}}' "$api")"
+  [[ "$code" == 0 ]] || { docker logs "$api"; fail "the admin exited $code on SIGTERM, not 0"; }
+  echo "exit code 0"
+  step "All checks passed for $image"
+  exit 0
+fi
 url="postgresql+asyncpg://recipe_app:recipe_app@$database:5432/recipe_app"
 
 step "Smoke: a throwaway Postgres"

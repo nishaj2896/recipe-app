@@ -3,6 +3,11 @@
 # files, so the same image serves the API (`serve`, the default), applies
 # migrations (`db migrate`) and loads the data (`db sync`).
 #
+# A second target, `admin`, is the recipe admin's own image (ADR-0028 rule
+# 4): the same runtime plus the `admin` dependency group (the Cloudflare
+# Access token check), which the API image never carries. The API is the
+# last stage, so a plain `docker build` still builds it.
+#
 # The runtime is distroless: no shell, no package manager, only glibc,
 # OpenSSL and CA certificates, plus the Python 3.12 copied in below. Every
 # base is pinned by the digest of its multi-platform index, so the same lines
@@ -32,6 +37,11 @@ COPY README.md LICENSE ./
 COPY src ./src
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-dev --no-editable
+
+# The admin's virtualenv: the API's plus the `admin` group.
+FROM build AS build-admin
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --locked --no-dev --group admin --no-editable
 
 # Collects, under /out, the interpreter, the standard library a server needs,
 # and the shared libraries its C modules load that the runtime base lacks,
@@ -66,29 +76,50 @@ RUN set -eux; \
         dpkg-query -s "$package" > "/out/var/lib/dpkg/status.d/$package"; \
     done
 
-FROM gcr.io/distroless/cc-debian13:nonroot@sha256:46bae1955087b0be4992274c775bbc94896c664fad4a45c0ab0cbbb6d4cf47ea
+FROM gcr.io/distroless/cc-debian13:nonroot@sha256:46bae1955087b0be4992274c775bbc94896c664fad4a45c0ab0cbbb6d4cf47ea AS runtime
 COPY --from=python /out/usr /usr
 COPY --from=python /out/var /var
 WORKDIR /app
-COPY --from=build /app/.venv ./.venv
 COPY alembic.ini ./
 COPY migrations ./migrations
 COPY data ./data
 ENV PATH=/app/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
     PYTHONUNBUFFERED=1 \
     API_HOST=0.0.0.0
-# Fails the build if a copied C module can't find a library it links, or the
-# app or the migration path can't import, rather than at the first request. No shell here, so Python runs it.
-RUN ["python", "-B", "-c", "import importlib, pathlib, sys; [importlib.import_module(p.name.split('.')[0]) for p in pathlib.Path(sys.base_prefix, 'lib', 'python3.12', 'lib-dynload').glob('*.so')]; import recipe_app.api.app, recipe_app.cli, alembic.command, alembic.config"]
 # The distroless nonroot user, by number, so Kubernetes can check
 # runAsNonRoot without reading /etc/passwd (rule 8).
 USER 65532:65532
+ENTRYPOINT ["/app/.venv/bin/recipe-app"]
+
+# The recipe admin (ADR-0028 rule 4). Cloud Run sends traffic to $PORT
+# (8080); ADMIN_HOST is 0.0.0.0 for the same reason API_HOST is.
+FROM runtime AS admin
+COPY --from=build-admin /app/.venv ./.venv
+ENV ADMIN_HOST=0.0.0.0
+RUN ["python", "-B", "-c", "import recipe_app.admin.app, recipe_app.cli, jwt.algorithms; jwt.algorithms.RSAAlgorithm"]
+EXPOSE 8080
+CMD ["admin"]
+ARG GIT_SHA=unknown
+ARG APP_VERSION=unknown
+ARG CREATED=1970-01-01T00:00:00Z
+LABEL org.opencontainers.image.title="recipe-app-admin" \
+      org.opencontainers.image.source="https://github.com/nishaj2896/recipe-app" \
+      org.opencontainers.image.revision="$GIT_SHA" \
+      org.opencontainers.image.version="$APP_VERSION" \
+      org.opencontainers.image.created="$CREATED"
+ENV RECIPE_APP_REVISION="$GIT_SHA"
+
+# The API: the last stage, so the default target.
+FROM runtime AS api
+COPY --from=build /app/.venv ./.venv
+# Fails the build if a copied C module can't find a library it links, or the
+# app or the migration path can't import, rather than at the first request. No shell here, so Python runs it.
+RUN ["python", "-B", "-c", "import importlib, pathlib, sys; [importlib.import_module(p.name.split('.')[0]) for p in pathlib.Path(sys.base_prefix, 'lib', 'python3.12', 'lib-dynload').glob('*.so')]; import recipe_app.api.app, recipe_app.cli, alembic.command, alembic.config"]
 # 8000 is the API; 9000 is /metrics, for Prometheus only (ADR-0014 rule 3).
 EXPOSE 8000 9000
 # Every limit (deadline, shutdown grace, keep-alive) comes from the settings
 # (ADR-0013 rule 7). API_HOST is 0.0.0.0 here: the default, 127.0.0.1, is
 # unreachable from outside the container.
-ENTRYPOINT ["/app/.venv/bin/recipe-app"]
 CMD ["serve"]
 
 # Which commit this is (ADR-0015 rule 5). Last, so a new commit rebuilds only

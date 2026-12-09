@@ -58,11 +58,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         "serve", help="serve the API with the limits from the settings (the default)"
     )
     commands.add_parser("openapi", help="print the OpenAPI document as JSON")
+    commands.add_parser(
+        "admin",
+        help="serve the recipe admin behind Cloudflare Access (ADR-0028 rule 4)",
+    )
     args = parser.parse_args(argv)
 
     if args.command in (None, "serve"):
         try:
             _serve()
+        except ConfigError as error:
+            print(error, file=sys.stderr)
+            return 1
+        return 0
+    if args.command == "admin":
+        try:
+            _serve_admin()
         except ConfigError as error:
             print(error, file=sys.stderr)
             return 1
@@ -87,6 +98,27 @@ def _print_openapi() -> None:
     from recipe_app.api.app import openapi_schema
 
     print(json.dumps(openapi_schema(), indent=2, sort_keys=True))
+
+
+def _serve_admin() -> None:
+    """The admin on uvicorn. Checks the settings first, so a mistake exits 1."""
+    import uvicorn
+
+    from recipe_app.admin.settings import AdminSettings
+
+    settings = AdminSettings.from_env()
+    configure_logging(settings.log_level, settings.log_format)
+    with contextlib.suppress(KeyboardInterrupt):
+        uvicorn.run(
+            "recipe_app.admin.app:build_admin_app",
+            factory=True,
+            host=settings.host,
+            port=settings.port,
+            workers=1,
+            log_config=None,
+            access_log=False,
+            timeout_graceful_shutdown=10,
+        )
 
 
 def _serve() -> None:
