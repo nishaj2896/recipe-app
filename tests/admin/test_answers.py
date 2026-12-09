@@ -8,6 +8,8 @@ from types import ModuleType
 from typing import Any
 
 import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 from recipe_app.admin.answers import compare_answers, recipe_answers
 from recipe_app.admin.diff import diff_documents
@@ -76,6 +78,42 @@ def test_changes_are_sorted_as_ci_sorts_them(
     script: ModuleType, changes: dict[str, Any]
 ) -> None:
     old, new = answers(), answers(**changes)
+    mine = compare_answers(old, new)
+    theirs = script._recipe_change(old, new)
+    assert (mine.looser, mine.stricter, mine.notes) == (
+        theirs.looser,
+        theirs.stricter,
+        theirs.notes,
+    )
+
+
+ANSWERS = st.fixed_dictionaries(
+    {
+        "name": st.just("Paneer Tikka"),
+        "diet": st.sampled_from(["vegan", "vegetarian", "egg", "non_veg"]),
+        "allergens": st.lists(
+            st.sampled_from(["dairy", "eggs", "gluten", "peanuts", "soy", "tree-nuts"]),
+            unique=True,
+        ),
+        "gluten_free": st.booleans(),
+        "jain": st.booleans(),
+        "halal": st.booleans(),
+        "onion_garlic": st.booleans(),
+        "badges": st.lists(
+            st.sampled_from(["high-protein", "high-fibre", "balanced-carbs"]),
+            unique=True,
+        ),
+        "iron_rich": st.booleans(),
+        "photo": st.none() | st.sampled_from(["abc", "def"]),
+    }
+)
+
+
+@settings(max_examples=500, deadline=None)
+@given(old=ANSWERS, new=ANSWERS)
+def test_any_change_is_judged_as_ci_judges_it(
+    script: ModuleType, old: dict[str, Any], new: dict[str, Any]
+) -> None:
     mine = compare_answers(old, new)
     theirs = script._recipe_change(old, new)
     assert (mine.looser, mine.stricter, mine.notes) == (

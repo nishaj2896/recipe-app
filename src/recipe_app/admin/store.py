@@ -162,12 +162,18 @@ class AdminStore:
         name = document["name"].astext
         conditions = []
         for word in query.split():
-            # Matches any word of the name or an also-known-as name.
+            # Every word typed must appear in the name or in one of the
+            # also-known-as names (matched per name, not as JSON text).
             pattern = f"%{_escape_like(word)}%"
+            other_names = func.jsonb_array_elements_text(
+                document["also_known_as"]
+            ).table_valued("value")
             conditions.append(
                 or_(
                     name.ilike(pattern, escape="\\"),
-                    document["also_known_as"].astext.ilike(pattern, escape="\\"),
+                    select(other_names.c.value)
+                    .where(other_names.c.value.ilike(pattern, escape="\\"))
+                    .exists(),
                 )
             )
         if cuisine:

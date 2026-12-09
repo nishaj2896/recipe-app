@@ -259,8 +259,9 @@ def vars_of(row: Any) -> dict[str, Any]:
 def _answers(document: Any, state: Any) -> tuple[AnswersOut | None, str | None]:
     try:
         found = recipe_answers(document, state.catalog, state.nutrition)
-    except (RecipeError, NutritionError) as error:
-        # An old version can name an ingredient the catalog has since changed.
+    except (RecipeError, NutritionError, KeyError, TypeError) as error:
+        # An old version can name an ingredient the catalog has since changed,
+        # or miss a field a later schema requires.
         return None, str(error)[:500]
     found.pop("name")
     return AnswersOut(**found), None

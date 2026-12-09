@@ -89,7 +89,7 @@ jobs:
   image:
     name: container image
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -103,6 +103,12 @@ jobs:
       # read-only root filesystem and no capabilities; SIGTERM exits 0.
       - name: Size, Trivy and the read-only smoke test
         run: scripts/image-check.sh recipe-app-api:local
+      # ADR-0028 rule 4: the recipe admin's own image, under the same gates
+      # with its own size limit and smoke test.
+      - name: Build the admin image
+        run: scripts/image-build.sh recipe-app-admin:local admin
+      - name: Size, Trivy and the admin smoke test
+        run: scripts/image-check.sh recipe-app-admin:local admin
   worker:
     name: api worker
     runs-on: ubuntu-latest

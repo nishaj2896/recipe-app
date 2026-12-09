@@ -92,7 +92,7 @@ async def test_me_and_totals(client: AsyncClient, documents: Documents) -> None:
     assert totals["read_only"] is True
 
 
-async def test_search_finds_recipes_by_any_word(client: AsyncClient) -> None:
+async def test_search_needs_every_word(client: AsyncClient) -> None:
     page = await json(client, "/api/recipes", q="carrot poriyal")
     names = [r["name"] for r in page["recipes"]]
     assert "Carrot Poriyal" in names
@@ -103,6 +103,15 @@ async def test_search_finds_recipes_by_any_word(client: AsyncClient) -> None:
 
     nothing = await json(client, "/api/recipes", q="100%_\\")
     assert nothing == {"total": 0, "recipes": []}
+    assert (await json(client, "/api/recipes", q="carrot zzz"))["total"] == 0
+
+
+async def test_search_matches_each_other_name_on_its_own(client: AsyncClient) -> None:
+    found = await json(client, "/api/recipes", q="mac n cheese")
+    assert found["total"] >= 1
+    # JSON punctuation between two names must not match.
+    across = await json(client, "/api/recipes", q='cheese", "mac')
+    assert across == {"total": 0, "recipes": []}
 
 
 async def test_pages_are_ordered_and_capped(
