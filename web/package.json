@@ -8,13 +8,14 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --config vite.admin.config.ts",
+    "admin:dev": "vite --config vite.admin.config.ts",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run",
+    "test": "vitest run && vitest run --config vite.admin.config.ts",
     "e2e": "playwright test",
     "api:generate": "cd .. && uv run --frozen recipe-app openapi > web/openapi.json && cd web && openapi-typescript openapi.json -o src/api/schema.d.ts && prettier --write openapi.json src/api/schema.d.ts",
     "api:check": "npm run api:generate && git diff --exit-code -- openapi.json src/api/schema.d.ts"
