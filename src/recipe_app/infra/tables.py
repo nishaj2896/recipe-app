@@ -18,6 +18,7 @@ from sqlalchemy import (
     Computed,
     DateTime,
     ForeignKey,
+    ForeignKeyConstraint,
     Identity,
     Index,
     Integer,
@@ -481,6 +482,14 @@ recipe_versions = Table(
         unique=True,
         postgresql_where=text("status = 'published'"),
     ),
+    # At most one unpublished edit per recipe, so two changesets never race to
+    # replace the same published version.
+    Index(
+        "ix_recipe_versions_recipe_id_pending",
+        "recipe_id",
+        unique=True,
+        postgresql_where=text("status IN ('draft', 'in_review')"),
+    ),
 )
 
 ingredient_heads = Table(
@@ -531,7 +540,9 @@ audit_log = Table(
     Column("before_sha256", String(64)),
     Column("after_sha256", String(64)),
     Column("detail", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
-    CheckConstraint("entity IN ('recipe', 'ingredient')", name="entity_known"),
+    CheckConstraint(
+        "entity IN ('recipe', 'ingredient', 'changeset')", name="entity_known"
+    ),
     Index("ix_audit_log_entity_entity_id", "entity", "entity_id"),
 )
 
@@ -546,4 +557,76 @@ publish_log = Table(
     Column("recipe_ids", ARRAY(Uuid), nullable=False),
     Column("ingredient_ids", ARRAY(Text), nullable=False),
     Column("content_hash", String(64), nullable=False),
+)
+
+CHANGESET_STATUSES = ("open", "submitted", "withdrawn", "published")
+
+# A named group of drafts that is checked, reviewed and (from phase 3a)
+# published together (ADR-0028 rule 3).
+changesets = Table(
+    "changesets",
+    metadata,
+    Column("id", Uuid, primary_key=True, server_default=text("gen_random_uuid()")),
+    Column("title", Text, nullable=False),
+    Column("status", Text, nullable=False),
+    Column("author", Text, nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+    Column("updated_at", DateTime(timezone=True), nullable=False),
+    Column("submitted_at", DateTime(timezone=True)),
+    # The last check's report, when it ran, and the hash of the version
+    # hashes it checked (stale once any member changes).
+    Column("report", JSONB),
+    Column("checked_at", DateTime(timezone=True)),
+    Column("checked_hash", String(64)),
+    # The digest of the report's looser lines; ticks count only against it.
+    Column("looser_digest", String(64)),
+    _status(CHANGESET_STATUSES),
+    CheckConstraint("char_length(btrim(title)) BETWEEN 1 AND 120", name="title_length"),
+    CheckConstraint(
+        "status NOT IN ('submitted', 'published') OR submitted_at IS NOT NULL",
+        name="submitted_at_when_submitted",
+    ),
+    CheckConstraint(
+        "(report IS NULL) = (checked_at IS NULL) "
+        "AND (report IS NULL) = (checked_hash IS NULL)",
+        name="report_complete",
+    ),
+    CheckConstraint(
+        "checked_hash ~ '^[0-9a-f]{64}$' AND looser_digest ~ '^[0-9a-f]{64}$'",
+        name="hashes_hex",
+    ),
+    Index("ix_changesets_status_updated_at", "status", text("updated_at DESC")),
+)
+
+changeset_versions = Table(
+    "changeset_versions",
+    metadata,
+    Column("changeset_id", ForeignKey("changesets.id"), primary_key=True),
+    Column("recipe_id", Uuid, primary_key=True),
+    Column("version", Integer, nullable=False),
+    # Discarding a draft takes it out of its changeset.
+    ForeignKeyConstraint(
+        ["recipe_id", "version"],
+        ["recipe_versions.recipe_id", "recipe_versions.version"],
+        ondelete="CASCADE",
+    ),
+    # A version belongs to one changeset.
+    UniqueConstraint("recipe_id", "version"),
+)
+
+# Append-only (a trigger refuses UPDATE and DELETE): a reviewer's tick on one
+# looser line, valid only while the changeset's looser digest is unchanged.
+changeset_ticks = Table(
+    "changeset_ticks",
+    metadata,
+    Column("id", BigInteger, Identity(always=True), primary_key=True),
+    Column("changeset_id", ForeignKey("changesets.id"), nullable=False),
+    # "<recipe id>:<rule>", as the report names the line.
+    Column("line", Text, nullable=False),
+    Column("looser_digest", String(64), nullable=False),
+    Column("actor", Text, nullable=False),
+    Column("at", DateTime(timezone=True), nullable=False),
+    Column("reason", Text, nullable=False),
+    CheckConstraint("looser_digest ~ '^[0-9a-f]{64}$'", name="looser_digest_hex"),
+    UniqueConstraint("changeset_id", "line", "looser_digest"),
 )
