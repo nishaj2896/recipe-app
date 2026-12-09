@@ -1,0 +1,303 @@
+"""The admin's write API: drafts, changesets, checks and reviewer ticks
+(ADR-0028 phase 2, part 2). Nothing here publishes.
+
+Every write must come from the admin's own pages: the browser's `Origin`
+header must be the admin's address and the body JSON. Access signs people in
+with a cookie, so without this check another site could make a signed-in
+browser send a write (cross-site request forgery). A JSON body from another
+origin also needs a CORS preflight, which the admin never answers.
+"""
+
+from datetime import datetime
+from typing import Annotated, Any
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from pydantic import BaseModel, Field
+
+from recipe_app.admin.access import Person
+from recipe_app.admin.answers import recipe_answers
+from recipe_app.admin.checks import Draft, check_draft
+from recipe_app.admin.editing import ChangesetDetail, ChangesetRow, EditError, Editing
+from recipe_app.admin.store import AdminStore
+from recipe_app.infra.documents import digest
+
+WRITE_METHODS = frozenset({"POST", "PUT", "PATCH", "DELETE"})
+
+
+def same_origin(request: Request) -> None:
+    if request.method not in WRITE_METHODS:
+        return
+    expected: str = request.app.state.public_origin
+    if request.headers.get("origin") != expected:
+        raise HTTPException(403, "Writes come only from the admin's own pages.")
+    if request.method != "DELETE" and not request.headers.get(
+        "content-type", ""
+    ).startswith("application/json"):
+        raise HTTPException(415, "Send JSON.")
+
+
+router = APIRouter(prefix="/api", dependencies=[Depends(same_origin)])
+
+
+def _person(request: Request) -> Person:
+    person: Person = request.scope["state"]["person"]
+    return person
+
+
+def _editing(request: Request) -> Editing:
+    editing: Editing = request.app.state.editing
+    return editing
+
+
+def _store(request: Request) -> AdminStore:
+    store: AdminStore = request.app.state.store
+    return store
+
+
+async def _do(call: Any) -> Any:
+    try:
+        return await call
+    except EditError as error:
+        raise HTTPException(error.status, error.reason) from error
+
+
+# --------------------------------------------------------------------------
+# shapes
+
+
+class DraftOut(BaseModel):
+    recipe_id: UUID
+    version: int
+    based_on: int
+    status: str
+    author: str
+    created_at: datetime
+    document: dict[str, Any]
+    changeset_id: UUID | None
+
+
+class VersionCreatedOut(BaseModel):
+    version: int
+
+
+class SavedOut(BaseModel):
+    sha256: str
+
+
+class DocumentIn(BaseModel):
+    document: dict[str, Any]
+
+
+class PreviewIn(BaseModel):
+    recipe_id: UUID
+    document: dict[str, Any]
+
+
+class TitleIn(BaseModel):
+    title: str = Field(max_length=200)
+
+
+class RecipeIn(BaseModel):
+    recipe_id: UUID
+
+
+class TickIn(BaseModel):
+    line: str = Field(max_length=400)
+    reason: str = Field("", max_length=600)
+
+
+class ChangesetOut(BaseModel):
+    id: UUID
+    title: str
+    status: str
+    author: str
+    created_at: datetime
+    updated_at: datetime
+    submitted_at: datetime | None
+    checked_at: datetime | None
+    recipe_count: int
+    passed: bool | None  # None until checked
+    looser: int
+    stricter: int
+
+
+class TickOut(BaseModel):
+    line: str
+    actor: str
+    at: datetime
+    reason: str
+
+
+class ChangesetDetailOut(ChangesetOut):
+    report: dict[str, Any] | None
+    report_current: bool
+    drafts: list[DraftOut]
+    ticks: list[TickOut]
+
+
+class CreatedOut(BaseModel):
+    id: UUID
+
+
+def _summary(row: ChangesetRow) -> dict[str, Any]:
+    report = row.report or {}
+    recipes = report.get("recipes", [])
+    return {
+        "id": row.id,
+        "title": row.title,
+        "status": row.status,
+        "author": row.author,
+        "created_at": row.created_at,
+        "updated_at": row.updated_at,
+        "submitted_at": row.submitted_at,
+        "checked_at": row.checked_at,
+        "recipe_count": row.recipe_count,
+        "passed": report.get("passed") if row.report is not None else None,
+        "looser": len(report.get("looser_lines", [])),
+        "stricter": sum(len(r.get("stricter", [])) for r in recipes),
+    }
+
+
+def _detail(found: ChangesetDetail) -> ChangesetDetailOut:
+    return ChangesetDetailOut(
+        **_summary(found.changeset),
+        report=dict(found.changeset.report) if found.changeset.report else None,
+        report_current=found.report_current,
+        drafts=[DraftOut(**vars_of(d)) for d in found.drafts],
+        ticks=[TickOut(**vars_of(t)) for t in found.ticks],
+    )
+
+
+def vars_of(row: Any) -> dict[str, Any]:
+    return {name: getattr(row, name) for name in row.__slots__}
+
+
+# --------------------------------------------------------------------------
+# drafts
+
+
+@router.get("/recipes/{recipe_id}/draft", response_model=DraftOut | None)
+async def get_draft(request: Request, recipe_id: UUID) -> DraftOut | None:
+    found = await _editing(request).draft_of(recipe_id)
+    return DraftOut(**vars_of(found)) if found else None
+
+
+@router.post("/recipes/{recipe_id}/draft", response_model=VersionCreatedOut)
+async def start_draft(request: Request, recipe_id: UUID) -> VersionCreatedOut:
+    version = await _do(_editing(request).start_draft(_person(request), recipe_id))
+    return VersionCreatedOut(version=version)
+
+
+@router.put("/recipes/{recipe_id}/draft/{version}", response_model=SavedOut)
+async def save_draft(
+    request: Request, recipe_id: UUID, version: int, body: DocumentIn
+) -> SavedOut:
+    sha = await _do(
+        _editing(request).save_draft(
+            _person(request), recipe_id, version, body.document
+        )
+    )
+    return SavedOut(sha256=sha)
+
+
+@router.delete("/recipes/{recipe_id}/draft/{version}", status_code=204)
+async def discard_draft(request: Request, recipe_id: UUID, version: int) -> None:
+    await _do(_editing(request).discard_draft(_person(request), recipe_id, version))
+
+
+@router.post("/preview")
+async def preview(request: Request, body: PreviewIn) -> dict[str, Any]:
+    """Checks as you type: the loader, the content rules and the food-safety
+    diff on one unsaved document. The whole-book check waits for the
+    changeset check, as it reads every recipe."""
+    store = _store(request)
+    head = await store.head(body.recipe_id)
+    if head is None:
+        raise HTTPException(404, "There is no such recipe.")
+    published = await store.document(body.recipe_id, head["published_version"])
+    if published is None:
+        raise HTTPException(409, "The published version is missing.")
+    state = await store.state()
+    draft = Draft(
+        recipe_id=str(body.recipe_id),
+        version=0,
+        sha256=digest(body.document),
+        document=body.document,
+        based_on_sha256=digest(published),
+        based_on_document=published,
+    )
+    entry = check_draft(draft, state.catalog, state.nutrition)
+    # The answers the app would give, for the editor's "Food rules if
+    # published" panel.
+    entry["answers"] = (
+        recipe_answers(body.document, state.catalog, state.nutrition)
+        if entry["load_error"] is None
+        else None
+    )
+    return entry
+
+
+# --------------------------------------------------------------------------
+# changesets
+
+
+@router.get("/changesets", response_model=list[ChangesetOut])
+async def changesets(
+    request: Request,
+    status: Annotated[
+        str, Query(pattern="^(open|submitted|withdrawn|published|all)$")
+    ] = "open",
+) -> list[ChangesetOut]:
+    rows = await _editing(request).changesets(None if status == "all" else status)
+    return [ChangesetOut(**_summary(row)) for row in rows]
+
+
+@router.post("/changesets", response_model=CreatedOut)
+async def open_changeset(request: Request, body: TitleIn) -> CreatedOut:
+    found = await _do(_editing(request).open_changeset(_person(request), body.title))
+    return CreatedOut(id=found)
+
+
+@router.get("/changesets/{changeset}", response_model=ChangesetDetailOut)
+async def changeset_detail(request: Request, changeset: UUID) -> ChangesetDetailOut:
+    return _detail(await _do(_editing(request).detail(changeset)))
+
+
+@router.patch("/changesets/{changeset}", status_code=204)
+async def rename(request: Request, changeset: UUID, body: TitleIn) -> None:
+    await _do(_editing(request).rename(_person(request), changeset, body.title))
+
+
+@router.post("/changesets/{changeset}/recipes", status_code=204)
+async def add_recipe(request: Request, changeset: UUID, body: RecipeIn) -> None:
+    await _do(_editing(request).add_recipe(_person(request), changeset, body.recipe_id))
+
+
+@router.delete("/changesets/{changeset}/recipes/{recipe_id}", status_code=204)
+async def remove_recipe(request: Request, changeset: UUID, recipe_id: UUID) -> None:
+    await _do(_editing(request).remove_recipe(_person(request), changeset, recipe_id))
+
+
+@router.post("/changesets/{changeset}/check", response_model=ChangesetDetailOut)
+async def check(request: Request, changeset: UUID) -> ChangesetDetailOut:
+    return _detail(await _do(_editing(request).check(_person(request), changeset)))
+
+
+@router.post("/changesets/{changeset}/submit", response_model=ChangesetDetailOut)
+async def submit(request: Request, changeset: UUID) -> ChangesetDetailOut:
+    return _detail(await _do(_editing(request).submit(_person(request), changeset)))
+
+
+@router.post("/changesets/{changeset}/withdraw", status_code=204)
+async def withdraw(request: Request, changeset: UUID) -> None:
+    await _do(_editing(request).withdraw(_person(request), changeset))
+
+
+@router.post("/changesets/{changeset}/ticks", response_model=ChangesetDetailOut)
+async def tick(request: Request, changeset: UUID, body: TickIn) -> ChangesetDetailOut:
+    return _detail(
+        await _do(
+            _editing(request).tick(_person(request), changeset, body.line, body.reason)
+        )
+    )

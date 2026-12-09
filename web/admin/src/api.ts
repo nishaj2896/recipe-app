@@ -1,4 +1,16 @@
-import type { Comparison, Me, Recipe, RecipePage, Totals } from "./types";
+import type {
+  Catalog,
+  ChangesetDetail,
+  ChangesetSummary,
+  Comparison,
+  Draft,
+  Me,
+  Preview,
+  Recipe,
+  RecipeDocument,
+  RecipePage,
+  Totals,
+} from "./types";
 
 export class ApiError extends Error {
   constructor(
@@ -27,6 +39,40 @@ async function get<T>(
   return (await response.json()) as T;
 }
 
+// Writes: always a JSON body (the server refuses anything else) from this
+// origin, which the browser names in the Origin header; the server and the
+// Worker both check it (cross-site request forgery).
+async function send<T>(method: string, path: string, body?: unknown): Promise<T> {
+  const response = await fetch(path, {
+    method,
+    credentials: "same-origin",
+    headers:
+      method === "DELETE"
+        ? { Accept: "application/json" }
+        : { Accept: "application/json", "Content-Type": "application/json" },
+    body: method === "DELETE" ? null : JSON.stringify(body ?? {}),
+  });
+  if (!response.ok) {
+    throw new ApiError(response.status, await reason(response));
+  }
+  if (response.status === 204) return undefined as T;
+  return (await response.json()) as T;
+}
+
+// The server's own words when it refuses (FastAPI's `detail`).
+async function reason(response: Response): Promise<string> {
+  try {
+    const body = (await response.json()) as { detail?: unknown };
+    if (typeof body.detail === "string") return body.detail;
+  } catch {
+    // not JSON: fall through
+  }
+  return `The server answered ${response.status}.`;
+}
+
+const recipePath = (id: string) => `/api/recipes/${encodeURIComponent(id)}`;
+const changesetPath = (id: string) => `/api/changesets/${encodeURIComponent(id)}`;
+
 export const api = {
   me: () => get<Me>("/api/me"),
   totals: () => get<Totals>("/api/totals"),
@@ -41,4 +87,34 @@ export const api = {
     get<Recipe>(`/api/recipes/${encodeURIComponent(id)}`, version ? { version } : {}),
   compare: (id: string, from: number, to: number) =>
     get<Comparison>(`/api/recipes/${encodeURIComponent(id)}/compare`, { from, to }),
+  ingredients: () => get<Catalog>("/api/ingredients"),
+
+  draft: (id: string) => get<Draft | null>(`${recipePath(id)}/draft`),
+  startDraft: (id: string) =>
+    send<{ version: number }>("POST", `${recipePath(id)}/draft`),
+  saveDraft: (id: string, version: number, document: RecipeDocument) =>
+    send<{ sha256: string }>("PUT", `${recipePath(id)}/draft/${version}`, { document }),
+  discardDraft: (id: string, version: number) =>
+    send<undefined>("DELETE", `${recipePath(id)}/draft/${version}`),
+  preview: (id: string, document: RecipeDocument) =>
+    send<Preview>("POST", "/api/preview", { recipe_id: id, document }),
+
+  changesets: (status: string) => get<ChangesetSummary[]>("/api/changesets", { status }),
+  changeset: (id: string) => get<ChangesetDetail>(changesetPath(id)),
+  openChangeset: (title: string) =>
+    send<{ id: string }>("POST", "/api/changesets", { title }),
+  rename: (id: string, title: string) =>
+    send<undefined>("PATCH", changesetPath(id), { title }),
+  addRecipe: (id: string, recipe: string) =>
+    send<undefined>("POST", `${changesetPath(id)}/recipes`, { recipe_id: recipe }),
+  removeRecipe: (id: string, recipe: string) =>
+    send<undefined>(
+      "DELETE",
+      `${changesetPath(id)}/recipes/${encodeURIComponent(recipe)}`,
+    ),
+  check: (id: string) => send<ChangesetDetail>("POST", `${changesetPath(id)}/check`),
+  submit: (id: string) => send<ChangesetDetail>("POST", `${changesetPath(id)}/submit`),
+  withdraw: (id: string) => send<undefined>("POST", `${changesetPath(id)}/withdraw`),
+  tick: (id: string, line: string, reason: string) =>
+    send<ChangesetDetail>("POST", `${changesetPath(id)}/ticks`, { line, reason }),
 };

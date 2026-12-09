@@ -24,6 +24,12 @@ class AdminSettings(DatabaseSettings):
     host: str = Field("127.0.0.1", min_length=1, validation_alias="ADMIN_HOST")
     # The built web/admin screens; the admin image sets it. Unset = API only.
     screens: Path | None = Field(None, validation_alias="ADMIN_SCREENS_DIR")
+    # Where people open the admin; writes must come from pages served here.
+    public_origin: str = Field(
+        "https://admin.stovekin.app",
+        pattern=r"^https?://[a-z0-9.-]+(:[0-9]+)?$",
+        validation_alias="ADMIN_PUBLIC_ORIGIN",
+    )
     port: int = Field(8080, ge=1, le=65535, validation_alias="PORT")
     log_level: LogLevel = Field("INFO", validation_alias="LOG_LEVEL")
     log_format: LogFormat = Field("json", validation_alias="LOG_FORMAT")

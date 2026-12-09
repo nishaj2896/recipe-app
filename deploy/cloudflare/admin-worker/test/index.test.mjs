@@ -1,7 +1,7 @@
 // node --test deploy/cloudflare/admin-worker/test
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import worker from "../src/index.js";
+import worker, { readCapped } from "../src/index.js";
 
 const ORIGIN = "https://recipe-admin-1.asia-southeast1.run.app";
 let seen;
@@ -46,11 +46,57 @@ test("a request without an Access token never reaches the origin", async () => {
   assert.equal(seen, undefined);
 });
 
-test("only reads are allowed while the admin is read only", async () => {
+test("writes from the admin's own pages are forwarded with their body", async () => {
   for (const method of ["POST", "PUT", "PATCH", "DELETE"]) {
-    const res = await worker.fetch(req("/api/recipes", {}, { method, body: "{}" }), env());
+    seen = undefined;
+    const res = await worker.fetch(
+      req("/api/changesets", { origin: "https://admin.stovekin.app", "content-type": "application/json" }, { method, body: '{"title":"x"}' }),
+      env(),
+    );
+    assert.equal(res.status, 200, method);
+    assert.equal(seen.init.method, method);
+    assert.equal(new TextDecoder().decode(seen.init.body), '{"title":"x"}');
+    assert.equal(seen.init.headers.get("x-origin-auth"), KEY);
+  }
+});
+
+test("a write from another site never reaches the origin", async () => {
+  for (const origin of ["https://evil.example", "null", undefined]) {
+    const headers = origin ? { origin } : {};
+    const res = await worker.fetch(req("/api/changesets", headers, { method: "POST", body: "{}" }), env());
+    assert.equal(res.status, 403, String(origin));
+  }
+  assert.equal(seen, undefined);
+});
+
+test("a body over 128 KB is refused", async () => {
+  const res = await worker.fetch(
+    req("/api/preview", { origin: "https://admin.stovekin.app" }, { method: "POST", body: "x".repeat(128 * 1024 + 1) }),
+    env(),
+  );
+  assert.equal(res.status, 413);
+  assert.equal(seen, undefined);
+});
+
+test("a chunked body is read only up to the cap", async () => {
+  let pulled = 0;
+  const endless = new ReadableStream({
+    pull(controller) {
+      pulled += 1;
+      controller.enqueue(new Uint8Array(16 * 1024));
+    },
+  });
+  assert.equal(await readCapped(endless, 128 * 1024), null);
+  assert.ok(pulled <= 10, `read ${pulled} chunks`);
+  const small = new Blob(["{\"a\":1}"]).stream();
+  assert.equal(new TextDecoder().decode(await readCapped(small, 128 * 1024)), '{"a":1}');
+});
+
+test("other methods are refused", async () => {
+  for (const method of ["OPTIONS"]) {
+    const res = await worker.fetch(req("/api/recipes", {}, { method }), env());
     assert.equal(res.status, 405, method);
-    assert.equal(res.headers.get("allow"), "GET, HEAD");
+    assert.equal(res.headers.get("allow"), "GET, HEAD, POST, PUT, PATCH, DELETE");
   }
   assert.equal(seen, undefined);
   assert.equal((await worker.fetch(req("/", {}, { method: "HEAD" }), env())).status, 200);

@@ -1,4 +1,4 @@
-"""The admin API (ADR-0028 rule 5), read only in phase 2.
+"""The admin API (ADR-0028 rule 5): reads here, writes in edit_routes.py.
 
 Every route but /healthz and /readyz sits behind the Cloudflare Access check, and every
 response carries the API's strict security headers and `no-store`, since
@@ -18,6 +18,8 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from recipe_app.admin.access import AccessCheck, AccessVerifier, Person, team_keys
 from recipe_app.admin.answers import compare_answers, recipe_answers
 from recipe_app.admin.diff import diff_documents
+from recipe_app.admin.edit_routes import router as edit_router
+from recipe_app.admin.editing import WRITERS, Editing
 from recipe_app.admin.pages import add_pages
 from recipe_app.admin.settings import AdminSettings
 from recipe_app.admin.store import MAX_PAGE, AdminStore
@@ -25,6 +27,7 @@ from recipe_app.api.headers import SecurityHeaders
 from recipe_app.api.origin import OriginLock
 from recipe_app.domain.nutrition import NutritionError
 from recipe_app.domain.recipe import RecipeError
+from recipe_app.domain.units import Unit
 from recipe_app.infra.database import EngineLimits, create_engine
 
 # --------------------------------------------------------------------------
@@ -34,7 +37,7 @@ from recipe_app.infra.database import EngineLimits, create_engine
 class MeOut(BaseModel):
     email: str
     role: str
-    can_edit: bool  # false for everyone in phase 2
+    can_edit: bool  # may write drafts and changesets
 
 
 class TotalsOut(BaseModel):
@@ -43,7 +46,7 @@ class TotalsOut(BaseModel):
     ingredients: int
     last_publish: datetime | None
     last_actor: str | None
-    read_only: bool
+    read_only: bool  # publishing is off until phase 3a
 
 
 class RecipeSummaryOut(BaseModel):
@@ -138,7 +141,9 @@ def _store(request: Request) -> AdminStore:
 @router.get("/me", response_model=MeOut)
 async def me(request: Request) -> MeOut:
     person: Person = request.scope["state"]["person"]
-    return MeOut(email=person.email, role=person.role.value, can_edit=False)
+    return MeOut(
+        email=person.email, role=person.role.value, can_edit=person.role in WRITERS
+    )
 
 
 @router.get("/totals", response_model=TotalsOut)
@@ -151,6 +156,47 @@ async def totals(request: Request) -> TotalsOut:
         last_publish=found.last_publish,
         last_actor=found.last_actor,
         read_only=True,
+    )
+
+
+class CatalogItemOut(BaseModel):
+    id: str
+    name: str
+    diet: str
+    allergens: list[str]
+    jain: bool
+    search_terms: list[str]
+    units: list[str]  # units with a known weight, best first for the picker
+
+
+class CatalogOut(BaseModel):
+    units: list[str]  # every unit the loader accepts
+    ingredients: list[CatalogItemOut]
+
+
+@router.get("/ingredients", response_model=CatalogOut)
+async def ingredients(request: Request) -> CatalogOut:
+    """The published catalog, for the editor's ingredient picker. Retired
+    ingredients are left out: a draft can't add one."""
+    state = await _store(request).state()
+    units: dict[str, list[str]] = {}
+    for ingredient_id, unit in state.nutrition.weights:
+        units.setdefault(ingredient_id, []).append(unit.value)
+    return CatalogOut(
+        units=[unit.value for unit in Unit],
+        ingredients=[
+            CatalogItemOut(
+                id=item.id,
+                name=item.name,
+                diet=item.diet.value,
+                allergens=[a.value for a in item.allergens],
+                jain=item.jain,
+                search_terms=list(item.search_terms),
+                units=sorted(units.get(item.id, [])),
+            )
+            for item in sorted(state.catalog.by_id.values(), key=lambda i: i.name)
+            if not item.retired
+        ],
     )
 
 
@@ -285,6 +331,7 @@ def create_admin_app(
     verifier: AccessVerifier,
     screens: Path | None = None,
     origin_keys: tuple[bytes, ...] = (),
+    public_origin: str = "https://admin.stovekin.app",
 ) -> Any:
     """The ASGI app: security headers, then the origin lock (only the admin
     Worker gets through; /healthz and /readyz are open for Cloud Run's probes), then the
@@ -302,7 +349,11 @@ def create_admin_app(
         openapi_url=None,
     )
     app.state.store = store
+    app.state.editing = Editing(store)
+    # Writes must come from pages served at this address (edit_routes.py).
+    app.state.public_origin = public_origin
     app.include_router(router)
+    app.include_router(edit_router)
     app.add_api_route("/healthz", healthz, methods=["GET"])
     # Cloud Run reserves /healthz on its public URL; checks from outside use this.
     app.add_api_route("/readyz", healthz, methods=["GET"])
@@ -356,5 +407,9 @@ def build_admin_app() -> Any:
         key_for=team_keys(settings.access_team_domain),
     )
     return create_admin_app(
-        AdminStore(engine), verifier, settings.screens, settings.origin_keys
+        AdminStore(engine),
+        verifier,
+        settings.screens,
+        settings.origin_keys,
+        settings.public_origin,
     )

@@ -5,7 +5,9 @@
 // Cf-Access-Jwt-Assertion header. The Worker then:
 // 1. refuses a request with no Access token (403), so a missing or broken
 //    Access application fails closed here as well as in the admin;
-// 2. allows only GET and HEAD while the admin is read only (phase 2);
+// 2. allows reads, and writes (drafts and changesets, ADR-0028 phase 2 part
+//    2) only from the admin's own pages: the browser's Origin must be this
+//    address, and the body at most 128 KB;
 // 3. drops X-Origin-Auth and forwarding headers a client sent, and writes
 //    them itself: the origin key (a Worker secret) is what lets a request
 //    into the Cloud Run service at all;
@@ -17,7 +19,38 @@
 
 const PROBLEM = "application/problem+json";
 const ACCESS_HEADER = "cf-access-jwt-assertion";
-const ALLOWED_METHODS = ["GET", "HEAD"];
+const READS = ["GET", "HEAD"];
+const WRITES = ["POST", "PUT", "PATCH", "DELETE"];
+const ALLOWED_METHODS = [...READS, ...WRITES];
+// A recipe document is a few KB; the admin caps one at 64 KB.
+const MAX_BODY_BYTES = 128 * 1024;
+
+// Reads a body up to `limit` bytes, stopping (and cancelling the stream) as
+// soon as it is over, so a chunked body with no content-length can't make
+// the Worker hold more than the limit. Null when over.
+export async function readCapped(stream, limit) {
+  if (!stream) return new ArrayBuffer(0);
+  const reader = stream.getReader();
+  const chunks = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > limit) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(size);
+  let at = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, at);
+    at += chunk.byteLength;
+  }
+  return out.buffer;
+}
 
 // Request headers the client may not set: the Worker writes them itself.
 const DROPPED = ["x-origin-auth", "x-forwarded-for", "x-forwarded-host", "x-forwarded-proto", "x-real-ip", "forwarded"];
@@ -43,12 +76,29 @@ export default {
       return problem(403, "/problems/forbidden", "Forbidden", "Sign in through Cloudflare Access.");
     }
     if (!ALLOWED_METHODS.includes(request.method)) {
-      return problem(405, "/problems/method-not-allowed", "Method Not Allowed", "The admin is read only.", {
+      return problem(405, "/problems/method-not-allowed", "Method Not Allowed", "Use GET, HEAD, POST, PUT, PATCH or DELETE.", {
         allow: ALLOWED_METHODS.join(", "),
       });
     }
 
     const incoming = new URL(request.url);
+    let body;
+    if (WRITES.includes(request.method)) {
+      // Access signs people in with a cookie, so a write must come from the
+      // admin's own pages (cross-site request forgery). The admin checks this
+      // too.
+      if (request.headers.get("origin") !== incoming.origin) {
+        return problem(403, "/problems/forbidden", "Forbidden", "Writes come only from the admin's own pages.");
+      }
+      const declared = Number(request.headers.get("content-length") ?? "0");
+      if (declared > MAX_BODY_BYTES) {
+        return problem(413, "/problems/too-large", "Content Too Large", "The request body is too large.");
+      }
+      body = await readCapped(request.body, MAX_BODY_BYTES);
+      if (body === null) {
+        return problem(413, "/problems/too-large", "Content Too Large", "The request body is too large.");
+      }
+    }
     // Set path and query on the origin URL, never resolve the path against
     // it: "//evil.example/x" would resolve to another host.
     const target = new URL(origin);
@@ -63,7 +113,7 @@ export default {
     headers.set("x-origin-auth", key);
 
     try {
-      return await fetch(target, { method: request.method, headers, redirect: "manual" });
+      return await fetch(target, { method: request.method, headers, body, redirect: "manual" });
     } catch (error) {
       console.error("admin-worker: origin fetch failed", String(error));
       return problem(502, "/problems/bad-gateway", "Bad Gateway", "Try again later.");

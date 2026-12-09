@@ -1,0 +1,876 @@
+"""What the admin writes: drafts, changesets and reviewer ticks (ADR-0028 rule 3).
+
+Phase 2, part 2: everything up to review. Nothing here publishes, and the
+database refuses it if anything tried (migration ed79387e0954). The login is
+read-only by default, so each write opens its own read-write transaction and
+a bug in a read path still can't write.
+
+Every action leaves an audit row with the person's email from the Access
+token.
+"""
+
+import json
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from typing import Any
+from uuid import UUID
+
+from sqlalchemy import Text, and_, cast, func, insert, select, text, update
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
+
+from recipe_app.admin.access import Person, Role
+from recipe_app.admin.checks import Draft, check_changeset, checked_hash
+from recipe_app.admin.store import AdminStore
+from recipe_app.infra import tables
+from recipe_app.infra.authoring import read_published
+from recipe_app.infra.documents import RECIPE_SCHEMA, digest
+
+# A recipe document is a few KB; this is far above any real one.
+MAX_DOCUMENT_BYTES = 64 * 1024
+MAX_REASON = 500
+
+WRITERS = frozenset({Role.OWNER, Role.PUBLISHER, Role.REVIEWER, Role.WRITER})
+REVIEWERS = frozenset({Role.OWNER, Role.PUBLISHER, Role.REVIEWER})
+
+
+class EditError(Exception):
+    """A refused write: the HTTP status, and a reason a person can read."""
+
+    def __init__(self, status: int, reason: str) -> None:
+        super().__init__(reason)
+        self.status = status
+        self.reason = reason
+
+
+@dataclass(frozen=True, slots=True)
+class DraftRow:
+    recipe_id: UUID
+    version: int
+    based_on: int
+    status: str
+    author: str
+    created_at: datetime
+    document: Mapping[str, Any]
+    changeset_id: UUID | None
+
+
+@dataclass(frozen=True, slots=True)
+class ChangesetRow:
+    id: UUID
+    title: str
+    status: str
+    author: str
+    created_at: datetime
+    updated_at: datetime
+    submitted_at: datetime | None
+    report: Mapping[str, Any] | None
+    checked_at: datetime | None
+    checked_hash: str | None
+    looser_digest: str | None
+    recipe_count: int
+
+
+@dataclass(frozen=True, slots=True)
+class Tick:
+    line: str
+    actor: str
+    at: datetime
+    reason: str
+
+
+@dataclass(frozen=True, slots=True)
+class ChangesetDetail:
+    changeset: ChangesetRow
+    drafts: Sequence[DraftRow]
+    # Ticks given against the current looser digest; older ones no longer count.
+    ticks: Sequence[Tick]
+    # The stored report checked exactly what the changeset holds now.
+    report_current: bool
+
+
+def _now() -> datetime:
+    return datetime.now(UTC)
+
+
+def need(person: Person, roles: frozenset[Role], doing: str) -> None:
+    if person.role not in roles:
+        raise EditError(403, f"Your role ({person.role}) can't {doing}.")
+
+
+class Editing:
+    def __init__(self, store: AdminStore) -> None:
+        self.store = store
+
+    @property
+    def engine(self) -> AsyncEngine:
+        return self.store.engine
+
+    def _write(self) -> "_WriteTransaction":
+        """A read-write transaction on a login that is read-only by default."""
+        return _WriteTransaction(self.engine)
+
+    # ------------------------------------------------------------------ drafts
+
+    async def start_draft(self, person: Person, recipe_id: UUID) -> int:
+        """A new draft: a copy of the published version, as the next version."""
+        need(person, WRITERS, "edit recipes")
+        versions, heads = tables.recipe_versions, tables.recipe_heads
+        async with self._write() as connection:
+            # One start at a time per recipe: two concurrent starts would both
+            # pass the pending check and pick the same next version. A
+            # transaction-level advisory lock needs no grant and ends with
+            # the transaction.
+            await connection.execute(
+                select(
+                    func.pg_advisory_xact_lock(func.hashtextextended(str(recipe_id), 0))
+                )
+            )
+            head = (
+                await connection.execute(
+                    select(heads.c.published_version, heads.c.status).where(
+                        heads.c.id == recipe_id
+                    )
+                )
+            ).first()
+            if head is None:
+                raise EditError(404, "There is no such recipe.")
+            if head.status != "live":
+                raise EditError(409, "This recipe is retired.")
+            pending = await connection.scalar(
+                select(versions.c.version).where(
+                    versions.c.recipe_id == recipe_id,
+                    versions.c.status.in_(("draft", "in_review")),
+                )
+            )
+            if pending is not None:
+                raise EditError(
+                    409, f"This recipe already has an unpublished v{pending}."
+                )
+            latest = await connection.scalar(
+                select(func.max(versions.c.version)).where(
+                    versions.c.recipe_id == recipe_id
+                )
+            )
+            document = await connection.scalar(
+                select(versions.c.document).where(
+                    versions.c.recipe_id == recipe_id,
+                    versions.c.version == head.published_version,
+                )
+            )
+            if document is None:
+                raise EditError(409, "The published version is missing.")
+            version = int(latest) + 1
+            now = _now()
+            await _insert_draft(
+                connection,
+                insert(versions).values(
+                    recipe_id=recipe_id,
+                    version=version,
+                    document=document,
+                    schema_version=RECIPE_SCHEMA,
+                    sha256=digest(document),
+                    status="draft",
+                    based_on=head.published_version,
+                    author=person.email,
+                    created_at=now,
+                ),
+            )
+            await _audit(
+                connection, person, "start draft", "recipe", recipe_id, version
+            )
+        return version
+
+    async def save_draft(
+        self, person: Person, recipe_id: UUID, version: int, document: Mapping[str, Any]
+    ) -> str:
+        """Replace a draft's document. A draft may be invalid while it is being
+        written; the checks say so, and submit refuses it."""
+        need(person, WRITERS, "edit recipes")
+        _validate_shape(recipe_id, document)
+        versions = tables.recipe_versions
+        sha = digest(document)
+        async with self._write() as connection:
+            row = await self._lock_draft(connection, recipe_id, version)
+            if row.sha256 == sha:
+                return sha
+            await connection.execute(
+                update(versions)
+                .where(versions.c.recipe_id == recipe_id, versions.c.version == version)
+                .values(document=dict(document), sha256=sha)
+            )
+            await _audit(
+                connection,
+                person,
+                "save draft",
+                "recipe",
+                recipe_id,
+                version,
+                before=row.sha256,
+                after=sha,
+            )
+            await _touch_changeset_of(connection, recipe_id, version)
+        return sha
+
+    async def discard_draft(
+        self, person: Person, recipe_id: UUID, version: int
+    ) -> None:
+        need(person, WRITERS, "edit recipes")
+        versions = tables.recipe_versions
+        async with self._write() as connection:
+            row = await self._lock_draft(connection, recipe_id, version)
+            await _touch_changeset_of(connection, recipe_id, version)
+            await connection.execute(
+                versions.delete().where(
+                    versions.c.recipe_id == recipe_id, versions.c.version == version
+                )
+            )
+            await _audit(
+                connection,
+                person,
+                "discard draft",
+                "recipe",
+                recipe_id,
+                version,
+                before=row.sha256,
+            )
+
+    async def draft_of(self, recipe_id: UUID) -> DraftRow | None:
+        """The recipe's unpublished version, if it has one."""
+        versions, members = tables.recipe_versions, tables.changeset_versions
+        async with self.engine.connect() as connection:
+            row = (
+                await connection.execute(
+                    select(
+                        versions.c.recipe_id,
+                        versions.c.version,
+                        versions.c.based_on,
+                        versions.c.status,
+                        versions.c.author,
+                        versions.c.created_at,
+                        versions.c.document,
+                        members.c.changeset_id,
+                    )
+                    .outerjoin(
+                        members,
+                        and_(
+                            members.c.recipe_id == versions.c.recipe_id,
+                            members.c.version == versions.c.version,
+                        ),
+                    )
+                    .where(
+                        versions.c.recipe_id == recipe_id,
+                        versions.c.status.in_(("draft", "in_review")),
+                    )
+                )
+            ).first()
+        return DraftRow(**row._mapping) if row else None
+
+    async def _lock_draft(
+        self, connection: AsyncConnection, recipe_id: UUID, version: int
+    ) -> Any:
+        versions = tables.recipe_versions
+        row = (
+            await connection.execute(
+                select(versions.c.status, versions.c.sha256)
+                .where(versions.c.recipe_id == recipe_id, versions.c.version == version)
+                .with_for_update()
+            )
+        ).first()
+        if row is None:
+            raise EditError(404, "There is no such draft.")
+        if row.status != "draft":
+            raise EditError(
+                409,
+                f"v{version} is {row.status.replace('_', ' ')} and can't be edited.",
+            )
+        return row
+
+    # -------------------------------------------------------------- changesets
+
+    async def open_changeset(self, person: Person, title: str) -> UUID:
+        need(person, WRITERS, "open a changeset")
+        title = _title(title)
+        now = _now()
+        async with self._write() as connection:
+            changeset = await connection.scalar(
+                insert(tables.changesets)
+                .values(
+                    title=title,
+                    status="open",
+                    author=person.email,
+                    created_at=now,
+                    updated_at=now,
+                )
+                .returning(tables.changesets.c.id)
+            )
+            await _audit(connection, person, "open", "changeset", changeset, None)
+        return UUID(str(changeset))
+
+    async def rename(self, person: Person, changeset: UUID, title: str) -> None:
+        need(person, WRITERS, "rename a changeset")
+        title = _title(title)
+        async with self._write() as connection:
+            await self._lock_changeset(connection, changeset, "open")
+            await connection.execute(
+                update(tables.changesets)
+                .where(tables.changesets.c.id == changeset)
+                .values(title=title, updated_at=_now())
+            )
+            await _audit(
+                connection,
+                person,
+                "rename",
+                "changeset",
+                changeset,
+                None,
+                {"title": title},
+            )
+
+    async def add_recipe(
+        self, person: Person, changeset: UUID, recipe_id: UUID
+    ) -> None:
+        """Put the recipe's draft in the changeset."""
+        need(person, WRITERS, "change a changeset")
+        versions, members = tables.recipe_versions, tables.changeset_versions
+        async with self._write() as connection:
+            await self._lock_changeset(connection, changeset, "open")
+            draft = (
+                await connection.execute(
+                    select(versions.c.version)
+                    .where(
+                        versions.c.recipe_id == recipe_id, versions.c.status == "draft"
+                    )
+                    .with_for_update()
+                )
+            ).first()
+            if draft is None:
+                raise EditError(409, "Start a draft of this recipe first.")
+            elsewhere = await connection.scalar(
+                select(members.c.changeset_id).where(
+                    members.c.recipe_id == recipe_id, members.c.version == draft.version
+                )
+            )
+            if elsewhere == changeset:
+                return
+            if elsewhere is not None:
+                raise EditError(409, "This draft is already in another changeset.")
+            await connection.execute(
+                insert(members).values(
+                    changeset_id=changeset, recipe_id=recipe_id, version=draft.version
+                )
+            )
+            await _changed(connection, changeset)
+            await _audit(
+                connection,
+                person,
+                "add recipe",
+                "changeset",
+                changeset,
+                None,
+                {"recipe_id": str(recipe_id), "version": draft.version},
+            )
+
+    async def remove_recipe(
+        self, person: Person, changeset: UUID, recipe_id: UUID
+    ) -> None:
+        need(person, WRITERS, "change a changeset")
+        members = tables.changeset_versions
+        async with self._write() as connection:
+            await self._lock_changeset(connection, changeset, "open")
+            removed = await connection.execute(
+                members.delete().where(
+                    members.c.changeset_id == changeset,
+                    members.c.recipe_id == recipe_id,
+                )
+            )
+            if removed.rowcount == 0:
+                raise EditError(404, "That recipe isn't in this changeset.")
+            await _changed(connection, changeset)
+            await _audit(
+                connection,
+                person,
+                "remove recipe",
+                "changeset",
+                changeset,
+                None,
+                {"recipe_id": str(recipe_id)},
+            )
+
+    async def check(self, person: Person, changeset: UUID) -> ChangesetDetail:
+        """Run the checks and store the report. Allowed while open; on a
+        submitted changeset it refreshes the evidence for the reviewer."""
+        need(person, WRITERS, "check a changeset")
+        async with self._write() as connection:
+            row = await self._lock_changeset(connection, changeset, "open", "submitted")
+            await self._run_checks(connection, person, row.id)
+        return await self.detail(changeset)
+
+    async def submit(self, person: Person, changeset: UUID) -> ChangesetDetail:
+        """Check, and if everything passes, freeze the drafts for review.
+
+        The report is stored either way, so the writer sees why a submit was
+        refused. The freeze then happens only if nothing changed since that
+        check.
+        """
+        need(person, WRITERS, "submit a changeset")
+        versions, members = tables.recipe_versions, tables.changeset_versions
+        async with self._write() as connection:
+            await self._lock_changeset(connection, changeset, "open")
+            passed = await self._run_checks(connection, person, changeset)
+        if passed is None:
+            raise EditError(409, "Add a recipe to the changeset first.")
+        if not passed:
+            raise EditError(
+                422, "The checks found problems. Fix them and submit again."
+            )
+        async with self._write() as connection:
+            row = await self._lock_changeset(connection, changeset, "open")
+            if row.checked_hash != await self._current_hash(connection, changeset):
+                raise EditError(
+                    409, "The changeset changed while it was checked. Submit again."
+                )
+            # Someone may have run the checks again in between: go by the
+            # report that is stored now.
+            if not (row.report or {}).get("passed"):
+                raise EditError(
+                    422, "The checks found problems. Fix them and submit again."
+                )
+            held = select(members.c.recipe_id, members.c.version).where(
+                members.c.changeset_id == changeset
+            )
+            await connection.execute(
+                update(versions)
+                .where(
+                    versions.c.status == "draft",
+                    func.row(versions.c.recipe_id, versions.c.version).in_(held),
+                )
+                .values(status="in_review")
+            )
+            now = _now()
+            await connection.execute(
+                update(tables.changesets)
+                .where(tables.changesets.c.id == changeset)
+                .values(status="submitted", submitted_at=now, updated_at=now)
+            )
+            await _audit(connection, person, "submit", "changeset", changeset, None)
+        return await self.detail(changeset)
+
+    async def withdraw(self, person: Person, changeset: UUID) -> None:
+        """Close the changeset. Versions in review become rejected; drafts stay
+        drafts, out of the changeset, so the work isn't lost."""
+        need(person, WRITERS, "withdraw a changeset")
+        versions, members = tables.recipe_versions, tables.changeset_versions
+        async with self._write() as connection:
+            row = await self._lock_changeset(connection, changeset, "open", "submitted")
+            # Withdrawing a submitted changeset rejects its versions, so it is
+            # for whoever opened it or a reviewer, not any writer.
+            if row.author != person.email and person.role not in REVIEWERS:
+                raise EditError(
+                    403,
+                    "Only whoever opened this changeset or a reviewer can withdraw it.",
+                )
+            held = select(members.c.recipe_id, members.c.version).where(
+                members.c.changeset_id == changeset
+            )
+            if row.status == "submitted":
+                await connection.execute(
+                    update(versions)
+                    .where(
+                        versions.c.status == "in_review",
+                        func.row(versions.c.recipe_id, versions.c.version).in_(held),
+                    )
+                    .values(status="rejected")
+                )
+            else:
+                await connection.execute(
+                    members.delete().where(members.c.changeset_id == changeset)
+                )
+            await connection.execute(
+                update(tables.changesets)
+                .where(tables.changesets.c.id == changeset)
+                .values(status="withdrawn", updated_at=_now())
+            )
+            await _audit(connection, person, "withdraw", "changeset", changeset, None)
+
+    async def tick(
+        self, person: Person, changeset: UUID, line: str, reason: str
+    ) -> ChangesetDetail:
+        """A reviewer confirms one looser line of a submitted changeset.
+
+        No one reviews their own work, except the owner of a one-person team,
+        with a typed reason that the audit log keeps (ADR-0028 D4).
+        """
+        need(person, REVIEWERS, "confirm a looser food-rule change")
+        reason = reason.strip()
+        if len(reason) > MAX_REASON:
+            raise EditError(422, f"Keep the reason under {MAX_REASON} characters.")
+        async with self._write() as connection:
+            row = await self._lock_changeset(connection, changeset, "submitted")
+            current = await self._current_hash(connection, changeset)
+            if row.report is None or row.checked_hash != current:
+                raise EditError(409, "Run the checks again before confirming.")
+            if line not in row.report.get("looser_lines", []):
+                raise EditError(404, "That line isn't in the current report.")
+            authors = set(
+                (
+                    await connection.scalars(
+                        select(tables.recipe_versions.c.author)
+                        .join(
+                            tables.changeset_versions,
+                            and_(
+                                tables.changeset_versions.c.recipe_id
+                                == tables.recipe_versions.c.recipe_id,
+                                tables.changeset_versions.c.version
+                                == tables.recipe_versions.c.version,
+                            ),
+                        )
+                        .where(tables.changeset_versions.c.changeset_id == changeset)
+                    )
+                ).all()
+            ) | {row.author}
+            # Anyone may save into a draft, so the person who started it is
+            # not the only author: everyone who started or saved one of the
+            # member versions wrote part of the change (ADR-0028 D4).
+            members = tables.changeset_versions
+            audit = tables.audit_log
+            authors |= set(
+                (
+                    await connection.scalars(
+                        select(audit.c.actor)
+                        .distinct()
+                        .where(
+                            audit.c.entity == "recipe",
+                            audit.c.action.in_(("start draft", "save draft")),
+                            func.row(audit.c.entity_id, audit.c.version).in_(
+                                select(
+                                    cast(members.c.recipe_id, Text), members.c.version
+                                ).where(members.c.changeset_id == changeset)
+                            ),
+                        )
+                    )
+                ).all()
+            )
+            own = person.email in authors
+            if own and person.role != Role.OWNER:
+                raise EditError(403, "Someone else must confirm changes you wrote.")
+            if own and not reason:
+                raise EditError(
+                    422,
+                    "You wrote this change: say why it is right, for the audit log.",
+                )
+            ticks = tables.changeset_ticks
+            exists = await connection.scalar(
+                select(ticks.c.id).where(
+                    ticks.c.changeset_id == changeset,
+                    ticks.c.line == line,
+                    ticks.c.looser_digest == row.looser_digest,
+                )
+            )
+            if exists is None:
+                await connection.execute(
+                    insert(ticks).values(
+                        changeset_id=changeset,
+                        line=line,
+                        looser_digest=row.looser_digest,
+                        actor=person.email,
+                        at=_now(),
+                        reason=reason,
+                    )
+                )
+                await _audit(
+                    connection,
+                    person,
+                    "confirm looser line",
+                    "changeset",
+                    changeset,
+                    None,
+                    {"line": line, "own_work": own, "reason": reason},
+                )
+        return await self.detail(changeset)
+
+    # ------------------------------------------------------------------- reads
+
+    async def changesets(self, status: str | None = None) -> list[ChangesetRow]:
+        sets, members = tables.changesets, tables.changeset_versions
+        count = (
+            select(func.count())
+            .where(members.c.changeset_id == sets.c.id)
+            .scalar_subquery()
+            .label("recipe_count")
+        )
+        statement = select(sets, count).order_by(sets.c.updated_at.desc()).limit(200)
+        if status == "open":
+            statement = statement.where(sets.c.status.in_(("open", "submitted")))
+        elif status:
+            statement = statement.where(sets.c.status == status)
+        async with self.engine.connect() as connection:
+            rows = await connection.execute(statement)
+            return [ChangesetRow(**row._mapping) for row in rows]
+
+    async def detail(self, changeset: UUID) -> ChangesetDetail:
+        sets, members, versions = (
+            tables.changesets,
+            tables.changeset_versions,
+            tables.recipe_versions,
+        )
+        async with self.engine.connect() as connection:
+            row = (
+                await connection.execute(
+                    select(
+                        sets,
+                        select(func.count())
+                        .where(members.c.changeset_id == sets.c.id)
+                        .scalar_subquery()
+                        .label("recipe_count"),
+                    ).where(sets.c.id == changeset)
+                )
+            ).first()
+            if row is None:
+                raise EditError(404, "There is no such changeset.")
+            drafts = await connection.execute(
+                select(
+                    versions.c.recipe_id,
+                    versions.c.version,
+                    versions.c.based_on,
+                    versions.c.status,
+                    versions.c.author,
+                    versions.c.created_at,
+                    versions.c.document,
+                    members.c.changeset_id,
+                )
+                .join(
+                    members,
+                    and_(
+                        members.c.recipe_id == versions.c.recipe_id,
+                        members.c.version == versions.c.version,
+                    ),
+                )
+                .where(members.c.changeset_id == changeset)
+                .order_by(versions.c.document["name"].astext)
+            )
+            ticks = tables.changeset_ticks
+            given = await connection.execute(
+                select(ticks.c.line, ticks.c.actor, ticks.c.at, ticks.c.reason)
+                .where(
+                    ticks.c.changeset_id == changeset,
+                    ticks.c.looser_digest == row.looser_digest,
+                )
+                .order_by(ticks.c.id)
+            )
+            current = await self._current_hash(connection, changeset)
+            return ChangesetDetail(
+                changeset=ChangesetRow(**row._mapping),
+                drafts=[DraftRow(**d._mapping) for d in drafts],
+                ticks=[Tick(**t._mapping) for t in given],
+                report_current=row.report is not None and row.checked_hash == current,
+            )
+
+    # ----------------------------------------------------------------- helpers
+
+    async def _lock_changeset(
+        self, connection: AsyncConnection, changeset: UUID, *statuses: str
+    ) -> Any:
+        row = (
+            await connection.execute(
+                select(tables.changesets)
+                .where(tables.changesets.c.id == changeset)
+                .with_for_update()
+            )
+        ).first()
+        if row is None:
+            raise EditError(404, "There is no such changeset.")
+        if row.status not in statuses:
+            raise EditError(409, f"This changeset is {row.status}.")
+        return row
+
+    async def _drafts_to_check(
+        self, connection: AsyncConnection, changeset: UUID
+    ) -> list[Draft]:
+        versions, members = tables.recipe_versions, tables.changeset_versions
+        base = versions.alias("base")
+        rows = await connection.execute(
+            select(
+                versions.c.recipe_id,
+                versions.c.version,
+                versions.c.sha256,
+                versions.c.document,
+                base.c.sha256.label("base_sha256"),
+                base.c.document.label("base_document"),
+            )
+            .join(
+                members,
+                and_(
+                    members.c.recipe_id == versions.c.recipe_id,
+                    members.c.version == versions.c.version,
+                ),
+            )
+            .join(
+                base,
+                and_(
+                    base.c.recipe_id == versions.c.recipe_id,
+                    base.c.version == versions.c.based_on,
+                ),
+            )
+            .where(members.c.changeset_id == changeset)
+        )
+        return [
+            Draft(
+                recipe_id=str(row.recipe_id),
+                version=row.version,
+                sha256=row.sha256,
+                document=row.document,
+                based_on_sha256=row.base_sha256,
+                based_on_document=row.base_document,
+            )
+            for row in rows
+        ]
+
+    async def _catalog_hash(self, connection: AsyncConnection) -> str:
+        """The hash of the catalog the checks read: the published state's,
+        so the report names exactly what it was checked against (and the
+        admin login needs no grant on catalog_state)."""
+        del connection
+        return (await self.store.state()).catalog.content_hash
+
+    async def _current_hash(self, connection: AsyncConnection, changeset: UUID) -> str:
+        drafts = await self._drafts_to_check(connection, changeset)
+        return checked_hash(drafts, await self._catalog_hash(connection))
+
+    async def _run_checks(
+        self, connection: AsyncConnection, person: Person, changeset: UUID
+    ) -> bool | None:
+        """Check and store the report; None when the changeset holds nothing."""
+        drafts = await self._drafts_to_check(connection, changeset)
+        if not drafts:
+            return None
+        state = await self.store.state()
+        published = await read_published(connection)
+        checked = check_changeset(
+            drafts,
+            published,
+            state.catalog,
+            state.nutrition,
+            await self._catalog_hash(connection),
+        )
+        now = _now()
+        await connection.execute(
+            update(tables.changesets)
+            .where(tables.changesets.c.id == changeset)
+            .values(
+                report=checked.report,
+                checked_at=now,
+                checked_hash=checked.checked_hash,
+                looser_digest=checked.looser_digest,
+                updated_at=now,
+            )
+        )
+        await _audit(
+            connection,
+            person,
+            "check",
+            "changeset",
+            changeset,
+            None,
+            {"passed": checked.passed, "looser": len(checked.report["looser_lines"])},
+        )
+        return checked.passed
+
+
+class _WriteTransaction:
+    """`async with` a connection in a READ WRITE transaction, committed on exit."""
+
+    def __init__(self, engine: AsyncEngine) -> None:
+        self.engine = engine
+
+    async def __aenter__(self) -> AsyncConnection:
+        self._context = self.engine.begin()
+        connection = await self._context.__aenter__()
+        await connection.execute(text("SET TRANSACTION READ WRITE"))
+        return connection
+
+    async def __aexit__(self, *exc: object) -> None:
+        await self._context.__aexit__(*exc)  # type: ignore[arg-type]
+
+
+def _validate_shape(recipe_id: UUID, document: Mapping[str, Any]) -> None:
+    if not isinstance(document, Mapping):
+        raise EditError(422, "A recipe must be an object.")
+    if str(document.get("id")) != str(recipe_id):
+        raise EditError(422, "A draft can't change the recipe's id.")
+    size = len(json.dumps(document, ensure_ascii=False).encode("utf-8"))
+    if size > MAX_DOCUMENT_BYTES:
+        raise EditError(413, "This recipe is too large to save.")
+
+
+def _title(title: str) -> str:
+    title = " ".join(title.split())
+    if not 1 <= len(title) <= 120:
+        raise EditError(422, "A title is 1 to 120 characters.")
+    return title
+
+
+async def _changed(connection: AsyncConnection, changeset: UUID) -> None:
+    await connection.execute(
+        update(tables.changesets)
+        .where(tables.changesets.c.id == changeset)
+        .values(updated_at=_now())
+    )
+
+
+async def _touch_changeset_of(
+    connection: AsyncConnection, recipe_id: UUID, version: int
+) -> None:
+    members = tables.changeset_versions
+    changeset = await connection.scalar(
+        select(members.c.changeset_id).where(
+            members.c.recipe_id == recipe_id, members.c.version == version
+        )
+    )
+    if changeset is not None:
+        await _changed(connection, changeset)
+
+
+async def _insert_draft(connection: AsyncConnection, statement: Any) -> None:
+    """Insert a new draft. A draft started at the same moment by someone else
+    takes the same version number (primary key) or trips the one-pending-
+    version index: either way it is the refusal the check before it gives."""
+    try:
+        await connection.execute(statement)
+    except IntegrityError as error:
+        constraint = str(error.orig)
+        if "pk_recipe_versions" in constraint or (
+            "ix_recipe_versions_recipe_id_pending" in constraint
+        ):
+            raise EditError(
+                409, "Someone else just started a draft of this recipe."
+            ) from error
+        raise
+
+
+async def _audit(
+    connection: AsyncConnection,
+    person: Person,
+    action: str,
+    entity: str,
+    entity_id: Any,
+    version: int | None,
+    detail: Mapping[str, Any] | None = None,
+    *,
+    before: str | None = None,
+    after: str | None = None,
+) -> None:
+    await connection.execute(
+        insert(tables.audit_log).values(
+            at=_now(),
+            actor=person.email,
+            action=action,
+            entity=entity,
+            entity_id=str(entity_id),
+            version=version,
+            before_sha256=before,
+            after_sha256=after,
+            detail=dict(detail or {}),
+        )
+    )

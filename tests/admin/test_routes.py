@@ -82,7 +82,7 @@ async def test_me_and_totals(client: AsyncClient, documents: Documents) -> None:
     assert await json(client, "/api/me") == {
         "email": "owner@example.com",
         "role": "owner",
-        "can_edit": False,
+        "can_edit": True,
     }
     totals = await json(client, "/api/totals")
     assert totals["recipes"] == len(documents.recipes)
