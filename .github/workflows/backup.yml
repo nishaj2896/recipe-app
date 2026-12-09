@@ -4,7 +4,8 @@ name: Backup
 # there. Copy, never sync: nothing is ever deleted at B2. Keys come only from
 # the `backup` environment, which allows `main` only.
 # ADR-0028 rule 7: also dump the production database to db/nightly/, prove the
-# dump restores, and check the restored recipes and catalog match main's data/.
+# dump restores, and check the restored recipes and catalog match the data/ of
+# the commit they were last synced from.
 on:
   schedule:
     - cron: "43 3 * * *"
@@ -156,7 +157,8 @@ jobs:
       SCRATCH_URL: postgresql://scratch:scratch@localhost:5432/scratch
     services:
       postgres:
-        image: postgres:17
+        # Pinned by digest, because this job holds the backup keys.
+        image: postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
         env:
           POSTGRES_USER: scratch
           POSTGRES_PASSWORD: scratch
@@ -173,6 +175,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The check below checks out the commit the database was synced from.
+          fetch-depth: 0
       - name: Check the settings are there
         env:
           BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
@@ -223,8 +227,22 @@ jobs:
             "SELECT count(*) || ' recipes, ' FROM recipe_heads
              UNION ALL SELECT count(*) || ' ingredients' FROM ingredient_heads" \
             | tr -d '\n' | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Check out the commit the database was synced from
+        # The database holds what was last deployed, which can be behind
+        # main (a deploy still running, or one that failed). Comparing with
+        # that commit's data/ and code keeps the check about the dump, not
+        # about deploy timing (ADR-0028 rule 7).
+        run: |
+          revision="$(psql "$SCRATCH_URL" --no-psqlrc --tuples-only --no-align \
+            --command "SELECT data_revision FROM catalog_state")"
+          if ! [[ "$revision" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::catalog_state.data_revision is '$revision'; the last sync did not run from a built image"
+            exit 1
+          fi
+          git checkout --quiet --detach "$revision"
+          echo "Synced from ${revision:0:7}; main is $(git rev-parse --short origin/main)" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
-      - name: Check the restored database gives back main's data files
+      - name: Check the restored database gives back that commit's data files
         # The nightly comparison of ADR-0028 phase 2: a red run opens an issue
         # (ADR-0027), naming every file or document that differs.
         env:

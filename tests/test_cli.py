@@ -1,12 +1,16 @@
+import asyncio
 import json
 import shutil
 from pathlib import Path
 
 import pytest
+from sqlalchemy import select
 
 from recipe_app.api.server import DrainingServer
 from recipe_app.cli import main
 from recipe_app.domain.recipe import Recipe
+from recipe_app.infra.database import create_engine
+from recipe_app.infra.tables import catalog_state
 from tests.domain.factories import DATA_DIR
 
 REPO_ROOT = Path(__file__).parents[1]
@@ -26,6 +30,28 @@ def test_db_sync_loads_the_data_files(
     out = capsys.readouterr().out
     assert f"{len(seed)} recipes" in out
     assert "check passed" in out
+
+
+def test_db_sync_records_the_commit_it_synced_from(
+    migrated_database_url: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ADR-0028 rule 7: the nightly check compares a dump with the deployed data."""
+    monkeypatch.setenv("DATABASE_URL", migrated_database_url)
+    monkeypatch.setenv("RECIPE_APP_DATA_DIR", str(DATA_DIR))
+
+    for revision, stored in (("a" * 40, "a" * 40), ("unknown", None)):
+        monkeypatch.setenv("RECIPE_APP_REVISION", revision)
+        assert main(["db", "sync"]) == 0
+        assert asyncio.run(data_revision(migrated_database_url)) == stored
+
+
+async def data_revision(url: str) -> str | None:
+    engine = create_engine(url)
+    try:
+        async with engine.connect() as connection:
+            return await connection.scalar(select(catalog_state.c.data_revision))
+    finally:
+        await engine.dispose()
 
 
 def test_db_check_fails_when_data_differs_from_the_database(
