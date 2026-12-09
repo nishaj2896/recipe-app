@@ -84,7 +84,7 @@ def check_changeset(
     nutrition: NutritionTables,
     catalog_hash: str,
 ) -> Checked:
-    recipes = [_check_draft(draft, catalog, nutrition) for draft in drafts]
+    recipes = [check_draft(draft, catalog, nutrition) for draft in drafts]
     # A draft that doesn't load alone would only repeat its own error here.
     book_problems = (
         _check_book(drafts, published, catalog)
@@ -113,7 +113,7 @@ def check_changeset(
     )
 
 
-def _check_draft(
+def check_draft(
     draft: Draft, catalog: IngredientCatalog, nutrition: NutritionTables
 ) -> dict[str, Any]:
     entry: dict[str, Any] = {

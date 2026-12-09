@@ -1,4 +1,4 @@
-"""The admin API (ADR-0028 rule 5), read only in phase 2.
+"""The admin API (ADR-0028 rule 5): reads here, writes in edit_routes.py.
 
 Every route but /healthz and /readyz sits behind the Cloudflare Access check, and every
 response carries the API's strict security headers and `no-store`, since
@@ -18,6 +18,8 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from recipe_app.admin.access import AccessCheck, AccessVerifier, Person, team_keys
 from recipe_app.admin.answers import compare_answers, recipe_answers
 from recipe_app.admin.diff import diff_documents
+from recipe_app.admin.edit_routes import router as edit_router
+from recipe_app.admin.editing import WRITERS, Editing
 from recipe_app.admin.pages import add_pages
 from recipe_app.admin.settings import AdminSettings
 from recipe_app.admin.store import MAX_PAGE, AdminStore
@@ -34,7 +36,7 @@ from recipe_app.infra.database import EngineLimits, create_engine
 class MeOut(BaseModel):
     email: str
     role: str
-    can_edit: bool  # false for everyone in phase 2
+    can_edit: bool  # may write drafts and changesets
 
 
 class TotalsOut(BaseModel):
@@ -43,7 +45,7 @@ class TotalsOut(BaseModel):
     ingredients: int
     last_publish: datetime | None
     last_actor: str | None
-    read_only: bool
+    read_only: bool  # publishing is off until phase 3a
 
 
 class RecipeSummaryOut(BaseModel):
@@ -138,7 +140,9 @@ def _store(request: Request) -> AdminStore:
 @router.get("/me", response_model=MeOut)
 async def me(request: Request) -> MeOut:
     person: Person = request.scope["state"]["person"]
-    return MeOut(email=person.email, role=person.role.value, can_edit=False)
+    return MeOut(
+        email=person.email, role=person.role.value, can_edit=person.role in WRITERS
+    )
 
 
 @router.get("/totals", response_model=TotalsOut)
@@ -285,6 +289,7 @@ def create_admin_app(
     verifier: AccessVerifier,
     screens: Path | None = None,
     origin_keys: tuple[bytes, ...] = (),
+    public_origin: str = "https://admin.stovekin.app",
 ) -> Any:
     """The ASGI app: security headers, then the origin lock (only the admin
     Worker gets through; /healthz and /readyz are open for Cloud Run's probes), then the
@@ -302,7 +307,11 @@ def create_admin_app(
         openapi_url=None,
     )
     app.state.store = store
+    app.state.editing = Editing(store)
+    # Writes must come from pages served at this address (edit_routes.py).
+    app.state.public_origin = public_origin
     app.include_router(router)
+    app.include_router(edit_router)
     app.add_api_route("/healthz", healthz, methods=["GET"])
     # Cloud Run reserves /healthz on its public URL; checks from outside use this.
     app.add_api_route("/readyz", healthz, methods=["GET"])
@@ -356,5 +365,9 @@ def build_admin_app() -> Any:
         key_for=team_keys(settings.access_team_domain),
     )
     return create_admin_app(
-        AdminStore(engine), verifier, settings.screens, settings.origin_keys
+        AdminStore(engine),
+        verifier,
+        settings.screens,
+        settings.origin_keys,
+        settings.public_origin,
     )
