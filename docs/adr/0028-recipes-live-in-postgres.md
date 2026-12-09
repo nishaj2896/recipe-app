@@ -135,7 +135,14 @@ In phase 2 the admin is read only, served at `admin.stovekin.app` by `recipe-app
                   audit_log, publish_log, categories TO recipe_admin;
   ```
 
-  Write access to drafts and changesets is granted in the phase that adds them, and the read-only default is lifted then.
+  Write access to drafts and changesets is granted in the phase that adds them (migration `ed79387e0954`, phase 2 part 2), by the migration itself and only where the login exists:
+  - `recipe_versions`: `INSERT` and `DELETE`, and `UPDATE` of `document`, `schema_version`, `sha256` and `status` only, so author, base, version number and publisher can't be rewritten.
+  - `changesets` (`SELECT`, `INSERT`, `UPDATE` of the title, status, times and check results), `changeset_versions` (`SELECT`, `INSERT`, `DELETE`), `changeset_ticks` (`SELECT`, `INSERT`; append-only by trigger) and `audit_log` (`INSERT`).
+  - Nothing on the read model, `recipe_heads` or the catalog.
+  - A trigger, keyed on the login's name so that a later grant that is too wide can't widen it, lets `recipe_admin` create only drafts, change only drafts and versions in review, move them only to `in_review` or `rejected`, and never set a publisher. For every role, a draft can now only move to `in_review`; `in_review` to `published` is the publisher's step in phase 3a.
+  - A recipe has at most one version in `draft` or `in_review` (a partial unique index), so two changesets never race to replace the same published version. **Trigger:** several writers editing the same recipe. **Path:** per-writer drafts, merged at submit, with the publisher's `based_on` check already refusing a stale base.
+
+  The read-only default stays: the admin opens a read-write transaction only in the handlers that write, so a bug in any read path still can't write.
 - **Food-rule answers.** For any version, the answers are computed with the app's own parser against the published catalog and nutrition. They are the same answers and the same looser or stricter sorting as the CI food-safety diff, and a test fails if the two disagree.
 - **Search.** Name search keeps recipes whose name or one of whose also-known-as names contains every word typed. It is an `ILIKE` over the published documents, fine at thousands of recipes. **Trigger:** a list page above 200 ms. **Path:** a trigram index on the published name, as the API's search already has (ADR-0012).
 
