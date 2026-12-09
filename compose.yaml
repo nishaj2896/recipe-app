@@ -98,7 +98,7 @@ services:
 
   # The Vite dev server on the source folder, so web changes reload live.
   web:
-    image: node:22.22.2-slim
+    image: node:26.14.0-slim
     working_dir: /web
     # npm ci wipes node_modules, so only run it when package-lock.json changed.
     command:
