@@ -15,7 +15,7 @@ from uuid import UUID
 import pytest
 from PIL import Image
 
-from recipe_app.infra.canonical_toml import format_recipes_dir
+from recipe_app.infra.canonical_toml import format_catalog_file, format_recipes_dir
 from recipe_app.infra.data import load_catalog, load_recipe_book
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -571,6 +571,9 @@ def test_apply_writes_and_replaces_ingredient_image_lines(
     }
     assert sum("image" in row for row in rows) == 1
     assert load_catalog(tmp_path).by_id["paneer"].image is not None
+    # The file stays in canonical form (ADR-0028 phase 0), new line included.
+    text = catalog.read_text()
+    assert format_catalog_file("ingredients.v1.toml", tomllib.loads(text)) == text
 
 
 def test_apply_replaces_an_ingredient_image_line_wherever_it_is(

@@ -168,6 +168,11 @@ def test_diet_allows(requested: Diet, recipe_diet: Diet, expected: bool) -> None
             id="unknown-field",
         ),
         pytest.param(
+            catalog(category(), ingredient(note="")),
+            "note must be text",
+            id="empty-note",
+        ),
+        pytest.param(
             catalog(
                 category(),
                 ingredient(),

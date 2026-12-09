@@ -1,18 +1,7 @@
-# Nutrients per 100 g of each counted ingredient, as the recipes measure it (ADR-0020 rule 3).
-# Values come from USDA FoodData Central, SR Legacy (April 2018), public domain (CC0).
-# Cite as: U.S. Department of Agriculture, Agricultural Research Service. FoodData Central:
-# SR Legacy, April 2018. fdc.nal.usda.gov.
-# fdc_id names the record; a missing nutrient means USDA has no value for it and counts as 0.
-# proxy = true: no USDA record for this food, so the closest one stands in; the comment says why.
-# variant_of: a cut or form of a catalog ingredient (boneless chicken), which a recipe line
-# picks with nutrients = "<id>" when its steps say so; other lines use the catalog id's entry.
-# iron_mg: SR Legacy iron (nutrient 1089) per 100 g, recorded but not shown (ADR-0020 rule 9).
-# Where the US record counts iron added by enriching flour or rice, iron_mg comes from the
-# closest unenriched SR Legacy record instead, named in the comment, so iron is never overstated.
-
 [[nutrients]]
 id = "00-flour"
-fdc_id = 168894  # Wheat flour, white, all-purpose, enriched, bleached
+fdc_id = 168894
+fdc_name = "Wheat flour, white, all-purpose, enriched, bleached"
 state = "dry"
 kcal = 364
 protein_g = 10.3
@@ -20,11 +9,13 @@ carbs_g = 76.3
 fat_g = 1
 fibre_g = 2.7
 sugar_g = 0.3
-iron_mg = 1.17  # unenriched: 169761 Wheat flour, white, all-purpose, unenriched
+iron_mg = 1.17
+iron_note = "unenriched: 169761 Wheat flour, white, all-purpose, unenriched"
 
 [[nutrients]]
 id = "adzuki-beans"
-fdc_id = 173727  # Beans, adzuki, mature seeds, raw
+fdc_id = 173727
+fdc_name = "Beans, adzuki, mature seeds, raw"
 state = "dry"
 kcal = 329
 protein_g = 19.9
@@ -35,7 +26,8 @@ iron_mg = 4.98
 
 [[nutrients]]
 id = "all-purpose-flour"
-fdc_id = 168894  # Wheat flour, white, all-purpose, enriched, bleached
+fdc_id = 168894
+fdc_name = "Wheat flour, white, all-purpose, enriched, bleached"
 state = "dry"
 kcal = 364
 protein_g = 10.3
@@ -43,11 +35,13 @@ carbs_g = 76.3
 fat_g = 1
 fibre_g = 2.7
 sugar_g = 0.3
-iron_mg = 1.17  # unenriched: 169761 Wheat flour, white, all-purpose, unenriched
+iron_mg = 1.17
+iron_note = "unenriched: 169761 Wheat flour, white, all-purpose, unenriched"
 
 [[nutrients]]
 id = "almond-flakes"
-fdc_id = 170567  # Nuts, almonds
+fdc_id = 170567
+fdc_name = "Nuts, almonds"
 state = "dry"
 kcal = 579
 protein_g = 21.1
@@ -59,7 +53,8 @@ iron_mg = 3.71
 
 [[nutrients]]
 id = "almond-flour"
-fdc_id = 170568  # Nuts, almonds, blanched
+fdc_id = 170568
+fdc_name = "Nuts, almonds, blanched"
 state = "dry"
 kcal = 590
 protein_g = 21.4
@@ -67,12 +62,14 @@ carbs_g = 18.7
 fat_g = 52.5
 fibre_g = 9.9
 sugar_g = 4.6
-proxy = true  # closest record: blanched almonds
+proxy = true
+proxy_reason = "closest record: blanched almonds"
 iron_mg = 3.28
 
 [[nutrients]]
 id = "almonds"
-fdc_id = 170567  # Nuts, almonds
+fdc_id = 170567
+fdc_name = "Nuts, almonds"
 state = "dry"
 kcal = 579
 protein_g = 21.1
@@ -84,7 +81,8 @@ iron_mg = 3.71
 
 [[nutrients]]
 id = "amaranth-leaves"
-fdc_id = 168385  # Amaranth leaves, raw
+fdc_id = 168385
+fdc_name = "Amaranth leaves, raw"
 state = "raw"
 kcal = 23
 protein_g = 2.5
@@ -94,7 +92,8 @@ iron_mg = 2.32
 
 [[nutrients]]
 id = "anchovies"
-fdc_id = 174183  # Fish, anchovy, european, canned in oil, drained solids
+fdc_id = 174183
+fdc_name = "Fish, anchovy, european, canned in oil, drained solids"
 state = "as-sold"
 kcal = 210
 protein_g = 28.9
@@ -106,7 +105,8 @@ iron_mg = 4.63
 
 [[nutrients]]
 id = "apple"
-fdc_id = 171688  # Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)
+fdc_id = 171688
+fdc_name = "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)"
 state = "raw"
 kcal = 52
 protein_g = 0.3
@@ -118,7 +118,8 @@ iron_mg = 0.12
 
 [[nutrients]]
 id = "apple-cider-vinegar"
-fdc_id = 173469  # Vinegar, cider
+fdc_id = 173469
+fdc_name = "Vinegar, cider"
 state = "as-sold"
 kcal = 21
 protein_g = 0
@@ -130,7 +131,8 @@ iron_mg = 0.2
 
 [[nutrients]]
 id = "apricot-jam"
-fdc_id = 170645  # Jams and preserves, apricot
+fdc_id = 170645
+fdc_name = "Jams and preserves, apricot"
 state = "as-sold"
 kcal = 242
 protein_g = 0.7
@@ -142,18 +144,21 @@ iron_mg = 0.49
 
 [[nutrients]]
 id = "arborio-rice"
-fdc_id = 168879  # Rice, white, medium-grain, raw, enriched
+fdc_id = 168879
+fdc_name = "Rice, white, medium-grain, raw, enriched"
 state = "dry"
 kcal = 360
 protein_g = 6.6
 carbs_g = 79.3
 fat_g = 0.6
 fibre_g = 1.4
-iron_mg = 0.8  # unenriched: 169760 Rice, white, medium-grain, raw, unenriched
+iron_mg = 0.8
+iron_note = "unenriched: 169760 Rice, white, medium-grain, raw, unenriched"
 
 [[nutrients]]
 id = "artichoke"
-fdc_id = 168387  # Artichokes, (globe or french), frozen, unprepared
+fdc_id = 168387
+fdc_name = "Artichokes, (globe or french), frozen, unprepared"
 state = "raw"
 kcal = 38
 protein_g = 2.6
@@ -164,19 +169,22 @@ iron_mg = 0.5
 
 [[nutrients]]
 id = "ash-gourd"
-fdc_id = 169232  # Gourd, white-flowered (calabash), raw
+fdc_id = 169232
+fdc_name = "Gourd, white-flowered (calabash), raw"
 state = "raw"
 kcal = 14
 protein_g = 0.6
 carbs_g = 3.4
 fat_g = 0
 fibre_g = 0.5
-proxy = true  # closest record: calabash
+proxy = true
+proxy_reason = "closest record: calabash"
 iron_mg = 0.2
 
 [[nutrients]]
 id = "asparagus"
-fdc_id = 168389  # Asparagus, raw
+fdc_id = 168389
+fdc_name = "Asparagus, raw"
 state = "raw"
 kcal = 20
 protein_g = 2.2
@@ -188,7 +196,8 @@ iron_mg = 2.14
 
 [[nutrients]]
 id = "avocado"
-fdc_id = 171705  # Avocados, raw, all commercial varieties
+fdc_id = 171705
+fdc_name = "Avocados, raw, all commercial varieties"
 state = "raw"
 kcal = 160
 protein_g = 2
@@ -200,7 +209,8 @@ iron_mg = 0.55
 
 [[nutrients]]
 id = "baby-corn"
-fdc_id = 169998  # Corn, sweet, yellow, raw
+fdc_id = 169998
+fdc_name = "Corn, sweet, yellow, raw"
 state = "raw"
 kcal = 86
 protein_g = 3.3
@@ -208,12 +218,14 @@ carbs_g = 18.7
 fat_g = 1.4
 fibre_g = 2
 sugar_g = 6.3
-proxy = true  # closest record: sweet corn
+proxy = true
+proxy_reason = "closest record: sweet corn"
 iron_mg = 0.52
 
 [[nutrients]]
 id = "bacon"
-fdc_id = 168277  # Pork, cured, bacon, unprepared
+fdc_id = 168277
+fdc_name = "Pork, cured, bacon, unprepared"
 state = "raw"
 kcal = 393
 protein_g = 13.7
@@ -225,7 +237,8 @@ iron_mg = 0.38
 
 [[nutrients]]
 id = "baguette"
-fdc_id = 172675  # Bread, french or vienna (includes sourdough)
+fdc_id = 172675
+fdc_name = "Bread, french or vienna (includes sourdough)"
 state = "as-sold"
 kcal = 272
 protein_g = 10.8
@@ -233,11 +246,13 @@ carbs_g = 51.9
 fat_g = 2.4
 fibre_g = 2.2
 sugar_g = 4.6
-iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
+iron_mg = 1.4
+iron_note = "unenriched: 172816 Bread, pita, white, unenriched"
 
 [[nutrients]]
 id = "baked-beans"
-fdc_id = 175182  # Beans, baked, canned, plain or vegetarian
+fdc_id = 175182
+fdc_name = "Beans, baked, canned, plain or vegetarian"
 state = "as-sold"
 kcal = 94
 protein_g = 4.8
@@ -249,7 +264,8 @@ iron_mg = 1.19
 
 [[nutrients]]
 id = "balsamic-vinegar"
-fdc_id = 172241  # Vinegar, balsamic
+fdc_id = 172241
+fdc_name = "Vinegar, balsamic"
 state = "as-sold"
 kcal = 88
 protein_g = 0.5
@@ -260,7 +276,8 @@ iron_mg = 0.72
 
 [[nutrients]]
 id = "bamboo-shoots"
-fdc_id = 169212  # Bamboo shoots, canned, drained solids
+fdc_id = 169212
+fdc_name = "Bamboo shoots, canned, drained solids"
 state = "as-sold"
 kcal = 19
 protein_g = 1.7
@@ -272,7 +289,8 @@ iron_mg = 0.32
 
 [[nutrients]]
 id = "banana"
-fdc_id = 173944  # Bananas, raw
+fdc_id = 173944
+fdc_name = "Bananas, raw"
 state = "raw"
 kcal = 89
 protein_g = 1.1
@@ -284,7 +302,8 @@ iron_mg = 0.26
 
 [[nutrients]]
 id = "barbecue-sauce"
-fdc_id = 174523  # Sauce, barbecue
+fdc_id = 174523
+fdc_name = "Sauce, barbecue"
 state = "as-sold"
 kcal = 172
 protein_g = 0.8
@@ -296,7 +315,8 @@ iron_mg = 0.64
 
 [[nutrients]]
 id = "barramundi"
-fdc_id = 175142  # Fish, sea bass, mixed species, raw
+fdc_id = 175142
+fdc_name = "Fish, sea bass, mixed species, raw"
 state = "raw"
 kcal = 97
 protein_g = 18.4
@@ -304,12 +324,14 @@ carbs_g = 0
 fat_g = 2
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: sea bass
+proxy = true
+proxy_reason = "closest record: sea bass"
 iron_mg = 0.29
 
 [[nutrients]]
 id = "basa"
-fdc_id = 175165  # Fish, catfish, channel, farmed, raw
+fdc_id = 175165
+fdc_name = "Fish, catfish, channel, farmed, raw"
 state = "raw"
 kcal = 119
 protein_g = 15.2
@@ -317,12 +339,14 @@ carbs_g = 0
 fat_g = 5.9
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: farmed channel catfish
+proxy = true
+proxy_reason = "closest record: farmed channel catfish"
 iron_mg = 0.23
 
 [[nutrients]]
 id = "basmati-rice"
-fdc_id = 168877  # Rice, white, long-grain, regular, raw, enriched
+fdc_id = 168877
+fdc_name = "Rice, white, long-grain, regular, raw, enriched"
 state = "dry"
 kcal = 365
 protein_g = 7.1
@@ -330,11 +354,13 @@ carbs_g = 80
 fat_g = 0.7
 fibre_g = 1.3
 sugar_g = 0.1
-iron_mg = 0.8  # unenriched: 169756 Rice, white, long-grain, regular, raw, unenriched
+iron_mg = 0.8
+iron_note = "unenriched: 169756 Rice, white, long-grain, regular, raw, unenriched"
 
 [[nutrients]]
 id = "bean-sprouts"
-fdc_id = 169957  # Mung beans, mature seeds, sprouted, raw
+fdc_id = 169957
+fdc_name = "Mung beans, mature seeds, sprouted, raw"
 state = "raw"
 kcal = 30
 protein_g = 3
@@ -346,7 +372,8 @@ iron_mg = 0.91
 
 [[nutrients]]
 id = "beef"
-fdc_id = 171206  # Beef, chuck for stew, separable lean and fat, all grades, raw
+fdc_id = 171206
+fdc_name = "Beef, chuck for stew, separable lean and fat, all grades, raw"
 state = "raw"
 kcal = 128
 protein_g = 21.8
@@ -358,7 +385,8 @@ iron_mg = 2.12
 
 [[nutrients]]
 id = "beef-bones"
-fdc_id = 172883  # Soup, stock, beef, home-prepared
+fdc_id = 172883
+fdc_name = "Soup, stock, beef, home-prepared"
 state = "raw"
 kcal = 13
 protein_g = 2
@@ -366,12 +394,14 @@ carbs_g = 1.2
 fat_g = 0.1
 fibre_g = 0
 sugar_g = 0.5
-proxy = true  # the bones are strained out; what they give the broth is about stock's per gram of bone
+proxy = true
+proxy_reason = "the bones are strained out; what they give the broth is about stock's per gram of bone"
 iron_mg = 0.27
 
 [[nutrients]]
 id = "beef-mince"
-fdc_id = 174036  # Beef, ground, 80% lean meat / 20% fat, raw
+fdc_id = 174036
+fdc_name = "Beef, ground, 80% lean meat / 20% fat, raw"
 state = "raw"
 kcal = 254
 protein_g = 17.2
@@ -383,7 +413,8 @@ iron_mg = 1.94
 
 [[nutrients]]
 id = "beef-stock"
-fdc_id = 172883  # Soup, stock, beef, home-prepared
+fdc_id = 172883
+fdc_name = "Soup, stock, beef, home-prepared"
 state = "as-sold"
 kcal = 13
 protein_g = 1.97
@@ -395,7 +426,8 @@ iron_mg = 0.27
 
 [[nutrients]]
 id = "beetroot"
-fdc_id = 169145  # Beets, raw
+fdc_id = 169145
+fdc_name = "Beets, raw"
 state = "raw"
 kcal = 43
 protein_g = 1.6
@@ -407,7 +439,8 @@ iron_mg = 0.8
 
 [[nutrients]]
 id = "bell-pepper"
-fdc_id = 170108  # Peppers, sweet, red, raw
+fdc_id = 170108
+fdc_name = "Peppers, sweet, red, raw"
 state = "raw"
 kcal = 26
 protein_g = 1
@@ -419,7 +452,8 @@ iron_mg = 0.43
 
 [[nutrients]]
 id = "bhavnagri-chillies"
-fdc_id = 170497  # Peppers, hot chili, green, raw
+fdc_id = 170497
+fdc_name = "Peppers, hot chili, green, raw"
 state = "raw"
 kcal = 40
 protein_g = 2
@@ -427,12 +461,14 @@ carbs_g = 9.46
 fat_g = 0.2
 fibre_g = 1.5
 sugar_g = 5.1
-proxy = true  # closest record: green chillies; SR Legacy has no bhavnagri, a long mild green chilli
+proxy = true
+proxy_reason = "closest record: green chillies; SR Legacy has no bhavnagri, a long mild green chilli"
 iron_mg = 1.2
 
 [[nutrients]]
 id = "birds-eye-chillies"
-fdc_id = 170106  # Peppers, hot chili, red, raw
+fdc_id = 170106
+fdc_name = "Peppers, hot chili, red, raw"
 state = "raw"
 kcal = 40
 protein_g = 1.9
@@ -444,7 +480,8 @@ iron_mg = 1.03
 
 [[nutrients]]
 id = "bitter-gourd"
-fdc_id = 168393  # Balsam-pear (bitter gourd), pods, raw
+fdc_id = 168393
+fdc_name = "Balsam-pear (bitter gourd), pods, raw"
 state = "raw"
 kcal = 17
 protein_g = 1
@@ -455,7 +492,8 @@ iron_mg = 0.43
 
 [[nutrients]]
 id = "black-bean-sauce"
-fdc_id = 172886  # Sauce, hoisin, ready-to-serve
+fdc_id = 172886
+fdc_name = "Sauce, hoisin, ready-to-serve"
 state = "as-sold"
 kcal = 220
 protein_g = 3.3
@@ -463,12 +501,14 @@ carbs_g = 44.1
 fat_g = 3.4
 fibre_g = 2.8
 sugar_g = 27.3
-proxy = true  # closest record: hoisin sauce
+proxy = true
+proxy_reason = "closest record: hoisin sauce"
 iron_mg = 1.01
 
 [[nutrients]]
 id = "black-beans"
-fdc_id = 175188  # Beans, black turtle, mature seeds, canned
+fdc_id = 175188
+fdc_name = "Beans, black turtle, mature seeds, canned"
 state = "as-sold"
 kcal = 91
 protein_g = 6
@@ -480,7 +520,8 @@ iron_mg = 1.9
 
 [[nutrients]]
 id = "black-chickpeas"
-fdc_id = 173756  # Chickpeas (garbanzo beans, bengal gram), mature seeds, raw
+fdc_id = 173756
+fdc_name = "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
 state = "dry"
 kcal = 378
 protein_g = 20.5
@@ -492,7 +533,8 @@ iron_mg = 4.31
 
 [[nutrients]]
 id = "black-eyed-peas"
-fdc_id = 173758  # Cowpeas, common (blackeyes, crowder, southern), mature seeds, raw
+fdc_id = 173758
+fdc_name = "Cowpeas, common (blackeyes, crowder, southern), mature seeds, raw"
 state = "dry"
 kcal = 336
 protein_g = 23.5
@@ -504,7 +546,8 @@ iron_mg = 8.27
 
 [[nutrients]]
 id = "black-rice"
-fdc_id = 169703  # Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)
+fdc_id = 169703
+fdc_name = "Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)"
 state = "dry"
 kcal = 367
 protein_g = 7.5
@@ -512,12 +555,14 @@ carbs_g = 76.2
 fat_g = 3.2
 fibre_g = 3.6
 sugar_g = 0.7
-proxy = true  # closest record: brown rice
+proxy = true
+proxy_reason = "closest record: brown rice"
 iron_mg = 1.29
 
 [[nutrients]]
 id = "black-urad-dal"
-fdc_id = 174259  # Mungo beans, mature seeds, raw
+fdc_id = 174259
+fdc_name = "Mungo beans, mature seeds, raw"
 state = "dry"
 kcal = 341
 protein_g = 25.2
@@ -528,7 +573,8 @@ iron_mg = 7.57
 
 [[nutrients]]
 id = "black-vinegar"
-fdc_id = 172240  # Vinegar, red wine
+fdc_id = 172240
+fdc_name = "Vinegar, red wine"
 state = "as-sold"
 kcal = 19
 protein_g = 0
@@ -536,12 +582,14 @@ carbs_g = 0.3
 fat_g = 0
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: red wine vinegar
+proxy = true
+proxy_reason = "closest record: red wine vinegar"
 iron_mg = 0.45
 
 [[nutrients]]
 id = "blue-cheese"
-fdc_id = 172175  # Cheese, blue
+fdc_id = 172175
+fdc_name = "Cheese, blue"
 state = "as-sold"
 kcal = 353
 protein_g = 21.4
@@ -553,7 +601,8 @@ iron_mg = 0.31
 
 [[nutrients]]
 id = "blueberries"
-fdc_id = 171711  # Blueberries, raw
+fdc_id = 171711
+fdc_name = "Blueberries, raw"
 state = "raw"
 kcal = 57
 protein_g = 0.7
@@ -565,7 +614,8 @@ iron_mg = 0.28
 
 [[nutrients]]
 id = "bok-choy"
-fdc_id = 170390  # Cabbage, chinese (pak-choi), raw
+fdc_id = 170390
+fdc_name = "Cabbage, chinese (pak-choi), raw"
 state = "raw"
 kcal = 13
 protein_g = 1.5
@@ -577,18 +627,21 @@ iron_mg = 0.8
 
 [[nutrients]]
 id = "bomba-rice"
-fdc_id = 168879  # Rice, white, medium-grain, raw, enriched
+fdc_id = 168879
+fdc_name = "Rice, white, medium-grain, raw, enriched"
 state = "dry"
 kcal = 360
 protein_g = 6.6
 carbs_g = 79.3
 fat_g = 0.6
 fibre_g = 1.4
-iron_mg = 0.8  # unenriched: 169760 Rice, white, medium-grain, raw, unenriched
+iron_mg = 0.8
+iron_note = "unenriched: 169760 Rice, white, medium-grain, raw, unenriched"
 
 [[nutrients]]
 id = "bombay-duck"
-fdc_id = 173713  # Fish, whiting, mixed species, raw
+fdc_id = 173713
+fdc_name = "Fish, whiting, mixed species, raw"
 state = "raw"
 kcal = 90
 protein_g = 18.3
@@ -596,12 +649,14 @@ carbs_g = 0
 fat_g = 1.3
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: whiting
+proxy = true
+proxy_reason = "closest record: whiting"
 iron_mg = 0.34
 
 [[nutrients]]
 id = "bonito-flakes"
-fdc_id = 174190  # Fish, cod, Atlantic, dried and salted
+fdc_id = 174190
+fdc_name = "Fish, cod, Atlantic, dried and salted"
 state = "dry"
 kcal = 290
 protein_g = 62.8
@@ -609,12 +664,14 @@ carbs_g = 0
 fat_g = 2.4
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: dried salted cod
+proxy = true
+proxy_reason = "closest record: dried salted cod"
 iron_mg = 2.5
 
 [[nutrients]]
 id = "boondi"
-fdc_id = 174288  # Chickpea flour (besan)
+fdc_id = 174288
+fdc_name = "Chickpea flour (besan)"
 state = "dry"
 kcal = 387
 protein_g = 22.4
@@ -622,24 +679,28 @@ carbs_g = 57.8
 fat_g = 6.7
 fibre_g = 10.8
 sugar_g = 10.8
-proxy = true  # closest record: fried chickpea-flour pearls; besan before frying
+proxy = true
+proxy_reason = "closest record: fried chickpea-flour pearls; besan before frying"
 iron_mg = 4.86
 
 [[nutrients]]
 id = "bori"
-fdc_id = 174259  # Mungo beans, mature seeds, raw
+fdc_id = 174259
+fdc_name = "Mungo beans, mature seeds, raw"
 state = "dry"
 kcal = 341
 protein_g = 25.21
 carbs_g = 58.99
 fat_g = 1.64
 fibre_g = 18.3
-proxy = true  # no USDA record for sun-dried lentil dumplings; they are ground urad dal (black gram) dried
+proxy = true
+proxy_reason = "no USDA record for sun-dried lentil dumplings; they are ground urad dal (black gram) dried"
 iron_mg = 7.57
 
 [[nutrients]]
 id = "borlotti-beans"
-fdc_id = 173737  # Beans, cranberry (roman), mature seeds, canned
+fdc_id = 173737
+fdc_name = "Beans, cranberry (roman), mature seeds, canned"
 state = "as-sold"
 kcal = 83
 protein_g = 5.5
@@ -650,7 +711,8 @@ iron_mg = 1.55
 
 [[nutrients]]
 id = "bottle-gourd"
-fdc_id = 169232  # Gourd, white-flowered (calabash), raw
+fdc_id = 169232
+fdc_name = "Gourd, white-flowered (calabash), raw"
 state = "raw"
 kcal = 14
 protein_g = 0.6
@@ -661,7 +723,8 @@ iron_mg = 0.2
 
 [[nutrients]]
 id = "bread-flour"
-fdc_id = 168896  # Wheat flour, white, bread, enriched
+fdc_id = 168896
+fdc_name = "Wheat flour, white, bread, enriched"
 state = "dry"
 kcal = 361
 protein_g = 12
@@ -669,11 +732,13 @@ carbs_g = 72.5
 fat_g = 1.7
 fibre_g = 2.4
 sugar_g = 0.3
-iron_mg = 0.9  # unenriched: 168913 Wheat flours, bread, unenriched
+iron_mg = 0.9
+iron_note = "unenriched: 168913 Wheat flours, bread, unenriched"
 
 [[nutrients]]
 id = "breadcrumbs"
-fdc_id = 174928  # Bread, crumbs, dry, grated, plain
+fdc_id = 174928
+fdc_name = "Bread, crumbs, dry, grated, plain"
 state = "as-sold"
 kcal = 395
 protein_g = 13.3
@@ -681,11 +746,13 @@ carbs_g = 72
 fat_g = 5.3
 fibre_g = 4.5
 sugar_g = 6.2
-iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
+iron_mg = 1.4
+iron_note = "unenriched: 172816 Bread, pita, white, unenriched"
 
 [[nutrients]]
 id = "brinjal"
-fdc_id = 169228  # Eggplant, raw
+fdc_id = 169228
+fdc_name = "Eggplant, raw"
 state = "raw"
 kcal = 25
 protein_g = 1
@@ -697,7 +764,8 @@ iron_mg = 0.23
 
 [[nutrients]]
 id = "broad-beans"
-fdc_id = 170377  # Broadbeans, immature seeds, raw
+fdc_id = 170377
+fdc_name = "Broadbeans, immature seeds, raw"
 state = "raw"
 kcal = 72
 protein_g = 5.6
@@ -708,7 +776,8 @@ iron_mg = 1.9
 
 [[nutrients]]
 id = "broccoli"
-fdc_id = 170379  # Broccoli, raw
+fdc_id = 170379
+fdc_name = "Broccoli, raw"
 state = "raw"
 kcal = 34
 protein_g = 2.8
@@ -720,7 +789,8 @@ iron_mg = 0.73
 
 [[nutrients]]
 id = "broken-wheat"
-fdc_id = 170688  # Bulgur, dry
+fdc_id = 170688
+fdc_name = "Bulgur, dry"
 state = "dry"
 kcal = 342
 protein_g = 12.3
@@ -728,12 +798,14 @@ carbs_g = 75.9
 fat_g = 1.3
 fibre_g = 12.5
 sugar_g = 0.4
-proxy = true  # closest record: bulgur
+proxy = true
+proxy_reason = "closest record: bulgur"
 iron_mg = 2.46
 
 [[nutrients]]
 id = "brown-rice"
-fdc_id = 169703  # Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)
+fdc_id = 169703
+fdc_name = "Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)"
 state = "dry"
 kcal = 367
 protein_g = 7.5
@@ -745,7 +817,8 @@ iron_mg = 1.29
 
 [[nutrients]]
 id = "brown-sugar"
-fdc_id = 168833  # Sugars, brown
+fdc_id = 168833
+fdc_name = "Sugars, brown"
 state = "as-sold"
 kcal = 380
 protein_g = 0.1
@@ -757,7 +830,8 @@ iron_mg = 0.71
 
 [[nutrients]]
 id = "buckwheat-flour"
-fdc_id = 170687  # Buckwheat flour, whole-groat
+fdc_id = 170687
+fdc_name = "Buckwheat flour, whole-groat"
 state = "dry"
 kcal = 335
 protein_g = 12.6
@@ -769,7 +843,8 @@ iron_mg = 4.06
 
 [[nutrients]]
 id = "bulgur"
-fdc_id = 170688  # Bulgur, dry
+fdc_id = 170688
+fdc_name = "Bulgur, dry"
 state = "dry"
 kcal = 342
 protein_g = 12.3
@@ -781,7 +856,8 @@ iron_mg = 2.46
 
 [[nutrients]]
 id = "burger-buns"
-fdc_id = 172796  # Rolls, hamburger or hotdog, plain
+fdc_id = 172796
+fdc_name = "Rolls, hamburger or hotdog, plain"
 state = "as-sold"
 kcal = 279
 protein_g = 9.8
@@ -789,11 +865,13 @@ carbs_g = 50.1
 fat_g = 3.9
 fibre_g = 1.8
 sugar_g = 7.3
-iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
+iron_mg = 1.4
+iron_note = "unenriched: 172816 Bread, pita, white, unenriched"
 
 [[nutrients]]
 id = "butter"
-fdc_id = 173410  # Butter, salted
+fdc_id = 173410
+fdc_name = "Butter, salted"
 state = "as-sold"
 kcal = 717
 protein_g = 0.8
@@ -805,7 +883,8 @@ iron_mg = 0.02
 
 [[nutrients]]
 id = "butter-beans"
-fdc_id = 174254  # Lima beans, large, mature seeds, canned
+fdc_id = 174254
+fdc_name = "Lima beans, large, mature seeds, canned"
 state = "as-sold"
 kcal = 79
 protein_g = 4.9
@@ -816,7 +895,8 @@ iron_mg = 1.81
 
 [[nutrients]]
 id = "buttermilk"
-fdc_id = 170874  # Milk, buttermilk, fluid, cultured, lowfat
+fdc_id = 170874
+fdc_name = "Milk, buttermilk, fluid, cultured, lowfat"
 state = "as-sold"
 kcal = 40
 protein_g = 3.3
@@ -828,7 +908,8 @@ iron_mg = 0.05
 
 [[nutrients]]
 id = "butternut-squash"
-fdc_id = 169295  # Squash, winter, butternut, raw
+fdc_id = 169295
+fdc_name = "Squash, winter, butternut, raw"
 state = "raw"
 kcal = 45
 protein_g = 1
@@ -840,7 +921,8 @@ iron_mg = 0.7
 
 [[nutrients]]
 id = "cabbage"
-fdc_id = 169975  # Cabbage, raw
+fdc_id = 169975
+fdc_name = "Cabbage, raw"
 state = "raw"
 kcal = 25
 protein_g = 1.3
@@ -852,7 +934,8 @@ iron_mg = 0.47
 
 [[nutrients]]
 id = "cake-flour"
-fdc_id = 169723  # Wheat flour, white, cake, enriched
+fdc_id = 169723
+fdc_name = "Wheat flour, white, cake, enriched"
 state = "dry"
 kcal = 362
 protein_g = 8.2
@@ -860,11 +943,13 @@ carbs_g = 78
 fat_g = 0.9
 fibre_g = 1.7
 sugar_g = 0.3
-iron_mg = 1.26  # unenriched: 172017 Wheat flour, white (industrial), 9% protein, bleached, unenriched
+iron_mg = 1.26
+iron_note = "unenriched: 172017 Wheat flour, white (industrial), 9% protein, bleached, unenriched"
 
 [[nutrients]]
 id = "candied-peel"
-fdc_id = 167781  # Candied fruit
+fdc_id = 167781
+fdc_name = "Candied fruit"
 state = "as-sold"
 kcal = 322
 protein_g = 0.3
@@ -876,7 +961,8 @@ iron_mg = 0.17
 
 [[nutrients]]
 id = "cane-vinegar"
-fdc_id = 172237  # Vinegar, distilled
+fdc_id = 172237
+fdc_name = "Vinegar, distilled"
 state = "as-sold"
 kcal = 18
 protein_g = 0
@@ -884,12 +970,14 @@ carbs_g = 0
 fat_g = 0
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: distilled vinegar
+proxy = true
+proxy_reason = "closest record: distilled vinegar"
 iron_mg = 0.03
 
 [[nutrients]]
 id = "canned-tomatoes"
-fdc_id = 170051  # Tomatoes, red, ripe, canned, packed in tomato juice
+fdc_id = 170051
+fdc_name = "Tomatoes, red, ripe, canned, packed in tomato juice"
 state = "as-sold"
 kcal = 16
 protein_g = 0.8
@@ -901,7 +989,8 @@ iron_mg = 0.57
 
 [[nutrients]]
 id = "canned-tuna"
-fdc_id = 173709  # Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)
+fdc_id = 173709
+fdc_name = "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)"
 state = "as-sold"
 kcal = 86
 protein_g = 19.4
@@ -913,7 +1002,8 @@ iron_mg = 1.63
 
 [[nutrients]]
 id = "cannellini-beans"
-fdc_id = 175204  # Beans, white, mature seeds, canned
+fdc_id = 175204
+fdc_name = "Beans, white, mature seeds, canned"
 state = "as-sold"
 kcal = 114
 protein_g = 7.3
@@ -925,7 +1015,8 @@ iron_mg = 2.99
 
 [[nutrients]]
 id = "cannelloni-tubes"
-fdc_id = 169736  # Pasta, dry, enriched
+fdc_id = 169736
+fdc_name = "Pasta, dry, enriched"
 state = "dry"
 kcal = 371
 protein_g = 13
@@ -933,11 +1024,13 @@ carbs_g = 74.7
 fat_g = 1.5
 fibre_g = 3.2
 sugar_g = 2.7
-iron_mg = 1.3  # unenriched: 168927 Pasta, dry, unenriched
+iron_mg = 1.3
+iron_note = "unenriched: 168927 Pasta, dry, unenriched"
 
 [[nutrients]]
 id = "capers"
-fdc_id = 172238  # Capers, canned
+fdc_id = 172238
+fdc_name = "Capers, canned"
 state = "as-sold"
 kcal = 23
 protein_g = 2.4
@@ -949,7 +1042,8 @@ iron_mg = 1.67
 
 [[nutrients]]
 id = "carrot"
-fdc_id = 170393  # Carrots, raw
+fdc_id = 170393
+fdc_name = "Carrots, raw"
 state = "raw"
 kcal = 41
 protein_g = 0.9
@@ -961,7 +1055,8 @@ iron_mg = 0.3
 
 [[nutrients]]
 id = "cashews"
-fdc_id = 170162  # Nuts, cashew nuts, raw
+fdc_id = 170162
+fdc_name = "Nuts, cashew nuts, raw"
 state = "dry"
 kcal = 553
 protein_g = 18.2
@@ -973,7 +1068,8 @@ iron_mg = 6.68
 
 [[nutrients]]
 id = "cassava"
-fdc_id = 169985  # Cassava, raw
+fdc_id = 169985
+fdc_name = "Cassava, raw"
 state = "raw"
 kcal = 160
 protein_g = 1.4
@@ -985,7 +1081,8 @@ iron_mg = 0.27
 
 [[nutrients]]
 id = "cassava-flour"
-fdc_id = 169717  # Tapioca, pearl, dry
+fdc_id = 169717
+fdc_name = "Tapioca, pearl, dry"
 state = "dry"
 kcal = 358
 protein_g = 0.2
@@ -993,12 +1090,14 @@ carbs_g = 88.7
 fat_g = 0
 fibre_g = 0.9
 sugar_g = 3.4
-proxy = true  # no cassava flour record; 169985 Cassava, raw is the fresh root (about 60% water), so dried cassava starch is the closest dry record
+proxy = true
+proxy_reason = "no cassava flour record; 169985 Cassava, raw is the fresh root (about 60% water), so dried cassava starch is the closest dry record"
 iron_mg = 1.58
 
 [[nutrients]]
 id = "catla"
-fdc_id = 171952  # Fish, carp, raw
+fdc_id = 171952
+fdc_name = "Fish, carp, raw"
 state = "raw"
 kcal = 127
 protein_g = 17.8
@@ -1006,12 +1105,14 @@ carbs_g = 0
 fat_g = 5.6
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: carp
+proxy = true
+proxy_reason = "closest record: carp"
 iron_mg = 1.24
 
 [[nutrients]]
 id = "cauliflower"
-fdc_id = 169986  # Cauliflower, raw
+fdc_id = 169986
+fdc_name = "Cauliflower, raw"
 state = "raw"
 kcal = 25
 protein_g = 1.9
@@ -1023,7 +1124,8 @@ iron_mg = 0.42
 
 [[nutrients]]
 id = "cayenne-pepper-sauce"
-fdc_id = 174527  # Sauce, ready-to-serve, pepper or hot
+fdc_id = 174527
+fdc_name = "Sauce, ready-to-serve, pepper or hot"
 state = "as-sold"
 kcal = 11
 protein_g = 0.5
@@ -1035,7 +1137,8 @@ iron_mg = 0.48
 
 [[nutrients]]
 id = "celeriac"
-fdc_id = 170400  # Celeriac, raw
+fdc_id = 170400
+fdc_name = "Celeriac, raw"
 state = "raw"
 kcal = 42
 protein_g = 1.5
@@ -1047,7 +1150,8 @@ iron_mg = 0.7
 
 [[nutrients]]
 id = "celery"
-fdc_id = 169988  # Celery, raw
+fdc_id = 169988
+fdc_name = "Celery, raw"
 state = "raw"
 kcal = 14
 protein_g = 0.7
@@ -1059,7 +1163,8 @@ iron_mg = 0.2
 
 [[nutrients]]
 id = "chana-dal"
-fdc_id = 173756  # Chickpeas (garbanzo beans, bengal gram), mature seeds, raw
+fdc_id = 173756
+fdc_name = "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
 state = "dry"
 kcal = 378
 protein_g = 20.5
@@ -1067,12 +1172,14 @@ carbs_g = 63
 fat_g = 6
 fibre_g = 12.2
 sugar_g = 10.7
-proxy = true  # closest record: whole chickpeas
+proxy = true
+proxy_reason = "closest record: whole chickpeas"
 iron_mg = 4.31
 
 [[nutrients]]
 id = "chanachur"
-fdc_id = 168856  # Snacks, sesame sticks, wheat-based, salted
+fdc_id = 168856
+fdc_name = "Snacks, sesame sticks, wheat-based, salted"
 state = "as-sold"
 kcal = 541
 protein_g = 10.9
@@ -1080,12 +1187,14 @@ carbs_g = 46.5
 fat_g = 36.7
 fibre_g = 2.8
 sugar_g = 0.19
-proxy = true  # closest record: a fried savoury snack mix; SR Legacy has no chanachur (fried gram-flour sev, peanuts and lentils)
+proxy = true
+proxy_reason = "closest record: a fried savoury snack mix; SR Legacy has no chanachur (fried gram-flour sev, peanuts and lentils)"
 iron_mg = 0.74
 
 [[nutrients]]
 id = "charoli"
-fdc_id = 170562  # Seeds, sunflower seed kernels, dried
+fdc_id = 170562
+fdc_name = "Seeds, sunflower seed kernels, dried"
 state = "dry"
 kcal = 584
 protein_g = 20.8
@@ -1093,12 +1202,14 @@ carbs_g = 20
 fat_g = 51.5
 fibre_g = 8.6
 sugar_g = 2.6
-proxy = true  # closest record: sunflower seeds
+proxy = true
+proxy_reason = "closest record: sunflower seeds"
 iron_mg = 5.25
 
 [[nutrients]]
 id = "cheddar"
-fdc_id = 170899  # Cheese, cheddar, sharp, sliced
+fdc_id = 170899
+fdc_name = "Cheese, cheddar, sharp, sliced"
 state = "as-sold"
 kcal = 410
 protein_g = 24.2
@@ -1110,7 +1221,8 @@ iron_mg = 0.16
 
 [[nutrients]]
 id = "cheese-filled-pasta"
-fdc_id = 172094  # Tortellini, pasta with cheese filling, fresh-refrigerated, as purchased
+fdc_id = 172094
+fdc_name = "Tortellini, pasta with cheese filling, fresh-refrigerated, as purchased"
 state = "as-sold"
 kcal = 307
 protein_g = 13.5
@@ -1118,11 +1230,13 @@ carbs_g = 47
 fat_g = 7.2
 fibre_g = 1.9
 sugar_g = 0.9
-iron_mg = 0.5  # unenriched: 168928 Pasta, cooked, unenriched, without added salt
+iron_mg = 0.5
+iron_note = "unenriched: 168928 Pasta, cooked, unenriched, without added salt"
 
 [[nutrients]]
 id = "cherries"
-fdc_id = 171719  # Cherries, sweet, raw
+fdc_id = 171719
+fdc_name = "Cherries, sweet, raw"
 state = "raw"
 kcal = 63
 protein_g = 1.1
@@ -1134,7 +1248,8 @@ iron_mg = 0.36
 
 [[nutrients]]
 id = "cherry-tomatoes"
-fdc_id = 170457  # Tomatoes, red, ripe, raw, year round average
+fdc_id = 170457
+fdc_name = "Tomatoes, red, ripe, raw, year round average"
 state = "raw"
 kcal = 18
 protein_g = 0.9
@@ -1146,7 +1261,8 @@ iron_mg = 0.27
 
 [[nutrients]]
 id = "chestnuts"
-fdc_id = 170190  # Nuts, chestnuts, european, roasted
+fdc_id = 170190
+fdc_name = "Nuts, chestnuts, european, roasted"
 state = "as-sold"
 kcal = 245
 protein_g = 3.2
@@ -1158,7 +1274,8 @@ iron_mg = 0.91
 
 [[nutrients]]
 id = "chhena"
-fdc_id = 172179  # Cheese, cottage, creamed, large or small curd
+fdc_id = 172179
+fdc_name = "Cheese, cottage, creamed, large or small curd"
 state = "as-sold"
 kcal = 98
 protein_g = 11.1
@@ -1166,12 +1283,14 @@ carbs_g = 3.4
 fat_g = 4.3
 fibre_g = 0
 sugar_g = 2.7
-proxy = true  # closest record: creamed cottage cheese
+proxy = true
+proxy_reason = "closest record: creamed cottage cheese"
 iron_mg = 0.07
 
 [[nutrients]]
 id = "chia-seeds"
-fdc_id = 170554  # Seeds, chia seeds, dried
+fdc_id = 170554
+fdc_name = "Seeds, chia seeds, dried"
 state = "dry"
 kcal = 486
 protein_g = 16.5
@@ -1182,7 +1301,8 @@ iron_mg = 7.72
 
 [[nutrients]]
 id = "chicken"
-fdc_id = 171447  # Chicken, broilers or fryers, meat and skin, raw
+fdc_id = 171447
+fdc_name = "Chicken, broilers or fryers, meat and skin, raw"
 state = "raw"
 kcal = 215
 protein_g = 18.6
@@ -1190,13 +1310,15 @@ carbs_g = 0
 fat_g = 15.1
 fibre_g = 0
 sugar_g = 0
-edible = 0.75  # bone-in pieces and whole birds; about a quarter of the weight is bone
 iron_mg = 0.9
+edible = 0.75
+edible_note = "bone-in pieces and whole birds; about a quarter of the weight is bone"
 
 [[nutrients]]
 id = "chicken-breast-boneless"
 variant_of = "chicken"
-fdc_id = 171077  # Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw
+fdc_id = 171077
+fdc_name = "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw"
 state = "raw"
 kcal = 120
 protein_g = 22.5
@@ -1207,34 +1329,9 @@ sugar_g = 0
 iron_mg = 0.37
 
 [[nutrients]]
-id = "chicken-thigh-skin-on-boneless"
-variant_of = "chicken"
-fdc_id = 172385  # Chicken, broilers or fryers, thigh, meat and skin, raw
-state = "raw"
-kcal = 221
-protein_g = 16.5
-carbs_g = 0
-fat_g = 16.6
-fibre_g = 0
-sugar_g = 0
-iron_mg = 0.68
-
-[[nutrients]]
-id = "chicken-thigh-boneless"
-variant_of = "chicken"
-fdc_id = 173627  # Chicken, broilers or fryers, dark meat, thigh, meat only, raw
-state = "raw"
-kcal = 121
-protein_g = 19.7
-carbs_g = 0
-fat_g = 4.1
-fibre_g = 0
-sugar_g = 0
-iron_mg = 0.81
-
-[[nutrients]]
 id = "chicken-mince"
-fdc_id = 171116  # Chicken, ground, raw
+fdc_id = 171116
+fdc_name = "Chicken, ground, raw"
 state = "raw"
 kcal = 143
 protein_g = 17.4
@@ -1246,7 +1343,8 @@ iron_mg = 0.82
 
 [[nutrients]]
 id = "chicken-stock"
-fdc_id = 172884  # Soup, stock, chicken, home-prepared
+fdc_id = 172884
+fdc_name = "Soup, stock, chicken, home-prepared"
 state = "as-sold"
 kcal = 36
 protein_g = 2.5
@@ -1257,8 +1355,37 @@ sugar_g = 1.6
 iron_mg = 0.21
 
 [[nutrients]]
+id = "chicken-thigh-boneless"
+variant_of = "chicken"
+fdc_id = 173627
+fdc_name = "Chicken, broilers or fryers, dark meat, thigh, meat only, raw"
+state = "raw"
+kcal = 121
+protein_g = 19.7
+carbs_g = 0
+fat_g = 4.1
+fibre_g = 0
+sugar_g = 0
+iron_mg = 0.81
+
+[[nutrients]]
+id = "chicken-thigh-skin-on-boneless"
+variant_of = "chicken"
+fdc_id = 172385
+fdc_name = "Chicken, broilers or fryers, thigh, meat and skin, raw"
+state = "raw"
+kcal = 221
+protein_g = 16.5
+carbs_g = 0
+fat_g = 16.6
+fibre_g = 0
+sugar_g = 0
+iron_mg = 0.68
+
+[[nutrients]]
 id = "chickpeas"
-fdc_id = 173756  # Chickpeas (garbanzo beans, bengal gram), mature seeds, raw
+fdc_id = 173756
+fdc_name = "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
 state = "dry"
 kcal = 378
 protein_g = 20.5
@@ -1266,12 +1393,13 @@ carbs_g = 63
 fat_g = 6
 fibre_g = 12.2
 sugar_g = 10.7
-# g and cup are dried chickpeas; a can is weighed as the dried chickpeas it holds
 iron_mg = 4.31
+note = "g and cup are dried chickpeas; a can is weighed as the dried chickpeas it holds"
 
 [[nutrients]]
 id = "chilli-garlic-sauce"
-fdc_id = 171186  # Sauce, hot chile, sriracha
+fdc_id = 171186
+fdc_name = "Sauce, hot chile, sriracha"
 state = "as-sold"
 kcal = 93
 protein_g = 1.9
@@ -1279,12 +1407,14 @@ carbs_g = 19.2
 fat_g = 0.9
 fibre_g = 2.2
 sugar_g = 15.1
-proxy = true  # closest record: sriracha
+proxy = true
+proxy_reason = "closest record: sriracha"
 iron_mg = 1.64
 
 [[nutrients]]
 id = "chilli-oil"
-fdc_id = 171016  # Oil, sesame, salad or cooking
+fdc_id = 171016
+fdc_name = "Oil, sesame, salad or cooking"
 state = "as-sold"
 kcal = 884
 protein_g = 0
@@ -1292,12 +1422,14 @@ carbs_g = 0
 fat_g = 100
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: sesame oil
+proxy = true
+proxy_reason = "closest record: sesame oil"
 iron_mg = 0
 
 [[nutrients]]
 id = "chinese-cabbage"
-fdc_id = 169979  # Cabbage, chinese (pe-tsai), raw
+fdc_id = 169979
+fdc_name = "Cabbage, chinese (pe-tsai), raw"
 state = "raw"
 kcal = 16
 protein_g = 1.2
@@ -1309,7 +1441,8 @@ iron_mg = 0.31
 
 [[nutrients]]
 id = "chipotle-in-adobo"
-fdc_id = 171604  # Sauce, peppers, hot, chili, mature red, canned
+fdc_id = 171604
+fdc_name = "Sauce, peppers, hot, chili, mature red, canned"
 state = "as-sold"
 kcal = 21
 protein_g = 0.9
@@ -1317,12 +1450,14 @@ carbs_g = 3.9
 fat_g = 0.6
 fibre_g = 0.7
 sugar_g = 2.55
-proxy = true  # closest record: canned red chilli sauce; SR Legacy has no chipotles in adobo
+proxy = true
+proxy_reason = "closest record: canned red chilli sauce; SR Legacy has no chipotles in adobo"
 iron_mg = 0.5
 
 [[nutrients]]
 id = "chocolate-chips"
-fdc_id = 167976  # Candies, semisweet chocolate
+fdc_id = 167976
+fdc_name = "Candies, semisweet chocolate"
 state = "as-sold"
 kcal = 480
 protein_g = 4.2
@@ -1334,7 +1469,8 @@ iron_mg = 3.13
 
 [[nutrients]]
 id = "choricero-pepper-paste"
-fdc_id = 170459  # Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)
+fdc_id = 170459
+fdc_name = "Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)"
 state = "as-sold"
 kcal = 82
 protein_g = 4.32
@@ -1342,12 +1478,14 @@ carbs_g = 18.91
 fat_g = 0.47
 fibre_g = 4.1
 sugar_g = 12.18
-proxy = true  # closest record: tomato paste, a vegetable paste of similar density; SR Legacy has no choricero pepper paste
+proxy = true
+proxy_reason = "closest record: tomato paste, a vegetable paste of similar density; SR Legacy has no choricero pepper paste"
 iron_mg = 2.98
 
 [[nutrients]]
 id = "chorizo"
-fdc_id = 173859  # Sausage, pork, chorizo, link or ground, raw
+fdc_id = 173859
+fdc_name = "Sausage, pork, chorizo, link or ground, raw"
 state = "raw"
 kcal = 296
 protein_g = 13.6
@@ -1359,7 +1497,8 @@ iron_mg = 1.41
 
 [[nutrients]]
 id = "clam-meat"
-fdc_id = 174214  # Mollusks, clam, mixed species, raw (edible portion, shelled)
+fdc_id = 174214
+fdc_name = "Mollusks, clam, mixed species, raw (edible portion, shelled)"
 state = "raw"
 kcal = 86
 protein_g = 14.7
@@ -1371,7 +1510,8 @@ iron_mg = 1.62
 
 [[nutrients]]
 id = "clams"
-fdc_id = 174214  # Mollusks, clam, mixed species, raw
+fdc_id = 174214
+fdc_name = "Mollusks, clam, mixed species, raw"
 state = "raw"
 kcal = 86
 protein_g = 14.7
@@ -1383,7 +1523,8 @@ iron_mg = 1.62
 
 [[nutrients]]
 id = "cluster-beans"
-fdc_id = 169961  # Beans, snap, green, raw
+fdc_id = 169961
+fdc_name = "Beans, snap, green, raw"
 state = "raw"
 kcal = 31
 protein_g = 1.8
@@ -1391,12 +1532,14 @@ carbs_g = 7
 fat_g = 0.2
 fibre_g = 2.7
 sugar_g = 3.3
-proxy = true  # closest record: green beans
+proxy = true
+proxy_reason = "closest record: green beans"
 iron_mg = 1.03
 
 [[nutrients]]
 id = "coarse-bulgur"
-fdc_id = 170688  # Bulgur, dry
+fdc_id = 170688
+fdc_name = "Bulgur, dry"
 state = "dry"
 kcal = 342
 protein_g = 12.29
@@ -1408,7 +1551,8 @@ iron_mg = 2.46
 
 [[nutrients]]
 id = "cocoa-powder"
-fdc_id = 169593  # Cocoa, dry powder, unsweetened
+fdc_id = 169593
+fdc_name = "Cocoa, dry powder, unsweetened"
 state = "dry"
 kcal = 228
 protein_g = 19.6
@@ -1420,7 +1564,8 @@ iron_mg = 13.86
 
 [[nutrients]]
 id = "coconut"
-fdc_id = 170169  # Nuts, coconut meat, raw
+fdc_id = 170169
+fdc_name = "Nuts, coconut meat, raw"
 state = "raw"
 kcal = 354
 protein_g = 3.3
@@ -1432,7 +1577,8 @@ iron_mg = 2.43
 
 [[nutrients]]
 id = "coconut-cream"
-fdc_id = 170580  # Nuts, coconut cream, raw (liquid expressed from grated meat)
+fdc_id = 170580
+fdc_name = "Nuts, coconut cream, raw (liquid expressed from grated meat)"
 state = "as-sold"
 kcal = 330
 protein_g = 3.6
@@ -1443,7 +1589,8 @@ iron_mg = 2.28
 
 [[nutrients]]
 id = "coconut-milk"
-fdc_id = 170173  # Nuts, coconut milk, canned (liquid expressed from grated meat and water)
+fdc_id = 170173
+fdc_name = "Nuts, coconut milk, canned (liquid expressed from grated meat and water)"
 state = "as-sold"
 kcal = 197
 protein_g = 2
@@ -1453,7 +1600,8 @@ iron_mg = 3.3
 
 [[nutrients]]
 id = "coconut-oil"
-fdc_id = 171412  # Oil, coconut
+fdc_id = 171412
+fdc_name = "Oil, coconut"
 state = "as-sold"
 kcal = 892
 protein_g = 0
@@ -1465,7 +1613,8 @@ iron_mg = 0.05
 
 [[nutrients]]
 id = "cod"
-fdc_id = 171955  # Fish, cod, Atlantic, raw
+fdc_id = 171955
+fdc_name = "Fish, cod, Atlantic, raw"
 state = "raw"
 kcal = 82
 protein_g = 17.8
@@ -1477,7 +1626,8 @@ iron_mg = 0.38
 
 [[nutrients]]
 id = "collard-greens"
-fdc_id = 170406  # Collards, raw
+fdc_id = 170406
+fdc_name = "Collards, raw"
 state = "raw"
 kcal = 32
 protein_g = 3
@@ -1489,7 +1639,8 @@ iron_mg = 0.47
 
 [[nutrients]]
 id = "colocasia"
-fdc_id = 169308  # Taro, raw
+fdc_id = 169308
+fdc_name = "Taro, raw"
 state = "raw"
 kcal = 112
 protein_g = 1.5
@@ -1501,7 +1652,8 @@ iron_mg = 0.55
 
 [[nutrients]]
 id = "colocasia-leaves"
-fdc_id = 168487  # Taro leaves, raw
+fdc_id = 168487
+fdc_name = "Taro leaves, raw"
 state = "raw"
 kcal = 42
 protein_g = 5
@@ -1513,7 +1665,8 @@ iron_mg = 2.25
 
 [[nutrients]]
 id = "condensed-milk"
-fdc_id = 171275  # Milk, canned, condensed, sweetened
+fdc_id = 171275
+fdc_name = "Milk, canned, condensed, sweetened"
 state = "as-sold"
 kcal = 321
 protein_g = 7.9
@@ -1525,7 +1678,8 @@ iron_mg = 0.19
 
 [[nutrients]]
 id = "corn-on-the-cob"
-fdc_id = 169998  # Corn, sweet, yellow, raw
+fdc_id = 169998
+fdc_name = "Corn, sweet, yellow, raw"
 state = "raw"
 kcal = 86
 protein_g = 3.3
@@ -1537,7 +1691,8 @@ iron_mg = 0.52
 
 [[nutrients]]
 id = "corn-tortillas"
-fdc_id = 175036  # Tortillas, ready-to-bake or -fry, corn
+fdc_id = 175036
+fdc_name = "Tortillas, ready-to-bake or -fry, corn"
 state = "as-sold"
 kcal = 218
 protein_g = 5.7
@@ -1549,7 +1704,8 @@ iron_mg = 1.23
 
 [[nutrients]]
 id = "cornflour"
-fdc_id = 169698  # Cornstarch
+fdc_id = 169698
+fdc_name = "Cornstarch"
 state = "dry"
 kcal = 381
 protein_g = 0.3
@@ -1561,7 +1717,8 @@ iron_mg = 0.47
 
 [[nutrients]]
 id = "cornmeal"
-fdc_id = 169697  # Cornmeal, whole-grain, yellow
+fdc_id = 169697
+fdc_name = "Cornmeal, whole-grain, yellow"
 state = "dry"
 kcal = 362
 protein_g = 8.1
@@ -1573,7 +1730,8 @@ iron_mg = 3.45
 
 [[nutrients]]
 id = "cottage-cheese"
-fdc_id = 172179  # Cheese, cottage, creamed, large or small curd
+fdc_id = 172179
+fdc_name = "Cheese, cottage, creamed, large or small curd"
 state = "as-sold"
 kcal = 98
 protein_g = 11.1
@@ -1585,7 +1743,8 @@ iron_mg = 0.07
 
 [[nutrients]]
 id = "country-chicken"
-fdc_id = 172402  # Chicken, stewing, meat only, raw
+fdc_id = 172402
+fdc_name = "Chicken, stewing, meat only, raw"
 state = "raw"
 kcal = 148
 protein_g = 21.3
@@ -1593,13 +1752,16 @@ carbs_g = 0
 fat_g = 6.3
 fibre_g = 0
 sugar_g = 0
-proxy = true  # no USDA record for Indian free-range (natu kodi) birds; the older, leaner stewing bird is closest
-edible = 0.75  # bone-in pieces, as for chicken
+proxy = true
+proxy_reason = "no USDA record for Indian free-range (natu kodi) birds; the older, leaner stewing bird is closest"
 iron_mg = 1.09
+edible = 0.75
+edible_note = "bone-in pieces, as for chicken"
 
 [[nutrients]]
 id = "couscous"
-fdc_id = 169699  # Couscous, dry
+fdc_id = 169699
+fdc_name = "Couscous, dry"
 state = "dry"
 kcal = 376
 protein_g = 12.8
@@ -1610,7 +1772,8 @@ iron_mg = 1.08
 
 [[nutrients]]
 id = "crab"
-fdc_id = 174204  # Crustaceans, crab, blue, raw
+fdc_id = 174204
+fdc_name = "Crustaceans, crab, blue, raw"
 state = "raw"
 kcal = 87
 protein_g = 18.1
@@ -1621,7 +1784,8 @@ iron_mg = 0.74
 
 [[nutrients]]
 id = "cream"
-fdc_id = 170859  # Cream, fluid, heavy whipping
+fdc_id = 170859
+fdc_name = "Cream, fluid, heavy whipping"
 state = "as-sold"
 kcal = 340
 protein_g = 2.8
@@ -1633,7 +1797,8 @@ iron_mg = 0.1
 
 [[nutrients]]
 id = "cream-cheese"
-fdc_id = 173418  # Cheese, cream
+fdc_id = 173418
+fdc_name = "Cheese, cream"
 state = "as-sold"
 kcal = 350
 protein_g = 6.2
@@ -1645,7 +1810,8 @@ iron_mg = 0.11
 
 [[nutrients]]
 id = "creme-fraiche"
-fdc_id = 171257  # Cream, sour, cultured
+fdc_id = 171257
+fdc_name = "Cream, sour, cultured"
 state = "as-sold"
 kcal = 198
 protein_g = 2.4
@@ -1653,12 +1819,14 @@ carbs_g = 4.6
 fat_g = 19.4
 fibre_g = 0
 sugar_g = 3.4
-proxy = true  # closest record: cultured sour cream
+proxy = true
+proxy_reason = "closest record: cultured sour cream"
 iron_mg = 0.07
 
 [[nutrients]]
 id = "crushed-tomatoes"
-fdc_id = 170501  # Tomatoes, crushed, canned
+fdc_id = 170501
+fdc_name = "Tomatoes, crushed, canned"
 state = "as-sold"
 kcal = 32
 protein_g = 1.6
@@ -1670,7 +1838,8 @@ iron_mg = 1.3
 
 [[nutrients]]
 id = "cucumber"
-fdc_id = 168409  # Cucumber, with peel, raw
+fdc_id = 168409
+fdc_name = "Cucumber, with peel, raw"
 state = "raw"
 kcal = 15
 protein_g = 0.7
@@ -1682,7 +1851,8 @@ iron_mg = 0.28
 
 [[nutrients]]
 id = "curd"
-fdc_id = 171284  # Yogurt, plain, whole milk
+fdc_id = 171284
+fdc_name = "Yogurt, plain, whole milk"
 state = "as-sold"
 kcal = 61
 protein_g = 3.5
@@ -1694,7 +1864,8 @@ iron_mg = 0.05
 
 [[nutrients]]
 id = "currants"
-fdc_id = 171724  # Currants, zante, dried
+fdc_id = 171724
+fdc_name = "Currants, zante, dried"
 state = "dry"
 kcal = 290
 protein_g = 3.4
@@ -1706,7 +1877,8 @@ iron_mg = 1.88
 
 [[nutrients]]
 id = "dark-chocolate"
-fdc_id = 170273  # Chocolate, dark, 70-85% cacao solids
+fdc_id = 170273
+fdc_name = "Chocolate, dark, 70-85% cacao solids"
 state = "as-sold"
 kcal = 598
 protein_g = 7.8
@@ -1718,7 +1890,8 @@ iron_mg = 11.9
 
 [[nutrients]]
 id = "dark-soy-sauce"
-fdc_id = 174277  # Soy sauce made from soy and wheat (shoyu)
+fdc_id = 174277
+fdc_name = "Soy sauce made from soy and wheat (shoyu)"
 state = "as-sold"
 kcal = 53
 protein_g = 8.1
@@ -1730,7 +1903,8 @@ iron_mg = 1.45
 
 [[nutrients]]
 id = "dates"
-fdc_id = 168191  # Dates, medjool
+fdc_id = 168191
+fdc_name = "Dates, medjool"
 state = "dry"
 kcal = 277
 protein_g = 1.8
@@ -1742,7 +1916,8 @@ iron_mg = 0.9
 
 [[nutrients]]
 id = "desiccated-coconut"
-fdc_id = 170170  # Nuts, coconut meat, dried (desiccated), not sweetened
+fdc_id = 170170
+fdc_name = "Nuts, coconut meat, dried (desiccated), not sweetened"
 state = "dry"
 kcal = 660
 protein_g = 6.9
@@ -1754,7 +1929,8 @@ iron_mg = 3.32
 
 [[nutrients]]
 id = "digestive-biscuits"
-fdc_id = 174957  # Cookies, graham crackers, plain or honey (includes cinnamon)
+fdc_id = 174957
+fdc_name = "Cookies, graham crackers, plain or honey (includes cinnamon)"
 state = "as-sold"
 kcal = 430
 protein_g = 6.7
@@ -1762,12 +1938,15 @@ carbs_g = 77.7
 fat_g = 10.6
 fibre_g = 3.4
 sugar_g = 24.9
-proxy = true  # closest record: graham crackers
-iron_mg = 0.29  # unenriched: 172819 Cookies, butter, commercially prepared, unenriched
+proxy = true
+proxy_reason = "closest record: graham crackers"
+iron_mg = 0.29
+iron_note = "unenriched: 172819 Cookies, butter, commercially prepared, unenriched"
 
 [[nutrients]]
 id = "dijon-mustard"
-fdc_id = 172234  # Mustard, prepared, yellow
+fdc_id = 172234
+fdc_name = "Mustard, prepared, yellow"
 state = "as-sold"
 kcal = 60
 protein_g = 3.7
@@ -1775,12 +1954,14 @@ carbs_g = 5.8
 fat_g = 3.3
 fibre_g = 4
 sugar_g = 0.9
-proxy = true  # closest record: yellow mustard
+proxy = true
+proxy_reason = "closest record: yellow mustard"
 iron_mg = 1.61
 
 [[nutrients]]
 id = "doenjang"
-fdc_id = 172442  # Miso
+fdc_id = 172442
+fdc_name = "Miso"
 state = "as-sold"
 kcal = 198
 protein_g = 12.8
@@ -1788,12 +1969,14 @@ carbs_g = 25.4
 fat_g = 6
 fibre_g = 5.4
 sugar_g = 6.2
-proxy = true  # closest record: miso
+proxy = true
+proxy_reason = "closest record: miso"
 iron_mg = 2.49
 
 [[nutrients]]
 id = "doubanjiang"
-fdc_id = 172442  # Miso
+fdc_id = 172442
+fdc_name = "Miso"
 state = "as-sold"
 kcal = 198
 protein_g = 12.8
@@ -1801,12 +1984,14 @@ carbs_g = 25.4
 fat_g = 6
 fibre_g = 5.4
 sugar_g = 6.2
-proxy = true  # closest record: miso
+proxy = true
+proxy_reason = "closest record: miso"
 iron_mg = 2.49
 
 [[nutrients]]
 id = "dried-apricots"
-fdc_id = 173941  # Apricots, dried, sulfured, uncooked
+fdc_id = 173941
+fdc_name = "Apricots, dried, sulfured, uncooked"
 state = "dry"
 kcal = 241
 protein_g = 3.4
@@ -1818,7 +2003,8 @@ iron_mg = 2.66
 
 [[nutrients]]
 id = "dried-coconut"
-fdc_id = 170170  # Nuts, coconut meat, dried (desiccated), not sweetened
+fdc_id = 170170
+fdc_name = "Nuts, coconut meat, dried (desiccated), not sweetened"
 state = "dry"
 kcal = 660
 protein_g = 6.9
@@ -1830,7 +2016,8 @@ iron_mg = 3.32
 
 [[nutrients]]
 id = "dried-fava-beans"
-fdc_id = 175205  # Broadbeans (fava beans), mature seeds, raw
+fdc_id = 175205
+fdc_name = "Broadbeans (fava beans), mature seeds, raw"
 state = "dry"
 kcal = 341
 protein_g = 26.1
@@ -1842,7 +2029,8 @@ iron_mg = 6.7
 
 [[nutrients]]
 id = "dried-fish"
-fdc_id = 174190  # Fish, cod, Atlantic, dried and salted
+fdc_id = 174190
+fdc_name = "Fish, cod, Atlantic, dried and salted"
 state = "dry"
 kcal = 290
 protein_g = 62.8
@@ -1854,19 +2042,22 @@ iron_mg = 2.5
 
 [[nutrients]]
 id = "dried-gunda"
-fdc_id = 168152  # Jujube, Chinese, fresh, dried
+fdc_id = 168152
+fdc_name = "Jujube, Chinese, fresh, dried"
 state = "dry"
 kcal = 281
 protein_g = 4.7
 carbs_g = 72.5
 fat_g = 0.5
 fibre_g = 6
-proxy = true  # no record for gunda (lasoda); dried jujube is the closest dried drupe
+proxy = true
+proxy_reason = "no record for gunda (lasoda); dried jujube is the closest dried drupe"
 iron_mg = 5.09
 
 [[nutrients]]
 id = "dried-mushrooms"
-fdc_id = 168436  # Mushrooms, shiitake, dried
+fdc_id = 168436
+fdc_name = "Mushrooms, shiitake, dried"
 state = "dry"
 kcal = 296
 protein_g = 9.6
@@ -1878,7 +2069,8 @@ iron_mg = 1.72
 
 [[nutrients]]
 id = "dried-shrimp"
-fdc_id = 174190  # Fish, cod, Atlantic, dried and salted
+fdc_id = 174190
+fdc_name = "Fish, cod, Atlantic, dried and salted"
 state = "dry"
 kcal = 290
 protein_g = 62.8
@@ -1886,12 +2078,14 @@ carbs_g = 0
 fat_g = 2.4
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: dried salted cod
+proxy = true
+proxy_reason = "closest record: dried salted cod"
 iron_mg = 2.5
 
 [[nutrients]]
 id = "dried-white-peas"
-fdc_id = 172428  # Peas, green, split, mature seeds, raw
+fdc_id = 172428
+fdc_name = "Peas, green, split, mature seeds, raw"
 state = "dry"
 kcal = 364
 protein_g = 23.1
@@ -1899,12 +2093,14 @@ carbs_g = 61.6
 fat_g = 3.9
 fibre_g = 22.2
 sugar_g = 3.1
-proxy = true  # closest record: green split peas
+proxy = true
+proxy_reason = "closest record: green split peas"
 iron_mg = 4.73
 
 [[nutrients]]
 id = "drumsticks"
-fdc_id = 170483  # Drumstick pods, raw
+fdc_id = 170483
+fdc_name = "Drumstick pods, raw"
 state = "raw"
 kcal = 37
 protein_g = 2.1
@@ -1915,7 +2111,8 @@ iron_mg = 0.36
 
 [[nutrients]]
 id = "duck"
-fdc_id = 172408  # Duck, domesticated, meat and skin, raw
+fdc_id = 172408
+fdc_name = "Duck, domesticated, meat and skin, raw"
 state = "raw"
 kcal = 404
 protein_g = 11.5
@@ -1923,24 +2120,29 @@ carbs_g = 0
 fat_g = 39.3
 fibre_g = 0
 sugar_g = 0
-edible = 0.6  # whole duck; bone and rendered fat
 iron_mg = 2.4
+edible = 0.6
+edible_note = "whole duck; bone and rendered fat"
 
 [[nutrients]]
 id = "dumpling-wrappers"
-fdc_id = 172802  # Wonton wrappers (includes egg roll wrappers)
+fdc_id = 172802
+fdc_name = "Wonton wrappers (includes egg roll wrappers)"
 state = "as-sold"
 kcal = 291
 protein_g = 9.8
 carbs_g = 57.9
 fat_g = 1.5
 fibre_g = 1.8
-proxy = true  # no record for egg-free round dumpling wrappers; wonton wrappers are the same wheat dough
-iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
+proxy = true
+proxy_reason = "no record for egg-free round dumpling wrappers; wonton wrappers are the same wheat dough"
+iron_mg = 1.4
+iron_note = "unenriched: 172816 Bread, pita, white, unenriched"
 
 [[nutrients]]
 id = "edamame"
-fdc_id = 168410  # Edamame, frozen, unprepared
+fdc_id = 168410
+fdc_name = "Edamame, frozen, unprepared"
 state = "raw"
 kcal = 109
 protein_g = 11.2
@@ -1952,7 +2154,8 @@ iron_mg = 2.11
 
 [[nutrients]]
 id = "egg"
-fdc_id = 171287  # Egg, whole, raw, fresh
+fdc_id = 171287
+fdc_name = "Egg, whole, raw, fresh"
 state = "raw"
 kcal = 143
 protein_g = 12.6
@@ -1964,7 +2167,8 @@ iron_mg = 1.75
 
 [[nutrients]]
 id = "egg-noodles"
-fdc_id = 169731  # Noodles, egg, dry, enriched
+fdc_id = 169731
+fdc_name = "Noodles, egg, dry, enriched"
 state = "dry"
 kcal = 384
 protein_g = 14.2
@@ -1972,11 +2176,13 @@ carbs_g = 71.3
 fat_g = 4.4
 fibre_g = 3.3
 sugar_g = 1.9
-iron_mg = 1.9  # unenriched: 169755 Noodles, egg, dry, unenriched
+iron_mg = 1.9
+iron_note = "unenriched: 169755 Noodles, egg, dry, unenriched"
 
 [[nutrients]]
 id = "elephant-foot-yam"
-fdc_id = 170071  # Yam, raw
+fdc_id = 170071
+fdc_name = "Yam, raw"
 state = "raw"
 kcal = 118
 protein_g = 1.5
@@ -1984,12 +2190,14 @@ carbs_g = 27.9
 fat_g = 0.2
 fibre_g = 4.1
 sugar_g = 0.5
-proxy = true  # closest record: yam
+proxy = true
+proxy_reason = "closest record: yam"
 iron_mg = 0.54
 
 [[nutrients]]
 id = "emmental"
-fdc_id = 171251  # Cheese, swiss
+fdc_id = 171251
+fdc_name = "Cheese, swiss"
 state = "as-sold"
 kcal = 393
 protein_g = 27
@@ -2001,18 +2209,21 @@ iron_mg = 0.13
 
 [[nutrients]]
 id = "english-muffins"
-fdc_id = 175063  # English muffins, plain, enriched, without calcium propionate(includes sourdough)
+fdc_id = 175063
+fdc_name = "English muffins, plain, enriched, without calcium propionate(includes sourdough)"
 state = "as-sold"
 kcal = 235
 protein_g = 7.7
 carbs_g = 46
 fat_g = 1.8
 fibre_g = 2.7
-iron_mg = 0.89  # unenriched: 173238 English muffins, plain, unenriched, without calcium propionate (includes sourdough)
+iron_mg = 0.89
+iron_note = "unenriched: 173238 English muffins, plain, unenriched, without calcium propionate (includes sourdough)"
 
 [[nutrients]]
 id = "evaporated-milk"
-fdc_id = 172194  # Milk, canned, evaporated, with added vitamin A
+fdc_id = 172194
+fdc_name = "Milk, canned, evaporated, with added vitamin A"
 state = "as-sold"
 kcal = 134
 protein_g = 6.8
@@ -2023,7 +2234,8 @@ iron_mg = 0.19
 
 [[nutrients]]
 id = "extra-virgin-olive-oil"
-fdc_id = 171413  # Oil, olive, salad or cooking
+fdc_id = 171413
+fdc_name = "Oil, olive, salad or cooking"
 state = "as-sold"
 kcal = 884
 protein_g = 0
@@ -2035,7 +2247,8 @@ iron_mg = 0.56
 
 [[nutrients]]
 id = "fenugreek-leaves"
-fdc_id = 168462  # Spinach, raw
+fdc_id = 168462
+fdc_name = "Spinach, raw"
 state = "raw"
 kcal = 23
 protein_g = 2.9
@@ -2043,12 +2256,14 @@ carbs_g = 3.6
 fat_g = 0.4
 fibre_g = 2.2
 sugar_g = 0.4
-proxy = true  # closest record: spinach
+proxy = true
+proxy_reason = "closest record: spinach"
 iron_mg = 2.71
 
 [[nutrients]]
 id = "fermented-bamboo-shoots"
-fdc_id = 169212  # Bamboo shoots, canned, drained solids
+fdc_id = 169212
+fdc_name = "Bamboo shoots, canned, drained solids"
 state = "as-sold"
 kcal = 19
 protein_g = 1.72
@@ -2056,12 +2271,14 @@ carbs_g = 3.22
 fat_g = 0.4
 fibre_g = 1.4
 sugar_g = 1.89
-proxy = true  # closest record: canned bamboo shoots; SR Legacy has no fermented bamboo shoots
+proxy = true
+proxy_reason = "closest record: canned bamboo shoots; SR Legacy has no fermented bamboo shoots"
 iron_mg = 0.32
 
 [[nutrients]]
 id = "fermented-soybeans"
-fdc_id = 172443  # Natto; hawaijar is the same Bacillus-fermented whole soybean
+fdc_id = 172443
+fdc_name = "Natto; hawaijar is the same Bacillus-fermented whole soybean"
 state = "as-sold"
 kcal = 211
 protein_g = 19.4
@@ -2073,7 +2290,8 @@ iron_mg = 8.6
 
 [[nutrients]]
 id = "feta"
-fdc_id = 173420  # Cheese, feta
+fdc_id = 173420
+fdc_name = "Cheese, feta"
 state = "as-sold"
 kcal = 265
 protein_g = 14.2
@@ -2085,7 +2303,8 @@ iron_mg = 0.65
 
 [[nutrients]]
 id = "fideo"
-fdc_id = 169736  # Pasta, dry, enriched (fideo is short, thin dried wheat pasta)
+fdc_id = 169736
+fdc_name = "Pasta, dry, enriched (fideo is short, thin dried wheat pasta)"
 state = "dry"
 kcal = 371
 protein_g = 13
@@ -2093,11 +2312,13 @@ carbs_g = 74.7
 fat_g = 1.5
 fibre_g = 3.2
 sugar_g = 2.7
-iron_mg = 1.3  # unenriched: 168927 Pasta, dry, unenriched
+iron_mg = 1.3
+iron_note = "unenriched: 168927 Pasta, dry, unenriched"
 
 [[nutrients]]
 id = "filo-pastry"
-fdc_id = 172791  # Phyllo dough
+fdc_id = 172791
+fdc_name = "Phyllo dough"
 state = "as-sold"
 kcal = 299
 protein_g = 7.1
@@ -2105,23 +2326,27 @@ carbs_g = 52.6
 fat_g = 6
 fibre_g = 1.9
 sugar_g = 0.2
-iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
+iron_mg = 1.4
+iron_note = "unenriched: 172816 Bread, pita, white, unenriched"
 
 [[nutrients]]
 id = "finger-millet-flour"
-fdc_id = 169702  # Millet, raw
+fdc_id = 169702
+fdc_name = "Millet, raw"
 state = "dry"
 kcal = 378
 protein_g = 11
 carbs_g = 72.8
 fat_g = 4.2
 fibre_g = 8.5
-proxy = true  # closest record: millet
+proxy = true
+proxy_reason = "closest record: millet"
 iron_mg = 3.01
 
 [[nutrients]]
 id = "fish-sauce"
-fdc_id = 174531  # Sauce, fish, ready-to-serve
+fdc_id = 174531
+fdc_name = "Sauce, fish, ready-to-serve"
 state = "as-sold"
 kcal = 35
 protein_g = 5.1
@@ -2133,7 +2358,8 @@ iron_mg = 0.78
 
 [[nutrients]]
 id = "fish-stock"
-fdc_id = 172885  # Soup, stock, fish, home-prepared
+fdc_id = 172885
+fdc_name = "Soup, stock, fish, home-prepared"
 state = "as-sold"
 kcal = 16
 protein_g = 2.3
@@ -2145,7 +2371,8 @@ iron_mg = 0.01
 
 [[nutrients]]
 id = "flat-beans"
-fdc_id = 169961  # Beans, snap, green, raw
+fdc_id = 169961
+fdc_name = "Beans, snap, green, raw"
 state = "raw"
 kcal = 31
 protein_g = 1.8
@@ -2157,7 +2384,8 @@ iron_mg = 1.03
 
 [[nutrients]]
 id = "flat-rice-noodles"
-fdc_id = 169742  # Rice noodles, dry
+fdc_id = 169742
+fdc_name = "Rice noodles, dry"
 state = "dry"
 kcal = 364
 protein_g = 6
@@ -2169,7 +2397,8 @@ iron_mg = 0.7
 
 [[nutrients]]
 id = "flattened-rice"
-fdc_id = 169756  # Rice, white, long-grain, regular, raw, unenriched
+fdc_id = 169756
+fdc_name = "Rice, white, long-grain, regular, raw, unenriched"
 state = "dry"
 kcal = 365
 protein_g = 7.1
@@ -2177,12 +2406,14 @@ carbs_g = 80
 fat_g = 0.7
 fibre_g = 1.3
 sugar_g = 0.1
-proxy = true  # closest record: raw white rice
+proxy = true
+proxy_reason = "closest record: raw white rice"
 iron_mg = 0.8
 
 [[nutrients]]
 id = "flour-tortillas"
-fdc_id = 175037  # Tortillas, ready-to-bake or -fry, flour, refrigerated
+fdc_id = 175037
+fdc_name = "Tortillas, ready-to-bake or -fry, flour, refrigerated"
 state = "as-sold"
 kcal = 306
 protein_g = 8.2
@@ -2190,22 +2421,26 @@ carbs_g = 49.4
 fat_g = 8
 fibre_g = 3.5
 sugar_g = 3.7
-iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
+iron_mg = 1.4
+iron_note = "unenriched: 172816 Bread, pita, white, unenriched"
 
 [[nutrients]]
 id = "freekeh"
-fdc_id = 169721  # Wheat, durum
+fdc_id = 169721
+fdc_name = "Wheat, durum"
 state = "dry"
 kcal = 339
 protein_g = 13.7
 carbs_g = 71.1
 fat_g = 2.5
-proxy = true  # closest record: durum wheat
+proxy = true
+proxy_reason = "closest record: durum wheat"
 iron_mg = 3.52
 
 [[nutrients]]
 id = "french-beans"
-fdc_id = 169961  # Beans, snap, green, raw
+fdc_id = 169961
+fdc_name = "Beans, snap, green, raw"
 state = "raw"
 kcal = 31
 protein_g = 1.8
@@ -2217,7 +2452,8 @@ iron_mg = 1.03
 
 [[nutrients]]
 id = "frozen-parathas"
-fdc_id = 174076  # Bread, paratha, whole wheat, commercially prepared, frozen
+fdc_id = 174076
+fdc_name = "Bread, paratha, whole wheat, commercially prepared, frozen"
 state = "as-sold"
 kcal = 326
 protein_g = 6.4
@@ -2229,7 +2465,8 @@ iron_mg = 1.61
 
 [[nutrients]]
 id = "galangal"
-fdc_id = 169231  # Ginger root, raw
+fdc_id = 169231
+fdc_name = "Ginger root, raw"
 state = "raw"
 kcal = 80
 protein_g = 1.8
@@ -2237,12 +2474,14 @@ carbs_g = 17.8
 fat_g = 0.8
 fibre_g = 2
 sugar_g = 1.7
-proxy = true  # closest record: ginger
+proxy = true
+proxy_reason = "closest record: ginger"
 iron_mg = 0.6
 
 [[nutrients]]
 id = "garlic"
-fdc_id = 169230  # Garlic, raw
+fdc_id = 169230
+fdc_name = "Garlic, raw"
 state = "raw"
 kcal = 149
 protein_g = 6.4
@@ -2254,7 +2493,8 @@ iron_mg = 1.7
 
 [[nutrients]]
 id = "ghee"
-fdc_id = 171314  # Butter, Clarified butter (ghee)
+fdc_id = 171314
+fdc_name = "Butter, Clarified butter (ghee)"
 state = "as-sold"
 kcal = 900
 protein_g = 0
@@ -2266,7 +2506,8 @@ iron_mg = 0
 
 [[nutrients]]
 id = "gherkins"
-fdc_id = 168558  # Pickles, cucumber, dill or kosher dill
+fdc_id = 168558
+fdc_name = "Pickles, cucumber, dill or kosher dill"
 state = "as-sold"
 kcal = 12
 protein_g = 0.5
@@ -2278,7 +2519,8 @@ iron_mg = 0.26
 
 [[nutrients]]
 id = "ginger"
-fdc_id = 169231  # Ginger root, raw
+fdc_id = 169231
+fdc_name = "Ginger root, raw"
 state = "raw"
 kcal = 80
 protein_g = 1.8
@@ -2290,7 +2532,8 @@ iron_mg = 0.6
 
 [[nutrients]]
 id = "ginger-garlic-paste"
-fdc_id = 169230  # Garlic, raw
+fdc_id = 169230
+fdc_name = "Garlic, raw"
 state = "raw"
 kcal = 149
 protein_g = 6.4
@@ -2298,12 +2541,14 @@ carbs_g = 33.1
 fat_g = 0.5
 fibre_g = 2.1
 sugar_g = 1
-proxy = true  # closest record: garlic
+proxy = true
+proxy_reason = "closest record: garlic"
 iron_mg = 1.7
 
 [[nutrients]]
 id = "glace-cherries"
-fdc_id = 167766  # Maraschino cherries, canned, drained
+fdc_id = 167766
+fdc_name = "Maraschino cherries, canned, drained"
 state = "as-sold"
 kcal = 165
 protein_g = 0.2
@@ -2311,12 +2556,14 @@ carbs_g = 42
 fat_g = 0.2
 fibre_g = 3.2
 sugar_g = 38.8
-proxy = true  # closest record: maraschino cherries
+proxy = true
+proxy_reason = "closest record: maraschino cherries"
 iron_mg = 0.43
 
 [[nutrients]]
 id = "glass-noodles"
-fdc_id = 174258  # Noodles, chinese, cellophane or long rice (mung beans), dehydrated
+fdc_id = 174258
+fdc_name = "Noodles, chinese, cellophane or long rice (mung beans), dehydrated"
 state = "dry"
 kcal = 351
 protein_g = 0.2
@@ -2328,7 +2575,8 @@ iron_mg = 2.17
 
 [[nutrients]]
 id = "glutinous-rice"
-fdc_id = 168883  # Rice, white, glutinous, unenriched, uncooked
+fdc_id = 168883
+fdc_name = "Rice, white, glutinous, unenriched, uncooked"
 state = "dry"
 kcal = 370
 protein_g = 6.8
@@ -2339,7 +2587,8 @@ iron_mg = 1.6
 
 [[nutrients]]
 id = "glutinous-rice-flour"
-fdc_id = 169714  # Rice flour, white, unenriched
+fdc_id = 169714
+fdc_name = "Rice flour, white, unenriched"
 state = "dry"
 kcal = 366
 protein_g = 6
@@ -2347,12 +2596,14 @@ carbs_g = 80.1
 fat_g = 1.4
 fibre_g = 2.4
 sugar_g = 0.1
-proxy = true  # closest record: white rice flour
+proxy = true
+proxy_reason = "closest record: white rice flour"
 iron_mg = 0.35
 
 [[nutrients]]
 id = "gnocchi"
-fdc_id = 169737  # Pasta, cooked, enriched, without added salt
+fdc_id = 169737
+fdc_name = "Pasta, cooked, enriched, without added salt"
 state = "as-sold"
 kcal = 158
 protein_g = 5.8
@@ -2360,12 +2611,15 @@ carbs_g = 30.9
 fat_g = 0.9
 fibre_g = 1.8
 sugar_g = 0.6
-proxy = true  # closest record: cooked pasta
-iron_mg = 0.5  # unenriched: 168928 Pasta, cooked, unenriched, without added salt
+proxy = true
+proxy_reason = "closest record: cooked pasta"
+iron_mg = 0.5
+iron_note = "unenriched: 168928 Pasta, cooked, unenriched, without added salt"
 
 [[nutrients]]
 id = "goat-cheese"
-fdc_id = 173435  # Cheese, goat, soft type
+fdc_id = 173435
+fdc_name = "Cheese, goat, soft type"
 state = "as-sold"
 kcal = 264
 protein_g = 18.5
@@ -2377,7 +2631,8 @@ iron_mg = 1.9
 
 [[nutrients]]
 id = "gobindobhog-rice"
-fdc_id = 168931  # Rice, white, short-grain, raw, unenriched
+fdc_id = 168931
+fdc_name = "Rice, white, short-grain, raw, unenriched"
 state = "dry"
 kcal = 358
 protein_g = 6.5
@@ -2387,7 +2642,8 @@ iron_mg = 0.8
 
 [[nutrients]]
 id = "gochujang"
-fdc_id = 171186  # Sauce, hot chile, sriracha
+fdc_id = 171186
+fdc_name = "Sauce, hot chile, sriracha"
 state = "as-sold"
 kcal = 93
 protein_g = 1.9
@@ -2395,12 +2651,14 @@ carbs_g = 19.2
 fat_g = 0.9
 fibre_g = 2.2
 sugar_g = 15.1
-proxy = true  # closest record: sriracha
+proxy = true
+proxy_reason = "closest record: sriracha"
 iron_mg = 1.64
 
 [[nutrients]]
 id = "golden-syrup"
-fdc_id = 169578  # Syrups, table blends, pancake
+fdc_id = 169578
+fdc_name = "Syrups, table blends, pancake"
 state = "as-sold"
 kcal = 234
 protein_g = 0
@@ -2408,12 +2666,14 @@ carbs_g = 61.5
 fat_g = 0
 fibre_g = 0
 sugar_g = 21.5
-proxy = true  # closest record: pancake syrup
+proxy = true
+proxy_reason = "closest record: pancake syrup"
 iron_mg = 0.03
 
 [[nutrients]]
 id = "gongura"
-fdc_id = 168462  # Spinach, raw
+fdc_id = 168462
+fdc_name = "Spinach, raw"
 state = "raw"
 kcal = 23
 protein_g = 2.9
@@ -2421,12 +2681,14 @@ carbs_g = 3.6
 fat_g = 0.4
 fibre_g = 2.2
 sugar_g = 0.4
-proxy = true  # closest record: spinach
+proxy = true
+proxy_reason = "closest record: spinach"
 iron_mg = 2.71
 
 [[nutrients]]
 id = "gouda"
-fdc_id = 171241  # Cheese, gouda
+fdc_id = 171241
+fdc_name = "Cheese, gouda"
 state = "as-sold"
 kcal = 356
 protein_g = 24.94
@@ -2438,7 +2700,8 @@ iron_mg = 0.24
 
 [[nutrients]]
 id = "graham-crackers"
-fdc_id = 174957  # Cookies, graham crackers, plain or honey (includes cinnamon)
+fdc_id = 174957
+fdc_name = "Cookies, graham crackers, plain or honey (includes cinnamon)"
 state = "as-sold"
 kcal = 430
 protein_g = 6.7
@@ -2446,11 +2709,13 @@ carbs_g = 77.7
 fat_g = 10.6
 fibre_g = 3.4
 sugar_g = 24.9
-iron_mg = 0.29  # unenriched: 172819 Cookies, butter, commercially prepared, unenriched
+iron_mg = 0.29
+iron_note = "unenriched: 172819 Cookies, butter, commercially prepared, unenriched"
 
 [[nutrients]]
 id = "gram-flour"
-fdc_id = 174288  # Chickpea flour (besan)
+fdc_id = 174288
+fdc_name = "Chickpea flour (besan)"
 state = "dry"
 kcal = 387
 protein_g = 22.4
@@ -2462,7 +2727,8 @@ iron_mg = 4.86
 
 [[nutrients]]
 id = "grapes"
-fdc_id = 174683  # Grapes, red or green (European type, such as Thompson seedless), raw
+fdc_id = 174683
+fdc_name = "Grapes, red or green (European type, such as Thompson seedless), raw"
 state = "raw"
 kcal = 69
 protein_g = 0.7
@@ -2474,7 +2740,8 @@ iron_mg = 0.36
 
 [[nutrients]]
 id = "green-chillies"
-fdc_id = 170497  # Peppers, hot chili, green, raw
+fdc_id = 170497
+fdc_name = "Peppers, hot chili, green, raw"
 state = "raw"
 kcal = 40
 protein_g = 2
@@ -2486,7 +2753,8 @@ iron_mg = 1.2
 
 [[nutrients]]
 id = "green-chutney"
-fdc_id = 169997  # Coriander (cilantro) leaves, raw
+fdc_id = 169997
+fdc_name = "Coriander (cilantro) leaves, raw"
 state = "raw"
 kcal = 23
 protein_g = 2.1
@@ -2494,12 +2762,14 @@ carbs_g = 3.7
 fat_g = 0.5
 fibre_g = 2.8
 sugar_g = 0.9
-proxy = true  # closest record: coriander leaves
+proxy = true
+proxy_reason = "closest record: coriander leaves"
 iron_mg = 1.77
 
 [[nutrients]]
 id = "green-curry-paste"
-fdc_id = 171186  # Sauce, hot chile, sriracha
+fdc_id = 171186
+fdc_name = "Sauce, hot chile, sriracha"
 state = "as-sold"
 kcal = 93
 protein_g = 1.93
@@ -2507,12 +2777,14 @@ carbs_g = 19.16
 fat_g = 0.93
 fibre_g = 2.2
 sugar_g = 15.11
-proxy = true  # closest record: sriracha, as for thai-curry-paste; SR Legacy has no Thai green curry paste
+proxy = true
+proxy_reason = "closest record: sriracha, as for thai-curry-paste; SR Legacy has no Thai green curry paste"
 iron_mg = 1.64
 
 [[nutrients]]
 id = "green-lentils"
-fdc_id = 172420  # Lentils, raw
+fdc_id = 172420
+fdc_name = "Lentils, raw"
 state = "dry"
 kcal = 352
 protein_g = 24.6
@@ -2524,19 +2796,22 @@ iron_mg = 6.51
 
 [[nutrients]]
 id = "green-pigeon-peas"
-fdc_id = 172436  # Pigeon peas (red gram), mature seeds, raw
+fdc_id = 172436
+fdc_name = "Pigeon peas (red gram), mature seeds, raw"
 state = "dry"
 kcal = 343
 protein_g = 21.7
 carbs_g = 62.8
 fat_g = 1.5
 fibre_g = 15
-proxy = true  # closest record: dry pigeon peas (fresh peas are lighter; small amounts)
+proxy = true
+proxy_reason = "closest record: dry pigeon peas (fresh peas are lighter; small amounts)"
 iron_mg = 5.23
 
 [[nutrients]]
 id = "green-split-peas"
-fdc_id = 172428  # Peas, green, split, mature seeds, raw
+fdc_id = 172428
+fdc_name = "Peas, green, split, mature seeds, raw"
 state = "dry"
 kcal = 364
 protein_g = 23.1
@@ -2548,7 +2823,8 @@ iron_mg = 4.73
 
 [[nutrients]]
 id = "grits"
-fdc_id = 171654  # Cereals, corn grits, white, regular and quick, enriched, dry
+fdc_id = 171654
+fdc_name = "Cereals, corn grits, white, regular and quick, enriched, dry"
 state = "dry"
 kcal = 370
 protein_g = 7.7
@@ -2556,11 +2832,13 @@ carbs_g = 79.1
 fat_g = 1.8
 fibre_g = 4.6
 sugar_g = 0.6
-iron_mg = 1  # unenriched: 171670 Cereals, corn grits, yellow, regular and quick, unenriched, dry
+iron_mg = 1
+iron_note = "unenriched: 171670 Cereals, corn grits, yellow, regular and quick, unenriched, dry"
 
 [[nutrients]]
 id = "gruyere"
-fdc_id = 171242  # Cheese, gruyere
+fdc_id = 171242
+fdc_name = "Cheese, gruyere"
 state = "as-sold"
 kcal = 413
 protein_g = 29.8
@@ -2572,7 +2850,8 @@ iron_mg = 0.17
 
 [[nutrients]]
 id = "guanciale"
-fdc_id = 168269  # Pork, fresh, variety meats and by-products, jowl, raw
+fdc_id = 168269
+fdc_name = "Pork, fresh, variety meats and by-products, jowl, raw"
 state = "raw"
 kcal = 655
 protein_g = 6.38
@@ -2580,12 +2859,14 @@ carbs_g = 0
 fat_g = 69.61
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: raw pork jowl, the cut guanciale is cured from; SR Legacy has no guanciale
+proxy = true
+proxy_reason = "closest record: raw pork jowl, the cut guanciale is cured from; SR Legacy has no guanciale"
 iron_mg = 0.42
 
 [[nutrients]]
 id = "guava"
-fdc_id = 173044  # Guavas, common, raw
+fdc_id = 173044
+fdc_name = "Guavas, common, raw"
 state = "raw"
 kcal = 68
 protein_g = 2.5
@@ -2597,7 +2878,8 @@ iron_mg = 0.26
 
 [[nutrients]]
 id = "hakka-noodles"
-fdc_id = 169731  # Noodles, egg, dry, enriched
+fdc_id = 169731
+fdc_name = "Noodles, egg, dry, enriched"
 state = "dry"
 kcal = 384
 protein_g = 14.2
@@ -2605,12 +2887,15 @@ carbs_g = 71.3
 fat_g = 4.4
 fibre_g = 3.3
 sugar_g = 1.9
-proxy = true  # closest record: dry egg noodles
-iron_mg = 1.9  # unenriched: 169755 Noodles, egg, dry, unenriched
+proxy = true
+proxy_reason = "closest record: dry egg noodles"
+iron_mg = 1.9
+iron_note = "unenriched: 169755 Noodles, egg, dry, unenriched"
 
 [[nutrients]]
 id = "halloumi"
-fdc_id = 172223  # Cheese, fresh, queso fresco
+fdc_id = 172223
+fdc_name = "Cheese, fresh, queso fresco"
 state = "as-sold"
 kcal = 299
 protein_g = 18.1
@@ -2618,12 +2903,14 @@ carbs_g = 3
 fat_g = 23.8
 fibre_g = 0
 sugar_g = 2.3
-proxy = true  # closest record: queso fresco
+proxy = true
+proxy_reason = "closest record: queso fresco"
 iron_mg = 0.2
 
 [[nutrients]]
 id = "ham"
-fdc_id = 173864  # Ham, sliced, regular (approximately 11% fat)
+fdc_id = 173864
+fdc_name = "Ham, sliced, regular (approximately 11% fat)"
 state = "as-sold"
 kcal = 164
 protein_g = 16.6
@@ -2635,7 +2922,8 @@ iron_mg = 1.02
 
 [[nutrients]]
 id = "harissa"
-fdc_id = 171186  # Sauce, hot chile, sriracha
+fdc_id = 171186
+fdc_name = "Sauce, hot chile, sriracha"
 state = "as-sold"
 kcal = 93
 protein_g = 1.9
@@ -2643,12 +2931,14 @@ carbs_g = 19.2
 fat_g = 0.9
 fibre_g = 2.2
 sugar_g = 15.1
-proxy = true  # closest record: sriracha
+proxy = true
+proxy_reason = "closest record: sriracha"
 iron_mg = 1.64
 
 [[nutrients]]
 id = "hazelnuts"
-fdc_id = 170581  # Nuts, hazelnuts or filberts
+fdc_id = 170581
+fdc_name = "Nuts, hazelnuts or filberts"
 state = "dry"
 kcal = 628
 protein_g = 14.9
@@ -2660,7 +2950,8 @@ iron_mg = 4.7
 
 [[nutrients]]
 id = "hilsa"
-fdc_id = 173696  # Fish, shad, american, raw
+fdc_id = 173696
+fdc_name = "Fish, shad, american, raw"
 state = "raw"
 kcal = 197
 protein_g = 16.9
@@ -2668,12 +2959,14 @@ carbs_g = 0
 fat_g = 13.8
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: american shad
+proxy = true
+proxy_reason = "closest record: american shad"
 iron_mg = 0.97
 
 [[nutrients]]
 id = "hoagie-rolls"
-fdc_id = 172795  # Rolls, french
+fdc_id = 172795
+fdc_name = "Rolls, french"
 state = "as-sold"
 kcal = 277
 protein_g = 8.6
@@ -2681,12 +2974,15 @@ carbs_g = 50.2
 fat_g = 4.3
 fibre_g = 3.2
 sugar_g = 0.31
-proxy = true  # closest record: French rolls; SR Legacy has no hoagie roll
-iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
+proxy = true
+proxy_reason = "closest record: French rolls; SR Legacy has no hoagie roll"
+iron_mg = 1.4
+iron_note = "unenriched: 172816 Bread, pita, white, unenriched"
 
 [[nutrients]]
 id = "hoisin-sauce"
-fdc_id = 172886  # Sauce, hoisin, ready-to-serve
+fdc_id = 172886
+fdc_name = "Sauce, hoisin, ready-to-serve"
 state = "as-sold"
 kcal = 220
 protein_g = 3.3
@@ -2698,7 +2994,8 @@ iron_mg = 1.01
 
 [[nutrients]]
 id = "hominy"
-fdc_id = 169701  # Hominy, canned, white
+fdc_id = 169701
+fdc_name = "Hominy, canned, white"
 state = "as-sold"
 kcal = 72
 protein_g = 1.5
@@ -2710,7 +3007,8 @@ iron_mg = 0.62
 
 [[nutrients]]
 id = "honey"
-fdc_id = 169640  # Honey
+fdc_id = 169640
+fdc_name = "Honey"
 state = "as-sold"
 kcal = 304
 protein_g = 0.3
@@ -2722,7 +3020,8 @@ iron_mg = 0.42
 
 [[nutrients]]
 id = "hot-sauce"
-fdc_id = 174527  # Sauce, ready-to-serve, pepper or hot
+fdc_id = 174527
+fdc_name = "Sauce, ready-to-serve, pepper or hot"
 state = "as-sold"
 kcal = 11
 protein_g = 0.5
@@ -2734,7 +3033,8 @@ iron_mg = 0.48
 
 [[nutrients]]
 id = "hung-curd"
-fdc_id = 171304  # Yogurt, Greek, plain, whole milk
+fdc_id = 171304
+fdc_name = "Yogurt, Greek, plain, whole milk"
 state = "as-sold"
 kcal = 97
 protein_g = 9
@@ -2746,7 +3046,8 @@ iron_mg = 0
 
 [[nutrients]]
 id = "icing-sugar"
-fdc_id = 169656  # Sugars, powdered
+fdc_id = 169656
+fdc_name = "Sugars, powdered"
 state = "as-sold"
 kcal = 389
 protein_g = 0
@@ -2758,7 +3059,8 @@ iron_mg = 0.06
 
 [[nutrients]]
 id = "idli-rice"
-fdc_id = 169758  # Rice, white, long-grain, parboiled, unenriched, dry
+fdc_id = 169758
+fdc_name = "Rice, white, long-grain, parboiled, unenriched, dry"
 state = "dry"
 kcal = 374
 protein_g = 7.5
@@ -2770,7 +3072,8 @@ iron_mg = 0.74
 
 [[nutrients]]
 id = "indian-vermicelli"
-fdc_id = 169736  # Pasta, dry, enriched
+fdc_id = 169736
+fdc_name = "Pasta, dry, enriched"
 state = "dry"
 kcal = 371
 protein_g = 13
@@ -2778,11 +3081,13 @@ carbs_g = 74.7
 fat_g = 1.5
 fibre_g = 3.2
 sugar_g = 2.7
-iron_mg = 1.3  # unenriched: 168927 Pasta, dry, unenriched
+iron_mg = 1.3
+iron_note = "unenriched: 168927 Pasta, dry, unenriched"
 
 [[nutrients]]
 id = "instant-noodles"
-fdc_id = 171177  # Soup, ramen noodle, any flavor, dry
+fdc_id = 171177
+fdc_name = "Soup, ramen noodle, any flavor, dry"
 state = "dry"
 kcal = 440
 protein_g = 10.2
@@ -2790,23 +3095,27 @@ carbs_g = 60.3
 fat_g = 17.6
 fibre_g = 2.9
 sugar_g = 2
-iron_mg = 1.3  # unenriched: 168927 Pasta, dry, unenriched
+iron_mg = 1.3
+iron_note = "unenriched: 168927 Pasta, dry, unenriched"
 
 [[nutrients]]
 id = "ivy-gourd"
-fdc_id = 169232  # Gourd, white-flowered (calabash), raw
+fdc_id = 169232
+fdc_name = "Gourd, white-flowered (calabash), raw"
 state = "raw"
 kcal = 14
 protein_g = 0.6
 carbs_g = 3.4
 fat_g = 0
 fibre_g = 0.5
-proxy = true  # closest record: calabash
+proxy = true
+proxy_reason = "closest record: calabash"
 iron_mg = 0.2
 
 [[nutrients]]
 id = "jaggery"
-fdc_id = 168833  # Sugars, brown
+fdc_id = 168833
+fdc_name = "Sugars, brown"
 state = "as-sold"
 kcal = 380
 protein_g = 0.1
@@ -2814,12 +3123,14 @@ carbs_g = 98.1
 fat_g = 0
 fibre_g = 0
 sugar_g = 97
-proxy = true  # closest record: brown sugar
+proxy = true
+proxy_reason = "closest record: brown sugar"
 iron_mg = 0.71
 
 [[nutrients]]
 id = "jalapeno"
-fdc_id = 168576  # Peppers, jalapeno, raw
+fdc_id = 168576
+fdc_name = "Peppers, jalapeno, raw"
 state = "raw"
 kcal = 29
 protein_g = 0.9
@@ -2831,7 +3142,8 @@ iron_mg = 0.25
 
 [[nutrients]]
 id = "jam"
-fdc_id = 169641  # Jams and preserves
+fdc_id = 169641
+fdc_name = "Jams and preserves"
 state = "as-sold"
 kcal = 278
 protein_g = 0.4
@@ -2843,7 +3155,8 @@ iron_mg = 0.49
 
 [[nutrients]]
 id = "japanese-mayonnaise"
-fdc_id = 171009  # Salad dressing, mayonnaise, regular
+fdc_id = 171009
+fdc_name = "Salad dressing, mayonnaise, regular"
 state = "as-sold"
 kcal = 680
 protein_g = 1
@@ -2855,7 +3168,8 @@ iron_mg = 0.21
 
 [[nutrients]]
 id = "japanese-worcestershire-sauce"
-fdc_id = 171610  # Sauce, worcestershire
+fdc_id = 171610
+fdc_name = "Sauce, worcestershire"
 state = "as-sold"
 kcal = 77
 protein_g = 0
@@ -2863,12 +3177,14 @@ carbs_g = 19.17
 fat_g = 0
 fibre_g = 0
 sugar_g = 10.03
-proxy = true  # closest record: worcestershire sauce; SR Legacy has no Japanese (fish-free) Worcestershire sauce
+proxy = true
+proxy_reason = "closest record: worcestershire sauce; SR Legacy has no Japanese (fish-free) Worcestershire sauce"
 iron_mg = 5.3
 
 [[nutrients]]
 id = "jasmine-rice"
-fdc_id = 168877  # Rice, white, long-grain, regular, raw, enriched
+fdc_id = 168877
+fdc_name = "Rice, white, long-grain, regular, raw, enriched"
 state = "dry"
 kcal = 365
 protein_g = 7.1
@@ -2876,23 +3192,27 @@ carbs_g = 80
 fat_g = 0.7
 fibre_g = 1.3
 sugar_g = 0.1
-iron_mg = 0.8  # unenriched: 169756 Rice, white, long-grain, regular, raw, unenriched
+iron_mg = 0.8
+iron_note = "unenriched: 169756 Rice, white, long-grain, regular, raw, unenriched"
 
 [[nutrients]]
 id = "kachampuli"
-fdc_id = 172241  # Vinegar, balsamic
+fdc_id = 172241
+fdc_name = "Vinegar, balsamic"
 state = "as-sold"
 kcal = 88
 protein_g = 0.49
 carbs_g = 17.03
 fat_g = 0
 sugar_g = 14.95
-proxy = true  # closest record: balsamic vinegar, a dark fruit-based souring liquid; SR Legacy has no kachampuli (garcinia extract)
+proxy = true
+proxy_reason = "closest record: balsamic vinegar, a dark fruit-based souring liquid; SR Legacy has no kachampuli (garcinia extract)"
 iron_mg = 0.72
 
 [[nutrients]]
 id = "kale"
-fdc_id = 168421  # Kale, raw
+fdc_id = 168421
+fdc_name = "Kale, raw"
 state = "raw"
 kcal = 35
 protein_g = 2.9
@@ -2904,7 +3224,8 @@ iron_mg = 1.6
 
 [[nutrients]]
 id = "kataifi-pastry"
-fdc_id = 172791  # Phyllo dough
+fdc_id = 172791
+fdc_name = "Phyllo dough"
 state = "as-sold"
 kcal = 299
 protein_g = 7.1
@@ -2912,12 +3233,15 @@ carbs_g = 52.6
 fat_g = 6
 fibre_g = 1.9
 sugar_g = 0.2
-proxy = true  # closest record: phyllo dough
-iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
+proxy = true
+proxy_reason = "closest record: phyllo dough"
+iron_mg = 1.4
+iron_note = "unenriched: 172816 Bread, pita, white, unenriched"
 
 [[nutrients]]
 id = "kecap-manis"
-fdc_id = 171167  # Sauce, teriyaki, ready-to-serve
+fdc_id = 171167
+fdc_name = "Sauce, teriyaki, ready-to-serve"
 state = "as-sold"
 kcal = 89
 protein_g = 5.9
@@ -2925,12 +3249,14 @@ carbs_g = 15.6
 fat_g = 0
 fibre_g = 0.1
 sugar_g = 14.1
-proxy = true  # closest record: teriyaki sauce
+proxy = true
+proxy_reason = "closest record: teriyaki sauce"
 iron_mg = 1.7
 
 [[nutrients]]
 id = "ker"
-fdc_id = 170497  # Peppers, hot chili, green, raw
+fdc_id = 170497
+fdc_name = "Peppers, hot chili, green, raw"
 state = "raw"
 kcal = 40
 protein_g = 2
@@ -2938,12 +3264,14 @@ carbs_g = 9.5
 fat_g = 0.2
 fibre_g = 1.5
 sugar_g = 5.1
-proxy = true  # closest record: green chilli
+proxy = true
+proxy_reason = "closest record: green chilli"
 iron_mg = 1.2
 
 [[nutrients]]
 id = "ketchup"
-fdc_id = 168556  # Catsup
+fdc_id = 168556
+fdc_name = "Catsup"
 state = "as-sold"
 kcal = 101
 protein_g = 1
@@ -2955,7 +3283,8 @@ iron_mg = 0.35
 
 [[nutrients]]
 id = "khoa"
-fdc_id = 170876  # Milk, dry, whole, with added vitamin D
+fdc_id = 170876
+fdc_name = "Milk, dry, whole, with added vitamin D"
 state = "as-sold"
 kcal = 496
 protein_g = 26.3
@@ -2963,12 +3292,14 @@ carbs_g = 38.4
 fat_g = 26.7
 fibre_g = 0
 sugar_g = 38.4
-proxy = true  # closest record: whole milk powder (khoa is about 60-70% milk solids)
+proxy = true
+proxy_reason = "closest record: whole milk powder (khoa is about 60-70% milk solids)"
 iron_mg = 0.47
 
 [[nutrients]]
 id = "kidney-beans"
-fdc_id = 173744  # Beans, kidney, red, mature seeds, raw
+fdc_id = 173744
+fdc_name = "Beans, kidney, red, mature seeds, raw"
 state = "dry"
 kcal = 337
 protein_g = 22.5
@@ -2980,7 +3311,8 @@ iron_mg = 6.69
 
 [[nutrients]]
 id = "kimchi"
-fdc_id = 170392  # Cabbage, kimchi
+fdc_id = 170392
+fdc_name = "Cabbage, kimchi"
 state = "as-sold"
 kcal = 15
 protein_g = 1.1
@@ -2992,7 +3324,8 @@ iron_mg = 2.5
 
 [[nutrients]]
 id = "kingfish"
-fdc_id = 175122  # Fish, mackerel, king, raw
+fdc_id = 175122
+fdc_name = "Fish, mackerel, king, raw"
 state = "raw"
 kcal = 105
 protein_g = 20.3
@@ -3003,7 +3336,8 @@ iron_mg = 1.78
 
 [[nutrients]]
 id = "kombu"
-fdc_id = 168457  # Seaweed, kelp, raw
+fdc_id = 168457
+fdc_name = "Seaweed, kelp, raw"
 state = "raw"
 kcal = 43
 protein_g = 1.7
@@ -3011,24 +3345,28 @@ carbs_g = 9.6
 fat_g = 0.6
 fibre_g = 1.3
 sugar_g = 0.6
-proxy = true  # closest record: raw kelp
+proxy = true
+proxy_reason = "closest record: raw kelp"
 iron_mg = 2.85
 
 [[nutrients]]
 id = "korean-rice-cakes"
-fdc_id = 168883  # Rice, white, glutinous, unenriched, uncooked
+fdc_id = 168883
+fdc_name = "Rice, white, glutinous, unenriched, uncooked"
 state = "dry"
 kcal = 370
 protein_g = 6.8
 carbs_g = 81.7
 fat_g = 0.6
 fibre_g = 2.8
-proxy = true  # closest record: glutinous rice, uncooked (tteok is denser than cooked rice)
+proxy = true
+proxy_reason = "closest record: glutinous rice, uncooked (tteok is denser than cooked rice)"
 iron_mg = 1.6
 
 [[nutrients]]
 id = "krachai"
-fdc_id = 169231  # Ginger root, raw
+fdc_id = 169231
+fdc_name = "Ginger root, raw"
 state = "raw"
 kcal = 80
 protein_g = 1.82
@@ -3036,12 +3374,14 @@ carbs_g = 17.77
 fat_g = 0.75
 fibre_g = 2
 sugar_g = 1.7
-proxy = true  # closest record: ginger; SR Legacy has no fingerroot
+proxy = true
+proxy_reason = "closest record: ginger; SR Legacy has no fingerroot"
 iron_mg = 0.6
 
 [[nutrients]]
 id = "kumatiya"
-fdc_id = 172428  # Peas, green, split, mature seeds, raw
+fdc_id = 172428
+fdc_name = "Peas, green, split, mature seeds, raw"
 state = "dry"
 kcal = 364
 protein_g = 23.1
@@ -3049,23 +3389,27 @@ carbs_g = 61.6
 fat_g = 3.9
 fibre_g = 22.2
 sugar_g = 3.1
-proxy = true  # no record for kumatiya (dried acacia seeds); dried split peas, a dry legume seed, stand in
+proxy = true
+proxy_reason = "no record for kumatiya (dried acacia seeds); dried split peas, a dry legume seed, stand in"
 iron_mg = 4.73
 
 [[nutrients]]
 id = "ladyfingers"
-fdc_id = 172821  # Cookies, ladyfingers, without lemon juice and rind
+fdc_id = 172821
+fdc_name = "Cookies, ladyfingers, without lemon juice and rind"
 state = "as-sold"
 kcal = 363
 protein_g = 10.6
 carbs_g = 59.7
 fat_g = 9.1
 fibre_g = 1
-iron_mg = 0.29  # unenriched: 172819 Cookies, butter, commercially prepared, unenriched
+iron_mg = 0.29
+iron_note = "unenriched: 172819 Cookies, butter, commercially prepared, unenriched"
 
 [[nutrients]]
 id = "lamb"
-fdc_id = 172479  # Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4" fat, choice, raw
+fdc_id = 172479
+fdc_name = "Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4\" fat, choice, raw"
 state = "raw"
 kcal = 267
 protein_g = 16.9
@@ -3076,7 +3420,8 @@ iron_mg = 1.57
 
 [[nutrients]]
 id = "lamb-mince"
-fdc_id = 174370  # Lamb, ground, raw
+fdc_id = 174370
+fdc_name = "Lamb, ground, raw"
 state = "raw"
 kcal = 282
 protein_g = 16.6
@@ -3088,7 +3433,8 @@ iron_mg = 1.55
 
 [[nutrients]]
 id = "lasagne-sheets"
-fdc_id = 169736  # Pasta, dry, enriched
+fdc_id = 169736
+fdc_name = "Pasta, dry, enriched"
 state = "dry"
 kcal = 371
 protein_g = 13
@@ -3096,11 +3442,13 @@ carbs_g = 74.7
 fat_g = 1.5
 fibre_g = 3.2
 sugar_g = 2.7
-iron_mg = 1.3  # unenriched: 168927 Pasta, dry, unenriched
+iron_mg = 1.3
+iron_note = "unenriched: 168927 Pasta, dry, unenriched"
 
 [[nutrients]]
 id = "leek"
-fdc_id = 169246  # Leeks, (bulb and lower leaf-portion), raw
+fdc_id = 169246
+fdc_name = "Leeks, (bulb and lower leaf-portion), raw"
 state = "raw"
 kcal = 61
 protein_g = 1.5
@@ -3112,7 +3460,8 @@ iron_mg = 2.1
 
 [[nutrients]]
 id = "lemon"
-fdc_id = 167747  # Lemon juice, raw
+fdc_id = 167747
+fdc_name = "Lemon juice, raw"
 state = "raw"
 kcal = 22
 protein_g = 0.3
@@ -3120,12 +3469,13 @@ carbs_g = 6.9
 fat_g = 0.2
 fibre_g = 0.3
 sugar_g = 2.5
-# juice only; size units weigh the juice
 iron_mg = 0.08
+note = "juice only; size units weigh the juice"
 
 [[nutrients]]
 id = "lettuce"
-fdc_id = 169248  # Lettuce, iceberg (includes crisphead types), raw
+fdc_id = 169248
+fdc_name = "Lettuce, iceberg (includes crisphead types), raw"
 state = "raw"
 kcal = 14
 protein_g = 0.9
@@ -3137,7 +3487,8 @@ iron_mg = 0.41
 
 [[nutrients]]
 id = "lime"
-fdc_id = 168156  # Lime juice, raw
+fdc_id = 168156
+fdc_name = "Lime juice, raw"
 state = "raw"
 kcal = 25
 protein_g = 0.4
@@ -3145,12 +3496,13 @@ carbs_g = 8.4
 fat_g = 0.1
 fibre_g = 0.4
 sugar_g = 1.7
-# juice only; size units weigh the juice
 iron_mg = 0.09
+note = "juice only; size units weigh the juice"
 
 [[nutrients]]
 id = "lingonberry-jam"
-fdc_id = 169641  # Jams and preserves
+fdc_id = 169641
+fdc_name = "Jams and preserves"
 state = "as-sold"
 kcal = 278
 protein_g = 0.4
@@ -3158,12 +3510,14 @@ carbs_g = 68.9
 fat_g = 0.1
 fibre_g = 1.1
 sugar_g = 48.5
-proxy = true  # closest record: jams and preserves, any fruit; SR Legacy has no lingonberry jam
+proxy = true
+proxy_reason = "closest record: jams and preserves, any fruit; SR Legacy has no lingonberry jam"
 iron_mg = 0.49
 
 [[nutrients]]
 id = "lotus-root"
-fdc_id = 169250  # Lotus root, raw
+fdc_id = 169250
+fdc_name = "Lotus root, raw"
 state = "raw"
 kcal = 74
 protein_g = 2.6
@@ -3174,7 +3528,8 @@ iron_mg = 1.16
 
 [[nutrients]]
 id = "mackerel"
-fdc_id = 175119  # Fish, mackerel, Atlantic, raw
+fdc_id = 175119
+fdc_name = "Fish, mackerel, Atlantic, raw"
 state = "raw"
 kcal = 205
 protein_g = 18.6
@@ -3186,7 +3541,8 @@ iron_mg = 1.63
 
 [[nutrients]]
 id = "malt-vinegar"
-fdc_id = 173469  # Vinegar, cider
+fdc_id = 173469
+fdc_name = "Vinegar, cider"
 state = "as-sold"
 kcal = 21
 protein_g = 0
@@ -3194,12 +3550,14 @@ carbs_g = 0.9
 fat_g = 0
 fibre_g = 0
 sugar_g = 0.4
-proxy = true  # closest record: cider vinegar
+proxy = true
+proxy_reason = "closest record: cider vinegar"
 iron_mg = 0.2
 
 [[nutrients]]
 id = "mango"
-fdc_id = 169910  # Mangos, raw
+fdc_id = 169910
+fdc_name = "Mangos, raw"
 state = "raw"
 kcal = 60
 protein_g = 0.8
@@ -3211,7 +3569,8 @@ iron_mg = 0.16
 
 [[nutrients]]
 id = "mango-chutney"
-fdc_id = 170645  # Jams and preserves, apricot
+fdc_id = 170645
+fdc_name = "Jams and preserves, apricot"
 state = "as-sold"
 kcal = 242
 protein_g = 0.7
@@ -3219,12 +3578,14 @@ carbs_g = 64.4
 fat_g = 0.2
 fibre_g = 0.3
 sugar_g = 43.4
-proxy = true  # no chutney record: apricot preserves, a fruit cooked down with sugar, are closest
+proxy = true
+proxy_reason = "no chutney record: apricot preserves, a fruit cooked down with sugar, are closest"
 iron_mg = 0.49
 
 [[nutrients]]
 id = "mangodi"
-fdc_id = 174256  # Mung beans, mature seeds, raw
+fdc_id = 174256
+fdc_name = "Mung beans, mature seeds, raw"
 state = "dry"
 kcal = 347
 protein_g = 23.9
@@ -3232,12 +3593,14 @@ carbs_g = 62.6
 fat_g = 1.1
 fibre_g = 16.3
 sugar_g = 6.6
-proxy = true  # no USDA record for sun-dried moong dal nuggets; they are ground moong dal dried
+proxy = true
+proxy_reason = "no USDA record for sun-dried moong dal nuggets; they are ground moong dal dried"
 iron_mg = 6.74
 
 [[nutrients]]
 id = "maple-syrup"
-fdc_id = 169661  # Syrups, maple
+fdc_id = 169661
+fdc_name = "Syrups, maple"
 state = "as-sold"
 kcal = 260
 protein_g = 0
@@ -3249,7 +3612,8 @@ iron_mg = 0.11
 
 [[nutrients]]
 id = "masa-harina"
-fdc_id = 169696  # Corn flour, masa, unenriched, white
+fdc_id = 169696
+fdc_name = "Corn flour, masa, unenriched, white"
 state = "dry"
 kcal = 363
 protein_g = 8.5
@@ -3261,7 +3625,8 @@ iron_mg = 1.47
 
 [[nutrients]]
 id = "mascarpone"
-fdc_id = 173418  # Cheese, cream
+fdc_id = 173418
+fdc_name = "Cheese, cream"
 state = "as-sold"
 kcal = 350
 protein_g = 6.2
@@ -3269,12 +3634,14 @@ carbs_g = 5.5
 fat_g = 34.4
 fibre_g = 0
 sugar_g = 3.8
-proxy = true  # closest record: cream cheese
+proxy = true
+proxy_reason = "closest record: cream cheese"
 iron_mg = 0.11
 
 [[nutrients]]
 id = "masoor-dal"
-fdc_id = 174284  # Lentils, pink or red, raw
+fdc_id = 174284
+fdc_name = "Lentils, pink or red, raw"
 state = "dry"
 kcal = 358
 protein_g = 23.9
@@ -3285,7 +3652,8 @@ iron_mg = 7.39
 
 [[nutrients]]
 id = "massaman-curry-paste"
-fdc_id = 171186  # Sauce, hot chile, sriracha
+fdc_id = 171186
+fdc_name = "Sauce, hot chile, sriracha"
 state = "as-sold"
 kcal = 93
 protein_g = 1.93
@@ -3293,12 +3661,14 @@ carbs_g = 19.16
 fat_g = 0.93
 fibre_g = 2.2
 sugar_g = 15.11
-proxy = true  # closest record: sriracha, as for thai-curry-paste; SR Legacy has no Thai massaman curry paste
+proxy = true
+proxy_reason = "closest record: sriracha, as for thai-curry-paste; SR Legacy has no Thai massaman curry paste"
 iron_mg = 1.64
 
 [[nutrients]]
 id = "mayonnaise"
-fdc_id = 171009  # Salad dressing, mayonnaise, regular
+fdc_id = 171009
+fdc_name = "Salad dressing, mayonnaise, regular"
 state = "as-sold"
 kcal = 680
 protein_g = 1
@@ -3310,7 +3680,8 @@ iron_mg = 0.21
 
 [[nutrients]]
 id = "meat-filled-pasta"
-fdc_id = 172094  # Tortellini, pasta with cheese filling, fresh-refrigerated, as purchased
+fdc_id = 172094
+fdc_name = "Tortellini, pasta with cheese filling, fresh-refrigerated, as purchased"
 state = "as-sold"
 kcal = 307
 protein_g = 13.5
@@ -3318,12 +3689,15 @@ carbs_g = 47
 fat_g = 7.2
 fibre_g = 1.9
 sugar_g = 0.9
-proxy = true  # closest record: cheese tortellini
-iron_mg = 0.5  # unenriched: 168928 Pasta, cooked, unenriched, without added salt
+proxy = true
+proxy_reason = "closest record: cheese tortellini"
+iron_mg = 0.5
+iron_note = "unenriched: 168928 Pasta, cooked, unenriched, without added salt"
 
 [[nutrients]]
 id = "medium-grain-rice"
-fdc_id = 169760  # Rice, white, medium-grain, raw, unenriched
+fdc_id = 169760
+fdc_name = "Rice, white, medium-grain, raw, unenriched"
 state = "dry"
 kcal = 360
 protein_g = 6.61
@@ -3333,7 +3707,8 @@ iron_mg = 0.8
 
 [[nutrients]]
 id = "melon-seeds"
-fdc_id = 169407  # Seeds, watermelon seed kernels, dried
+fdc_id = 169407
+fdc_name = "Seeds, watermelon seed kernels, dried"
 state = "dry"
 kcal = 557
 protein_g = 28.3
@@ -3343,7 +3718,8 @@ iron_mg = 7.28
 
 [[nutrients]]
 id = "milk"
-fdc_id = 171265  # Milk, whole, 3.25% milkfat, with added vitamin D
+fdc_id = 171265
+fdc_name = "Milk, whole, 3.25% milkfat, with added vitamin D"
 state = "as-sold"
 kcal = 61
 protein_g = 3.1
@@ -3355,7 +3731,8 @@ iron_mg = 0.03
 
 [[nutrients]]
 id = "milk-powder"
-fdc_id = 170876  # Milk, dry, whole, with added vitamin D
+fdc_id = 170876
+fdc_name = "Milk, dry, whole, with added vitamin D"
 state = "as-sold"
 kcal = 496
 protein_g = 26.3
@@ -3367,7 +3744,8 @@ iron_mg = 0.47
 
 [[nutrients]]
 id = "mirin"
-fdc_id = 167723  # Alcoholic beverage, rice (sake)
+fdc_id = 167723
+fdc_name = "Alcoholic beverage, rice (sake)"
 state = "as-sold"
 kcal = 134
 protein_g = 0.5
@@ -3375,12 +3753,14 @@ carbs_g = 5
 fat_g = 0
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: sake
+proxy = true
+proxy_reason = "closest record: sake"
 iron_mg = 0.1
 
 [[nutrients]]
 id = "miso"
-fdc_id = 172442  # Miso
+fdc_id = 172442
+fdc_name = "Miso"
 state = "as-sold"
 kcal = 198
 protein_g = 12.8
@@ -3392,7 +3772,8 @@ iron_mg = 2.49
 
 [[nutrients]]
 id = "moong-dal"
-fdc_id = 174256  # Mung beans, mature seeds, raw
+fdc_id = 174256
+fdc_name = "Mung beans, mature seeds, raw"
 state = "dry"
 kcal = 347
 protein_g = 23.9
@@ -3404,7 +3785,8 @@ iron_mg = 6.74
 
 [[nutrients]]
 id = "morcilla"
-fdc_id = 171618  # Blood sausage
+fdc_id = 171618
+fdc_name = "Blood sausage"
 state = "as-sold"
 kcal = 379
 protein_g = 14.6
@@ -3416,7 +3798,8 @@ iron_mg = 6.4
 
 [[nutrients]]
 id = "moth-beans"
-fdc_id = 172425  # Mothbeans, mature seeds, raw
+fdc_id = 172425
+fdc_name = "Mothbeans, mature seeds, raw"
 state = "dry"
 kcal = 343
 protein_g = 22.9
@@ -3426,7 +3809,8 @@ iron_mg = 10.85
 
 [[nutrients]]
 id = "mozzarella"
-fdc_id = 170845  # Cheese, mozzarella, whole milk
+fdc_id = 170845
+fdc_name = "Cheese, mozzarella, whole milk"
 state = "as-sold"
 kcal = 299
 protein_g = 22.2
@@ -3438,7 +3822,8 @@ iron_mg = 0.44
 
 [[nutrients]]
 id = "mung-beans"
-fdc_id = 174256  # Mung beans, mature seeds, raw
+fdc_id = 174256
+fdc_name = "Mung beans, mature seeds, raw"
 state = "dry"
 kcal = 347
 protein_g = 23.9
@@ -3450,7 +3835,8 @@ iron_mg = 6.74
 
 [[nutrients]]
 id = "muscovado-sugar"
-fdc_id = 168833  # Sugars, brown
+fdc_id = 168833
+fdc_name = "Sugars, brown"
 state = "as-sold"
 kcal = 380
 protein_g = 0.1
@@ -3462,7 +3848,8 @@ iron_mg = 0.71
 
 [[nutrients]]
 id = "mushroom"
-fdc_id = 169251  # Mushrooms, white, raw
+fdc_id = 169251
+fdc_name = "Mushrooms, white, raw"
 state = "raw"
 kcal = 22
 protein_g = 3.1
@@ -3474,7 +3861,8 @@ iron_mg = 0.5
 
 [[nutrients]]
 id = "mussels"
-fdc_id = 174216  # Mollusks, mussel, blue, raw
+fdc_id = 174216
+fdc_name = "Mollusks, mussel, blue, raw"
 state = "raw"
 kcal = 86
 protein_g = 11.9
@@ -3486,7 +3874,8 @@ iron_mg = 3.95
 
 [[nutrients]]
 id = "mustard-greens"
-fdc_id = 169256  # Mustard greens, raw
+fdc_id = 169256
+fdc_name = "Mustard greens, raw"
 state = "raw"
 kcal = 27
 protein_g = 2.9
@@ -3498,7 +3887,8 @@ iron_mg = 1.64
 
 [[nutrients]]
 id = "mustard-oil"
-fdc_id = 172337  # Oil, mustard
+fdc_id = 172337
+fdc_name = "Oil, mustard"
 state = "as-sold"
 kcal = 884
 protein_g = 0
@@ -3509,19 +3899,22 @@ iron_mg = 0
 
 [[nutrients]]
 id = "mutton"
-fdc_id = 175303  # Game meat, goat, raw
+fdc_id = 175303
+fdc_name = "Game meat, goat, raw"
 state = "raw"
 kcal = 109
 protein_g = 20.6
 carbs_g = 0
 fat_g = 2.3
 fibre_g = 0
-proxy = true  # closest record: goat
+proxy = true
+proxy_reason = "closest record: goat"
 iron_mg = 2.83
 
 [[nutrients]]
 id = "nam-prik-pao"
-fdc_id = 172886  # Sauce, hoisin, ready-to-serve
+fdc_id = 172886
+fdc_name = "Sauce, hoisin, ready-to-serve"
 state = "as-sold"
 kcal = 220
 protein_g = 3.31
@@ -3529,12 +3922,14 @@ carbs_g = 44.08
 fat_g = 3.39
 fibre_g = 2.8
 sugar_g = 27.26
-proxy = true  # closest record: hoisin, a sweet thick paste; SR Legacy has no Thai chilli jam
+proxy = true
+proxy_reason = "closest record: hoisin, a sweet thick paste; SR Legacy has no Thai chilli jam"
 iron_mg = 1.01
 
 [[nutrients]]
 id = "nannari-syrup"
-fdc_id = 169578  # Syrups, table blends, pancake
+fdc_id = 169578
+fdc_name = "Syrups, table blends, pancake"
 state = "as-sold"
 kcal = 234
 protein_g = 0
@@ -3542,12 +3937,14 @@ carbs_g = 61.5
 fat_g = 0
 fibre_g = 0
 sugar_g = 21.5
-proxy = true  # closest record: pancake syrup, as for rose syrup (sugar syrup with root extract)
+proxy = true
+proxy_reason = "closest record: pancake syrup, as for rose syrup (sugar syrup with root extract)"
 iron_mg = 0.03
 
 [[nutrients]]
 id = "nori"
-fdc_id = 168458  # Seaweed, laver, raw
+fdc_id = 168458
+fdc_name = "Seaweed, laver, raw"
 state = "raw"
 kcal = 35
 protein_g = 5.8
@@ -3555,12 +3952,14 @@ carbs_g = 5.1
 fat_g = 0.3
 fibre_g = 0.3
 sugar_g = 0.5
-proxy = true  # closest record: raw laver
+proxy = true
+proxy_reason = "closest record: raw laver"
 iron_mg = 1.8
 
 [[nutrients]]
 id = "oil"
-fdc_id = 172336  # Oil, canola
+fdc_id = 172336
+fdc_name = "Oil, canola"
 state = "as-sold"
 kcal = 884
 protein_g = 0
@@ -3568,12 +3967,14 @@ carbs_g = 0
 fat_g = 100
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: canola oil
+proxy = true
+proxy_reason = "closest record: canola oil"
 iron_mg = 0
 
 [[nutrients]]
 id = "okra"
-fdc_id = 169260  # Okra, raw
+fdc_id = 169260
+fdc_name = "Okra, raw"
 state = "raw"
 kcal = 33
 protein_g = 1.9
@@ -3585,7 +3986,8 @@ iron_mg = 0.62
 
 [[nutrients]]
 id = "olive-oil"
-fdc_id = 171413  # Oil, olive, salad or cooking
+fdc_id = 171413
+fdc_name = "Oil, olive, salad or cooking"
 state = "as-sold"
 kcal = 884
 protein_g = 0
@@ -3597,7 +3999,8 @@ iron_mg = 0.56
 
 [[nutrients]]
 id = "olives"
-fdc_id = 169094  # Olives, ripe, canned (small-extra large)
+fdc_id = 169094
+fdc_name = "Olives, ripe, canned (small-extra large)"
 state = "as-sold"
 kcal = 116
 protein_g = 0.8
@@ -3609,7 +4012,8 @@ iron_mg = 6.28
 
 [[nutrients]]
 id = "onion"
-fdc_id = 170000  # Onions, raw
+fdc_id = 170000
+fdc_name = "Onions, raw"
 state = "raw"
 kcal = 40
 protein_g = 1.1
@@ -3621,7 +4025,8 @@ iron_mg = 0.21
 
 [[nutrients]]
 id = "orange"
-fdc_id = 169097  # Oranges, raw, all commercial varieties
+fdc_id = 169097
+fdc_name = "Oranges, raw, all commercial varieties"
 state = "raw"
 kcal = 47
 protein_g = 0.9
@@ -3633,7 +4038,8 @@ iron_mg = 0.1
 
 [[nutrients]]
 id = "orzo"
-fdc_id = 169736  # Pasta, dry, enriched
+fdc_id = 169736
+fdc_name = "Pasta, dry, enriched"
 state = "dry"
 kcal = 371
 protein_g = 13
@@ -3641,11 +4047,13 @@ carbs_g = 74.7
 fat_g = 1.5
 fibre_g = 3.2
 sugar_g = 2.7
-iron_mg = 1.3  # unenriched: 168927 Pasta, dry, unenriched
+iron_mg = 1.3
+iron_note = "unenriched: 168927 Pasta, dry, unenriched"
 
 [[nutrients]]
 id = "oyster-sauce"
-fdc_id = 174529  # Sauce, oyster, ready-to-serve
+fdc_id = 174529
+fdc_name = "Sauce, oyster, ready-to-serve"
 state = "as-sold"
 kcal = 51
 protein_g = 1.4
@@ -3657,7 +4065,8 @@ iron_mg = 0.18
 
 [[nutrients]]
 id = "palm-sugar"
-fdc_id = 168833  # Sugars, brown
+fdc_id = 168833
+fdc_name = "Sugars, brown"
 state = "as-sold"
 kcal = 380
 protein_g = 0.1
@@ -3665,12 +4074,14 @@ carbs_g = 98.1
 fat_g = 0
 fibre_g = 0
 sugar_g = 97
-proxy = true  # closest record: brown sugar
+proxy = true
+proxy_reason = "closest record: brown sugar"
 iron_mg = 0.71
 
 [[nutrients]]
 id = "panang-curry-paste"
-fdc_id = 171186  # Sauce, hot chile, sriracha
+fdc_id = 171186
+fdc_name = "Sauce, hot chile, sriracha"
 state = "as-sold"
 kcal = 93
 protein_g = 1.93
@@ -3678,12 +4089,14 @@ carbs_g = 19.16
 fat_g = 0.93
 fibre_g = 2.2
 sugar_g = 15.11
-proxy = true  # closest record: sriracha; SR Legacy has no Thai curry paste
+proxy = true
+proxy_reason = "closest record: sriracha; SR Legacy has no Thai curry paste"
 iron_mg = 1.64
 
 [[nutrients]]
 id = "paneer"
-fdc_id = 172223  # Cheese, fresh, queso fresco
+fdc_id = 172223
+fdc_name = "Cheese, fresh, queso fresco"
 state = "as-sold"
 kcal = 299
 protein_g = 18.1
@@ -3691,12 +4104,14 @@ carbs_g = 3
 fat_g = 23.8
 fibre_g = 0
 sugar_g = 2.3
-proxy = true  # closest record: queso fresco
+proxy = true
+proxy_reason = "closest record: queso fresco"
 iron_mg = 0.2
 
 [[nutrients]]
 id = "panko"
-fdc_id = 174928  # Bread, crumbs, dry, grated, plain
+fdc_id = 174928
+fdc_name = "Bread, crumbs, dry, grated, plain"
 state = "as-sold"
 kcal = 395
 protein_g = 13.3
@@ -3704,12 +4119,15 @@ carbs_g = 72
 fat_g = 5.3
 fibre_g = 4.5
 sugar_g = 6.2
-proxy = true  # closest record: dry plain breadcrumbs
-iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
+proxy = true
+proxy_reason = "closest record: dry plain breadcrumbs"
+iron_mg = 1.4
+iron_note = "unenriched: 172816 Bread, pita, white, unenriched"
 
 [[nutrients]]
 id = "papad"
-fdc_id = 168106  # Papad
+fdc_id = 168106
+fdc_name = "Papad"
 state = "as-sold"
 kcal = 371
 protein_g = 25.6
@@ -3721,7 +4139,8 @@ iron_mg = 7.8
 
 [[nutrients]]
 id = "papaya"
-fdc_id = 169926  # Papayas, raw
+fdc_id = 169926
+fdc_name = "Papayas, raw"
 state = "raw"
 kcal = 43
 protein_g = 0.5
@@ -3733,7 +4152,8 @@ iron_mg = 0.25
 
 [[nutrients]]
 id = "parboiled-rice"
-fdc_id = 169707  # Rice, white, long-grain, parboiled, enriched, dry
+fdc_id = 169707
+fdc_name = "Rice, white, long-grain, parboiled, enriched, dry"
 state = "dry"
 kcal = 374
 protein_g = 7.5
@@ -3741,11 +4161,13 @@ carbs_g = 80.9
 fat_g = 1
 fibre_g = 1.8
 sugar_g = 0.3
-iron_mg = 0.74  # unenriched: 169758 Rice, white, long-grain, parboiled, unenriched, dry
+iron_mg = 0.74
+iron_note = "unenriched: 169758 Rice, white, long-grain, parboiled, unenriched, dry"
 
 [[nutrients]]
 id = "parmesan"
-fdc_id = 170848  # Cheese, parmesan, hard
+fdc_id = 170848
+fdc_name = "Cheese, parmesan, hard"
 state = "as-sold"
 kcal = 392
 protein_g = 35.8
@@ -3757,7 +4179,8 @@ iron_mg = 0.82
 
 [[nutrients]]
 id = "passata"
-fdc_id = 170460  # Tomato products, canned, puree, without salt added
+fdc_id = 170460
+fdc_name = "Tomato products, canned, puree, without salt added"
 state = "as-sold"
 kcal = 38
 protein_g = 1.6
@@ -3769,7 +4192,8 @@ iron_mg = 1.78
 
 [[nutrients]]
 id = "passion-fruit"
-fdc_id = 169108  # Passion-fruit, (granadilla), purple, raw
+fdc_id = 169108
+fdc_name = "Passion-fruit, (granadilla), purple, raw"
 state = "raw"
 kcal = 97
 protein_g = 2.2
@@ -3781,7 +4205,8 @@ iron_mg = 1.6
 
 [[nutrients]]
 id = "pasta"
-fdc_id = 169736  # Pasta, dry, enriched
+fdc_id = 169736
+fdc_name = "Pasta, dry, enriched"
 state = "dry"
 kcal = 371
 protein_g = 13
@@ -3789,11 +4214,13 @@ carbs_g = 74.7
 fat_g = 1.5
 fibre_g = 3.2
 sugar_g = 2.7
-iron_mg = 1.3  # unenriched: 168927 Pasta, dry, unenriched
+iron_mg = 1.3
+iron_note = "unenriched: 168927 Pasta, dry, unenriched"
 
 [[nutrients]]
 id = "pasta-sauce"
-fdc_id = 171192  # Sauce, pasta, spaghetti/marinara, ready-to-serve
+fdc_id = 171192
+fdc_name = "Sauce, pasta, spaghetti/marinara, ready-to-serve"
 state = "as-sold"
 kcal = 50
 protein_g = 1.4
@@ -3805,7 +4232,8 @@ iron_mg = 0.73
 
 [[nutrients]]
 id = "pav"
-fdc_id = 172793  # Rolls, dinner, plain, commercially prepared (includes brown-and-serve)
+fdc_id = 172793
+fdc_name = "Rolls, dinner, plain, commercially prepared (includes brown-and-serve)"
 state = "as-sold"
 kcal = 310
 protein_g = 10.9
@@ -3813,12 +4241,15 @@ carbs_g = 52
 fat_g = 6.5
 fibre_g = 2
 sugar_g = 5.5
-proxy = true  # closest record: plain dinner rolls
-iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
+proxy = true
+proxy_reason = "closest record: plain dinner rolls"
+iron_mg = 1.4
+iron_note = "unenriched: 172816 Bread, pita, white, unenriched"
 
 [[nutrients]]
 id = "peach"
-fdc_id = 169928  # Peaches, yellow, raw
+fdc_id = 169928
+fdc_name = "Peaches, yellow, raw"
 state = "raw"
 kcal = 39
 protein_g = 0.9
@@ -3830,7 +4261,8 @@ iron_mg = 0.25
 
 [[nutrients]]
 id = "peanut-butter"
-fdc_id = 172470  # Peanut butter, smooth style, without salt
+fdc_id = 172470
+fdc_name = "Peanut butter, smooth style, without salt"
 state = "as-sold"
 kcal = 598
 protein_g = 22.2
@@ -3842,7 +4274,8 @@ iron_mg = 1.74
 
 [[nutrients]]
 id = "peanuts"
-fdc_id = 172430  # Peanuts, all types, raw
+fdc_id = 172430
+fdc_name = "Peanuts, all types, raw"
 state = "raw"
 kcal = 567
 protein_g = 25.8
@@ -3854,7 +4287,8 @@ iron_mg = 4.58
 
 [[nutrients]]
 id = "pear"
-fdc_id = 169118  # Pears, raw
+fdc_id = 169118
+fdc_name = "Pears, raw"
 state = "raw"
 kcal = 57
 protein_g = 0.4
@@ -3866,7 +4300,8 @@ iron_mg = 0.18
 
 [[nutrients]]
 id = "pearl-barley"
-fdc_id = 170284  # Barley, pearled, raw
+fdc_id = 170284
+fdc_name = "Barley, pearled, raw"
 state = "dry"
 kcal = 352
 protein_g = 9.9
@@ -3878,7 +4313,8 @@ iron_mg = 2.5
 
 [[nutrients]]
 id = "pearl-millet"
-fdc_id = 169702  # Millet, raw
+fdc_id = 169702
+fdc_name = "Millet, raw"
 state = "dry"
 kcal = 378
 protein_g = 11
@@ -3889,7 +4325,8 @@ iron_mg = 3.01
 
 [[nutrients]]
 id = "pearl-millet-flour"
-fdc_id = 169702  # Millet, raw
+fdc_id = 169702
+fdc_name = "Millet, raw"
 state = "dry"
 kcal = 378
 protein_g = 11
@@ -3900,7 +4337,8 @@ iron_mg = 3.01
 
 [[nutrients]]
 id = "peas"
-fdc_id = 170016  # Peas, green, frozen, unprepared (Includes foods for USDA's Food Distribution Program)
+fdc_id = 170016
+fdc_name = "Peas, green, frozen, unprepared (Includes foods for USDA's Food Distribution Program)"
 state = "raw"
 kcal = 77
 protein_g = 5.2
@@ -3912,7 +4350,8 @@ iron_mg = 1.53
 
 [[nutrients]]
 id = "pecans"
-fdc_id = 170182  # Nuts, pecans
+fdc_id = 170182
+fdc_name = "Nuts, pecans"
 state = "dry"
 kcal = 691
 protein_g = 9.2
@@ -3924,7 +4363,8 @@ iron_mg = 2.53
 
 [[nutrients]]
 id = "pecorino"
-fdc_id = 171249  # Cheese, romano
+fdc_id = 171249
+fdc_name = "Cheese, romano"
 state = "as-sold"
 kcal = 387
 protein_g = 31.8
@@ -3936,7 +4376,8 @@ iron_mg = 0.77
 
 [[nutrients]]
 id = "pickled-jalapenos"
-fdc_id = 170080  # Peppers, jalapeno, canned, solids and liquids
+fdc_id = 170080
+fdc_name = "Peppers, jalapeno, canned, solids and liquids"
 state = "as-sold"
 kcal = 27
 protein_g = 0.9
@@ -3948,7 +4389,8 @@ iron_mg = 1.88
 
 [[nutrients]]
 id = "pickled-mustard-greens"
-fdc_id = 169279  # Sauerkraut, canned, solids and liquids
+fdc_id = 169279
+fdc_name = "Sauerkraut, canned, solids and liquids"
 state = "as-sold"
 kcal = 19
 protein_g = 0.91
@@ -3956,12 +4398,14 @@ carbs_g = 4.28
 fat_g = 0.14
 fibre_g = 2.9
 sugar_g = 1.78
-proxy = true  # closest record: sauerkraut, brined fermented greens; SR Legacy has no pickled mustard greens
+proxy = true
+proxy_reason = "closest record: sauerkraut, brined fermented greens; SR Legacy has no pickled mustard greens"
 iron_mg = 1.47
 
 [[nutrients]]
 id = "pine-nuts"
-fdc_id = 170591  # Nuts, pine nuts, dried
+fdc_id = 170591
+fdc_name = "Nuts, pine nuts, dried"
 state = "dry"
 kcal = 673
 protein_g = 13.7
@@ -3973,7 +4417,8 @@ iron_mg = 5.53
 
 [[nutrients]]
 id = "pineapple"
-fdc_id = 169124  # Pineapple, raw, all varieties
+fdc_id = 169124
+fdc_name = "Pineapple, raw, all varieties"
 state = "raw"
 kcal = 50
 protein_g = 0.5
@@ -3985,7 +4430,8 @@ iron_mg = 0.29
 
 [[nutrients]]
 id = "pinto-beans"
-fdc_id = 175201  # Beans, pinto, mature seeds, canned, solids and liquids
+fdc_id = 175201
+fdc_name = "Beans, pinto, mature seeds, canned, solids and liquids"
 state = "as-sold"
 kcal = 82
 protein_g = 4.6
@@ -3997,7 +4443,8 @@ iron_mg = 1.47
 
 [[nutrients]]
 id = "pistachios"
-fdc_id = 170184  # Nuts, pistachio nuts, raw
+fdc_id = 170184
+fdc_name = "Nuts, pistachio nuts, raw"
 state = "raw"
 kcal = 560
 protein_g = 20.2
@@ -4009,7 +4456,8 @@ iron_mg = 3.92
 
 [[nutrients]]
 id = "pita-bread"
-fdc_id = 174915  # Bread, pita, white, enriched
+fdc_id = 174915
+fdc_name = "Bread, pita, white, enriched"
 state = "as-sold"
 kcal = 275
 protein_g = 9.1
@@ -4017,11 +4465,13 @@ carbs_g = 55.7
 fat_g = 1.2
 fibre_g = 2.2
 sugar_g = 1.3
-iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
+iron_mg = 1.4
+iron_note = "unenriched: 172816 Bread, pita, white, unenriched"
 
 [[nutrients]]
 id = "poblano-peppers"
-fdc_id = 170427  # Peppers, sweet, green, raw
+fdc_id = 170427
+fdc_name = "Peppers, sweet, green, raw"
 state = "raw"
 kcal = 20
 protein_g = 0.86
@@ -4029,24 +4479,28 @@ carbs_g = 4.64
 fat_g = 0.17
 fibre_g = 1.7
 sugar_g = 2.4
-proxy = true  # closest record: green bell pepper; SR Legacy has no fresh poblano, a mild thick-walled pepper
+proxy = true
+proxy_reason = "closest record: green bell pepper; SR Legacy has no fresh poblano, a mild thick-walled pepper"
 iron_mg = 0.34
 
 [[nutrients]]
 id = "pointed-gourd"
-fdc_id = 169232  # Gourd, white-flowered (calabash), raw
+fdc_id = 169232
+fdc_name = "Gourd, white-flowered (calabash), raw"
 state = "raw"
 kcal = 14
 protein_g = 0.6
 carbs_g = 3.4
 fat_g = 0
 fibre_g = 0.5
-proxy = true  # closest record: calabash
+proxy = true
+proxy_reason = "closest record: calabash"
 iron_mg = 0.2
 
 [[nutrients]]
 id = "pomegranate"
-fdc_id = 169134  # Pomegranates, raw
+fdc_id = 169134
+fdc_name = "Pomegranates, raw"
 state = "raw"
 kcal = 83
 protein_g = 1.7
@@ -4058,19 +4512,22 @@ iron_mg = 0.3
 
 [[nutrients]]
 id = "pomfret"
-fdc_id = 171951  # Fish, butterfish, raw
+fdc_id = 171951
+fdc_name = "Fish, butterfish, raw"
 state = "raw"
 kcal = 146
 protein_g = 17.3
 carbs_g = 0
 fat_g = 8
 fibre_g = 0
-proxy = true  # closest record: butterfish
+proxy = true
+proxy_reason = "closest record: butterfish"
 iron_mg = 0.5
 
 [[nutrients]]
 id = "pork"
-fdc_id = 167843  # Pork, fresh, shoulder, whole, separable lean and fat, raw
+fdc_id = 167843
+fdc_name = "Pork, fresh, shoulder, whole, separable lean and fat, raw"
 state = "raw"
 kcal = 236
 protein_g = 17.2
@@ -4082,7 +4539,8 @@ iron_mg = 1.05
 
 [[nutrients]]
 id = "pork-belly"
-fdc_id = 167812  # Pork, fresh, belly, raw
+fdc_id = 167812
+fdc_name = "Pork, fresh, belly, raw"
 state = "raw"
 kcal = 518
 protein_g = 9.3
@@ -4094,7 +4552,8 @@ iron_mg = 0.52
 
 [[nutrients]]
 id = "pork-liver"
-fdc_id = 167862  # Pork, fresh, variety meats and by-products, liver, raw
+fdc_id = 167862
+fdc_name = "Pork, fresh, variety meats and by-products, liver, raw"
 state = "raw"
 kcal = 134
 protein_g = 21.39
@@ -4105,7 +4564,8 @@ iron_mg = 23.3
 
 [[nutrients]]
 id = "potato"
-fdc_id = 170026  # Potatoes, flesh and skin, raw
+fdc_id = 170026
+fdc_name = "Potatoes, flesh and skin, raw"
 state = "raw"
 kcal = 77
 protein_g = 2
@@ -4117,7 +4577,8 @@ iron_mg = 0.81
 
 [[nutrients]]
 id = "potato-starch"
-fdc_id = 168446  # Potato flour
+fdc_id = 168446
+fdc_name = "Potato flour"
 state = "dry"
 kcal = 357
 protein_g = 6.9
@@ -4125,12 +4586,14 @@ carbs_g = 83.1
 fat_g = 0.3
 fibre_g = 5.9
 sugar_g = 3.5
-proxy = true  # closest record: potato flour
+proxy = true
+proxy_reason = "closest record: potato flour"
 iron_mg = 1.38
 
 [[nutrients]]
 id = "prawns"
-fdc_id = 174210  # Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)
+fdc_id = 174210
+fdc_name = "Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)"
 state = "raw"
 kcal = 71
 protein_g = 13.6
@@ -4142,7 +4605,8 @@ iron_mg = 0.21
 
 [[nutrients]]
 id = "precooked-cornmeal"
-fdc_id = 168922  # Cornmeal, degermed, enriched, white
+fdc_id = 168922
+fdc_name = "Cornmeal, degermed, enriched, white"
 state = "dry"
 kcal = 370
 protein_g = 7.1
@@ -4150,11 +4614,13 @@ carbs_g = 79.5
 fat_g = 1.8
 fibre_g = 3.9
 sugar_g = 1.6
-iron_mg = 1.1  # unenriched: 172015 Cornmeal, degermed, unenriched, white
+iron_mg = 1.1
+iron_note = "unenriched: 172015 Cornmeal, degermed, unenriched, white"
 
 [[nutrients]]
 id = "preserved-lemon"
-fdc_id = 167749  # Lemon peel, raw
+fdc_id = 167749
+fdc_name = "Lemon peel, raw"
 state = "as-sold"
 kcal = 47
 protein_g = 1.5
@@ -4162,12 +4628,14 @@ carbs_g = 16
 fat_g = 0.3
 fibre_g = 10.6
 sugar_g = 4.17
-proxy = true  # closest record: lemon peel, the part eaten; SR Legacy has no preserved lemon
+proxy = true
+proxy_reason = "closest record: lemon peel, the part eaten; SR Legacy has no preserved lemon"
 iron_mg = 0.8
 
 [[nutrients]]
 id = "processed-cheese"
-fdc_id = 171290  # Cheese, pasteurized process, American, without added vitamin D
+fdc_id = 171290
+fdc_name = "Cheese, pasteurized process, American, without added vitamin D"
 state = "as-sold"
 kcal = 371
 protein_g = 18.1
@@ -4179,7 +4647,8 @@ iron_mg = 0.63
 
 [[nutrients]]
 id = "prosciutto"
-fdc_id = 167876  # Pork, cured, ham, whole, separable lean only, unheated
+fdc_id = 167876
+fdc_name = "Pork, cured, ham, whole, separable lean only, unheated"
 state = "as-sold"
 kcal = 147
 protein_g = 22.3
@@ -4187,12 +4656,14 @@ carbs_g = 0.1
 fat_g = 5.7
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: cured ham
+proxy = true
+proxy_reason = "closest record: cured ham"
 iron_mg = 0.81
 
 [[nutrients]]
 id = "prunes"
-fdc_id = 168162  # Plums, dried (prunes), uncooked
+fdc_id = 168162
+fdc_name = "Plums, dried (prunes), uncooked"
 state = "dry"
 kcal = 240
 protein_g = 2.2
@@ -4204,7 +4675,8 @@ iron_mg = 0.93
 
 [[nutrients]]
 id = "pudding-rice"
-fdc_id = 168931  # Rice, white, short-grain, raw, unenriched
+fdc_id = 168931
+fdc_name = "Rice, white, short-grain, raw, unenriched"
 state = "dry"
 kcal = 358
 protein_g = 6.5
@@ -4214,7 +4686,8 @@ iron_mg = 0.8
 
 [[nutrients]]
 id = "puff-pastry"
-fdc_id = 172790  # Puff pastry, frozen, ready-to-bake
+fdc_id = 172790
+fdc_name = "Puff pastry, frozen, ready-to-bake"
 state = "as-sold"
 kcal = 551
 protein_g = 7.3
@@ -4222,22 +4695,26 @@ carbs_g = 45.1
 fat_g = 38.1
 fibre_g = 1.5
 sugar_g = 0.7
-iron_mg = 0.38  # unenriched: 175065 Pie crust, standard-type, frozen, ready-to-bake, unenriched
+iron_mg = 0.38
+iron_note = "unenriched: 175065 Pie crust, standard-type, frozen, ready-to-bake, unenriched"
 
 [[nutrients]]
 id = "puffed-rice"
-fdc_id = 173912  # Cereals ready-to-eat, rice, puffed, fortified
+fdc_id = 173912
+fdc_name = "Cereals ready-to-eat, rice, puffed, fortified"
 state = "dry"
 kcal = 402
 protein_g = 6.3
 carbs_g = 89.8
 fat_g = 0.5
 fibre_g = 1.7
-iron_mg = 0.8  # unenriched: 169756 Rice, white, long-grain, regular, raw, unenriched
+iron_mg = 0.8
+iron_note = "unenriched: 169756 Rice, white, long-grain, regular, raw, unenriched"
 
 [[nutrients]]
 id = "pumpkin"
-fdc_id = 168448  # Pumpkin, raw
+fdc_id = 168448
+fdc_name = "Pumpkin, raw"
 state = "raw"
 kcal = 26
 protein_g = 1
@@ -4249,7 +4726,8 @@ iron_mg = 0.8
 
 [[nutrients]]
 id = "pumpkin-seeds"
-fdc_id = 170556  # Seeds, pumpkin and squash seed kernels, dried
+fdc_id = 170556
+fdc_name = "Seeds, pumpkin and squash seed kernels, dried"
 state = "dry"
 kcal = 559
 protein_g = 30.2
@@ -4261,7 +4739,8 @@ iron_mg = 8.82
 
 [[nutrients]]
 id = "puy-lentils"
-fdc_id = 172420  # Lentils, raw
+fdc_id = 172420
+fdc_name = "Lentils, raw"
 state = "dry"
 kcal = 352
 protein_g = 24.6
@@ -4273,7 +4752,8 @@ iron_mg = 6.51
 
 [[nutrients]]
 id = "queso-fresco"
-fdc_id = 172223  # Cheese, fresh, queso fresco
+fdc_id = 172223
+fdc_name = "Cheese, fresh, queso fresco"
 state = "as-sold"
 kcal = 299
 protein_g = 18.1
@@ -4285,7 +4765,8 @@ iron_mg = 0.2
 
 [[nutrients]]
 id = "quinoa"
-fdc_id = 168874  # Quinoa, uncooked
+fdc_id = 168874
+fdc_name = "Quinoa, uncooked"
 state = "dry"
 kcal = 368
 protein_g = 14.1
@@ -4296,7 +4777,8 @@ iron_mg = 4.57
 
 [[nutrients]]
 id = "radish"
-fdc_id = 169276  # Radishes, raw
+fdc_id = 169276
+fdc_name = "Radishes, raw"
 state = "raw"
 kcal = 16
 protein_g = 0.7
@@ -4308,7 +4790,8 @@ iron_mg = 0.34
 
 [[nutrients]]
 id = "raisins"
-fdc_id = 168165  # Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)
+fdc_id = 168165
+fdc_name = "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"
 state = "dry"
 kcal = 299
 protein_g = 3.3
@@ -4320,19 +4803,23 @@ iron_mg = 1.79
 
 [[nutrients]]
 id = "ramen-noodles"
-fdc_id = 168908  # Noodles, japanese, somen, dry
+fdc_id = 168908
+fdc_name = "Noodles, japanese, somen, dry"
 state = "dry"
 kcal = 356
 protein_g = 11.3
 carbs_g = 74.1
 fat_g = 0.8
 fibre_g = 4.3
-proxy = true  # closest record: somen
-iron_mg = 1.3  # unenriched: 168927 Pasta, dry, unenriched
+proxy = true
+proxy_reason = "closest record: somen"
+iron_mg = 1.3
+iron_note = "unenriched: 168927 Pasta, dry, unenriched"
 
 [[nutrients]]
 id = "raspberries"
-fdc_id = 167755  # Raspberries, raw
+fdc_id = 167755
+fdc_name = "Raspberries, raw"
 state = "raw"
 kcal = 52
 protein_g = 1.2
@@ -4344,7 +4831,8 @@ iron_mg = 0.69
 
 [[nutrients]]
 id = "raspberry-jam"
-fdc_id = 169641  # Jams and preserves
+fdc_id = 169641
+fdc_name = "Jams and preserves"
 state = "as-sold"
 kcal = 278
 protein_g = 0.37
@@ -4356,7 +4844,8 @@ iron_mg = 0.49
 
 [[nutrients]]
 id = "raw-banana"
-fdc_id = 168215  # Plantains, green, raw
+fdc_id = 168215
+fdc_name = "Plantains, green, raw"
 state = "raw"
 kcal = 152
 protein_g = 1.2
@@ -4364,12 +4853,14 @@ carbs_g = 36.7
 fat_g = 0.1
 fibre_g = 2.2
 sugar_g = 2.3
-proxy = true  # closest record: green plantain
+proxy = true
+proxy_reason = "closest record: green plantain"
 iron_mg = 0.75
 
 [[nutrients]]
 id = "raw-jackfruit"
-fdc_id = 174687  # Jackfruit, raw
+fdc_id = 174687
+fdc_name = "Jackfruit, raw"
 state = "raw"
 kcal = 95
 protein_g = 1.7
@@ -4381,7 +4872,8 @@ iron_mg = 0.23
 
 [[nutrients]]
 id = "raw-mango"
-fdc_id = 169910  # Mangos, raw
+fdc_id = 169910
+fdc_name = "Mangos, raw"
 state = "raw"
 kcal = 60
 protein_g = 0.8
@@ -4393,7 +4885,8 @@ iron_mg = 0.16
 
 [[nutrients]]
 id = "raw-papaya"
-fdc_id = 169926  # Papayas, raw
+fdc_id = 169926
+fdc_name = "Papayas, raw"
 state = "raw"
 kcal = 43
 protein_g = 0.5
@@ -4405,7 +4898,8 @@ iron_mg = 0.25
 
 [[nutrients]]
 id = "red-cabbage"
-fdc_id = 169977  # Cabbage, red, raw
+fdc_id = 169977
+fdc_name = "Cabbage, red, raw"
 state = "raw"
 kcal = 31
 protein_g = 1.4
@@ -4417,7 +4911,8 @@ iron_mg = 0.8
 
 [[nutrients]]
 id = "red-palm-oil"
-fdc_id = 171015  # Oil, palm
+fdc_id = 171015
+fdc_name = "Oil, palm"
 state = "as-sold"
 kcal = 884
 protein_g = 0
@@ -4429,7 +4924,8 @@ iron_mg = 0.01
 
 [[nutrients]]
 id = "red-wine-vinegar"
-fdc_id = 172240  # Vinegar, red wine
+fdc_id = 172240
+fdc_name = "Vinegar, red wine"
 state = "as-sold"
 kcal = 19
 protein_g = 0
@@ -4441,7 +4937,8 @@ iron_mg = 0.45
 
 [[nutrients]]
 id = "rice"
-fdc_id = 168877  # Rice, white, long-grain, regular, raw, enriched
+fdc_id = 168877
+fdc_name = "Rice, white, long-grain, regular, raw, enriched"
 state = "dry"
 kcal = 365
 protein_g = 7.1
@@ -4449,12 +4946,14 @@ carbs_g = 80
 fat_g = 0.7
 fibre_g = 1.3
 sugar_g = 0.1
-iron_mg = 0.8  # unenriched: 169756 Rice, white, long-grain, regular, raw, unenriched
+iron_mg = 0.8
+iron_note = "unenriched: 169756 Rice, white, long-grain, regular, raw, unenriched"
 
 [[nutrients]]
 id = "rice-cooked"
 variant_of = "rice"
-fdc_id = 168878  # Rice, white, long-grain, regular, enriched, cooked
+fdc_id = 168878
+fdc_name = "Rice, white, long-grain, regular, enriched, cooked"
 state = "cooked"
 kcal = 130
 protein_g = 2.7
@@ -4462,11 +4961,13 @@ carbs_g = 28.2
 fat_g = 0.3
 fibre_g = 0.4
 sugar_g = 0.1
-iron_mg = 0.2  # unenriched: 169757 Rice, white, long-grain, regular, unenriched, cooked without salt
+iron_mg = 0.2
+iron_note = "unenriched: 169757 Rice, white, long-grain, regular, unenriched, cooked without salt"
 
 [[nutrients]]
 id = "rice-flour"
-fdc_id = 169714  # Rice flour, white, unenriched
+fdc_id = 169714
+fdc_name = "Rice flour, white, unenriched"
 state = "dry"
 kcal = 366
 protein_g = 6
@@ -4478,7 +4979,8 @@ iron_mg = 0.35
 
 [[nutrients]]
 id = "rice-paper"
-fdc_id = 169742  # Rice noodles, dry
+fdc_id = 169742
+fdc_name = "Rice noodles, dry"
 state = "dry"
 kcal = 364
 protein_g = 6
@@ -4486,12 +4988,14 @@ carbs_g = 80.2
 fat_g = 0.6
 fibre_g = 1.6
 sugar_g = 0.1
-proxy = true  # closest record: dry rice noodles
+proxy = true
+proxy_reason = "closest record: dry rice noodles"
 iron_mg = 0.7
 
 [[nutrients]]
 id = "rice-vermicelli"
-fdc_id = 169742  # Rice noodles, dry
+fdc_id = 169742
+fdc_name = "Rice noodles, dry"
 state = "dry"
 kcal = 364
 protein_g = 6
@@ -4503,7 +5007,8 @@ iron_mg = 0.7
 
 [[nutrients]]
 id = "rice-vinegar"
-fdc_id = 172237  # Vinegar, distilled
+fdc_id = 172237
+fdc_name = "Vinegar, distilled"
 state = "as-sold"
 kcal = 18
 protein_g = 0
@@ -4511,12 +5016,14 @@ carbs_g = 0
 fat_g = 0
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: distilled vinegar
+proxy = true
+proxy_reason = "closest record: distilled vinegar"
 iron_mg = 0.03
 
 [[nutrients]]
 id = "rice-wafers"
-fdc_id = 170250  # Snacks, rice cakes, brown rice, plain, unsalted
+fdc_id = 170250
+fdc_name = "Snacks, rice cakes, brown rice, plain, unsalted"
 state = "as-sold"
 kcal = 387
 protein_g = 8.2
@@ -4524,12 +5031,14 @@ carbs_g = 81.5
 fat_g = 2.8
 fibre_g = 4.2
 sugar_g = 0.9
-proxy = true  # closest record: plain rice cakes
+proxy = true
+proxy_reason = "closest record: plain rice cakes"
 iron_mg = 1.49
 
 [[nutrients]]
 id = "ricotta"
-fdc_id = 170851  # Cheese, ricotta, whole milk
+fdc_id = 170851
+fdc_name = "Cheese, ricotta, whole milk"
 state = "as-sold"
 kcal = 150
 protein_g = 7.5
@@ -4541,7 +5050,8 @@ iron_mg = 0.13
 
 [[nutrients]]
 id = "ricotta-salata"
-fdc_id = 173420  # Cheese, feta
+fdc_id = 173420
+fdc_name = "Cheese, feta"
 state = "as-sold"
 kcal = 265
 protein_g = 14.21
@@ -4549,12 +5059,14 @@ carbs_g = 3.88
 fat_g = 21.49
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: feta, a pressed salted white cheese; SR Legacy has no ricotta salata
+proxy = true
+proxy_reason = "closest record: feta, a pressed salted white cheese; SR Legacy has no ricotta salata"
 iron_mg = 0.65
 
 [[nutrients]]
 id = "ridge-gourd"
-fdc_id = 168414  # Gourd, dishcloth (towelgourd), raw
+fdc_id = 168414
+fdc_name = "Gourd, dishcloth (towelgourd), raw"
 state = "raw"
 kcal = 20
 protein_g = 1.2
@@ -4566,7 +5078,8 @@ iron_mg = 0.36
 
 [[nutrients]]
 id = "ripe-plantain"
-fdc_id = 169130  # Plantains, yellow, raw
+fdc_id = 169130
+fdc_name = "Plantains, yellow, raw"
 state = "raw"
 kcal = 122
 protein_g = 1.3
@@ -4578,7 +5091,8 @@ iron_mg = 0.55
 
 [[nutrients]]
 id = "roasted-red-peppers"
-fdc_id = 168546  # Peppers, sweet, red, canned, solids and liquids
+fdc_id = 168546
+fdc_name = "Peppers, sweet, red, canned, solids and liquids"
 state = "as-sold"
 kcal = 18
 protein_g = 0.8
@@ -4589,7 +5103,8 @@ iron_mg = 0.8
 
 [[nutrients]]
 id = "rock-sugar"
-fdc_id = 169655  # Sugars, granulated
+fdc_id = 169655
+fdc_name = "Sugars, granulated"
 state = "as-sold"
 kcal = 387
 protein_g = 0
@@ -4601,7 +5116,8 @@ iron_mg = 0.05
 
 [[nutrients]]
 id = "rocket"
-fdc_id = 169387  # Arugula, raw
+fdc_id = 169387
+fdc_name = "Arugula, raw"
 state = "raw"
 kcal = 25
 protein_g = 2.6
@@ -4613,7 +5129,8 @@ iron_mg = 1.46
 
 [[nutrients]]
 id = "rohu"
-fdc_id = 171952  # Fish, carp, raw
+fdc_id = 171952
+fdc_name = "Fish, carp, raw"
 state = "raw"
 kcal = 127
 protein_g = 17.8
@@ -4621,12 +5138,14 @@ carbs_g = 0
 fat_g = 5.6
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: carp
+proxy = true
+proxy_reason = "closest record: carp"
 iron_mg = 1.24
 
 [[nutrients]]
 id = "rolled-oats"
-fdc_id = 173904  # Cereals, oats, regular and quick, not fortified, dry
+fdc_id = 173904
+fdc_name = "Cereals, oats, regular and quick, not fortified, dry"
 state = "dry"
 kcal = 379
 protein_g = 13.2
@@ -4638,7 +5157,8 @@ iron_mg = 4.25
 
 [[nutrients]]
 id = "rose-syrup"
-fdc_id = 169578  # Syrups, table blends, pancake
+fdc_id = 169578
+fdc_name = "Syrups, table blends, pancake"
 state = "as-sold"
 kcal = 234
 protein_g = 0
@@ -4646,12 +5166,14 @@ carbs_g = 61.5
 fat_g = 0
 fibre_g = 0
 sugar_g = 21.5
-proxy = true  # closest record: pancake syrup
+proxy = true
+proxy_reason = "closest record: pancake syrup"
 iron_mg = 0.03
 
 [[nutrients]]
 id = "sago"
-fdc_id = 169717  # Tapioca, pearl, dry
+fdc_id = 169717
+fdc_name = "Tapioca, pearl, dry"
 state = "dry"
 kcal = 358
 protein_g = 0.2
@@ -4663,7 +5185,8 @@ iron_mg = 1.58
 
 [[nutrients]]
 id = "sake"
-fdc_id = 167723  # Alcoholic beverage, rice (sake)
+fdc_id = 167723
+fdc_name = "Alcoholic beverage, rice (sake)"
 state = "as-sold"
 kcal = 134
 protein_g = 0.5
@@ -4675,7 +5198,8 @@ iron_mg = 0.1
 
 [[nutrients]]
 id = "salmon"
-fdc_id = 175167  # Fish, salmon, Atlantic, farmed, raw
+fdc_id = 175167
+fdc_name = "Fish, salmon, Atlantic, farmed, raw"
 state = "raw"
 kcal = 208
 protein_g = 20.4
@@ -4687,7 +5211,8 @@ iron_mg = 0.34
 
 [[nutrients]]
 id = "salsa"
-fdc_id = 174524  # Sauce, salsa, ready-to-serve
+fdc_id = 174524
+fdc_name = "Sauce, salsa, ready-to-serve"
 state = "as-sold"
 kcal = 29
 protein_g = 1.5
@@ -4699,7 +5224,8 @@ iron_mg = 0.42
 
 [[nutrients]]
 id = "salt-cod"
-fdc_id = 174190  # Fish, cod, Atlantic, dried and salted
+fdc_id = 174190
+fdc_name = "Fish, cod, Atlantic, dried and salted"
 state = "dry"
 kcal = 290
 protein_g = 62.8
@@ -4711,7 +5237,8 @@ iron_mg = 2.5
 
 [[nutrients]]
 id = "sangri"
-fdc_id = 169961  # Beans, snap, green, raw
+fdc_id = 169961
+fdc_name = "Beans, snap, green, raw"
 state = "raw"
 kcal = 31
 protein_g = 1.8
@@ -4719,12 +5246,14 @@ carbs_g = 7
 fat_g = 0.2
 fibre_g = 2.7
 sugar_g = 3.3
-proxy = true  # closest record: green beans
+proxy = true
+proxy_reason = "closest record: green beans"
 iron_mg = 1.03
 
 [[nutrients]]
 id = "sattu"
-fdc_id = 174288  # Chickpea flour (besan)
+fdc_id = 174288
+fdc_name = "Chickpea flour (besan)"
 state = "dry"
 kcal = 387
 protein_g = 22.4
@@ -4732,12 +5261,14 @@ carbs_g = 57.8
 fat_g = 6.7
 fibre_g = 10.8
 sugar_g = 10.8
-proxy = true  # closest record: besan (sattu is roasted chickpea flour)
+proxy = true
+proxy_reason = "closest record: besan (sattu is roasted chickpea flour)"
 iron_mg = 4.86
 
 [[nutrients]]
 id = "sausages"
-fdc_id = 171631  # Sausage, Italian, pork, mild, raw
+fdc_id = 171631
+fdc_name = "Sausage, Italian, pork, mild, raw"
 state = "raw"
 kcal = 290
 protein_g = 13.9
@@ -4749,7 +5280,8 @@ iron_mg = 1.77
 
 [[nutrients]]
 id = "schezwan-sauce"
-fdc_id = 171186  # Sauce, hot chile, sriracha
+fdc_id = 171186
+fdc_name = "Sauce, hot chile, sriracha"
 state = "as-sold"
 kcal = 93
 protein_g = 1.9
@@ -4757,12 +5289,14 @@ carbs_g = 19.2
 fat_g = 0.9
 fibre_g = 2.2
 sugar_g = 15.1
-proxy = true  # closest record: sriracha
+proxy = true
+proxy_reason = "closest record: sriracha"
 iron_mg = 1.64
 
 [[nutrients]]
 id = "sea-bass"
-fdc_id = 175142  # Fish, sea bass, mixed species, raw
+fdc_id = 175142
+fdc_name = "Fish, sea bass, mixed species, raw"
 state = "raw"
 kcal = 97
 protein_g = 18.4
@@ -4774,7 +5308,8 @@ iron_mg = 0.29
 
 [[nutrients]]
 id = "seeraga-samba-rice"
-fdc_id = 169756  # Rice, white, long-grain, regular, raw, unenriched
+fdc_id = 169756
+fdc_name = "Rice, white, long-grain, regular, raw, unenriched"
 state = "dry"
 kcal = 365
 protein_g = 7.1
@@ -4782,12 +5317,14 @@ carbs_g = 80
 fat_g = 0.7
 fibre_g = 1.3
 sugar_g = 0.1
-proxy = true  # no record for seeraga samba, a short-grain white rice; plain unenriched white rice stands in
+proxy = true
+proxy_reason = "no record for seeraga samba, a short-grain white rice; plain unenriched white rice stands in"
 iron_mg = 0.8
 
 [[nutrients]]
 id = "self-raising-flour"
-fdc_id = 168895  # Wheat flour, white, all-purpose, self-rising, enriched
+fdc_id = 168895
+fdc_name = "Wheat flour, white, all-purpose, self-rising, enriched"
 state = "dry"
 kcal = 354
 protein_g = 9.9
@@ -4795,22 +5332,26 @@ carbs_g = 74.2
 fat_g = 1
 fibre_g = 2.7
 sugar_g = 0.2
-iron_mg = 1.17  # unenriched: 169761 Wheat flour, white, all-purpose, unenriched
+iron_mg = 1.17
+iron_note = "unenriched: 169761 Wheat flour, white, all-purpose, unenriched"
 
 [[nutrients]]
 id = "semolina"
-fdc_id = 169715  # Semolina, enriched
+fdc_id = 169715
+fdc_name = "Semolina, enriched"
 state = "dry"
 kcal = 360
 protein_g = 12.7
 carbs_g = 72.8
 fat_g = 1.1
 fibre_g = 3.9
-iron_mg = 1.23  # unenriched: 168933 Semolina, unenriched
+iron_mg = 1.23
+iron_note = "unenriched: 168933 Semolina, unenriched"
 
 [[nutrients]]
 id = "sesame-oil"
-fdc_id = 171016  # Oil, sesame, salad or cooking
+fdc_id = 171016
+fdc_name = "Oil, sesame, salad or cooking"
 state = "as-sold"
 kcal = 884
 protein_g = 0
@@ -4822,7 +5363,8 @@ iron_mg = 0
 
 [[nutrients]]
 id = "sev"
-fdc_id = 174288  # Chickpea flour (besan)
+fdc_id = 174288
+fdc_name = "Chickpea flour (besan)"
 state = "dry"
 kcal = 387
 protein_g = 22.4
@@ -4830,12 +5372,14 @@ carbs_g = 57.8
 fat_g = 6.7
 fibre_g = 10.8
 sugar_g = 10.8
-proxy = true  # closest record: fried chickpea-flour noodles; besan before frying
+proxy = true
+proxy_reason = "closest record: fried chickpea-flour noodles; besan before frying"
 iron_mg = 4.86
 
 [[nutrients]]
 id = "shallot"
-fdc_id = 170499  # Shallots, raw
+fdc_id = 170499
+fdc_name = "Shallots, raw"
 state = "raw"
 kcal = 72
 protein_g = 2.5
@@ -4847,7 +5391,8 @@ iron_mg = 1.2
 
 [[nutrients]]
 id = "shaoxing-wine"
-fdc_id = 167723  # Alcoholic beverage, rice (sake)
+fdc_id = 167723
+fdc_name = "Alcoholic beverage, rice (sake)"
 state = "as-sold"
 kcal = 134
 protein_g = 0.5
@@ -4855,12 +5400,14 @@ carbs_g = 5
 fat_g = 0
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: sake
+proxy = true
+proxy_reason = "closest record: sake"
 iron_mg = 0.1
 
 [[nutrients]]
 id = "sherry-vinegar"
-fdc_id = 172240  # Vinegar, red wine
+fdc_id = 172240
+fdc_name = "Vinegar, red wine"
 state = "as-sold"
 kcal = 19
 protein_g = 0
@@ -4868,12 +5415,14 @@ carbs_g = 0.3
 fat_g = 0
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: red wine vinegar
+proxy = true
+proxy_reason = "closest record: red wine vinegar"
 iron_mg = 0.45
 
 [[nutrients]]
 id = "shortcrust-pastry"
-fdc_id = 175024  # Pie crust, standard-type, frozen, ready-to-bake, enriched
+fdc_id = 175024
+fdc_name = "Pie crust, standard-type, frozen, ready-to-bake, enriched"
 state = "as-sold"
 kcal = 457
 protein_g = 6.2
@@ -4881,22 +5430,26 @@ carbs_g = 48.6
 fat_g = 26.1
 fibre_g = 2.5
 sugar_g = 3.7
-iron_mg = 0.38  # unenriched: 175065 Pie crust, standard-type, frozen, ready-to-bake, unenriched
+iron_mg = 0.38
+iron_note = "unenriched: 175065 Pie crust, standard-type, frozen, ready-to-bake, unenriched"
 
 [[nutrients]]
 id = "shrimp-paste"
-fdc_id = 175180  # Crustaceans, shrimp, cooked
+fdc_id = 175180
+fdc_name = "Crustaceans, shrimp, cooked"
 state = "as-sold"
 kcal = 99
 protein_g = 23.98
 carbs_g = 0.2
 fat_g = 0.28
-proxy = true  # closest record: cooked shrimp; SR Legacy has no fermented shrimp paste (belacan, terasi)
+proxy = true
+proxy_reason = "closest record: cooked shrimp; SR Legacy has no fermented shrimp paste (belacan, terasi)"
 iron_mg = 0.51
 
 [[nutrients]]
 id = "silken-tofu"
-fdc_id = 172449  # Tofu, soft, prepared with calcium sulfate and magnesium chloride (nigari)
+fdc_id = 172449
+fdc_name = "Tofu, soft, prepared with calcium sulfate and magnesium chloride (nigari)"
 state = "as-sold"
 kcal = 61
 protein_g = 7.2
@@ -4908,7 +5461,8 @@ iron_mg = 1.11
 
 [[nutrients]]
 id = "small-brinjal"
-fdc_id = 169228  # Eggplant, raw
+fdc_id = 169228
+fdc_name = "Eggplant, raw"
 state = "raw"
 kcal = 25
 protein_g = 1
@@ -4920,7 +5474,8 @@ iron_mg = 0.23
 
 [[nutrients]]
 id = "smoked-salmon"
-fdc_id = 173687  # Fish, salmon, chinook, smoked
+fdc_id = 173687
+fdc_name = "Fish, salmon, chinook, smoked"
 state = "as-sold"
 kcal = 117
 protein_g = 18.3
@@ -4932,7 +5487,8 @@ iron_mg = 0.85
 
 [[nutrients]]
 id = "snake-gourd"
-fdc_id = 168414  # Gourd, dishcloth (towelgourd), raw
+fdc_id = 168414
+fdc_name = "Gourd, dishcloth (towelgourd), raw"
 state = "raw"
 kcal = 20
 protein_g = 1.2
@@ -4940,12 +5496,14 @@ carbs_g = 4.3
 fat_g = 0.2
 fibre_g = 1.1
 sugar_g = 2
-proxy = true  # closest record: towelgourd
+proxy = true
+proxy_reason = "closest record: towelgourd"
 iron_mg = 0.36
 
 [[nutrients]]
 id = "soba"
-fdc_id = 168906  # Noodles, japanese, soba, dry
+fdc_id = 168906
+fdc_name = "Noodles, japanese, soba, dry"
 state = "dry"
 kcal = 336
 protein_g = 14.4
@@ -4955,7 +5513,8 @@ iron_mg = 2.7
 
 [[nutrients]]
 id = "sole"
-fdc_id = 174196  # Fish, flatfish (flounder and sole species), raw
+fdc_id = 174196
+fdc_name = "Fish, flatfish (flounder and sole species), raw"
 state = "raw"
 kcal = 70
 protein_g = 12.4
@@ -4967,7 +5526,8 @@ iron_mg = 0.18
 
 [[nutrients]]
 id = "sorghum-flour"
-fdc_id = 168943  # Sorghum flour, whole-grain
+fdc_id = 168943
+fdc_name = "Sorghum flour, whole-grain"
 state = "dry"
 kcal = 359
 protein_g = 8.4
@@ -4979,7 +5539,8 @@ iron_mg = 3.14
 
 [[nutrients]]
 id = "sour-cream"
-fdc_id = 171257  # Cream, sour, cultured
+fdc_id = 171257
+fdc_name = "Cream, sour, cultured"
 state = "as-sold"
 kcal = 198
 protein_g = 2.4
@@ -4991,7 +5552,8 @@ iron_mg = 0.07
 
 [[nutrients]]
 id = "sourdough"
-fdc_id = 172675  # Bread, french or vienna (includes sourdough)
+fdc_id = 172675
+fdc_name = "Bread, french or vienna (includes sourdough)"
 state = "as-sold"
 kcal = 272
 protein_g = 10.8
@@ -4999,11 +5561,13 @@ carbs_g = 51.9
 fat_g = 2.4
 fibre_g = 2.2
 sugar_g = 4.6
-iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
+iron_mg = 1.4
+iron_note = "unenriched: 172816 Bread, pita, white, unenriched"
 
 [[nutrients]]
 id = "soy-sauce"
-fdc_id = 174277  # Soy sauce made from soy and wheat (shoyu)
+fdc_id = 174277
+fdc_name = "Soy sauce made from soy and wheat (shoyu)"
 state = "as-sold"
 kcal = 53
 protein_g = 8.1
@@ -5015,19 +5579,22 @@ iron_mg = 1.45
 
 [[nutrients]]
 id = "soya-chaap"
-fdc_id = 172475  # Tofu, raw, firm, prepared with calcium sulfate
+fdc_id = 172475
+fdc_name = "Tofu, raw, firm, prepared with calcium sulfate"
 state = "as-sold"
 kcal = 144
 protein_g = 17.3
 carbs_g = 2.8
 fat_g = 8.7
 fibre_g = 2.3
-proxy = true  # no record for soya chaap; the sticks are sold as a wet, ready-cooked soy and wheat dough, closest to firm tofu, not to dry soy flour
+proxy = true
+proxy_reason = "no record for soya chaap; the sticks are sold as a wet, ready-cooked soy and wheat dough, closest to firm tofu, not to dry soy flour"
 iron_mg = 2.66
 
 [[nutrients]]
 id = "soya-chunks"
-fdc_id = 174275  # Soy flour, defatted
+fdc_id = 174275
+fdc_name = "Soy flour, defatted"
 state = "dry"
 kcal = 327
 protein_g = 51.5
@@ -5035,12 +5602,14 @@ carbs_g = 33.9
 fat_g = 1.2
 fibre_g = 17.5
 sugar_g = 16.4
-proxy = true  # closest record: defatted soy flour (soya chunks are extruded defatted soy flour)
+proxy = true
+proxy_reason = "closest record: defatted soy flour (soya chunks are extruded defatted soy flour)"
 iron_mg = 9.24
 
 [[nutrients]]
 id = "soybean-sprouts"
-fdc_id = 169284  # Soybeans, mature seeds, sprouted, raw
+fdc_id = 169284
+fdc_name = "Soybeans, mature seeds, sprouted, raw"
 state = "raw"
 kcal = 122
 protein_g = 13.1
@@ -5051,7 +5620,8 @@ iron_mg = 2.1
 
 [[nutrients]]
 id = "spinach"
-fdc_id = 168462  # Spinach, raw
+fdc_id = 168462
+fdc_name = "Spinach, raw"
 state = "raw"
 kcal = 23
 protein_g = 2.9
@@ -5063,7 +5633,8 @@ iron_mg = 2.71
 
 [[nutrients]]
 id = "spring-garlic"
-fdc_id = 169246  # Leeks, (bulb and lower leaf-portion), raw
+fdc_id = 169246
+fdc_name = "Leeks, (bulb and lower leaf-portion), raw"
 state = "raw"
 kcal = 61
 protein_g = 1.5
@@ -5071,12 +5642,14 @@ carbs_g = 14.2
 fat_g = 0.3
 fibre_g = 1.8
 sugar_g = 3.9
-proxy = true  # closest record: leek
+proxy = true
+proxy_reason = "closest record: leek"
 iron_mg = 2.1
 
 [[nutrients]]
 id = "spring-onions"
-fdc_id = 170005  # Onions, spring or scallions (includes tops and bulb), raw
+fdc_id = 170005
+fdc_name = "Onions, spring or scallions (includes tops and bulb), raw"
 state = "raw"
 kcal = 32
 protein_g = 1.8
@@ -5088,18 +5661,21 @@ iron_mg = 1.48
 
 [[nutrients]]
 id = "spring-roll-wrappers"
-fdc_id = 172802  # Wonton wrappers (includes egg roll wrappers)
+fdc_id = 172802
+fdc_name = "Wonton wrappers (includes egg roll wrappers)"
 state = "as-sold"
 kcal = 291
 protein_g = 9.8
 carbs_g = 57.9
 fat_g = 1.5
 fibre_g = 1.8
-iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
+iron_mg = 1.4
+iron_note = "unenriched: 172816 Bread, pita, white, unenriched"
 
 [[nutrients]]
 id = "sprinkles"
-fdc_id = 167990  # Candies, hard
+fdc_id = 167990
+fdc_name = "Candies, hard"
 state = "as-sold"
 kcal = 394
 protein_g = 0
@@ -5107,12 +5683,14 @@ carbs_g = 98
 fat_g = 0.2
 fibre_g = 0
 sugar_g = 62.9
-proxy = true  # closest record: hard candies
+proxy = true
+proxy_reason = "closest record: hard candies"
 iron_mg = 0.3
 
 [[nutrients]]
 id = "sprouted-mung-beans"
-fdc_id = 169957  # Mung beans, mature seeds, sprouted, raw
+fdc_id = 169957
+fdc_name = "Mung beans, mature seeds, sprouted, raw"
 state = "raw"
 kcal = 30
 protein_g = 3
@@ -5124,7 +5702,8 @@ iron_mg = 0.91
 
 [[nutrients]]
 id = "squid"
-fdc_id = 174223  # Mollusks, squid, mixed species, raw
+fdc_id = 174223
+fdc_name = "Mollusks, squid, mixed species, raw"
 state = "raw"
 kcal = 92
 protein_g = 15.6
@@ -5136,7 +5715,8 @@ iron_mg = 0.68
 
 [[nutrients]]
 id = "sriracha"
-fdc_id = 171186  # Sauce, hot chile, sriracha
+fdc_id = 171186
+fdc_name = "Sauce, hot chile, sriracha"
 state = "as-sold"
 kcal = 93
 protein_g = 1.9
@@ -5148,7 +5728,8 @@ iron_mg = 1.64
 
 [[nutrients]]
 id = "strawberries"
-fdc_id = 167762  # Strawberries, raw
+fdc_id = 167762
+fdc_name = "Strawberries, raw"
 state = "raw"
 kcal = 32
 protein_g = 0.7
@@ -5160,7 +5741,8 @@ iron_mg = 0.41
 
 [[nutrients]]
 id = "sugar"
-fdc_id = 169655  # Sugars, granulated
+fdc_id = 169655
+fdc_name = "Sugars, granulated"
 state = "as-sold"
 kcal = 387
 protein_g = 0
@@ -5172,7 +5754,8 @@ iron_mg = 0.05
 
 [[nutrients]]
 id = "sun-dried-tomatoes"
-fdc_id = 169384  # Tomatoes, sun-dried, packed in oil, drained
+fdc_id = 169384
+fdc_name = "Tomatoes, sun-dried, packed in oil, drained"
 state = "as-sold"
 kcal = 213
 protein_g = 5.1
@@ -5183,7 +5766,8 @@ iron_mg = 2.68
 
 [[nutrients]]
 id = "sundakkai-vathal"
-fdc_id = 168567  # Tomatoes, sun-dried
+fdc_id = 168567
+fdc_name = "Tomatoes, sun-dried"
 state = "dry"
 kcal = 258
 protein_g = 14.1
@@ -5191,12 +5775,14 @@ carbs_g = 55.8
 fat_g = 3
 fibre_g = 12.3
 sugar_g = 37.6
-proxy = true  # no record for turkey berries; sun-dried tomato, a sun-dried nightshade fruit, stands in
+proxy = true
+proxy_reason = "no record for turkey berries; sun-dried tomato, a sun-dried nightshade fruit, stands in"
 iron_mg = 9.09
 
 [[nutrients]]
 id = "sunflower-seeds"
-fdc_id = 170562  # Seeds, sunflower seed kernels, dried
+fdc_id = 170562
+fdc_name = "Seeds, sunflower seed kernels, dried"
 state = "dry"
 kcal = 584
 protein_g = 20.8
@@ -5208,7 +5794,8 @@ iron_mg = 5.25
 
 [[nutrients]]
 id = "sushi-rice"
-fdc_id = 168931  # Rice, white, short-grain, raw, unenriched
+fdc_id = 168931
+fdc_name = "Rice, white, short-grain, raw, unenriched"
 state = "dry"
 kcal = 358
 protein_g = 6.5
@@ -5218,7 +5805,8 @@ iron_mg = 0.8
 
 [[nutrients]]
 id = "swede"
-fdc_id = 168454  # Rutabagas, raw
+fdc_id = 168454
+fdc_name = "Rutabagas, raw"
 state = "raw"
 kcal = 37
 protein_g = 1.08
@@ -5230,7 +5818,8 @@ iron_mg = 0.44
 
 [[nutrients]]
 id = "sweet-chilli-sauce"
-fdc_id = 174066  # Sauce, sweet and sour, ready-to-serve
+fdc_id = 174066
+fdc_name = "Sauce, sweet and sour, ready-to-serve"
 state = "as-sold"
 kcal = 154
 protein_g = 0.3
@@ -5238,12 +5827,14 @@ carbs_g = 38.2
 fat_g = 0
 fibre_g = 0.1
 sugar_g = 18.8
-proxy = true  # closest record: sweet and sour sauce
+proxy = true
+proxy_reason = "closest record: sweet and sour sauce"
 iron_mg = 0.21
 
 [[nutrients]]
 id = "sweet-potato"
-fdc_id = 168482  # Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)
+fdc_id = 168482
+fdc_name = "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)"
 state = "raw"
 kcal = 86
 protein_g = 1.6
@@ -5255,7 +5846,8 @@ iron_mg = 0.61
 
 [[nutrients]]
 id = "sweet-potato-noodles"
-fdc_id = 174258  # Noodles, chinese, cellophane or long rice (mung beans), dehydrated
+fdc_id = 174258
+fdc_name = "Noodles, chinese, cellophane or long rice (mung beans), dehydrated"
 state = "dry"
 kcal = 351
 protein_g = 0.2
@@ -5263,12 +5855,14 @@ carbs_g = 86.1
 fat_g = 0.1
 fibre_g = 0.5
 sugar_g = 0
-proxy = true  # closest record: mung bean glass noodles
+proxy = true
+proxy_reason = "closest record: mung bean glass noodles"
 iron_mg = 2.17
 
 [[nutrients]]
 id = "sweetcorn"
-fdc_id = 168398  # Corn, sweet, yellow, frozen, kernels cut off cob, unprepared (Includes foods for USDA's Food Distribution Program)
+fdc_id = 168398
+fdc_name = "Corn, sweet, yellow, frozen, kernels cut off cob, unprepared (Includes foods for USDA's Food Distribution Program)"
 state = "raw"
 kcal = 88
 protein_g = 3
@@ -5280,7 +5874,8 @@ iron_mg = 0.42
 
 [[nutrients]]
 id = "tahini"
-fdc_id = 170189  # Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)
+fdc_id = 170189
+fdc_name = "Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)"
 state = "as-sold"
 kcal = 595
 protein_g = 17
@@ -5292,19 +5887,22 @@ iron_mg = 8.95
 
 [[nutrients]]
 id = "tamarind-chutney"
-fdc_id = 172879  # Sauce, plum, ready-to-serve
+fdc_id = 172879
+fdc_name = "Sauce, plum, ready-to-serve"
 state = "as-sold"
 kcal = 184
 protein_g = 0.9
 carbs_g = 42.8
 fat_g = 1
 fibre_g = 0.7
-proxy = true  # closest record: plum sauce
+proxy = true
+proxy_reason = "closest record: plum sauce"
 iron_mg = 1.43
 
 [[nutrients]]
 id = "tapioca-starch"
-fdc_id = 169717  # Tapioca, pearl, dry
+fdc_id = 169717
+fdc_name = "Tapioca, pearl, dry"
 state = "dry"
 kcal = 358
 protein_g = 0.2
@@ -5312,12 +5910,14 @@ carbs_g = 88.7
 fat_g = 0
 fibre_g = 0.9
 sugar_g = 3.4
-proxy = true  # closest record: pearl tapioca
+proxy = true
+proxy_reason = "closest record: pearl tapioca"
 iron_mg = 1.58
 
 [[nutrients]]
 id = "tartar-sauce"
-fdc_id = 171826  # Sauce, tartar, ready-to-serve
+fdc_id = 171826
+fdc_name = "Sauce, tartar, ready-to-serve"
 state = "as-sold"
 kcal = 211
 protein_g = 1
@@ -5329,7 +5929,8 @@ iron_mg = 0.25
 
 [[nutrients]]
 id = "tempeh"
-fdc_id = 174272  # Tempeh
+fdc_id = 174272
+fdc_name = "Tempeh"
 state = "as-sold"
 kcal = 192
 protein_g = 20.3
@@ -5339,7 +5940,8 @@ iron_mg = 2.7
 
 [[nutrients]]
 id = "tender-coconut"
-fdc_id = 170174  # Nuts, coconut water (liquid from coconuts)
+fdc_id = 170174
+fdc_name = "Nuts, coconut water (liquid from coconuts)"
 state = "raw"
 kcal = 19
 protein_g = 0.7
@@ -5347,12 +5949,13 @@ carbs_g = 3.7
 fat_g = 0.2
 fibre_g = 1.1
 sugar_g = 2.6
-# coconut water; a piece is one coconut's water
 iron_mg = 0.29
+note = "coconut water; a piece is one coconut's water"
 
 [[nutrients]]
 id = "teriyaki-sauce"
-fdc_id = 171167  # Sauce, teriyaki, ready-to-serve
+fdc_id = 171167
+fdc_name = "Sauce, teriyaki, ready-to-serve"
 state = "as-sold"
 kcal = 89
 protein_g = 5.9
@@ -5364,7 +5967,8 @@ iron_mg = 1.7
 
 [[nutrients]]
 id = "thai-curry-paste"
-fdc_id = 171186  # Sauce, hot chile, sriracha
+fdc_id = 171186
+fdc_name = "Sauce, hot chile, sriracha"
 state = "as-sold"
 kcal = 93
 protein_g = 1.9
@@ -5372,12 +5976,14 @@ carbs_g = 19.2
 fat_g = 0.9
 fibre_g = 2.2
 sugar_g = 15.1
-proxy = true  # closest record: sriracha
+proxy = true
+proxy_reason = "closest record: sriracha"
 iron_mg = 1.64
 
 [[nutrients]]
 id = "tinda"
-fdc_id = 170487  # Squash, summer, all varieties, raw
+fdc_id = 170487
+fdc_name = "Squash, summer, all varieties, raw"
 state = "raw"
 kcal = 16
 protein_g = 1.2
@@ -5385,12 +5991,14 @@ carbs_g = 3.4
 fat_g = 0.2
 fibre_g = 1.1
 sugar_g = 2.2
-proxy = true  # closest record: summer squash
+proxy = true
+proxy_reason = "closest record: summer squash"
 iron_mg = 0.35
 
 [[nutrients]]
 id = "toasted-sesame-oil"
-fdc_id = 171016  # Oil, sesame, salad or cooking
+fdc_id = 171016
+fdc_name = "Oil, sesame, salad or cooking"
 state = "as-sold"
 kcal = 884
 protein_g = 0
@@ -5402,7 +6010,8 @@ iron_mg = 0
 
 [[nutrients]]
 id = "tofu"
-fdc_id = 172475  # Tofu, raw, firm, prepared with calcium sulfate
+fdc_id = 172475
+fdc_name = "Tofu, raw, firm, prepared with calcium sulfate"
 state = "as-sold"
 kcal = 144
 protein_g = 17.3
@@ -5413,7 +6022,8 @@ iron_mg = 2.66
 
 [[nutrients]]
 id = "tomato"
-fdc_id = 170457  # Tomatoes, red, ripe, raw, year round average
+fdc_id = 170457
+fdc_name = "Tomatoes, red, ripe, raw, year round average"
 state = "raw"
 kcal = 18
 protein_g = 0.9
@@ -5425,7 +6035,8 @@ iron_mg = 0.27
 
 [[nutrients]]
 id = "tomato-paste"
-fdc_id = 170459  # Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)
+fdc_id = 170459
+fdc_name = "Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)"
 state = "as-sold"
 kcal = 82
 protein_g = 4.3
@@ -5437,7 +6048,8 @@ iron_mg = 2.98
 
 [[nutrients]]
 id = "toor-dal"
-fdc_id = 172436  # Pigeon peas (red gram), mature seeds, raw
+fdc_id = 172436
+fdc_name = "Pigeon peas (red gram), mature seeds, raw"
 state = "dry"
 kcal = 343
 protein_g = 21.7
@@ -5448,7 +6060,8 @@ iron_mg = 5.23
 
 [[nutrients]]
 id = "turkey"
-fdc_id = 171480  # Turkey, whole, meat only, raw
+fdc_id = 171480
+fdc_name = "Turkey, whole, meat only, raw"
 state = "raw"
 kcal = 115
 protein_g = 22.64
@@ -5460,7 +6073,8 @@ iron_mg = 0.86
 
 [[nutrients]]
 id = "turnip"
-fdc_id = 170465  # Turnips, raw
+fdc_id = 170465
+fdc_name = "Turnips, raw"
 state = "raw"
 kcal = 28
 protein_g = 0.9
@@ -5472,7 +6086,8 @@ iron_mg = 0.3
 
 [[nutrients]]
 id = "twarog"
-fdc_id = 172181  # Cheese, cottage, nonfat, uncreamed, dry, large or small curd
+fdc_id = 172181
+fdc_name = "Cheese, cottage, nonfat, uncreamed, dry, large or small curd"
 state = "as-sold"
 kcal = 72
 protein_g = 10.34
@@ -5480,12 +6095,14 @@ carbs_g = 6.66
 fat_g = 0.29
 fibre_g = 0
 sugar_g = 1.85
-proxy = true  # closest record: dry curd cottage cheese (farmer's cheese); SR Legacy has no twarog
+proxy = true
+proxy_reason = "closest record: dry curd cottage cheese (farmer's cheese); SR Legacy has no twarog"
 iron_mg = 0.15
 
 [[nutrients]]
 id = "udon"
-fdc_id = 169737  # Pasta, cooked, enriched, without added salt
+fdc_id = 169737
+fdc_name = "Pasta, cooked, enriched, without added salt"
 state = "as-sold"
 kcal = 158
 protein_g = 5.8
@@ -5493,12 +6110,15 @@ carbs_g = 30.9
 fat_g = 0.9
 fibre_g = 1.8
 sugar_g = 0.6
-proxy = true  # closest record: cooked pasta
-iron_mg = 0.5  # unenriched: 168928 Pasta, cooked, unenriched, without added salt
+proxy = true
+proxy_reason = "closest record: cooked pasta"
+iron_mg = 0.5
+iron_note = "unenriched: 168928 Pasta, cooked, unenriched, without added salt"
 
 [[nutrients]]
 id = "urad-dal"
-fdc_id = 174259  # Mungo beans, mature seeds, raw
+fdc_id = 174259
+fdc_name = "Mungo beans, mature seeds, raw"
 state = "dry"
 kcal = 341
 protein_g = 25.2
@@ -5509,7 +6129,8 @@ iron_mg = 7.57
 
 [[nutrients]]
 id = "vanilla-ice-cream"
-fdc_id = 167575  # Ice creams, vanilla
+fdc_id = 167575
+fdc_name = "Ice creams, vanilla"
 state = "as-sold"
 kcal = 207
 protein_g = 3.5
@@ -5521,7 +6142,8 @@ iron_mg = 0.09
 
 [[nutrients]]
 id = "veal"
-fdc_id = 173815  # Veal, composite of trimmed retail cuts, separable lean and fat, raw
+fdc_id = 173815
+fdc_name = "Veal, composite of trimmed retail cuts, separable lean and fat, raw"
 state = "raw"
 kcal = 144
 protein_g = 19.4
@@ -5532,7 +6154,8 @@ iron_mg = 0.83
 
 [[nutrients]]
 id = "vegetable-stock"
-fdc_id = 171583  # Soup, vegetable broth, ready to serve
+fdc_id = 171583
+fdc_name = "Soup, vegetable broth, ready to serve"
 state = "as-sold"
 kcal = 5
 protein_g = 0.2
@@ -5544,7 +6167,8 @@ iron_mg = 0.06
 
 [[nutrients]]
 id = "vegetarian-hard-cheese"
-fdc_id = 170848  # Cheese, parmesan, hard
+fdc_id = 170848
+fdc_name = "Cheese, parmesan, hard"
 state = "as-sold"
 kcal = 392
 protein_g = 35.75
@@ -5552,12 +6176,14 @@ carbs_g = 3.22
 fat_g = 25
 fibre_g = 0
 sugar_g = 0.11
-proxy = true  # closest record: parmesan; the vegetarian hard cheeses are made the same way with microbial rennet
+proxy = true
+proxy_reason = "closest record: parmesan; the vegetarian hard cheeses are made the same way with microbial rennet"
 iron_mg = 0.82
 
 [[nutrients]]
 id = "vegetarian-oyster-sauce"
-fdc_id = 174529  # Sauce, oyster, ready-to-serve
+fdc_id = 174529
+fdc_name = "Sauce, oyster, ready-to-serve"
 state = "as-sold"
 kcal = 51
 protein_g = 1.4
@@ -5565,12 +6191,14 @@ carbs_g = 10.9
 fat_g = 0.2
 fibre_g = 0.3
 sugar_g = 0
-proxy = true  # no record for the mushroom-based sauce; it is made to match oyster sauce in sugar, salt and starch
+proxy = true
+proxy_reason = "no record for the mushroom-based sauce; it is made to match oyster sauce in sugar, salt and starch"
 iron_mg = 0.18
 
 [[nutrients]]
 id = "vegetarian-thai-red-curry-paste"
-fdc_id = 171186  # Sauce, hot chile, sriracha
+fdc_id = 171186
+fdc_name = "Sauce, hot chile, sriracha"
 state = "as-sold"
 kcal = 93
 protein_g = 1.93
@@ -5578,12 +6206,14 @@ carbs_g = 19.16
 fat_g = 0.93
 fibre_g = 2.2
 sugar_g = 15.11
-proxy = true  # closest record: sriracha; SR Legacy has no Thai curry paste
+proxy = true
+proxy_reason = "closest record: sriracha; SR Legacy has no Thai curry paste"
 iron_mg = 1.64
 
 [[nutrients]]
 id = "wakame"
-fdc_id = 170496  # Seaweed, wakame, raw
+fdc_id = 170496
+fdc_name = "Seaweed, wakame, raw"
 state = "raw"
 kcal = 45
 protein_g = 3
@@ -5595,7 +6225,8 @@ iron_mg = 2.18
 
 [[nutrients]]
 id = "walnuts"
-fdc_id = 170187  # Nuts, walnuts, english
+fdc_id = 170187
+fdc_name = "Nuts, walnuts, english"
 state = "dry"
 kcal = 654
 protein_g = 15.2
@@ -5607,7 +6238,8 @@ iron_mg = 2.91
 
 [[nutrients]]
 id = "wasabi"
-fdc_id = 171831  # Wasabi
+fdc_id = 171831
+fdc_name = "Wasabi"
 state = "as-sold"
 kcal = 292
 protein_g = 2.23
@@ -5619,7 +6251,8 @@ iron_mg = 0.5
 
 [[nutrients]]
 id = "watercress"
-fdc_id = 170068  # Watercress, raw
+fdc_id = 170068
+fdc_name = "Watercress, raw"
 state = "raw"
 kcal = 11
 protein_g = 2.3
@@ -5631,7 +6264,8 @@ iron_mg = 0.2
 
 [[nutrients]]
 id = "watermelon"
-fdc_id = 167765  # Watermelon, raw
+fdc_id = 167765
+fdc_name = "Watermelon, raw"
 state = "raw"
 kcal = 30
 protein_g = 0.6
@@ -5643,7 +6277,8 @@ iron_mg = 0.24
 
 [[nutrients]]
 id = "wheat-noodles"
-fdc_id = 168927  # Pasta, dry, unenriched
+fdc_id = 168927
+fdc_name = "Pasta, dry, unenriched"
 state = "dry"
 kcal = 371
 protein_g = 13.04
@@ -5651,12 +6286,14 @@ carbs_g = 74.67
 fat_g = 1.51
 fibre_g = 3.2
 sugar_g = 2.67
-proxy = true  # closest record: dry unenriched pasta, the same wheat flour and water; SR Legacy has no plain Chinese wheat noodles
+proxy = true
+proxy_reason = "closest record: dry unenriched pasta, the same wheat flour and water; SR Legacy has no plain Chinese wheat noodles"
 iron_mg = 1.3
 
 [[nutrients]]
 id = "whipping-cream"
-fdc_id = 170859  # Cream, fluid, heavy whipping
+fdc_id = 170859
+fdc_name = "Cream, fluid, heavy whipping"
 state = "as-sold"
 kcal = 340
 protein_g = 2.8
@@ -5668,7 +6305,8 @@ iron_mg = 0.1
 
 [[nutrients]]
 id = "white-bread"
-fdc_id = 174924  # Bread, white, commercially prepared (includes soft bread crumbs)
+fdc_id = 174924
+fdc_name = "Bread, white, commercially prepared (includes soft bread crumbs)"
 state = "as-sold"
 kcal = 266
 protein_g = 8.8
@@ -5676,11 +6314,13 @@ carbs_g = 49.4
 fat_g = 3.3
 fibre_g = 2.7
 sugar_g = 5.7
-iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
+iron_mg = 1.4
+iron_note = "unenriched: 172816 Bread, pita, white, unenriched"
 
 [[nutrients]]
 id = "white-chocolate"
-fdc_id = 167571  # Candies, white chocolate
+fdc_id = 167571
+fdc_name = "Candies, white chocolate"
 state = "as-sold"
 kcal = 539
 protein_g = 5.9
@@ -5692,7 +6332,8 @@ iron_mg = 0.24
 
 [[nutrients]]
 id = "white-vinegar"
-fdc_id = 172237  # Vinegar, distilled
+fdc_id = 172237
+fdc_name = "Vinegar, distilled"
 state = "as-sold"
 kcal = 18
 protein_g = 0
@@ -5704,7 +6345,8 @@ iron_mg = 0.03
 
 [[nutrients]]
 id = "white-wine-vinegar"
-fdc_id = 172240  # Vinegar, red wine
+fdc_id = 172240
+fdc_name = "Vinegar, red wine"
 state = "as-sold"
 kcal = 19
 protein_g = 0
@@ -5712,12 +6354,14 @@ carbs_g = 0.3
 fat_g = 0
 fibre_g = 0
 sugar_g = 0
-proxy = true  # closest record: red wine vinegar
+proxy = true
+proxy_reason = "closest record: red wine vinegar"
 iron_mg = 0.45
 
 [[nutrients]]
 id = "whole-masoor"
-fdc_id = 172420  # Lentils, raw
+fdc_id = 172420
+fdc_name = "Lentils, raw"
 state = "dry"
 kcal = 352
 protein_g = 24.6
@@ -5729,7 +6373,8 @@ iron_mg = 6.51
 
 [[nutrients]]
 id = "whole-urad"
-fdc_id = 174259  # Mungo beans, mature seeds, raw
+fdc_id = 174259
+fdc_name = "Mungo beans, mature seeds, raw"
 state = "dry"
 kcal = 341
 protein_g = 25.2
@@ -5740,7 +6385,8 @@ iron_mg = 7.57
 
 [[nutrients]]
 id = "whole-wheat-flour"
-fdc_id = 168893  # Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)
+fdc_id = 168893
+fdc_name = "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
 state = "dry"
 kcal = 340
 protein_g = 13.2
@@ -5752,7 +6398,8 @@ iron_mg = 3.6
 
 [[nutrients]]
 id = "wholegrain-mustard"
-fdc_id = 172234  # Mustard, prepared, yellow
+fdc_id = 172234
+fdc_name = "Mustard, prepared, yellow"
 state = "as-sold"
 kcal = 60
 protein_g = 3.7
@@ -5760,23 +6407,27 @@ carbs_g = 5.8
 fat_g = 3.3
 fibre_g = 4
 sugar_g = 0.9
-proxy = true  # closest record: yellow mustard
+proxy = true
+proxy_reason = "closest record: yellow mustard"
 iron_mg = 1.61
 
 [[nutrients]]
 id = "wonton-wrappers"
-fdc_id = 172802  # Wonton wrappers (includes egg roll wrappers)
+fdc_id = 172802
+fdc_name = "Wonton wrappers (includes egg roll wrappers)"
 state = "as-sold"
 kcal = 291
 protein_g = 9.8
 carbs_g = 57.9
 fat_g = 1.5
 fibre_g = 1.8
-iron_mg = 1.4  # unenriched: 172816 Bread, pita, white, unenriched
+iron_mg = 1.4
+iron_note = "unenriched: 172816 Bread, pita, white, unenriched"
 
 [[nutrients]]
 id = "worcestershire-sauce"
-fdc_id = 171610  # Sauce, worcestershire
+fdc_id = 171610
+fdc_name = "Sauce, worcestershire"
 state = "as-sold"
 kcal = 77
 protein_g = 0
@@ -5788,7 +6439,8 @@ iron_mg = 5.3
 
 [[nutrients]]
 id = "ya-cai"
-fdc_id = 169279  # Sauerkraut, canned, solids and liquids
+fdc_id = 169279
+fdc_name = "Sauerkraut, canned, solids and liquids"
 state = "as-sold"
 kcal = 19
 protein_g = 0.91
@@ -5796,12 +6448,14 @@ carbs_g = 4.28
 fat_g = 0.14
 fibre_g = 2.9
 sugar_g = 1.78
-proxy = true  # closest record: sauerkraut, salted fermented greens; SR Legacy has no ya cai
+proxy = true
+proxy_reason = "closest record: sauerkraut, salted fermented greens; SR Legacy has no ya cai"
 iron_mg = 1.47
 
 [[nutrients]]
 id = "yellow-curry-paste"
-fdc_id = 171186  # Sauce, hot chile, sriracha
+fdc_id = 171186
+fdc_name = "Sauce, hot chile, sriracha"
 state = "as-sold"
 kcal = 93
 protein_g = 1.93
@@ -5809,12 +6463,14 @@ carbs_g = 19.16
 fat_g = 0.93
 fibre_g = 2.2
 sugar_g = 15.11
-proxy = true  # closest record: sriracha, as for thai-curry-paste; SR Legacy has no Thai yellow curry paste
+proxy = true
+proxy_reason = "closest record: sriracha, as for thai-curry-paste; SR Legacy has no Thai yellow curry paste"
 iron_mg = 1.64
 
 [[nutrients]]
 id = "yellow-mustard"
-fdc_id = 172234  # Mustard, prepared, yellow
+fdc_id = 172234
+fdc_name = "Mustard, prepared, yellow"
 state = "as-sold"
 kcal = 60
 protein_g = 3.7
@@ -5826,7 +6482,8 @@ iron_mg = 1.61
 
 [[nutrients]]
 id = "yellow-split-peas"
-fdc_id = 172428  # Peas, green, split, mature seeds, raw
+fdc_id = 172428
+fdc_name = "Peas, green, split, mature seeds, raw"
 state = "dry"
 kcal = 364
 protein_g = 23.1
@@ -5838,7 +6495,8 @@ iron_mg = 4.73
 
 [[nutrients]]
 id = "zucchini"
-fdc_id = 169291  # Squash, summer, zucchini, includes skin, raw
+fdc_id = 169291
+fdc_name = "Squash, summer, zucchini, includes skin, raw"
 state = "raw"
 kcal = 17
 protein_g = 1.2
