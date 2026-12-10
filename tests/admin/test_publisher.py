@@ -1,0 +1,543 @@
+"""The publisher and publish_changeset() (ADR-0028 phase 3a).
+
+Every write goes through the logins production uses: the admin as
+`recipe_admin` (read-only by default), the publisher as `recipe_publisher`.
+So these tests also prove the grants: the admin can only ask, and only the
+publisher's call of the database function changes what users see.
+"""
+
+import asyncio
+import copy
+from collections.abc import AsyncIterator, Iterator
+from datetime import UTC, datetime
+from typing import Any
+from uuid import UUID
+
+import pytest
+from sqlalchemy import insert, select, text, update
+from sqlalchemy.exc import DBAPIError
+from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
+
+from recipe_app.admin.access import Person, Role
+from recipe_app.admin.editing import Editing
+from recipe_app.admin.store import AdminStore
+from recipe_app.domain.book import RecipeBook
+from recipe_app.domain.catalog import IngredientCatalog
+from recipe_app.infra import tables
+from recipe_app.infra.authoring import read_published
+from recipe_app.infra.documents import Documents, load_documents
+from recipe_app.infra.sync import sync
+from recipe_app.publisher import (
+    changeset_drafts,
+    fingerprint,
+    publish_pending,
+    publish_request,
+    refuse_stale,
+)
+from tests.databases import (
+    admin,
+    create_database,
+    database_server,
+    drop_database,
+    migrate,
+)
+from tests.domain.factories import DATA_DIR
+
+pytestmark = pytest.mark.anyio
+
+WRITER = Person("writer@example.com", Role.WRITER)
+REVIEWER = Person("reviewer@example.com", Role.REVIEWER)
+PUBLISHER = Person("publisher@example.com", Role.PUBLISHER)
+OWNER = Person("owner@example.com", Role.OWNER)
+
+ROLE = """
+DO $$
+BEGIN
+    CREATE ROLE {name} NOLOGIN;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END
+$$
+"""
+READS = (
+    "GRANT SELECT ON recipe_heads, recipe_versions, ingredient_heads, "
+    "ingredient_versions, audit_log, publish_log, categories TO recipe_admin"
+)
+
+
+@pytest.fixture(scope="module")
+def documents() -> Documents:
+    return load_documents(DATA_DIR)
+
+
+@pytest.fixture(scope="module")
+def database_url(
+    real_catalog: IngredientCatalog, seed_book: RecipeBook, documents: Documents
+) -> Iterator[str]:
+    server = database_server()
+    url = create_database(server)
+    try:
+        for name in ("recipe_admin", "recipe_publisher"):
+            asyncio.run(admin(url, ROLE.format(name=name)))
+        migrate(url)
+        asyncio.run(admin(url, READS))
+
+        async def seed() -> None:
+            engine = create_async_engine(url)
+            try:
+                await sync(
+                    engine,
+                    real_catalog,
+                    seed_book.recipes,
+                    now=datetime.now(UTC),
+                    content=seed_book.content,
+                    documents=documents,
+                )
+            finally:
+                await engine.dispose()
+
+        asyncio.run(seed())
+        # The flip (phase 3a): from here the database is the source.
+        asyncio.run(admin(url, "UPDATE catalog_state SET recipes_source = 'database'"))
+        yield url
+    finally:
+        drop_database(server, url)
+
+
+def _as(url: str, role: str, *, read_only: bool) -> AsyncEngine:
+    """Connected as `role` from the start: a startup parameter, so no
+    rollback can undo it (a SET ROLE inside a transaction would be)."""
+    settings = {"role": role}
+    if read_only:
+        settings["default_transaction_read_only"] = "on"
+    return create_async_engine(url, connect_args={"server_settings": settings})
+
+
+@pytest.fixture
+async def admin_engine(database_url: str) -> AsyncIterator[AsyncEngine]:
+    engine = _as(database_url, "recipe_admin", read_only=True)
+    yield engine
+    await engine.dispose()
+
+
+@pytest.fixture
+async def publisher(database_url: str) -> AsyncIterator[AsyncEngine]:
+    engine = _as(database_url, "recipe_publisher", read_only=False)
+    yield engine
+    await engine.dispose()
+
+
+@pytest.fixture
+async def owner(database_url: str) -> AsyncIterator[AsyncEngine]:
+    engine = create_async_engine(database_url)
+    yield engine
+    await engine.dispose()
+
+
+@pytest.fixture
+def editing(admin_engine: AsyncEngine) -> Editing:
+    return Editing(AdminStore(admin_engine))
+
+
+def _recipe(documents: Documents, name: str) -> tuple[UUID, dict[str, Any]]:
+    found = next(r for r in documents.recipes if r.document["name"] == name)
+    return UUID(found.id), copy.deepcopy(dict(found.document))
+
+
+def _coconut_oil(document: dict[str, Any]) -> dict[str, Any]:
+    for item in document["ingredients"]:
+        if item["id"] == "ghee":
+            item["id"] = "coconut-oil"
+    document["steps"] = [s.replace("ghee", "coconut oil") for s in document["steps"]]
+    return document
+
+
+def _reworded(document: dict[str, Any]) -> dict[str, Any]:
+    document["steps"][-1] = document["steps"][-1].rstrip(".") + ", and serve hot."
+    return document
+
+
+async def _submitted(
+    editing: Editing, author: Person, edits: list[tuple[UUID, dict[str, Any]]]
+) -> tuple[UUID, list[str]]:
+    changeset = await editing.open_changeset(author, "Publisher test")
+    for recipe, document in edits:
+        version = await editing.start_draft(author, recipe)
+        await editing.save_draft(author, recipe, version, document)
+        await editing.add_recipe(author, changeset, recipe)
+    detail = await editing.submit(author, changeset)
+    return changeset, list(detail.changeset.report["looser_lines"])  # type: ignore[index]
+
+
+async def _request(
+    admin_engine: AsyncEngine, changeset: UUID, person: Person, reason: str = ""
+) -> UUID:
+    async with admin_engine.begin() as connection:
+        await connection.execute(text("SET TRANSACTION READ WRITE"))
+        request: UUID = (
+            await connection.execute(
+                insert(tables.publish_requests)
+                .values(
+                    changeset_id=changeset,
+                    requested_by=person.email,
+                    requested_at=datetime.now(UTC),
+                    reason=reason,
+                )
+                .returning(tables.publish_requests.c.id)
+            )
+        ).scalar_one()
+    return request
+
+
+async def _execute(engine: AsyncEngine, statement: Any) -> None:
+    async with engine.begin() as connection:
+        await connection.execute(text("SET TRANSACTION READ WRITE"))
+        await connection.execute(statement)
+
+
+async def _row(owner: AsyncEngine, table: Any, *where: Any) -> Any:
+    async with owner.connect() as connection:
+        return (await connection.execute(select(table).where(*where))).one()
+
+
+async def test_a_reviewed_change_goes_live_with_its_versions_log_and_audit(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    owner: AsyncEngine,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Vegetable Upma")
+    changeset, lines = await _submitted(
+        editing, WRITER, [(recipe, _coconut_oil(document))]
+    )
+    assert lines
+    for line in lines:
+        await editing.tick(REVIEWER, changeset, line, "")
+    request = await _request(admin_engine, changeset, PUBLISHER)
+
+    [outcome] = await publish_pending(publisher)
+
+    assert outcome.published, outcome.message
+    assert outcome.request == request
+    # What users read: the read model now has the edit.
+    async with owner.connect() as connection:
+        live = (
+            await connection.execute(
+                select(tables.recipes.c.diet).where(tables.recipes.c.id == recipe)
+            )
+        ).scalar_one()
+        ingredients = (
+            await connection.scalars(
+                select(tables.recipe_ingredients.c.ingredient_id)
+                .where(tables.recipe_ingredients.c.recipe_id == recipe)
+                .order_by(tables.recipe_ingredients.c.position)
+            )
+        ).all()
+        steps = (
+            await connection.scalars(
+                select(tables.recipe_steps.c.text)
+                .where(tables.recipe_steps.c.recipe_id == recipe)
+                .order_by(tables.recipe_steps.c.position)
+            )
+        ).all()
+        versions = (
+            await connection.execute(
+                select(
+                    tables.recipe_versions.c.version,
+                    tables.recipe_versions.c.status,
+                    tables.recipe_versions.c.publisher,
+                )
+                .where(tables.recipe_versions.c.recipe_id == recipe)
+                .order_by(tables.recipe_versions.c.version)
+            )
+        ).all()
+        head = (
+            await connection.execute(
+                select(tables.recipe_heads.c.published_version).where(
+                    tables.recipe_heads.c.id == recipe
+                )
+            )
+        ).scalar_one()
+        published = await read_published(connection)
+        audit = (
+            await connection.execute(
+                select(tables.audit_log.c.entity, tables.audit_log.c.actor).where(
+                    tables.audit_log.c.action == "publish"
+                )
+            )
+        ).all()
+    assert live == "vegan"
+    assert "coconut-oil" in ingredients
+    assert "ghee" not in ingredients
+    assert steps == document["steps"]
+    assert [(v.version, v.status, v.publisher) for v in versions] == [
+        (1, "superseded", "git import"),
+        (2, "published", PUBLISHER.email),
+    ]
+    assert head == 2
+    assert next(r for r in published.recipes if r.id == str(recipe)).document == (
+        document
+    )
+    assert sorted(audit) == [
+        ("changeset", PUBLISHER.email),
+        ("recipe", PUBLISHER.email),
+    ]
+    log = await _row(
+        owner, tables.publish_log, tables.publish_log.c.counter == outcome.counter
+    )
+    assert log.recipe_ids == [recipe]
+    done = await _row(
+        owner, tables.publish_requests, tables.publish_requests.c.id == request
+    )
+    assert (done.status, done.publish_counter) == ("published", outcome.counter)
+    assert done.finished_at is not None
+    cs = await _row(owner, tables.changesets, tables.changesets.c.id == changeset)
+    assert cs.status == "published"
+
+
+async def test_an_unconfirmed_looser_line_is_refused_and_nothing_changes(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    owner: AsyncEngine,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Broken Wheat Upma")
+    changeset, lines = await _submitted(
+        editing, WRITER, [(recipe, _coconut_oil(document))]
+    )
+    await editing.tick(REVIEWER, changeset, lines[0], "")
+    assert len(lines) > 1
+    request = await _request(admin_engine, changeset, PUBLISHER)
+
+    [outcome] = await publish_pending(publisher)
+
+    assert not outcome.published
+    assert "not confirmed" in outcome.message
+    refused = await _row(
+        owner, tables.publish_requests, tables.publish_requests.c.id == request
+    )
+    assert (refused.status, refused.outcome) == ("refused", outcome.message)
+    head = await _row(owner, tables.recipe_heads, tables.recipe_heads.c.id == recipe)
+    assert head.published_version == 1
+    cs = await _row(owner, tables.changesets, tables.changesets.c.id == changeset)
+    assert cs.status == "submitted"
+
+
+async def test_no_one_publishes_their_own_work_but_with_a_reason(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Rava Upma")
+    changeset, lines = await _submitted(editing, OWNER, [(recipe, _reworded(document))])
+    assert lines == []
+
+    await _request(admin_engine, changeset, OWNER)
+    [own] = await publish_pending(publisher)
+    assert not own.published
+    assert "needs a reason" in own.message
+
+    await _request(admin_engine, changeset, OWNER, "Only one person on the team")
+    [reasoned] = await publish_pending(publisher)
+    assert reasoned.published, reasoned.message
+
+
+async def test_publishing_is_off_while_recipes_come_from_git(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    database_url: str,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Semiya Upma")
+    changeset, _ = await _submitted(editing, WRITER, [(recipe, _reworded(document))])
+    await _request(admin_engine, changeset, PUBLISHER)
+    await admin(database_url, "UPDATE catalog_state SET recipes_source = 'git'")
+    try:
+        [outcome] = await publish_pending(publisher)
+    finally:
+        await admin(
+            database_url, "UPDATE catalog_state SET recipes_source = 'database'"
+        )
+    assert not outcome.published
+    assert "still come from Git" in outcome.message
+
+
+async def test_the_function_refuses_rows_or_versions_it_was_not_shown(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Oats Upma")
+    changeset, _ = await _submitted(editing, WRITER, [(recipe, _reworded(document))])
+    request = await _request(admin_engine, changeset, PUBLISHER)
+    async with publisher.begin() as connection:
+        await connection.execute(
+            update(tables.publish_requests)
+            .where(tables.publish_requests.c.id == request)
+            .values(status="running", started_at=datetime.now(UTC))
+        )
+        digest = (
+            await connection.execute(
+                select(tables.changesets.c.looser_digest).where(
+                    tables.changesets.c.id == changeset
+                )
+            )
+        ).scalar_one()
+
+    async def call(fingerprint_: str, rows: str) -> None:
+        async with publisher.begin() as connection:
+            await connection.execute(
+                text("SELECT publish_changeset(:r, :f, :d, CAST(:rows AS jsonb))"),
+                {"r": request, "f": fingerprint_, "d": digest, "rows": rows},
+            )
+
+    with pytest.raises(DBAPIError, match="not the versions in changeset"):
+        await call("0" * 64, "{}")
+
+    async with publisher.connect() as connection:
+        drafts = await changeset_drafts(connection, changeset)
+    with pytest.raises(DBAPIError, match="not the recipes of changeset"):
+        await call(fingerprint(drafts), f'{{"recipes": [{{"id": "{UUID(int=1)}"}}]}}')
+
+    # The real call still works afterwards: nothing above changed anything.
+    outcome = await publish_request(publisher, request)
+    assert outcome.published, outcome.message
+
+
+async def test_only_the_publisher_moves_a_request_and_only_the_function_publishes(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Lilva Poha")
+    changeset, _ = await _submitted(editing, WRITER, [(recipe, _reworded(document))])
+    request = await _request(admin_engine, changeset, PUBLISHER)
+
+    def move(**values: Any) -> Any:
+        return (
+            update(tables.publish_requests)
+            .where(tables.publish_requests.c.id == request)
+            .values(**values)
+        )
+
+    # The admin can only ask.
+    with pytest.raises(DBAPIError, match=r"permission denied|may only ask"):
+        await _execute(admin_engine, move(status="running"))
+    with pytest.raises(DBAPIError, match="permission denied"):
+        await _execute(
+            admin_engine,
+            text("SELECT publish_changeset(:r, '', '', '{}')").bindparams(r=request),
+        )
+    # The publisher can't mark a publish itself, nor write what users read.
+    with pytest.raises(DBAPIError, match="permission denied"):
+        await _execute(publisher, move(publish_counter=1))
+    with pytest.raises(DBAPIError, match="can't move from pending to published"):
+        await _execute(publisher, move(status="published"))
+    with pytest.raises(DBAPIError, match="permission denied"):
+        await _execute(
+            publisher,
+            update(tables.recipes)
+            .where(tables.recipes.c.id == recipe)
+            .values(name="Changed"),
+        )
+    [outcome] = await publish_pending(publisher)
+    assert outcome.published, outcome.message
+    with pytest.raises(DBAPIError, match="finished publish request"):
+        await _execute(publisher, move(outcome="rewritten"))
+
+
+async def test_a_tick_by_an_author_without_a_reason_does_not_count(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Jeera Rice")
+    changeset, lines = await _submitted(
+        editing, WRITER, [(recipe, _coconut_oil(document))]
+    )
+    assert lines
+    digest = (await editing.detail(changeset)).changeset.looser_digest
+    # Straight into the table as the admin's login, past the admin's own
+    # check: the writer confirms their own change, with no reason.
+    for line in lines:
+        await _execute(
+            admin_engine,
+            insert(tables.changeset_ticks).values(
+                changeset_id=changeset,
+                line=line,
+                looser_digest=digest,
+                actor=WRITER.email,
+                at=datetime.now(UTC),
+                reason="",
+            ),
+        )
+    await _request(admin_engine, changeset, PUBLISHER)
+
+    [refused] = await publish_pending(publisher)
+    assert not refused.published
+    assert "not confirmed by a reviewer" in refused.message
+
+
+async def test_a_request_a_dead_run_left_running_is_refused_and_can_be_asked_again(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    owner: AsyncEngine,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Ghee Rice")
+    changeset, _ = await _submitted(editing, WRITER, [(recipe, _reworded(document))])
+    stuck = await _request(admin_engine, changeset, PUBLISHER)
+    # A run claimed it an hour ago, then died.
+    await _execute(
+        publisher,
+        update(tables.publish_requests)
+        .where(tables.publish_requests.c.id == stuck)
+        .values(status="running", started_at=text("now() - interval '1 hour'")),
+    )
+    # One in flight per changeset: no new request while it looks running.
+    with pytest.raises(DBAPIError, match="in_flight"):
+        await _request(admin_engine, changeset, PUBLISHER)
+
+    assert await publish_pending(publisher) == []
+
+    done = await _row(
+        owner, tables.publish_requests, tables.publish_requests.c.id == stuck
+    )
+    assert done.status == "refused"
+    assert "stopped before it finished" in done.outcome
+    await _request(admin_engine, changeset, PUBLISHER)
+    [outcome] = await publish_pending(publisher)
+    assert outcome.published, outcome.message
+
+
+async def test_a_request_still_being_published_is_not_swept(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    owner: AsyncEngine,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Phulka")
+    changeset, _ = await _submitted(editing, WRITER, [(recipe, _reworded(document))])
+    request = await _request(admin_engine, changeset, PUBLISHER)
+    await _execute(
+        publisher,
+        update(tables.publish_requests)
+        .where(tables.publish_requests.c.id == request)
+        .values(status="running", started_at=datetime.now(UTC)),
+    )
+
+    assert await refuse_stale(publisher) == 0
+
+    row = await _row(
+        owner, tables.publish_requests, tables.publish_requests.c.id == request
+    )
+    assert row.status == "running"
+    assert (await publish_request(publisher, request)).published

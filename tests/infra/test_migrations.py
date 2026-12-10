@@ -34,6 +34,7 @@ TABLES = {
     "ingredient_versions",
     "audit_log",
     "publish_log",
+    "publish_requests",
     "changesets",
     "changeset_versions",
     "changeset_ticks",

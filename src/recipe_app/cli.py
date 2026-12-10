@@ -1,6 +1,7 @@
 """The `recipe-app` command: `serve` (or no arguments) serves the API;
 `db migrate` applies the migrations; `db sync` loads data; `openapi` prints
-the API's OpenAPI document.
+the API's OpenAPI document; `admin` serves the recipe admin; `publish` runs
+the recipe publisher.
 """
 
 import argparse
@@ -62,6 +63,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         "admin",
         help="serve the recipe admin behind Cloudflare Access (ADR-0028 rule 4)",
     )
+    commands.add_parser(
+        "publish",
+        help="check and publish every pending publish request (needs DATABASE_URL)",
+    )
     args = parser.parse_args(argv)
 
     if args.command in (None, "serve"):
@@ -81,6 +86,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "openapi":
         _print_openapi()
         return 0
+    if args.command == "publish":
+        try:
+            return asyncio.run(_publish())
+        except ConfigError as error:
+            print(error, file=sys.stderr)
+            return 1
     if args.db_command == "migrate":
         try:
             return _migrate()
@@ -92,6 +103,24 @@ def main(argv: Sequence[str] | None = None) -> int:
     except (ConfigError, CatalogError, RecipeError, SyncError, CanonicalError) as error:
         print(error, file=sys.stderr)
         return 1
+
+
+async def _publish() -> int:
+    """The recipe-publisher job (ADR-0028 rule 4): every pending request, in
+    order. A refused request is an outcome, recorded on it, not a failure."""
+    from recipe_app.publisher import publish_pending
+
+    settings = DatabaseSettings.from_env()
+    configure_logging("INFO", "json")
+    engine = create_engine(settings.url)
+    try:
+        outcomes = await publish_pending(engine)
+    finally:
+        await engine.dispose()
+    for outcome in outcomes:
+        print(f"{outcome.request}: {outcome.message}")
+    print(f"{len(outcomes)} publish request(s) handled")
+    return 0
 
 
 def _print_openapi() -> None:

@@ -116,74 +116,10 @@ async def sync(
                 for position, term in enumerate(item.search_terms)
             ],
         )
-        await _upsert(
-            connection,
-            tables.recipes,
-            [
-                {
-                    "id": recipe.id,
-                    "name": recipe.name,
-                    "prep_minutes": recipe.prep_minutes,
-                    "cook_minutes": recipe.cook_minutes,
-                    # Derived, so recomputed on every run (ADR-0005 rule 3).
-                    "diet": recipe.diet.value,
-                    "all_staples": recipe.all_staples,
-                    "core_weight": sum(match_weight(i) for i in recipe.ingredients),
-                    **_wait_columns(recipe),
-                    **_content_columns(content.get(recipe.id)),
-                    **_tag_columns(recipe),
-                    **_nutrition_columns(recipe),
-                }
-                for recipe in recipes
-            ],
-        )
-        await _replace(
-            connection,
-            tables.recipe_ingredients,
-            [
-                {
-                    "recipe_id": recipe.id,
-                    "position": position,
-                    "ingredient_id": item.id,
-                    "weight": match_weight(item),
-                    **_amount_columns(content.get(recipe.id), position),
-                }
-                for recipe in recipes
-                for position, item in enumerate(recipe.ingredients)
-            ],
-        )
-        await _replace(
-            connection,
-            tables.recipe_pairings,
-            [
-                {
-                    "recipe_id": recipe.id,
-                    "position": position,
-                    "paired_recipe_id": paired,
-                }
-                for recipe in recipes
-                for position, paired in enumerate(recipe.tags.pairs_with)
-            ],
-        )
-        await _replace(
-            connection,
-            tables.recipe_search_names,
-            [
-                {"recipe_id": recipe.id, "position": position, "text": text}
-                for recipe in recipes
-                for position, text in enumerate(search_names(recipe))
-                if text
-            ],
-        )
-        await _replace(
-            connection,
-            tables.recipe_steps,
-            [
-                {"recipe_id": recipe_id, "position": position, "text": step}
-                for recipe_id, recipe_content in content.items()
-                for position, step in enumerate(recipe_content.steps)
-            ],
-        )
+        rows = recipe_rows(recipes, content)
+        await _upsert(connection, tables.recipes, rows["recipes"])
+        for child in RECIPE_CHILD_TABLES:
+            await _replace(connection, getattr(tables, child), rows[child])
         await _upsert(
             connection,
             tables.catalog_state,
@@ -213,6 +149,70 @@ async def sync(
         new_recipe_versions=len(recorded.recipes) if recorded else 0,
         new_ingredient_versions=len(recorded.ingredients) if recorded else 0,
     )
+
+
+# The read model's per-recipe tables, children after `recipes` (ADR-0028
+# rule 2a). The sync writes them for every recipe; the publisher for the
+# recipes it publishes, through publish_changeset().
+RECIPE_CHILD_TABLES = (
+    "recipe_ingredients",
+    "recipe_pairings",
+    "recipe_search_names",
+    "recipe_steps",
+)
+
+
+def recipe_rows(
+    recipes: Sequence[Recipe], content: Mapping[UUID, RecipeContent]
+) -> dict[str, list[dict[str, Any]]]:
+    """The read-model rows of these recipes, table by table."""
+    return {
+        "recipes": [
+            {
+                "id": recipe.id,
+                "name": recipe.name,
+                "prep_minutes": recipe.prep_minutes,
+                "cook_minutes": recipe.cook_minutes,
+                # Derived, so recomputed on every run (ADR-0005 rule 3).
+                "diet": recipe.diet.value,
+                "all_staples": recipe.all_staples,
+                "core_weight": sum(match_weight(i) for i in recipe.ingredients),
+                **_wait_columns(recipe),
+                **_content_columns(content.get(recipe.id)),
+                **_tag_columns(recipe),
+                **_nutrition_columns(recipe),
+            }
+            for recipe in recipes
+        ],
+        "recipe_ingredients": [
+            {
+                "recipe_id": recipe.id,
+                "position": position,
+                "ingredient_id": item.id,
+                "weight": match_weight(item),
+                **_amount_columns(content.get(recipe.id), position),
+            }
+            for recipe in recipes
+            for position, item in enumerate(recipe.ingredients)
+        ],
+        "recipe_pairings": [
+            {"recipe_id": recipe.id, "position": position, "paired_recipe_id": paired}
+            for recipe in recipes
+            for position, paired in enumerate(recipe.tags.pairs_with)
+        ],
+        "recipe_search_names": [
+            {"recipe_id": recipe.id, "position": position, "text": text}
+            for recipe in recipes
+            for position, text in enumerate(search_names(recipe))
+            if text
+        ],
+        "recipe_steps": [
+            {"recipe_id": recipe.id, "position": position, "text": step}
+            for recipe in recipes
+            if (found := content.get(recipe.id)) is not None
+            for position, step in enumerate(found.steps)
+        ],
+    }
 
 
 def _wait_columns(recipe: Recipe) -> dict[str, Any]:
