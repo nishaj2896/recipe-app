@@ -9,8 +9,8 @@ all of the API's traffic and which image that revision runs, and refuses:
 - while a deploy is rolling out (a newer revision exists than the one
   serving, as when a candidate waits at 0 % or a rollback left one behind);
 - when traffic is split, or no revision serves all of it;
-- when the serving image is not the publisher's own image (the deploy sets
-  both to the same digest).
+- when the serving revision's image digest is not the digest of the
+  publisher's own image (the deploy sets both to the same build).
 
 Cloud Run's Admin API is read with the job's own service account through
 the metadata server, so no key is stored and no library is added to the
@@ -58,12 +58,40 @@ def check_serving(fetch: Fetch, service: str, own_image: str) -> str:
     if _short(found.get("latestCreatedRevision", "")) != serving:
         raise NotServingError("a deploy of the API is rolling out")
     revision = fetch(f"{RUN_API}{service}/revisions/{serving}")
-    images = [c.get("image") for c in revision.get("containers") or []]
-    if images != [own_image]:
+    own = _digest(own_image)
+    if not own:
+        raise NotServingError("the publisher's own image has no digest")
+    digests = _revision_digests(revision)
+    if digests != [own]:
         raise NotServingError(
             f"the API's revision {serving} runs another build than the publisher"
+            f" (serving {', '.join(d[:19] for d in digests) or 'unknown'},"
+            f" publisher {own[:19]})"
         )
     return serving
+
+
+def _digest(image: str) -> str:
+    """sha256:... of an image reference, or "" when it names none."""
+    _, at, digest = image.partition("@")
+    return digest if at and digest.startswith("sha256:") else ""
+
+
+def _revision_digests(revision: Mapping[str, Any]) -> list[str]:
+    """The digest each container of a revision runs.
+
+    Cloud Run keeps a container's image as it was given (a digest reference
+    when the deploy pins one, but the same build can be spelled differently)
+    and reports the digest it resolved in containerStatuses. The digest is
+    what identifies a build, so that is what is compared.
+    """
+    containers = revision.get("containers") or []
+    resolved = [
+        s.get("imageDigest", "") for s in revision.get("containerStatuses") or []
+    ]
+    if len(resolved) == len(containers) and all(_digest("@" + d) for d in resolved):
+        return list(resolved)
+    return [_digest(c.get("image", "")) for c in containers]
 
 
 def metadata_fetch(url: str) -> Mapping[str, Any]:
