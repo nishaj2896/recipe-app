@@ -77,7 +77,13 @@ jobs:
           # ruleset requires.
           for _ in $(seq 1 90); do
             run="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs?head_sha=${GITHUB_SHA}&event=push&per_page=1" \
-              --jq '.workflow_runs[0] // empty | {status, conclusion, html_url}')"
+              --jq '.workflow_runs[0] // empty | {status, conclusion, html_url}')" || {
+              # A GitHub API hiccup (a 5xx, a timeout) is not CI's answer:
+              # ask again on the next round rather than fail the deploy.
+              echo "::warning::GitHub's API didn't answer; asking again."
+              sleep 20
+              continue
+            }
             status=missing
             [ -z "$run" ] || status="$(jq -r .status <<<"$run")"
             if [ "$status" = "completed" ]; then
