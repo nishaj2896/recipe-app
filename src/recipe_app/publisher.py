@@ -10,6 +10,7 @@ uses, and hands them to the database function with the fingerprint of what it
 checked. If anything fails, nothing changes and the request records why.
 """
 
+import asyncio
 import hashlib
 import json
 import logging
@@ -74,7 +75,9 @@ def fingerprint(drafts: Sequence[Draft]) -> str:
 
 
 async def publish_pending(
-    engine: AsyncEngine, guard: Callable[[], object] | None = None
+    engine: AsyncEngine,
+    guard: Callable[[], object] | None = None,
+    after_publish: Callable[[int], object] | None = None,
 ) -> list[Outcome]:
     """Work through every pending request, oldest first, one at a time,
     after closing any request a dead run left running.
@@ -91,7 +94,15 @@ async def publish_pending(
         request = await _claim(engine)
         if request is None:
             break
-        outcomes.append(await publish_request(engine, request))
+        outcome = await publish_request(engine, request)
+        outcomes.append(outcome)
+        if outcome.counter is not None and after_publish is not None:
+            try:
+                await asyncio.to_thread(after_publish, outcome.counter)
+            except Exception:
+                logger.exception(
+                    "publish #%s: the backup did not start", outcome.counter
+                )
     return outcomes
 
 

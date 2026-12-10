@@ -660,3 +660,30 @@ async def test_asking_to_publish_starts_the_publisher_and_survives_if_it_cannot(
     assert response.status_code == 200, response.text
     assert [r["status"] for r in response.json()["requests"]] == ["pending"]
     assert started == [True]
+
+
+async def test_each_publish_starts_the_backup_and_a_failed_start_keeps_the_publish(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    documents: Documents,
+) -> None:
+    started: list[int] = []
+
+    def start(counter: int) -> None:
+        started.append(counter)
+        raise OSError("GitHub is down")
+
+    mine = []
+    for name in ("Methi Dal", "Khatti Dal"):
+        recipe, document = _recipe(documents, name)
+        changeset, _ = await _submitted(
+            editing, WRITER, [(recipe, _reworded(document))]
+        )
+        mine.append(await _request(admin_engine, changeset, PUBLISHER))
+
+    # Other tests' requests may still be pending in this database.
+    outcomes = await publish_pending(publisher, None, start)
+
+    assert started == [o.counter for o in outcomes if o.published]
+    assert [o.published for o in outcomes if o.request in mine] == [True, True]

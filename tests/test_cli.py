@@ -284,3 +284,29 @@ def test_publish_in_production_needs_its_serving_check(
 
     assert main(["publish"]) == 1
     assert "PUBLISHER_IMAGE" in capsys.readouterr().err
+
+
+def test_db_export_writes_back_the_data_files_byte_for_byte(
+    migrated_database_url: str,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", migrated_database_url)
+    monkeypatch.setenv("RECIPE_APP_DATA_DIR", str(DATA_DIR))
+    assert main(["db", "sync"]) == 0
+
+    assert main(["db", "export", str(tmp_path)]) == 0
+
+    written = sorted(p.relative_to(tmp_path) for p in tmp_path.rglob("*.toml"))
+    assert written
+    for path in written:
+        assert (tmp_path / path).read_bytes() == (DATA_DIR / path).read_bytes(), path
+
+
+def test_db_export_needs_an_existing_directory(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", "postgresql+asyncpg://u:p@localhost/x")
+
+    assert main(["db", "export", str(tmp_path / "missing")]) == 1
+    assert "is not a directory" in capsys.readouterr().err
