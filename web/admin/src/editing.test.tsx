@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router";
 
@@ -130,7 +130,7 @@ const summary: ChangesetSummary = {
   stricter: 1,
 };
 
-function detail(ticks: Detail["ticks"] = []): Detail {
+function detail(ticks: Detail["ticks"] = [], extra: Partial<Detail> = {}): Detail {
   return {
     ...summary,
     report: {
@@ -154,8 +154,30 @@ function detail(ticks: Detail["ticks"] = []): Detail {
     report_current: true,
     drafts: [{ ...draft, status: "in_review", changeset_id: SET }],
     ticks,
+    requests: [],
+    publishing_on: false,
+    ...extra,
   };
 }
+
+const TICK = {
+  line: `${ID}:no longer lists dairy`,
+  actor: "reviewer@example.com",
+  at: "2026-12-09T16:57:00Z",
+  reason: "",
+};
+
+const REQUEST = {
+  id: "5d2c0b1e-2222-4c1e-9a52-0d6c4a1f0b11",
+  requested_by: "publisher@example.com",
+  requested_at: "2026-12-09T17:04:00Z",
+  reason: "",
+  status: "pending" as const,
+  started_at: null,
+  finished_at: null,
+  outcome: null,
+  publish_counter: null,
+};
 
 // A fixed answer, or a function of the request's JSON body.
 type Handler = { answer: (body: unknown) => unknown } | object | number;
@@ -330,7 +352,9 @@ describe("editing screens", () => {
     await userEvent.click(within(safety).getByRole("checkbox"));
     expect(await within(safety).findByText("Confirmed")).toBeInTheDocument();
     expect(ticked).toEqual([{ line: `${ID}:no longer lists dairy`, reason: "" }]);
-    expect(screen.getByRole("listitem", { current: "step" })).toHaveTextContent("Review");
+    expect(screen.getByRole("listitem", { current: "step" })).toHaveTextContent(
+      "Publish",
+    );
   });
 
   it("does not let a reviewer confirm their own change", async () => {
@@ -360,6 +384,99 @@ describe("editing screens", () => {
       "ghee was the only dairy",
     );
     expect(box).toBeEnabled();
+  });
+
+  it("keeps Publish off while recipes still come from Git", async () => {
+    serve({
+      ...base("publisher", "publisher@example.com"),
+      [`GET /api/changesets/${SET}`]: detail([TICK]),
+      [`GET /api/recipes/${ID}`]: published,
+    });
+    show(`/changesets/${SET}`);
+    const card = await screen.findByRole("region", { name: "Publish" });
+    expect(within(card).getByRole("button", { name: "Publish 1 recipe" })).toBeDisabled();
+    expect(within(card).getByText(/Publishing turns on once recipes stop/)).toBeVisible();
+    expect(screen.getByText("Turns on after the switch from Git")).toBeInTheDocument();
+  });
+
+  it("asks the publisher to publish and shows the request", async () => {
+    const asked: unknown[] = [];
+    serve({
+      ...base("publisher", "publisher@example.com"),
+      [`GET /api/changesets/${SET}`]: detail([TICK], { publishing_on: true }),
+      [`GET /api/recipes/${ID}`]: published,
+      [`POST /api/changesets/${SET}/publish`]: {
+        answer: (body: unknown) => {
+          asked.push(body);
+          return detail([TICK], { publishing_on: true, requests: [REQUEST] });
+        },
+      },
+    });
+    show(`/changesets/${SET}`);
+    const card = await screen.findByRole("region", { name: "Publish" });
+    expect(
+      within(card).getByText("1 of 1, by a reviewer who didn’t write the change."),
+    ).toBeVisible();
+    await userEvent.click(within(card).getByRole("button", { name: "Publish 1 recipe" }));
+
+    const timeline = await screen.findByRole("region", { name: "What happened" });
+    expect(within(timeline).getByText("Publish requested")).toBeVisible();
+    expect(within(timeline).getByText("Waiting for the publisher")).toBeVisible();
+    // While it waits, a publisher can start the job again: a failed start
+    // or a run refused during a deploy is never stuck.
+    const again = within(card).getByRole("button", { name: "Start again" });
+    expect(again).toBeEnabled();
+    await userEvent.click(again);
+    await waitFor(() => {
+      expect(asked).toEqual([{ reason: "" }, { reason: "" }]);
+    });
+  });
+
+  it("asks the owner for a reason to publish their own change", async () => {
+    serve({
+      ...base("owner", "writer@example.com"),
+      [`GET /api/changesets/${SET}`]: detail([TICK], { publishing_on: true }),
+      [`GET /api/recipes/${ID}`]: published,
+    });
+    show(`/changesets/${SET}`);
+    const card = await screen.findByRole("region", { name: "Publish" });
+    const button = within(card).getByRole("button", { name: "Publish 1 recipe" });
+    expect(button).toBeDisabled();
+    await userEvent.type(
+      within(card).getByRole("textbox", {
+        name: "Why it’s right to publish your own change",
+      }),
+      "one-person team",
+    );
+    expect(button).toBeEnabled();
+  });
+
+  it("shows why the publisher refused", async () => {
+    serve({
+      ...base("publisher", "publisher@example.com"),
+      [`GET /api/changesets/${SET}`]: detail([TICK], {
+        publishing_on: true,
+        requests: [
+          {
+            ...REQUEST,
+            status: "refused",
+            started_at: "2026-12-09T17:04:05Z",
+            finished_at: "2026-12-09T17:04:07Z",
+            outcome: "Refused: the looser lines changed since review.",
+          },
+        ],
+      }),
+      [`GET /api/recipes/${ID}`]: published,
+    });
+    show(`/changesets/${SET}`);
+    const timeline = await screen.findByRole("region", { name: "What happened" });
+    expect(within(timeline).getByText("Publish refused, nothing changed")).toBeVisible();
+    expect(
+      within(timeline).getByText("Refused: the looser lines changed since review."),
+    ).toBeVisible();
+    // Refused, so it can be asked again.
+    const card = screen.getByRole("region", { name: "Publish" });
+    expect(within(card).getByRole("button", { name: "Publish 1 recipe" })).toBeEnabled();
   });
 
   it("lists changesets with their state and checks", async () => {

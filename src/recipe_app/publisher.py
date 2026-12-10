@@ -10,10 +10,11 @@ uses, and hands them to the database function with the fingerprint of what it
 checked. If anything fails, nothing changes and the request records why.
 """
 
+import asyncio
 import hashlib
 import json
 import logging
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import timedelta
 from typing import Any
@@ -73,13 +74,36 @@ def fingerprint(drafts: Sequence[Draft]) -> str:
     return hashlib.sha256(joined.encode("utf-8")).hexdigest()
 
 
-async def publish_pending(engine: AsyncEngine) -> list[Outcome]:
+async def publish_pending(
+    engine: AsyncEngine,
+    guard: Callable[[], object] | None = None,
+    after_publish: Callable[[int], object] | None = None,
+) -> list[Outcome]:
     """Work through every pending request, oldest first, one at a time,
-    after closing any request a dead run left running."""
+    after closing any request a dead run left running.
+
+    `guard` runs before each claim and raises to stop (infra.serving: the
+    publisher's build must be the one serving). Requests it leaves unclaimed
+    stay pending: the deploy run starts the job after every rollout, and
+    pressing Publish again starts it too.
+    """
     await refuse_stale(engine)
     outcomes = []
-    while (request := await _claim(engine)) is not None:
-        outcomes.append(await publish_request(engine, request))
+    while True:
+        if guard is not None:
+            guard()
+        request = await _claim(engine)
+        if request is None:
+            break
+        outcome = await publish_request(engine, request)
+        outcomes.append(outcome)
+        if outcome.counter is not None and after_publish is not None:
+            try:
+                await asyncio.to_thread(after_publish, outcome.counter)
+            except Exception:
+                logger.exception(
+                    "publish #%s: the backup did not start", outcome.counter
+                )
     return outcomes
 
 

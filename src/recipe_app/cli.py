@@ -55,6 +55,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         "check",
         help="compare what the database publishes with data/ (needs DATABASE_URL)",
     )
+    export = db_commands.add_parser(
+        "export",
+        help="write what the database publishes as data files (needs DATABASE_URL)",
+    )
+    export.add_argument("directory", type=Path, help="where data/ goes; must exist")
     commands.add_parser(
         "serve", help="serve the API with the limits from the settings (the default)"
     )
@@ -98,6 +103,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         except ConfigError as error:
             print(error, file=sys.stderr)
             return 1
+    if args.db_command == "export":
+        try:
+            return _export(args.directory)
+        except (ConfigError, CanonicalError) as error:
+            print(error, file=sys.stderr)
+            return 1
     try:
         return asyncio.run(_check() if args.db_command == "check" else _sync())
     except (ConfigError, CatalogError, RecipeError, SyncError, CanonicalError) as error:
@@ -107,14 +118,45 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 async def _publish() -> int:
     """The recipe-publisher job (ADR-0028 rule 4): every pending request, in
-    order. A refused request is an outcome, recorded on it, not a failure."""
+    order. A refused request is an outcome, recorded on it, not a failure.
+
+    In production it publishes only while its build is the one serving the
+    API (PUBLISHER_IMAGE, PUBLISHER_API_SERVICE; infra.serving), and starts
+    the after-publish backup (PUBLISHER_GITHUB_TOKEN; infra.github).
+    """
+    from functools import partial
+
+    from recipe_app.infra.github import start_backup
+    from recipe_app.infra.serving import NotServingError, check_serving, metadata_fetch
     from recipe_app.publisher import publish_pending
 
     settings = DatabaseSettings.from_env()
     configure_logging("INFO", "json")
+    image = os.environ.get("PUBLISHER_IMAGE", "")
+    service = os.environ.get("PUBLISHER_API_SERVICE", "")
+    token = os.environ.get("PUBLISHER_GITHUB_TOKEN", "")
+    # Fails closed: a job missing its settings refuses rather than publish
+    # with no serving check and no backup. Only a deliberate local run, on a
+    # database of its own, may go without them.
+    local = os.environ.get("PUBLISHER_LOCAL") == "1"
+    if not local and not (image and service and token):
+        print(
+            "PUBLISHER_IMAGE, PUBLISHER_API_SERVICE and PUBLISHER_GITHUB_TOKEN "
+            "must be set (PUBLISHER_LOCAL=1 skips them, for a local database only)",
+            file=sys.stderr,
+        )
+        return 1
+    if local and os.environ.get("RECIPE_APP_ENVIRONMENT") == "production":
+        print("PUBLISHER_LOCAL can't be used in production", file=sys.stderr)
+        return 1
+    guard = None if local else partial(check_serving, metadata_fetch, service, image)
+    after = None if local else partial(start_backup, token)
     engine = create_engine(settings.url)
     try:
-        outcomes = await publish_pending(engine)
+        outcomes = await publish_pending(engine, guard, after)
+    except NotServingError as error:
+        print(f"not publishing now: {error}", file=sys.stderr)
+        return 1
     finally:
         await engine.dispose()
     for outcome in outcomes:
@@ -245,6 +287,35 @@ def _revision() -> str | None:
 
     value = os.environ.get(REVISION_VARIABLE, "")
     return value if re.fullmatch(r"[0-9a-f]{40}", value) else None
+
+
+def _export(directory: Path) -> int:
+    """The private mirror's files (ADR-0028 rule 7): what the database
+    publishes, in the canonical layout of data/, written over `directory`."""
+    if not directory.is_dir():
+        print(f"{directory} is not a directory", file=sys.stderr)
+        return 1
+    files = asyncio.run(_published_files())
+    for path, text in sorted(files.items()):
+        target = directory / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+    print(f"wrote {len(files)} files")
+    return 0
+
+
+async def _published_files() -> dict[str, str]:
+    from recipe_app.infra.authoring import read_published
+    from recipe_app.infra.documents import export_files
+
+    settings = DatabaseSettings.from_env()
+    engine = create_engine(settings.url)
+    try:
+        async with engine.connect() as connection:
+            await connection.execution_options(isolation_level="REPEATABLE READ")
+            return export_files(await read_published(connection))
+    finally:
+        await engine.dispose()
 
 
 async def _check() -> int:

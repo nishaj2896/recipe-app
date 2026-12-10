@@ -449,8 +449,12 @@ async def test_the_routes_take_a_draft_to_a_checked_changeset(
         True,
         1,
     )
+    assert (body["publishing_on"], body["requests"]) == (False, [])
     listed = await client.get("/api/changesets")
     assert [c["title"] for c in listed.json()][:1] == ["Dal for three"]
+    # A writer can't ask to publish.
+    publish = await client.post(f"/api/changesets/{changeset}/publish", json={})
+    assert publish.status_code == 403, publish.text
     me = await client.get("/api/me")
     assert me.json()["can_edit"] is True
 

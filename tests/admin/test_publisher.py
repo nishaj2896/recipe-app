@@ -14,18 +14,21 @@ from typing import Any
 from uuid import UUID
 
 import pytest
+from httpx import ASGITransport, AsyncClient
 from sqlalchemy import insert, select, text, update
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
-from recipe_app.admin.access import Person, Role
-from recipe_app.admin.editing import Editing
+from recipe_app.admin.access import AccessVerifier, Person, Role
+from recipe_app.admin.app import create_admin_app
+from recipe_app.admin.editing import EditError, Editing
 from recipe_app.admin.store import AdminStore
 from recipe_app.domain.book import RecipeBook
 from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.infra import tables
 from recipe_app.infra.authoring import read_published
 from recipe_app.infra.documents import Documents, load_documents
+from recipe_app.infra.serving import NotServingError
 from recipe_app.infra.sync import sync
 from recipe_app.publisher import (
     changeset_drafts,
@@ -194,6 +197,10 @@ async def _execute(engine: AsyncEngine, statement: Any) -> None:
         await connection.execute(statement)
 
 
+def _now() -> datetime:
+    return datetime.now(UTC)
+
+
 async def _row(owner: AsyncEngine, table: Any, *where: Any) -> Any:
     async with owner.connect() as connection:
         return (await connection.execute(select(table).where(*where))).one()
@@ -333,7 +340,10 @@ async def test_no_one_publishes_their_own_work_but_with_a_reason(
     recipe, document = _recipe(documents, "Rava Upma")
     changeset, lines = await _submitted(editing, OWNER, [(recipe, _reworded(document))])
     assert lines == []
+    with pytest.raises(EditError, match="say why"):
+        await editing.request_publish(OWNER, changeset, " ")
 
+    # The database refuses it too, if the admin's own check were skipped.
     await _request(admin_engine, changeset, OWNER)
     [own] = await publish_pending(publisher)
     assert not own.published
@@ -541,3 +551,171 @@ async def test_a_request_still_being_published_is_not_swept(
     )
     assert row.status == "running"
     assert (await publish_request(publisher, request)).published
+
+
+async def test_the_admin_asks_only_for_a_publish_that_can_go_through(
+    editing: Editing,
+    publisher: AsyncEngine,
+    owner: AsyncEngine,
+    database_url: str,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Vegetable Pulao")
+    changeset, lines = await _submitted(
+        editing, PUBLISHER, [(recipe, _coconut_oil(document))]
+    )
+    assert lines
+
+    with pytest.raises(EditError, match="can't publish"):
+        await editing.request_publish(WRITER, changeset, "")
+    with pytest.raises(EditError, match="still need a reviewer"):
+        await editing.request_publish(OWNER, changeset, "")
+    for line in lines:
+        await editing.tick(REVIEWER, changeset, line, "")
+    with pytest.raises(EditError, match="Someone else must publish"):
+        await editing.request_publish(PUBLISHER, changeset, "I checked it")
+    await admin(database_url, "UPDATE catalog_state SET recipes_source = 'git'")
+    try:
+        with pytest.raises(EditError, match="Publishing is off"):
+            await editing.request_publish(OWNER, changeset, "")
+    finally:
+        await admin(
+            database_url, "UPDATE catalog_state SET recipes_source = 'database'"
+        )
+
+    detail = await editing.request_publish(OWNER, changeset, "")
+    assert detail.publishing_on
+    assert [(r.requested_by, r.status) for r in detail.requests] == [
+        (OWNER.email, "pending")
+    ]
+    # Asking again while it waits keeps the one request (the route starts
+    # the job again); while it runs, asking again is refused.
+    again = await editing.request_publish(OWNER, changeset, "")
+    assert [r.status for r in again.requests] == ["pending"]
+    requests = tables.publish_requests
+    mine = requests.c.changeset_id == changeset
+    async with owner.begin() as connection:
+        await connection.execute(
+            update(requests).where(mine).values(status="running", started_at=_now())
+        )
+    try:
+        with pytest.raises(EditError, match="being published right now"):
+            await editing.request_publish(OWNER, changeset, "")
+    finally:
+        async with owner.begin() as connection:
+            await connection.execute(
+                update(requests)
+                .where(mine)
+                .values(status="refused", finished_at=_now(), outcome="test")
+            )
+    detail = await editing.request_publish(OWNER, changeset, "")
+    assert [r.status for r in detail.requests] == ["refused", "pending"]
+
+    [outcome] = await publish_pending(publisher)
+    assert outcome.published, outcome.message
+    detail = await editing.detail(changeset)
+    assert detail.changeset.status == "published"
+    assert [(r.status, r.publish_counter) for r in detail.requests] == [
+        ("refused", None),
+        ("published", outcome.counter),
+    ]
+
+
+async def test_a_failing_serving_check_leaves_requests_pending(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    owner: AsyncEngine,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Matar Pulao")
+    changeset, _ = await _submitted(editing, WRITER, [(recipe, _reworded(document))])
+    request = await _request(admin_engine, changeset, PUBLISHER)
+
+    def rolling_out() -> None:
+        raise NotServingError("a deploy of the API is rolling out")
+
+    with pytest.raises(NotServingError):
+        await publish_pending(publisher, rolling_out)
+    row = await _row(
+        owner, tables.publish_requests, tables.publish_requests.c.id == request
+    )
+    assert row.status == "pending"
+    [outcome] = await publish_pending(publisher, lambda: None)
+    assert outcome.published, outcome.message
+
+
+class AsOwner(AccessVerifier):
+    def verify(self, token: str) -> Person:
+        return OWNER
+
+
+@pytest.mark.parametrize("fails", [False, True])
+async def test_asking_to_publish_starts_the_publisher_and_survives_if_it_cannot(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    documents: Documents,
+    fails: bool,
+) -> None:
+    recipe, document = _recipe(documents, "Lilva Pulao" if fails else "Pudina Pulao")
+    changeset, _ = await _submitted(editing, WRITER, [(recipe, _reworded(document))])
+    started: list[bool] = []
+
+    def start() -> None:
+        started.append(True)
+        if fails:
+            raise OSError("Cloud Run said no")
+
+    app = create_admin_app(
+        AdminStore(admin_engine),
+        AsOwner("t.cloudflareaccess.com", "a" * 64, {}, print),
+        start_publisher=start,
+    )
+    async with AsyncClient(
+        transport=ASGITransport(app=app),
+        base_url="http://admin",
+        headers={
+            "Cf-Access-Jwt-Assertion": "checked-elsewhere",
+            "Origin": "https://admin.stovekin.app",
+        },
+    ) as client:
+        response = await client.post(
+            f"/api/changesets/{changeset}/publish", json={"reason": ""}
+        )
+        # Pressing Publish again while the request waits starts the job
+        # again, so a failed start or a refused run is never stuck.
+        again = await client.post(
+            f"/api/changesets/{changeset}/publish", json={"reason": ""}
+        )
+
+    assert response.status_code == 200, response.text
+    assert again.status_code == 200, again.text
+    assert [r["status"] for r in again.json()["requests"]] == ["pending"]
+    assert started == [True, True]
+
+
+async def test_each_publish_starts_the_backup_and_a_failed_start_keeps_the_publish(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    documents: Documents,
+) -> None:
+    started: list[int] = []
+
+    def start(counter: int) -> None:
+        started.append(counter)
+        raise OSError("GitHub is down")
+
+    mine = []
+    for name in ("Methi Dal", "Khatti Dal"):
+        recipe, document = _recipe(documents, name)
+        changeset, _ = await _submitted(
+            editing, WRITER, [(recipe, _reworded(document))]
+        )
+        mine.append(await _request(admin_engine, changeset, PUBLISHER))
+
+    # Other tests' requests may still be pending in this database.
+    outcomes = await publish_pending(publisher, None, start)
+
+    assert started == [o.counter for o in outcomes if o.published]
+    assert [o.published for o in outcomes if o.request in mine] == [True, True]

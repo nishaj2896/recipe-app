@@ -5,7 +5,9 @@ response carries the API's strict security headers and `no-store`, since
 pages show unpublished work once drafts exist.
 """
 
+from collections.abc import Callable
 from datetime import datetime
+from functools import partial
 from pathlib import Path
 from typing import Annotated, Any
 from uuid import UUID
@@ -29,6 +31,7 @@ from recipe_app.domain.nutrition import NutritionError
 from recipe_app.domain.recipe import RecipeError
 from recipe_app.domain.units import Unit
 from recipe_app.infra.database import EngineLimits, create_engine
+from recipe_app.infra.serving import start_job
 
 # --------------------------------------------------------------------------
 # response shapes
@@ -46,7 +49,7 @@ class TotalsOut(BaseModel):
     ingredients: int
     last_publish: datetime | None
     last_actor: str | None
-    read_only: bool  # publishing is off until phase 3a
+    read_only: bool  # True until recipes publish from here (the switch from Git)
 
 
 class RecipeSummaryOut(BaseModel):
@@ -155,7 +158,7 @@ async def totals(request: Request) -> TotalsOut:
         ingredients=found.ingredients,
         last_publish=found.last_publish,
         last_actor=found.last_actor,
-        read_only=True,
+        read_only=not found.publishing_on,
     )
 
 
@@ -332,6 +335,7 @@ def create_admin_app(
     screens: Path | None = None,
     origin_keys: tuple[bytes, ...] = (),
     public_origin: str = "https://admin.stovekin.app",
+    start_publisher: Callable[[], None] | None = None,
 ) -> Any:
     """The ASGI app: security headers, then the origin lock (only the admin
     Worker gets through; /healthz and /readyz are open for Cloud Run's probes), then the
@@ -352,6 +356,8 @@ def create_admin_app(
     app.state.editing = Editing(store)
     # Writes must come from pages served at this address (edit_routes.py).
     app.state.public_origin = public_origin
+    # Starts the publisher job after a publish request; None in development.
+    app.state.start_publisher = start_publisher
     app.include_router(router)
     app.include_router(edit_router)
     app.add_api_route("/healthz", healthz, methods=["GET"])
@@ -412,4 +418,5 @@ def build_admin_app() -> Any:
         settings.screens,
         settings.origin_keys,
         settings.public_origin,
+        partial(start_job, settings.publisher_job) if settings.publisher_job else None,
     )

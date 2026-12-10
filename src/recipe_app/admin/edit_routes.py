@@ -1,5 +1,6 @@
 """The admin's write API: drafts, changesets, checks and reviewer ticks
-(ADR-0028 phase 2, part 2). Nothing here publishes.
+(ADR-0028 phase 2, part 2), and the request to publish (phase 3a). Nothing
+here publishes: the publisher job does, after checking everything again.
 
 Every write must come from the admin's own pages: the browser's `Origin`
 header must be the admin's address and the body JSON. Access signs people in
@@ -8,6 +9,9 @@ browser send a write (cross-site request forgery). A JSON body from another
 origin also needs a CORS preflight, which the admin never answers.
 """
 
+import asyncio
+import logging
+from collections.abc import Callable
 from datetime import datetime
 from typing import Annotated, Any
 from uuid import UUID
@@ -21,6 +25,8 @@ from recipe_app.admin.checks import Draft, check_draft
 from recipe_app.admin.editing import ChangesetDetail, ChangesetRow, EditError, Editing
 from recipe_app.admin.store import AdminStore
 from recipe_app.infra.documents import digest
+
+logger = logging.getLogger(__name__)
 
 WRITE_METHODS = frozenset({"POST", "PUT", "PATCH", "DELETE"})
 
@@ -129,11 +135,29 @@ class TickOut(BaseModel):
     reason: str
 
 
+class PublishRequestOut(BaseModel):
+    id: UUID
+    requested_by: str
+    requested_at: datetime
+    reason: str
+    status: str
+    started_at: datetime | None
+    finished_at: datetime | None
+    outcome: str | None
+    publish_counter: int | None
+
+
+class PublishIn(BaseModel):
+    reason: str = Field("", max_length=600)
+
+
 class ChangesetDetailOut(ChangesetOut):
     report: dict[str, Any] | None
     report_current: bool
     drafts: list[DraftOut]
     ticks: list[TickOut]
+    requests: list[PublishRequestOut]
+    publishing_on: bool
 
 
 class CreatedOut(BaseModel):
@@ -166,6 +190,8 @@ def _detail(found: ChangesetDetail) -> ChangesetDetailOut:
         report_current=found.report_current,
         drafts=[DraftOut(**vars_of(d)) for d in found.drafts],
         ticks=[TickOut(**vars_of(t)) for t in found.ticks],
+        requests=[PublishRequestOut(**vars_of(r)) for r in found.requests],
+        publishing_on=found.publishing_on,
     )
 
 
@@ -301,3 +327,22 @@ async def tick(request: Request, changeset: UUID, body: TickIn) -> ChangesetDeta
             _editing(request).tick(_person(request), changeset, body.line, body.reason)
         )
     )
+
+
+@router.post("/changesets/{changeset}/publish", response_model=ChangesetDetailOut)
+async def request_publish(
+    request: Request, changeset: UUID, body: PublishIn
+) -> ChangesetDetailOut:
+    """Ask the publisher job to publish; it checks everything again itself."""
+    found = await _do(
+        _editing(request).request_publish(_person(request), changeset, body.reason)
+    )
+    start: Callable[[], None] | None = request.app.state.start_publisher
+    if start is not None:
+        try:
+            await asyncio.to_thread(start)
+        except Exception:
+            # The request is stored either way: pressing Publish again, or the
+            # run after the next deploy, picks it up.
+            logger.warning("could not start the publisher job", exc_info=True)
+    return _detail(found)
