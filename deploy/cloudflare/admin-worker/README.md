@@ -3,8 +3,10 @@
 The way into the recipe admin (ADR-0028 rule 5). Cloudflare Access runs in
 front of it: only a signed-in person allowed by the Access application gets
 through, with Access's signed `Cf-Access-Jwt-Assertion` header. The Worker
-refuses any request without that header (403) and anything but `GET`/`HEAD`
-while the admin is read only (405), drops any `X-Origin-Auth` and forwarding
+refuses any request without that header (403), lets writes through only from
+the admin's own pages (`Origin`) or from a script signed in with an Access
+service token (no `Origin`, no cookie, token naming a service token, such as
+`scripts/photos.py apply --admin`), drops any `X-Origin-Auth` and forwarding
 headers a client sent, adds the origin key, and forwards to the `recipe-admin`
 Cloud Run service. The service refuses any request without that key (403), so
 its `run.app` address is useless on its own; it also checks the Access token

@@ -613,3 +613,89 @@ def test_an_ingredient_crop_leaves_the_sparkle_out_with_a_margin(
         assert square.getextrema() == ((40, 40), (40, 40), (40, 40))
         # At least 1 % of the side between the crop's edge and the mark.
         assert mark[0] - round(photos.INGREDIENT_CROP[1] * side) >= side // 100
+
+
+class FakeAdmin:
+    """The admin's API as the photo token sees it, recorded call by call."""
+
+    def __init__(self, drafts: dict[str, Any] | None = None) -> None:
+        self.calls: list[tuple[str, str, Any]] = []
+        self.drafts = drafts or {}
+
+    def call(self, method: str, path: str, body: object = None) -> Any:
+        self.calls.append((method, path, body))
+        parts = path.strip("/").split("/")
+        if (method, path) == ("POST", "/api/changesets"):
+            return {"id": "c0ffee00-0000-4000-8000-000000000001"}
+        if method == "GET" and parts[-1] == "draft":
+            return self.drafts.get(parts[2])
+        if method == "POST" and parts[-1] == "draft":
+            return {"version": 7}
+        if method == "GET" and len(parts) == 3:
+            return {"document": {"name": "Dish", "image": {"version": "old"}}}
+        if parts[-1] == "submit":
+            return {"status": "submitted"}
+        return None
+
+
+def test_apply_admin_sends_one_changeset_of_photo_only_drafts(
+    photos: ModuleType, tmp_path: Path
+) -> None:
+    out = tmp_path / "Redo 400"
+    out.mkdir()
+    photos.write_manifest(
+        out,
+        [
+            photos.Entry(
+                JOLLOF, "Jollof Rice", "x", "abcdef012345", [400, 800], "Rice"
+            ),
+            photos.Entry(BOBOTIE, "Bobotie", "y", "0123456789ab", [400, 800], "Bake"),
+        ],
+    )
+    admin = FakeAdmin({BOBOTIE: {"version": 3, "changeset_id": None}})
+
+    sent = photos.apply_admin(out, admin)
+
+    assert (sent.recipes, sent.passed) == (2, True)
+    changeset = "c0ffee00-0000-4000-8000-000000000001"
+    assert admin.calls[0] == ("POST", "/api/changesets", {"title": "Photos: Redo 400"})
+    saves = [c for c in admin.calls if c[0] == "PUT"]
+    assert [path for _, path, _ in saves] == [
+        f"/api/recipes/{JOLLOF}/draft/7",
+        f"/api/recipes/{BOBOTIE}/draft/3",
+    ]
+    assert saves[0][2] == {
+        "document": {
+            "name": "Dish",
+            "image": {"version": "abcdef012345", "sizes": [400, 800], "alt": "Rice"},
+        }
+    }
+    added = [c for c in admin.calls if c[1].endswith("/recipes") and c[0] == "POST"]
+    assert [body for _, _, body in added] == [
+        {"recipe_id": JOLLOF},
+        {"recipe_id": BOBOTIE},
+    ]
+    assert admin.calls[-1] == ("POST", f"/api/changesets/{changeset}/submit", {})
+
+
+def test_apply_admin_refuses_what_it_should_not_send(
+    photos: ModuleType, tmp_path: Path
+) -> None:
+    out = tmp_path / "set"
+    out.mkdir()
+    entry = photos.Entry(BOBOTIE, "Bobotie", "y", "0123456789ab", [400, 800], "Bake")
+    photos.write_manifest(out, [entry])
+    busy = FakeAdmin({BOBOTIE: {"version": 3, "changeset_id": "another"}})
+    with pytest.raises(photos.PhotoError, match="another changeset"):
+        photos.apply_admin(out, busy)
+    assert not [c for c in busy.calls if c[0] == "PUT"]
+
+    photos.write_manifest(out, [dataclasses.replace(entry, alt=" ")])
+    with pytest.raises(photos.PhotoError, match="fill in alt"):
+        photos.apply_admin(out, FakeAdmin())
+
+    photos.write_manifest(
+        out, [dataclasses.replace(entry, recipe_id="", ingredient_id="paneer")]
+    )
+    with pytest.raises(photos.PhotoError, match="ingredient photos"):
+        photos.apply_admin(out, FakeAdmin())
