@@ -210,13 +210,12 @@ jobs:
           # with its own (ADR-0028 rule 4). So pin that image's digest, the
           # one Cloud Run runs, for the service and every job alike.
           raw="$(docker buildx imagetools inspect --raw "${IMAGE}@${digest}")"
-          case "$(jq -r '.mediaType // empty' <<<"$raw")" in
-            application/vnd.oci.image.index.v1+json | application/vnd.docker.distribution.manifest.list.v2+json)
-              digest="$(jq -r '[.manifests[] | select(.platform.os == "linux" and .platform.architecture == "amd64")]
-                | if length == 1 then .[0].digest else empty end' <<<"$raw")"
-              [[ "$digest" == sha256:* ]] || { echo "no single linux/amd64 image in the index" >&2; exit 1; }
-              ;;
-          esac
+          # An index is known by its manifests list (mediaType is optional).
+          if jq -e 'has("manifests")' <<<"$raw" >/dev/null; then
+            digest="$(jq -r '[.manifests[] | select(.platform.os == "linux" and .platform.architecture == "amd64")]
+              | if length == 1 then .[0].digest else empty end' <<<"$raw")"
+            [[ "$digest" == sha256:* ]] || { echo "no single linux/amd64 image in the index" >&2; exit 1; }
+          fi
           echo "ref=${IMAGE}@${digest}" >> "$GITHUB_OUTPUT"
 
       # Migrations stay backward compatible with the revision still serving
