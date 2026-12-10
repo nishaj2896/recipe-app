@@ -59,14 +59,130 @@ def test_the_same_edit_on_both_sides_is_no_conflict() -> None:
     assert (carried.mine, carried.theirs, carried.both) == ([], [], [])
 
 
-def test_lists_of_different_lengths_merge_as_a_whole() -> None:
-    mine = {**BASE, "steps": [*BASE["steps"], "Serve."]}
-    theirs = {**BASE, "steps": BASE["steps"][:4]}
+def test_an_added_step_keeps_a_published_fix_to_another_step() -> None:
+    # The draft adds a step and an ingredient while a fix is published: the
+    # published cooked-through cue and salt fix both survive.
+    base: dict[str, Any] = {
+        "steps": ["Marinate.", "Fry 5 m.", "Serve."],
+        "ingredients": [
+            {"id": "chicken", "amount": 500, "unit": "g"},
+            {"id": "salt", "amount": 5, "unit": "g"},
+        ],
+    }
+    theirs = {
+        "steps": ["Marinate.", "Fry 12 to 15 m, until no pink remains.", "Serve."],
+        "ingredients": [
+            {"id": "chicken", "amount": 500, "unit": "g"},
+            {"id": "salt", "amount": 4, "unit": "g"},
+        ],
+    }
+    mine = {
+        "steps": ["Marinate.", "Fry 5 m.", "Squeeze lemon.", "Serve."],
+        "ingredients": [
+            *base["ingredients"],
+            {"id": "lemon", "amount": 1, "unit": "whole"},
+        ],
+    }
+
+    carried = carry(base, mine, theirs)
+
+    assert carried.document == {
+        "steps": [
+            "Marinate.",
+            "Fry 12 to 15 m, until no pink remains.",
+            "Squeeze lemon.",
+            "Serve.",
+        ],
+        "ingredients": [
+            {"id": "chicken", "amount": 500, "unit": "g"},
+            {"id": "salt", "amount": 4, "unit": "g"},
+            {"id": "lemon", "amount": 1, "unit": "whole"},
+        ],
+    }
+    assert carried.mine == ["steps.3", "ingredients.3"]
+    assert carried.theirs == ["steps.2", "ingredients.2"]
+    assert carried.both == []
+    assert carried.conflicts == []
+
+
+def test_removing_a_step_the_published_version_changed_is_a_conflict() -> None:
+    mine = {**BASE, "steps": [s for s in BASE["steps"] if s != "Add dal."]}
+    theirs = {
+        **BASE,
+        "steps": [*BASE["steps"][:2], "Add soaked dal.", *BASE["steps"][3:]],
+    }
 
     carried = carry(BASE, mine, theirs)
 
     assert carried.document["steps"] == mine["steps"]
-    assert carried.both == ["steps"]
+    assert carried.both == ["steps.3"]
+    assert carried.conflicts == [
+        {"places": ["steps.3"], "published": ["Add soaked dal."]}
+    ]
+
+
+def test_both_appending_at_the_end_is_a_conflict_that_shows_theirs() -> None:
+    mine = {**BASE, "steps": [*BASE["steps"], "Serve."]}
+    theirs = {**BASE, "steps": [*BASE["steps"], "Garnish and serve."]}
+
+    carried = carry(BASE, mine, theirs)
+
+    assert carried.document["steps"] == mine["steps"]
+    assert carried.conflicts == [
+        {"places": ["steps.6"], "published": ["Garnish and serve."]}
+    ]
+
+
+def test_an_ingredient_changed_on_both_sides_merges_by_field() -> None:
+    base = {"ingredients": [{"id": "salt", "amount": 5, "unit": "g"}]}
+    mine = {"ingredients": [{"id": "salt", "amount": 5, "unit": "tsp"}]}
+    theirs = {"ingredients": [{"id": "salt", "amount": 4, "unit": "g"}]}
+
+    carried = carry(base, mine, theirs)
+
+    assert carried.document == {
+        "ingredients": [{"id": "salt", "amount": 4, "unit": "tsp"}]
+    }
+    assert carried.both == []
+
+
+def test_the_same_ingredient_field_changed_on_both_sides_shows_theirs() -> None:
+    base = {"ingredients": [{"id": "salt", "amount": 5, "unit": "g"}]}
+    mine = {"ingredients": [{"id": "salt", "amount": 6, "unit": "g"}]}
+    theirs = {"ingredients": [{"id": "salt", "amount": 4, "unit": "g"}]}
+
+    carried = carry(base, mine, theirs)
+
+    assert carried.document == mine
+    assert carried.conflicts == [
+        {
+            "places": ["ingredients.1"],
+            "published": {"id": "salt", "amount": 4, "unit": "g"},
+        }
+    ]
+
+
+def test_removing_an_ingredient_the_published_version_changed_is_a_conflict() -> None:
+    base = {"ingredients": [{"id": "salt", "amount": 5, "unit": "g"}, {"id": "oil"}]}
+    mine = {"ingredients": [{"id": "oil"}]}
+    theirs = {"ingredients": [{"id": "salt", "amount": 4, "unit": "g"}, {"id": "oil"}]}
+
+    carried = carry(base, mine, theirs)
+
+    assert carried.document == mine
+    assert carried.conflicts == [
+        {
+            "places": ["ingredients.1"],
+            "published": [{"id": "salt", "amount": 4, "unit": "g"}],
+        }
+    ]
+
+
+def test_a_field_conflict_shows_the_published_value() -> None:
+    carried = carry(BASE, {**BASE, "serves": 2}, {**BASE, "serves": 3})
+
+    assert carried.document["serves"] == 2
+    assert carried.conflicts == [{"places": ["serves"], "published": 3}]
 
 
 def test_added_and_removed_fields() -> None:

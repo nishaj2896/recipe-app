@@ -2,7 +2,7 @@
 // names each place that changed as a field ("serves") or a list item
 // ("steps.5", counted from 1). These turn them into words.
 
-import type { Draft } from "./types";
+import type { Conflict, Draft } from "./types";
 
 const FIELDS: Record<string, [one: string, many: string]> = {
   steps: ["Step", "Steps"],
@@ -54,14 +54,52 @@ export function describePlaces(places: string[]): string[] {
   });
 }
 
-/** Steps (1-based) that both sides changed, after a carry. */
-export function bothChangedSteps(draft: Draft): Set<number> {
-  const found = new Set<number>();
-  for (const place of draft.carried?.both ?? []) {
-    const [key, index] = place.split(".");
-    if (key === "steps" && index !== undefined) found.add(Number(index));
+/** Steps (1-based) that both sides reworded, one for one, after a carry,
+ * with the published wording, for the note under the step. Other conflicts
+ * (added, removed or moved steps, ingredients, fields) are listed in the
+ * "Updated" notice. */
+export function stepConflicts(draft: Draft): Map<number, string> {
+  const found = new Map<number, string>();
+  for (const { places, published } of draft.carried?.conflicts ?? []) {
+    const [place] = places;
+    if (places.length !== 1 || !place?.startsWith("steps.")) continue;
+    if (!Array.isArray(published) || published.length !== 1) continue;
+    const [step] = published as unknown[];
+    if (typeof step === "string") found.set(Number(place.split(".")[1]), step);
   }
   return found;
+}
+
+function valueText(value: unknown, names: Record<string, string>): string {
+  if (value === null || value === undefined) return "nothing";
+  if (typeof value === "string") return `“${value}”`;
+  if (typeof value === "number" || typeof value === "boolean") return String(value);
+  if (Array.isArray(value)) {
+    return value.length
+      ? value.map((item) => valueText(item, names)).join("; ")
+      : "nothing";
+  }
+  if (typeof value === "object") {
+    const item = value as Record<string, unknown>;
+    if (typeof item.id === "string") {
+      const parts = [names[item.id] ?? item.id.replaceAll("-", " ")];
+      if (typeof item.amount === "number") parts.push(String(item.amount));
+      if (typeof item.unit === "string") parts.push(item.unit);
+      if (item.to_taste === true) parts.push("to taste");
+      return parts.join(" ");
+    }
+  }
+  return JSON.stringify(value);
+}
+
+/** "Step 3: v4 has “Fry until no pink remains.”" */
+export function describeConflict(
+  conflict: Conflict,
+  version: number,
+  names: Record<string, string> = {},
+): string {
+  const where = describePlaces(conflict.places).join(", ");
+  return `${where}: v${String(version)} has ${valueText(conflict.published, names)}`;
 }
 
 export function outOfDate(draft: Pick<Draft, "based_on" | "published_version">): boolean {

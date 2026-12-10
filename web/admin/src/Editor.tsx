@@ -9,7 +9,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { COURSES, keysOf, MOODS } from "../../src/rules/labels";
 import { api } from "./api";
 import { BothChanged, CarriedNotice, StaleNotice } from "./Carry";
-import { bothChangedSteps, outOfDate } from "./carryModel";
+import { outOfDate, stepConflicts } from "./carryModel";
 import { amountText, changesOf, matchIngredients, parseAmount } from "./editModel";
 import { Failure } from "./Failure";
 import {
@@ -181,7 +181,7 @@ function DraftForm({ recipe, draft }: { recipe: Recipe; draft: Draft }) {
   const photo = photoUrl(recipe.id, doc.image?.version);
   const frozen = draft.status !== "draft";
   const stale = !frozen && outOfDate(draft);
-  const bothSteps = bothChangedSteps(draft);
+  const bothSteps = stepConflicts(draft);
 
   return (
     <>
@@ -277,7 +277,7 @@ function DraftForm({ recipe, draft }: { recipe: Recipe; draft: Draft }) {
           dirty={dirty}
         />
       ) : (
-        <CarriedNotice draft={draft} />
+        <CarriedNotice draft={draft} names={names} />
       )}
       {frozen ? (
         <p className="note" role="note">
@@ -428,12 +428,8 @@ function DraftForm({ recipe, draft }: { recipe: Recipe; draft: Draft }) {
             <ol className="editsteps">
               {steps.map((step, index) => {
                 const changed = published.steps?.[index] !== step;
-                const theirs = published.steps?.[index];
-                const both =
-                  bothSteps.has(index + 1) &&
-                  !stale &&
-                  theirs !== undefined &&
-                  theirs !== step;
+                const theirs = bothSteps.get(index + 1);
+                const both = !stale && theirs !== undefined && theirs !== step;
                 return (
                   <Fragment key={index}>
                     <li>

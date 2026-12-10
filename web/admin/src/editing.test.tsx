@@ -523,6 +523,7 @@ describe("editing screens", () => {
 
     it("shows what an update carries over, and updates", async () => {
       const carried: unknown[] = [];
+      const checked: unknown[] = [];
       let current: Draft = behind;
       serve({
         ...base("writer", "writer@example.com"),
@@ -546,6 +547,13 @@ describe("editing screens", () => {
           mine: ["cook_minutes"],
           theirs: ["steps.1"],
           both: ["steps.2"],
+          conflicts: [{ places: ["steps.2"], published: ["Cover and cook 5 minutes."] }],
+        },
+        [`POST /api/recipes/${ID}/draft/5/carry/checked`]: {
+          answer: (body: unknown) => {
+            checked.push(body);
+            return undefined;
+          },
         },
         [`POST /api/recipes/${ID}/draft/3/carry`]: {
           answer: (body: unknown) => {
@@ -564,9 +572,13 @@ describe("editing screens", () => {
                 mine: ["cook_minutes"],
                 theirs: ["steps.1"],
                 both: ["steps.2"],
+                conflicts: [
+                  { places: ["steps.2"], published: ["Cover and cook 5 minutes."] },
+                ],
+                checked: false,
               },
             };
-            return { version: 5, mine: [], theirs: [], both: [] };
+            return { version: 5, mine: [], theirs: [], both: [], conflicts: [] };
           },
         },
       });
@@ -592,6 +604,14 @@ describe("editing screens", () => {
         "Cover and cook 5 minutes.",
       );
       expect(screen.queryByText("v4 also changed this step.")).not.toBeInTheDocument();
+      expect(
+        within(updated).getByText("Step 2: v4 has “Cover and cook 5 minutes.”"),
+      ).toBeVisible();
+      expect(within(updated).queryByRole("button", { name: "Done" })).toBeNull();
+      await userEvent.click(
+        within(updated).getByRole("button", { name: "I’ve looked at each one" }),
+      );
+      expect(checked).toHaveLength(1);
     });
 
     it("carries a submitted changeset onto the new versions", async () => {

@@ -146,11 +146,22 @@ export interface CarryPlaces {
   mine: string[];
   theirs: string[];
   both: string[];
+  /** Each place both changed, with what the published version has there. */
+  conflicts: Conflict[];
+}
+
+/** Places (as above) where the draft's value was kept, and the published
+ * value: a field's value, or the list items it has instead (null: none). */
+export interface Conflict {
+  places: string[];
+  published: unknown;
 }
 
 export interface Carried extends CarryPlaces {
   from_version: number;
   onto: number;
+  /** Someone looked at every conflict; the draft can be submitted. */
+  checked: boolean;
 }
 
 export interface PublishLogEntry {

@@ -92,6 +92,8 @@ class CarryOut(BaseModel):
     mine: list[str]
     theirs: list[str]
     both: list[str]
+    # Each conflict's places and the published value there (admin.carry).
+    conflicts: list[dict[str, Any]]
 
 
 class CarriedOut(CarryOut):
@@ -250,7 +252,12 @@ async def discard_draft(request: Request, recipe_id: UUID, version: int) -> None
 @router.get("/recipes/{recipe_id}/draft/{version}/carry", response_model=CarryOut)
 async def preview_carry(request: Request, recipe_id: UUID, version: int) -> CarryOut:
     found = await _do(_editing(request).preview_carry(recipe_id, version))
-    return CarryOut(mine=found.mine, theirs=found.theirs, both=found.both)
+    return CarryOut(
+        mine=found.mine,
+        theirs=found.theirs,
+        both=found.both,
+        conflicts=found.conflicts,
+    )
 
 
 @router.post("/recipes/{recipe_id}/draft/{version}/carry", response_model=CarriedOut)
@@ -259,8 +266,19 @@ async def carry_draft(request: Request, recipe_id: UUID, version: int) -> Carrie
         _editing(request).carry_draft(_person(request), recipe_id, version)
     )
     return CarriedOut(
-        version=new, mine=found.mine, theirs=found.theirs, both=found.both
+        version=new,
+        mine=found.mine,
+        theirs=found.theirs,
+        both=found.both,
+        conflicts=found.conflicts,
     )
+
+
+@router.post("/recipes/{recipe_id}/draft/{version}/carry/checked", status_code=204)
+async def check_carry(request: Request, recipe_id: UUID, version: int) -> None:
+    """Someone looked at every place a carry left in conflict; the draft
+    can be submitted now (Editing.submit refuses until then)."""
+    await _do(_editing(request).check_carry(_person(request), recipe_id, version))
 
 
 @router.post("/preview")

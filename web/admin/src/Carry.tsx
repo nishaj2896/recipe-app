@@ -8,7 +8,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 
 import { api } from "./api";
-import { describePlaces } from "./carryModel";
+import { describeConflict, describePlaces } from "./carryModel";
 import { Failure } from "./Failure";
 import type { ChangesetDetail, Draft } from "./types";
 
@@ -94,8 +94,8 @@ export function StaleNotice({
                 <ul>
                   <li>Yours is kept.</li>
                   <li>
-                    After the update, each one shows v{live}’s version beside yours, so
-                    you can switch.
+                    After the update, v{live}’s version of each is shown beside yours, and
+                    you look at each one before the draft can be submitted.
                   </li>
                 </ul>
               </div>
@@ -145,33 +145,78 @@ export function StaleNotice({
   );
 }
 
-export function CarriedNotice({ draft }: { draft: Draft }) {
+export function CarriedNotice({
+  draft,
+  names,
+}: {
+  draft: Draft;
+  names: Record<string, string>;
+}) {
+  const client = useQueryClient();
   const [hidden, setHidden] = useState(false);
+  const check = useMutation({
+    mutationFn: () => api.checkCarry(draft.recipe_id, draft.version),
+    onSuccess: async () => {
+      await client.invalidateQueries({ queryKey: ["draft", draft.recipe_id] });
+    },
+  });
   const carried = draft.carried;
-  if (!carried || hidden || carried.onto !== draft.based_on) return null;
-  const both = describePlaces(carried.both);
+  if (!carried || carried.onto !== draft.based_on) return null;
+  const conflicts = carried.conflicts;
+  const open = conflicts.length > 0 && !carried.checked;
+  if (hidden && !open) return null;
+  const onto = carried.onto;
   return (
-    <section className="notice ok" aria-label="Updated">
+    <section className={open ? "notice warn" : "notice ok"} aria-label="Updated">
       <div>
-        <h2>Updated to v{carried.onto}</h2>
+        <h2>Updated to v{onto}</h2>
         <p>
-          Your edits are now on top of v{carried.onto}, as draft v{draft.version}
+          Your edits are now on top of v{onto}, as draft v{draft.version}
           {draft.changeset_id ? " in the same changeset" : ""}.
-          {both.length
-            ? ` You and v${String(carried.onto)} both changed ${both.join(", ")}: yours is kept, and v${String(carried.onto)}’s version is shown under each step.`
+          {conflicts.length
+            ? ` You and v${String(onto)} both changed the places below. Yours is kept; v${String(onto)}’s is shown so nothing it fixed is lost without you seeing it.`
             : ""}
         </p>
+        {conflicts.length ? (
+          <ul className="conflicts">
+            {conflicts.map((conflict) => (
+              <li key={conflict.places.join(" ")}>
+                {describeConflict(conflict, onto, names)}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {open ? (
+          <p className="small">
+            Use v{onto}’s wording where it is better (steps have a button under them),
+            then confirm. The draft can’t be submitted until then.
+          </p>
+        ) : null}
+        <Failure error={check.error} />
       </div>
       <div className="acts">
-        <button
-          type="button"
-          className="btn quiet"
-          onClick={() => {
-            setHidden(true);
-          }}
-        >
-          Done
-        </button>
+        {open ? (
+          <button
+            type="button"
+            className="btn primary"
+            disabled={check.isPending}
+            onClick={() => {
+              check.mutate();
+            }}
+          >
+            I’ve looked at each one
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="btn quiet"
+            onClick={() => {
+              setHidden(true);
+            }}
+          >
+            Done
+          </button>
+        )}
       </div>
     </section>
   );

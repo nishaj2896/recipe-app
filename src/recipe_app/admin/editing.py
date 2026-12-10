@@ -391,6 +391,7 @@ class Editing:
                     "mine": carried.mine,
                     "theirs": carried.theirs,
                     "both": carried.both,
+                    "conflicts": carried.conflicts,
                 },
                 before=old.sha256,
                 after=sha,
@@ -438,25 +439,34 @@ class Editing:
         )
 
     async def _carried(self, recipe_id: UUID, version: int) -> dict[str, Any] | None:
-        audit = tables.audit_log
         async with self.engine.connect() as connection:
-            detail = await connection.scalar(
-                select(audit.c.detail)
-                .where(
-                    audit.c.entity == "recipe",
-                    audit.c.entity_id == str(recipe_id),
-                    audit.c.version == version,
-                    audit.c.action == "carry draft",
-                )
-                .order_by(audit.c.id.desc())
-                .limit(1)
-            )
-        if detail is None:
+            found = await _last_carry(connection, recipe_id, version)
+        if found is None:
             return None
+        detail, checked = found
         return {
-            key: detail.get(key)
-            for key in ("from_version", "onto", "mine", "theirs", "both")
+            **{
+                key: detail.get(key)
+                for key in ("from_version", "onto", "mine", "theirs", "both")
+            },
+            "conflicts": detail.get("conflicts") or [],
+            "checked": checked,
         }
+
+    async def check_carry(self, person: Person, recipe_id: UUID, version: int) -> None:
+        """Record that a person looked at every conflict a carry left (the
+        draft's value kept, the published one shown beside it)."""
+        need(person, WRITERS, "edit recipes")
+        async with self._write() as connection:
+            await self._lock_draft(connection, recipe_id, version)
+            found = await _last_carry(connection, recipe_id, version)
+            if found is None or not found[0].get("both"):
+                raise EditError(409, "This draft has no conflicts to look at.")
+            if found[1]:
+                return
+            await _audit(
+                connection, person, "check carry", "recipe", recipe_id, version
+            )
 
     async def preview_carry(self, recipe_id: UUID, version: int) -> Carried:
         """What carry_draft would do, without doing it."""
@@ -477,7 +487,7 @@ class Editing:
                     )
                 )
             ).first()
-            if draft is None:
+            if draft is None or draft.status != "draft":
                 raise EditError(404, "There is no such draft.")
             if draft.based_on == draft.published_version:
                 raise EditError(409, "This draft is already up to date.")
@@ -658,6 +668,14 @@ class Editing:
                     409,
                     f"{', '.join(behind)} was published again since its draft "
                     "started. Update the draft to the new version first.",
+                )
+            unchecked = await _unchecked_carries(connection, changeset)
+            if unchecked:
+                raise EditError(
+                    409,
+                    f"{', '.join(unchecked)} kept your edits where the new "
+                    "published version changed the same place. Look at each "
+                    "one in the editor first.",
                 )
             passed = await self._run_checks(connection, person, changeset)
         if passed is None:
@@ -887,6 +905,7 @@ class Editing:
                         "mine": carried.mine,
                         "theirs": carried.theirs,
                         "both": carried.both,
+                        "conflicts": carried.conflicts,
                     },
                     before=h.sha256,
                     after=sha,
@@ -1396,6 +1415,61 @@ async def _out_of_date(connection: AsyncConnection, changeset: UUID) -> list[str
             )
         ).all()
     )
+
+
+async def _last_carry(
+    connection: AsyncConnection, recipe_id: UUID, version: int
+) -> tuple[dict[str, Any], bool] | None:
+    """The detail of the carry that made this version, and whether someone
+    has since looked at its conflicts ("check carry")."""
+    audit = tables.audit_log
+    rows = (
+        await connection.execute(
+            select(audit.c.action, audit.c.detail)
+            .where(
+                audit.c.entity == "recipe",
+                audit.c.entity_id == str(recipe_id),
+                audit.c.version == version,
+                audit.c.action.in_(("carry draft", "check carry")),
+            )
+            .order_by(audit.c.id.desc())
+        )
+    ).all()
+    for index, row in enumerate(rows):
+        if row.action == "carry draft":
+            checked = any(r.action == "check carry" for r in rows[:index])
+            return dict(row.detail or {}), checked
+    return None
+
+
+async def _unchecked_carries(connection: AsyncConnection, changeset: UUID) -> list[str]:
+    """Names of the changeset's recipes whose carry left conflicts nobody
+    has looked at yet."""
+    versions, members = tables.recipe_versions, tables.changeset_versions
+    rows = (
+        await connection.execute(
+            select(
+                versions.c.recipe_id,
+                versions.c.version,
+                versions.c.document["name"].astext.label("name"),
+            )
+            .join(
+                members,
+                and_(
+                    members.c.recipe_id == versions.c.recipe_id,
+                    members.c.version == versions.c.version,
+                ),
+            )
+            .where(members.c.changeset_id == changeset)
+            .order_by(versions.c.document["name"].astext)
+        )
+    ).all()
+    names = []
+    for row in rows:
+        found = await _last_carry(connection, row.recipe_id, row.version)
+        if found is not None and found[0].get("both") and not found[1]:
+            names.append(row.name)
+    return names
 
 
 async def _publishing_on(connection: AsyncConnection) -> bool:

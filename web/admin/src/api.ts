@@ -105,6 +105,8 @@ export const api = {
       "POST",
       `${recipePath(id)}/draft/${version}/carry`,
     ),
+  checkCarry: (id: string, version: number) =>
+    send<undefined>("POST", `${recipePath(id)}/draft/${version}/carry/checked`),
   preview: (id: string, document: RecipeDocument) =>
     send<Preview>("POST", "/api/preview", { recipe_id: id, document }),
 

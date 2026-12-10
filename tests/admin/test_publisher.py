@@ -949,9 +949,59 @@ async def test_the_editor_sees_an_out_of_date_draft_and_what_carrying_does(
         "mine": [f"steps.{steps}"],
         "theirs": ["steps.1"],
         "both": [],
+        "conflicts": [],
     }
     assert carried.status_code == 200, carried.text
     assert after["version"] == carried.json()["version"]
     assert after["based_on"] == after["published_version"] == live
     assert after["carried"]["from_version"] == version
     assert after["carried"]["theirs"] == ["steps.1"]
+
+
+async def test_a_carry_with_conflicts_is_looked_at_before_submit(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    owner: AsyncEngine,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Chana Pulao")
+    changeset = await editing.open_changeset(WRITER, "Conflict test")
+    version = await editing.start_draft(WRITER, recipe)
+    mine = copy.deepcopy(document)
+    mine["steps"][0] = "To start, " + mine["steps"][0][0].lower() + mine["steps"][0][1:]
+    await editing.save_draft(WRITER, recipe, version, mine)
+    await editing.add_recipe(WRITER, changeset, recipe)
+    published = _first_step_reworded(copy.deepcopy(document))
+    await _git_publishes(owner, documents, recipe, published)
+
+    new, carried = await editing.carry_draft(WRITER, recipe, version)
+
+    assert carried.both == ["steps.1"]
+    assert carried.conflicts == [
+        {"places": ["steps.1"], "published": [published["steps"][0]]}
+    ]
+    draft = await editing.draft_of(recipe)
+    assert draft is not None
+    assert draft.carried is not None
+    assert draft.carried["conflicts"] == carried.conflicts
+    assert draft.carried["checked"] is False
+    with pytest.raises(EditError, match="Look at each one"):
+        await editing.submit(WRITER, changeset)
+
+    await editing.check_carry(WRITER, recipe, new)
+
+    draft = await editing.draft_of(recipe)
+    assert draft is not None
+    assert draft.carried is not None
+    assert draft.carried["checked"] is True
+    submitted = await editing.submit(WRITER, changeset)
+    assert submitted.changeset.status == "submitted"
+
+
+async def test_checking_a_carry_needs_one_with_conflicts(
+    editing: Editing, documents: Documents
+) -> None:
+    recipe, _ = _recipe(documents, "Kala Chana Pulao")
+    version = await editing.start_draft(WRITER, recipe)
+    with pytest.raises(EditError, match="no conflicts"):
+        await editing.check_carry(WRITER, recipe, version)
