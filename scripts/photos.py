@@ -709,13 +709,26 @@ class Admin(Protocol):
     def call(self, method: str, path: str, body: object = None) -> Any: ...
 
 
+class _NoRedirects(urllib.request.HTTPRedirectHandler):
+    """urllib copies every request header, the token's secret included, onto
+    a redirect to any host. The admin never redirects its API, so any
+    redirect is refused instead of followed."""
+
+    def redirect_request(self, *args: Any, **kwargs: Any) -> None:
+        raise PhotoError("the admin answered with a redirect; nothing was sent on")
+
+
 class HttpAdmin:
     """The admin's JSON API, signed in with an Access service token. It
     sends no Origin and no cookie: the admin lets a service token write
-    without them (ADR-0028 rule 4)."""
+    without them (ADR-0028 rule 4). It talks only to the admin's https
+    address and never follows a redirect, so the token goes nowhere else."""
 
     def __init__(self, url: str, client_id: str, client_secret: str) -> None:
-        self.url = url.rstrip("/")
+        if url.rstrip("/") != ADMIN_URL:
+            raise PhotoError(f"the photo token is only ever sent to {ADMIN_URL}")
+        self.url = ADMIN_URL
+        self._open = urllib.request.build_opener(_NoRedirects()).open
         self.headers = {
             "CF-Access-Client-Id": client_id,
             "CF-Access-Client-Secret": client_secret,
@@ -732,7 +745,7 @@ class HttpAdmin:
             self.url + path, data=data, method=method, headers=headers
         )
         try:
-            with urllib.request.urlopen(request, timeout=60) as response:  # noqa: S310
+            with self._open(request, timeout=60) as response:
                 raw = response.read()
                 kind = response.headers.get("content-type", "")
         except urllib.error.HTTPError as error:
@@ -760,8 +773,10 @@ def _detail(error: urllib.error.HTTPError) -> str:
     return str(found.get("detail") or found.get("title") or error.reason)
 
 
-def admin_from_keychain(url: str = ADMIN_URL) -> HttpAdmin:
-    return HttpAdmin(url, keychain(KEYCHAIN_ADMIN_ID), keychain(KEYCHAIN_ADMIN_SECRET))
+def admin_from_keychain() -> HttpAdmin:
+    return HttpAdmin(
+        ADMIN_URL, keychain(KEYCHAIN_ADMIN_ID), keychain(KEYCHAIN_ADMIN_SECRET)
+    )
 
 
 @dataclass(frozen=True)
@@ -771,8 +786,15 @@ class Sent:
     passed: bool
 
 
-def apply_admin(out: Path, admin: Admin, title: str | None = None) -> Sent:
-    """One changeset with each manifest entry's photo, submitted for review."""
+def apply_admin(
+    out: Path,
+    admin: Admin,
+    title: str | None = None,
+    changeset: str | None = None,
+) -> Sent:
+    """One changeset with each manifest entry's photo, submitted for review.
+    `changeset` carries on with an open one, such as after a run that
+    stopped part way."""
     entries = read_manifest(out)
     if any(e.ingredient_id for e in entries):
         raise PhotoError(
@@ -782,10 +804,13 @@ def apply_admin(out: Path, admin: Admin, title: str | None = None) -> Sent:
         raise PhotoError("fill in alt in the manifest for: " + ", ".join(missing))
     if not entries:
         raise PhotoError("the manifest has no photos")
-    created = admin.call(
-        "POST", "/api/changesets", {"title": title or f"Photos: {out.resolve().name}"}
-    )
-    changeset = str(created["id"])
+    if changeset is None:
+        created = admin.call(
+            "POST",
+            "/api/changesets",
+            {"title": title or f"Photos: {out.resolve().name}"},
+        )
+        changeset = str(created["id"])
     for entry in entries:
         recipe = entry.recipe_id
         draft = admin.call("GET", f"/api/recipes/{recipe}/draft")
@@ -793,8 +818,9 @@ def apply_admin(out: Path, admin: Admin, title: str | None = None) -> Sent:
             version = admin.call("POST", f"/api/recipes/{recipe}/draft", {})["version"]
         elif draft["changeset_id"] not in (None, changeset):
             raise PhotoError(
-                f"{entry.name} already has a draft in another changeset; "
-                "finish or withdraw that one first"
+                f"{entry.name} already has a draft in changeset "
+                f"{draft['changeset_id']}; to carry on with that one, run again "
+                f"with --changeset {draft['changeset_id']}, or withdraw it first"
             )
         else:
             # The token's own draft from a run that stopped part way; the
@@ -851,8 +877,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     write.add_argument(
         "--admin", action="store_true", help="send to the recipe admin, not data/"
     )
-    write.add_argument("--admin-url", default=ADMIN_URL)
     write.add_argument("--title", help="the changeset's title")
+    write.add_argument("--changeset", help="carry on with this open changeset")
     look = commands.add_parser("check", help="check every photo on the host")
     look.add_argument("--media-url", default=MEDIA_URL)
     args = parser.parse_args(argv)
@@ -872,9 +898,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"uploaded {written} files, {skipped} already there")
         elif args.command == "apply" and args.admin:
             sent = apply_admin(
-                args.out, admin_from_keychain(args.admin_url), args.title
+                args.out, admin_from_keychain(), args.title, args.changeset
             )
-            link = f"{args.admin_url.rstrip('/')}/changesets/{sent.changeset}"
+            link = f"{ADMIN_URL}/changesets/{sent.changeset}"
             if not sent.passed:
                 raise PhotoError(
                     f"sent {sent.recipes} photos, but the checks refused the "

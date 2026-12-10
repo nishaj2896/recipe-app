@@ -686,7 +686,7 @@ def test_apply_admin_refuses_what_it_should_not_send(
     entry = photos.Entry(BOBOTIE, "Bobotie", "y", "0123456789ab", [400, 800], "Bake")
     photos.write_manifest(out, [entry])
     busy = FakeAdmin({BOBOTIE: {"version": 3, "changeset_id": "another"}})
-    with pytest.raises(photos.PhotoError, match="another changeset"):
+    with pytest.raises(photos.PhotoError, match="in changeset another"):
         photos.apply_admin(out, busy)
     assert not [c for c in busy.calls if c[0] == "PUT"]
 
@@ -699,3 +699,68 @@ def test_apply_admin_refuses_what_it_should_not_send(
     )
     with pytest.raises(photos.PhotoError, match="ingredient photos"):
         photos.apply_admin(out, FakeAdmin())
+
+
+def test_the_photo_token_goes_only_to_the_admin(photos: ModuleType) -> None:
+    for url in ("http://admin.stovekin.app", "https://evil.example", ""):
+        with pytest.raises(photos.PhotoError, match="only ever sent to"):
+            photos.HttpAdmin(url, "id.access", "secret")
+    assert photos.HttpAdmin(photos.ADMIN_URL + "/", "i", "s").url == photos.ADMIN_URL
+
+
+def test_the_photo_token_never_follows_a_redirect(photos: ModuleType) -> None:
+    """urllib would copy the token's headers onto a redirect to any host."""
+    import http.server
+    import threading
+
+    seen: list[str | None] = []
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            seen.append(self.headers.get("CF-Access-Client-Secret"))
+            if self.path == "/api/me":
+                self.send_response(302)
+                self.send_header("Location", f"http://127.0.0.1:{port}/elsewhere")
+                self.end_headers()
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(b"{}")
+
+        def log_message(self, *args: object) -> None:
+            return
+
+    server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        admin = photos.HttpAdmin(photos.ADMIN_URL, "id.access", "s3cret")
+        admin.url = f"http://127.0.0.1:{port}"  # the opener is what is tested
+        with pytest.raises(photos.PhotoError, match="redirect"):
+            admin.call("GET", "/api/me")
+    finally:
+        server.shutdown()
+        server.server_close()
+    assert seen == ["s3cret"]  # the first request only; the redirect never went
+
+
+def test_apply_admin_carries_on_with_an_open_changeset(
+    photos: ModuleType, tmp_path: Path
+) -> None:
+    out = tmp_path / "set"
+    out.mkdir()
+    entry = photos.Entry(BOBOTIE, "Bobotie", "y", "0123456789ab", [400, 800], "Bake")
+    photos.write_manifest(out, [entry])
+    earlier = "c0ffee00-0000-4000-8000-0000000000aa"
+    admin = FakeAdmin({BOBOTIE: {"version": 3, "changeset_id": earlier}})
+
+    with pytest.raises(photos.PhotoError, match=f"--changeset {earlier}"):
+        photos.apply_admin(out, admin)
+
+    admin = FakeAdmin({BOBOTIE: {"version": 3, "changeset_id": earlier}})
+    sent = photos.apply_admin(out, admin, changeset=earlier)
+    assert sent.changeset == earlier
+    assert not [c for c in admin.calls if c[1] == "/api/changesets"]
+    assert admin.calls[-1] == ("POST", f"/api/changesets/{earlier}/submit", {})
