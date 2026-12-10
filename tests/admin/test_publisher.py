@@ -1054,9 +1054,98 @@ async def test_the_photo_token_cant_carry_someone_elses_edits(
     )
     changeset = await editing.open_changeset(PHOTOS, "Redo 411")
 
-    with pytest.raises(EditError, match="only change a recipe's photo"):
+    with pytest.raises(EditError, match="Someone else started this draft"):
         await editing.add_recipe(PHOTOS, changeset, recipe)
-    with pytest.raises(EditError, match="only change a recipe's photo"):
+    with pytest.raises(EditError, match="Someone else started this draft"):
         await editing.save_draft(
             PHOTOS, recipe, version, _reworded(copy.deepcopy(document))
         )
+
+
+PHOTO = {"version": "0123456789ab", "sizes": [400, 800], "alt": "A plate of rice"}
+
+
+async def test_the_photo_token_cant_overwrite_or_discard_a_persons_draft(
+    editing: Editing, documents: Documents
+) -> None:
+    recipe, document = _recipe(documents, "Lemon Rice")
+    version = await editing.start_draft(WRITER, recipe)
+    mine = _reworded(copy.deepcopy(document))
+    await editing.save_draft(WRITER, recipe, version, mine)
+
+    with pytest.raises(EditError, match="Someone else started this draft"):
+        await editing.save_draft(PHOTOS, recipe, version, {**document, "image": PHOTO})
+    with pytest.raises(EditError, match="Someone else started this draft"):
+        await editing.discard_draft(PHOTOS, recipe, version)
+
+    draft = await editing.draft_of(recipe)
+    assert draft is not None
+    assert draft.version == version
+    assert draft.document == mine
+
+
+async def test_the_photo_token_cant_change_a_persons_changeset(
+    editing: Editing, documents: Documents
+) -> None:
+    recipe, document = _recipe(documents, "Curd Rice")
+    version = await editing.start_draft(WRITER, recipe)
+    await editing.save_draft(WRITER, recipe, version, {**document, "image": PHOTO})
+    changeset = await editing.open_changeset(WRITER, "Curd rice photo")
+    await editing.add_recipe(WRITER, changeset, recipe)
+
+    refused = "Someone else started this changeset"
+    with pytest.raises(EditError, match=refused):
+        await editing.rename(PHOTOS, changeset, "Mine now")
+    with pytest.raises(EditError, match=refused):
+        await editing.remove_recipe(PHOTOS, changeset, recipe)
+    with pytest.raises(EditError, match=refused):
+        await editing.check(PHOTOS, changeset)
+    with pytest.raises(EditError, match=refused):
+        await editing.submit(PHOTOS, changeset)
+    with pytest.raises(EditError, match="withdraw"):
+        await editing.withdraw(PHOTOS, changeset)
+    with pytest.raises(EditError, match="can't carry a draft"):
+        await editing.carry_draft(PHOTOS, recipe, version)
+    with pytest.raises(EditError, match="can't update a changeset"):
+        await editing.carry_changeset(PHOTOS, changeset)
+    with pytest.raises(EditError, match="can't look at a carry"):
+        await editing.check_carry(PHOTOS, recipe, version)
+
+    detail = await editing.detail(changeset)
+    assert detail.changeset.title == "Curd rice photo"
+    assert detail.changeset.status == "open"
+
+
+async def test_only_a_person_can_confirm_a_carrys_conflicts(
+    editing: Editing, documents: Documents
+) -> None:
+    recipe, _ = _recipe(documents, "Tomato Rice")
+    version = await editing.start_draft(WRITER, recipe)
+    token = Person("1" * 32 + ".access", Role.WRITER)
+    with pytest.raises(EditError, match="Only a person"):
+        await editing.check_carry(token, recipe, version)
+
+
+@pytest.mark.parametrize(
+    "image",
+    [
+        {**PHOTO, "url": "https://example.com/x.jpg"},
+        {**PHOTO, "version": "../../evil00"},
+        {**PHOTO, "sizes": [400]},
+        {**PHOTO, "alt": ""},
+        "https://example.com/x.jpg",
+    ],
+    ids=["extra-field", "bad-version", "missing-size", "empty-alt", "plain-url"],
+)
+async def test_the_photo_token_writes_only_a_well_formed_photo(
+    editing: Editing, documents: Documents, image: object
+) -> None:
+    recipe, document = _recipe(documents, "Coconut Rice")
+    version = await editing.start_draft(PHOTOS, recipe)
+    try:
+        with pytest.raises(EditError, match="only change a recipe's photo"):
+            await editing.save_draft(
+                PHOTOS, recipe, version, {**document, "image": image}
+            )
+    finally:
+        await editing.discard_draft(PHOTOS, recipe, version)

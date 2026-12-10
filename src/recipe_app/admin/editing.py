@@ -21,10 +21,11 @@ from sqlalchemy import Text, and_, cast, func, insert, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
-from recipe_app.admin.access import Person, Role
+from recipe_app.admin.access import SERVICE_ID, Person, Role
 from recipe_app.admin.carry import Carried, carry
 from recipe_app.admin.checks import Draft, check_changeset, checked_hash
 from recipe_app.admin.store import AdminStore
+from recipe_app.domain.image import parse_image
 from recipe_app.infra import tables
 from recipe_app.infra.authoring import read_published
 from recipe_app.infra.database import READ_WRITE
@@ -224,6 +225,7 @@ class Editing:
         async with self._write() as connection:
             row = await self._lock_draft(connection, recipe_id, version)
             if person.role is Role.PHOTOS:
+                _refuse_unless_own(person, row.author, "draft")
                 await _refuse_unless_image(connection, recipe_id, version, document)
             if row.sha256 == sha:
                 return sha
@@ -252,6 +254,8 @@ class Editing:
         versions = tables.recipe_versions
         async with self._write() as connection:
             row = await self._lock_draft(connection, recipe_id, version)
+            if person.role is Role.PHOTOS:
+                _refuse_unless_own(person, row.author, "draft")
             await _touch_changeset_of(connection, recipe_id, version)
             await connection.execute(
                 versions.delete().where(
@@ -277,8 +281,9 @@ class Editing:
         the draft's edits merged onto it (admin.carry), in the same
         changeset. Whoever wrote the old draft still counts as its author:
         the carry's audit row names them, and the publisher counts them too.
+        A carry merges other people's work, so it is for people who write.
         """
-        need(person, EDITORS, "edit recipes")
+        need(person, WRITERS, "carry a draft")
         versions, heads, members = (
             tables.recipe_versions,
             tables.recipe_heads,
@@ -461,8 +466,11 @@ class Editing:
 
     async def check_carry(self, person: Person, recipe_id: UUID, version: int) -> None:
         """Record that a person looked at every conflict a carry left (the
-        draft's value kept, the published one shown beside it)."""
-        need(person, EDITORS, "edit recipes")
+        draft's value kept, the published one shown beside it). Only a person
+        can say that: never a service token, whatever its role."""
+        need(person, WRITERS, "look at a carry's conflicts")
+        if SERVICE_ID.fullmatch(person.email):
+            raise EditError(403, "Only a person can confirm a carry's conflicts.")
         async with self._write() as connection:
             await self._lock_draft(connection, recipe_id, version)
             found = await _last_carry(connection, recipe_id, version)
@@ -523,7 +531,7 @@ class Editing:
         versions = tables.recipe_versions
         row = (
             await connection.execute(
-                select(versions.c.status, versions.c.sha256)
+                select(versions.c.status, versions.c.sha256, versions.c.author)
                 .where(versions.c.recipe_id == recipe_id, versions.c.version == version)
                 .with_for_update()
             )
@@ -562,7 +570,9 @@ class Editing:
         need(person, EDITORS, "rename a changeset")
         title = _title(title)
         async with self._write() as connection:
-            await self._lock_changeset(connection, changeset, "open")
+            row = await self._lock_changeset(connection, changeset, "open")
+            if person.role is Role.PHOTOS:
+                _refuse_unless_own(person, row.author, "changeset")
             await connection.execute(
                 update(tables.changesets)
                 .where(tables.changesets.c.id == changeset)
@@ -585,10 +595,12 @@ class Editing:
         need(person, EDITORS, "change a changeset")
         versions, members = tables.recipe_versions, tables.changeset_versions
         async with self._write() as connection:
-            await self._lock_changeset(connection, changeset, "open")
+            row = await self._lock_changeset(connection, changeset, "open")
+            if person.role is Role.PHOTOS:
+                _refuse_unless_own(person, row.author, "changeset")
             draft = (
                 await connection.execute(
-                    select(versions.c.version)
+                    select(versions.c.version, versions.c.author)
                     .where(
                         versions.c.recipe_id == recipe_id, versions.c.status == "draft"
                     )
@@ -607,6 +619,7 @@ class Editing:
             if elsewhere is not None:
                 raise EditError(409, "This draft is already in another changeset.")
             if person.role is Role.PHOTOS:
+                _refuse_unless_own(person, draft.author, "draft")
                 await _refuse_unless_image(connection, recipe_id, draft.version)
             await connection.execute(
                 insert(members).values(
@@ -630,7 +643,9 @@ class Editing:
         need(person, EDITORS, "change a changeset")
         members = tables.changeset_versions
         async with self._write() as connection:
-            await self._lock_changeset(connection, changeset, "open")
+            row = await self._lock_changeset(connection, changeset, "open")
+            if person.role is Role.PHOTOS:
+                _refuse_unless_own(person, row.author, "changeset")
             removed = await connection.execute(
                 members.delete().where(
                     members.c.changeset_id == changeset,
@@ -656,6 +671,8 @@ class Editing:
         need(person, EDITORS, "check a changeset")
         async with self._write() as connection:
             row = await self._lock_changeset(connection, changeset, "open", "submitted")
+            if person.role is Role.PHOTOS:
+                _refuse_unless_own(person, row.author, "changeset")
             await self._run_checks(connection, person, row.id)
         return await self.detail(changeset)
 
@@ -669,7 +686,9 @@ class Editing:
         need(person, EDITORS, "submit a changeset")
         versions, members = tables.recipe_versions, tables.changeset_versions
         async with self._write() as connection:
-            await self._lock_changeset(connection, changeset, "open")
+            row = await self._lock_changeset(connection, changeset, "open")
+            if person.role is Role.PHOTOS:
+                _refuse_unless_own(person, row.author, "changeset")
             behind = await _out_of_date(connection, changeset)
             if behind:
                 raise EditError(
@@ -777,7 +796,7 @@ class Editing:
         frozen, so this is the only way forward that keeps the work. The new
         changeset is checked and reviewed again; ticks don't carry over.
         """
-        need(person, EDITORS, "update a changeset")
+        need(person, WRITERS, "update a changeset")
         sets, versions, heads, members = (
             tables.changesets,
             tables.recipe_versions,
@@ -1463,8 +1482,24 @@ async def _refuse_unless_image(
 
 
 def _only_image(base: Mapping[str, Any], document: Mapping[str, Any]) -> bool:
+    """Everything but `image` as in `base`, and `image` absent or a well-formed
+    photo record (version, sizes, alt: nothing that could point elsewhere)."""
     keys = (set(base) | set(document)) - {"image"}
-    return all(base.get(k) == document.get(k) for k in keys)
+    if not all(base.get(k) == document.get(k) for k in keys):
+        return False
+    problems: list[str] = []
+    parse_image(document.get("image"), problems)
+    return not problems
+
+
+def _refuse_unless_own(person: Person, author: str, what: str) -> None:
+    """The photo token works only on drafts and changesets it started, so it
+    can never overwrite, discard or move a person's work."""
+    if author != person.email:
+        raise EditError(
+            409,
+            f"Someone else started this {what}, so the photo token can't change it.",
+        )
 
 
 async def _last_carry(
