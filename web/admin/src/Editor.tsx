@@ -3,11 +3,13 @@
 // reaches the app only through a changeset, from phase 3a.
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 
 import { COURSES, keysOf, MOODS } from "../../src/rules/labels";
 import { api } from "./api";
+import { BothChanged, CarriedNotice, StaleNotice } from "./Carry";
+import { outOfDate, stepConflicts } from "./carryModel";
 import { amountText, changesOf, matchIngredients, parseAmount } from "./editModel";
 import { Failure } from "./Failure";
 import {
@@ -178,6 +180,8 @@ function DraftForm({ recipe, draft }: { recipe: Recipe; draft: Draft }) {
   const changes = changesOf(published, doc, names);
   const photo = photoUrl(recipe.id, doc.image?.version);
   const frozen = draft.status !== "draft";
+  const stale = !frozen && outOfDate(draft);
+  const bothSteps = stepConflicts(draft);
 
   return (
     <>
@@ -207,7 +211,11 @@ function DraftForm({ recipe, draft }: { recipe: Recipe; draft: Draft }) {
           </div>
         </div>
         <div className="actions">
-          <StatusChip status={draft.status} version={draft.version} />
+          {stale ? (
+            <span className="chip warn">● Out of date</span>
+          ) : (
+            <StatusChip status={draft.status} version={draft.version} />
+          )}
           {confirmDiscard ? (
             <>
               <button
@@ -261,6 +269,16 @@ function DraftForm({ recipe, draft }: { recipe: Recipe; draft: Draft }) {
         </div>
       </header>
       <Failure error={save.error ?? discard.error} />
+      {stale ? (
+        <StaleNotice
+          recipeId={recipe.id}
+          name={published.name}
+          draft={draft}
+          dirty={dirty}
+        />
+      ) : (
+        <CarriedNotice draft={draft} names={names} />
+      )}
       {frozen ? (
         <p className="note" role="note">
           This draft is in review, so it can’t change. Withdraw its changeset to edit it
@@ -410,61 +428,79 @@ function DraftForm({ recipe, draft }: { recipe: Recipe; draft: Draft }) {
             <ol className="editsteps">
               {steps.map((step, index) => {
                 const changed = published.steps?.[index] !== step;
+                const theirs = bothSteps.get(index + 1);
+                const both = !stale && theirs !== undefined && theirs !== step;
                 return (
-                  <li key={index}>
-                    <span className="num" aria-hidden="true">
-                      {index + 1}
-                    </span>
-                    <textarea
-                      aria-label={`Step ${index + 1}`}
-                      className={changed ? "changed" : undefined}
-                      value={step}
-                      rows={Math.max(2, Math.ceil(step.length / 90))}
-                      onChange={(e) => {
-                        set(
-                          "steps",
-                          steps.map((old, i) => (i === index ? e.target.value : old)),
-                        );
-                      }}
-                    />
-                    <span className="rowtools">
-                      <button
-                        type="button"
-                        className="icon"
-                        aria-label={`Move step ${index + 1} up`}
-                        disabled={index === 0}
-                        onClick={() => {
-                          set("steps", moved(steps, index, -1));
-                        }}
-                      >
-                        ↑
-                      </button>
-                      <button
-                        type="button"
-                        className="icon"
-                        aria-label={`Move step ${index + 1} down`}
-                        disabled={index === steps.length - 1}
-                        onClick={() => {
-                          set("steps", moved(steps, index, 1));
-                        }}
-                      >
-                        ↓
-                      </button>
-                      <button
-                        type="button"
-                        className="icon"
-                        aria-label={`Remove step ${index + 1}`}
-                        onClick={() => {
+                  <Fragment key={index}>
+                    <li>
+                      <span className="num" aria-hidden="true">
+                        {index + 1}
+                      </span>
+                      <textarea
+                        aria-label={`Step ${index + 1}`}
+                        className={changed ? "changed" : undefined}
+                        value={step}
+                        rows={Math.max(2, Math.ceil(step.length / 90))}
+                        onChange={(e) => {
                           set(
                             "steps",
-                            steps.filter((_, i) => i !== index),
+                            steps.map((old, i) => (i === index ? e.target.value : old)),
                           );
                         }}
-                      >
-                        ×
-                      </button>
-                    </span>
-                  </li>
+                      />
+                      <span className="rowtools">
+                        <button
+                          type="button"
+                          className="icon"
+                          aria-label={`Move step ${index + 1} up`}
+                          disabled={index === 0}
+                          onClick={() => {
+                            set("steps", moved(steps, index, -1));
+                          }}
+                        >
+                          ↑
+                        </button>
+                        <button
+                          type="button"
+                          className="icon"
+                          aria-label={`Move step ${index + 1} down`}
+                          disabled={index === steps.length - 1}
+                          onClick={() => {
+                            set("steps", moved(steps, index, 1));
+                          }}
+                        >
+                          ↓
+                        </button>
+                        <button
+                          type="button"
+                          className="icon"
+                          aria-label={`Remove step ${index + 1}`}
+                          onClick={() => {
+                            set(
+                              "steps",
+                              steps.filter((_, i) => i !== index),
+                            );
+                          }}
+                        >
+                          ×
+                        </button>
+                      </span>
+                    </li>
+                    {both ? (
+                      <li className="stepnote-row">
+                        <BothChanged
+                          version={draft.based_on}
+                          theirs={theirs}
+                          onUse={() => {
+                            set(
+                              "steps",
+                              steps.map((old, i) => (i === index ? theirs : old)),
+                            );
+                          }}
+                        />
+                      </li>
+                    ) : null}
+                  </Fragment>
                 );
               })}
             </ol>

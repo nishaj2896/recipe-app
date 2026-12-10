@@ -107,3 +107,41 @@ def test_only_a_job_name_is_accepted_as_the_publisher_job(
     monkeypatch.setenv("ADMIN_PUBLISHER_JOB", "https://evil.example/jobs/x")
     with pytest.raises((ValidationError, ValueError)):
         AdminSettings.from_env()
+
+
+def test_the_same_digest_spelled_differently_passes() -> None:
+    tagged = "asia-southeast1-docker.pkg.dev/p/r/recipe-api:abc123"
+    fetch = fake(
+        [{"revision": "recipe-api-00042-abc", "percent": 100}],
+        images={"recipe-api-00042-abc": tagged},
+    )
+    inner = fetch
+
+    def with_status(url: str) -> Mapping[str, Any]:
+        found = dict(inner(url))
+        if "containers" in found:
+            found["containerStatuses"] = [
+                {"name": "api", "imageDigest": IMAGE.split("@")[1]}
+            ]
+        return found
+
+    assert check_serving(with_status, SERVICE, IMAGE) == "recipe-api-00042-abc"
+
+
+def test_another_resolved_digest_is_refused_and_named() -> None:
+    def fetch(url: str) -> Mapping[str, Any]:
+        found = dict(fake([{"revision": "recipe-api-00042-abc", "percent": 100}])(url))
+        if "containers" in found:
+            found["containerStatuses"] = [{"imageDigest": OTHER.split("@")[1]}]
+        return found
+
+    with pytest.raises(NotServingError, match="serving sha256:bbbb"):
+        check_serving(fetch, SERVICE, IMAGE)
+
+
+def test_a_publisher_image_without_a_digest_is_refused() -> None:
+    fetch = fake([{"revision": "recipe-api-00042-abc", "percent": 100}])
+    with pytest.raises(NotServingError, match="no digest"):
+        check_serving(
+            fetch, SERVICE, "asia-southeast1-docker.pkg.dev/p/r/recipe-api:latest"
+        )

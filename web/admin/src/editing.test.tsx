@@ -7,6 +7,7 @@ import { ChangesetDetail } from "./ChangesetDetail";
 import { Changesets } from "./Changesets";
 import { Editor } from "./Editor";
 import { Layout } from "./Layout";
+import { PublishLog } from "./PublishLog";
 import type {
   Answers,
   ChangesetDetail as Detail,
@@ -71,6 +72,8 @@ const draft: Draft = {
   created_at: "2026-12-09T16:52:00Z",
   document,
   changeset_id: null,
+  published_version: 2,
+  carried: null,
 };
 
 const totals = {
@@ -213,6 +216,7 @@ function show(at: string) {
             <Route path="recipes/:id/edit" element={<Editor />} />
             <Route path="changesets" element={<Changesets />} />
             <Route path="changesets/:id" element={<ChangesetDetail />} />
+            <Route path="publish-log" element={<PublishLog />} />
           </Route>
         </Routes>
       </MemoryRouter>
@@ -495,5 +499,209 @@ describe("editing screens", () => {
       screen.getByText("1 looser · 1 stricter · waiting for review"),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Changesets/ })).toHaveTextContent("2 open");
+  });
+
+  describe("out-of-date drafts", () => {
+    const live: Recipe = {
+      ...published,
+      published_version: 4,
+      version: 4,
+      document: {
+        ...document,
+        steps: ["Grate the carrots finely.", "Cover and cook 5 minutes."],
+      },
+    };
+    const behind: Draft = {
+      ...draft,
+      published_version: 4,
+      document: {
+        ...document,
+        cook_minutes: 12,
+        steps: ["Grate the carrots.", "Cook 6 to 7 minutes."],
+      },
+    };
+
+    it("shows what an update carries over, and updates", async () => {
+      const carried: unknown[] = [];
+      const checked: unknown[] = [];
+      let current: Draft = behind;
+      serve({
+        ...base("writer", "writer@example.com"),
+        [`GET /api/recipes/${ID}`]: live,
+        [`GET /api/recipes/${ID}/draft`]: { answer: () => current },
+        "GET /api/ingredients": catalog,
+        "POST /api/preview": {
+          answer: () => ({
+            id: ID,
+            version: 0,
+            name: "x",
+            load_error: null,
+            problems: [],
+            looser: [],
+            stricter: [],
+            notes: [],
+            answers,
+          }),
+        },
+        [`GET /api/recipes/${ID}/draft/3/carry`]: {
+          mine: ["cook_minutes"],
+          theirs: ["steps.1"],
+          both: ["steps.2"],
+          conflicts: [{ places: ["steps.2"], published: ["Cover and cook 5 minutes."] }],
+        },
+        [`POST /api/recipes/${ID}/draft/5/carry/checked`]: {
+          answer: (body: unknown) => {
+            checked.push(body);
+            return undefined;
+          },
+        },
+        [`POST /api/recipes/${ID}/draft/3/carry`]: {
+          answer: (body: unknown) => {
+            carried.push(body);
+            current = {
+              ...behind,
+              version: 5,
+              based_on: 4,
+              document: {
+                ...behind.document,
+                steps: ["Grate the carrots finely.", "Cook 6 to 7 minutes."],
+              },
+              carried: {
+                from_version: 3,
+                onto: 4,
+                mine: ["cook_minutes"],
+                theirs: ["steps.1"],
+                both: ["steps.2"],
+                conflicts: [
+                  { places: ["steps.2"], published: ["Cover and cook 5 minutes."] },
+                ],
+                checked: false,
+              },
+            };
+            return { version: 5, mine: [], theirs: [], both: [], conflicts: [] };
+          },
+        },
+      });
+      show(`/recipes/${ID}/edit`);
+      const notice = await screen.findByRole("region", { name: "Out of date" });
+      expect(within(notice).getByText(/published again after you started/)).toBeVisible();
+      expect(await within(notice).findByText("Cook time")).toBeVisible();
+      expect(within(notice).getByText("Step 1")).toBeVisible();
+      expect(within(notice).getByText("Both changed: Step 2")).toBeVisible();
+      expect(screen.getByText("● Out of date")).toBeVisible();
+
+      await userEvent.click(within(notice).getByRole("button", { name: "Update to v4" }));
+
+      const updated = await screen.findByRole("region", { name: "Updated" });
+      expect(within(updated).getByText("Updated to v4")).toBeVisible();
+      expect(carried).toHaveLength(1);
+      const note = screen
+        .getAllByRole("note")
+        .find((n) => n.textContent.includes("v4 also changed this step."));
+      if (!note) throw new Error("no note under step 2");
+      await userEvent.click(within(note).getByRole("button", { name: "Use v4’s" }));
+      expect(screen.getByRole("textbox", { name: "Step 2" })).toHaveValue(
+        "Cover and cook 5 minutes.",
+      );
+      expect(screen.queryByText("v4 also changed this step.")).not.toBeInTheDocument();
+      expect(
+        within(updated).getByText("Step 2: v4 has “Cover and cook 5 minutes.”"),
+      ).toBeVisible();
+      expect(within(updated).queryByRole("button", { name: "Done" })).toBeNull();
+      await userEvent.click(
+        within(updated).getByRole("button", { name: "I’ve looked at each one" }),
+      );
+      expect(checked).toHaveLength(1);
+    });
+
+    it("carries a submitted changeset onto the new versions", async () => {
+      const NEW = "0b6c7e1a-2222-4c1e-9a52-0d6c4a1f0b11";
+      serve({
+        ...base("writer", "writer@example.com"),
+        [`GET /api/changesets/${SET}`]: detail([], {
+          drafts: [{ ...behind, status: "in_review", changeset_id: SET }],
+        }),
+        [`GET /api/recipes/${ID}`]: live,
+        [`POST /api/changesets/${SET}/carry`]: { id: NEW },
+        [`GET /api/changesets/${NEW}`]: detail([], {
+          id: NEW,
+          title: "Audit follow-ups, 9 Dec (updated)",
+          status: "open",
+          drafts: [{ ...behind, version: 5, based_on: 4, changeset_id: NEW }],
+        }),
+      });
+      show(`/changesets/${SET}`);
+      const notice = await screen.findByRole("region", { name: "Out of date" });
+      expect(notice).toHaveTextContent("Carrot Poriyal moved from v2 to v4");
+      expect(screen.getByText(/app now shows v4/)).toBeVisible();
+
+      await userEvent.click(
+        within(notice).getByRole("button", { name: "Carry onto the new versions" }),
+      );
+
+      expect(
+        await screen.findByRole("heading", { name: "Audit follow-ups, 9 Dec (updated)" }),
+      ).toBeVisible();
+    });
+  });
+
+  it("lists the publish log, newest first, with where each publish came from", async () => {
+    const asked: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string) => {
+        asked.push(url);
+        const path = url.split("?")[0];
+        if (path === "/api/me")
+          return Promise.resolve(
+            Response.json({ email: "o@example.com", role: "owner", can_edit: true }),
+          );
+        if (path === "/api/totals") return Promise.resolve(Response.json(totals));
+        if (path === "/api/changesets") return Promise.resolve(Response.json([]));
+        return Promise.resolve(
+          Response.json([
+            {
+              counter: 13,
+              at: "2026-12-09T21:05:00Z",
+              actor: "owner@stovekin.app",
+              recipe_count: 2,
+              ingredient_count: 0,
+              changeset_id: SET,
+              changeset_title: "Audit follow-ups, 9 Dec",
+              recipes: [
+                { id: ID, name: "Carrot Poriyal", version: 4 },
+                { id: SET, name: "Vegetable Upma", version: 2 },
+              ],
+            },
+            {
+              counter: 11,
+              at: "2026-12-09T13:47:00Z",
+              actor: "git import",
+              recipe_count: 1952,
+              ingredient_count: 845,
+              changeset_id: null,
+              changeset_title: null,
+              recipes: [{ id: ID, name: "Carrot Poriyal", version: 1 }],
+            },
+          ]),
+        );
+      }),
+    );
+    show("/publish-log");
+
+    const table = await screen.findByRole("table");
+    expect(within(table).getByText("#13")).toBeVisible();
+    expect(
+      within(table).getByRole("link", { name: "● Audit follow-ups, 9 Dec" }),
+    ).toHaveAttribute("href", `/changesets/${SET}`);
+    expect(within(table).getByText("Carrot Poriyal v4, Vegetable Upma v2")).toBeVisible();
+    expect(within(table).getByText("⎇ Git sync")).toBeVisible();
+    expect(within(table).getByText("Carrot Poriyal v1 and 1,951 more")).toBeVisible();
+    expect(screen.getByRole("link", { name: /Publish log/ })).toBeVisible();
+
+    await userEvent.selectOptions(screen.getByRole("combobox"), "git");
+    await waitFor(() => {
+      expect(asked.some((u) => u.includes("source=git"))).toBe(true);
+    });
   });
 });

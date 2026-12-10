@@ -8,6 +8,7 @@ import { Link, useParams } from "react-router";
 import { api, ApiError } from "./api";
 import { changesetChip, changesOf } from "./editModel";
 import { Failure } from "./Failure";
+import { StaleChangeset } from "./Carry";
 import { PublishCard, Timeline } from "./Publish";
 import { gates, inFlight } from "./publishModel";
 import { cuisineName, photoUrl, when, words } from "./format";
@@ -61,7 +62,11 @@ export function ChangesetDetail() {
   }
 
   const c = found.data;
-  const chip = changesetChip(c);
+  const behind =
+    c.status !== "published" &&
+    c.status !== "withdrawn" &&
+    c.drafts.some((d) => d.based_on !== d.published_version);
+  const chip = behind ? { label: "● Out of date", tone: "warn" } : changesetChip(c);
   const canEdit = me.data?.can_edit ?? false;
   const report = c.report;
   const entries = report?.recipes ?? [];
@@ -136,6 +141,9 @@ export function ChangesetDetail() {
         </div>
       </header>
       <Failure error={run.error} />
+      {canEdit && (c.author === me.data?.email || REVIEWERS.has(me.data?.role ?? "")) ? (
+        <StaleChangeset detail={c} />
+      ) : null}
 
       <Steps
         status={c.status}
@@ -494,6 +502,10 @@ function Member({
             {cuisineName(doc.cuisine)} · {(doc.courses ?? []).map(words).join(", ")} · v
             {draft.based_on} → {draft.status === "published" ? "published" : "draft"} v
             {draft.version}
+            {draft.status !== "published" &&
+            draft.based_on !== draft.published_version ? (
+              <b className="behind"> · app now shows v{draft.published_version}</b>
+            ) : null}
           </small>
         </span>
       </Link>

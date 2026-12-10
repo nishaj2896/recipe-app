@@ -22,6 +22,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
 from recipe_app.admin.access import Person, Role
+from recipe_app.admin.carry import Carried, carry
 from recipe_app.admin.checks import Draft, check_changeset, checked_hash
 from recipe_app.admin.store import AdminStore
 from recipe_app.infra import tables
@@ -56,6 +57,12 @@ class DraftRow:
     created_at: datetime
     document: Mapping[str, Any]
     changeset_id: UUID | None
+    # The version the app shows now: a draft based on an older one is out of
+    # date and must be carried onto it (carry_draft) before it is submitted.
+    published_version: int
+    # When this version came from carrying an older draft: where each side's
+    # edits landed (admin.carry), so the editor can show what both changed.
+    carried: Mapping[str, Any] | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -255,6 +262,142 @@ class Editing:
                 before=row.sha256,
             )
 
+    async def carry_draft(
+        self, person: Person, recipe_id: UUID, version: int
+    ) -> tuple[int, Carried]:
+        """Carry an out-of-date draft onto the version published now.
+
+        The draft becomes the next version, based on the published one, with
+        the draft's edits merged onto it (admin.carry), in the same
+        changeset. Whoever wrote the old draft still counts as its author:
+        the carry's audit row names them, and the publisher counts them too.
+        """
+        need(person, WRITERS, "edit recipes")
+        versions, heads, members = (
+            tables.recipe_versions,
+            tables.recipe_heads,
+            tables.changeset_versions,
+        )
+        async with self._write() as connection:
+            await connection.execute(
+                select(
+                    func.pg_advisory_xact_lock(func.hashtextextended(str(recipe_id), 0))
+                )
+            )
+            await self._lock_draft(connection, recipe_id, version)
+            old = (
+                await connection.execute(
+                    select(
+                        versions.c.document,
+                        versions.c.based_on,
+                        versions.c.author,
+                        versions.c.sha256,
+                    ).where(
+                        versions.c.recipe_id == recipe_id,
+                        versions.c.version == version,
+                    )
+                )
+            ).one()
+            head = (
+                await connection.execute(
+                    select(heads.c.published_version, heads.c.status).where(
+                        heads.c.id == recipe_id
+                    )
+                )
+            ).one()
+            if head.status != "live":
+                raise EditError(409, "This recipe is retired.")
+            if old.based_on == head.published_version:
+                raise EditError(409, "This draft is already up to date.")
+            documents = dict(
+                (
+                    await connection.execute(
+                        select(versions.c.version, versions.c.document).where(
+                            versions.c.recipe_id == recipe_id,
+                            versions.c.version.in_(
+                                (old.based_on, head.published_version)
+                            ),
+                        )
+                    )
+                ).all()
+            )
+            if len(documents) != 2:
+                raise EditError(409, "A published version is missing.")
+            carried = carry(
+                documents[old.based_on],
+                old.document,
+                documents[head.published_version],
+            )
+            authors = sorted(
+                await _version_authors(connection, recipe_id, version, old.author)
+            )
+            changeset = await connection.scalar(
+                select(members.c.changeset_id).where(
+                    members.c.recipe_id == recipe_id, members.c.version == version
+                )
+            )
+            if changeset is not None:
+                await self._lock_changeset(connection, changeset, "open")
+                await connection.execute(
+                    members.delete().where(
+                        members.c.recipe_id == recipe_id, members.c.version == version
+                    )
+                )
+            await connection.execute(
+                versions.delete().where(
+                    versions.c.recipe_id == recipe_id, versions.c.version == version
+                )
+            )
+            latest = await connection.scalar(
+                select(func.max(versions.c.version)).where(
+                    versions.c.recipe_id == recipe_id
+                )
+            )
+            new = int(latest) + 1
+            sha = digest(carried.document)
+            await _insert_draft(
+                connection,
+                insert(versions).values(
+                    recipe_id=recipe_id,
+                    version=new,
+                    document=carried.document,
+                    schema_version=RECIPE_SCHEMA,
+                    sha256=sha,
+                    status="draft",
+                    based_on=head.published_version,
+                    author=old.author,
+                    created_at=_now(),
+                ),
+            )
+            if changeset is not None:
+                await connection.execute(
+                    insert(members).values(
+                        changeset_id=changeset, recipe_id=recipe_id, version=new
+                    )
+                )
+                await _changed(connection, changeset)
+            await _audit(
+                connection,
+                person,
+                "carry draft",
+                "recipe",
+                recipe_id,
+                new,
+                {
+                    "from_version": version,
+                    "from_based_on": old.based_on,
+                    "onto": head.published_version,
+                    "authors": authors,
+                    "mine": carried.mine,
+                    "theirs": carried.theirs,
+                    "both": carried.both,
+                    "conflicts": carried.conflicts,
+                },
+                before=old.sha256,
+                after=sha,
+            )
+        return new, carried
+
     async def draft_of(self, recipe_id: UUID) -> DraftRow | None:
         """The recipe's unpublished version, if it has one."""
         versions, members = tables.recipe_versions, tables.changeset_versions
@@ -270,6 +413,7 @@ class Editing:
                         versions.c.created_at,
                         versions.c.document,
                         members.c.changeset_id,
+                        tables.recipe_heads.c.published_version,
                     )
                     .outerjoin(
                         members,
@@ -278,13 +422,94 @@ class Editing:
                             members.c.version == versions.c.version,
                         ),
                     )
+                    .join(
+                        tables.recipe_heads,
+                        tables.recipe_heads.c.id == versions.c.recipe_id,
+                    )
                     .where(
                         versions.c.recipe_id == recipe_id,
                         versions.c.status.in_(("draft", "in_review")),
                     )
                 )
             ).first()
-        return DraftRow(**row._mapping) if row else None
+        if row is None:
+            return None
+        return DraftRow(
+            **row._mapping, carried=await self._carried(row.recipe_id, row.version)
+        )
+
+    async def _carried(self, recipe_id: UUID, version: int) -> dict[str, Any] | None:
+        async with self.engine.connect() as connection:
+            found = await _last_carry(connection, recipe_id, version)
+        if found is None:
+            return None
+        detail, checked = found
+        return {
+            **{
+                key: detail.get(key)
+                for key in ("from_version", "onto", "mine", "theirs", "both")
+            },
+            "conflicts": detail.get("conflicts") or [],
+            "checked": checked,
+        }
+
+    async def check_carry(self, person: Person, recipe_id: UUID, version: int) -> None:
+        """Record that a person looked at every conflict a carry left (the
+        draft's value kept, the published one shown beside it)."""
+        need(person, WRITERS, "edit recipes")
+        async with self._write() as connection:
+            await self._lock_draft(connection, recipe_id, version)
+            found = await _last_carry(connection, recipe_id, version)
+            if found is None or not found[0].get("both"):
+                raise EditError(409, "This draft has no conflicts to look at.")
+            if found[1]:
+                return
+            await _audit(
+                connection, person, "check carry", "recipe", recipe_id, version
+            )
+
+    async def preview_carry(self, recipe_id: UUID, version: int) -> Carried:
+        """What carry_draft would do, without doing it."""
+        versions, heads = tables.recipe_versions, tables.recipe_heads
+        async with self.engine.connect() as connection:
+            draft = (
+                await connection.execute(
+                    select(
+                        versions.c.document,
+                        versions.c.based_on,
+                        versions.c.status,
+                        heads.c.published_version,
+                    )
+                    .join(heads, heads.c.id == versions.c.recipe_id)
+                    .where(
+                        versions.c.recipe_id == recipe_id,
+                        versions.c.version == version,
+                    )
+                )
+            ).first()
+            if draft is None or draft.status != "draft":
+                raise EditError(404, "There is no such draft.")
+            if draft.based_on == draft.published_version:
+                raise EditError(409, "This draft is already up to date.")
+            documents = dict(
+                (
+                    await connection.execute(
+                        select(versions.c.version, versions.c.document).where(
+                            versions.c.recipe_id == recipe_id,
+                            versions.c.version.in_(
+                                (draft.based_on, draft.published_version)
+                            ),
+                        )
+                    )
+                ).all()
+            )
+        if len(documents) != 2:
+            raise EditError(409, "A published version is missing.")
+        return carry(
+            documents[draft.based_on],
+            draft.document,
+            documents[draft.published_version],
+        )
 
     async def _lock_draft(
         self, connection: AsyncConnection, recipe_id: UUID, version: int
@@ -437,6 +662,21 @@ class Editing:
         versions, members = tables.recipe_versions, tables.changeset_versions
         async with self._write() as connection:
             await self._lock_changeset(connection, changeset, "open")
+            behind = await _out_of_date(connection, changeset)
+            if behind:
+                raise EditError(
+                    409,
+                    f"{', '.join(behind)} was published again since its draft "
+                    "started. Update the draft to the new version first.",
+                )
+            unchecked = await _unchecked_carries(connection, changeset)
+            if unchecked:
+                raise EditError(
+                    409,
+                    f"{', '.join(unchecked)} kept your edits where the new "
+                    "published version changed the same place. Look at each "
+                    "one in the editor first.",
+                )
             passed = await self._run_checks(connection, person, changeset)
         if passed is None:
             raise EditError(409, "Add a recipe to the changeset first.")
@@ -512,6 +752,183 @@ class Editing:
                 .values(status="withdrawn", updated_at=_now())
             )
             await _audit(connection, person, "withdraw", "changeset", changeset, None)
+
+    async def carry_changeset(self, person: Person, changeset: UUID) -> UUID:
+        """A submitted changeset whose recipes were published again since:
+        withdraw it and open "<title> (updated)" with every draft carried onto
+        the version published now (admin.carry). Submitted versions are
+        frozen, so this is the only way forward that keeps the work. The new
+        changeset is checked and reviewed again; ticks don't carry over.
+        """
+        need(person, WRITERS, "update a changeset")
+        sets, versions, heads, members = (
+            tables.changesets,
+            tables.recipe_versions,
+            tables.recipe_heads,
+            tables.changeset_versions,
+        )
+        async with self._write() as connection:
+            row = await self._lock_changeset(connection, changeset, "submitted")
+            if row.author != person.email and person.role not in REVIEWERS:
+                raise EditError(
+                    403,
+                    "Only whoever opened this changeset or a reviewer can update it.",
+                )
+            held = (
+                await connection.execute(
+                    select(
+                        versions.c.recipe_id,
+                        versions.c.version,
+                        versions.c.document,
+                        versions.c.based_on,
+                        versions.c.author,
+                        versions.c.sha256,
+                        heads.c.published_version,
+                        heads.c.status.label("head_status"),
+                    )
+                    .join(
+                        members,
+                        and_(
+                            members.c.recipe_id == versions.c.recipe_id,
+                            members.c.version == versions.c.version,
+                        ),
+                    )
+                    .join(heads, heads.c.id == versions.c.recipe_id)
+                    .where(members.c.changeset_id == changeset)
+                    .order_by(versions.c.recipe_id)
+                )
+            ).all()
+            # The same per-recipe lock a draft start takes, in a fixed order.
+            for h in held:
+                await connection.execute(
+                    select(
+                        func.pg_advisory_xact_lock(
+                            func.hashtextextended(str(h.recipe_id), 0)
+                        )
+                    )
+                )
+            if any(h.head_status != "live" for h in held):
+                raise EditError(409, "A recipe in this changeset is retired.")
+            if all(h.based_on == h.published_version for h in held):
+                raise EditError(409, "Every recipe in this changeset is up to date.")
+            await connection.execute(
+                update(versions)
+                .where(
+                    versions.c.status == "in_review",
+                    func.row(versions.c.recipe_id, versions.c.version).in_(
+                        select(members.c.recipe_id, members.c.version).where(
+                            members.c.changeset_id == changeset
+                        )
+                    ),
+                )
+                .values(status="rejected")
+            )
+            now = _now()
+            await connection.execute(
+                update(sets)
+                .where(sets.c.id == changeset)
+                .values(status="withdrawn", updated_at=now)
+            )
+            title = _title(f"{row.title[:110]} (updated)")
+            new_set = await connection.scalar(
+                insert(sets)
+                .values(
+                    title=title,
+                    status="open",
+                    author=person.email,
+                    created_at=now,
+                    updated_at=now,
+                )
+                .returning(sets.c.id)
+            )
+            bases = {
+                (r.recipe_id, r.version): r.document
+                for r in await connection.execute(
+                    select(
+                        versions.c.recipe_id, versions.c.version, versions.c.document
+                    ).where(
+                        func.row(versions.c.recipe_id, versions.c.version).in_(
+                            [(h.recipe_id, h.based_on) for h in held]
+                            + [(h.recipe_id, h.published_version) for h in held]
+                        )
+                    )
+                )
+            }
+            for h in held:
+                carried = carry(
+                    bases[(h.recipe_id, h.based_on)],
+                    h.document,
+                    bases[(h.recipe_id, h.published_version)],
+                )
+                authors = await _version_authors(
+                    connection, h.recipe_id, h.version, h.author
+                )
+                authors.add(row.author)
+                latest = await connection.scalar(
+                    select(func.max(versions.c.version)).where(
+                        versions.c.recipe_id == h.recipe_id
+                    )
+                )
+                new = int(latest) + 1
+                sha = digest(carried.document)
+                await _insert_draft(
+                    connection,
+                    insert(versions).values(
+                        recipe_id=h.recipe_id,
+                        version=new,
+                        document=carried.document,
+                        schema_version=RECIPE_SCHEMA,
+                        sha256=sha,
+                        status="draft",
+                        based_on=h.published_version,
+                        author=h.author,
+                        created_at=now,
+                    ),
+                )
+                await connection.execute(
+                    insert(members).values(
+                        changeset_id=new_set, recipe_id=h.recipe_id, version=new
+                    )
+                )
+                await _audit(
+                    connection,
+                    person,
+                    "carry draft",
+                    "recipe",
+                    h.recipe_id,
+                    new,
+                    {
+                        "from_version": h.version,
+                        "from_based_on": h.based_on,
+                        "onto": h.published_version,
+                        "authors": sorted(authors),
+                        "mine": carried.mine,
+                        "theirs": carried.theirs,
+                        "both": carried.both,
+                        "conflicts": carried.conflicts,
+                    },
+                    before=h.sha256,
+                    after=sha,
+                )
+            await _audit(
+                connection,
+                person,
+                "withdraw",
+                "changeset",
+                changeset,
+                None,
+                {"carried_to": str(new_set)},
+            )
+            await _audit(
+                connection,
+                person,
+                "open",
+                "changeset",
+                new_set,
+                None,
+                {"carried_from": str(changeset)},
+            )
+        return UUID(str(new_set))
 
     async def tick(
         self, person: Person, changeset: UUID, line: str, reason: str
@@ -702,6 +1119,7 @@ class Editing:
                     versions.c.created_at,
                     versions.c.document,
                     members.c.changeset_id,
+                    tables.recipe_heads.c.published_version,
                 )
                 .join(
                     members,
@@ -709,6 +1127,10 @@ class Editing:
                         members.c.recipe_id == versions.c.recipe_id,
                         members.c.version == versions.c.version,
                     ),
+                )
+                .join(
+                    tables.recipe_heads,
+                    tables.recipe_heads.c.id == versions.c.recipe_id,
                 )
                 .where(members.c.changeset_id == changeset)
                 .order_by(versions.c.document["name"].astext)
@@ -965,6 +1387,91 @@ async def _new_request(
     )
 
 
+async def _out_of_date(connection: AsyncConnection, changeset: UUID) -> list[str]:
+    """Names of the changeset's recipes published again since their draft
+    started (during the parallel run, from Git)."""
+    versions, heads, members = (
+        tables.recipe_versions,
+        tables.recipe_heads,
+        tables.changeset_versions,
+    )
+    return list(
+        (
+            await connection.scalars(
+                select(versions.c.document["name"].astext)
+                .join(
+                    members,
+                    and_(
+                        members.c.recipe_id == versions.c.recipe_id,
+                        members.c.version == versions.c.version,
+                    ),
+                )
+                .join(heads, heads.c.id == versions.c.recipe_id)
+                .where(
+                    members.c.changeset_id == changeset,
+                    versions.c.based_on != heads.c.published_version,
+                )
+                .order_by(versions.c.document["name"].astext)
+            )
+        ).all()
+    )
+
+
+async def _last_carry(
+    connection: AsyncConnection, recipe_id: UUID, version: int
+) -> tuple[dict[str, Any], bool] | None:
+    """The detail of the carry that made this version, and whether someone
+    has since looked at its conflicts ("check carry")."""
+    audit = tables.audit_log
+    rows = (
+        await connection.execute(
+            select(audit.c.action, audit.c.detail)
+            .where(
+                audit.c.entity == "recipe",
+                audit.c.entity_id == str(recipe_id),
+                audit.c.version == version,
+                audit.c.action.in_(("carry draft", "check carry")),
+            )
+            .order_by(audit.c.id.desc())
+        )
+    ).all()
+    for index, row in enumerate(rows):
+        if row.action == "carry draft":
+            checked = any(r.action == "check carry" for r in rows[:index])
+            return dict(row.detail or {}), checked
+    return None
+
+
+async def _unchecked_carries(connection: AsyncConnection, changeset: UUID) -> list[str]:
+    """Names of the changeset's recipes whose carry left conflicts nobody
+    has looked at yet."""
+    versions, members = tables.recipe_versions, tables.changeset_versions
+    rows = (
+        await connection.execute(
+            select(
+                versions.c.recipe_id,
+                versions.c.version,
+                versions.c.document["name"].astext.label("name"),
+            )
+            .join(
+                members,
+                and_(
+                    members.c.recipe_id == versions.c.recipe_id,
+                    members.c.version == versions.c.version,
+                ),
+            )
+            .where(members.c.changeset_id == changeset)
+            .order_by(versions.c.document["name"].astext)
+        )
+    ).all()
+    names = []
+    for row in rows:
+        found = await _last_carry(connection, row.recipe_id, row.version)
+        if found is not None and found[0].get("both") and not found[1]:
+            names.append(row.name)
+    return names
+
+
 async def _publishing_on(connection: AsyncConnection) -> bool:
     source = await connection.scalar(select(tables.catalog_state.c.recipes_source))
     return source == "database"
@@ -1014,7 +1521,58 @@ async def _authors(
             )
         ).all()
     )
+    authors |= set(
+        (
+            await connection.scalars(
+                select(func.jsonb_array_elements_text(audit.c.detail["authors"])).where(
+                    audit.c.entity == "recipe",
+                    audit.c.action == "carry draft",
+                    func.jsonb_typeof(audit.c.detail["authors"]) == "array",
+                    func.row(audit.c.entity_id, audit.c.version).in_(
+                        select(
+                            cast(members.c.recipe_id, Text), members.c.version
+                        ).where(members.c.changeset_id == changeset)
+                    ),
+                )
+            )
+        ).all()
+    )
     return authors
+
+
+async def _version_authors(
+    connection: AsyncConnection, recipe_id: UUID, version: int, author: str
+) -> set[str]:
+    """Everyone who wrote one version: its author, whoever started or saved
+    it, and whoever wrote the draft it was carried from."""
+    audit = tables.audit_log
+    mine = and_(
+        audit.c.entity == "recipe",
+        audit.c.entity_id == str(recipe_id),
+        audit.c.version == version,
+    )
+    found = {author}
+    found |= set(
+        (
+            await connection.scalars(
+                select(audit.c.actor).where(
+                    mine, audit.c.action.in_(("start draft", "save draft"))
+                )
+            )
+        ).all()
+    )
+    found |= set(
+        (
+            await connection.scalars(
+                select(func.jsonb_array_elements_text(audit.c.detail["authors"])).where(
+                    mine,
+                    audit.c.action == "carry draft",
+                    func.jsonb_typeof(audit.c.detail["authors"]) == "array",
+                )
+            )
+        ).all()
+    )
+    return found
 
 
 async def _audit(

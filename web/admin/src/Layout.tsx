@@ -4,6 +4,10 @@ import { NavLink, Outlet } from "react-router";
 import { api, ApiError } from "./api";
 import { when } from "./format";
 
+function shortDay(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+}
+
 export function Layout() {
   const me = useQuery({ queryKey: ["me"], queryFn: api.me });
   const totals = useQuery({ queryKey: ["totals"], queryFn: api.totals });
@@ -41,6 +45,12 @@ export function Layout() {
           <NavLink to="/changesets" className="nav">
             Changesets{" "}
             <span className="count">{open.data ? `${open.data.length} open` : ""}</span>
+          </NavLink>
+          <NavLink to="/publish-log" className="nav">
+            Publish log{" "}
+            <span className="count">
+              {totals.data?.last_publish ? shortDay(totals.data.last_publish) : ""}
+            </span>
           </NavLink>
           <span className="nav off" aria-disabled="true">
             Ingredients <span className="soon">Phase 3b</span>

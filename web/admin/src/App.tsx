@@ -7,6 +7,7 @@ import { Changesets } from "./Changesets";
 import { Compare } from "./Compare";
 import { Editor } from "./Editor";
 import { Layout } from "./Layout";
+import { PublishLog } from "./PublishLog";
 import { RecipeDetail } from "./RecipeDetail";
 import { RecipeList } from "./RecipeList";
 
@@ -29,6 +30,7 @@ export function App({ client }: { client?: QueryClient }) {
             <Route path="recipes/:id/edit" element={<Editor />} />
             <Route path="changesets" element={<Changesets />} />
             <Route path="changesets/:id" element={<ChangesetDetail />} />
+            <Route path="publish-log" element={<PublishLog />} />
             <Route path="*" element={<p className="empty">This page doesn’t exist.</p>} />
           </Route>
         </Routes>

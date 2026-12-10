@@ -203,6 +203,66 @@ async def ingredients(request: Request) -> CatalogOut:
     )
 
 
+# A name search in the publish log matches at most this many recipes.
+LOG_SEARCH_LIMIT = 200
+
+
+class LogRecipeOut(BaseModel):
+    id: UUID
+    name: str
+    version: int
+
+
+class LogEntryOut(BaseModel):
+    counter: int
+    at: datetime
+    actor: str
+    recipe_count: int
+    ingredient_count: int
+    changeset_id: UUID | None
+    changeset_title: str | None
+    recipes: list[LogRecipeOut]
+
+
+@router.get("/publish-log", response_model=list[LogEntryOut])
+async def publish_log(
+    request: Request,
+    limit: Annotated[int, Query(ge=1, le=MAX_PAGE)] = 50,
+    before: Annotated[int | None, Query(ge=1)] = None,
+    recipe: Annotated[str, Query(max_length=100)] = "",
+    source: Annotated[str | None, Query(pattern="^(changeset|git)$")] = None,
+) -> list[LogEntryOut]:
+    store = _store(request)
+    state = await store.state()
+    wanted = None
+    if recipe.strip():
+        needle = recipe.strip().casefold()
+        wanted = [
+            UUID(key) for key, name in state.names.items() if needle in name.casefold()
+        ][:LOG_SEARCH_LIMIT]
+    rows = await store.publish_log(
+        limit=limit, before=before, recipes=wanted, source=source
+    )
+    return [
+        LogEntryOut(
+            counter=row.counter,
+            at=row.at,
+            actor=row.actor,
+            recipe_count=row.recipe_count,
+            ingredient_count=row.ingredient_count,
+            changeset_id=row.changeset_id,
+            changeset_title=row.changeset_title,
+            recipes=[
+                LogRecipeOut(
+                    id=recipe, name=state.names.get(str(recipe), str(recipe)), version=v
+                )
+                for recipe, v in row.sample
+            ],
+        )
+        for row in rows
+    ]
+
+
 @router.get("/recipes", response_model=RecipePageOut)
 async def recipes(
     request: Request,

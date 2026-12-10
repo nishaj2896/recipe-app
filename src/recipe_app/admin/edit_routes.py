@@ -81,6 +81,23 @@ class DraftOut(BaseModel):
     created_at: datetime
     document: dict[str, Any]
     changeset_id: UUID | None
+    published_version: int
+    carried: dict[str, Any] | None = None
+
+
+class CarryOut(BaseModel):
+    """Where each side's edits land when a draft is carried (admin.carry);
+    places are field names or "steps.5" (list items count from 1)."""
+
+    mine: list[str]
+    theirs: list[str]
+    both: list[str]
+    # Each conflict's places and the published value there (admin.carry).
+    conflicts: list[dict[str, Any]]
+
+
+class CarriedOut(CarryOut):
+    version: int
 
 
 class VersionCreatedOut(BaseModel):
@@ -232,6 +249,38 @@ async def discard_draft(request: Request, recipe_id: UUID, version: int) -> None
     await _do(_editing(request).discard_draft(_person(request), recipe_id, version))
 
 
+@router.get("/recipes/{recipe_id}/draft/{version}/carry", response_model=CarryOut)
+async def preview_carry(request: Request, recipe_id: UUID, version: int) -> CarryOut:
+    found = await _do(_editing(request).preview_carry(recipe_id, version))
+    return CarryOut(
+        mine=found.mine,
+        theirs=found.theirs,
+        both=found.both,
+        conflicts=found.conflicts,
+    )
+
+
+@router.post("/recipes/{recipe_id}/draft/{version}/carry", response_model=CarriedOut)
+async def carry_draft(request: Request, recipe_id: UUID, version: int) -> CarriedOut:
+    new, found = await _do(
+        _editing(request).carry_draft(_person(request), recipe_id, version)
+    )
+    return CarriedOut(
+        version=new,
+        mine=found.mine,
+        theirs=found.theirs,
+        both=found.both,
+        conflicts=found.conflicts,
+    )
+
+
+@router.post("/recipes/{recipe_id}/draft/{version}/carry/checked", status_code=204)
+async def check_carry(request: Request, recipe_id: UUID, version: int) -> None:
+    """Someone looked at every place a carry left in conflict; the draft
+    can be submitted now (Editing.submit refuses until then)."""
+    await _do(_editing(request).check_carry(_person(request), recipe_id, version))
+
+
 @router.post("/preview")
 async def preview(request: Request, body: PreviewIn) -> dict[str, Any]:
     """Checks as you type: the loader, the content rules and the food-safety
@@ -313,6 +362,12 @@ async def check(request: Request, changeset: UUID) -> ChangesetDetailOut:
 @router.post("/changesets/{changeset}/submit", response_model=ChangesetDetailOut)
 async def submit(request: Request, changeset: UUID) -> ChangesetDetailOut:
     return _detail(await _do(_editing(request).submit(_person(request), changeset)))
+
+
+@router.post("/changesets/{changeset}/carry", response_model=CreatedOut)
+async def carry_changeset(request: Request, changeset: UUID) -> CreatedOut:
+    found = await _do(_editing(request).carry_changeset(_person(request), changeset))
+    return CreatedOut(id=found)
 
 
 @router.post("/changesets/{changeset}/withdraw", status_code=204)
