@@ -16,7 +16,7 @@ from uuid import UUID
 
 import pytest
 from httpx import ASGITransport, AsyncClient
-from sqlalchemy import event, select, text
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
 from recipe_app.admin.access import AccessVerifier, Person, Role
@@ -26,6 +26,7 @@ from recipe_app.admin.store import AdminStore
 from recipe_app.domain.book import RecipeBook
 from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.infra import tables
+from recipe_app.infra.database import EngineLimits, create_engine
 from recipe_app.infra.documents import Documents, load_documents
 from recipe_app.infra.sync import sync
 from tests.databases import (
@@ -99,15 +100,13 @@ def database_url(
 
 @pytest.fixture
 async def engine(database_url: str) -> AsyncIterator[AsyncEngine]:
-    """Connected as recipe_admin, read-only by default, as in production."""
-    engine = create_async_engine(database_url)
-
-    @event.listens_for(engine.sync_engine, "connect")
-    def as_admin(dbapi_connection: Any, _: Any) -> None:
-        cursor = dbapi_connection.cursor()
-        cursor.execute("SET ROLE recipe_admin")
-        cursor.execute("SET default_transaction_read_only = on")
-        cursor.close()
+    """The admin's own engine (with its begin hook) connected as
+    recipe_admin, read only by default, as in production."""
+    engine = create_engine(
+        database_url,
+        EngineLimits(statement_timeout=30, pool_timeout=5, connect_timeout=5),
+        server_settings={"role": "recipe_admin", "default_transaction_read_only": "on"},
+    )
 
     yield engine
     await engine.dispose()
