@@ -14,7 +14,9 @@ jobs:
   checks:
     name: lint, types, tests
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # The suite takes about 9 minutes on a hosted runner (1,650 tests, most
+    # against Postgres); 10 cut it off on slower runners.
+    timeout-minutes: 20
     services:
       postgres:
         image: postgres:18
