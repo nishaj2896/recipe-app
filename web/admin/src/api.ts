@@ -130,6 +130,10 @@ export const api = {
     send<ChangesetDetail>("POST", `${changesetPath(id)}/publish`, { reason }),
   carryChangeset: (id: string) =>
     send<{ id: string }>("POST", `${changesetPath(id)}/carry`),
-  publishLog: (before?: number) =>
-    get<PublishLogEntry[]>("/api/publish-log", before ? { before } : {}),
+  publishLog: (recipe: string, source: string, before?: number) =>
+    get<PublishLogEntry[]>("/api/publish-log", {
+      ...(recipe ? { recipe } : {}),
+      ...(source ? { source } : {}),
+      ...(before ? { before } : {}),
+    }),
 };

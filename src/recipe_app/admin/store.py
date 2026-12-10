@@ -12,7 +12,8 @@ from datetime import datetime
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import and_, func, or_, select
+from sqlalchemy import Uuid, and_, func, or_, select
+from sqlalchemy.dialects.postgresql import array as pg_array
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from recipe_app.domain.catalog import IngredientCatalog, parse_catalog
@@ -282,9 +283,16 @@ class AdminStore:
             )
 
     async def publish_log(
-        self, *, limit: int, before: int | None = None
+        self,
+        *,
+        limit: int,
+        before: int | None = None,
+        recipes: Sequence[UUID] | None = None,
+        source: str | None = None,
     ) -> list[LogRow]:
-        """Every publish, newest first (ADR-0028 rule 4), a page at a time."""
+        """Every publish, newest first (ADR-0028 rule 4), a page at a time;
+        only those touching one of `recipes`, and only from changesets
+        (source "changeset") or from Git (source "git"), when given."""
         log, requests, sets, versions = (
             tables.publish_log,
             tables.publish_requests,
@@ -309,6 +317,16 @@ class AdminStore:
         )
         if before is not None:
             query = query.where(log.c.counter < before)
+        if recipes is not None and not recipes:
+            return []
+        if recipes is not None:
+            query = query.where(
+                log.c.recipe_ids.op("&&")(pg_array(list(recipes), type_=Uuid))
+            )
+        if source == "changeset":
+            query = query.where(sets.c.id.is_not(None))
+        elif source == "git":
+            query = query.where(sets.c.id.is_(None))
         async with self.engine.connect() as connection:
             rows = (await connection.execute(query)).all()
             wanted = [

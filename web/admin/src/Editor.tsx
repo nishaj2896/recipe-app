@@ -8,6 +8,8 @@ import { Link, useNavigate, useParams } from "react-router";
 
 import { COURSES, keysOf, MOODS } from "../../src/rules/labels";
 import { api } from "./api";
+import { BothChanged, CarriedNotice, StaleNotice } from "./Carry";
+import { bothChangedSteps, outOfDate } from "./carryModel";
 import { amountText, changesOf, matchIngredients, parseAmount } from "./editModel";
 import { Failure } from "./Failure";
 import {
@@ -178,6 +180,8 @@ function DraftForm({ recipe, draft }: { recipe: Recipe; draft: Draft }) {
   const changes = changesOf(published, doc, names);
   const photo = photoUrl(recipe.id, doc.image?.version);
   const frozen = draft.status !== "draft";
+  const stale = !frozen && outOfDate(draft);
+  const bothSteps = bothChangedSteps(draft);
 
   return (
     <>
@@ -207,7 +211,11 @@ function DraftForm({ recipe, draft }: { recipe: Recipe; draft: Draft }) {
           </div>
         </div>
         <div className="actions">
-          <StatusChip status={draft.status} version={draft.version} />
+          {stale ? (
+            <span className="chip warn">● Out of date</span>
+          ) : (
+            <StatusChip status={draft.status} version={draft.version} />
+          )}
           {confirmDiscard ? (
             <>
               <button
@@ -261,6 +269,16 @@ function DraftForm({ recipe, draft }: { recipe: Recipe; draft: Draft }) {
         </div>
       </header>
       <Failure error={save.error ?? discard.error} />
+      {stale ? (
+        <StaleNotice
+          recipeId={recipe.id}
+          name={published.name}
+          draft={draft}
+          dirty={dirty}
+        />
+      ) : (
+        <CarriedNotice draft={draft} />
+      )}
       {frozen ? (
         <p className="note" role="note">
           This draft is in review, so it can’t change. Withdraw its changeset to edit it
@@ -464,6 +482,22 @@ function DraftForm({ recipe, draft }: { recipe: Recipe; draft: Draft }) {
                         ×
                       </button>
                     </span>
+                    {bothSteps.has(index + 1) &&
+                    !stale &&
+                    published.steps?.[index] !== undefined &&
+                    published.steps[index] !== step ? (
+                      <BothChanged
+                        version={draft.based_on}
+                        theirs={published.steps[index]}
+                        onUse={() => {
+                          const theirs = published.steps?.[index] ?? step;
+                          set(
+                            "steps",
+                            steps.map((old, i) => (i === index ? theirs : old)),
+                          );
+                        }}
+                      />
+                    ) : null}
                   </li>
                 );
               })}

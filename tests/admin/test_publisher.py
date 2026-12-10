@@ -878,6 +878,14 @@ async def test_the_publish_log_names_the_changeset_and_its_versions(
         older = await client.get(
             "/api/publish-log", params={"before": outcome.counter, "limit": 100}
         )
+        found = await client.get(
+            "/api/publish-log", params={"recipe": "soya pul", "source": "changeset"}
+        )
+        from_git = await client.get(
+            "/api/publish-log", params={"recipe": "soya pul", "source": "git"}
+        )
+        bad = await client.get("/api/publish-log", params={"source": "other"})
+        nothing = await client.get("/api/publish-log", params={"recipe": "zzzz"})
 
     assert response.status_code == 200, response.text
     entries = {e["counter"]: e for e in response.json()}
@@ -894,6 +902,11 @@ async def test_the_publish_log_names_the_changeset_and_its_versions(
     assert first["recipe_count"] == len(documents.recipes)
     assert len(first["recipes"]) == 3
     assert all(e["counter"] < outcome.counter for e in older.json())
+    assert [e["counter"] for e in found.json()] == [outcome.counter]
+    assert all(e["changeset_id"] is None for e in from_git.json())
+    assert from_git.json()
+    assert bad.status_code == 422
+    assert nothing.json() == []
 
 
 async def test_the_editor_sees_an_out_of_date_draft_and_what_carrying_does(

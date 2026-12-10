@@ -1731,3 +1731,141 @@ h3 {
     grid-template-columns: 1fr;
   }
 }
+
+/* Out-of-date drafts and changesets (Carry.tsx) */
+.notice {
+  margin: 0 32px 20px;
+  border-radius: 16px;
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: start;
+}
+.notice.warn {
+  background: var(--warn-soft);
+  border: 1px solid #f0d9a8;
+  color: #5f3d00;
+}
+.notice.ok {
+  background: var(--go-soft);
+  border: 1px solid #bfe0ca;
+  color: #17552f;
+}
+.notice h2 {
+  font-size: 17px;
+  margin: 0 0 6px;
+}
+.notice p {
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+.notice .acts {
+  display: grid;
+  gap: 8px;
+  min-width: 240px;
+  text-align: center;
+}
+.notice .acts small {
+  color: #7a5a20;
+}
+.notice .columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+.notice .column {
+  background: #fffaf0;
+  border: 1px solid #f0dfba;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.notice .column.both {
+  border-color: #e9c27a;
+  background: #fff4dc;
+}
+.notice .column b {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+.notice .column ul {
+  margin: 0;
+  padding: 0 0 0 16px;
+}
+.notice .column li,
+.notice .column p {
+  margin: 3px 0;
+  font-size: 13.5px;
+  color: #3b2a14;
+}
+.stepnote {
+  grid-column: 1 / -1;
+  background: var(--warn-soft);
+  border: 1px solid #f0d9a8;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #5f3d00;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.stepnote q {
+  font-style: italic;
+  color: #3b2a14;
+}
+.stepnote .btn {
+  flex: none;
+}
+.editsteps li:has(.stepnote) {
+  flex-wrap: wrap;
+}
+.editsteps .stepnote {
+  flex-basis: 100%;
+  margin-left: 36px;
+}
+.rname small .behind {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+/* Publish log (PublishLog.tsx) */
+.loglist td small {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+.loglist .counter {
+  font-weight: 700;
+}
+.loglist .muted {
+  color: var(--muted);
+}
+.src {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 3px 10px;
+  text-decoration: none;
+}
+.src.git {
+  background: #efe9e1;
+  color: #6b5843;
+}
+.src.cs {
+  background: var(--go-soft);
+  color: var(--go);
+}
+.more,
+.logfoot {
+  margin: 14px 32px 0;
+}

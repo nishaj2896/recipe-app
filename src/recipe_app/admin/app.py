@@ -203,6 +203,10 @@ async def ingredients(request: Request) -> CatalogOut:
     )
 
 
+# A name search in the publish log matches at most this many recipes.
+LOG_SEARCH_LIMIT = 200
+
+
 class LogRecipeOut(BaseModel):
     id: UUID
     name: str
@@ -225,10 +229,20 @@ async def publish_log(
     request: Request,
     limit: Annotated[int, Query(ge=1, le=MAX_PAGE)] = 50,
     before: Annotated[int | None, Query(ge=1)] = None,
+    recipe: Annotated[str, Query(max_length=100)] = "",
+    source: Annotated[str | None, Query(pattern="^(changeset|git)$")] = None,
 ) -> list[LogEntryOut]:
     store = _store(request)
     state = await store.state()
-    rows = await store.publish_log(limit=limit, before=before)
+    wanted = None
+    if recipe.strip():
+        needle = recipe.strip().casefold()
+        wanted = [
+            UUID(key) for key, name in state.names.items() if needle in name.casefold()
+        ][:LOG_SEARCH_LIMIT]
+    rows = await store.publish_log(
+        limit=limit, before=before, recipes=wanted, source=source
+    )
     return [
         LogEntryOut(
             counter=row.counter,
