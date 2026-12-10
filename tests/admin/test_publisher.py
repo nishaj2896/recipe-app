@@ -1014,3 +1014,49 @@ async def test_checking_a_carry_needs_one_with_conflicts(
     version = await editing.start_draft(WRITER, recipe)
     with pytest.raises(EditError, match="no conflicts"):
         await editing.check_carry(WRITER, recipe, version)
+
+
+PHOTOS = Person("0" * 32 + ".access", Role.PHOTOS)
+
+
+async def test_the_photo_token_can_change_only_photos(
+    editing: Editing, documents: Documents
+) -> None:
+    recipe, document = _recipe(documents, "Kashmiri Pulao")
+    changeset = await editing.open_changeset(PHOTOS, "Redo 400-410")
+    version = await editing.start_draft(PHOTOS, recipe)
+    photo = copy.deepcopy(document)
+    photo["image"] = {
+        "version": "0123456789ab",
+        "sizes": [400, 800],
+        "alt": "Matar pulao",
+    }
+    renamed = {**photo, "name": "Green Pea Pulao"}
+
+    with pytest.raises(EditError, match="only change a recipe's photo"):
+        await editing.save_draft(PHOTOS, recipe, version, renamed)
+    await editing.save_draft(PHOTOS, recipe, version, photo)
+    await editing.add_recipe(PHOTOS, changeset, recipe)
+
+    submitted = await editing.submit(PHOTOS, changeset)
+    assert submitted.changeset.status == "submitted"
+    with pytest.raises(EditError, match="can't confirm"):
+        await editing.tick(PHOTOS, changeset, "anything", "")
+
+
+async def test_the_photo_token_cant_carry_someone_elses_edits(
+    editing: Editing, documents: Documents
+) -> None:
+    recipe, document = _recipe(documents, "Egg Pulao")
+    version = await editing.start_draft(WRITER, recipe)
+    await editing.save_draft(
+        WRITER, recipe, version, _reworded(copy.deepcopy(document))
+    )
+    changeset = await editing.open_changeset(PHOTOS, "Redo 411")
+
+    with pytest.raises(EditError, match="only change a recipe's photo"):
+        await editing.add_recipe(PHOTOS, changeset, recipe)
+    with pytest.raises(EditError, match="only change a recipe's photo"):
+        await editing.save_draft(
+            PHOTOS, recipe, version, _reworded(copy.deepcopy(document))
+        )

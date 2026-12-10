@@ -6,10 +6,16 @@ fail-closed: signature against the team's published keys (RS256 only),
 issuer, audience, expiry. A request that reached Cloud Run some other way has
 no valid token and gets 401. A valid token whose email has no admin role
 gets 403. Nothing here handles a password.
+
+Scripts sign in with an Access service token instead (rule 4): its JWT names
+the token's client id in `common_name` and has no email. A service token can
+only be a writer, or `photos`, which may change nothing but a recipe's
+`image` (rule 8; enforced on content in admin.editing).
 """
 
 import json
 import logging
+import re
 import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
@@ -35,6 +41,14 @@ class Role(StrEnum):
     REVIEWER = "reviewer"
     WRITER = "writer"
     READER = "reader"
+    # scripts/photos.py's service token: drafts that change only `image`.
+    PHOTOS = "photos"
+
+
+# The roles a service token may hold: automated writers are writers only.
+SERVICE_ROLES = frozenset({Role.WRITER, Role.PHOTOS})
+# A service token's client id, as Access puts it in `common_name`.
+SERVICE_ID = re.compile(r"[0-9a-f]{32}\.access")
 
 
 @dataclass(frozen=True, slots=True)
@@ -76,16 +90,31 @@ class AccessVerifier:
                 audience=self.audience,
                 issuer=self.issuer,
                 leeway=LEEWAY_SECONDS,
-                options={"require": ["exp", "iat", "iss", "aud", "email"]},
+                options={"require": ["exp", "iat", "iss", "aud"]},
             )
         except (jwt.PyJWTError, ValueError) as error:
             reason = f"invalid access token: {type(error).__name__}"
             raise AccessDeniedError(401, reason) from None
-        email = str(claims["email"]).strip().lower()
-        role = self.roles.get(email)
+        identity = _identity(claims)
+        if identity is None:
+            raise AccessDeniedError(401, "invalid access token: no identity")
+        role = self.roles.get(identity)
         if role is None:
             raise AccessDeniedError(403, "no admin role for this account")
-        return Person(email, role)
+        if SERVICE_ID.fullmatch(identity) and role not in SERVICE_ROLES:
+            raise AccessDeniedError(403, "a service token can only write")
+        return Person(identity, role)
+
+
+def _identity(claims: Mapping[str, Any]) -> str | None:
+    """A person's email, or a service token's client id; never both."""
+    email = claims.get("email")
+    service = claims.get("common_name")
+    if isinstance(email, str) and email.strip() and not service:
+        return email.strip().lower()
+    if isinstance(service, str) and SERVICE_ID.fullmatch(service) and not email:
+        return service
+    return None
 
 
 def team_keys(team_domain: str) -> KeyLookup:
@@ -104,7 +133,8 @@ def team_keys(team_domain: str) -> KeyLookup:
 
 
 def parse_roles(raw: str) -> dict[str, Role]:
-    """ADMIN_ROLES: a JSON object of email -> role. Errors never echo emails."""
+    """ADMIN_ROLES: a JSON object of email (or service token client id) ->
+    role. Errors never echo emails."""
     try:
         data = json.loads(raw)
     except ValueError:
@@ -112,16 +142,25 @@ def parse_roles(raw: str) -> dict[str, Role]:
     if not isinstance(data, dict) or not data:
         raise ValueError("ADMIN_ROLES must be a non-empty JSON object")
     roles: dict[str, Role] = {}
-    for email, role in data.items():
-        if not isinstance(email, str) or "@" not in email:
-            raise ValueError("ADMIN_ROLES has a key that is not an email address")
+    for key, role in data.items():
+        service = isinstance(key, str) and SERVICE_ID.fullmatch(key) is not None
+        if not isinstance(key, str) or not (service or "@" in key):
+            raise ValueError(
+                "ADMIN_ROLES has a key that is not an email address "
+                "or a service token client id"
+            )
         try:
-            roles[email.strip().lower()] = Role(role)
+            found = Role(role)
         except ValueError:
             known = ", ".join(r.value for r in Role)
             raise ValueError(
                 f"ADMIN_ROLES has an unknown role; use one of {known}"
             ) from None
+        if service and found not in SERVICE_ROLES:
+            raise ValueError("ADMIN_ROLES gives a service token more than writing")
+        if not service and found is Role.PHOTOS:
+            raise ValueError("ADMIN_ROLES: the photos role is for a service token")
+        roles[key if service else key.strip().lower()] = found
     return roles
 
 
