@@ -135,6 +135,33 @@ export interface Draft {
   created_at: string;
   document: RecipeDocument;
   changeset_id: string | null;
+  /** The version the app shows now; a draft based on an older one is out of date. */
+  published_version: number;
+  /** Set when this version came from carrying an older draft. */
+  carried: Carried | null;
+}
+
+/** Where each side's edits land: field names, or "steps.5" (items count from 1). */
+export interface CarryPlaces {
+  mine: string[];
+  theirs: string[];
+  both: string[];
+}
+
+export interface Carried extends CarryPlaces {
+  from_version: number;
+  onto: number;
+}
+
+export interface PublishLogEntry {
+  counter: number;
+  at: string;
+  actor: string;
+  recipe_count: number;
+  ingredient_count: number;
+  changeset_id: string | null;
+  changeset_title: string | null;
+  recipes: { id: string; name: string; version: number }[];
 }
 
 export interface Problem {

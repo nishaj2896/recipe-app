@@ -1,11 +1,13 @@
 import type {
   Catalog,
+  CarryPlaces,
   ChangesetDetail,
   ChangesetSummary,
   Comparison,
   Draft,
   Me,
   Preview,
+  PublishLogEntry,
   Recipe,
   RecipeDocument,
   RecipePage,
@@ -96,6 +98,13 @@ export const api = {
     send<{ sha256: string }>("PUT", `${recipePath(id)}/draft/${version}`, { document }),
   discardDraft: (id: string, version: number) =>
     send<undefined>("DELETE", `${recipePath(id)}/draft/${version}`),
+  previewCarry: (id: string, version: number) =>
+    get<CarryPlaces>(`${recipePath(id)}/draft/${version}/carry`),
+  carryDraft: (id: string, version: number) =>
+    send<CarryPlaces & { version: number }>(
+      "POST",
+      `${recipePath(id)}/draft/${version}/carry`,
+    ),
   preview: (id: string, document: RecipeDocument) =>
     send<Preview>("POST", "/api/preview", { recipe_id: id, document }),
 
@@ -119,4 +128,8 @@ export const api = {
     send<ChangesetDetail>("POST", `${changesetPath(id)}/ticks`, { line, reason }),
   publish: (id: string, reason: string) =>
     send<ChangesetDetail>("POST", `${changesetPath(id)}/publish`, { reason }),
+  carryChangeset: (id: string) =>
+    send<{ id: string }>("POST", `${changesetPath(id)}/carry`),
+  publishLog: (before?: number) =>
+    get<PublishLogEntry[]>("/api/publish-log", before ? { before } : {}),
 };

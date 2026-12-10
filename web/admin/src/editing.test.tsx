@@ -71,6 +71,8 @@ const draft: Draft = {
   created_at: "2026-12-09T16:52:00Z",
   document,
   changeset_id: null,
+  published_version: 2,
+  carried: null,
 };
 
 const totals = {
