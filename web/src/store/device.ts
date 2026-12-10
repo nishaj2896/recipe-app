@@ -83,6 +83,14 @@ export interface DeviceData {
   /** "Halal" under the diet (ADR-0012 rule 16): no pork, alcohol, gelatin or
    * animal rennet. */
   halal: boolean;
+  /**
+   * How many servings recipes open at, from the phone app's first-launch
+   * setup (Stovekin ADR-0011); null keeps each recipe's own size. The web
+   * app keeps it so a backup moves between the two; it doesn't use it yet.
+   */
+  cookingFor: number | null;
+  /** The name the phone app's welcome greets; empty when not given. Never sent. */
+  name: string;
 }
 
 /** The nutrition choices on the food rules screen, saved together. */
@@ -139,7 +147,7 @@ interface DeviceActions {
 export type DeviceState = DeviceData & DeviceActions & { hydration: Hydration };
 
 export const DEVICE_STORE_NAME = "device";
-export const DEVICE_STORE_VERSION = 10;
+export const DEVICE_STORE_VERSION = 11;
 /** The most hidden ids the search API accepts (ADR-0006 rule 5). */
 export const MAX_HIDDEN = 200;
 
@@ -166,6 +174,8 @@ export const emptyDevice: DeviceData = {
   lighterCarbsOnly: false,
   ironRichOnly: false,
   halal: false,
+  cookingFor: null,
+  name: "",
 };
 
 /** Moves an id to the end of a list, so the list stays oldest first. */
@@ -183,8 +193,11 @@ const without = (list: readonly string[], id: string) =>
  */
 export function migrateDevice(stored: unknown, version: number): DeviceData {
   if (version === DEVICE_STORE_VERSION) return stored as DeviceData;
+  // v10 had no setup answers: recipes keep their own size, no name.
+  if (version === 10) return { ...(stored as DeviceData), cookingFor: null, name: "" };
   // v9 had no Halal rule.
-  if (version === 9) return { ...(stored as DeviceData), halal: false };
+  if (version === 9)
+    return migrateDevice({ ...(stored as DeviceData), halal: false }, 10);
   // v8 had no onion/garlic, carbs or iron rules: every recipe is dealt, as before.
   if (version === 8)
     return migrateDevice(
@@ -463,6 +476,8 @@ export const useDevice = create<DeviceState>()(
         lighterCarbsOnly,
         ironRichOnly,
         halal,
+        cookingFor,
+        name,
       }): DeviceData => ({
         pantry,
         outOfStaples,
@@ -484,6 +499,8 @@ export const useDevice = create<DeviceState>()(
         lighterCarbsOnly,
         ironRichOnly,
         halal,
+        cookingFor,
+        name,
       }),
       migrate: migrateDevice,
       onRehydrateStorage: () => (_state, error) => {
