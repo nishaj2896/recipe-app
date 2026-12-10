@@ -27,6 +27,7 @@ from recipe_app.domain.book import RecipeBook
 from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.infra import tables
 from recipe_app.infra.authoring import read_published, record_versions
+from recipe_app.infra.database import READ_WRITE, EngineLimits, create_engine
 from recipe_app.infra.documents import Documents, RecipeDocument, load_documents
 from recipe_app.infra.serving import NotServingError
 from recipe_app.infra.sync import sync
@@ -117,7 +118,13 @@ def _as(url: str, role: str, *, read_only: bool) -> AsyncEngine:
 
 @pytest.fixture
 async def admin_engine(database_url: str) -> AsyncIterator[AsyncEngine]:
-    engine = _as(database_url, "recipe_admin", read_only=True)
+    # As in production: the admin's own engine (with its begin hook and
+    # limits) on a login whose transactions are read only by default.
+    engine = create_engine(
+        database_url,
+        EngineLimits(statement_timeout=30, pool_timeout=5, connect_timeout=5),
+        server_settings={"role": "recipe_admin", "default_transaction_read_only": "on"},
+    )
     yield engine
     await engine.dispose()
 
@@ -174,8 +181,9 @@ async def _submitted(
 async def _request(
     admin_engine: AsyncEngine, changeset: UUID, person: Person, reason: str = ""
 ) -> UUID:
-    async with admin_engine.begin() as connection:
-        await connection.execute(text("SET TRANSACTION READ WRITE"))
+    async with admin_engine.execution_options(
+        **{READ_WRITE: True}
+    ).begin() as connection:
         request: UUID = (
             await connection.execute(
                 insert(tables.publish_requests)
@@ -192,8 +200,9 @@ async def _request(
 
 
 async def _execute(engine: AsyncEngine, statement: Any) -> None:
-    async with engine.begin() as connection:
-        await connection.execute(text("SET TRANSACTION READ WRITE"))
+    # Read write explicitly: the admin's login is read only by default. The
+    # other engines here have no begin hook, and don't need one.
+    async with engine.execution_options(**{READ_WRITE: True}).begin() as connection:
         await connection.execute(statement)
 
 

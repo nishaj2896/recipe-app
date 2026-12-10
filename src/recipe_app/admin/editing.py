@@ -17,7 +17,7 @@ from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import Text, and_, cast, func, insert, select, text, update
+from sqlalchemy import Text, and_, cast, func, insert, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
@@ -27,6 +27,7 @@ from recipe_app.admin.checks import Draft, check_changeset, checked_hash
 from recipe_app.admin.store import AdminStore
 from recipe_app.infra import tables
 from recipe_app.infra.authoring import read_published
+from recipe_app.infra.database import READ_WRITE
 from recipe_app.infra.documents import RECIPE_SCHEMA, digest
 
 # A recipe document is a few KB; this is far above any real one.
@@ -1288,10 +1289,11 @@ class _WriteTransaction:
         self.engine = engine
 
     async def __aenter__(self) -> AsyncConnection:
-        self._context = self.engine.begin()
-        connection = await self._context.__aenter__()
-        await connection.execute(text("SET TRANSACTION READ WRITE"))
-        return connection
+        # The engine's begin hook (infra.database) sends SET TRANSACTION READ
+        # WRITE before its own SET LOCALs: Postgres refuses it after any
+        # other statement in the transaction.
+        self._context = self.engine.execution_options(**{READ_WRITE: True}).begin()
+        return await self._context.__aenter__()
 
     async def __aexit__(self, *exc: object) -> None:
         await self._context.__aexit__(*exc)  # type: ignore[arg-type]

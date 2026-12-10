@@ -5,7 +5,7 @@ closed by its owner.
 
 import asyncio
 import logging
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Mapping
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from typing import Any
@@ -45,13 +45,28 @@ class EngineLimits:
         return self.statement_timeout + 1
 
 
-def create_engine(url: str, limits: EngineLimits | None = None) -> AsyncEngine:
+# Execution option: begin a READ WRITE transaction (see create_engine).
+READ_WRITE = "read_write"
+
+
+def create_engine(
+    url: str,
+    limits: EngineLimits | None = None,
+    *,
+    server_settings: Mapping[str, str] | None = None,
+) -> AsyncEngine:
     """An engine whose pool checks a connection before handing it out.
 
     Every transaction starts by setting jit off (issue #34: compiling the broad
     search cost up to 700 ms) and, with limits, the statement timeout. Both are
     transaction-local, so they hold behind any connection pooler (issue #37);
     a startup parameter would be refused by PgBouncer.
+
+    A login whose transactions are read only by default (the admin's) asks
+    for a writable one with the execution option `read_write=True`: the
+    `SET TRANSACTION READ WRITE` must come before any other statement, so the
+    same begin hook sends it first. `server_settings` are startup parameters,
+    for tests that connect as such a login.
     """
     options: dict[str, Any] = {}
     connect_args: dict[str, Any] = {}
@@ -67,6 +82,8 @@ def create_engine(url: str, limits: EngineLimits | None = None) -> AsyncEngine:
             "command_timeout": limits.client_timeout,
         }
         settings["statement_timeout"] = f"{round(limits.statement_timeout * 1000)}ms"
+    if server_settings:
+        connect_args["server_settings"] = dict(server_settings)
 
     engine = create_async_engine(
         url, pool_pre_ping=True, connect_args=connect_args, **options
@@ -94,6 +111,8 @@ def _apply_on_begin(engine: AsyncEngine, settings: dict[str, str]) -> None:
 
     @event.listens_for(engine.sync_engine, "begin")
     def set_local(connection: Connection) -> None:
+        if connection.get_execution_options().get(READ_WRITE):
+            connection.exec_driver_sql("SET TRANSACTION READ WRITE")
         connection.exec_driver_sql(statement)
 
 
