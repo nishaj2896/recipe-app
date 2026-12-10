@@ -26,8 +26,8 @@ from recipe_app.admin.store import AdminStore
 from recipe_app.domain.book import RecipeBook
 from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.infra import tables
-from recipe_app.infra.authoring import read_published
-from recipe_app.infra.documents import Documents, load_documents
+from recipe_app.infra.authoring import read_published, record_versions
+from recipe_app.infra.documents import Documents, RecipeDocument, load_documents
 from recipe_app.infra.serving import NotServingError
 from recipe_app.infra.sync import sync
 from recipe_app.publisher import (
@@ -719,3 +719,129 @@ async def test_each_publish_starts_the_backup_and_a_failed_start_keeps_the_publi
 
     assert started == [o.counter for o in outcomes if o.published]
     assert [o.published for o in outcomes if o.request in mine] == [True, True]
+
+
+async def _git_publishes(
+    owner: AsyncEngine, documents: Documents, recipe: UUID, document: dict[str, Any]
+) -> int:
+    """A new published version from Git, as `db sync` writes during the
+    parallel run, while a draft of the recipe is open."""
+    found = next(r for r in documents.recipes if UUID(r.id) == recipe)
+    entry = RecipeDocument(found.id, found.file, found.position, document)
+    async with owner.begin() as connection:
+        await record_versions(
+            connection, Documents([entry], []), content_hash="0" * 64, now=_now()
+        )
+        version = await connection.scalar(
+            select(tables.recipe_heads.c.published_version).where(
+                tables.recipe_heads.c.id == recipe
+            )
+        )
+    assert isinstance(version, int)
+    return version
+
+
+def _first_step_reworded(document: dict[str, Any]) -> dict[str, Any]:
+    document["steps"][0] = (
+        "First, " + document["steps"][0][0].lower() + document["steps"][0][1:]
+    )
+    return document
+
+
+async def test_an_out_of_date_draft_is_carried_and_keeps_its_authors(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    owner: AsyncEngine,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Gatta Pulao")
+    changeset = await editing.open_changeset(WRITER, "Carry test")
+    old = await editing.start_draft(WRITER, recipe)
+    await editing.save_draft(WRITER, recipe, old, _reworded(copy.deepcopy(document)))
+    await editing.add_recipe(WRITER, changeset, recipe)
+    # A publisher also saved into the draft, so they wrote part of it.
+    mine = _reworded(copy.deepcopy(document))
+    mine["serves"] = int(mine["serves"]) + 1
+    await editing.save_draft(PUBLISHER, recipe, old, mine)
+    based_on = (await editing.draft_of(recipe)).based_on  # type: ignore[union-attr]
+    live = await _git_publishes(
+        owner, documents, recipe, _first_step_reworded(copy.deepcopy(document))
+    )
+    assert live > based_on
+
+    with pytest.raises(EditError, match="Gatta Pulao was published again"):
+        await editing.submit(WRITER, changeset)
+    new, carried = await editing.carry_draft(WRITER, recipe, old)
+
+    draft = await editing.draft_of(recipe)
+    assert draft is not None
+    assert (draft.version, draft.based_on, draft.changeset_id) == (new, live, changeset)
+    assert new > live
+    assert draft.document["steps"][0].startswith("First, ")
+    assert draft.document["steps"][-1].endswith("and serve hot.")
+    assert draft.document["serves"] == mine["serves"]
+    assert carried.theirs == ["steps.1"]
+    assert set(carried.mine) == {"serves", f"steps.{len(mine['steps'])}"}
+    with pytest.raises(EditError, match="already up to date"):
+        await editing.carry_draft(WRITER, recipe, new)
+
+    await editing.submit(WRITER, changeset)
+    # Carrying didn't make the publisher's save disappear: they still
+    # count as an author, in the admin and in publish_changeset().
+    with pytest.raises(EditError, match="Someone else must publish"):
+        await editing.request_publish(PUBLISHER, changeset, "")
+    request = await _request(admin_engine, changeset, PUBLISHER)
+    await _execute(
+        publisher,
+        update(tables.publish_requests)
+        .where(tables.publish_requests.c.id == request)
+        .values(status="running", started_at=_now()),
+    )
+    outcome = await publish_request(publisher, request)
+    assert not outcome.published
+    assert "needs a reason" in outcome.message
+    owners = await editing.request_publish(OWNER, changeset, "")
+    assert owners.requests[-1].status == "pending"
+
+
+async def test_a_submitted_out_of_date_changeset_is_carried_to_a_new_one(
+    editing: Editing,
+    owner: AsyncEngine,
+    documents: Documents,
+) -> None:
+    stale, stale_document = _recipe(documents, "Chole Pulao")
+    current, current_document = _recipe(documents, "Rajma Pulao")
+    changeset, _ = await _submitted(
+        editing,
+        WRITER,
+        [
+            (stale, _reworded(copy.deepcopy(stale_document))),
+            (current, _reworded(copy.deepcopy(current_document))),
+        ],
+    )
+    with pytest.raises(EditError, match="up to date"):
+        await editing.carry_changeset(WRITER, changeset)
+    live = await _git_publishes(
+        owner, documents, stale, _first_step_reworded(copy.deepcopy(stale_document))
+    )
+    with pytest.raises(EditError, match="opened this changeset or a reviewer"):
+        await editing.carry_changeset(
+            Person("other@example.com", Role.WRITER), changeset
+        )
+
+    carried_to = await editing.carry_changeset(WRITER, changeset)
+
+    assert (await editing.detail(changeset)).changeset.status == "withdrawn"
+    detail = await editing.detail(carried_to)
+    assert detail.changeset.status == "open"
+    assert detail.changeset.title == "Publisher test (updated)"
+    by_recipe = {d.recipe_id: d for d in detail.drafts}
+    assert by_recipe[stale].based_on == live
+    assert by_recipe[stale].document["steps"][0].startswith("First, ")
+    assert by_recipe[stale].document["steps"][-1].endswith("and serve hot.")
+    assert by_recipe[current].document["steps"][-1].endswith("and serve hot.")
+    assert all(d.status == "draft" for d in detail.drafts)
+    # The new changeset is checked and reviewed again from the start.
+    submitted = await editing.submit(WRITER, carried_to)
+    assert submitted.changeset.status == "submitted"
