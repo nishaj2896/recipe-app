@@ -67,6 +67,24 @@ class VersionRow:
 
 
 @dataclass(frozen=True, slots=True)
+class LogRow:
+    counter: int
+    at: datetime
+    actor: str
+    recipe_count: int
+    ingredient_count: int
+    # Set when a changeset was published from the admin; None for a Git sync.
+    changeset_id: UUID | None
+    changeset_title: str | None
+    # Up to LOG_SAMPLE of the recipes, as (recipe id, version published).
+    sample: Sequence[tuple[UUID, int]]
+
+
+# The publish log names this many recipes per publish; the rest are counted.
+LOG_SAMPLE = 3
+
+
+@dataclass(frozen=True, slots=True)
 class Totals:
     recipes: int
     drafts: int
@@ -262,6 +280,73 @@ class AdminStore:
                     versions.c.recipe_id == recipe_id, versions.c.version == version
                 )
             )
+
+    async def publish_log(
+        self, *, limit: int, before: int | None = None
+    ) -> list[LogRow]:
+        """Every publish, newest first (ADR-0028 rule 4), a page at a time."""
+        log, requests, sets, versions = (
+            tables.publish_log,
+            tables.publish_requests,
+            tables.changesets,
+            tables.recipe_versions,
+        )
+        query = (
+            select(
+                log.c.counter,
+                log.c.at,
+                log.c.actor,
+                log.c.recipe_ids,
+                func.cardinality(log.c.recipe_ids).label("recipe_count"),
+                func.cardinality(log.c.ingredient_ids).label("ingredient_count"),
+                sets.c.id.label("changeset_id"),
+                sets.c.title.label("changeset_title"),
+            )
+            .outerjoin(requests, requests.c.publish_counter == log.c.counter)
+            .outerjoin(sets, sets.c.id == requests.c.changeset_id)
+            .order_by(log.c.counter.desc())
+            .limit(limit)
+        )
+        if before is not None:
+            query = query.where(log.c.counter < before)
+        async with self.engine.connect() as connection:
+            rows = (await connection.execute(query)).all()
+            wanted = [
+                (recipe, row.at)
+                for row in rows
+                for recipe in list(row.recipe_ids)[:LOG_SAMPLE]
+            ]
+            published: dict[tuple[UUID, datetime], int] = {}
+            if wanted:
+                for found in await connection.execute(
+                    select(
+                        versions.c.recipe_id,
+                        versions.c.published_at,
+                        versions.c.version,
+                    ).where(
+                        func.row(versions.c.recipe_id, versions.c.published_at).in_(
+                            wanted
+                        )
+                    )
+                ):
+                    published[(found.recipe_id, found.published_at)] = found.version
+        return [
+            LogRow(
+                counter=row.counter,
+                at=row.at,
+                actor=row.actor,
+                recipe_count=row.recipe_count or 0,
+                ingredient_count=row.ingredient_count or 0,
+                changeset_id=row.changeset_id,
+                changeset_title=row.changeset_title,
+                sample=[
+                    (recipe, published[(recipe, row.at)])
+                    for recipe in list(row.recipe_ids)[:LOG_SAMPLE]
+                    if (recipe, row.at) in published
+                ],
+            )
+            for row in rows
+        ]
 
 
 def _escape_like(text: str) -> str:

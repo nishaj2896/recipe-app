@@ -203,6 +203,52 @@ async def ingredients(request: Request) -> CatalogOut:
     )
 
 
+class LogRecipeOut(BaseModel):
+    id: UUID
+    name: str
+    version: int
+
+
+class LogEntryOut(BaseModel):
+    counter: int
+    at: datetime
+    actor: str
+    recipe_count: int
+    ingredient_count: int
+    changeset_id: UUID | None
+    changeset_title: str | None
+    recipes: list[LogRecipeOut]
+
+
+@router.get("/publish-log", response_model=list[LogEntryOut])
+async def publish_log(
+    request: Request,
+    limit: Annotated[int, Query(ge=1, le=MAX_PAGE)] = 50,
+    before: Annotated[int | None, Query(ge=1)] = None,
+) -> list[LogEntryOut]:
+    store = _store(request)
+    state = await store.state()
+    rows = await store.publish_log(limit=limit, before=before)
+    return [
+        LogEntryOut(
+            counter=row.counter,
+            at=row.at,
+            actor=row.actor,
+            recipe_count=row.recipe_count,
+            ingredient_count=row.ingredient_count,
+            changeset_id=row.changeset_id,
+            changeset_title=row.changeset_title,
+            recipes=[
+                LogRecipeOut(
+                    id=recipe, name=state.names.get(str(recipe), str(recipe)), version=v
+                )
+                for recipe, v in row.sample
+            ],
+        )
+        for row in rows
+    ]
+
+
 @router.get("/recipes", response_model=RecipePageOut)
 async def recipes(
     request: Request,

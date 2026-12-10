@@ -57,6 +57,12 @@ class DraftRow:
     created_at: datetime
     document: Mapping[str, Any]
     changeset_id: UUID | None
+    # The version the app shows now: a draft based on an older one is out of
+    # date and must be carried onto it (carry_draft) before it is submitted.
+    published_version: int
+    # When this version came from carrying an older draft: where each side's
+    # edits landed (admin.carry), so the editor can show what both changed.
+    carried: Mapping[str, Any] | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -406,6 +412,7 @@ class Editing:
                         versions.c.created_at,
                         versions.c.document,
                         members.c.changeset_id,
+                        tables.recipe_heads.c.published_version,
                     )
                     .outerjoin(
                         members,
@@ -414,13 +421,85 @@ class Editing:
                             members.c.version == versions.c.version,
                         ),
                     )
+                    .join(
+                        tables.recipe_heads,
+                        tables.recipe_heads.c.id == versions.c.recipe_id,
+                    )
                     .where(
                         versions.c.recipe_id == recipe_id,
                         versions.c.status.in_(("draft", "in_review")),
                     )
                 )
             ).first()
-        return DraftRow(**row._mapping) if row else None
+        if row is None:
+            return None
+        return DraftRow(
+            **row._mapping, carried=await self._carried(row.recipe_id, row.version)
+        )
+
+    async def _carried(self, recipe_id: UUID, version: int) -> dict[str, Any] | None:
+        audit = tables.audit_log
+        async with self.engine.connect() as connection:
+            detail = await connection.scalar(
+                select(audit.c.detail)
+                .where(
+                    audit.c.entity == "recipe",
+                    audit.c.entity_id == str(recipe_id),
+                    audit.c.version == version,
+                    audit.c.action == "carry draft",
+                )
+                .order_by(audit.c.id.desc())
+                .limit(1)
+            )
+        if detail is None:
+            return None
+        return {
+            key: detail.get(key)
+            for key in ("from_version", "onto", "mine", "theirs", "both")
+        }
+
+    async def preview_carry(self, recipe_id: UUID, version: int) -> Carried:
+        """What carry_draft would do, without doing it."""
+        versions, heads = tables.recipe_versions, tables.recipe_heads
+        async with self.engine.connect() as connection:
+            draft = (
+                await connection.execute(
+                    select(
+                        versions.c.document,
+                        versions.c.based_on,
+                        versions.c.status,
+                        heads.c.published_version,
+                    )
+                    .join(heads, heads.c.id == versions.c.recipe_id)
+                    .where(
+                        versions.c.recipe_id == recipe_id,
+                        versions.c.version == version,
+                    )
+                )
+            ).first()
+            if draft is None:
+                raise EditError(404, "There is no such draft.")
+            if draft.based_on == draft.published_version:
+                raise EditError(409, "This draft is already up to date.")
+            documents = dict(
+                (
+                    await connection.execute(
+                        select(versions.c.version, versions.c.document).where(
+                            versions.c.recipe_id == recipe_id,
+                            versions.c.version.in_(
+                                (draft.based_on, draft.published_version)
+                            ),
+                        )
+                    )
+                ).all()
+            )
+        if len(documents) != 2:
+            raise EditError(409, "A published version is missing.")
+        return carry(
+            documents[draft.based_on],
+            draft.document,
+            documents[draft.published_version],
+        )
 
     async def _lock_draft(
         self, connection: AsyncConnection, recipe_id: UUID, version: int
@@ -1021,6 +1100,7 @@ class Editing:
                     versions.c.created_at,
                     versions.c.document,
                     members.c.changeset_id,
+                    tables.recipe_heads.c.published_version,
                 )
                 .join(
                     members,
@@ -1028,6 +1108,10 @@ class Editing:
                         members.c.recipe_id == versions.c.recipe_id,
                         members.c.version == versions.c.version,
                     ),
+                )
+                .join(
+                    tables.recipe_heads,
+                    tables.recipe_heads.c.id == versions.c.recipe_id,
                 )
                 .where(members.c.changeset_id == changeset)
                 .order_by(versions.c.document["name"].astext)

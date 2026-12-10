@@ -845,3 +845,100 @@ async def test_a_submitted_out_of_date_changeset_is_carried_to_a_new_one(
     # The new changeset is checked and reviewed again from the start.
     submitted = await editing.submit(WRITER, carried_to)
     assert submitted.changeset.status == "submitted"
+
+
+async def test_the_publish_log_names_the_changeset_and_its_versions(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Soya Pulao")
+    changeset, _ = await _submitted(editing, WRITER, [(recipe, _reworded(document))])
+    request = await _request(admin_engine, changeset, PUBLISHER)
+    await _execute(
+        publisher,
+        update(tables.publish_requests)
+        .where(tables.publish_requests.c.id == request)
+        .values(status="running", started_at=_now()),
+    )
+    outcome = await publish_request(publisher, request)
+    assert outcome.published, outcome.message
+    version = (await editing.detail(changeset)).drafts[0].version
+
+    app = create_admin_app(
+        AdminStore(admin_engine), AsOwner("t.cloudflareaccess.com", "a" * 64, {}, print)
+    )
+    async with AsyncClient(
+        transport=ASGITransport(app=app),
+        base_url="http://admin",
+        headers={"Cf-Access-Jwt-Assertion": "checked-elsewhere"},
+    ) as client:
+        response = await client.get("/api/publish-log", params={"limit": 100})
+        older = await client.get(
+            "/api/publish-log", params={"before": outcome.counter, "limit": 100}
+        )
+
+    assert response.status_code == 200, response.text
+    entries = {e["counter"]: e for e in response.json()}
+    mine = entries[outcome.counter]
+    assert mine["changeset_title"] == "Publisher test"
+    assert mine["actor"] == PUBLISHER.email
+    assert mine["recipe_count"] == 1
+    assert mine["recipes"] == [
+        {"id": str(recipe), "name": "Soya Pulao", "version": version}
+    ]
+    # The Git import is in the log too, with no changeset, its recipes counted.
+    first = min(entries.values(), key=lambda e: e["counter"])
+    assert first["changeset_id"] is None
+    assert first["recipe_count"] == len(documents.recipes)
+    assert len(first["recipes"]) == 3
+    assert all(e["counter"] < outcome.counter for e in older.json())
+
+
+async def test_the_editor_sees_an_out_of_date_draft_and_what_carrying_does(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    owner: AsyncEngine,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Masoor Pulao")
+    version = await editing.start_draft(WRITER, recipe)
+    await editing.save_draft(
+        WRITER, recipe, version, _reworded(copy.deepcopy(document))
+    )
+    live = await _git_publishes(
+        owner, documents, recipe, _first_step_reworded(copy.deepcopy(document))
+    )
+    app = create_admin_app(
+        AdminStore(admin_engine), AsOwner("t.cloudflareaccess.com", "a" * 64, {}, print)
+    )
+    async with AsyncClient(
+        transport=ASGITransport(app=app),
+        base_url="http://admin",
+        headers={
+            "Cf-Access-Jwt-Assertion": "checked-elsewhere",
+            "Origin": "https://admin.stovekin.app",
+        },
+    ) as client:
+        draft = (await client.get(f"/api/recipes/{recipe}/draft")).json()
+        preview = await client.get(f"/api/recipes/{recipe}/draft/{version}/carry")
+        carried = await client.post(
+            f"/api/recipes/{recipe}/draft/{version}/carry", json={}
+        )
+        after = (await client.get(f"/api/recipes/{recipe}/draft")).json()
+
+    assert draft["published_version"] == live
+    assert draft["based_on"] < live
+    assert draft["carried"] is None
+    steps = len(document["steps"])
+    assert preview.json() == {
+        "mine": [f"steps.{steps}"],
+        "theirs": ["steps.1"],
+        "both": [],
+    }
+    assert carried.status_code == 200, carried.text
+    assert after["version"] == carried.json()["version"]
+    assert after["based_on"] == after["published_version"] == live
+    assert after["carried"]["from_version"] == version
+    assert after["carried"]["theirs"] == ["steps.1"]
