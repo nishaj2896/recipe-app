@@ -3,7 +3,7 @@
 // reaches the app only through a changeset, from phase 3a.
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 
 import { COURSES, keysOf, MOODS } from "../../src/rules/labels";
@@ -428,77 +428,83 @@ function DraftForm({ recipe, draft }: { recipe: Recipe; draft: Draft }) {
             <ol className="editsteps">
               {steps.map((step, index) => {
                 const changed = published.steps?.[index] !== step;
+                const theirs = published.steps?.[index];
+                const both =
+                  bothSteps.has(index + 1) &&
+                  !stale &&
+                  theirs !== undefined &&
+                  theirs !== step;
                 return (
-                  <li key={index}>
-                    <span className="num" aria-hidden="true">
-                      {index + 1}
-                    </span>
-                    <textarea
-                      aria-label={`Step ${index + 1}`}
-                      className={changed ? "changed" : undefined}
-                      value={step}
-                      rows={Math.max(2, Math.ceil(step.length / 90))}
-                      onChange={(e) => {
-                        set(
-                          "steps",
-                          steps.map((old, i) => (i === index ? e.target.value : old)),
-                        );
-                      }}
-                    />
-                    <span className="rowtools">
-                      <button
-                        type="button"
-                        className="icon"
-                        aria-label={`Move step ${index + 1} up`}
-                        disabled={index === 0}
-                        onClick={() => {
-                          set("steps", moved(steps, index, -1));
-                        }}
-                      >
-                        ↑
-                      </button>
-                      <button
-                        type="button"
-                        className="icon"
-                        aria-label={`Move step ${index + 1} down`}
-                        disabled={index === steps.length - 1}
-                        onClick={() => {
-                          set("steps", moved(steps, index, 1));
-                        }}
-                      >
-                        ↓
-                      </button>
-                      <button
-                        type="button"
-                        className="icon"
-                        aria-label={`Remove step ${index + 1}`}
-                        onClick={() => {
+                  <Fragment key={index}>
+                    <li>
+                      <span className="num" aria-hidden="true">
+                        {index + 1}
+                      </span>
+                      <textarea
+                        aria-label={`Step ${index + 1}`}
+                        className={changed ? "changed" : undefined}
+                        value={step}
+                        rows={Math.max(2, Math.ceil(step.length / 90))}
+                        onChange={(e) => {
                           set(
                             "steps",
-                            steps.filter((_, i) => i !== index),
-                          );
-                        }}
-                      >
-                        ×
-                      </button>
-                    </span>
-                    {bothSteps.has(index + 1) &&
-                    !stale &&
-                    published.steps?.[index] !== undefined &&
-                    published.steps[index] !== step ? (
-                      <BothChanged
-                        version={draft.based_on}
-                        theirs={published.steps[index]}
-                        onUse={() => {
-                          const theirs = published.steps?.[index] ?? step;
-                          set(
-                            "steps",
-                            steps.map((old, i) => (i === index ? theirs : old)),
+                            steps.map((old, i) => (i === index ? e.target.value : old)),
                           );
                         }}
                       />
+                      <span className="rowtools">
+                        <button
+                          type="button"
+                          className="icon"
+                          aria-label={`Move step ${index + 1} up`}
+                          disabled={index === 0}
+                          onClick={() => {
+                            set("steps", moved(steps, index, -1));
+                          }}
+                        >
+                          ↑
+                        </button>
+                        <button
+                          type="button"
+                          className="icon"
+                          aria-label={`Move step ${index + 1} down`}
+                          disabled={index === steps.length - 1}
+                          onClick={() => {
+                            set("steps", moved(steps, index, 1));
+                          }}
+                        >
+                          ↓
+                        </button>
+                        <button
+                          type="button"
+                          className="icon"
+                          aria-label={`Remove step ${index + 1}`}
+                          onClick={() => {
+                            set(
+                              "steps",
+                              steps.filter((_, i) => i !== index),
+                            );
+                          }}
+                        >
+                          ×
+                        </button>
+                      </span>
+                    </li>
+                    {both ? (
+                      <li className="stepnote-row">
+                        <BothChanged
+                          version={draft.based_on}
+                          theirs={theirs}
+                          onUse={() => {
+                            set(
+                              "steps",
+                              steps.map((old, i) => (i === index ? theirs : old)),
+                            );
+                          }}
+                        />
+                      </li>
                     ) : null}
-                  </li>
+                  </Fragment>
                 );
               })}
             </ol>

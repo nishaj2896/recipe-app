@@ -1822,12 +1822,11 @@ h3 {
 .stepnote .btn {
   flex: none;
 }
-.editsteps li:has(.stepnote) {
-  flex-wrap: wrap;
+.editsteps .stepnote-row {
+  margin: -4px 84px 0 36px;
 }
 .editsteps .stepnote {
-  flex-basis: 100%;
-  margin-left: 36px;
+  flex: 1;
 }
 .rname small .behind {
   color: var(--warn);
