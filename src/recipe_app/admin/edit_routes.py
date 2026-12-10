@@ -342,6 +342,7 @@ async def request_publish(
         try:
             await asyncio.to_thread(start)
         except Exception:
-            # The request is stored either way; the next run picks it up.
+            # The request is stored either way: pressing Publish again, or the
+            # run after the next deploy, picks it up.
             logger.warning("could not start the publisher job", exc_info=True)
     return _detail(found)

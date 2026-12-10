@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router";
 
@@ -422,8 +422,14 @@ describe("editing screens", () => {
     const timeline = await screen.findByRole("region", { name: "What happened" });
     expect(within(timeline).getByText("Publish requested")).toBeVisible();
     expect(within(timeline).getByText("Waiting for the publisher")).toBeVisible();
-    expect(within(card).getByRole("button", { name: "Publishing…" })).toBeDisabled();
-    expect(asked).toEqual([{ reason: "" }]);
+    // While it waits, a publisher can start the job again: a failed start
+    // or a run refused during a deploy is never stuck.
+    const again = within(card).getByRole("button", { name: "Start again" });
+    expect(again).toBeEnabled();
+    await userEvent.click(again);
+    await waitFor(() => {
+      expect(asked).toEqual([{ reason: "" }, { reason: "" }]);
+    });
   });
 
   it("asks the owner for a reason to publish their own change", async () => {

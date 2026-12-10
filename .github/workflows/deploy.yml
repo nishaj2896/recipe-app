@@ -42,6 +42,11 @@ env:
   CURSOR_SIGNING_KEYS_VERSION: "1"
   CURSOR_ACTIVE_KID: k1
   ORIGIN_AUTH_KEYS_VERSION: "1"
+  # ADR-0028 rule 4: the recipe publisher job, same image as the API.
+  PUBLISHER_JOB: recipe-publisher
+  PUBLISHER_SA: recipe-publisher-run@stovekin-prod-516811.iam.gserviceaccount.com
+  PUBLISHER_DATABASE_URL_VERSION: "1"
+  PUBLISHER_GITHUB_TOKEN_VERSION: "1"
 jobs:
   # ADR-0026 rule 4. Runs before the approval prompt, so a person is only
   # asked to approve the newest commit on main, after its CI passed, with the
@@ -319,6 +324,25 @@ jobs:
           gcloud run services update-traffic "$SERVICE" --region="$REGION" --quiet --to-revisions="${PREVIOUS}=100"
           echo "::error::Rolled back: all traffic is on ${PREVIOUS} again."
           exit 1
+
+      # ADR-0028 rule 4. Only after the new revision serves all traffic: the
+      # publisher refuses to publish unless its image is the one serving, so
+      # until this step the old job refuses and requests wait as pending.
+      # After a rollback this never runs, and the job keeps the image that
+      # serves again. Its run here publishes whatever waited meanwhile; a
+      # failure leaves the API serving and only fails the run.
+      - name: Update the recipe publisher and publish what waited
+        if: success() && vars.PUBLISHER_ENABLED == 'true'
+        env:
+          REF: ${{ steps.image.outputs.ref }}
+        run: |
+          gcloud run jobs deploy "$PUBLISHER_JOB" --quiet \
+            --image="$REF" --region="$REGION" --service-account="$PUBLISHER_SA" \
+            --args=publish \
+            --set-secrets="DATABASE_URL=publisher-database-url:${PUBLISHER_DATABASE_URL_VERSION},PUBLISHER_GITHUB_TOKEN=publisher-github-token:${PUBLISHER_GITHUB_TOKEN_VERSION}" \
+            --set-env-vars="RECIPE_APP_ENVIRONMENT=production,LOG_FORMAT=json,PUBLISHER_IMAGE=${REF},PUBLISHER_API_SERVICE=projects/${PROJECT_ID}/locations/${REGION}/services/${SERVICE}" \
+            --cpu=1 --memory=512Mi --max-retries=0 --task-timeout=540s \
+            --execute-now --wait
 
       - name: Sign out
         if: always()

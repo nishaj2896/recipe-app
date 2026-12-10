@@ -168,6 +168,8 @@ jobs:
           REF: ${{ steps.image.outputs.ref }}
           TEAM: ${{ vars.ADMIN_ACCESS_TEAM_DOMAIN }}
           AUD: ${{ vars.ADMIN_ACCESS_AUDIENCE }}
+          # Empty until the publisher job exists: the admin then never starts it.
+          JOB: ${{ vars.ADMIN_PUBLISHER_JOB }}
         run: |
           gcloud run deploy "$SERVICE" --quiet \
             --image="$REF" --region="$REGION" --service-account="$RUN_SA" \
@@ -175,7 +177,7 @@ jobs:
             --port=8080 --cpu=1 --memory=512Mi --concurrency=40 --timeout=15 \
             --min-instances=0 --max-instances=1 --cpu-boost \
             --set-secrets="DATABASE_URL=admin-database-url:${ADMIN_DATABASE_URL_VERSION},ADMIN_ROLES=admin-roles:${ADMIN_ROLES_VERSION},ADMIN_ORIGIN_AUTH_KEYS=admin-origin-auth-keys:${ADMIN_ORIGIN_AUTH_KEYS_VERSION}" \
-            --set-env-vars="ACCESS_TEAM_DOMAIN=${TEAM},ACCESS_AUDIENCE=${AUD},LOG_FORMAT=json" \
+            --set-env-vars="ACCESS_TEAM_DOMAIN=${TEAM},ACCESS_AUDIENCE=${AUD},LOG_FORMAT=json${JOB:+,ADMIN_PUBLISHER_JOB=${JOB}}" \
             --startup-probe=httpGet.path=/healthz,httpGet.port=8080,periodSeconds=2,timeoutSeconds=2,failureThreshold=30 \
             --liveness-probe=httpGet.path=/healthz,httpGet.port=8080,periodSeconds=10,timeoutSeconds=2,failureThreshold=3
 

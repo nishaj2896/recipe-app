@@ -135,20 +135,22 @@ async def _publish() -> int:
     image = os.environ.get("PUBLISHER_IMAGE", "")
     service = os.environ.get("PUBLISHER_API_SERVICE", "")
     token = os.environ.get("PUBLISHER_GITHUB_TOKEN", "")
-    production = os.environ.get("RECIPE_APP_ENVIRONMENT") == "production"
-    if production and not (image and service and token):
+    # Fails closed: a job missing its settings refuses rather than publish
+    # with no serving check and no backup. Only a deliberate local run, on a
+    # database of its own, may go without them.
+    local = os.environ.get("PUBLISHER_LOCAL") == "1"
+    if not local and not (image and service and token):
         print(
             "PUBLISHER_IMAGE, PUBLISHER_API_SERVICE and PUBLISHER_GITHUB_TOKEN "
-            "must be set in production",
+            "must be set (PUBLISHER_LOCAL=1 skips them, for a local database only)",
             file=sys.stderr,
         )
         return 1
-    guard = (
-        partial(check_serving, metadata_fetch, service, image)
-        if image and service
-        else None
-    )
-    after = partial(start_backup, token) if token else None
+    if local and os.environ.get("RECIPE_APP_ENVIRONMENT") == "production":
+        print("PUBLISHER_LOCAL can't be used in production", file=sys.stderr)
+        return 1
+    guard = None if local else partial(check_serving, metadata_fetch, service, image)
+    after = None if local else partial(start_backup, token)
     engine = create_engine(settings.url)
     try:
         outcomes = await publish_pending(engine, guard, after)

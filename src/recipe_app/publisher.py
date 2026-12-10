@@ -84,7 +84,8 @@ async def publish_pending(
 
     `guard` runs before each claim and raises to stop (infra.serving: the
     publisher's build must be the one serving). Requests it leaves unclaimed
-    stay pending for the next run.
+    stay pending: the deploy run starts the job after every rollout, and
+    pressing Publish again starts it too.
     """
     await refuse_stale(engine)
     outcomes = []

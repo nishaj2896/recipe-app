@@ -15,7 +15,11 @@ permissions:
   contents: read
 concurrency:
   # One at a time, and with the nightly backup's group kept separate so a
-  # publish never waits behind the long R2 copy.
+  # publish never waits behind the long R2 copy. GitHub keeps one running and
+  # one pending run per group: a newer start replaces a pending one, so with
+  # quick publishes an in-between dump can be skipped. Nothing is lost: each
+  # mirror export is the whole published state, and the nightly dump covers
+  # the database.
   group: publish-backup
   cancel-in-progress: false
 jobs:

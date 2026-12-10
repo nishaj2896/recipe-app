@@ -33,9 +33,12 @@ export function PublishCard({
   const canPublish = PUBLISHERS.has(role);
   const own = wroteIt(detail, me);
   const needsReason = own && role === "owner";
+  // A pending request may be stuck (the job didn't start, or it refused
+  // during a deploy): a publisher can start the job again.
+  const retry = waiting?.status === "pending" && canPublish && !(own && role !== "owner");
   const blocked = !detail.publishing_on
     ? "Publishing turns on once recipes stop coming from Git. Until then, recipes change through pull requests."
-    : waiting
+    : waiting && !retry
       ? waiting.status === "running"
         ? "The publisher is checking it now."
         : "Waiting for the publisher."
@@ -74,21 +77,29 @@ export function PublishCard({
             type="button"
             className="btn primary big"
             disabled={
-              blocked !== null || publish.isPending || (needsReason && !reason.trim())
+              blocked !== null ||
+              publish.isPending ||
+              (needsReason && !retry && !reason.trim())
             }
             onClick={() => {
               publish.mutate();
             }}
           >
-            {waiting || publish.isPending
+            {publish.isPending
               ? "Publishing…"
-              : `Publish ${count} ${count === 1 ? "recipe" : "recipes"}`}
+              : retry
+                ? "Start again"
+                : waiting
+                  ? "Publishing…"
+                  : `Publish ${count} ${count === 1 ? "recipe" : "recipes"}`}
           </button>
           <p className="small">
             {blocked ??
-              "Live in the app within a minute. A database backup is saved straight after."}
+              (retry
+                ? "Waiting for the publisher. If nothing happens within a minute, for example during a deploy, start it again. The request stays as it is."
+                : "Live in the app within a minute. A database backup is saved straight after.")}
           </p>
-          {canPublish && !blocked ? (
+          {canPublish && !blocked && !retry ? (
             needsReason ? (
               <>
                 <p className="small">

@@ -619,38 +619,38 @@ class Editing:
             own = person.email in await _authors(connection, changeset, row.author)
             if own and person.role != Role.OWNER:
                 raise EditError(403, "Someone else must publish changes you wrote.")
-            if own and not reason:
-                raise EditError(
-                    422,
-                    "You wrote this change: say why you are publishing it yourself.",
+            requests = tables.publish_requests
+            waiting = (
+                await connection.execute(
+                    select(requests.c.id, requests.c.status).where(
+                        requests.c.changeset_id == changeset,
+                        requests.c.status.in_(("pending", "running")),
+                    )
                 )
-            try:
-                async with connection.begin_nested():
-                    request = (
-                        await connection.execute(
-                            insert(tables.publish_requests)
-                            .values(
-                                changeset_id=changeset,
-                                requested_by=person.email,
-                                requested_at=_now(),
-                                reason=reason,
-                            )
-                            .returning(tables.publish_requests.c.id)
-                        )
-                    ).scalar_one()
-            except IntegrityError as error:
-                raise EditError(
-                    409, "This changeset is already waiting to publish."
-                ) from error
-            await _audit(
-                connection,
-                person,
-                "request publish",
-                "changeset",
-                changeset,
-                None,
-                {"request": str(request), "own_work": own, "reason": reason},
-            )
+            ).first()
+            if waiting is not None and waiting.status == "running":
+                raise EditError(409, "This changeset is being published right now.")
+            if waiting is not None:
+                # Still pending: the job didn't start, or refused to run
+                # during a deploy. Asking again keeps the request and the
+                # route starts the job again.
+                await _audit(
+                    connection,
+                    person,
+                    "retry publish",
+                    "changeset",
+                    changeset,
+                    None,
+                    {"request": str(waiting.id)},
+                )
+            else:
+                if own and not reason:
+                    raise EditError(
+                        422,
+                        "You wrote this change: say why you are publishing it "
+                        "yourself.",
+                    )
+                await _new_request(connection, person, changeset, reason, own=own)
         return await self.detail(changeset)
 
     # ------------------------------------------------------------------- reads
@@ -928,6 +928,41 @@ async def _insert_draft(connection: AsyncConnection, statement: Any) -> None:
                 409, "Someone else just started a draft of this recipe."
             ) from error
         raise
+
+
+async def _new_request(
+    connection: AsyncConnection,
+    person: Person,
+    changeset: UUID,
+    reason: str,
+    *,
+    own: bool,
+) -> None:
+    try:
+        async with connection.begin_nested():
+            request = (
+                await connection.execute(
+                    insert(tables.publish_requests)
+                    .values(
+                        changeset_id=changeset,
+                        requested_by=person.email,
+                        requested_at=_now(),
+                        reason=reason,
+                    )
+                    .returning(tables.publish_requests.c.id)
+                )
+            ).scalar_one()
+    except IntegrityError as error:
+        raise EditError(409, "This changeset is already waiting to publish.") from error
+    await _audit(
+        connection,
+        person,
+        "request publish",
+        "changeset",
+        changeset,
+        None,
+        {"request": str(request), "own_work": own, "reason": reason},
+    )
 
 
 async def _publishing_on(connection: AsyncConnection) -> bool:

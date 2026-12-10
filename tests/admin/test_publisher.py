@@ -197,6 +197,10 @@ async def _execute(engine: AsyncEngine, statement: Any) -> None:
         await connection.execute(statement)
 
 
+def _now() -> datetime:
+    return datetime.now(UTC)
+
+
 async def _row(owner: AsyncEngine, table: Any, *where: Any) -> Any:
     async with owner.connect() as connection:
         return (await connection.execute(select(table).where(*where))).one()
@@ -552,6 +556,7 @@ async def test_a_request_still_being_published_is_not_swept(
 async def test_the_admin_asks_only_for_a_publish_that_can_go_through(
     editing: Editing,
     publisher: AsyncEngine,
+    owner: AsyncEngine,
     database_url: str,
     documents: Documents,
 ) -> None:
@@ -583,15 +588,36 @@ async def test_the_admin_asks_only_for_a_publish_that_can_go_through(
     assert [(r.requested_by, r.status) for r in detail.requests] == [
         (OWNER.email, "pending")
     ]
-    with pytest.raises(EditError, match="already waiting"):
-        await editing.request_publish(OWNER, changeset, "")
+    # Asking again while it waits keeps the one request (the route starts
+    # the job again); while it runs, asking again is refused.
+    again = await editing.request_publish(OWNER, changeset, "")
+    assert [r.status for r in again.requests] == ["pending"]
+    requests = tables.publish_requests
+    mine = requests.c.changeset_id == changeset
+    async with owner.begin() as connection:
+        await connection.execute(
+            update(requests).where(mine).values(status="running", started_at=_now())
+        )
+    try:
+        with pytest.raises(EditError, match="being published right now"):
+            await editing.request_publish(OWNER, changeset, "")
+    finally:
+        async with owner.begin() as connection:
+            await connection.execute(
+                update(requests)
+                .where(mine)
+                .values(status="refused", finished_at=_now(), outcome="test")
+            )
+    detail = await editing.request_publish(OWNER, changeset, "")
+    assert [r.status for r in detail.requests] == ["refused", "pending"]
 
     [outcome] = await publish_pending(publisher)
     assert outcome.published, outcome.message
     detail = await editing.detail(changeset)
     assert detail.changeset.status == "published"
     assert [(r.status, r.publish_counter) for r in detail.requests] == [
-        ("published", outcome.counter)
+        ("refused", None),
+        ("published", outcome.counter),
     ]
 
 
@@ -656,10 +682,16 @@ async def test_asking_to_publish_starts_the_publisher_and_survives_if_it_cannot(
         response = await client.post(
             f"/api/changesets/{changeset}/publish", json={"reason": ""}
         )
+        # Pressing Publish again while the request waits starts the job
+        # again, so a failed start or a refused run is never stuck.
+        again = await client.post(
+            f"/api/changesets/{changeset}/publish", json={"reason": ""}
+        )
 
     assert response.status_code == 200, response.text
-    assert [r["status"] for r in response.json()["requests"]] == ["pending"]
-    assert started == [True]
+    assert again.status_code == 200, again.text
+    assert [r["status"] for r in again.json()["requests"]] == ["pending"]
+    assert started == [True, True]
 
 
 async def test_each_publish_starts_the_backup_and_a_failed_start_keeps_the_publish(
