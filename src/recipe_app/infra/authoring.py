@@ -296,8 +296,14 @@ async def _record(
     return changed
 
 
-async def compare_with_files(connection: AsyncConnection, data_dir: Path) -> list[str]:
+async def compare_with_files(
+    connection: AsyncConnection, data_dir: Path, *, recipes: bool = True
+) -> list[str]:
     """Every way the published state differs from the data files (ADR-0028 phase 1).
+
+    With `recipes=False` (once recipes live in the database, phase 3a) only
+    the catalog files are compared: `data/recipes` is frozen and no longer
+    the source, so a difference there is expected.
 
     Two independent proofs: the files exported from the database equal the
     files on disk byte for byte, and the documents read from the database
@@ -310,9 +316,13 @@ async def compare_with_files(connection: AsyncConnection, data_dir: Path) -> lis
     problems: list[str] = []
 
     exported = export_files(published)
-    on_disk = {
-        f"recipes/{path.name}" for path in (data_dir / "recipes").glob("*.toml")
-    } | {name for name in exported if "/" not in name}
+    if not recipes:
+        exported = {name: text for name, text in exported.items() if "/" not in name}
+    on_disk = (
+        {f"recipes/{path.name}" for path in (data_dir / "recipes").glob("*.toml")}
+        if recipes
+        else set()
+    ) | {name for name in exported if "/" not in name}
     for name in sorted(on_disk | exported.keys()):
         path = data_dir / name
         if name not in exported:
@@ -323,10 +333,12 @@ async def compare_with_files(connection: AsyncConnection, data_dir: Path) -> lis
             problems.append(f"{name}: differs from the database export")
 
     files = load_documents(data_dir)
-    for label, mine, theirs in (
-        ("recipe", published.recipes, files.recipes),
-        ("ingredient", published.ingredients, files.ingredients),
-    ):
+    pairs: list[tuple[str, Sequence[Any], Sequence[Any]]] = [
+        ("ingredient", published.ingredients, files.ingredients)
+    ]
+    if recipes:
+        pairs.insert(0, ("recipe", published.recipes, files.recipes))
+    for label, mine, theirs in pairs:
         stored = {item.id: item for item in mine}
         wanted = {item.id: item for item in theirs}
         problems.extend(
