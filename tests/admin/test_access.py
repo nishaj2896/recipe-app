@@ -18,7 +18,13 @@ TEAM = "stovekin.cloudflareaccess.com"
 AUD = "a" * 64
 KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
 OTHER_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-ROLES = {"owner@example.com": Role.OWNER}
+PHOTOS_ID = "0" * 32 + ".access"
+WRITER_ID = "1" * 32 + ".access"
+ROLES = {
+    "owner@example.com": Role.OWNER,
+    PHOTOS_ID: Role.PHOTOS,
+    WRITER_ID: Role.WRITER,
+}
 
 
 def token(key: Any = KEY, algorithm: str = "RS256", **changes: Any) -> str:
@@ -76,6 +82,10 @@ async def test_a_valid_token_from_a_known_person_passes() -> None:
         token(iss="https://evil.cloudflareaccess.com"),
         token(exp=int(time.time()) - 120),  # expired, beyond the leeway
         token(email=None),
+        # A service token names its client id instead of an email; both at
+        # once, or a malformed id, is no identity.
+        token(email=None, common_name="not-a-client-id"),
+        token(common_name=PHOTOS_ID),
         token(key="secret-shared-key-" * 3, algorithm="HS256"),  # alg swap
     ],
     ids=[
@@ -86,6 +96,8 @@ async def test_a_valid_token_from_a_known_person_passes() -> None:
         "wrong-iss",
         "expired",
         "no-email",
+        "bad-client-id",
+        "email-and-client-id",
         "hs256",
     ],
 )
@@ -114,3 +126,49 @@ def test_roles_are_parsed_strictly() -> None:
         with pytest.raises(ValueError, match="ADMIN_ROLES") as error:
             parse_roles(raw)
         assert "a@b.c" not in str(error.value)
+
+
+async def test_a_service_token_signs_in_as_its_client_id() -> None:
+    response = await get("/api/me", token(email=None, common_name=PHOTOS_ID))
+    assert response.status_code == 200
+    assert response.json() == {"email": PHOTOS_ID, "role": "photos"}
+    writer = await get("/api/me", token(email=None, common_name=WRITER_ID))
+    assert writer.json()["role"] == "writer"
+    unknown = await get("/api/me", token(email=None, common_name="2" * 32 + ".access"))
+    assert unknown.status_code == 403
+
+
+async def test_a_service_token_given_more_than_writing_is_refused() -> None:
+    inner = FastAPI()
+
+    @inner.get("/api/me")
+    async def me() -> dict[str, str]:
+        return {}
+
+    # Even if a role map slipped past parse_roles.
+    verifier = AccessVerifier(
+        TEAM, AUD, {WRITER_ID: Role.OWNER}, key_for=lambda _: KEY.public_key()
+    )
+    transport = ASGITransport(app=AccessCheck(inner, verifier))
+    async with AsyncClient(transport=transport, base_url="http://admin") as client:
+        response = await client.get(
+            "/api/me",
+            headers={
+                "Cf-Access-Jwt-Assertion": token(email=None, common_name=WRITER_ID)
+            },
+        )
+    assert response.status_code == 403
+
+
+def test_service_tokens_can_only_write() -> None:
+    assert parse_roles(f'{{"{PHOTOS_ID}": "photos", "{WRITER_ID}": "writer"}}') == {
+        PHOTOS_ID: Role.PHOTOS,
+        WRITER_ID: Role.WRITER,
+    }
+    for raw in (
+        f'{{"{WRITER_ID}": "owner"}}',
+        f'{{"{WRITER_ID}": "reviewer"}}',
+        '{"a@b.c": "photos"}',
+    ):
+        with pytest.raises(ValueError, match="ADMIN_ROLES"):
+            parse_roles(raw)
