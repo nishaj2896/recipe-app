@@ -20,7 +20,7 @@
 # Debian 14 changes all three FROM lines in one pull request (rule 2).
 
 # The same uv version CI pins.
-FROM ghcr.io/astral-sh/uv:0.13.1@sha256:4a1f3666816dafadd20ceb71eac9a7d56d7ef30279f7d64048519ab901ada336 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.14@sha256:c27ad011934a5ce853963fef628d402706dac38f6621bf9ccdae416e8fb225e8 AS uv
 
 # Builds the virtualenv against exactly the Python the runtime gets.
 FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS build
@@ -87,7 +87,7 @@ RUN set -eux; \
         dpkg-query -s "$package" > "/out/var/lib/dpkg/status.d/$package"; \
     done
 
-FROM gcr.io/distroless/cc-debian13:nonroot@sha256:46bae1955087b0be4992274c775bbc94896c664fad4a45c0ab0cbbb6d4cf47ea AS runtime
+FROM gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45e282d5c504872f2b0abcc2ef2a3a7eba44f8e175f872bdd AS runtime
 COPY --from=python /out/usr /usr
 COPY --from=python /out/var /var
 WORKDIR /app
