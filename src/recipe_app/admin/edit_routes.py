@@ -19,7 +19,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 
-from recipe_app.admin.access import Person
+from recipe_app.admin.access import SERVICE_ID, Person
 from recipe_app.admin.answers import recipe_answers
 from recipe_app.admin.checks import Draft, check_draft
 from recipe_app.admin.editing import ChangesetDetail, ChangesetRow, EditError, Editing
@@ -35,7 +35,15 @@ def same_origin(request: Request) -> None:
     if request.method not in WRITE_METHODS:
         return
     expected: str = request.app.state.public_origin
-    if request.headers.get("origin") != expected:
+    origin = request.headers.get("origin")
+    # A script signed in with a service token (ADR-0028 rule 4) sends no
+    # Origin and no cookie; a browser always sends an Origin on a write.
+    script = (
+        origin is None
+        and "cookie" not in request.headers
+        and SERVICE_ID.fullmatch(_person(request).email) is not None
+    )
+    if origin != expected and not script:
         raise HTTPException(403, "Writes come only from the admin's own pages.")
     if request.method != "DELETE" and not request.headers.get(
         "content-type", ""

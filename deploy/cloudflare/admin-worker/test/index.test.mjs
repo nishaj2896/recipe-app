@@ -1,7 +1,7 @@
 // node --test deploy/cloudflare/admin-worker/test
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import worker, { readCapped } from "../src/index.js";
+import worker, { isServiceToken, readCapped } from "../src/index.js";
 
 const ORIGIN = "https://recipe-admin-1.asia-southeast1.run.app";
 let seen;
@@ -123,4 +123,43 @@ test("fails closed without the origin URL, and on an origin error", async () => 
     throw new Error("down");
   };
   assert.equal((await worker.fetch(req(), env())).status, 502);
+});
+
+const b64url = (value) => btoa(JSON.stringify(value)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const jwt = (claims) => `${b64url({ alg: "RS256" })}.${b64url(claims)}.sig`;
+const SERVICE = jwt({ common_name: `${"a".repeat(32)}.access`, aud: ["x"] });
+const PERSON = jwt({ email: "cook@example.com", aud: ["x"] });
+
+test("a service token's write with no Origin is forwarded", async () => {
+  const res = await worker.fetch(
+    req("/api/changesets", { "cf-access-jwt-assertion": SERVICE, "content-type": "application/json" }, { method: "POST", body: "{}" }),
+    env(),
+  );
+  assert.equal(res.status, 200);
+  assert.equal(seen.init.method, "POST");
+});
+
+test("a person's token never writes without the admin's Origin", async () => {
+  for (const [token, headers] of [
+    [PERSON, {}],
+    [SERVICE, { origin: "https://evil.example" }],
+    [SERVICE, { cookie: "CF_Authorization=abc" }],
+    [jwt({ common_name: `${"a".repeat(32)}.access`, email: "cook@example.com" }), {}],
+    [jwt({ common_name: "not-a-client-id" }), {}],
+  ]) {
+    const res = await worker.fetch(
+      req("/api/changesets", { "cf-access-jwt-assertion": token, ...headers }, { method: "POST", body: "{}" }),
+      env(),
+    );
+    assert.equal(res.status, 403);
+  }
+  assert.equal(seen, undefined);
+});
+
+test("isServiceToken reads only well-formed tokens", () => {
+  assert.equal(isServiceToken(SERVICE), true);
+  assert.equal(isServiceToken(PERSON), false);
+  assert.equal(isServiceToken("nodots"), false);
+  assert.equal(isServiceToken("a.!!!.c"), false);
+  assert.equal(isServiceToken(`a.${b64url("text")}.c`), false);
 });

@@ -477,6 +477,51 @@ async def test_a_write_from_anywhere_but_the_admin_is_refused(
     assert (await client.get(f"/api/recipes/{recipe}/draft")).json() is None
 
 
+def As(person: Person) -> AccessVerifier:  # noqa: N802  reads as a type
+    class Verifier(AccessVerifier):
+        def verify(self, token: str) -> Person:
+            return person
+
+    return Verifier("t.cloudflareaccess.com", "a" * 64, {}, print)
+
+
+PHOTO_TOKEN = Person("2" * 32 + ".access", Role.PHOTOS)
+
+
+@pytest.mark.parametrize(
+    ("person", "headers", "status"),
+    [
+        (PHOTO_TOKEN, {}, 200),
+        (PHOTO_TOKEN, {"Cookie": "CF_Authorization=x"}, 403),
+        (PHOTO_TOKEN, {"Origin": "https://evil.example"}, 403),
+        (WRITER, {}, 403),
+    ],
+    ids=["script", "script-with-cookie", "script-from-a-site", "person"],
+)
+async def test_only_a_service_token_writes_without_an_origin(
+    engine: AsyncEngine,
+    documents: Documents,
+    person: Person,
+    headers: dict[str, str],
+    status: int,
+) -> None:
+    recipe = recipe_id(documents, "Vangi Bath")
+    app = create_admin_app(AdminStore(engine), As(person))
+    async with AsyncClient(
+        transport=ASGITransport(app=app),
+        base_url="http://admin",
+        headers={"Cf-Access-Jwt-Assertion": "checked-elsewhere"},
+    ) as client:
+        started = await client.post(
+            f"/api/recipes/{recipe}/draft", json={}, headers=headers
+        )
+        assert started.status_code == status, started.text
+        if status == 200:
+            version = started.json()["version"]
+            gone = await client.delete(f"/api/recipes/{recipe}/draft/{version}")
+            assert gone.status_code == 204, gone.text
+
+
 async def test_the_picker_lists_the_live_catalog_with_its_units(
     client: AsyncClient, real_catalog: IngredientCatalog
 ) -> None:

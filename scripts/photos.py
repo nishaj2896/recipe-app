@@ -33,6 +33,14 @@ or the command line. `--dry-run` shows what would happen and uploads nothing.
 `data/recipes/`. A recipe that had no photo gets the alt text from the
 manifest, which `build` leaves empty for you to fill in.
 
+`apply --admin` sends the same photos to the recipe admin instead
+(ADR-0028 rule 8, for when the database is the source): one changeset
+titled after the folder, a draft per recipe that changes only `image`, and
+a submit, so the changeset waits in the admin for review and publish. It
+signs in with the photo script's own Cloudflare Access service token, read
+from the Keychain like the R2 key. That token can change nothing but a
+recipe's photo. Ingredient photos stay in `data/` until the catalog moves.
+
 `check` asks the photo host for every size of every recipe's photo (a HEAD
 request, so nothing is downloaded) and lists each one that is missing, is
 not WebP, or lacks the one-year immutable cache header. It needs no key, so
@@ -72,6 +80,9 @@ CACHE_CONTROL = "public, max-age=31536000, immutable"
 KEYCHAIN_ACCOUNT = "stovekin"
 KEYCHAIN_KEY_ID = "stovekin-r2-photos-access-key-id"
 KEYCHAIN_SECRET = "stovekin-r2-photos-secret-access-key"  # noqa: S105  a Keychain item name, not a secret
+KEYCHAIN_ADMIN_ID = "stovekin-admin-photos-client-id"
+KEYCHAIN_ADMIN_SECRET = "stovekin-admin-photos-client-secret"  # noqa: S105  a Keychain item name, not a secret
+ADMIN_URL = "https://admin.stovekin.app"
 
 # ADR-0021 rule 3: width -> largest file in bytes.
 BUDGETS = {400: 60_000, 800: 150_000, 1200: 300_000}
@@ -691,6 +702,148 @@ def apply_ingredients(entries: Sequence[Entry], catalog_file: Path) -> int:
     return len(done)
 
 
+# --- apply through the admin (ADR-0028 rule 8) ----------------------------
+
+
+class Admin(Protocol):
+    def call(self, method: str, path: str, body: object = None) -> Any: ...
+
+
+class _NoRedirects(urllib.request.HTTPRedirectHandler):
+    """urllib copies every request header, the token's secret included, onto
+    a redirect to any host. The admin never redirects its API, so any
+    redirect is refused instead of followed."""
+
+    def redirect_request(self, *args: Any, **kwargs: Any) -> None:
+        raise PhotoError("the admin answered with a redirect; nothing was sent on")
+
+
+class HttpAdmin:
+    """The admin's JSON API, signed in with an Access service token. It
+    sends no Origin and no cookie: the admin lets a service token write
+    without them (ADR-0028 rule 4). It talks only to the admin's https
+    address and never follows a redirect, so the token goes nowhere else."""
+
+    def __init__(self, url: str, client_id: str, client_secret: str) -> None:
+        if url.rstrip("/") != ADMIN_URL:
+            raise PhotoError(f"the photo token is only ever sent to {ADMIN_URL}")
+        self.url = ADMIN_URL
+        self._open = urllib.request.build_opener(_NoRedirects()).open
+        self.headers = {
+            "CF-Access-Client-Id": client_id,
+            "CF-Access-Client-Secret": client_secret,
+            "Accept": "application/json",
+            "User-Agent": "stovekin-photos",
+        }
+
+    def call(self, method: str, path: str, body: object = None) -> Any:
+        data = None if body is None else json.dumps(body).encode()
+        headers = dict(self.headers)
+        if data is not None:
+            headers["Content-Type"] = "application/json"
+        request = urllib.request.Request(  # noqa: S310  fixed https admin URL
+            self.url + path, data=data, method=method, headers=headers
+        )
+        try:
+            with self._open(request, timeout=60) as response:
+                raw = response.read()
+                kind = response.headers.get("content-type", "")
+        except urllib.error.HTTPError as error:
+            raise PhotoError(
+                f"{method} {path}: the admin answered {error.code}: {_detail(error)}"
+            ) from None
+        except urllib.error.URLError as error:
+            raise PhotoError(f"{method} {path}: {error.reason}") from None
+        if not raw:
+            return None
+        if "json" not in kind:
+            # Access answers a missing or wrong token with its sign-in page.
+            raise PhotoError(
+                f"{method} {path}: not the admin's answer ({kind or 'no type'}); "
+                "check the service token and the admin's Service Auth policy"
+            )
+        return json.loads(raw)
+
+
+def _detail(error: urllib.error.HTTPError) -> str:
+    try:
+        found = json.loads(error.read() or b"{}")
+    except ValueError:
+        return error.reason
+    return str(found.get("detail") or found.get("title") or error.reason)
+
+
+def admin_from_keychain() -> HttpAdmin:
+    return HttpAdmin(
+        ADMIN_URL, keychain(KEYCHAIN_ADMIN_ID), keychain(KEYCHAIN_ADMIN_SECRET)
+    )
+
+
+@dataclass(frozen=True)
+class Sent:
+    changeset: str
+    recipes: int
+    passed: bool
+
+
+def apply_admin(
+    out: Path,
+    admin: Admin,
+    title: str | None = None,
+    changeset: str | None = None,
+) -> Sent:
+    """One changeset with each manifest entry's photo, submitted for review.
+    `changeset` carries on with an open one, such as after a run that
+    stopped part way."""
+    entries = read_manifest(out)
+    if any(e.ingredient_id for e in entries):
+        raise PhotoError(
+            "ingredient photos still go into data/ (run apply without --admin)"
+        )
+    if missing := [e.name for e in entries if not e.alt.strip()]:
+        raise PhotoError("fill in alt in the manifest for: " + ", ".join(missing))
+    if not entries:
+        raise PhotoError("the manifest has no photos")
+    if changeset is None:
+        created = admin.call(
+            "POST",
+            "/api/changesets",
+            {"title": title or f"Photos: {out.resolve().name}"},
+        )
+        changeset = str(created["id"])
+    for entry in entries:
+        recipe = entry.recipe_id
+        draft = admin.call("GET", f"/api/recipes/{recipe}/draft")
+        if draft is None:
+            version = admin.call("POST", f"/api/recipes/{recipe}/draft", {})["version"]
+        elif draft["changeset_id"] not in (None, changeset):
+            raise PhotoError(
+                f"{entry.name} already has a draft in changeset "
+                f"{draft['changeset_id']}; to carry on with that one, run again "
+                f"with --changeset {draft['changeset_id']}, or withdraw it first"
+            )
+        else:
+            # The token's own draft from a run that stopped part way; the
+            # admin refuses a person's draft (409) before anything changes.
+            version = draft["version"]
+        published = admin.call("GET", f"/api/recipes/{recipe}")
+        document = dict(published["document"])
+        document["image"] = {
+            "version": entry.version,
+            "sizes": list(entry.sizes),
+            "alt": entry.alt,
+        }
+        admin.call(
+            "PUT", f"/api/recipes/{recipe}/draft/{version}", {"document": document}
+        )
+        admin.call(
+            "POST", f"/api/changesets/{changeset}/recipes", {"recipe_id": recipe}
+        )
+    detail = admin.call("POST", f"/api/changesets/{changeset}/submit", {})
+    passed = detail.get("status") == "submitted"
+    return Sent(changeset, len(entries), passed)
+
+
 # --- command line ----------------------------------------------------------
 
 
@@ -721,6 +874,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     send.add_argument("--dry-run", action="store_true")
     write = commands.add_parser("apply", help="write the image lines")
     write.add_argument("out", type=Path)
+    write.add_argument(
+        "--admin", action="store_true", help="send to the recipe admin, not data/"
+    )
+    write.add_argument("--title", help="the changeset's title")
+    write.add_argument("--changeset", help="carry on with this open changeset")
     look = commands.add_parser("check", help="check every photo on the host")
     look.add_argument("--media-url", default=MEDIA_URL)
     args = parser.parse_args(argv)
@@ -738,6 +896,17 @@ def main(argv: Sequence[str] | None = None) -> int:
                 args.out, buckets, http_fetch, args.media_url, args.dry_run
             )
             print(f"uploaded {written} files, {skipped} already there")
+        elif args.command == "apply" and args.admin:
+            sent = apply_admin(
+                args.out, admin_from_keychain(), args.title, args.changeset
+            )
+            link = f"{ADMIN_URL}/changesets/{sent.changeset}"
+            if not sent.passed:
+                raise PhotoError(
+                    f"sent {sent.recipes} photos, but the checks refused the "
+                    f"changeset; see {link}"
+                )
+            print(f"sent {sent.recipes} photos for review: {link}")
         elif args.command == "apply":
             print(f"wrote {apply(args.out)} image lines")
         else:

@@ -7,7 +7,10 @@
 //    Access application fails closed here as well as in the admin;
 // 2. allows reads, and writes (drafts and changesets, ADR-0028 phase 2 part
 //    2) only from the admin's own pages: the browser's Origin must be this
-//    address, and the body at most 128 KB;
+//    address. A script signed in with an Access service token (ADR-0028
+//    rule 4: photos.py) sends no Origin and no cookie; its writes pass when
+//    the Access token names a service token, not a person. The body is at
+//    most 128 KB either way;
 // 3. drops X-Origin-Auth and forwarding headers a client sent, and writes
 //    them itself: the origin key (a Worker secret) is what lets a request
 //    into the Cloud Run service at all;
@@ -52,6 +55,33 @@ export async function readCapped(stream, limit) {
   return out.buffer;
 }
 
+// A service token's client id, as Access names it in the token (ADR-0028
+// rule 4). The admin checks the token's signature and role itself.
+const SERVICE_ID = /^[0-9a-f]{32}\.access$/;
+
+// True when the Access token is a service token's: `common_name` is a client
+// id and there is no email. Access wrote the header after checking the
+// token, so reading its claims here is enough to choose the rule; the admin
+// verifies the signature on every request.
+export function isServiceToken(assertion) {
+  const part = assertion.split(".")[1];
+  if (!part) return false;
+  let claims;
+  try {
+    const base64 = part.replace(/-/g, "+").replace(/_/g, "/");
+    claims = JSON.parse(atob(base64 + "=".repeat((4 - (base64.length % 4)) % 4)));
+  } catch {
+    return false;
+  }
+  return (
+    claims !== null &&
+    typeof claims === "object" &&
+    typeof claims.common_name === "string" &&
+    SERVICE_ID.test(claims.common_name) &&
+    !claims.email
+  );
+}
+
 // Request headers the client may not set: the Worker writes them itself.
 const DROPPED = ["x-origin-auth", "x-forwarded-for", "x-forwarded-host", "x-forwarded-proto", "x-real-ip", "forwarded"];
 
@@ -70,7 +100,8 @@ export default {
       console.error("admin-worker: ORIGIN_URL or ORIGIN_AUTH_KEY is missing");
       return problem(503, "/problems/service-unavailable", "Service Unavailable", "Try again later.");
     }
-    if (!request.headers.get(ACCESS_HEADER)) {
+    const assertion = request.headers.get(ACCESS_HEADER);
+    if (!assertion) {
       // Access should never let this through; if it does, it is misconfigured.
       console.error("admin-worker: request without an Access token");
       return problem(403, "/problems/forbidden", "Forbidden", "Sign in through Cloudflare Access.");
@@ -86,8 +117,12 @@ export default {
     if (WRITES.includes(request.method)) {
       // Access signs people in with a cookie, so a write must come from the
       // admin's own pages (cross-site request forgery). The admin checks this
-      // too.
-      if (request.headers.get("origin") !== incoming.origin) {
+      // too. A script with a service token carries no cookie a browser could
+      // replay, so it needs no Origin; a browser always sends one on a write.
+      const fromPage = request.headers.get("origin") === incoming.origin;
+      const fromScript =
+        !request.headers.has("origin") && !request.headers.has("cookie") && isServiceToken(assertion);
+      if (!fromPage && !fromScript) {
         return problem(403, "/problems/forbidden", "Forbidden", "Writes come only from the admin's own pages.");
       }
       const declared = Number(request.headers.get("content-length") ?? "0");
