@@ -811,7 +811,7 @@ def apply_admin(
     entries = read_manifest(out)
     if any(e.ingredient_id for e in entries):
         raise PhotoError(
-            "ingredient photos still go into data/ (run apply without --admin)"
+            "ingredient photos still go into data/; apply a folder of only those"
         )
     if missing := [e.name for e in entries if not e.alt.strip()]:
         raise PhotoError("fill in alt in the manifest for: " + ", ".join(missing))
