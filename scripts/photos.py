@@ -29,17 +29,18 @@ run. It then downloads every new URL from the photo host once and checks
 it. The key is read from the macOS Keychain (`security`), never from a file
 or the command line. `--dry-run` shows what would happen and uploads nothing.
 
-`apply` writes `image = { version, sizes, alt }` into each recipe in
-`data/recipes/`. A recipe that had no photo gets the alt text from the
-manifest, which `build` leaves empty for you to fill in.
+`apply` sends each photo, with its alt text, to where it lives now. A
+recipe that had no photo gets the alt text from the manifest, which `build`
+leaves empty for you to fill in.
 
-`apply --admin` sends the same photos to the recipe admin instead
-(ADR-0028 rule 8, for when the database is the source): one changeset
-titled after the folder, a draft per recipe that changes only `image`, and
-a submit, so the changeset waits in the admin for review and publish. It
-signs in with the photo script's own Cloudflare Access service token, read
-from the Keychain like the R2 key. That token can change nothing but a
-recipe's photo. Ingredient photos stay in `data/` until the catalog moves.
+Recipe photos go to the recipe admin, since recipes live in the database
+(ADR-0028 rule 8, phase 3a): one changeset titled after the folder, a draft
+per recipe that changes only `image`, and a submit, so the changeset waits
+in the admin for review and publish. It signs in with the photo script's own
+Cloudflare Access service token, read from the Keychain like the R2 key.
+That token can change nothing but a recipe's photo. Ingredient photos are
+still written into `data/ingredients.v1.toml`, as `image = { version, sizes,
+alt }`, until the catalog moves (phase 3b).
 
 `check` asks the photo host for every size of every recipe's photo (a HEAD
 request, so nothing is downloaded) and lists each one that is missing, is
@@ -567,10 +568,16 @@ def http_fetch(url: str, method: str = "GET") -> tuple[int, dict[str, str], byte
 CHECK_SPACING = 0.15
 
 
-def published(media_url: str = MEDIA_URL, data_dir: Path = DATA_DIR) -> list[str]:
-    """Every photo URL the API hands out, from the recipe files."""
+def published(
+    media_url: str = MEDIA_URL,
+    data_dir: Path = DATA_DIR,
+    recipes_from: Path | None = None,
+) -> list[str]:
+    """Every photo URL the API hands out: ingredients from the catalog files,
+    recipes from `recipes_from` (a data/ layout, such as the private mirror's,
+    since recipes live in the database) or else from `data_dir`."""
     catalog = load_catalog(data_dir)
-    book = load_recipe_book(catalog, data_dir)
+    book = load_recipe_book(catalog, recipes_from or data_dir)
     dishes_ = [
         f"{media_url}/dishes/{recipe_id}/{content.image.version}/{width}.webp"
         for recipe_id, content in sorted(book.content.items())
@@ -773,6 +780,12 @@ def _detail(error: urllib.error.HTTPError) -> str:
     return str(found.get("detail") or found.get("title") or error.reason)
 
 
+def _ingredients_only(out: Path) -> bool:
+    """Recipe photos go to the admin since recipes live in the database
+    (ADR-0028 phase 3a); ingredient photos still go into data/ (phase 3b)."""
+    return all(e.ingredient_id for e in read_manifest(out))
+
+
 def admin_from_keychain() -> HttpAdmin:
     return HttpAdmin(
         ADMIN_URL, keychain(KEYCHAIN_ADMIN_ID), keychain(KEYCHAIN_ADMIN_SECRET)
@@ -798,7 +811,7 @@ def apply_admin(
     entries = read_manifest(out)
     if any(e.ingredient_id for e in entries):
         raise PhotoError(
-            "ingredient photos still go into data/ (run apply without --admin)"
+            "ingredient photos still go into data/; apply a folder of only those"
         )
     if missing := [e.name for e in entries if not e.alt.strip()]:
         raise PhotoError("fill in alt in the manifest for: " + ", ".join(missing))
@@ -872,15 +885,19 @@ def main(argv: Sequence[str] | None = None) -> int:
     send.add_argument("--account-id", required=True)
     send.add_argument("--media-url", default=MEDIA_URL)
     send.add_argument("--dry-run", action="store_true")
-    write = commands.add_parser("apply", help="write the image lines")
-    write.add_argument("out", type=Path)
-    write.add_argument(
-        "--admin", action="store_true", help="send to the recipe admin, not data/"
+    write = commands.add_parser(
+        "apply", help="send recipe photos to the admin; write ingredient lines"
     )
+    write.add_argument("out", type=Path)
     write.add_argument("--title", help="the changeset's title")
     write.add_argument("--changeset", help="carry on with this open changeset")
     look = commands.add_parser("check", help="check every photo on the host")
     look.add_argument("--media-url", default=MEDIA_URL)
+    look.add_argument(
+        "--recipes-from",
+        type=Path,
+        help="a data/ folder with the published recipes (the mirror's)",
+    )
     args = parser.parse_args(argv)
     try:
         if args.command == "build":
@@ -896,7 +913,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 args.out, buckets, http_fetch, args.media_url, args.dry_run
             )
             print(f"uploaded {written} files, {skipped} already there")
-        elif args.command == "apply" and args.admin:
+        elif args.command == "apply" and not _ingredients_only(args.out):
             sent = apply_admin(
                 args.out, admin_from_keychain(), args.title, args.changeset
             )
@@ -910,7 +927,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         elif args.command == "apply":
             print(f"wrote {apply(args.out)} image lines")
         else:
-            urls = published(args.media_url)
+            urls = published(args.media_url, recipes_from=args.recipes_from)
             problems = check(urls, lambda url: http_fetch(url, "HEAD"))
             for line in problems:
                 print(line, file=sys.stderr)

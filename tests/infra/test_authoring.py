@@ -311,3 +311,50 @@ async def test_the_audit_log_is_append_only(
         with pytest.raises(DBAPIError, match="append-only"):
             async with engine.begin() as connection:
                 await connection.execute(statement)
+
+
+async def test_once_recipes_live_in_the_database_sync_reads_the_published_ones(
+    engine: AsyncEngine,
+    real_catalog: IngredientCatalog,
+    seed_book: RecipeBook,
+    documents: Documents,
+) -> None:
+    """ADR-0028 phase 3a: after the flip, data/recipes is no longer read. The
+    sync recomputes the read model from the published versions and writes
+    no recipe version, whatever the files say."""
+    await run_sync(engine, real_catalog, seed_book, documents)
+    first = documents.recipes[0]
+    before = int(first.document["prep_minutes"])
+    edited = copy.deepcopy(dict(first.document))
+    edited["prep_minutes"] = before + 5
+    published = replace(
+        documents,
+        recipes=[replace(first, document=edited), *documents.recipes[1:]],
+    )
+    # v2 published (as a publish would), while the read model still has v1.
+    await run_sync(engine, real_catalog, seed_book, published, LATER)
+    prep = select(tables.recipes.c.prep_minutes).where(tables.recipes.c.id == first.id)
+    assert await scalar(engine, prep) == before
+
+    async with engine.begin() as connection:
+        await connection.execute(
+            update(tables.catalog_state).values(recipes_source="database")
+        )
+    # The files (and the documents read from them) still say v1.
+    report = await sync(
+        engine,
+        real_catalog,
+        seed_book.recipes,
+        now=LATER + timedelta(hours=1),
+        content=seed_book.content,
+        documents=documents,
+    )
+
+    assert report.recipes_source == "database"
+    assert (report.new_recipe_versions, report.new_ingredient_versions) == (0, 0)
+    assert await scalar(engine, prep) == before + 5
+    async with engine.connect() as connection:
+        assert await compare_with_files(connection, DATA_DIR, recipes=False) == []
+        assert f"recipe {first.id}: document or place differs" in (
+            await compare_with_files(connection, DATA_DIR)
+        )

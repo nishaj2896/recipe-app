@@ -1,5 +1,7 @@
 # Recipe files
 
+> **Frozen.** Recipes live in the database (ADR-0028 phase 3a). Change a recipe in the admin (admin.stovekin.app); change a photo with `scripts/photos.py apply`. These files no longer reach production, and a test fails any change to them. What is published is in the private mirror, `stovekin-recipes`. Phase 4 removes them from this repository.
+
 Every `*.toml` file here holds recipes for the app, read in name order (ADR-0008 rules 2 and 3). The files are in canonical form (ADR-0028, phase 0): exactly what `uv run python scripts/format_data.py` writes, with a fixed key order, one layout and no hand-written comments. A test fails when a file isn't, so run the script after editing a file by hand. The comment after each `pairs_with` list names the recipes it points at; the script writes it.
 
 These notes used to sit at the top of each file.
