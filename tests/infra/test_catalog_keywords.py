@@ -76,6 +76,7 @@ NOT_THE_ALLERGEN: dict[Allergen, dict[str, str]] = {
         "chocolate-sandwich-cookies": (
             "the 'cream' filling of the usual brands is sugar and vegetable fat"
         ),
+        "tofu": "'soya paneer' is a name for tofu, made of soy milk",
     },
     Allergen.GLUTEN: {
         "flat-rice-noodles": "made of rice",
@@ -86,6 +87,12 @@ NOT_THE_ALLERGEN: dict[Allergen, dict[str, str]] = {
         "pasta-sauce": "a tomato sauce; the pasta is its own ingredient",
         "pearl-millet-flour": "bajra 'atta' is millet flour",
         "sorghum-flour": "jowar 'atta' is sorghum flour",
+        "amaranth-flour": "rajgira 'atta' is amaranth flour",
+        "buckwheat-flour": "kuttu 'atta' is buckwheat flour",
+        "cornmeal": "makki 'atta' is maize flour",
+        "finger-millet-flour": "ragi and nachni 'atta' are finger millet flour",
+        "rice-flour": "chawal ka 'atta' is rice flour",
+        "water-chestnut-flour": "singhara 'atta' is water chestnut flour",
     },
     Allergen.MOLLUSCS: {
         "mushroom": "oyster mushroom is a fungus",
@@ -108,6 +115,7 @@ NOT_MEAT: dict[str, str] = {
     "duck-egg": "an egg (diet egg)",
     "goat-cheese": "a cheese (vegetarian)",
     "plant-based-mince": "a meat-free mince",
+    "soya-granules": "'soya keema' is a meat-free mince of soya",
     "vegetable-stock": "a vegetable stock",
     "sundakkai-vathal": "dried turkey berries, a vegetable",
     "fish-masala": "a spice blend for fish, with no fish in it",
