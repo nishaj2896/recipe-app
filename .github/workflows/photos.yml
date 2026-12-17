@@ -24,6 +24,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # Recipes live in the database (ADR-0028 phase 3a): their photos are
+      # the published ones, which the private mirror holds. Ingredient
+      # photos still come from data/ until the catalog moves (phase 3b).
+      - name: Check out the published recipes (private mirror)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ vars.MIRROR_REPOSITORY || 'nishaj2896/stovekin-recipes' }}
+          token: ${{ secrets.MIRROR_READ_TOKEN }}
+          path: .mirror
+          persist-credentials: false
       - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
         with:
           version: "0.13.1"
@@ -31,4 +41,4 @@ jobs:
       - name: Install dependencies exactly as locked
         run: uv sync --locked
       - name: Check every photo
-        run: uv run --frozen python scripts/photos.py check
+        run: uv run --frozen python scripts/photos.py check --recipes-from .mirror/data

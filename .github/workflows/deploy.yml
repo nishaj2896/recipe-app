@@ -114,18 +114,48 @@ jobs:
           ref: ${{ steps.live.outputs.sha }}
           path: .live
           persist-credentials: false
+      # Recipes live in the database (ADR-0028 phase 3a): what production
+      # serves is the published set, which the private mirror holds after
+      # every publish. data/recipes here is frozen and stale. The token can
+      # only read that one repository.
+      - name: Check out the published recipes (private mirror)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ vars.MIRROR_REPOSITORY || 'nishaj2896/stovekin-recipes' }}
+          token: ${{ secrets.MIRROR_READ_TOKEN }}
+          path: .mirror
+          persist-credentials: false
+      # The catalog still comes from this commit's files until it moves too
+      # (phase 3b); the recipes come from the mirror.
+      - name: Put the published recipes beside each commit's catalog
+        run: |
+          set -euo pipefail
+          for side in head live; do
+            src=data
+            [ "$side" = live ] && src=.live/data
+            [ -d "$src" ] || continue
+            dir="$RUNNER_TEMP/published-$side"
+            mkdir -p "$dir"
+            cp "$src"/*.toml "$dir"/
+            cp -R .mirror/data/recipes "$dir/recipes"
+          done
+          echo "Published recipes from the mirror at $(git -C .mirror log -1 --format='%h %s')" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
         with:
           version: "0.13.1"
           enable-cache: true
       # The project's dependencies run here, in a job with no cloud
-      # credentials. The deploy job only reads the JSON this writes.
+      # credentials. The deploy job only reads the JSON this writes. If the
+      # mirror lags a publish (Backup after publish still running, or
+      # failed), the candidate's answers won't match this snapshot and the
+      # deploy stops before traffic moves; run Backup after publish, then
+      # the deploy again.
       - name: Take the food-safety snapshot of this commit
         run: |
           set -euo pipefail
           uv sync --locked
           mkdir -p "$RUNNER_TEMP/snapshot"
-          uv run --frozen python scripts/safety_diff.py snapshot --data data > "$RUNNER_TEMP/snapshot/head.json"
+          uv run --frozen python scripts/safety_diff.py snapshot --data "$RUNNER_TEMP/published-head" > "$RUNNER_TEMP/snapshot/head.json"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: safety-snapshot-${{ github.sha }}
@@ -139,9 +169,9 @@ jobs:
         run: |
           set -euo pipefail
           if ! PYTHONPATH="$PWD/.live/src" uv run --frozen python scripts/safety_diff.py \
-              snapshot --data .live/data > "$RUNNER_TEMP/live.json"; then
+              snapshot --data "$RUNNER_TEMP/published-live" > "$RUNNER_TEMP/live.json"; then
             echo "::warning::The live commit's code could not take a snapshot; using this commit's code on the live data."
-            uv run --frozen python scripts/safety_diff.py snapshot --data .live/data > "$RUNNER_TEMP/live.json"
+            uv run --frozen python scripts/safety_diff.py snapshot --data "$RUNNER_TEMP/published-live" > "$RUNNER_TEMP/live.json"
           fi
           uv run --frozen python scripts/safety_diff.py compare "$RUNNER_TEMP/live.json" "$RUNNER_TEMP/snapshot/head.json" \
             --title "What goes live: ${LIVE:0:7} to ${GITHUB_SHA:0:7}" --markdown "$RUNNER_TEMP/live.md"

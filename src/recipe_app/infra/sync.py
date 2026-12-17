@@ -1,7 +1,12 @@
 """`recipe-app db sync`: write the checked data files to Postgres (ADR-0005 rule 2).
 
-The sync is the only writer. It runs in one transaction, so a failed run
-changes nothing, and it recomputes every derived column on every run.
+It runs in one transaction, so a failed run changes nothing, and it
+recomputes every derived column on every run.
+
+Once recipes live in the database (ADR-0028 phase 3a, `recipes_source` is
+'database'), the files give only the catalog: the recipes are the published
+versions, read under the publish lock, and the sync recomputes their rows
+with this image's code (rule 2a) without writing a recipe version.
 """
 
 from collections.abc import Iterable, Mapping, Sequence
@@ -16,14 +21,15 @@ from sqlalchemy import Table, delete, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
+from recipe_app.domain.book import parse_recipe_book
 from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.domain.content import Amount, RecipeContent
 from recipe_app.domain.matching import match_weight
 from recipe_app.domain.recipe import Recipe
 from recipe_app.domain.recipe_search import search_names
 from recipe_app.infra import tables
-from recipe_app.infra.authoring import record_versions
-from recipe_app.infra.documents import Documents
+from recipe_app.infra.authoring import read_published, record_versions
+from recipe_app.infra.documents import Documents, export_files
 from recipe_app.infra.tables import NUTRIENT_GRAMS
 
 # Any fixed number works; every sync takes the same one, so two never interleave.
@@ -48,6 +54,8 @@ class SyncReport:
     # Documents with a new published version (ADR-0028); empty without documents.
     new_recipe_versions: int = 0
     new_ingredient_versions: int = 0
+    # Where the recipes came from: 'git' (the files) or 'database' (published).
+    recipes_source: str = "git"
 
 
 async def sync(
@@ -69,8 +77,13 @@ async def sync(
     `revision` is the commit the files come from, when known.
     """
     async with engine.begin() as connection:
-        # Held until commit or rollback; a second sync waits here.
+        # Held until commit or rollback; a second sync, and a publish, waits here.
         await connection.execute(select(func.pg_advisory_xact_lock(SYNC_LOCK_KEY)))
+        source = await recipes_source(connection)
+        if source == "database":
+            recipes, content, documents = await _published_recipes(
+                connection, catalog, documents
+            )
         await _refuse_deletions(connection, catalog, recipes)
 
         await _upsert(
@@ -148,7 +161,41 @@ async def sync(
         content_hash=catalog.content_hash,
         new_recipe_versions=len(recorded.recipes) if recorded else 0,
         new_ingredient_versions=len(recorded.ingredients) if recorded else 0,
+        recipes_source=source,
     )
+
+
+async def recipes_source(connection: AsyncConnection) -> str:
+    """'git' until the flip migration (ADR-0028 phase 3a), then 'database'."""
+    found = await connection.scalar(select(tables.catalog_state.c.recipes_source))
+    return str(found or "git")
+
+
+async def _published_recipes(
+    connection: AsyncConnection,
+    catalog: IngredientCatalog,
+    documents: Documents | None,
+) -> tuple[Sequence[Recipe], Mapping[UUID, RecipeContent], Documents | None]:
+    """The published recipes, read by the app's own loader against this
+    catalog, as the publisher reads them. Their documents go back to
+    record_versions unchanged, so no recipe version is written."""
+    published = await read_published(connection)
+    files = export_files(published)
+    book = parse_recipe_book(
+        [
+            (path.removeprefix("recipes/"), text.encode("utf-8"))
+            for path, text in sorted(files.items())
+            if path.startswith("recipes/")
+        ],
+        catalog,
+    )
+    if documents is not None:
+        documents = Documents(
+            recipes=published.recipes,
+            ingredients=documents.ingredients,
+            categories=documents.categories,
+        )
+    return book.recipes, book.content, documents
 
 
 # The read model's per-recipe tables, children after `recipes` (ADR-0028
