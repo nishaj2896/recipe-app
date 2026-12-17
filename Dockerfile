@@ -20,7 +20,7 @@
 # Debian 14 changes all three FROM lines in one pull request (rule 2).
 
 # The same uv version CI pins.
-FROM ghcr.io/astral-sh/uv:0.13.1@sha256:4a1f3666816dafadd20ceb71eac9a7d56d7ef30279f7d64048519ab901ada336 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.17@sha256:8378047194bd6f361220fb1a9af9cebb3f348ae967f2c7d5997d47fc3dd64fe9 AS uv
 
 # Builds the virtualenv against exactly the Python the runtime gets.
 FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS build
@@ -46,7 +46,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # The admin's screens (web/admin), built with the Node version CI pins
 # (web/.nvmrc). Only the built files reach the admin image; Node does not.
 # --ignore-scripts: no package's install script runs in the build.
-FROM node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS screens
+FROM node:26.15.0-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS screens
 WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm \
@@ -87,7 +87,7 @@ RUN set -eux; \
         dpkg-query -s "$package" > "/out/var/lib/dpkg/status.d/$package"; \
     done
 
-FROM gcr.io/distroless/cc-debian13:nonroot@sha256:46bae1955087b0be4992274c775bbc94896c664fad4a45c0ab0cbbb6d4cf47ea AS runtime
+FROM gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45e282d5c504872f2b0abcc2ef2a3a7eba44f8e175f872bdd AS runtime
 COPY --from=python /out/usr /usr
 COPY --from=python /out/var /var
 WORKDIR /app
