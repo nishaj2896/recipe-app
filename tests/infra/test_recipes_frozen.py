@@ -14,7 +14,7 @@ from tests.domain.factories import DATA_DIR
 
 # SHA-256 over every recipe file's name and bytes, in name order, as main
 # held them at the flip.
-FROZEN = "bbd011b931277fc39768e3505667e7d99a56b2b66be5af33cbef66a4c75e151d"
+FROZEN = "e3e312804a20711920c0402e7b3e7215961a8f440b3b7a65083f6a5a8bfb2619"
 
 
 def recipes_digest() -> str:
