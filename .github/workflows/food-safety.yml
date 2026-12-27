@@ -34,6 +34,32 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha }}
           path: .base
           persist-credentials: false
+      # Recipes live in the database (ADR-0028 phase 3a), so data/recipes is
+      # frozen and stale: both sides are judged on the published recipes,
+      # which the private mirror holds, beside each side's own catalog. The
+      # checkout runs before any of the pull request's code and keeps no
+      # credentials on disk. The mirror is never uploaded as an artifact:
+      # this repository is public, and so are its artifacts.
+      - name: Check out the published recipes (private mirror)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ vars.MIRROR_REPOSITORY || 'nishaj2896/stovekin-recipes' }}
+          token: ${{ secrets.MIRROR_READ_TOKEN }}
+          path: .mirror
+          persist-credentials: false
+      - name: Put the published recipes beside each side's catalog
+        run: |
+          set -euo pipefail
+          for side in head base; do
+            src=data
+            [ "$side" = base ] && src=.base/data
+            dir="$RUNNER_TEMP/published-$side"
+            mkdir -p "$dir"
+            cp "$src"/*.toml "$dir"/
+            cp -R .mirror/data/recipes "$dir/recipes"
+          done
+          echo "Published recipes from the mirror at $(git -C .mirror log -1 --format='%h %s')" >> "$GITHUB_STEP_SUMMARY"
+          rm -rf .mirror
       - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
         with:
           version: "0.13.1"
@@ -52,7 +78,7 @@ jobs:
             cp scripts/safety_diff.py "$RUNNER_TEMP/safety_diff.py"
           fi
       - name: Snapshot the pull request
-        run: uv run --frozen python "$RUNNER_TEMP/safety_diff.py" snapshot --data data > "$RUNNER_TEMP/head.json"
+        run: uv run --frozen python "$RUNNER_TEMP/safety_diff.py" snapshot --data "$RUNNER_TEMP/published-head" > "$RUNNER_TEMP/head.json"
       # The base side runs the base branch's own code (PYTHONPATH comes
       # first), so a change to a food-rule list in code is compared too.
       # If the base code can't take the snapshot, fall back to the pull
@@ -60,9 +86,9 @@ jobs:
       - name: Snapshot the base branch
         run: |
           if ! PYTHONPATH="$PWD/.base/src" uv run --frozen python "$RUNNER_TEMP/safety_diff.py" \
-              snapshot --data .base/data > "$RUNNER_TEMP/base.json"; then
+              snapshot --data "$RUNNER_TEMP/published-base" > "$RUNNER_TEMP/base.json"; then
             echo "::warning::The base branch's code could not take a snapshot; comparing the base data with this pull request's code instead."
-            uv run --frozen python "$RUNNER_TEMP/safety_diff.py" snapshot --data .base/data > "$RUNNER_TEMP/base.json"
+            uv run --frozen python "$RUNNER_TEMP/safety_diff.py" snapshot --data "$RUNNER_TEMP/published-base" > "$RUNNER_TEMP/base.json"
           fi
       - name: Compare
         id: compare

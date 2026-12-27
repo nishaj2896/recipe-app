@@ -29,7 +29,7 @@ from recipe_app.infra.data import load_catalog, load_recipe_book
 from recipe_app.infra.database import create_engine
 from recipe_app.infra.documents import load_documents
 from recipe_app.infra.logs import configure_logging
-from recipe_app.infra.sync import SyncError, sync
+from recipe_app.infra.sync import SyncError, recipes_source, sync
 
 # uvicorn's exit code when the app fails to start.
 STARTUP_FAILURE = 3
@@ -274,11 +274,15 @@ async def _sync() -> int:
         f"synced {report.categories} categories, {report.ingredients} ingredients "
         f"and {report.recipes} recipes (catalog {report.content_hash[:12]}); "
         f"new versions: {report.new_recipe_versions} recipes, "
-        f"{report.new_ingredient_versions} ingredients"
+        f"{report.new_ingredient_versions} ingredients; "
+        f"recipes from {_SOURCE_NAMES.get(report.recipes_source, 'data/')}"
     )
     # A separate read of the committed state: the deploy's sync job fails if
     # the database can't give the files back (ADR-0028 phase 1).
     return await _check()
+
+
+_SOURCE_NAMES = {"git": "data/", "database": "the database"}
 
 
 def _revision() -> str | None:
@@ -323,7 +327,10 @@ async def _check() -> int:
     engine = create_engine(settings.url)
     try:
         async with engine.connect() as connection:
-            problems = await compare_with_files(connection, settings.data_dir)
+            source = await recipes_source(connection)
+            problems = await compare_with_files(
+                connection, settings.data_dir, recipes=source == "git"
+            )
     finally:
         await engine.dispose()
     for problem in problems[:50]:
@@ -331,5 +338,11 @@ async def _check() -> int:
     if problems:
         print(f"check failed: {len(problems)} differences", file=sys.stderr)
         return 1
-    print("check passed: the database gives back data/ byte for byte")
+    if source == "git":
+        print("check passed: the database gives back data/ byte for byte")
+    else:
+        print(
+            "check passed: the database gives back data/'s catalog byte for byte "
+            "(recipes live in the database)"
+        )
     return 0

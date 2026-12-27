@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router";
 
@@ -153,10 +153,14 @@ describe("admin screens", () => {
       "zzz",
     );
     expect(await screen.findByText("No recipe matches “zzz”.")).toBeInTheDocument();
-    const calls = vi.mocked(fetch).mock.calls.map(([url]) => url as string);
-    expect(calls.filter((url) => url.startsWith("/api/recipes?")).at(-1)).toContain(
-      "q=zzz",
-    );
+    // The empty first page can answer before the search's pause ends, so
+    // wait for the searched request rather than read the calls at once.
+    await waitFor(() => {
+      const calls = vi.mocked(fetch).mock.calls.map(([url]) => url as string);
+      expect(calls.filter((url) => url.startsWith("/api/recipes?")).at(-1)).toContain(
+        "q=zzz",
+      );
+    });
   });
 
   it("shows a recipe, its food rules and its history", async () => {
