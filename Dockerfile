@@ -20,10 +20,10 @@
 # Debian 14 changes all three FROM lines in one pull request (rule 2).
 
 # The same uv version CI pins.
-FROM ghcr.io/astral-sh/uv:0.13.1@sha256:4a1f3666816dafadd20ceb71eac9a7d56d7ef30279f7d64048519ab901ada336 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 # Builds the virtualenv against exactly the Python the runtime gets.
-FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS build
+FROM python:3.12-slim-trixie@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS build
 COPY --from=uv /uv /bin/uv
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
@@ -46,7 +46,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # The admin's screens (web/admin), built with the Node version CI pins
 # (web/.nvmrc). Only the built files reach the admin image; Node does not.
 # --ignore-scripts: no package's install script runs in the build.
-FROM node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS screens
+FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS screens
 WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm \
@@ -57,7 +57,7 @@ RUN npx vite build --config vite.admin.config.ts
 # Collects, under /out, the interpreter, the standard library a server needs,
 # and the shared libraries its C modules load that the runtime base lacks,
 # with their dpkg records so Trivy still scans them (rule 2).
-FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS python
+FROM python:3.12-slim-trixie@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS python
 RUN set -eux; \
     lib="/usr/lib/$(uname -m)-linux-gnu"; \
     mkdir -p /out/usr/local/bin /out/usr/local/lib "/out$lib" /out/var/lib/dpkg/status.d; \
