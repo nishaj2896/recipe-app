@@ -8,6 +8,8 @@ import type {
   Me,
   Preview,
   PublishLogEntry,
+  AuditEntry,
+  AuditFilters,
   Recipe,
   RecipeDocument,
   RecipePage,
@@ -21,6 +23,16 @@ export class ApiError extends Error {
   ) {
     super(message);
   }
+}
+
+// The audit log's filters as query parameters; empty ones are left out.
+export function auditParams(filters: AuditFilters): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (filters.person) out.person = filters.person;
+  if (filters.action) out.action = filters.action;
+  if (filters.days) out.days = filters.days;
+  if (filters.q.trim()) out.q = filters.q.trim();
+  return out;
 }
 
 // Same origin: Cloudflare Access adds the sign-in to every request itself.
@@ -132,6 +144,13 @@ export const api = {
     send<ChangesetDetail>("POST", `${changesetPath(id)}/publish`, { reason }),
   carryChangeset: (id: string) =>
     send<{ id: string }>("POST", `${changesetPath(id)}/carry`),
+  auditLog: (filters: AuditFilters, before?: number) =>
+    get<AuditEntry[]>("/api/audit-log", {
+      ...auditParams(filters),
+      ...(before ? { before } : {}),
+    }),
+  auditFilters: () =>
+    get<{ people: string[]; actions: string[] }>("/api/audit-log/filters"),
   publishLog: (recipe: string, source: string, before?: number) =>
     get<PublishLogEntry[]>("/api/publish-log", {
       ...(recipe ? { recipe } : {}),

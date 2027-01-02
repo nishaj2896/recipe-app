@@ -1149,3 +1149,135 @@ async def test_the_photo_token_writes_only_a_well_formed_photo(
             )
     finally:
         await editing.discard_draft(PHOTOS, recipe, version)
+
+
+async def test_the_audit_log_lists_every_action_and_can_only_be_read(
+    editing: Editing,
+    admin_engine: AsyncEngine,
+    publisher: AsyncEngine,
+    documents: Documents,
+) -> None:
+    recipe, document = _recipe(documents, "Soya Pulao")
+    changeset, _ = await _submitted(editing, WRITER, [(recipe, _reworded(document))])
+    request = await _request(admin_engine, changeset, PUBLISHER)
+    await _execute(
+        publisher,
+        update(tables.publish_requests)
+        .where(tables.publish_requests.c.id == request)
+        .values(status="running", started_at=_now()),
+    )
+    assert (await publish_request(publisher, request)).published
+
+    app = create_admin_app(
+        AdminStore(admin_engine), AsOwner("t.cloudflareaccess.com", "a" * 64, {}, print)
+    )
+    async with AsyncClient(
+        transport=ASGITransport(app=app),
+        base_url="http://admin",
+        headers={"Cf-Access-Jwt-Assertion": "checked-elsewhere"},
+    ) as client:
+        newest = await client.get("/api/audit-log", params={"limit": 20})
+        by_name = await client.get("/api/audit-log", params={"q": "soya pul"})
+        by_set = await client.get("/api/audit-log", params={"q": "publisher test"})
+        mine = await client.get(
+            "/api/audit-log", params={"person": WRITER.email, "action": "save draft"}
+        )
+        changesets = await client.get("/api/audit-log", params={"entity": "changeset"})
+        recent = await client.get("/api/audit-log", params={"days": 1, "limit": 100})
+        filters = await client.get("/api/audit-log/filters")
+        bad = await client.get("/api/audit-log", params={"action": "drop table"})
+        nothing = await client.get("/api/audit-log", params={"q": "zzzz"})
+        page = newest.json()
+        older = await client.get(
+            "/api/audit-log", params={"before": page[-1]["id"], "limit": 20}
+        )
+        sheet = await client.get("/api/audit-log.csv", params={"q": "soya pul"})
+
+    assert newest.status_code == 200, newest.text
+    # Newest first, and the publish itself is the newest line.
+    ids = [e["id"] for e in page]
+    assert ids == sorted(ids, reverse=True)
+    assert page[0]["action"] == "publish"
+    assert page[0]["entity"] == "changeset"
+    assert page[0]["name"] == "Publisher test"
+    assert all(e["id"] < page[-1]["id"] for e in older.json())
+    # A recipe line carries the recipe's name and the changeset it belongs to.
+    lines = by_name.json()
+    actions = {e["action"] for e in lines}
+    assert {"start draft", "save draft", "publish"} <= actions
+    assert all(e["name"] == "Soya Pulao" for e in lines)
+    published = next(e for e in lines if e["action"] == "publish")
+    assert published["changeset_title"] == "Publisher test"
+    assert any(e["entity"] == "changeset" for e in by_set.json())
+    assert mine.json()
+    assert all(
+        e["actor"] == WRITER.email and e["action"] == "save draft" for e in mine.json()
+    )
+    assert changesets.json()
+    assert all(e["entity"] == "changeset" for e in changesets.json())
+    assert recent.json()
+    assert WRITER.email in filters.json()["people"]
+    assert "publish" in filters.json()["actions"]
+    assert bad.status_code == 422
+    assert nothing.json() == []
+    assert sheet.status_code == 200
+    assert sheet.headers["content-type"].startswith("text/csv")
+    assert "attachment" in sheet.headers["content-disposition"]
+    rows = sheet.text.splitlines()
+    assert rows[0].startswith("id,at,actor,action")
+    assert any("Soya Pulao" in row for row in rows[1:])
+    assert "after_sha256" in rows[0]
+
+    # Only the owner reads it.
+    class AsWriter(AccessVerifier):
+        def verify(self, token: str) -> Person:
+            return WRITER
+
+    writer_app = create_admin_app(
+        AdminStore(admin_engine),
+        AsWriter("t.cloudflareaccess.com", "a" * 64, {}, print),
+    )
+    async with AsyncClient(
+        transport=ASGITransport(app=writer_app),
+        base_url="http://admin",
+        headers={"Cf-Access-Jwt-Assertion": "checked-elsewhere"},
+    ) as client:
+        for path in ("/api/audit-log", "/api/audit-log/filters", "/api/audit-log.csv"):
+            refused = await client.get(path)
+            assert refused.status_code == 403, path
+
+    # The admin login can read the log but never change it.
+    with pytest.raises(DBAPIError):
+        async with admin_engine.execution_options(
+            **{READ_WRITE: True}
+        ).begin() as connection:
+            await connection.execute(text("DELETE FROM audit_log"))
+
+
+async def test_the_audit_csv_refuses_rather_than_cut_off(
+    admin_engine: AsyncEngine, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from recipe_app.admin import app as admin_app
+
+    monkeypatch.setattr(admin_app, "AUDIT_CSV_LIMIT", 2)
+    app = create_admin_app(
+        AdminStore(admin_engine), AsOwner("t.cloudflareaccess.com", "a" * 64, {}, print)
+    )
+    async with AsyncClient(
+        transport=ASGITransport(app=app),
+        base_url="http://admin",
+        headers={"Cf-Access-Jwt-Assertion": "checked-elsewhere"},
+    ) as client:
+        response = await client.get("/api/audit-log.csv")
+
+    # The Git import alone writes a line per recipe and ingredient.
+    assert response.status_code == 422
+    assert "Narrow the filters" in response.text
+
+
+def test_a_csv_cell_never_starts_a_formula() -> None:
+    from recipe_app.admin.app import _csv_cell
+
+    assert _csv_cell("=HYPERLINK(1)") == "'=HYPERLINK(1)"
+    assert _csv_cell("@sum") == "'@sum"
+    assert _csv_cell("Soya Pulao") == "Soya Pulao"

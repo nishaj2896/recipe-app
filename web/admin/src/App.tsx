@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router";
 
+import { AuditLog } from "./AuditLog";
 import { ChangesetDetail } from "./ChangesetDetail";
 import { Changesets } from "./Changesets";
 import { Compare } from "./Compare";
@@ -31,6 +32,7 @@ export function App({ client }: { client?: QueryClient }) {
             <Route path="changesets" element={<Changesets />} />
             <Route path="changesets/:id" element={<ChangesetDetail />} />
             <Route path="publish-log" element={<PublishLog />} />
+            <Route path="audit-log" element={<AuditLog />} />
             <Route path="*" element={<p className="empty">This page doesn’t exist.</p>} />
           </Route>
         </Routes>

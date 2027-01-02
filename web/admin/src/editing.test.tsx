@@ -3,6 +3,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router";
 
+import { AuditLog } from "./AuditLog";
 import { ChangesetDetail } from "./ChangesetDetail";
 import { Changesets } from "./Changesets";
 import { Editor } from "./Editor";
@@ -217,6 +218,7 @@ function show(at: string) {
             <Route path="changesets" element={<Changesets />} />
             <Route path="changesets/:id" element={<ChangesetDetail />} />
             <Route path="publish-log" element={<PublishLog />} />
+            <Route path="audit-log" element={<AuditLog />} />
           </Route>
         </Routes>
       </MemoryRouter>
@@ -703,5 +705,93 @@ describe("editing screens", () => {
     await waitFor(() => {
       expect(asked.some((u) => u.includes("source=git"))).toBe(true);
     });
+  });
+
+  it("lists the audit log, links each line and filters it", async () => {
+    const asked: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string) => {
+        asked.push(url);
+        const path = url.split("?")[0];
+        if (path === "/api/me")
+          return Promise.resolve(
+            Response.json({ email: "o@example.com", role: "owner", can_edit: true }),
+          );
+        if (path === "/api/totals") return Promise.resolve(Response.json(totals));
+        if (path === "/api/changesets") return Promise.resolve(Response.json([]));
+        if (path === "/api/audit-log/filters")
+          return Promise.resolve(
+            Response.json({
+              people: ["o@example.com", "reviewer@example.com"],
+              actions: ["save draft", "publish"],
+            }),
+          );
+        return Promise.resolve(
+          Response.json([
+            {
+              id: 42,
+              at: "2027-01-02T12:26:00Z",
+              actor: "o@example.com",
+              action: "publish",
+              entity: "changeset",
+              entity_id: SET,
+              name: "Drill, 2 Jan",
+              version: null,
+              before_sha256: null,
+              after_sha256: null,
+              changeset_id: SET,
+              changeset_title: "Drill, 2 Jan",
+              detail: { publish: 4, reason: "switch-over drill" },
+            },
+            {
+              id: 41,
+              at: "2027-01-02T12:20:00Z",
+              actor: "o@example.com",
+              action: "save draft",
+              entity: "recipe",
+              entity_id: ID,
+              name: "Carrot Poriyal",
+              version: 5,
+              before_sha256: null,
+              after_sha256: "a".repeat(64),
+              changeset_id: SET,
+              changeset_title: "Drill, 2 Jan",
+              detail: {},
+            },
+          ]),
+        );
+      }),
+    );
+    show("/audit-log");
+
+    const table = await screen.findByRole("table");
+    expect(within(table).getByText("Published")).toHaveClass("act", "pub");
+    expect(within(table).getByRole("link", { name: "Drill, 2 Jan" })).toHaveAttribute(
+      "href",
+      `/changesets/${SET}`,
+    );
+    expect(within(table).getByText("publish #4 · “switch-over drill”")).toBeVisible();
+    expect(within(table).getByRole("link", { name: "Carrot Poriyal" })).toHaveAttribute(
+      "href",
+      `/recipes/${ID}`,
+    );
+    expect(within(table).getByText("v5 · changeset “Drill, 2 Jan”")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Download CSV" })).toHaveAttribute(
+      "href",
+      "/api/audit-log.csv?days=30",
+    );
+
+    await userEvent.selectOptions(
+      await screen.findByRole("combobox", { name: "Person" }),
+      "reviewer@example.com",
+    );
+    await waitFor(() => {
+      expect(asked.some((u) => u.includes("person=reviewer%40example.com"))).toBe(true);
+    });
+    expect(screen.getByRole("link", { name: "Download CSV" })).toHaveAttribute(
+      "href",
+      "/api/audit-log.csv?person=reviewer%40example.com&days=30",
+    );
   });
 });
