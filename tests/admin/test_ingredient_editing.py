@@ -15,7 +15,7 @@ from httpx import ASGITransport, AsyncClient
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from recipe_app.admin import edit_routes
+from recipe_app.admin import checks, edit_routes
 from recipe_app.admin.access import AccessVerifier, Person, Role
 from recipe_app.admin.app import create_admin_app
 from recipe_app.admin.edit_common import EditError
@@ -212,7 +212,7 @@ async def test_the_preview_is_for_writers_checks_the_shape_and_is_cached(
         "Origin": "https://admin.stovekin.app",
     }
     runs: list[str] = []
-    real = edit_routes.ingredient_impact
+    real = checks.ingredient_impact
 
     def counted(*args: Any) -> dict[str, Any]:
         runs.append(args[0].ingredient_id)
