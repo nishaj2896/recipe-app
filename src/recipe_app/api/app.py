@@ -12,11 +12,13 @@ from fastapi import FastAPI
 from fastapi.telemetry import TelemetryConfig
 from opentelemetry.sdk.trace import TracerProvider
 from pydantic import BaseModel
+from sqlalchemy import select
 from starlette.types import ASGIApp
 
 from recipe_app.api import presenters
 from recipe_app.api.access import RequestContext, log_unfinished_requests
 from recipe_app.api.app_config import load_app_config
+from recipe_app.api.catalog_watch import CatalogWatch
 from recipe_app.api.guards import ConcurrencyLimit, Guards, RequestDeadline
 from recipe_app.api.headers import DOCS_PAGES, SecurityHeaders
 from recipe_app.api.labels import load_labels
@@ -33,6 +35,7 @@ from recipe_app.infra.config import ApiSettings
 from recipe_app.infra.database import create_engine, pool_status
 from recipe_app.infra.logs import configure_logging
 from recipe_app.infra.postgres import PostgresRecipeRepository
+from recipe_app.infra.tables import catalog_state
 from recipe_app.infra.tracing import (
     instrument_engine,
     shut_down,
@@ -240,19 +243,28 @@ def build_app() -> FastAPI:
         if provider is not None:
             instrument_engine(engine, provider)
         try:
-            catalog = await read_catalog(engine)
-            logger.info(
-                "loaded catalog %s with %d ingredients from the database",
-                catalog.content_hash,
-                len(catalog.by_id),
-            )
-            service = RecipeService(
-                catalog=catalog,
-                repository=await PostgresRecipeRepository.open(engine, catalog),
-                keys=keys,
-                clock=lambda: int(time.time()),
-            )
-            _serve(app, catalog, service, photos)
+
+            async def load() -> str:
+                catalog = await read_catalog(engine)
+                logger.info(
+                    "loaded catalog %s with %d ingredients from the database",
+                    catalog.content_hash,
+                    len(catalog.by_id),
+                )
+                service = RecipeService(
+                    catalog=catalog,
+                    repository=await PostgresRecipeRepository.open(engine, catalog),
+                    keys=keys,
+                    clock=lambda: int(time.time()),
+                )
+                _serve(app, catalog, service, photos)
+                return catalog.content_hash
+
+            async def read_hash() -> str | None:
+                async with engine.connect() as connection:
+                    return await connection.scalar(select(catalog_state.c.content_hash))
+
+            app.state.catalog_watch = CatalogWatch(await load(), read_hash, load)
             yield
         finally:
             log_unfinished_requests()

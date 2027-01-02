@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from recipe_app.api import presenters
+from recipe_app.api.catalog_watch import CatalogWatch
 from recipe_app.api.photos import PhotoLinks
 from recipe_app.api.problems import (
     RecipeNotFoundError,
@@ -76,12 +77,21 @@ class CachedBody:
     etag: str
 
 
-def get_service(request: Request) -> RecipeService:
+async def _fresh(request: Request) -> None:
+    # After an ingredient publish, the catalog reloads within 15 s (rule 6).
+    watch: CatalogWatch | None = getattr(request.app.state, "catalog_watch", None)
+    if watch is not None:
+        await watch.fresh()
+
+
+async def get_service(request: Request) -> RecipeService:
+    await _fresh(request)
     service: RecipeService = request.app.state.service
     return service
 
 
-def get_ingredients_body(request: Request) -> CachedBody:
+async def get_ingredients_body(request: Request) -> CachedBody:
+    await _fresh(request)
     body: CachedBody = request.app.state.ingredients_body
     return body
 
@@ -96,7 +106,8 @@ def get_labels_body(request: Request) -> CachedBody:
     return body
 
 
-def get_staples_body(request: Request) -> CachedBody:
+async def get_staples_body(request: Request) -> CachedBody:
+    await _fresh(request)
     body: CachedBody = request.app.state.staples_body
     return body
 
