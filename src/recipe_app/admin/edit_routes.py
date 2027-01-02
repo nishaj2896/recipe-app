@@ -19,7 +19,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
 from pydantic import BaseModel, Field
 
-from recipe_app.admin.access import SERVICE_ID, Person
+from recipe_app.admin.access import SERVICE_ID, Person, Role
 from recipe_app.admin.answers import recipe_answers
 from recipe_app.admin.checks import (
     Draft,
@@ -27,8 +27,9 @@ from recipe_app.admin.checks import (
     check_draft,
     ingredient_impact,
 )
-from recipe_app.admin.edit_common import EditError
+from recipe_app.admin.edit_common import EDITORS, WRITERS, EditError, need
 from recipe_app.admin.editing import ChangesetDetail, ChangesetRow, Editing
+from recipe_app.admin.ingredient_drafts import validate_shape
 from recipe_app.admin.store import AdminStore
 from recipe_app.infra.documents import digest
 
@@ -73,6 +74,10 @@ def _editing(request: Request) -> Editing:
 def _store(request: Request) -> AdminStore:
     store: AdminStore = request.app.state.store
     return store
+
+
+async def _allowed(request: Request, roles: frozenset[Role], doing: str) -> None:
+    need(_person(request), roles, doing)
 
 
 async def _do(call: Any) -> Any:
@@ -332,6 +337,7 @@ async def preview(request: Request, body: PreviewIn) -> dict[str, Any]:
     """Checks as you type: the loader, the content rules and the food-safety
     diff on one unsaved document. The whole-book check waits for the
     changeset check, as it reads every recipe."""
+    await _do(_allowed(request, EDITORS, "edit recipes"))
     store = _store(request)
     head = await store.head(body.recipe_id)
     if head is None:
@@ -410,6 +416,7 @@ async def preview_ingredient(
 ) -> dict[str, Any]:
     """What an unsaved ingredient change does to every recipe that uses it,
     for the editor's "What this changes" panel. Submit runs the full check."""
+    await _do(_preview_allowed(request, body))
     store = _store(request)
     state = await store.state()
     found = next(
@@ -417,18 +424,45 @@ async def preview_ingredient(
     )
     if found is None:
         raise HTTPException(404, "There is no such ingredient.")
+    sha = digest(body.document)
+    key = (state.counter, body.ingredient_id, sha)
+    if (cached := _PREVIEWS.get(key)) is not None:
+        return cached
     draft = IngredientDraft(
         ingredient_id=body.ingredient_id,
         version=0,
-        sha256=digest(body.document),
+        sha256=sha,
         document=body.document,
         based_on_sha256=digest(found.document),
         based_on_document=found.document,
     )
-    # A few hundred milliseconds of parsing: off the event loop.
-    return await asyncio.to_thread(
-        ingredient_impact, draft, state.documents, state.catalog, state.nutrition
-    )
+    # Up to a few seconds of parsing for the most used ingredients (salt is
+    # in 1,710 recipes): off the event loop, and only a couple at a time, so
+    # a fast typist can't pile up threads.
+    async with _PREVIEW_SLOTS:
+        if (cached := _PREVIEWS.get(key)) is not None:
+            return cached
+        impact = await asyncio.to_thread(
+            ingredient_impact, draft, state.documents, state.catalog, state.nutrition
+        )
+    _PREVIEWS[key] = impact
+    while len(_PREVIEWS) > PREVIEW_CACHE:
+        _PREVIEWS.pop(next(iter(_PREVIEWS)))
+    return impact
+
+
+async def _preview_allowed(request: Request, body: IngredientPreviewIn) -> None:
+    need(_person(request), WRITERS, "edit ingredients")
+    validate_shape(body.ingredient_id, body.document)
+
+
+# The ingredient previews in flight, and the last few answers: the same
+# draft (say, after a save or a revisit) isn't read again. Keyed on the
+# published state too, so a publish makes every entry stale.
+PREVIEW_SLOTS = 2
+PREVIEW_CACHE = 64
+_PREVIEW_SLOTS = asyncio.Semaphore(PREVIEW_SLOTS)
+_PREVIEWS: dict[tuple[int, str, str], dict[str, Any]] = {}
 
 
 # --------------------------------------------------------------------------

@@ -64,6 +64,19 @@ def _store(request: Request) -> AdminStore:
 
 
 def _usage(state: PublishedState) -> tuple[Counter[str], dict[str, list[str]]]:
+    """Which recipes use each ingredient: one walk over the book per
+    published state, not one per request."""
+    if _USAGE and _USAGE[0][0] is state:
+        return _USAGE[0][1]
+    found = _walk(state)
+    _USAGE[:] = [(state, found)]
+    return found
+
+
+_USAGE: list[tuple[PublishedState, tuple[Counter[str], dict[str, list[str]]]]] = []
+
+
+def _walk(state: PublishedState) -> tuple[Counter[str], dict[str, list[str]]]:
     counts: Counter[str] = Counter()
     names: dict[str, list[str]] = {}
     for recipe in sorted(

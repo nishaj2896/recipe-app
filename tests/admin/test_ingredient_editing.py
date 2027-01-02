@@ -15,7 +15,8 @@ from httpx import ASGITransport, AsyncClient
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from recipe_app.admin.access import Person, Role
+from recipe_app.admin import edit_routes
+from recipe_app.admin.access import AccessVerifier, Person, Role
 from recipe_app.admin.app import create_admin_app
 from recipe_app.admin.edit_common import EditError
 from recipe_app.admin.editing import Editing
@@ -194,6 +195,63 @@ async def test_the_editor_previews_what_an_ingredient_change_does(
     )
     assert bad.status_code == 422
     assert OWNER.role is Role.OWNER
+
+
+class AsPhotos(AccessVerifier):
+    def verify(self, token: str) -> Person:
+        return PHOTOS
+
+
+async def test_the_preview_is_for_writers_checks_the_shape_and_is_cached(
+    admin_engine: AsyncEngine, documents: Documents, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    document = _ingredient(documents, "ghee")
+    document["ingredient"]["diet"] = "vegan"
+    headers = {
+        "Cf-Access-Jwt-Assertion": "checked-elsewhere",
+        "Origin": "https://admin.stovekin.app",
+    }
+    runs: list[str] = []
+    real = edit_routes.ingredient_impact
+
+    def counted(*args: Any) -> dict[str, Any]:
+        runs.append(args[0].ingredient_id)
+        return real(*args)
+
+    monkeypatch.setattr(edit_routes, "ingredient_impact", counted)
+    monkeypatch.setattr(edit_routes, "_PREVIEWS", {})
+    owner_app = create_admin_app(
+        AdminStore(admin_engine), AsOwner("t.cloudflareaccess.com", "a" * 64, {}, print)
+    )
+    photos_app = create_admin_app(
+        AdminStore(admin_engine),
+        AsPhotos("t.cloudflareaccess.com", "a" * 64, {}, print),
+    )
+    body = {"ingredient_id": "ghee", "document": document}
+    async with AsyncClient(
+        transport=ASGITransport(app=owner_app), base_url="http://admin", headers=headers
+    ) as client:
+        first = await client.post("/api/ingredients/preview", json=body)
+        again = await client.post("/api/ingredients/preview", json=body)
+        foreign = await client.post(
+            "/api/ingredients/preview",
+            json={
+                "ingredient_id": "ghee",
+                "document": document | {"weights": [{"id": "salt", "unit": "tsp"}]},
+            },
+        )
+    async with AsyncClient(
+        transport=ASGITransport(app=photos_app),
+        base_url="http://admin",
+        headers=headers,
+    ) as client:
+        refused = await client.post("/api/ingredients/preview", json=body)
+
+    assert first.status_code == again.status_code == 200, first.text
+    assert again.json() == first.json()
+    assert runs == ["ghee"]  # the second answer came from the cache
+    assert foreign.status_code == 422
+    assert refused.status_code == 403
 
 
 async def test_the_catalog_pages_list_ingredients_and_open_one(
