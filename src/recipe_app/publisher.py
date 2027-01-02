@@ -24,20 +24,23 @@ from sqlalchemy import and_, func, select, text, update
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
-from recipe_app.admin.checks import Draft, book_with, check_changeset
-from recipe_app.domain.catalog import CatalogError, parse_catalog
-from recipe_app.domain.nutrition import NutritionError, parse_nutrition, with_nutrition
+from recipe_app.admin.checks import (
+    Draft,
+    IngredientDraft,
+    book_with,
+    catalog_of,
+    check_changeset,
+    reached_recipes,
+    with_ingredients,
+)
+from recipe_app.domain.catalog import CatalogError
+from recipe_app.domain.nutrition import NutritionError, with_nutrition
 from recipe_app.domain.recipe import RecipeError
 from recipe_app.infra import tables
 from recipe_app.infra.authoring import read_published
 from recipe_app.infra.canonical_toml import CanonicalError
-from recipe_app.infra.documents import (
-    CATALOG_FILE,
-    NUTRIENTS_FILE,
-    WEIGHTS_FILE,
-    export_files,
-)
-from recipe_app.infra.sync import SYNC_LOCK_KEY, recipe_rows
+from recipe_app.infra.documents import Documents
+from recipe_app.infra.sync import SYNC_LOCK_KEY, ingredient_rows, recipe_rows
 
 logger = logging.getLogger(__name__)
 
@@ -64,13 +67,22 @@ class Outcome:
     counter: int | None = None
 
 
-def fingerprint(drafts: Sequence[Draft]) -> str:
+def fingerprint(
+    drafts: Sequence[Draft], ingredient_drafts: Sequence[IngredientDraft] = ()
+) -> str:
     """What publish_changeset() recomputes from the database: each version
-    and the published version it replaces, sorted by recipe id."""
+    and the published version it replaces, sorted by recipe id, then "|" and
+    the same for each ingredient version, sorted by id, when there are any."""
     joined = ",".join(
         f"{d.recipe_id}:{d.version}:{d.sha256}:{d.based_on_sha256}"
         for d in sorted(drafts, key=lambda d: d.recipe_id)
     )
+    if ingredient_drafts:
+        # Sorted by code point, as the function's ORDER BY ... COLLATE "C".
+        joined += "|" + ",".join(
+            f"{d.ingredient_id}:{d.version}:{d.sha256}:{d.based_on_sha256}"
+            for d in sorted(ingredient_drafts, key=lambda d: d.ingredient_id)
+        )
     return hashlib.sha256(joined.encode("utf-8")).hexdigest()
 
 
@@ -190,21 +202,23 @@ async def _publish(connection: AsyncConnection, request: UUID) -> int:
         )
     ).scalar_one()
     drafts = await changeset_drafts(connection, changeset)
-    if not drafts:
-        raise RefusedError("The changeset holds no recipes.")
+    ingredient_drafts = await changeset_ingredient_drafts(connection, changeset)
+    if not drafts and not ingredient_drafts:
+        raise RefusedError("The changeset holds no recipes or ingredients.")
 
     published = await read_published(connection)
-    files = export_files(published)
     try:
-        catalog = parse_catalog(files[CATALOG_FILE].encode())
-        nutrition = parse_nutrition(
-            files[NUTRIENTS_FILE].encode(), files[WEIGHTS_FILE].encode()
-        )
+        catalog, nutrition = catalog_of(published)
     except (CatalogError, NutritionError) as error:
         raise RefusedError(f"The live catalog doesn't load: {error}") from error
 
     checked = check_changeset(
-        drafts, published, catalog, nutrition, catalog.content_hash
+        drafts,
+        published,
+        catalog,
+        nutrition,
+        catalog.content_hash,
+        ingredient_drafts,
     )
     if not checked.passed:
         raise RefusedError("The checks found problems. Run the checks in the admin.")
@@ -215,13 +229,16 @@ async def _publish(connection: AsyncConnection, request: UUID) -> int:
             "The food-rule changes differ from the ones reviewed. "
             "Run the checks again and confirm each looser line."
         )
-    try:
-        book = with_nutrition(book_with(drafts, published, catalog), nutrition)
-    except (CanonicalError, RecipeError, NutritionError) as error:
-        raise RefusedError(f"The whole book doesn't load: {error}") from error
-
-    ids = {UUID(d.recipe_id) for d in drafts}
-    rows = recipe_rows([r for r in book.recipes if r.id in ids], book.content)
+    rows: dict[str, Any]
+    if ingredient_drafts:
+        rows = _ingredient_publish_rows(drafts, ingredient_drafts, published)
+    else:
+        try:
+            book = with_nutrition(book_with(drafts, published, catalog), nutrition)
+        except (CanonicalError, RecipeError, NutritionError) as error:
+            raise RefusedError(f"The whole book doesn't load: {error}") from error
+        ids = {UUID(d.recipe_id) for d in drafts}
+        rows = recipe_rows([r for r in book.recipes if r.id in ids], book.content)
     result = await connection.execute(
         text(
             "SELECT publish_changeset("
@@ -229,12 +246,89 @@ async def _publish(connection: AsyncConnection, request: UUID) -> int:
         ),
         {
             "request": request,
-            "fingerprint": fingerprint(drafts),
+            "fingerprint": fingerprint(drafts, ingredient_drafts),
             "looser_digest": checked.looser_digest,
             "rows": json.dumps(rows, default=_json_value),
         },
     )
     return int(result.scalar_one())
+
+
+def _ingredient_publish_rows(
+    drafts: Sequence[Draft],
+    ingredient_drafts: Sequence[IngredientDraft],
+    published: Documents,
+) -> dict[str, Any]:
+    """The rows an ingredient publish writes (rule 2a): the changed
+    ingredients, and every recipe the live book has that uses one of them,
+    plus the changeset's own recipes, all computed with the new catalog; and
+    the new catalog's hash."""
+    changed = {d.ingredient_id for d in ingredient_drafts}
+    new_documents = with_ingredients(published, ingredient_drafts)
+    try:
+        live_catalog, _ = catalog_of(published)
+        live_book = book_with((), published, live_catalog)
+        new_catalog, new_nutrition = catalog_of(new_documents)
+        book = with_nutrition(
+            book_with(drafts, new_documents, new_catalog), new_nutrition
+        )
+    except (CatalogError, CanonicalError, RecipeError, NutritionError) as error:
+        raise RefusedError(f"The whole book doesn't load: {error}") from error
+    reached = {r.id for r in reached_recipes(live_book, changed, drafts)}
+    rows: dict[str, Any] = recipe_rows(
+        [r for r in book.recipes if r.id in reached], book.content
+    )
+    rows.update(
+        ingredient_rows(
+            item for item in new_catalog.by_id.values() if item.id in changed
+        )
+    )
+    rows["content_hash"] = new_catalog.content_hash
+    return rows
+
+
+async def changeset_ingredient_drafts(
+    connection: AsyncConnection, changeset: UUID
+) -> list[IngredientDraft]:
+    versions = tables.ingredient_versions
+    members = tables.changeset_ingredient_versions
+    base = versions.alias("base")
+    rows = await connection.execute(
+        select(
+            versions.c.ingredient_id,
+            versions.c.version,
+            versions.c.sha256,
+            versions.c.document,
+            base.c.sha256.label("base_sha256"),
+            base.c.document.label("base_document"),
+        )
+        .join(
+            members,
+            and_(
+                members.c.ingredient_id == versions.c.ingredient_id,
+                members.c.version == versions.c.version,
+            ),
+        )
+        .join(
+            base,
+            and_(
+                base.c.ingredient_id == versions.c.ingredient_id,
+                base.c.version == versions.c.based_on,
+            ),
+        )
+        .where(members.c.changeset_id == changeset)
+    )
+    return [
+        IngredientDraft(
+            ingredient_id=row.ingredient_id,
+            version=row.version,
+            sha256=row.sha256,
+            document=row.document,
+            based_on_sha256=row.base_sha256,
+            based_on_document=row.base_document,
+        )
+        for row in rows
+    ]
 
 
 async def changeset_drafts(connection: AsyncConnection, changeset: UUID) -> list[Draft]:

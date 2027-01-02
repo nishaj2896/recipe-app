@@ -37,6 +37,7 @@ TABLES = {
     "publish_requests",
     "changesets",
     "changeset_versions",
+    "changeset_ingredient_versions",
     "changeset_ticks",
 }
 
