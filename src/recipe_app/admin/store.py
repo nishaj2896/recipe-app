@@ -12,7 +12,7 @@ from datetime import datetime
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import Uuid, and_, func, or_, select
+from sqlalchemy import Text, Uuid, and_, case, cast, func, or_, select
 from sqlalchemy.dialects.postgresql import array as pg_array
 from sqlalchemy.ext.asyncio import AsyncEngine
 
@@ -83,6 +83,19 @@ class LogRow:
 
 # The publish log names this many recipes per publish; the rest are counted.
 LOG_SAMPLE = 3
+
+
+@dataclass(frozen=True, slots=True)
+class AuditRow:
+    id: int
+    at: datetime
+    actor: str
+    action: str
+    entity: str  # recipe, ingredient or changeset
+    entity_id: str
+    version: int | None
+    detail: Mapping[str, Any]
+    changeset_title: str | None  # for entity "changeset", or detail.changeset
 
 
 @dataclass(frozen=True, slots=True)
@@ -280,6 +293,90 @@ class AdminStore:
                 select(versions.c.document).where(
                     versions.c.recipe_id == recipe_id, versions.c.version == version
                 )
+            )
+
+    async def audit_log(
+        self,
+        *,
+        limit: int,
+        before: int | None = None,
+        actor: str | None = None,
+        actions: Sequence[str] | None = None,
+        entity: str | None = None,
+        entity_ids: Sequence[str] | None = None,
+        since: datetime | None = None,
+    ) -> list[AuditRow]:
+        """The audit log, newest first, a page at a time (ADR-0028 rule 6).
+
+        Read only: the admin login may add to the log and read it, and the
+        append-only trigger refuses every update or delete, whoever asks.
+        `entity_ids` narrows to those recipes, ingredients or changesets (an
+        empty list finds nothing)."""
+        audit, sets = tables.audit_log, tables.changesets
+        # The changeset a line belongs to: itself, or the one in its detail.
+        changeset = case(
+            (audit.c.entity == "changeset", audit.c.entity_id),
+            else_=audit.c.detail["changeset"].astext,
+        )
+        query = (
+            select(audit, sets.c.title.label("changeset_title"))
+            .outerjoin(sets, cast(sets.c.id, Text) == changeset)
+            .order_by(audit.c.id.desc())
+            .limit(limit)
+        )
+        if entity_ids is not None and not entity_ids:
+            return []
+        if before is not None:
+            query = query.where(audit.c.id < before)
+        if actor:
+            query = query.where(audit.c.actor == actor)
+        if actions:
+            query = query.where(audit.c.action.in_(list(actions)))
+        if entity:
+            query = query.where(audit.c.entity == entity)
+        if entity_ids is not None:
+            query = query.where(audit.c.entity_id.in_(list(entity_ids)))
+        if since is not None:
+            query = query.where(audit.c.at >= since)
+        async with self.engine.connect() as connection:
+            rows = (await connection.execute(query)).all()
+        return [
+            AuditRow(
+                id=row.id,
+                at=row.at,
+                actor=row.actor,
+                action=row.action,
+                entity=row.entity,
+                entity_id=row.entity_id,
+                version=row.version,
+                detail=dict(row.detail or {}),
+                changeset_title=row.changeset_title,
+            )
+            for row in rows
+        ]
+
+    async def changesets_titled(self, needle: str, limit: int) -> list[str]:
+        """Ids of changesets whose title contains `needle`, any case."""
+        sets = tables.changesets
+        async with self.engine.connect() as connection:
+            found = await connection.scalars(
+                select(sets.c.id)
+                .where(sets.c.title.icontains(needle, autoescape=True))
+                .order_by(sets.c.created_at.desc())
+                .limit(limit)
+            )
+            return [str(item) for item in found]
+
+    async def audit_actors(self) -> list[str]:
+        """Everyone who appears in the audit log, for the Person filter."""
+        audit = tables.audit_log
+        async with self.engine.connect() as connection:
+            return list(
+                (
+                    await connection.scalars(
+                        select(audit.c.actor).distinct().order_by(audit.c.actor)
+                    )
+                ).all()
             )
 
     async def publish_log(

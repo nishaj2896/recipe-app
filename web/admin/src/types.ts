@@ -175,6 +175,27 @@ export interface PublishLogEntry {
   recipes: { id: string; name: string; version: number }[];
 }
 
+export interface AuditEntry {
+  id: number;
+  at: string;
+  actor: string;
+  action: string;
+  entity: "recipe" | "ingredient" | "changeset";
+  entity_id: string;
+  name: string;
+  version: number | null;
+  changeset_id: string | null;
+  changeset_title: string | null;
+  detail: Record<string, unknown>;
+}
+
+export interface AuditFilters {
+  person: string;
+  action: string;
+  days: string;
+  q: string;
+}
+
 export interface Problem {
   rule: string;
   message: string;

@@ -55,9 +55,11 @@ export function Layout() {
           <span className="nav off" aria-disabled="true">
             Ingredients <span className="soon">Phase 3b</span>
           </span>
-          <span className="nav off" aria-disabled="true">
-            Audit log <span className="soon">Soon</span>
-          </span>
+          {me.data?.role === "owner" ? (
+            <NavLink to="/audit-log" className="nav">
+              Audit log
+            </NavLink>
+          ) : null}
         </nav>
         <div className="sidefoot">
           {me.data ? (

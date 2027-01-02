@@ -1868,3 +1868,33 @@ h3 {
 .logfoot {
   margin: 14px 32px 0;
 }
+
+/* Audit log (approved mockup "audit-log"). */
+.act {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: #efe9e1;
+  color: #6b5843;
+}
+.act.pub {
+  background: var(--go-soft);
+  color: var(--go);
+}
+.act.tick {
+  background: #e7efff;
+  color: #2a4f9a;
+}
+.act.sub {
+  background: var(--accent-soft);
+  color: #7a2b0d;
+}
+.act.ref {
+  background: var(--stop-soft);
+  color: var(--stop);
+}
+.loglist td.when {
+  white-space: nowrap;
+}

@@ -5,26 +5,29 @@ response carries the API's strict security headers and `no-store`, since
 pages show unpublished work once drafts exist.
 """
 
+import csv
+import io
+import json
 from collections.abc import Callable
-from datetime import datetime
+from datetime import UTC, datetime, timedelta
 from functools import partial
 from pathlib import Path
 from typing import Annotated, Any
 from uuid import UUID
 
-from fastapi import APIRouter, FastAPI, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request, Response
 from pydantic import BaseModel
 from starlette.datastructures import MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from recipe_app.admin.access import AccessCheck, AccessVerifier, Person, team_keys
+from recipe_app.admin.access import AccessCheck, AccessVerifier, Person, Role, team_keys
 from recipe_app.admin.answers import compare_answers, recipe_answers
 from recipe_app.admin.diff import diff_documents
 from recipe_app.admin.edit_routes import router as edit_router
 from recipe_app.admin.editing import WRITERS, Editing
 from recipe_app.admin.pages import add_pages
 from recipe_app.admin.settings import AdminSettings
-from recipe_app.admin.store import MAX_PAGE, AdminStore
+from recipe_app.admin.store import MAX_PAGE, AdminStore, AuditRow
 from recipe_app.api.headers import SecurityHeaders
 from recipe_app.api.origin import OriginLock
 from recipe_app.domain.nutrition import NutritionError
@@ -261,6 +264,208 @@ async def publish_log(
         )
         for row in rows
     ]
+
+
+# The audit log's actions, as the editing code and publish_changeset() write
+# them; the filter accepts only these.
+AUDIT_ACTIONS = (
+    "import",
+    "start draft",
+    "save draft",
+    "discard draft",
+    "carry draft",
+    "check carry",
+    "open",
+    "rename",
+    "add recipe",
+    "remove recipe",
+    "check",
+    "submit",
+    "withdraw",
+    "confirm looser line",
+    "request publish",
+    "retry publish",
+    "publish",
+)
+# One CSV download holds at most this many lines.
+AUDIT_CSV_LIMIT = 10_000
+
+
+class AuditEntryOut(BaseModel):
+    id: int
+    at: datetime
+    actor: str
+    action: str
+    entity: str
+    entity_id: str
+    name: str  # the recipe, ingredient or changeset, as a person reads it
+    version: int | None
+    changeset_id: str | None
+    changeset_title: str | None
+    detail: dict[str, Any]
+
+
+class AuditFilters(BaseModel):
+    person: str | None = None
+    action: str | None = None
+    entity: str | None = None
+    q: str = ""
+    days: int | None = None
+
+
+def _owner_only(request: Request) -> None:
+    """The audit log is the owner's to read (ADR-0028, roles table)."""
+    person: Person = request.scope["state"]["person"]
+    if person.role != Role.OWNER:
+        raise HTTPException(403, f"Your role ({person.role}) can't read the audit log.")
+
+
+async def _audit_rows(
+    request: Request, filters: AuditFilters, *, limit: int, before: int | None
+) -> list[AuditEntryOut]:
+    _owner_only(request)
+    store = _store(request)
+    state = await store.state()
+    wanted: list[str] | None = None
+    needle = filters.q.strip().casefold()
+    if needle:
+        wanted = [k for k, n in state.names.items() if needle in n.casefold()][
+            :LOG_SEARCH_LIMIT
+        ]
+        wanted += [
+            k for k, n in state.ingredient_names.items() if needle in n.casefold()
+        ][:LOG_SEARCH_LIMIT]
+        wanted += await store.changesets_titled(filters.q.strip(), LOG_SEARCH_LIMIT)
+    since = (
+        datetime.now(UTC) - timedelta(days=filters.days)
+        if filters.days is not None
+        else None
+    )
+    rows = await store.audit_log(
+        limit=limit,
+        before=before,
+        actor=filters.person or None,
+        actions=[filters.action] if filters.action else None,
+        entity=filters.entity or None,
+        entity_ids=wanted,
+        since=since,
+    )
+
+    def name(row: AuditRow) -> str:
+        if row.entity == "recipe":
+            return state.names.get(row.entity_id, row.entity_id)
+        if row.entity == "ingredient":
+            return state.ingredient_names.get(row.entity_id, row.entity_id)
+        return row.changeset_title or row.entity_id
+
+    return [
+        AuditEntryOut(
+            id=row.id,
+            at=row.at,
+            actor=row.actor,
+            action=row.action,
+            entity=row.entity,
+            entity_id=row.entity_id,
+            name=name(row),
+            version=row.version,
+            changeset_id=(
+                row.entity_id
+                if row.entity == "changeset"
+                else (
+                    str(row.detail["changeset"]) if "changeset" in row.detail else None
+                )
+            ),
+            changeset_title=row.changeset_title,
+            detail=dict(row.detail),
+        )
+        for row in rows
+    ]
+
+
+def _audit_filters(
+    person: Annotated[str | None, Query(max_length=320)] = None,
+    action: Annotated[str | None, Query(max_length=40)] = None,
+    entity: Annotated[
+        str | None, Query(pattern="^(recipe|ingredient|changeset)$")
+    ] = None,
+    q: Annotated[str, Query(max_length=100)] = "",
+    days: Annotated[int | None, Query(ge=1, le=3660)] = None,
+) -> AuditFilters:
+    if action and action not in AUDIT_ACTIONS:
+        raise HTTPException(422, "Unknown action.")
+    return AuditFilters(person=person, action=action, entity=entity, q=q, days=days)
+
+
+@router.get("/audit-log", response_model=list[AuditEntryOut])
+async def audit_log(
+    request: Request,
+    filters: Annotated[AuditFilters, Depends(_audit_filters)],
+    limit: Annotated[int, Query(ge=1, le=MAX_PAGE)] = 50,
+    before: Annotated[int | None, Query(ge=1)] = None,
+) -> list[AuditEntryOut]:
+    return await _audit_rows(request, filters, limit=limit, before=before)
+
+
+class AuditPeopleOut(BaseModel):
+    people: list[str]
+    actions: list[str]
+
+
+@router.get("/audit-log/filters", response_model=AuditPeopleOut)
+async def audit_filters(request: Request) -> AuditPeopleOut:
+    _owner_only(request)
+    return AuditPeopleOut(
+        people=await _store(request).audit_actors(), actions=list(AUDIT_ACTIONS)
+    )
+
+
+def _csv_cell(value: str) -> str:
+    """A cell a spreadsheet won't run: no leading =, +, - or @ (CSV injection)."""
+    return "'" + value if value[:1] in ("=", "+", "-", "@", "\t", "\r") else value
+
+
+@router.get("/audit-log.csv")
+async def audit_csv(
+    request: Request,
+    filters: Annotated[AuditFilters, Depends(_audit_filters)],
+) -> Response:
+    rows = await _audit_rows(request, filters, limit=AUDIT_CSV_LIMIT, before=None)
+    out = io.StringIO()
+    writer = csv.writer(out)
+    writer.writerow(
+        [
+            "id",
+            "at",
+            "actor",
+            "action",
+            "entity",
+            "id_or_slug",
+            "name",
+            "version",
+            "changeset",
+            "detail",
+        ]
+    )
+    for row in rows:
+        writer.writerow(
+            [
+                row.id,
+                row.at.isoformat(),
+                _csv_cell(row.actor),
+                row.action,
+                row.entity,
+                _csv_cell(row.entity_id),
+                _csv_cell(row.name),
+                "" if row.version is None else row.version,
+                _csv_cell(row.changeset_title or ""),
+                _csv_cell(json.dumps(row.detail, ensure_ascii=False, sort_keys=True)),
+            ]
+        )
+    return Response(
+        out.getvalue(),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="audit-log.csv"'},
+    )
 
 
 @router.get("/recipes", response_model=RecipePageOut)
