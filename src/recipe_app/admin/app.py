@@ -23,8 +23,9 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from recipe_app.admin.access import AccessCheck, AccessVerifier, Person, Role, team_keys
 from recipe_app.admin.answers import compare_answers, recipe_answers
 from recipe_app.admin.diff import diff_documents
+from recipe_app.admin.edit_common import WRITERS
 from recipe_app.admin.edit_routes import router as edit_router
-from recipe_app.admin.editing import WRITERS, Editing
+from recipe_app.admin.editing import Editing
 from recipe_app.admin.pages import add_pages
 from recipe_app.admin.settings import AdminSettings
 from recipe_app.admin.store import MAX_PAGE, AdminStore, AuditRow
@@ -279,6 +280,8 @@ AUDIT_ACTIONS = (
     "rename",
     "add recipe",
     "remove recipe",
+    "add ingredient",
+    "remove ingredient",
     "check",
     "submit",
     "withdraw",

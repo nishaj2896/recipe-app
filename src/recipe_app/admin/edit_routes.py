@@ -16,13 +16,19 @@ from datetime import datetime
 from typing import Annotated, Any
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
 from pydantic import BaseModel, Field
 
 from recipe_app.admin.access import SERVICE_ID, Person
 from recipe_app.admin.answers import recipe_answers
-from recipe_app.admin.checks import Draft, check_draft
-from recipe_app.admin.editing import ChangesetDetail, ChangesetRow, EditError, Editing
+from recipe_app.admin.checks import (
+    Draft,
+    IngredientDraft,
+    check_draft,
+    ingredient_impact,
+)
+from recipe_app.admin.edit_common import EditError
+from recipe_app.admin.editing import ChangesetDetail, ChangesetRow, Editing
 from recipe_app.admin.store import AdminStore
 from recipe_app.infra.documents import digest
 
@@ -138,6 +144,30 @@ class TickIn(BaseModel):
     reason: str = Field("", max_length=600)
 
 
+class IngredientDraftOut(BaseModel):
+    ingredient_id: str
+    version: int
+    based_on: int
+    status: str
+    author: str
+    created_at: datetime
+    document: dict[str, Any]
+    changeset_id: UUID | None
+    published_version: int
+
+
+# Ingredient ids are published slugs (ADR-0001).
+IngredientId = Annotated[str, Path(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$", max_length=64)]
+
+
+class IngredientIn(BaseModel):
+    ingredient_id: str = Field(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$", max_length=64)
+
+
+class IngredientPreviewIn(IngredientIn):
+    document: dict[str, Any]
+
+
 class ChangesetOut(BaseModel):
     id: UUID
     title: str
@@ -148,6 +178,7 @@ class ChangesetOut(BaseModel):
     submitted_at: datetime | None
     checked_at: datetime | None
     recipe_count: int
+    ingredient_count: int = 0
     passed: bool | None  # None until checked
     looser: int
     stricter: int
@@ -183,6 +214,8 @@ class ChangesetDetailOut(ChangesetOut):
     ticks: list[TickOut]
     requests: list[PublishRequestOut]
     publishing_on: bool
+    ingredients: list[IngredientDraftOut] = []
+    ingredient_publishing_on: bool = False
 
 
 class CreatedOut(BaseModel):
@@ -202,9 +235,12 @@ def _summary(row: ChangesetRow) -> dict[str, Any]:
         "submitted_at": row.submitted_at,
         "checked_at": row.checked_at,
         "recipe_count": row.recipe_count,
+        "ingredient_count": row.ingredient_count,
         "passed": report.get("passed") if row.report is not None else None,
         "looser": len(report.get("looser_lines", [])),
-        "stricter": sum(len(r.get("stricter", [])) for r in recipes),
+        "stricter": sum(
+            len(r.get("stricter", [])) for r in [*recipes, *report.get("affected", [])]
+        ),
     }
 
 
@@ -217,6 +253,8 @@ def _detail(found: ChangesetDetail) -> ChangesetDetailOut:
         ticks=[TickOut(**vars_of(t)) for t in found.ticks],
         requests=[PublishRequestOut(**vars_of(r)) for r in found.requests],
         publishing_on=found.publishing_on,
+        ingredients=[IngredientDraftOut(**vars_of(i)) for i in found.ingredients],
+        ingredient_publishing_on=found.ingredient_publishing_on,
     )
 
 
@@ -322,6 +360,78 @@ async def preview(request: Request, body: PreviewIn) -> dict[str, Any]:
 
 
 # --------------------------------------------------------------------------
+# ingredient drafts (ADR-0028 phase 3b)
+
+
+@router.get(
+    "/ingredients/{ingredient_id}/draft", response_model=IngredientDraftOut | None
+)
+async def get_ingredient_draft(
+    request: Request, ingredient_id: IngredientId
+) -> IngredientDraftOut | None:
+    found = await _editing(request).ingredients.draft_of(ingredient_id)
+    return IngredientDraftOut(**vars_of(found)) if found else None
+
+
+@router.post("/ingredients/{ingredient_id}/draft", response_model=VersionCreatedOut)
+async def start_ingredient_draft(
+    request: Request, ingredient_id: IngredientId
+) -> VersionCreatedOut:
+    version = await _do(
+        _editing(request).ingredients.start(_person(request), ingredient_id)
+    )
+    return VersionCreatedOut(version=version)
+
+
+@router.put("/ingredients/{ingredient_id}/draft/{version}", response_model=SavedOut)
+async def save_ingredient_draft(
+    request: Request, ingredient_id: IngredientId, version: int, body: DocumentIn
+) -> SavedOut:
+    sha = await _do(
+        _editing(request).ingredients.save(
+            _person(request), ingredient_id, version, body.document
+        )
+    )
+    return SavedOut(sha256=sha)
+
+
+@router.delete("/ingredients/{ingredient_id}/draft/{version}", status_code=204)
+async def discard_ingredient_draft(
+    request: Request, ingredient_id: IngredientId, version: int
+) -> None:
+    await _do(
+        _editing(request).ingredients.discard(_person(request), ingredient_id, version)
+    )
+
+
+@router.post("/ingredients/preview")
+async def preview_ingredient(
+    request: Request, body: IngredientPreviewIn
+) -> dict[str, Any]:
+    """What an unsaved ingredient change does to every recipe that uses it,
+    for the editor's "What this changes" panel. Submit runs the full check."""
+    store = _store(request)
+    state = await store.state()
+    found = next(
+        (i for i in state.documents.ingredients if i.id == body.ingredient_id), None
+    )
+    if found is None:
+        raise HTTPException(404, "There is no such ingredient.")
+    draft = IngredientDraft(
+        ingredient_id=body.ingredient_id,
+        version=0,
+        sha256=digest(body.document),
+        document=body.document,
+        based_on_sha256=digest(found.document),
+        based_on_document=found.document,
+    )
+    # A few hundred milliseconds of parsing: off the event loop.
+    return await asyncio.to_thread(
+        ingredient_impact, draft, state.documents, state.catalog, state.nutrition
+    )
+
+
+# --------------------------------------------------------------------------
 # changesets
 
 
@@ -360,6 +470,24 @@ async def add_recipe(request: Request, changeset: UUID, body: RecipeIn) -> None:
 @router.delete("/changesets/{changeset}/recipes/{recipe_id}", status_code=204)
 async def remove_recipe(request: Request, changeset: UUID, recipe_id: UUID) -> None:
     await _do(_editing(request).remove_recipe(_person(request), changeset, recipe_id))
+
+
+@router.post("/changesets/{changeset}/ingredients", status_code=204)
+async def add_ingredient(request: Request, changeset: UUID, body: IngredientIn) -> None:
+    await _do(
+        _editing(request).ingredients.add(
+            _person(request), changeset, body.ingredient_id
+        )
+    )
+
+
+@router.delete("/changesets/{changeset}/ingredients/{ingredient_id}", status_code=204)
+async def remove_ingredient(
+    request: Request, changeset: UUID, ingredient_id: IngredientId
+) -> None:
+    await _do(
+        _editing(request).ingredients.remove(_person(request), changeset, ingredient_id)
+    )
 
 
 @router.post("/changesets/{changeset}/check", response_model=ChangesetDetailOut)

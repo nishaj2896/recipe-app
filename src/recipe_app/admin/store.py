@@ -24,6 +24,7 @@ from recipe_app.infra.documents import (
     CATALOG_FILE,
     NUTRIENTS_FILE,
     WEIGHTS_FILE,
+    Documents,
     export_files,
 )
 
@@ -39,6 +40,8 @@ class PublishedState:
     nutrition: NutritionTables
     names: Mapping[str, str]  # recipe id -> name
     ingredient_names: Mapping[str, str]
+    # The published documents themselves, for the ingredient preview.
+    documents: Documents
 
 
 @dataclass(frozen=True, slots=True)
@@ -151,6 +154,7 @@ class AdminStore:
                 i.id: str(i.document["ingredient"]["name"])
                 for i in documents.ingredients
             },
+            documents=documents,
         )
 
     async def totals(self) -> Totals:
