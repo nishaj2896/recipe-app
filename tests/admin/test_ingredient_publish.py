@@ -494,8 +494,7 @@ async def test_the_function_rewrites_every_recipe_or_none(
     print_ = fingerprint(drafts, ingredient_drafts)
     catalog, _ = catalog_of(before)
     users = sorted(
-        r.id
-        for r in reached_recipes(book_with((), before, catalog), {"spinach"})
+        r.id for r in reached_recipes(book_with((), before, catalog), {"spinach"})
     )
     assert len(users) > 1
 
