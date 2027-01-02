@@ -300,6 +300,8 @@ class AuditEntryOut(BaseModel):
     entity_id: str
     name: str  # the recipe, ingredient or changeset, as a person reads it
     version: int | None
+    before_sha256: str | None
+    after_sha256: str | None
     changeset_id: str | None
     changeset_title: str | None
     detail: dict[str, Any]
@@ -329,12 +331,12 @@ async def _audit_rows(
     wanted: list[str] | None = None
     needle = filters.q.strip().casefold()
     if needle:
-        wanted = [k for k, n in state.names.items() if needle in n.casefold()][
-            :LOG_SEARCH_LIMIT
-        ]
+        # Every match, not a capped list: at most every recipe and ingredient
+        # (a few thousand ids), so no line is left out without a sign.
+        wanted = [k for k, n in state.names.items() if needle in n.casefold()]
         wanted += [
             k for k, n in state.ingredient_names.items() if needle in n.casefold()
-        ][:LOG_SEARCH_LIMIT]
+        ]
         wanted += await store.changesets_titled(filters.q.strip(), LOG_SEARCH_LIMIT)
     since = (
         datetime.now(UTC) - timedelta(days=filters.days)
@@ -368,6 +370,8 @@ async def _audit_rows(
             entity_id=row.entity_id,
             name=name(row),
             version=row.version,
+            before_sha256=row.before_sha256,
+            after_sha256=row.after_sha256,
             changeset_id=(
                 row.entity_id
                 if row.entity == "changeset"
@@ -429,7 +433,14 @@ async def audit_csv(
     request: Request,
     filters: Annotated[AuditFilters, Depends(_audit_filters)],
 ) -> Response:
-    rows = await _audit_rows(request, filters, limit=AUDIT_CSV_LIMIT, before=None)
+    rows = await _audit_rows(request, filters, limit=AUDIT_CSV_LIMIT + 1, before=None)
+    if len(rows) > AUDIT_CSV_LIMIT:
+        # A cut-off audit export that looks whole is worse than none.
+        raise HTTPException(
+            422,
+            f"More than {AUDIT_CSV_LIMIT:,} lines match. Narrow the filters "
+            "(a person, an action or a shorter period) and download again.",
+        )
     out = io.StringIO()
     writer = csv.writer(out)
     writer.writerow(
@@ -443,6 +454,8 @@ async def audit_csv(
             "name",
             "version",
             "changeset",
+            "before_sha256",
+            "after_sha256",
             "detail",
         ]
     )
@@ -458,6 +471,8 @@ async def audit_csv(
                 _csv_cell(row.name),
                 "" if row.version is None else row.version,
                 _csv_cell(row.changeset_title or ""),
+                row.before_sha256 or "",
+                row.after_sha256 or "",
                 _csv_cell(json.dumps(row.detail, ensure_ascii=False, sort_keys=True)),
             ]
         )

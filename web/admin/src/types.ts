@@ -184,6 +184,8 @@ export interface AuditEntry {
   entity_id: string;
   name: string;
   version: number | null;
+  before_sha256: string | null;
+  after_sha256: string | null;
   changeset_id: string | null;
   changeset_title: string | null;
   detail: Record<string, unknown>;

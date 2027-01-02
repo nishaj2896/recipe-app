@@ -1226,6 +1226,7 @@ async def test_the_audit_log_lists_every_action_and_can_only_be_read(
     rows = sheet.text.splitlines()
     assert rows[0].startswith("id,at,actor,action")
     assert any("Soya Pulao" in row for row in rows[1:])
+    assert "after_sha256" in rows[0]
 
     # Only the owner reads it.
     class AsWriter(AccessVerifier):
@@ -1251,6 +1252,27 @@ async def test_the_audit_log_lists_every_action_and_can_only_be_read(
             **{READ_WRITE: True}
         ).begin() as connection:
             await connection.execute(text("DELETE FROM audit_log"))
+
+
+async def test_the_audit_csv_refuses_rather_than_cut_off(
+    admin_engine: AsyncEngine, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from recipe_app.admin import app as admin_app
+
+    monkeypatch.setattr(admin_app, "AUDIT_CSV_LIMIT", 2)
+    app = create_admin_app(
+        AdminStore(admin_engine), AsOwner("t.cloudflareaccess.com", "a" * 64, {}, print)
+    )
+    async with AsyncClient(
+        transport=ASGITransport(app=app),
+        base_url="http://admin",
+        headers={"Cf-Access-Jwt-Assertion": "checked-elsewhere"},
+    ) as client:
+        response = await client.get("/api/audit-log.csv")
+
+    # The Git import alone writes a line per recipe and ingredient.
+    assert response.status_code == 422
+    assert "Narrow the filters" in response.text
 
 
 def test_a_csv_cell_never_starts_a_formula() -> None:

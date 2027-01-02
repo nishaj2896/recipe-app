@@ -94,6 +94,8 @@ class AuditRow:
     entity: str  # recipe, ingredient or changeset
     entity_id: str
     version: int | None
+    before_sha256: str | None
+    after_sha256: str | None
     detail: Mapping[str, Any]
     changeset_title: str | None  # for entity "changeset", or detail.changeset
 
@@ -349,6 +351,8 @@ class AdminStore:
                 entity=row.entity,
                 entity_id=row.entity_id,
                 version=row.version,
+                before_sha256=row.before_sha256,
+                after_sha256=row.after_sha256,
                 detail=dict(row.detail or {}),
                 changeset_title=row.changeset_title,
             )
