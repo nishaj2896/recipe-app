@@ -1002,9 +1002,11 @@ class Editing:
         return UUID(str(new_set))
 
     async def tick(
-        self, person: Person, changeset: UUID, line: str, reason: str
+        self, person: Person, changeset: UUID, line: str | Sequence[str], reason: str
     ) -> ChangesetDetail:
-        """A reviewer confirms one looser line of a submitted changeset.
+        """A reviewer confirms looser lines of a submitted changeset: one, or
+        a group at once (every recipe an ingredient change reaches the same
+        way), each recorded as its own tick.
 
         No one reviews their own work, except the owner of a one-person team,
         with a typed reason that the audit log keeps (ADR-0028 D4).
@@ -1018,7 +1020,11 @@ class Editing:
             current = await self._current_hash(connection, changeset)
             if row.report is None or row.checked_hash != current:
                 raise EditError(409, "Run the checks again before confirming.")
-            if line not in row.report.get("looser_lines", []):
+            lines = [line] if isinstance(line, str) else list(dict.fromkeys(line))
+            if not lines:
+                raise EditError(422, "Say which line to confirm.")
+            known = set(row.report.get("looser_lines", []))
+            if any(each not in known for each in lines):
                 raise EditError(404, "That line isn't in the current report.")
             authors = await _authors(connection, changeset, row.author)
             own = person.email in authors
@@ -1030,18 +1036,22 @@ class Editing:
                     "You wrote this change: say why it is right, for the audit log.",
                 )
             ticks = tables.changeset_ticks
-            exists = await connection.scalar(
-                select(ticks.c.id).where(
-                    ticks.c.changeset_id == changeset,
-                    ticks.c.line == line,
-                    ticks.c.looser_digest == row.looser_digest,
+            done = set(
+                await connection.scalars(
+                    select(ticks.c.line).where(
+                        ticks.c.changeset_id == changeset,
+                        ticks.c.line.in_(lines),
+                        ticks.c.looser_digest == row.looser_digest,
+                    )
                 )
             )
-            if exists is None:
+            for each in lines:
+                if each in done:
+                    continue
                 await connection.execute(
                     insert(ticks).values(
                         changeset_id=changeset,
-                        line=line,
+                        line=each,
                         looser_digest=row.looser_digest,
                         actor=person.email,
                         at=_now(),
@@ -1055,7 +1065,7 @@ class Editing:
                     "changeset",
                     changeset,
                     None,
-                    {"line": line, "own_work": own, "reason": reason},
+                    {"line": each, "own_work": own, "reason": reason},
                 )
         return await self.detail(changeset)
 

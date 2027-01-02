@@ -284,7 +284,7 @@ function IngredientForm({
       ) : null}
       {comparing && draft ? <Changes changes={changes} based={draft.based_on} /> : null}
 
-      <div className="two ing">
+      <div className="two catalog">
         <div>
           <section className="panel" aria-labelledby="identity">
             <h2 id="identity">Identity</h2>
@@ -460,13 +460,25 @@ function IngredientForm({
             entry={entry}
             impact={draft ? preview.data : undefined}
             pending={preview.isFetching}
-            added={addedTerms(doc, published)}
+            added={addedTerms(doc, published).filter(
+              (term) =>
+                !(preview.data?.clashes ?? []).some((c) =>
+                  fold(c).includes(`'${fold(term)}'`),
+                ),
+            )}
             name={fields.name || before.name}
           />
           <section className="panel" aria-labelledby="photo">
             <h2 id="photo">Photo</h2>
             {photo ? (
-              <img className="ph big" src={photo} alt={fields.image?.alt ?? ""} />
+              <img
+                className="ph big"
+                src={photo}
+                alt={fields.image?.alt ?? ""}
+                onError={(e) => {
+                  e.currentTarget.style.visibility = "hidden";
+                }}
+              />
             ) : (
               <span className="ph big" aria-hidden="true" />
             )}
@@ -537,7 +549,7 @@ function Changes({
   based: number;
 }) {
   return (
-    <section className="panel compare ing" aria-label={`Changes since v${based}`}>
+    <section className="panel compare catalog" aria-label={`Changes since v${based}`}>
       <h2>Changes since v{based}</h2>
       {changes.length === 0 ? (
         <p className="lede">Nothing changed yet.</p>

@@ -138,7 +138,7 @@ export function IngredientList() {
         ) : rows.length === 0 ? (
           <p className="empty">No ingredient matches. Try another name or filter.</p>
         ) : (
-          <table className="itab ing">
+          <table className="itab catalog">
             <thead>
               <tr>
                 <th scope="col" className="phcol">
@@ -233,7 +233,15 @@ function Row({ row }: { row: CatalogRow }) {
     <tr className={row.retired ? "retired" : undefined}>
       <td>
         {photo ? (
-          <img className="ph" src={photo} alt="" loading="lazy" />
+          <img
+            className="ph"
+            src={photo}
+            alt=""
+            loading="lazy"
+            onError={(e) => {
+              e.currentTarget.style.visibility = "hidden";
+            }}
+          />
         ) : (
           <span className="ph" aria-hidden="true" />
         )}

@@ -310,8 +310,7 @@ describe("ingredient screens", () => {
       "GET /api/changesets/cs1": detail,
       "POST /api/changesets/cs1/ticks": {
         answer: (body) => {
-          const line = (body as { line: string }).line;
-          ticked.push(line);
+          ticked.push(...(body as { lines: string[] }).lines);
           return {
             ...detail,
             ticks: ticked.map((l) => ({

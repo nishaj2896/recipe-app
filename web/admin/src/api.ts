@@ -174,6 +174,8 @@ export const api = {
   withdraw: (id: string) => send<undefined>("POST", `${changesetPath(id)}/withdraw`),
   tick: (id: string, line: string, reason: string) =>
     send<ChangesetDetail>("POST", `${changesetPath(id)}/ticks`, { line, reason }),
+  tickGroup: (id: string, lines: string[], reason: string) =>
+    send<ChangesetDetail>("POST", `${changesetPath(id)}/ticks`, { lines, reason }),
   publish: (id: string, reason: string) =>
     send<ChangesetDetail>("POST", `${changesetPath(id)}/publish`, { reason }),
   carryChangeset: (id: string) =>

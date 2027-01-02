@@ -130,14 +130,8 @@ function GroupTick({
   const [reason, setReason] = useState("");
   const open = group.lines.filter((line) => !detail.ticks.some((t) => t.line === line));
   const tick = useMutation({
-    mutationFn: async () => {
-      let last: Detail | undefined;
-      for (const line of open) last = await api.tick(detail.id, line, reason.trim());
-      return last;
-    },
-    onSuccess: (next) => {
-      if (next) onTicked(next);
-    },
+    mutationFn: () => api.tickGroup(detail.id, open, reason.trim()),
+    onSuccess: onTicked,
   });
   if (open.length === 0) {
     const done = detail.ticks.find((t) => t.line === group.lines[0]);
