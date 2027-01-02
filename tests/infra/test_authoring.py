@@ -18,9 +18,10 @@ from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.infra import tables
 from recipe_app.infra.authoring import GIT_IMPORT, compare_with_files, read_published
 from recipe_app.infra.canonical_toml import format_recipe_file
+from recipe_app.infra.data import load_nutrition
 from recipe_app.infra.database import create_engine
 from recipe_app.infra.documents import Documents, export_files, load_documents
-from recipe_app.infra.sync import sync
+from recipe_app.infra.sync import SyncError, sync
 from tests.domain.factories import DATA_DIR
 
 pytestmark = pytest.mark.anyio
@@ -340,6 +341,19 @@ async def test_once_recipes_live_in_the_database_sync_reads_the_published_ones(
         await connection.execute(
             update(tables.catalog_state).values(recipes_source="database")
         )
+    kcal = select(func.count()).where(tables.recipes.c.kcal.is_not(None))
+    with_numbers = await scalar(engine, kcal)
+    assert with_numbers > 1000
+    # Without the nutrition tables it would blank every recipe's numbers.
+    with pytest.raises(SyncError, match="nutrition tables"):
+        await sync(
+            engine,
+            real_catalog,
+            seed_book.recipes,
+            now=LATER + timedelta(hours=1),
+            content=seed_book.content,
+            documents=documents,
+        )
     # The files (and the documents read from them) still say v1.
     report = await sync(
         engine,
@@ -348,11 +362,14 @@ async def test_once_recipes_live_in_the_database_sync_reads_the_published_ones(
         now=LATER + timedelta(hours=1),
         content=seed_book.content,
         documents=documents,
+        nutrition=load_nutrition(DATA_DIR),
     )
 
     assert report.recipes_source == "database"
     assert (report.new_recipe_versions, report.new_ingredient_versions) == (0, 0)
     assert await scalar(engine, prep) == before + 5
+    # The recomputed rows keep their nutrition (it went NULL before the fix).
+    assert await scalar(engine, kcal) == with_numbers
     async with engine.connect() as connection:
         assert await compare_with_files(connection, DATA_DIR, recipes=False) == []
         assert f"recipe {first.id}: document or place differs" in (
