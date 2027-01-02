@@ -194,3 +194,37 @@ async def test_the_editor_previews_what_an_ingredient_change_does(
     )
     assert bad.status_code == 422
     assert OWNER.role is Role.OWNER
+
+
+async def test_the_catalog_pages_list_ingredients_and_open_one(
+    admin_engine: AsyncEngine, editing: Editing
+) -> None:
+    version = await editing.ingredients.start(WRITER, "ghee")
+    app = create_admin_app(
+        AdminStore(admin_engine), AsOwner("t.cloudflareaccess.com", "a" * 64, {}, print)
+    )
+    try:
+        async with AsyncClient(
+            transport=ASGITransport(app=app),
+            base_url="http://admin",
+            headers={"Cf-Access-Jwt-Assertion": "checked-elsewhere"},
+        ) as client:
+            listed = await client.get("/api/catalog")
+            one = await client.get("/api/catalog/ghee")
+            missing = await client.get("/api/catalog/no-such-thing")
+    finally:
+        await editing.ingredients.discard(WRITER, "ghee", version)
+
+    assert listed.status_code == 200, listed.text
+    body = listed.json()
+    assert len(body["categories"]) > 10
+    rows = {row["id"]: row for row in body["ingredients"]}
+    assert rows["ghee"]["draft_version"] == version
+    assert rows["ghee"]["used_in"] > 0
+    assert rows["paneer"]["allergens"] == ["dairy"]
+    assert {row["nutrition"] for row in rows.values()} == {"usda", "closest", "none"}
+    assert one.status_code == 200, one.text
+    item = one.json()
+    assert item["document"]["ingredient"]["id"] == "ghee"
+    assert item["recipe_names"]
+    assert missing.status_code == 404

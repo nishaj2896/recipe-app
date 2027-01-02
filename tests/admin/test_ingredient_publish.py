@@ -91,6 +91,20 @@ def _users(documents: Documents, ingredient_id: str) -> set[str]:
 # --- The check --------------------------------------------------------------
 
 
+def test_words_two_ingredients_already_share_dont_block_an_edit(
+    documents: Documents,
+) -> None:
+    # Basil and dried basil both answer to "basil" today.
+    document = _ingredient(documents, "dried-basil")
+    document["ingredient"]["search_terms"] = [
+        *document["ingredient"].get("search_terms", []),
+        "sukha tulsi",
+    ]
+    checked = _check(documents, _draft(documents, "dried-basil", document))
+    [ingredient] = checked.report["ingredients"]
+    assert ingredient["clashes"] == []
+
+
 def test_a_looser_ingredient_flag_lists_every_recipe_it_reaches(
     documents: Documents,
 ) -> None:
@@ -134,14 +148,14 @@ def test_a_stricter_flag_and_a_nutrition_change_need_no_tick(
     assert after < before
 
 
-def test_the_check_warns_of_a_search_term_clash_and_refuses_a_retired_one_in_use(
+def test_the_check_refuses_a_new_search_term_clash_and_a_retired_one_in_use(
     documents: Documents,
 ) -> None:
     clash = _ingredient(documents, "paneer")
     clash["ingredient"]["search_terms"].append("Methi")
     checked = _check(documents, _draft(documents, "paneer", clash))
-    # A warning for the reviewer: some ingredients share a word on purpose.
-    assert checked.passed
+    # A term finds one ingredient: a new clash fails the check.
+    assert not checked.passed
     [ingredient] = checked.report["ingredients"]
     assert ingredient["clashes"] == ["'methi' also finds Fenugreek leaves"]
 

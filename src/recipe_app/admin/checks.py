@@ -262,7 +262,7 @@ def _check_with_ingredients(
     passed = (
         not catalog_problems
         and not book_problems
-        and all(not entry["problems"] for entry in ingredients)
+        and all(not entry["problems"] and not entry["clashes"] for entry in ingredients)
         and all(
             entry["load_error"] is None and not entry["problems"] for entry in recipes
         )
@@ -386,9 +386,10 @@ def _words(row: Mapping[str, Any]) -> set[str]:
 
 
 def _clashes(draft: IngredientDraft, published: Documents) -> list[str]:
-    """Each name or search term the draft adds that another ingredient already
-    answers to. A warning, not a failure: some pairs share a word on purpose
-    (basil and dried basil), but a new one should be a choice."""
+    """Each name or search term the draft adds that another live ingredient
+    already answers to. The check refuses these: a term finds one ingredient.
+    Only words the draft adds count, so the few pairs that already share a
+    word (basil and dried basil) can still be edited."""
     added = _words(draft.document.get("ingredient", {})) - _words(
         draft.based_on_document.get("ingredient", {})
     )

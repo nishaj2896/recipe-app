@@ -22,6 +22,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from recipe_app.admin.access import AccessCheck, AccessVerifier, Person, Role, team_keys
 from recipe_app.admin.answers import compare_answers, recipe_answers
+from recipe_app.admin.catalog_routes import router as catalog_router
 from recipe_app.admin.diff import diff_documents
 from recipe_app.admin.edit_common import WRITERS
 from recipe_app.admin.edit_routes import router as edit_router
@@ -642,6 +643,7 @@ def create_admin_app(
     # Starts the publisher job after a publish request; None in development.
     app.state.start_publisher = start_publisher
     app.include_router(router)
+    app.include_router(catalog_router)
     app.include_router(edit_router)
     app.add_api_route("/healthz", healthz, methods=["GET"])
     # Cloud Run reserves /healthz on its public URL; checks from outside use this.
