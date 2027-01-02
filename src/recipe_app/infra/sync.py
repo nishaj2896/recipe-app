@@ -22,7 +22,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
 from recipe_app.domain.book import parse_recipe_book
-from recipe_app.domain.catalog import IngredientCatalog
+from recipe_app.domain.catalog import Ingredient, IngredientCatalog
 from recipe_app.domain.content import Amount, RecipeContent
 from recipe_app.domain.matching import match_weight
 from recipe_app.domain.recipe import Recipe
@@ -99,35 +99,12 @@ async def sync(
                 for item in catalog.categories.values()
             ],
         )
-        await _upsert(
-            connection,
-            tables.ingredients,
-            [
-                {
-                    "id": item.id,
-                    "name": item.name,
-                    "class": item.ingredient_class.value,
-                    "kind": item.kind.value if item.kind else None,
-                    "diet": item.diet.value,
-                    "category_id": item.category,
-                    "retired": item.retired,
-                    "allergens": [allergen.value for allergen in item.allergens],
-                    "jain": item.jain,
-                    "image_version": item.image.version if item.image else None,
-                    "image_sizes": list(item.image.sizes) if item.image else None,
-                    "image_alt": item.image.alt if item.image else None,
-                }
-                for item in catalog.by_id.values()
-            ],
-        )
+        catalog_rows = ingredient_rows(catalog.by_id.values())
+        await _upsert(connection, tables.ingredients, catalog_rows["ingredients"])
         await _replace(
             connection,
             tables.ingredient_search_terms,
-            [
-                {"ingredient_id": item.id, "position": position, "term": term}
-                for item in catalog.by_id.values()
-                for position, term in enumerate(item.search_terms)
-            ],
+            catalog_rows["ingredient_search_terms"],
         )
         rows = recipe_rows(recipes, content)
         await _upsert(connection, tables.recipes, rows["recipes"])
@@ -196,6 +173,35 @@ async def _published_recipes(
             categories=documents.categories,
         )
     return book.recipes, book.content, documents
+
+
+def ingredient_rows(items: Iterable[Ingredient]) -> dict[str, list[dict[str, Any]]]:
+    """The read-model rows of these ingredients, table by table."""
+    items = list(items)
+    return {
+        "ingredients": [
+            {
+                "id": item.id,
+                "name": item.name,
+                "class": item.ingredient_class.value,
+                "kind": item.kind.value if item.kind else None,
+                "diet": item.diet.value,
+                "category_id": item.category,
+                "retired": item.retired,
+                "allergens": [allergen.value for allergen in item.allergens],
+                "jain": item.jain,
+                "image_version": item.image.version if item.image else None,
+                "image_sizes": list(item.image.sizes) if item.image else None,
+                "image_alt": item.image.alt if item.image else None,
+            }
+            for item in items
+        ],
+        "ingredient_search_terms": [
+            {"ingredient_id": item.id, "position": position, "term": term}
+            for item in items
+            for position, term in enumerate(item.search_terms)
+        ],
+    }
 
 
 # The read model's per-recipe tables, children after `recipes` (ADR-0028

@@ -410,9 +410,15 @@ catalog_state = Table(
     # while `db sync` writes them from the files, 'database' once the flip
     # hands them to the publisher. publish_changeset() refuses under 'git'.
     Column("recipes_source", Text, nullable=False, server_default=text("'git'")),
+    # The same switch for the catalog (ADR-0028 phase 3b): publish_changeset()
+    # refuses a changeset with ingredient versions under 'git'.
+    Column("ingredients_source", Text, nullable=False, server_default=text("'git'")),
     CheckConstraint("singleton", name="one_row"),
     CheckConstraint(
         "recipes_source IN ('git', 'database')", name="recipes_source_known"
+    ),
+    CheckConstraint(
+        "ingredients_source IN ('git', 'database')", name="ingredients_source_known"
     ),
     CheckConstraint("data_revision ~ '^[0-9a-f]{40}$'", name="data_revision_sha"),
 )
@@ -529,6 +535,13 @@ ingredient_versions = Table(
         unique=True,
         postgresql_where=text("status = 'published'"),
     ),
+    # At most one unpublished edit per ingredient, as for recipes.
+    Index(
+        "ix_ingredient_versions_ingredient_id_pending",
+        "ingredient_id",
+        unique=True,
+        postgresql_where=text("status IN ('draft', 'in_review')"),
+    ),
 )
 
 # Append-only: a trigger refuses UPDATE and DELETE (the migration creates it).
@@ -619,6 +632,24 @@ changeset_versions = Table(
     ),
     # A version belongs to one changeset.
     UniqueConstraint("recipe_id", "version"),
+)
+
+# The ingredient versions of a changeset (ADR-0028 phase 3b). A changeset may
+# hold recipe and ingredient versions together.
+changeset_ingredient_versions = Table(
+    "changeset_ingredient_versions",
+    metadata,
+    Column("changeset_id", ForeignKey("changesets.id"), primary_key=True),
+    Column("ingredient_id", String(MAX_ID_LENGTH), primary_key=True),
+    Column("version", Integer, nullable=False),
+    # Discarding a draft takes it out of its changeset.
+    ForeignKeyConstraint(
+        ["ingredient_id", "version"],
+        ["ingredient_versions.ingredient_id", "ingredient_versions.version"],
+        ondelete="CASCADE",
+    ),
+    # A version belongs to one changeset.
+    UniqueConstraint("ingredient_id", "version"),
 )
 
 # Append-only (a trigger refuses UPDATE and DELETE): a reviewer's tick on one
