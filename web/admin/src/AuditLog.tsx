@@ -23,6 +23,8 @@ const ACTIONS: Record<string, { label: string; tone?: string }> = {
   rename: { label: "Renamed changeset" },
   "add recipe": { label: "Added recipe" },
   "remove recipe": { label: "Removed recipe" },
+  "add ingredient": { label: "Added ingredient" },
+  "remove ingredient": { label: "Removed ingredient" },
   check: { label: "Checked" },
   submit: { label: "Submitted", tone: "sub" },
   withdraw: { label: "Withdrew", tone: "ref" },

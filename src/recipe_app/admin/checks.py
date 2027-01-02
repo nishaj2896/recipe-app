@@ -42,7 +42,7 @@ from recipe_app.domain.nutrition import (
     with_nutrition,
 )
 from recipe_app.domain.recipe import Recipe, RecipeError
-from recipe_app.infra.canonical_toml import CanonicalError
+from recipe_app.infra.canonical_toml import CanonicalError, format_recipe_file
 from recipe_app.infra.documents import (
     CATALOG_FILE,
     NUTRIENTS_FILE,
@@ -262,7 +262,7 @@ def _check_with_ingredients(
     passed = (
         not catalog_problems
         and not book_problems
-        and all(not entry["problems"] for entry in ingredients)
+        and all(not entry["problems"] and not entry["clashes"] for entry in ingredients)
         and all(
             entry["load_error"] is None and not entry["problems"] for entry in recipes
         )
@@ -284,6 +284,79 @@ def _check_with_ingredients(
         looser_digest=_sha256({"checked": about, "looser": looser_lines}),
         passed=passed,
     )
+
+
+def ingredient_impact(
+    draft: IngredientDraft,
+    published: Documents,
+    catalog: IngredientCatalog,
+    nutrition: NutritionTables,
+) -> dict[str, Any]:
+    """The editor's "What this changes" panel, as you type: the new catalog
+    must load, then each recipe that uses the ingredient is read alone with
+    the live and the new catalog. Quicker than the changeset check, which
+    also reads the whole book and the content rules; submit runs that."""
+    entry = _ingredient_entry(draft, published)
+    try:
+        new_catalog, new_nutrition = catalog_of(with_ingredients(published, [draft]))
+    except (CatalogError, NutritionError) as error:
+        return entry | {"catalog_problems": list(error.problems), "affected": []}
+    except CanonicalError as error:
+        return entry | {"catalog_problems": [str(error)], "affected": []}
+    users = [
+        item.document
+        for item in published.recipes
+        if any(
+            line.get("id") == draft.ingredient_id
+            for line in item.document.get("ingredients", [])
+        )
+    ]
+    affected = []
+    try:
+        pairs = list(
+            zip(
+                _read_together(users, catalog, nutrition),
+                _read_together(users, new_catalog, new_nutrition),
+                strict=True,
+            )
+        )
+    except (CanonicalError, RecipeError, NutritionError) as error:
+        message = str(error)
+        return entry | {"catalog_problems": [], "affected": [], "load_error": message}
+    for was, now in pairs:
+        change = compare_answers(answers_of(was), answers_of(now))
+        numbers = _nutrition_change(was, now)
+        if change.looser or change.stricter or change.notes or numbers:
+            affected.append(
+                {
+                    "id": str(now.id),
+                    "name": now.name,
+                    "looser": change.looser,
+                    "stricter": change.stricter,
+                    "notes": change.notes,
+                    "nutrition": numbers,
+                }
+            )
+    affected.sort(key=lambda e: (not e["looser"], e["name"]))
+    return entry | {"catalog_problems": [], "affected": affected, "recipes": len(users)}
+
+
+def _read_together(
+    documents: Sequence[Mapping[str, Any]],
+    catalog: IngredientCatalog,
+    nutrition: NutritionTables,
+) -> list[Recipe]:
+    """These recipe documents read by the app's own loader in one go, without
+    their pairings (which name recipes outside the set), in the same order."""
+    if not documents:
+        return []
+    alone = [{k: v for k, v in d.items() if k != "pairs_with"} for d in documents]
+    text = format_recipe_file(alone, {})
+    book = with_nutrition(
+        parse_recipe_book([("preview.toml", text.encode("utf-8"))], catalog), nutrition
+    )
+    by_id = {str(r.id): r for r in book.recipes}
+    return [by_id[str(d["id"])] for d in documents]
 
 
 def _ingredient_entry(draft: IngredientDraft, published: Documents) -> dict[str, Any]:
@@ -313,9 +386,10 @@ def _words(row: Mapping[str, Any]) -> set[str]:
 
 
 def _clashes(draft: IngredientDraft, published: Documents) -> list[str]:
-    """Each name or search term the draft adds that another ingredient already
-    answers to. A warning, not a failure: some pairs share a word on purpose
-    (basil and dried basil), but a new one should be a choice."""
+    """Each name or search term the draft adds that another live ingredient
+    already answers to. The check refuses these: a term finds one ingredient.
+    Only words the draft adds count, so the few pairs that already share a
+    word (basil and dried basil) can still be edited."""
     added = _words(draft.document.get("ingredient", {})) - _words(
         draft.based_on_document.get("ingredient", {})
     )

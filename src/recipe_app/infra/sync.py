@@ -25,6 +25,7 @@ from recipe_app.domain.book import parse_recipe_book
 from recipe_app.domain.catalog import Ingredient, IngredientCatalog
 from recipe_app.domain.content import Amount, RecipeContent
 from recipe_app.domain.matching import match_weight
+from recipe_app.domain.nutrition import NutritionTables, with_nutrition
 from recipe_app.domain.recipe import Recipe
 from recipe_app.domain.recipe_search import search_names
 from recipe_app.infra import tables
@@ -67,6 +68,7 @@ async def sync(
     content: Mapping[UUID, RecipeContent] = MappingProxyType({}),
     documents: Documents | None = None,
     revision: str | None = None,
+    nutrition: NutritionTables | None = None,
 ) -> SyncReport:
     """Make the database hold exactly these files, or raise and change nothing.
 
@@ -75,14 +77,20 @@ async def sync(
     `documents` are the same files as whole documents; when given, each
     changed one is also recorded as a published version (ADR-0028 phase 1).
     `revision` is the commit the files come from, when known.
+    `nutrition` is the nutrition tables: once recipes live in the database,
+    the sync reads them from there and must add their nutrition itself (the
+    recipes passed in already carry it).
     """
     async with engine.begin() as connection:
         # Held until commit or rollback; a second sync, and a publish, waits here.
         await connection.execute(select(func.pg_advisory_xact_lock(SYNC_LOCK_KEY)))
         source = await recipes_source(connection)
         if source == "database":
+            if nutrition is None:
+                # Without it every recipe's nutrition columns would go NULL.
+                raise SyncError(["recomputing recipes needs the nutrition tables"])
             recipes, content, documents = await _published_recipes(
-                connection, catalog, documents
+                connection, catalog, nutrition, documents
             )
         await _refuse_deletions(connection, catalog, recipes)
 
@@ -151,20 +159,25 @@ async def recipes_source(connection: AsyncConnection) -> str:
 async def _published_recipes(
     connection: AsyncConnection,
     catalog: IngredientCatalog,
+    nutrition: NutritionTables,
     documents: Documents | None,
 ) -> tuple[Sequence[Recipe], Mapping[UUID, RecipeContent], Documents | None]:
     """The published recipes, read by the app's own loader against this
-    catalog, as the publisher reads them. Their documents go back to
-    record_versions unchanged, so no recipe version is written."""
+    catalog and with their nutrition, as the publisher reads them. Their
+    documents go back to record_versions unchanged, so no recipe version is
+    written."""
     published = await read_published(connection)
     files = export_files(published)
-    book = parse_recipe_book(
-        [
-            (path.removeprefix("recipes/"), text.encode("utf-8"))
-            for path, text in sorted(files.items())
-            if path.startswith("recipes/")
-        ],
-        catalog,
+    book = with_nutrition(
+        parse_recipe_book(
+            [
+                (path.removeprefix("recipes/"), text.encode("utf-8"))
+                for path, text in sorted(files.items())
+                if path.startswith("recipes/")
+            ],
+            catalog,
+        ),
+        nutrition,
     )
     if documents is not None:
         documents = Documents(

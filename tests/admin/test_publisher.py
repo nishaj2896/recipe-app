@@ -21,7 +21,8 @@ from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
 from recipe_app.admin.access import AccessVerifier, Person, Role
 from recipe_app.admin.app import create_admin_app
-from recipe_app.admin.editing import EditError, Editing
+from recipe_app.admin.edit_common import EditError
+from recipe_app.admin.editing import Editing
 from recipe_app.admin.store import AdminStore
 from recipe_app.domain.book import RecipeBook
 from recipe_app.domain.catalog import IngredientCatalog

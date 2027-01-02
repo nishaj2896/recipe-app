@@ -25,7 +25,7 @@ from recipe_app.infra.config import (
     DatabaseSettings,
     SyncSettings,
 )
-from recipe_app.infra.data import load_catalog, load_recipe_book
+from recipe_app.infra.data import load_catalog, load_nutrition, load_recipe_book
 from recipe_app.infra.database import create_engine
 from recipe_app.infra.documents import load_documents
 from recipe_app.infra.logs import configure_logging
@@ -267,6 +267,7 @@ async def _sync() -> int:
             content=book.content,
             documents=load_documents(settings.data_dir),
             revision=_revision(),
+            nutrition=load_nutrition(settings.data_dir),
         )
     finally:
         await engine.dispose()

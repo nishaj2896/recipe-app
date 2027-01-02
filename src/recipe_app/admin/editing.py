@@ -10,10 +10,11 @@ Every action leaves an audit row with the person's email from the Access
 token.
 """
 
+import asyncio
 import json
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import datetime
 from typing import Any
 from uuid import UUID
 
@@ -21,9 +22,21 @@ from sqlalchemy import Text, and_, cast, func, insert, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
+from recipe_app.admin import ingredient_drafts
 from recipe_app.admin.access import SERVICE_ID, Person, Role
 from recipe_app.admin.carry import Carried, carry
 from recipe_app.admin.checks import Draft, check_changeset, checked_hash
+from recipe_app.admin.edit_common import (
+    EDITORS,
+    PUBLISHERS,
+    REVIEWERS,
+    WRITERS,
+    EditError,
+    need,
+)
+from recipe_app.admin.edit_common import audit as _audit
+from recipe_app.admin.edit_common import now as _now
+from recipe_app.admin.edit_common import touch as _changed
 from recipe_app.admin.store import AdminStore
 from recipe_app.domain.image import parse_image
 from recipe_app.infra import tables
@@ -34,22 +47,6 @@ from recipe_app.infra.documents import RECIPE_SCHEMA, digest
 # A recipe document is a few KB; this is far above any real one.
 MAX_DOCUMENT_BYTES = 64 * 1024
 MAX_REASON = 500
-
-WRITERS = frozenset({Role.OWNER, Role.PUBLISHER, Role.REVIEWER, Role.WRITER})
-REVIEWERS = frozenset({Role.OWNER, Role.PUBLISHER, Role.REVIEWER})
-PUBLISHERS = frozenset({Role.OWNER, Role.PUBLISHER})
-# Who may write drafts and changesets: writers, and the photo token, whose
-# drafts may change only `image` (ADR-0028 rule 8; _only_image).
-EDITORS = WRITERS | {Role.PHOTOS}
-
-
-class EditError(Exception):
-    """A refused write: the HTTP status, and a reason a person can read."""
-
-    def __init__(self, status: int, reason: str) -> None:
-        super().__init__(reason)
-        self.status = status
-        self.reason = reason
 
 
 @dataclass(frozen=True, slots=True)
@@ -84,6 +81,7 @@ class ChangesetRow:
     checked_hash: str | None
     looser_digest: str | None
     recipe_count: int
+    ingredient_count: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -119,20 +117,16 @@ class ChangesetDetail:
     requests: Sequence[PublishRequestRow] = ()
     # False until the flip: recipes still come from Git (ADR-0028 phase 3a).
     publishing_on: bool = False
-
-
-def _now() -> datetime:
-    return datetime.now(UTC)
-
-
-def need(person: Person, roles: frozenset[Role], doing: str) -> None:
-    if person.role not in roles:
-        raise EditError(403, f"Your role ({person.role}) can't {doing}.")
+    # The changeset's ingredient drafts (phase 3b).
+    ingredients: Sequence[ingredient_drafts.IngredientDraftRow] = ()
+    # False until the catalog flip: the catalog still comes from Git.
+    ingredient_publishing_on: bool = False
 
 
 class Editing:
     def __init__(self, store: AdminStore) -> None:
         self.store = store
+        self.ingredients = ingredient_drafts.IngredientDrafts(self)
 
     @property
     def engine(self) -> AsyncEngine:
@@ -690,6 +684,7 @@ class Editing:
             if person.role is Role.PHOTOS:
                 _refuse_unless_own(person, row.author, "changeset")
             behind = await _out_of_date(connection, changeset)
+            behind += await ingredient_drafts.out_of_date(connection, changeset)
             if behind:
                 raise EditError(
                     409,
@@ -697,6 +692,12 @@ class Editing:
                     "started. Update the draft to the new version first.",
                 )
             if person.role is Role.PHOTOS:
+                if await connection.scalar(
+                    select(func.count()).select_from(
+                        ingredient_drafts.held(changeset).subquery()
+                    )
+                ):
+                    raise EditError(403, "The photo token can't submit ingredients.")
                 for recipe_id, version in (
                     await connection.execute(
                         select(members.c.recipe_id, members.c.version).where(
@@ -715,7 +716,9 @@ class Editing:
                 )
             passed = await self._run_checks(connection, person, changeset)
         if passed is None:
-            raise EditError(409, "Add a recipe to the changeset first.")
+            raise EditError(
+                409, "Add a recipe or an ingredient to the changeset first."
+            )
         if not passed:
             raise EditError(
                 422, "The checks found problems. Fix them and submit again."
@@ -740,6 +743,17 @@ class Editing:
                 .where(
                     versions.c.status == "draft",
                     func.row(versions.c.recipe_id, versions.c.version).in_(held),
+                )
+                .values(status="in_review")
+            )
+            ingredients = tables.ingredient_versions
+            await connection.execute(
+                update(ingredients)
+                .where(
+                    ingredients.c.status == "draft",
+                    func.row(ingredients.c.ingredient_id, ingredients.c.version).in_(
+                        ingredient_drafts.held(changeset)
+                    ),
                 )
                 .values(status="in_review")
             )
@@ -778,9 +792,24 @@ class Editing:
                     )
                     .values(status="rejected")
                 )
+                ingredients = tables.ingredient_versions
+                await connection.execute(
+                    update(ingredients)
+                    .where(
+                        ingredients.c.status == "in_review",
+                        func.row(
+                            ingredients.c.ingredient_id, ingredients.c.version
+                        ).in_(ingredient_drafts.held(changeset)),
+                    )
+                    .values(status="rejected")
+                )
             else:
                 await connection.execute(
                     members.delete().where(members.c.changeset_id == changeset)
+                )
+                members_i = tables.changeset_ingredient_versions
+                await connection.execute(
+                    members_i.delete().where(members_i.c.changeset_id == changeset)
                 )
             await connection.execute(
                 update(tables.changesets)
@@ -842,6 +871,12 @@ class Editing:
                             func.hashtextextended(str(h.recipe_id), 0)
                         )
                     )
+                )
+            if await ingredient_drafts.out_of_date(connection, changeset):
+                raise EditError(
+                    409,
+                    "An ingredient in this changeset was published again. "
+                    "Withdraw it and start a new draft of that ingredient.",
                 )
             if any(h.head_status != "live" for h in held):
                 raise EditError(409, "A recipe in this changeset is retired.")
@@ -1044,6 +1079,14 @@ class Editing:
                     "Publishing is off: recipes still come from Git until the switch.",
                 )
             row = await self._lock_changeset(connection, changeset, "submitted")
+            if await ingredient_drafts.members_to_check(
+                connection, changeset
+            ) and not await _ingredient_publishing_on(connection):
+                raise EditError(
+                    409,
+                    "Ingredient publishing is off: the catalog still comes from Git "
+                    "until its switch-over.",
+                )
             current = await self._current_hash(connection, changeset)
             if row.report is None or row.checked_hash != current:
                 raise EditError(409, "Run the checks again before publishing.")
@@ -1116,7 +1159,18 @@ class Editing:
             .scalar_subquery()
             .label("recipe_count")
         )
-        statement = select(sets, count).order_by(sets.c.updated_at.desc()).limit(200)
+        ingredient_members = tables.changeset_ingredient_versions
+        ingredient_count = (
+            select(func.count())
+            .where(ingredient_members.c.changeset_id == sets.c.id)
+            .scalar_subquery()
+            .label("ingredient_count")
+        )
+        statement = (
+            select(sets, count, ingredient_count)
+            .order_by(sets.c.updated_at.desc())
+            .limit(200)
+        )
         if status == "open":
             statement = statement.where(sets.c.status.in_(("open", "submitted")))
         elif status:
@@ -1140,6 +1194,13 @@ class Editing:
                         .where(members.c.changeset_id == sets.c.id)
                         .scalar_subquery()
                         .label("recipe_count"),
+                        select(func.count())
+                        .where(
+                            tables.changeset_ingredient_versions.c.changeset_id
+                            == sets.c.id
+                        )
+                        .scalar_subquery()
+                        .label("ingredient_count"),
                     ).where(sets.c.id == changeset)
                 )
             ).first()
@@ -1204,6 +1265,8 @@ class Editing:
                 report_current=row.report is not None and row.checked_hash == current,
                 requests=[PublishRequestRow(**r._mapping) for r in asked],
                 publishing_on=await _publishing_on(connection),
+                ingredients=await ingredient_drafts.member_rows(connection, changeset),
+                ingredient_publishing_on=await _ingredient_publishing_on(connection),
             )
 
     # ----------------------------------------------------------------- helpers
@@ -1275,23 +1338,28 @@ class Editing:
 
     async def _current_hash(self, connection: AsyncConnection, changeset: UUID) -> str:
         drafts = await self._drafts_to_check(connection, changeset)
-        return checked_hash(drafts, await self._catalog_hash(connection))
+        ingredients = await ingredient_drafts.members_to_check(connection, changeset)
+        return checked_hash(drafts, await self._catalog_hash(connection), ingredients)
 
     async def _run_checks(
         self, connection: AsyncConnection, person: Person, changeset: UUID
     ) -> bool | None:
         """Check and store the report; None when the changeset holds nothing."""
         drafts = await self._drafts_to_check(connection, changeset)
-        if not drafts:
+        ingredients = await ingredient_drafts.members_to_check(connection, changeset)
+        if not drafts and not ingredients:
             return None
         state = await self.store.state()
         published = await read_published(connection)
-        checked = check_changeset(
+        # Seconds of parsing for an ingredient change: off the event loop.
+        checked = await asyncio.to_thread(
+            check_changeset,
             drafts,
             published,
             state.catalog,
             state.nutrition,
             await self._catalog_hash(connection),
+            ingredients,
         )
         now = _now()
         await connection.execute(
@@ -1349,14 +1417,6 @@ def _title(title: str) -> str:
     if not 1 <= len(title) <= 120:
         raise EditError(422, "A title is 1 to 120 characters.")
     return title
-
-
-async def _changed(connection: AsyncConnection, changeset: UUID) -> None:
-    await connection.execute(
-        update(tables.changesets)
-        .where(tables.changesets.c.id == changeset)
-        .values(updated_at=_now())
-    )
 
 
 async def _touch_changeset_of(
@@ -1562,6 +1622,11 @@ async def _publishing_on(connection: AsyncConnection) -> bool:
     return source == "database"
 
 
+async def _ingredient_publishing_on(connection: AsyncConnection) -> bool:
+    source = await connection.scalar(select(tables.catalog_state.c.ingredients_source))
+    return source == "database"
+
+
 async def _authors(
     connection: AsyncConnection, changeset: UUID, opener: str
 ) -> set[str]:
@@ -1622,7 +1687,7 @@ async def _authors(
             )
         ).all()
     )
-    return authors
+    return authors | await ingredient_drafts.authors(connection, changeset)
 
 
 async def _version_authors(
@@ -1658,30 +1723,3 @@ async def _version_authors(
         ).all()
     )
     return found
-
-
-async def _audit(
-    connection: AsyncConnection,
-    person: Person,
-    action: str,
-    entity: str,
-    entity_id: Any,
-    version: int | None,
-    detail: Mapping[str, Any] | None = None,
-    *,
-    before: str | None = None,
-    after: str | None = None,
-) -> None:
-    await connection.execute(
-        insert(tables.audit_log).values(
-            at=_now(),
-            actor=person.email,
-            action=action,
-            entity=entity,
-            entity_id=str(entity_id),
-            version=version,
-            before_sha256=before,
-            after_sha256=after,
-            detail=dict(detail or {}),
-        )
-    )
