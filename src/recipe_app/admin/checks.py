@@ -319,7 +319,7 @@ def _clashes(draft: IngredientDraft, published: Documents) -> list[str]:
     added = _words(draft.document.get("ingredient", {})) - _words(
         draft.based_on_document.get("ingredient", {})
     )
-    found = []
+    found: list[str] = []
     for item in published.ingredients:
         if item.id == draft.ingredient_id:
             continue
