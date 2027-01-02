@@ -145,7 +145,11 @@ class RecipeIn(BaseModel):
 
 
 class TickIn(BaseModel):
-    line: str = Field(max_length=400)
+    line: str = Field("", max_length=400)
+    # A group at once: every recipe an ingredient change reaches the same way.
+    lines: list[Annotated[str, Field(max_length=400)]] = Field(
+        default_factory=list, max_length=2000
+    )
     reason: str = Field("", max_length=600)
 
 
@@ -549,7 +553,12 @@ async def withdraw(request: Request, changeset: UUID) -> None:
 async def tick(request: Request, changeset: UUID, body: TickIn) -> ChangesetDetailOut:
     return _detail(
         await _do(
-            _editing(request).tick(_person(request), changeset, body.line, body.reason)
+            _editing(request).tick(
+                _person(request),
+                changeset,
+                body.line if body.line else body.lines,
+                body.reason,
+            )
         )
     )
 

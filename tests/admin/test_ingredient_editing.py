@@ -91,8 +91,13 @@ async def test_an_ingredient_and_a_recipe_go_through_review_and_publish_together
     # A writer can't confirm a looser line; a reviewer can.
     with pytest.raises(EditError, match=r"can.t confirm"):
         await editing.tick(WRITER, changeset, lines[0], "")
-    for line in lines:
-        await editing.tick(REVIEWER, changeset, line, "")
+    # One tick for the group; a line that isn't in the report is refused.
+    with pytest.raises(EditError, match="isn't in the current report"):
+        await editing.tick(REVIEWER, changeset, [*lines, "x:made up"], "")
+    ticked = await editing.tick(REVIEWER, changeset, lines, "")
+    assert sorted(t.line for t in ticked.ticks) == sorted(lines)
+    again = await editing.tick(REVIEWER, changeset, lines[:1], "")
+    assert len(again.ticks) == len(lines)
     await editing.request_publish(PUBLISHER, changeset, "")
 
     [outcome] = await publish_pending(publisher)

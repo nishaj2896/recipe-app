@@ -375,3 +375,29 @@ async def test_once_recipes_live_in_the_database_sync_reads_the_published_ones(
         assert f"recipe {first.id}: document or place differs" in (
             await compare_with_files(connection, DATA_DIR)
         )
+
+
+async def test_a_sync_that_would_lose_nutrition_changes_nothing(
+    engine: AsyncEngine,
+    real_catalog: IngredientCatalog,
+    seed_book: RecipeBook,
+    documents: Documents,
+) -> None:
+    """The guard for the database-mode bug: fewer recipes with nutrition
+    after a sync than before rolls it back."""
+    await run_sync(engine, real_catalog, seed_book, documents)
+    kcal = select(func.count()).where(tables.recipes.c.kcal.is_not(None))
+    before = await scalar(engine, kcal)
+    blank = [replace(recipe, nutrition=None) for recipe in seed_book.recipes]
+
+    with pytest.raises(SyncError, match="recipes with nutrition would drop"):
+        await sync(
+            engine,
+            real_catalog,
+            blank,
+            now=LATER,
+            content=seed_book.content,
+            documents=documents,
+        )
+
+    assert await scalar(engine, kcal) == before > 0

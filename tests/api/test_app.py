@@ -12,12 +12,13 @@ from httpx import AsyncClient
 from sqlalchemy import update
 
 from recipe_app.api.app import build_app
+from recipe_app.api.catalog_watch import CHECK_EVERY_SECONDS
 from recipe_app.domain.catalog import IngredientCatalog
 from recipe_app.domain.recipe import Recipe
 from recipe_app.infra.catalog_store import CatalogNotSyncedError, WeightsNotSyncedError
 from recipe_app.infra.config import ConfigError
 from recipe_app.infra.database import create_engine
-from recipe_app.infra.tables import recipes
+from recipe_app.infra.tables import catalog_state, ingredients, recipes
 from tests.apps import AppFactory, client_for
 from tests.databases import sync_seed
 
@@ -149,6 +150,44 @@ async def test_the_database_app_answers_like_the_file_app(
         actual = await from_database.get(detail)
         assert actual.status_code == 200
         assert actual.json() == (await from_files.get(detail)).json()
+
+
+async def test_the_app_reloads_the_catalog_after_an_ingredient_publish(
+    settings: pytest.MonkeyPatch,
+    migrated_database_url: str,
+    real_catalog: IngredientCatalog,
+    seed: tuple[Recipe, ...],
+) -> None:
+    """ADR-0028 rule 6: a new catalog content_hash is noticed on a request,
+    at most one check per interval, and served without a restart."""
+    await sync_seed(migrated_database_url, real_catalog, seed)
+    settings.setenv("DATABASE_URL", migrated_database_url)
+    app = build_app()
+    engine = create_engine(migrated_database_url)
+    try:
+        async with started(app) as client:
+            before = await client.get("/api/v1/ingredients")
+            async with engine.begin() as connection:
+                await connection.execute(
+                    update(ingredients)
+                    .where(ingredients.c.id == "paneer")
+                    .values(name="Paneer (fresh)")
+                )
+                await connection.execute(
+                    update(catalog_state).values(content_hash="f" * 64)
+                )
+            # Within the interval: still the catalog it loaded.
+            same = await client.get("/api/v1/ingredients")
+            app.state.catalog_watch._checked_at -= CHECK_EVERY_SECONDS
+            after = await client.get("/api/v1/ingredients")
+    finally:
+        await engine.dispose()
+
+    assert same.headers["etag"] == before.headers["etag"]
+    assert after.headers["etag"] != before.headers["etag"]
+    names = {item["id"]: item["name"] for item in after.json()["ingredients"]}
+    assert names["paneer"] == "Paneer (fresh)"
+    assert app.state.catalog_watch.served_hash == "f" * 64
 
 
 async def test_build_app_refuses_to_start_on_an_unsynced_database(

@@ -11,6 +11,7 @@ import { api } from "./api";
 import { BothChanged, CarriedNotice, StaleNotice } from "./Carry";
 import { outOfDate, stepConflicts } from "./carryModel";
 import { amountText, changesOf, matchIngredients, parseAmount } from "./editModel";
+import { ChangesetBox } from "./ChangesetBox";
 import { Failure } from "./Failure";
 import {
   allergenName,
@@ -21,6 +22,7 @@ import {
   when,
   words,
 } from "./format";
+import { useDebounced } from "./hooks";
 import { StatusChip } from "./StatusChip";
 import type {
   Answers,
@@ -558,24 +560,18 @@ function DraftForm({ recipe, draft }: { recipe: Recipe; draft: Draft }) {
               <p className="sub">Same as published v{draft.based_on} so far.</p>
             )}
           </section>
-          <ChangesetBox draft={draft} dirty={dirty} />
+          <ChangesetBox
+            changesetId={draft.changeset_id}
+            dirty={dirty}
+            add={(target) => api.addRecipe(target, draft.recipe_id)}
+            invalidate={() =>
+              client.invalidateQueries({ queryKey: ["draft", draft.recipe_id] })
+            }
+          />
         </div>
       </div>
     </>
   );
-}
-
-function useDebounced<T>(value: T, delay: number): T {
-  const [settled, setSettled] = useState(value);
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setSettled(value);
-    }, delay);
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [value, delay]);
-  return settled;
 }
 
 function without(item: Ingredient, ...keys: (keyof Ingredient)[]): Ingredient {
@@ -1122,91 +1118,6 @@ function RulesBox({
           </div>
         ))}
       </dl>
-    </section>
-  );
-}
-
-function ChangesetBox({ draft, dirty }: { draft: Draft; dirty: boolean }) {
-  const client = useQueryClient();
-  const navigate = useNavigate();
-  const open = useQuery({
-    queryKey: ["changesets", "open"],
-    queryFn: () => api.changesets("open"),
-  });
-  const [choice, setChoice] = useState("");
-  const [title, setTitle] = useState("");
-  const add = useMutation({
-    mutationFn: async () => {
-      const target = choice === "new" ? (await api.openChangeset(title)).id : choice;
-      await api.addRecipe(target, draft.recipe_id);
-      return target;
-    },
-    onSuccess: async (target) => {
-      await client.invalidateQueries({ queryKey: ["draft", draft.recipe_id] });
-      void client.invalidateQueries({ queryKey: ["changesets"] });
-      void navigate(`/changesets/${target}`);
-    },
-  });
-
-  if (draft.changeset_id) {
-    return (
-      <section className="card box" aria-label="Changeset">
-        <h2>Changeset</h2>
-        <p className="sub">
-          This draft is in a changeset.{" "}
-          <Link className="accent" to={`/changesets/${draft.changeset_id}`}>
-            Open it
-          </Link>{" "}
-          to check and submit it.
-        </p>
-      </section>
-    );
-  }
-  const ready = choice && (choice !== "new" || title.trim()) && !dirty;
-  return (
-    <section className="card box" aria-label="Changeset">
-      <h2>Add to a changeset</h2>
-      <p className="sub">A changeset is checked, reviewed and later published as one.</p>
-      <div className="stack">
-        <select
-          aria-label="Changeset"
-          value={choice}
-          onChange={(e) => {
-            setChoice(e.target.value);
-          }}
-        >
-          <option value="">Choose a changeset…</option>
-          {(open.data ?? []).map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.title}
-            </option>
-          ))}
-          <option value="new">New changeset…</option>
-        </select>
-        {choice === "new" ? (
-          <input
-            aria-label="New changeset title"
-            placeholder="Title, e.g. Audit follow-ups, 9 Dec"
-            value={title}
-            maxLength={200}
-            onChange={(e) => {
-              setTitle(e.target.value);
-            }}
-          />
-        ) : null}
-        <button
-          type="button"
-          className="btn"
-          disabled={!ready || add.isPending}
-          onClick={() => {
-            add.mutate();
-          }}
-        >
-          Add to changeset
-        </button>
-        {dirty ? <small className="sub">Save the draft first.</small> : null}
-        <Failure error={add.error} />
-      </div>
     </section>
   );
 }

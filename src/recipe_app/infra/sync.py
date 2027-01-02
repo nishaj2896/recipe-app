@@ -93,6 +93,7 @@ async def sync(
                 connection, catalog, nutrition, documents
             )
         await _refuse_deletions(connection, catalog, recipes)
+        with_nutrition_before = await _with_nutrition(connection)
 
         await _upsert(
             connection,
@@ -131,6 +132,16 @@ async def sync(
             ],
             key="singleton",
         )
+        # A sync must never lose nutrition it had (it once did, in database
+        # mode): fewer recipes with numbers rolls the whole sync back.
+        with_nutrition_after = await _with_nutrition(connection)
+        if with_nutrition_after < with_nutrition_before:
+            raise SyncError(
+                [
+                    f"recipes with nutrition would drop from {with_nutrition_before} "
+                    f"to {with_nutrition_after}"
+                ]
+            )
         recorded = (
             await record_versions(
                 connection, documents, content_hash=catalog.content_hash, now=now
@@ -148,6 +159,13 @@ async def sync(
         new_ingredient_versions=len(recorded.ingredients) if recorded else 0,
         recipes_source=source,
     )
+
+
+async def _with_nutrition(connection: AsyncConnection) -> int:
+    found = await connection.scalar(
+        select(func.count()).where(tables.recipes.c.kcal.is_not(None))
+    )
+    return int(found or 0)
 
 
 async def recipes_source(connection: AsyncConnection) -> str:

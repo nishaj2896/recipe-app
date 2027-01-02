@@ -129,6 +129,7 @@ const summary: ChangesetSummary = {
   submitted_at: "2026-12-09T16:55:00Z",
   checked_at: "2026-12-09T16:55:00Z",
   recipe_count: 1,
+  ingredient_count: 0,
   passed: true,
   looser: 1,
   stricter: 1,
@@ -160,6 +161,8 @@ function detail(ticks: Detail["ticks"] = [], extra: Partial<Detail> = {}): Detai
     ticks,
     requests: [],
     publishing_on: false,
+    ingredients: [],
+    ingredient_publishing_on: false,
     ...extra,
   };
 }
@@ -660,6 +663,8 @@ describe("editing screens", () => {
           );
         if (path === "/api/totals") return Promise.resolve(Response.json(totals));
         if (path === "/api/changesets") return Promise.resolve(Response.json([]));
+        if (path === "/api/catalog")
+          return Promise.resolve(Response.json({ categories: [], ingredients: [] }));
         return Promise.resolve(
           Response.json([
             {
@@ -720,6 +725,8 @@ describe("editing screens", () => {
           );
         if (path === "/api/totals") return Promise.resolve(Response.json(totals));
         if (path === "/api/changesets") return Promise.resolve(Response.json([]));
+        if (path === "/api/catalog")
+          return Promise.resolve(Response.json({ categories: [], ingredients: [] }));
         if (path === "/api/audit-log/filters")
           return Promise.resolve(
             Response.json({
