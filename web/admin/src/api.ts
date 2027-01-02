@@ -1,5 +1,10 @@
 import type {
   Catalog,
+  CatalogEntry,
+  CatalogList,
+  IngredientDocument,
+  IngredientDraft,
+  IngredientImpact,
   CarryPlaces,
   ChangesetDetail,
   ChangesetSummary,
@@ -86,6 +91,7 @@ async function reason(response: Response): Promise<string> {
 
 const recipePath = (id: string) => `/api/recipes/${encodeURIComponent(id)}`;
 const changesetPath = (id: string) => `/api/changesets/${encodeURIComponent(id)}`;
+const ingredientPath = (id: string) => `/api/ingredients/${encodeURIComponent(id)}`;
 
 export const api = {
   me: () => get<Me>("/api/me"),
@@ -121,6 +127,34 @@ export const api = {
     send<undefined>("POST", `${recipePath(id)}/draft/${version}/carry/checked`),
   preview: (id: string, document: RecipeDocument) =>
     send<Preview>("POST", "/api/preview", { recipe_id: id, document }),
+
+  catalog: () => get<CatalogList>("/api/catalog"),
+  catalogEntry: (id: string) =>
+    get<CatalogEntry>(`/api/catalog/${encodeURIComponent(id)}`),
+  ingredientDraft: (id: string) =>
+    get<IngredientDraft | null>(`${ingredientPath(id)}/draft`),
+  startIngredientDraft: (id: string) =>
+    send<{ version: number }>("POST", `${ingredientPath(id)}/draft`),
+  saveIngredientDraft: (id: string, version: number, document: IngredientDocument) =>
+    send<{ sha256: string }>("PUT", `${ingredientPath(id)}/draft/${version}`, {
+      document,
+    }),
+  discardIngredientDraft: (id: string, version: number) =>
+    send<undefined>("DELETE", `${ingredientPath(id)}/draft/${version}`),
+  previewIngredient: (id: string, document: IngredientDocument) =>
+    send<IngredientImpact>("POST", "/api/ingredients/preview", {
+      ingredient_id: id,
+      document,
+    }),
+  addIngredient: (id: string, ingredient: string) =>
+    send<undefined>("POST", `${changesetPath(id)}/ingredients`, {
+      ingredient_id: ingredient,
+    }),
+  removeIngredient: (id: string, ingredient: string) =>
+    send<undefined>(
+      "DELETE",
+      `${changesetPath(id)}/ingredients/${encodeURIComponent(ingredient)}`,
+    ),
 
   changesets: (status: string) => get<ChangesetSummary[]>("/api/changesets", { status }),
   changeset: (id: string) => get<ChangesetDetail>(changesetPath(id)),

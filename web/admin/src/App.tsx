@@ -7,6 +7,8 @@ import { ChangesetDetail } from "./ChangesetDetail";
 import { Changesets } from "./Changesets";
 import { Compare } from "./Compare";
 import { Editor } from "./Editor";
+import { IngredientEditor } from "./IngredientEditor";
+import { IngredientList } from "./IngredientList";
 import { Layout } from "./Layout";
 import { PublishLog } from "./PublishLog";
 import { RecipeDetail } from "./RecipeDetail";
@@ -29,6 +31,8 @@ export function App({ client }: { client?: QueryClient }) {
             <Route path="recipes/:id" element={<RecipeDetail />} />
             <Route path="recipes/:id/compare" element={<Compare />} />
             <Route path="recipes/:id/edit" element={<Editor />} />
+            <Route path="ingredients" element={<IngredientList />} />
+            <Route path="ingredients/:id" element={<IngredientEditor />} />
             <Route path="changesets" element={<Changesets />} />
             <Route path="changesets/:id" element={<ChangesetDetail />} />
             <Route path="publish-log" element={<PublishLog />} />

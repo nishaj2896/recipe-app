@@ -11,6 +11,11 @@ function shortDay(iso: string): string {
 export function Layout() {
   const me = useQuery({ queryKey: ["me"], queryFn: api.me });
   const totals = useQuery({ queryKey: ["totals"], queryFn: api.totals });
+  const catalog = useQuery({
+    queryKey: ["catalog"],
+    queryFn: api.catalog,
+    enabled: me.isSuccess,
+  });
   const open = useQuery({
     queryKey: ["changesets", "open"],
     queryFn: () => api.changesets("open"),
@@ -42,6 +47,12 @@ export function Layout() {
             Recipes{" "}
             <span className="count">{totals.data?.recipes.toLocaleString() ?? ""}</span>
           </NavLink>
+          <NavLink to="/ingredients" className="nav">
+            Ingredients{" "}
+            <span className="count">
+              {catalog.data?.ingredients.length.toLocaleString() ?? ""}
+            </span>
+          </NavLink>
           <NavLink to="/changesets" className="nav">
             Changesets{" "}
             <span className="count">{open.data ? `${open.data.length} open` : ""}</span>
@@ -52,9 +63,6 @@ export function Layout() {
               {totals.data?.last_publish ? shortDay(totals.data.last_publish) : ""}
             </span>
           </NavLink>
-          <span className="nav off" aria-disabled="true">
-            Ingredients <span className="soon">Phase 3b</span>
-          </span>
           {me.data?.role === "owner" ? (
             <NavLink to="/audit-log" className="nav">
               Audit log
@@ -84,7 +92,8 @@ export function Layout() {
             <span className="dot" aria-hidden="true" />
             <span>
               <b>Recipes publish from here.</b> A published changeset reaches the app
-              within a minute. Ingredients still come from Git until phase 3b.
+              within a minute. Ingredient drafts can be written and checked here; the
+              catalog itself still publishes from Git until its switch-over.
             </span>
           </div>
         ) : (

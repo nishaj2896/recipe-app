@@ -52,6 +52,18 @@ export function photoUrl(id: string, version: string | null | undefined): string
     : null;
 }
 
+// An ingredient's photo: same host, under ingredients/ (scripts/photos.py).
+export function ingredientPhotoUrl(
+  id: string,
+  version: string | null | undefined,
+): string | null {
+  return version
+    ? `https://images.stovekin.app/ingredients/${encodeURIComponent(id)}/${encodeURIComponent(version)}/400.webp`
+    : null;
+}
+
+export const ALLERGEN_SLUGS = keysOf(ALLERGENS);
+
 export function cuisineName(slug: string | null | undefined): string {
   if (!slug) return "";
   return (CUISINES as Record<string, string>)[slug] ?? words(slug);

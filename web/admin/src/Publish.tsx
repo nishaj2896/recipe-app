@@ -38,18 +38,29 @@ export function PublishCard({
   const retry = waiting?.status === "pending" && canPublish && !(own && role !== "owner");
   const blocked = !detail.publishing_on
     ? "Publishing turns on once recipes stop coming from Git. Until then, recipes change through pull requests."
-    : waiting && !retry
-      ? waiting.status === "running"
-        ? "The publisher is checking it now."
-        : "Waiting for the publisher."
-      : !canPublish
-        ? "Needs the publisher role."
-        : own && role !== "owner"
-          ? "You wrote part of this change; another publisher publishes it."
-          : !ready
-            ? "Finish the steps on the left first."
-            : null;
-  const count = detail.recipe_count;
+    : detail.ingredient_count && !detail.ingredient_publishing_on
+      ? "Ingredient publishing turns on at the catalog switch-over. Until then, ingredients change through pull requests."
+      : waiting && !retry
+        ? waiting.status === "running"
+          ? "The publisher is checking it now."
+          : "Waiting for the publisher."
+        : !canPublish
+          ? "Needs the publisher role."
+          : own && role !== "owner"
+            ? "You wrote part of this change; another publisher publishes it."
+            : !ready
+              ? "Finish the steps on the left first."
+              : null;
+  const what = [
+    detail.recipe_count
+      ? `${detail.recipe_count} ${detail.recipe_count === 1 ? "recipe" : "recipes"}`
+      : "",
+    detail.ingredient_count
+      ? `${detail.ingredient_count} ${detail.ingredient_count === 1 ? "ingredient" : "ingredients"}`
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" and ");
   return (
     <section className="card section publish" aria-label="Publish">
       <h2>Publish</h2>
@@ -91,7 +102,7 @@ export function PublishCard({
                 ? "Start again"
                 : waiting
                   ? "Publishing…"
-                  : `Publish ${count} ${count === 1 ? "recipe" : "recipes"}`}
+                  : `Publish ${what}`}
           </button>
           <p className="small">
             {blocked ??

@@ -14,7 +14,11 @@ export function inFlight(detail: Detail): PublishRequest | undefined {
 // into a draft, and has the last word.
 export function wroteIt(detail: Detail, me: Me | undefined): boolean {
   if (!me) return false;
-  return detail.author === me.email || detail.drafts.some((d) => d.author === me.email);
+  return (
+    detail.author === me.email ||
+    detail.drafts.some((d) => d.author === me.email) ||
+    detail.ingredients.some((d) => d.author === me.email)
+  );
 }
 
 export interface Gate {

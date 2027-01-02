@@ -9,6 +9,12 @@ import { api, ApiError } from "./api";
 import { changesetChip, changesOf } from "./editModel";
 import { Failure } from "./Failure";
 import { StaleChangeset } from "./Carry";
+import {
+  IngredientMembers,
+  IngredientSafety,
+  NutritionMoves,
+} from "./IngredientSections";
+import { plural } from "./ingredientModel";
 import { PublishCard, Timeline } from "./Publish";
 import { gates, inFlight } from "./publishModel";
 import { cuisineName, photoUrl, when, words } from "./format";
@@ -65,13 +71,30 @@ export function ChangesetDetail() {
   const behind =
     c.status !== "published" &&
     c.status !== "withdrawn" &&
-    c.drafts.some((d) => d.based_on !== d.published_version);
+    [...c.drafts, ...c.ingredients].some((d) => d.based_on !== d.published_version);
   const chip = behind ? { label: "● Out of date", tone: "warn" } : changesetChip(c);
   const canEdit = me.data?.can_edit ?? false;
   const report = c.report;
   const entries = report?.recipes ?? [];
-  const looser = entries.reduce((n, r) => n + r.looser.length, 0);
-  const stricter = entries.reduce((n, r) => n + r.stricter.length, 0);
+  const affected = report?.affected ?? [];
+  const looser = [...entries, ...affected].reduce((n, r) => n + r.looser.length, 0);
+  const stricter = [...entries, ...affected].reduce((n, r) => n + r.stricter.length, 0);
+  const members = c.recipe_count + c.ingredient_count;
+  const counted = [
+    c.recipe_count || !c.ingredient_count ? plural(c.recipe_count, "recipe") : "",
+    c.ingredient_count ? plural(c.ingredient_count, "ingredient") : "",
+  ]
+    .filter(Boolean)
+    .join(", ");
+  const ingredientProblems = [
+    ...(report?.catalog_problems ?? []).map((p) => ["Catalog", p] as const),
+    ...(report?.ingredients ?? []).flatMap((i) =>
+      [...i.problems, ...i.clashes].map((p) => [i.name, p] as const),
+    ),
+    ...affected.flatMap((r) =>
+      (r.problems ?? []).map((p) => [r.name, p.message] as const),
+    ),
+  ];
   const contentOk = report ? report.passed : null;
 
   return (
@@ -83,8 +106,7 @@ export function ChangesetDetail() {
         <div>
           <h1>{c.title}</h1>
           <p className="sub">
-            {c.recipe_count} {c.recipe_count === 1 ? "recipe" : "recipes"} · started by{" "}
-            {c.author}, {when(c.created_at)}
+            {counted} · started by {c.author}, {when(c.created_at)}
             {c.checked_at
               ? ` · checked ${when(c.checked_at)}${c.report_current ? "" : " (out of date: something changed since)"}`
               : " · not checked yet"}
@@ -103,7 +125,7 @@ export function ChangesetDetail() {
               <button
                 type="button"
                 className="btn"
-                disabled={!c.recipe_count || run.isPending}
+                disabled={!members || run.isPending}
                 onClick={() => {
                   run.mutate("check");
                 }}
@@ -113,7 +135,7 @@ export function ChangesetDetail() {
               <button
                 type="button"
                 className="btn primary"
-                disabled={!c.recipe_count || run.isPending}
+                disabled={!members || run.isPending}
                 onClick={() => {
                   run.mutate("submit");
                 }}
@@ -147,8 +169,10 @@ export function ChangesetDetail() {
 
       <Steps
         status={c.status}
-        count={c.recipe_count}
-        publishingOn={c.publishing_on}
+        count={members}
+        publishingOn={
+          c.publishing_on && (!c.ingredient_count || c.ingredient_publishing_on)
+        }
         reviewed={gates(c).every((g) => g.state !== "todo")}
       />
 
@@ -158,7 +182,15 @@ export function ChangesetDetail() {
       {c.requests.length ? <Timeline requests={c.requests} /> : null}
 
       <div className="stats">
-        <Stat label="Recipes" value={String(c.recipe_count)} />
+        {c.ingredient_count ? (
+          <Stat
+            label={c.recipe_count ? "Drafts" : "Ingredients"}
+            value={c.recipe_count ? String(members) : String(c.ingredient_count)}
+            note={`reach ${plural(affected.length + entries.length, "recipe")} with a change`}
+          />
+        ) : (
+          <Stat label="Recipes" value={String(c.recipe_count)} />
+        )}
         <Stat
           label="Content checks"
           value={contentOk === null ? "Not run" : contentOk ? "All pass" : "Problems"}
@@ -177,7 +209,10 @@ export function ChangesetDetail() {
         />
       </div>
 
-      {report && (report.book_problems.length || entries.some(hasProblems)) ? (
+      {report &&
+      (report.book_problems.length ||
+        entries.some(hasProblems) ||
+        ingredientProblems.length) ? (
         <section className="card section" aria-label="Problems">
           <h2>What the checks found</h2>
           <p className="sub">Fix these in the drafts, then check again.</p>
@@ -185,6 +220,11 @@ export function ChangesetDetail() {
             {report.book_problems.map((p) => (
               <li key={p}>
                 <b>Whole book</b> {p}
+              </li>
+            ))}
+            {ingredientProblems.map(([who, p]) => (
+              <li key={`${who}:${p}`}>
+                <b>{who}</b> {p}
               </li>
             ))}
             {entries.filter(hasProblems).map((entry) => (
@@ -201,90 +241,108 @@ export function ChangesetDetail() {
         </section>
       ) : null}
 
-      <section className="card section" aria-label="Food safety">
-        <h2>Food safety: what the app would answer differently</h2>
-        <p className="sub">
-          The same check that runs on recipe pull requests today. A looser answer means a
-          user with that rule would now see the recipe. Each one needs a reviewer’s tick;
-          any later edit clears the ticks.
-        </p>
-        {!report ? (
-          <p className="empty">Run the checks to see this.</p>
-        ) : looser + stricter === 0 ? (
-          <p className="empty">No food-rule answer would change.</p>
-        ) : (
-          <table className="safety">
-            <thead>
-              <tr>
-                <th scope="col">Recipe</th>
-                <th scope="col">Answer after publish</th>
-                <th scope="col">Kind</th>
-                <th scope="col">Reviewer</th>
-              </tr>
-            </thead>
-            <tbody>
-              {entries.flatMap((entry) => [
-                ...entry.looser.map((line) => (
-                  <tr key={`l-${entry.id}-${line}`}>
-                    <td className="v">{entry.name}</td>
-                    <td>{line}</td>
-                    <td>
-                      <span className="chip warn">Looser</span>
-                    </td>
-                    <td>
-                      <TickCell
-                        detail={c}
-                        entry={entry}
-                        line={`${entry.id}:${line}`}
-                        me={me.data}
-                        onTicked={refresh}
-                      />
-                    </td>
-                  </tr>
-                )),
-                ...entry.stricter.map((line) => (
-                  <tr key={`s-${entry.id}-${line}`}>
-                    <td className="v">{entry.name}</td>
-                    <td>{line}</td>
-                    <td>
-                      <span className="chip pub">Stricter</span>
-                    </td>
-                    <td className="muted">No tick needed</td>
-                  </tr>
-                )),
-              ])}
-            </tbody>
-          </table>
-        )}
-      </section>
+      {c.ingredient_count ? (
+        <>
+          <IngredientSafety detail={c} me={me.data} onTicked={refresh} />
+          <NutritionMoves detail={c} />
+          <IngredientMembers
+            detail={c}
+            removable={canEdit && c.status === "open"}
+            onRemoved={() => {
+              refresh();
+            }}
+          />
+        </>
+      ) : null}
 
-      <section className="card section" aria-label="Recipes">
-        <h2>Recipes in this changeset</h2>
-        <p className="sub">
-          {c.status === "published"
-            ? "Each one is now the version the app shows."
-            : "Open one to see its full before-and-after."}
-        </p>
-        {c.drafts.length === 0 ? (
-          <p className="empty">
-            No recipes yet. Edit a recipe as a draft, then add it here.
+      {c.ingredient_count && !c.recipe_count ? null : (
+        <section className="card section" aria-label="Food safety">
+          <h2>Food safety: what the app would answer differently</h2>
+          <p className="sub">
+            The same check that runs on recipe pull requests today. A looser answer means
+            a user with that rule would now see the recipe. Each one needs a reviewer’s
+            tick; any later edit clears the ticks.
           </p>
-        ) : (
-          <ul className="members">
-            {c.drafts.map((draft) => (
-              <Member
-                key={draft.recipe_id}
-                draft={draft}
-                removable={canEdit && c.status === "open"}
-                changeset={c.id}
-                onRemoved={() => {
-                  refresh();
-                }}
-              />
-            ))}
-          </ul>
-        )}
-      </section>
+          {!report ? (
+            <p className="empty">Run the checks to see this.</p>
+          ) : entries.every((e) => !e.looser.length && !e.stricter.length) ? (
+            <p className="empty">No food-rule answer would change.</p>
+          ) : (
+            <table className="safety">
+              <thead>
+                <tr>
+                  <th scope="col">Recipe</th>
+                  <th scope="col">Answer after publish</th>
+                  <th scope="col">Kind</th>
+                  <th scope="col">Reviewer</th>
+                </tr>
+              </thead>
+              <tbody>
+                {entries.flatMap((entry) => [
+                  ...entry.looser.map((line) => (
+                    <tr key={`l-${entry.id}-${line}`}>
+                      <td className="v">{entry.name}</td>
+                      <td>{line}</td>
+                      <td>
+                        <span className="chip warn">Looser</span>
+                      </td>
+                      <td>
+                        <TickCell
+                          detail={c}
+                          entry={entry}
+                          line={`${entry.id}:${line}`}
+                          me={me.data}
+                          onTicked={refresh}
+                        />
+                      </td>
+                    </tr>
+                  )),
+                  ...entry.stricter.map((line) => (
+                    <tr key={`s-${entry.id}-${line}`}>
+                      <td className="v">{entry.name}</td>
+                      <td>{line}</td>
+                      <td>
+                        <span className="chip pub">Stricter</span>
+                      </td>
+                      <td className="muted">No tick needed</td>
+                    </tr>
+                  )),
+                ])}
+              </tbody>
+            </table>
+          )}
+        </section>
+      )}
+
+      {c.ingredient_count && !c.recipe_count ? null : (
+        <section className="card section" aria-label="Recipes">
+          <h2>Recipes in this changeset</h2>
+          <p className="sub">
+            {c.status === "published"
+              ? "Each one is now the version the app shows."
+              : "Open one to see its full before-and-after."}
+          </p>
+          {c.drafts.length === 0 ? (
+            <p className="empty">
+              No recipes yet. Edit a recipe as a draft, then add it here.
+            </p>
+          ) : (
+            <ul className="members">
+              {c.drafts.map((draft) => (
+                <Member
+                  key={draft.recipe_id}
+                  draft={draft}
+                  removable={canEdit && c.status === "open"}
+                  changeset={c.id}
+                  onRemoved={() => {
+                    refresh();
+                  }}
+                />
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
     </>
   );
 }

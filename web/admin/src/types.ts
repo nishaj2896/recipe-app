@@ -225,6 +225,141 @@ export interface Report {
   book_problems: string[];
   recipes: RecipeCheck[];
   looser_lines: string[];
+  // Only when the changeset holds ingredient drafts (ADR-0028 phase 3b).
+  catalog_problems?: string[];
+  ingredients?: IngredientCheck[];
+  affected?: AffectedRecipe[];
+}
+
+// Per-serving numbers that move, as [before, after].
+export type NutritionChange = Partial<
+  Record<
+    "kcal" | "protein_g" | "carbs_g" | "fat_g" | "fibre_g" | "sugar_g",
+    [number | null, number | null]
+  >
+>;
+
+// One ingredient draft's part of a changeset check.
+export interface IngredientCheck {
+  id: string;
+  version: number;
+  name: string;
+  retired: boolean;
+  problems: string[];
+  clashes: string[];
+  recipes: number;
+}
+
+// A recipe an ingredient change reaches, with what moves.
+export interface AffectedRecipe {
+  id: string;
+  name: string;
+  ingredients?: string[];
+  looser: string[];
+  stricter: string[];
+  notes: string[];
+  problems?: Problem[];
+  nutrition: NutritionChange;
+}
+
+// The editor's live "What this changes" panel (checks.ingredient_impact).
+export interface IngredientImpact extends IngredientCheck {
+  catalog_problems: string[];
+  affected: AffectedRecipe[];
+  load_error?: string;
+}
+
+export interface NutrientEntry {
+  id: string;
+  fdc_id?: number;
+  fdc_name?: string;
+  state?: string;
+  kcal?: number;
+  protein_g?: number;
+  carbs_g?: number;
+  fat_g?: number;
+  fibre_g?: number;
+  sugar_g?: number;
+  iron_mg?: number;
+  proxy?: boolean;
+  proxy_reason?: string;
+  variant_of?: string;
+  [extra: string]: unknown;
+}
+
+export interface WeightEntry {
+  id: string;
+  unit: string;
+  grams: number;
+}
+
+export interface IngredientFields {
+  id: string;
+  name: string;
+  class: "A" | "B" | "S";
+  kind?: "fresh" | "pantry";
+  diet: "vegan" | "vegetarian" | "egg" | "non_veg";
+  category: string;
+  search_terms?: string[];
+  allergens?: string[];
+  jain?: boolean;
+  retired?: boolean;
+  image?: { version: string; sizes: number[]; alt: string };
+  [extra: string]: unknown;
+}
+
+export interface IngredientDocument {
+  ingredient: IngredientFields;
+  nutrients?: NutrientEntry[];
+  weights?: WeightEntry[];
+}
+
+export interface CatalogCategory {
+  id: string;
+  name: string;
+}
+
+export interface CatalogRow {
+  id: string;
+  name: string;
+  search_terms: string[];
+  category: CatalogCategory;
+  ingredient_class: "A" | "B" | "S";
+  kind: string | null;
+  diet: string;
+  jain: boolean;
+  allergens: string[];
+  nutrition: "usda" | "closest" | "none";
+  photo: string | null;
+  used_in: number;
+  retired: boolean;
+  published_version: number;
+  draft_version: number | null;
+  draft_status: "draft" | "in_review" | null;
+}
+
+export interface CatalogList {
+  categories: CatalogCategory[];
+  ingredients: CatalogRow[];
+}
+
+export interface CatalogEntry {
+  row: CatalogRow;
+  document: IngredientDocument;
+  categories: CatalogCategory[];
+  recipe_names: string[];
+}
+
+export interface IngredientDraft {
+  ingredient_id: string;
+  version: number;
+  based_on: number;
+  status: "draft" | "in_review" | "published" | "superseded" | "rejected";
+  author: string;
+  created_at: string;
+  document: IngredientDocument;
+  changeset_id: string | null;
+  published_version: number;
 }
 
 export interface ChangesetSummary {
@@ -237,6 +372,7 @@ export interface ChangesetSummary {
   submitted_at: string | null;
   checked_at: string | null;
   recipe_count: number;
+  ingredient_count: number;
   passed: boolean | null;
   looser: number;
   stricter: number;
@@ -270,4 +406,7 @@ export interface ChangesetDetail extends ChangesetSummary {
   requests: PublishRequest[];
   // False until recipes stop coming from Git (ADR-0028 phase 3a).
   publishing_on: boolean;
+  ingredients: IngredientDraft[];
+  // False until the catalog stops coming from Git (phase 3b).
+  ingredient_publishing_on: boolean;
 }
